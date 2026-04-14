@@ -8,7 +8,7 @@ export interface BannerProps {
 }
 
 const Banner: SchemaDrivenComponent<
-  BannerProps & React.JSX.IntrinsicElements["a"]
+  BannerProps & HTMLAttributes<HTMLAnchorElement>
 > = ({ image, link, ...props }) => {
   return (
     <Link

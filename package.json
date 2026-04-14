@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "@faststore/cli": "3.98.0",
+    "baseline-browser-mapping": "^2.10.19",
+    "caniuse-lite": "^1.0.30001788",
     "next": "^13.5.9",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

@@ -1,3 +1,4 @@
+import { HTMLAttributes } from "react";
 import { TopLinkProps, TopLinkSchema } from ".";
 import { Icon } from "../../ui/Icon";
 
@@ -6,7 +7,7 @@ export interface DesktopLinksProps {
 }
 
 export const DesktopLinks: SchemaDrivenComponent<
-  DesktopLinksProps & JSX.IntrinsicElements["div"]
+  DesktopLinksProps & HTMLAttributes<HTMLDivElement>
 > = ({ links, className }) => {
   return (
     <div className="hidden lg:flex items-center text-white divide-x-2 divide-white">

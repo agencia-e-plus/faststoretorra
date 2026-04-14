@@ -1,20 +1,20 @@
-import type { JSX } from "react";
+import { HTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 
 export type DotProps = {
   index: number;
-} & JSX.IntrinsicElements["div"];
+} & HTMLAttributes<HTMLDivElement>;
 
 export type CounterProps = {
   index: number;
   totalImages: number;
-} & JSX.IntrinsicElements["div"];
+} & HTMLAttributes<HTMLDivElement>;
 
 export function Dot({ index, ...props }: DotProps) {
   return <div data-dot={index} {...props} />;
 }
 
-export type ButtonProps = JSX.IntrinsicElements["button"];
+export type ButtonProps = HTMLAttributes<HTMLButtonElement>;
 
 export function NextButton(props: ButtonProps) {
   return (
@@ -35,13 +35,13 @@ export function PrevButton(props: ButtonProps) {
 
 export type ItemProps = {
   index: number;
-} & JSX.IntrinsicElements["li"];
+} & HTMLAttributes<HTMLLIElement>;
 
 export function SliderItem({ index, ...props }: ItemProps) {
   return <li data-slider-item={index} {...props} />;
 }
 
-export type SliderProps = JSX.IntrinsicElements["ul"];
+export type SliderProps = HTMLAttributes<HTMLUListElement>;
 export function Slider(props: SliderProps) {
   return <ul data-slider {...props} />;
 }
@@ -50,7 +50,7 @@ export function Step({
   currentIndex = 1,
   className: _className,
   ...props
-}: { currentIndex?: number } & JSX.IntrinsicElements["span"]) {
+}: { currentIndex?: number } & HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       data-step

@@ -7,10 +7,6 @@ import { produce } from "immer";
 import { Icon } from "../../ui/Icon";
 import { useDevice } from "../../../hooks/useDevice";
 
-// import type { ImageWidget } from "apps/admin/widgets.ts";
-// import Image from "apps/website/components/Image.tsx";
-// import Icon, { AvailableIcons } from "site/components/ui/Icon.tsx";
-
 interface BannersConfig {
   width: number;
   height: number;
