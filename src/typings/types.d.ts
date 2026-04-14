@@ -1,0 +1,69 @@
+import { FunctionComponent } from "react";
+
+declare global {
+  interface SchemaDrivenComponent<T> extends FunctionComponent<T> {
+    schema: SchemaObject<T>;
+  }
+
+  interface BooleanType {
+    type: "boolean";
+    default?: boolean;
+    title?: string;
+    description?: string;
+    widget?: {
+      "ui:widget": "radio";
+    };
+  }
+
+  interface NumberType {
+    type: "number";
+    default?: number;
+    title?: string;
+    description?: string;
+  }
+
+  interface StringType {
+    type: "string";
+    default?: string;
+    title?: string;
+    id?: string;
+    label?: string;
+    description?: string;
+    format?: "RichText";
+    enum?: string[] | readonly string[];
+    enumNames?: string[];
+    widget?: {
+      "ui:widget": "media-gallery" | "radio" | "image-uploader" | "color";
+    };
+  }
+
+  interface ArrayType<T> {
+    type: "array";
+    title?: string;
+    description?: string;
+    items: SchemaObject<TypeOfArrayItem<T>>;
+  }
+
+  interface ObjectType<T> {
+    type: "object";
+    title?: string;
+    description?: string;
+    required?: (keyof T)[];
+    properties: Properties<T>;
+  }
+
+  type Properties<T> = { [K in keyof T]: SchemaObject<T[K]> };
+
+  type TypeOfArrayItem<T> = T extends Array<infer U> ? U : never;
+
+  // Define o schema baseado no tipo recebido
+  type SchemaObject<T = unknown> = T extends boolean
+    ? BooleanType
+    : T extends number
+    ? NumberType
+    : T extends string
+    ? StringType
+    : T extends unknown[]
+    ? ArrayType<Partial<T>>
+    : ObjectType<Partial<T>>;
+}
