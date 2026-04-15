@@ -15,7 +15,7 @@
     "icons": "bun scripts/generate-icons.ts"
   },
   "dependencies": {
-    "@faststore/cli": "3.98.0",
+    "@faststore/cli": "3.98.4",
     "baseline-browser-mapping": "^2.10.19",
     "caniuse-lite": "^1.0.30001788",
     "next": "^13.5.9",
