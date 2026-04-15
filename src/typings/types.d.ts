@@ -1,5 +1,6 @@
 import { FunctionComponent } from "react";
 
+// SchemaDrivenComponent
 declare global {
   interface SchemaDrivenComponent<T> extends FunctionComponent<T> {
     schema: SchemaObject<T>;
@@ -66,4 +67,56 @@ declare global {
     : T extends unknown[]
     ? ArrayType<Partial<T>>
     : ObjectType<Partial<T>>;
+}
+
+// Google Analytics
+declare global {
+  /** @titleBy promotion_id */
+  export interface GAEvent {
+    /**
+     * @title Tipo de evendo
+     * @description Selecionar "both" para disparar os dois eventos
+     * @default both
+     */
+    eventType?: "click" | "view" | "both" | "none";
+
+    /**
+     * @title promotion-id
+     * @description ID da promoção
+     */
+    promotionID?: string;
+
+    /**
+     * @title promotion-name
+     * @description Nome da promoção
+     */
+    promotionName?: string;
+
+    /**
+     * @title location-id
+     * @description ID da localização
+     */
+    locationID?: string;
+
+    /**
+     * @title creative-name
+     * @description Nome do criativo
+     */
+    creativeName?: string;
+
+    /**
+     * @title creative-slot
+     * @description Slot do criativo
+     */
+    creativeSlot?: string;
+  }
+
+  export interface GAEventAttributes {
+    "data-ga-event-type": GAEvent["eventType"];
+    "data-ga-promotion-id": GAEvent["promotionID"];
+    "data-ga-promotion-name": GAEvent["promotionName"];
+    "data-ga-location-id": GAEvent["locationID"];
+    "data-ga-creative-name": GAEvent["creativeName"];
+    "data-ga-creative-slot": GAEvent["creativeSlot"];
+  }
 }

@@ -13,13 +13,7 @@ const Image: SchemaDrivenComponent<Props> = ({
   if (!src) throw new Error("Image src is required");
 
   return (
-    <NextImage
-      src={src}
-      alt={alt}
-      width={width ?? 100}
-      height={height ?? 100}
-      {...props}
-    />
+    <NextImage src={src} alt={alt} width={width} height={height} {...props} />
   );
 };
 

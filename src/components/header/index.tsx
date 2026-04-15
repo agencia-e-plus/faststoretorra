@@ -3,12 +3,16 @@ import Section, { SectionProps } from "../ui/Section";
 import AlertCarousel, { AlertCarouselProps } from "./alert-carousel";
 import { TopLinkProps, TopLinkSchema } from "./top-links";
 import { DesktopLinks } from "./top-links/desktop";
+import { MenuProps, MenuSchema } from "./menu";
+import { DesktopMenu } from "./menu/desktop";
+import { MENU_MOCK } from "./menu/menu.mock";
 
 export interface Props {
   sectionProps: SectionProps;
   logo: LogoProps;
   alertCarousel: AlertCarouselProps;
   links: TopLinkProps[];
+  menu: MenuProps;
 }
 
 const Header: SchemaDrivenComponent<Props> = ({
@@ -16,13 +20,14 @@ const Header: SchemaDrivenComponent<Props> = ({
   sectionProps,
   alertCarousel,
   links,
+  menu,
 }) => {
   return (
     <Section {...sectionProps}>
-      <header id="header" className="bg-white fixed w-full z-50">
+      <header id="header" className="fixed z-50 w-full bg-white">
         {/* Top - Mobile & Desktop */}
-        <div className="flex justify-center bg-secondary-700 px-4 py-1">
-          <div className="flex justify-between w-full container-center">
+        <div className="bg-secondary-700 flex justify-center px-4 py-1">
+          <div className="container-center flex w-full justify-between">
             {/* Alerts */}
             <AlertCarousel {...alertCarousel} />
 
@@ -30,12 +35,16 @@ const Header: SchemaDrivenComponent<Props> = ({
           </div>
         </div>
 
-        {/* Middle - Mobile */}
+        {/* Menu, Logo & buttons - Mobile */}
+        <div>
+          <Logo {...logo} />
+        </div>
 
-        {/* Bottom - Mobile */}
-        <Logo {...logo} />
+        {/* Search - Mobile */}
 
-        {/* <Logo {...logo} /> */}
+        {/* Menu - Desktop */}
+        {/* TODO use prop 'menu' from CMS */}
+        <DesktopMenu items={MENU_MOCK} />
       </header>
     </Section>
   );
@@ -53,6 +62,7 @@ Header.schema = {
       title: "Links do header",
       items: TopLinkSchema,
     },
+    menu: MenuSchema,
   },
 };
 
