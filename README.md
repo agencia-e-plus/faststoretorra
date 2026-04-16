@@ -116,34 +116,34 @@ O gerador exige `component.schema`; caso contrário falha com erro explícito.
 Em `src/components/header/alert-carousel/index.tsx`, o schema dos itens reaproveita **`Banner.schema`**, removendo `width` e `height` de `image` (dimensões vêm da config mobile/desktop).
 
 ```ts
-import { produce } from "immer";
+import { produce } from 'immer';
 
 const BannerSchema = produce(Banner.schema, (draft) => {
-  delete draft.properties.image?.properties?.width;
-  delete draft.properties.image?.properties?.height;
+	delete draft.properties.image?.properties?.width;
+	delete draft.properties.image?.properties?.height;
 });
 
 AlertCarousel.schema = {
-  title: "Alertas",
-  type: "object",
-  properties: {
-    mobile: {
-      type: "object",
-      title: "Configuração de banners - Mobile",
-      properties: {
-        width: { type: "number", title: "Largura" },
-        height: { type: "number", title: "Altura" },
-        items: {
-          type: "array",
-          title: "Banners",
-          items: BannerSchema,
-        },
-      },
-    },
-    desktop: {
-      /* mesma ideia para desktop */
-    },
-  },
+	title: 'Alertas',
+	type: 'object',
+	properties: {
+		mobile: {
+			type: 'object',
+			title: 'Configuração de banners - Mobile',
+			properties: {
+				width: { type: 'number', title: 'Largura' },
+				height: { type: 'number', title: 'Altura' },
+				items: {
+					type: 'array',
+					title: 'Banners',
+					items: BannerSchema,
+				},
+			},
+		},
+		desktop: {
+			/* mesma ideia para desktop */
+		},
+	},
 };
 ```
 

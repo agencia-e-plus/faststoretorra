@@ -5,18 +5,18 @@
  * @author alanvncs
  */
 
-import Header from "../../src/components/header";
+import Header from '../../src/components/header';
 
 type Section = {
-  name: string;
-  component: SchemaDrivenComponent<any>;
+	name: string;
+	component: SchemaDrivenComponent<any>;
 };
 
 const sections: Section[] = [
-  {
-    name: "Header",
-    component: Header,
-  },
+	{
+		name: 'Header',
+		component: Header,
+	},
 ];
 
 export default sections;

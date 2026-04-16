@@ -1,11 +1,10 @@
 ---
 name: Bug report
-about:
-  "Thanks for reporting a bug. In case this report is not related to the FastStore,
-  we recommend posting it on the VTEX community: https://community.vtex.com/"
-title: ""
+about: 'Thanks for reporting a bug. In case this report is not related to the FastStore,
+    we recommend posting it on the VTEX community: https://community.vtex.com/'
+title: ''
 labels: bug
-assignees: ""
+assignees: ''
 ---
 
 **Describe the bug**

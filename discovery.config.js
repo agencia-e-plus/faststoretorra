@@ -1,99 +1,96 @@
 module.exports = {
-  seo: {
-    title: "FastStore",
-    description: "A fast and performant store framework",
-    titleTemplate: "%s | FastStore",
-    author: "FastStore",
-  },
+	seo: {
+		title: 'FastStore',
+		description: 'A fast and performant store framework',
+		titleTemplate: '%s | FastStore',
+		author: 'FastStore',
+	},
 
-  // Theming
-  theme: "custom-theme",
+	// Theming
+	theme: 'custom-theme',
 
-  // Ecommerce Platform
-  platform: "vtex",
+	// Ecommerce Platform
+	platform: 'vtex',
 
-  // Platform specific configs for API
-  api: {
-    storeId: process.env.NEXT_PUBLIC_STORE_ID || "torrafaststore",
-    workspace: "master",
-    environment: "vtexcommercestable",
-    hideUnavailableItems: true,
-    incrementAddress: false,
-  },
+	// Platform specific configs for API
+	api: {
+		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torrafaststore',
+		workspace: 'master',
+		environment: 'vtexcommercestable',
+		hideUnavailableItems: true,
+		incrementAddress: false,
+	},
 
-  // Default session
-  session: {
-    currency: {
-      code: "BRL",
-      symbol: "R$",
-    },
-    locale: "pt-BR",
-    channel: '{"salesChannel":1,"regionId":""}',
-    country: "BRA",
-    deliveryMode: null,
-    addressType: null,
-    postalCode: null,
-    geoCoordinates: null,
-    person: null,
-  },
+	// Default session
+	session: {
+		currency: {
+			code: 'BRL',
+			symbol: 'R$',
+		},
+		locale: 'pt-BR',
+		channel: '{"salesChannel":1,"regionId":""}',
+		country: 'BRA',
+		deliveryMode: null,
+		addressType: null,
+		postalCode: null,
+		geoCoordinates: null,
+		person: null,
+	},
 
-  cart: {
-    id: "",
-    items: [],
-    messages: [],
-    shouldSplitItem: true,
-  },
+	cart: {
+		id: '',
+		items: [],
+		messages: [],
+		shouldSplitItem: true,
+	},
 
-  // Production URLs
-  storeUrl: "https://torrafaststore.vtex.app",
-  secureSubdomain: "https://secure.vtexfaststore.com/",
-  checkoutUrl: "https://secure.vtexfaststore.com/checkout",
-  loginUrl: "https://secure.vtexfaststore.com/api/io/login",
-  accountUrl: "https://secure.vtexfaststore.com/api/io/account",
+	// Production URLs
+	storeUrl: 'https://torrafaststore.vtex.app',
+	secureSubdomain: 'https://secure.vtexfaststore.com/',
+	checkoutUrl: 'https://secure.vtexfaststore.com/checkout',
+	loginUrl: 'https://secure.vtexfaststore.com/api/io/login',
+	accountUrl: 'https://secure.vtexfaststore.com/api/io/account',
 
-  previewRedirects: {
-    home: "/",
-    plp: "/infantil",
-    search: "/s?q=Pitikinho",
-    pdp: "/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p",
-  },
+	previewRedirects: {
+		home: '/',
+		plp: '/infantil',
+		search: '/s?q=Pitikinho',
+		pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+	},
 
-  // Lighthouse CI
-  lighthouse: {
-    server: process.env.BASE_SITE_URL || "http://localhost:3000",
-    pages: {
-      home: "/",
-      pdp: "/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p",
-      collection: "/infantil",
-    },
-  },
+	// Lighthouse CI
+	lighthouse: {
+		server: process.env.BASE_SITE_URL || 'http://localhost:3000',
+		pages: {
+			home: '/',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+			collection: '/infantil',
+		},
+	},
 
-  // E2E CI
-  cypress: {
-    pages: {
-      home: "/",
-      pdp: "/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p",
-      collection: "/infantil",
-      collection_filtered:
-        "/infantil/?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand%27",
-      search: "/s?q=Pitikinho",
-    },
-    browser: "electron",
-  },
+	// E2E CI
+	cypress: {
+		pages: {
+			home: '/',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+			collection: '/infantil',
+			collection_filtered: '/infantil/?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand%27',
+			search: '/s?q=Pitikinho',
+		},
+		browser: 'electron',
+	},
 
-  analytics: {
-    // https://developers.google.com/tag-platform/tag-manager/web#standard_web_page_installation,
-    gtmContainerId: "",
-  },
+	analytics: {
+		// https://developers.google.com/tag-platform/tag-manager/web#standard_web_page_installation,
+		gtmContainerId: '',
+	},
 
-  experimental: {
-    nodeVersion: 18,
-    cypressVersion: 12,
-  },
+	experimental: {
+		nodeVersion: 18,
+		cypressVersion: 12,
+	},
 
-  vtexHeadlessCms: {
-    webhookUrls: [
-      "https://torrafaststore.myvtex.com/cms-releases/webhook-releases",
-    ],
-  },
+	vtexHeadlessCms: {
+		webhookUrls: ['https://torrafaststore.myvtex.com/cms-releases/webhook-releases'],
+	},
 };

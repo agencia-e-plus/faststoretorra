@@ -1,11 +1,11 @@
 ---
 name: deco-to-faststore-migration
 description: >-
-  Migra a loja Lojas Torra de Deco (deco-sites/lojastorra-2) para este Fast
-  Store: (1) portar componentes Preact → React preservando layout, preferindo
-  SchemaDrivenComponent; (2) extrair conteúdo CMS da pasta .deco e mockar em
-  código até o preenchimento manual do CMS VTEX. Use em migração Deco → Fast
-  Store, portar seções, Preact/React, mocks de CMS ou conteúdo .deco.
+    Migra a loja Lojas Torra de Deco (deco-sites/lojastorra-2) para este Fast
+    Store: (1) portar componentes Preact → React preservando layout, preferindo
+    SchemaDrivenComponent; (2) extrair conteúdo CMS da pasta .deco e mockar em
+    código até o preenchimento manual do CMS VTEX. Use em migração Deco → Fast
+    Store, portar seções, Preact/React, mocks de CMS ou conteúdo .deco.
 ---
 
 # Migração Deco → Fast Store (Lojas Torra)
@@ -73,8 +73,8 @@ No repositório Deco, o conteúdo que alimenta seções e componentes fica na pa
 1. **Inspecionar** `.deco` no clone do `lojastorra-2` e identificar blocos que correspondem a cada seção/componente (textos, imagens, listas, flags).
 2. **Extrair** os valores necessários para as props do componente React (ou para o formato que o schema definir).
 3. **Definir mocks no código**, por exemplo:
-   - constante exportada (`DEFAULT_*`, `mockSectionX`) em arquivo dedicado, ex. `*.mock.ts` ao lado do componente; ou
-   - **valores default** nas props / no schema (`default` nos campos do schema), quando fizer sentido para o CMS.
+    - constante exportada (`DEFAULT_*`, `mockSectionX`) em arquivo dedicado, ex. `*.mock.ts` ao lado do componente; ou
+    - **valores default** nas props / no schema (`default` nos campos do schema), quando fizer sentido para o CMS.
 4. **Usar esses mocks como fonte única** até o CMS VTEX estar preenchido: páginas ou seções passam as props a partir do mock (ou mesclam mock + CMS quando o projeto passar a ler só do CMS).
 5. **Documentar** na [reference.md](reference.md) (ou comentário breve no mock) a correspondência **bloco `.deco` → arquivo de mock → nome da seção no CMS**, para o usuário replicar manualmente no admin depois.
 

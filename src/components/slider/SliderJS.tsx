@@ -1,21 +1,21 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 export interface Props {
-  rootId: string;
-  scroll?: "smooth" | "auto";
-  interval?: number;
-  infinite?: boolean;
-  oneByOne?: boolean;
-  indexSignal?: number; // TODO remover
-  goToCallback?: (goTo: (index: number) => void) => void;
+	rootId: string;
+	scroll?: 'smooth' | 'auto';
+	interval?: number;
+	infinite?: boolean;
+	oneByOne?: boolean;
+	indexSignal?: number; // TODO remover
+	goToCallback?: (goTo: (index: number) => void) => void;
 }
 
 const ATTRIBUTES = {
-  "data-slider": "data-slider",
-  "data-slider-item": "data-slider-item",
-  'data-slide="prev"': 'data-slide="prev"',
-  'data-slide="next"': 'data-slide="next"',
-  "data-dot": "data-dot",
+	'data-slider': 'data-slider',
+	'data-slider-item': 'data-slider-item',
+	'data-slide="prev"': 'data-slide="prev"',
+	'data-slide="next"': 'data-slide="next"',
+	'data-dot': 'data-dot',
 };
 
 // Percentage of the item that has to be inside the container
@@ -23,232 +23,211 @@ const ATTRIBUTES = {
 const THRESHOLD = 0.6;
 
 const intersectionX = (element: DOMRect, container: DOMRect): number => {
-  const delta = container.width / 1_000;
+	const delta = container.width / 1_000;
 
-  if (element.right < container.left - delta) {
-    return 0.0;
-  }
+	if (element.right < container.left - delta) {
+		return 0.0;
+	}
 
-  if (element.left > container.right + delta) {
-    return 0.0;
-  }
+	if (element.left > container.right + delta) {
+		return 0.0;
+	}
 
-  if (element.left < container.left - delta) {
-    return element.right - container.left + delta;
-  }
+	if (element.left < container.left - delta) {
+		return element.right - container.left + delta;
+	}
 
-  if (element.right > container.right + delta) {
-    return container.right - element.left + delta;
-  }
+	if (element.right > container.right + delta) {
+		return container.right - element.left + delta;
+	}
 
-  return element.width;
+	return element.width;
 };
 
 // as any are ok in typeguard functions
 const isHTMLElement = (x: Element): x is HTMLElement =>
-  // deno-lint-ignore no-explicit-any
-  typeof (x as any).offsetLeft === "number";
+	// deno-lint-ignore no-explicit-any
+	typeof (x as any).offsetLeft === 'number';
 
-const setup = ({
-  rootId,
-  scroll,
-  interval,
-  infinite,
-  oneByOne,
-  goToCallback,
-}: Props) => {
-  const root = document.getElementById(rootId);
-  const slider = root?.querySelector(`[${ATTRIBUTES["data-slider"]}]`);
-  const items = root?.querySelectorAll(`[${ATTRIBUTES["data-slider-item"]}]`);
-  const prev = root?.querySelector(`[${ATTRIBUTES['data-slide="prev"']}]`);
-  const next = root?.querySelector(`[${ATTRIBUTES['data-slide="next"']}]`);
-  const dots = root?.querySelectorAll(`[${ATTRIBUTES["data-dot"]}]`);
-  const step = root?.querySelector(`[data-step]`);
+const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: Props) => {
+	const root = document.getElementById(rootId);
+	const slider = root?.querySelector(`[${ATTRIBUTES['data-slider']}]`);
+	const items = root?.querySelectorAll(`[${ATTRIBUTES['data-slider-item']}]`);
+	const prev = root?.querySelector(`[${ATTRIBUTES['data-slide="prev"']}]`);
+	const next = root?.querySelector(`[${ATTRIBUTES['data-slide="next"']}]`);
+	const dots = root?.querySelectorAll(`[${ATTRIBUTES['data-dot']}]`);
+	const step = root?.querySelector(`[data-step]`);
 
-  let currentIndex = 0;
+	let currentIndex = 0;
 
-  if (!root || !slider || !items || items.length === 0) {
-    console.warn(
-      "Missing necessary slider attributes. It will not work as intended. Necessary elements:",
-      {
-        root,
-        slider,
-        items,
-        rootId,
-      },
-    );
+	if (!root || !slider || !items || items.length === 0) {
+		console.warn('Missing necessary slider attributes. It will not work as intended. Necessary elements:', {
+			root,
+			slider,
+			items,
+			rootId,
+		});
 
-    return;
-  }
+		return;
+	}
 
-  const getElementsInsideContainer = () => {
-    const indices: number[] = [];
-    const sliderRect = slider.getBoundingClientRect();
+	const getElementsInsideContainer = () => {
+		const indices: number[] = [];
+		const sliderRect = slider.getBoundingClientRect();
 
-    for (let index = 0; index < items.length; index++) {
-      const item = items.item(index);
-      const rect = item.getBoundingClientRect();
+		for (let index = 0; index < items.length; index++) {
+			const item = items.item(index);
+			const rect = item.getBoundingClientRect();
 
-      const ratio = intersectionX(rect, sliderRect) / rect.width;
+			const ratio = intersectionX(rect, sliderRect) / rect.width;
 
-      if (ratio > THRESHOLD) {
-        indices.push(index);
-      }
-    }
+			if (ratio > THRESHOLD) {
+				indices.push(index);
+			}
+		}
 
-    return indices;
-  };
+		return indices;
+	};
 
-  const goToItem = (index: number) => {
-    const item = items.item(index);
+	const goToItem = (index: number) => {
+		const item = items.item(index);
 
-    if (step) step.textContent = String(index + 1);
+		if (step) step.textContent = String(index + 1);
 
-    if (!isHTMLElement(item)) {
-      console.warn(
-        `Element at index ${index} is not an html element. Skipping carousel`,
-      );
+		if (!isHTMLElement(item)) {
+			console.warn(`Element at index ${index} is not an html element. Skipping carousel`);
 
-      return;
-    }
+			return;
+		}
 
-    currentIndex = index;
-    items.forEach((element) => element.removeAttribute("data-active"));
-    item.setAttribute("data-active", "");
+		currentIndex = index;
+		items.forEach((element) => element.removeAttribute('data-active'));
+		item.setAttribute('data-active', '');
 
-    if (oneByOne) {
-      if (currentIndex === 0) {
-        prev?.setAttribute("disabled", "");
-        prev?.setAttribute("data-disabled", "");
-      } else {
-        prev?.removeAttribute("disabled");
-        prev?.removeAttribute("data-disabled");
-      }
+		if (oneByOne) {
+			if (currentIndex === 0) {
+				prev?.setAttribute('disabled', '');
+				prev?.setAttribute('data-disabled', '');
+			} else {
+				prev?.removeAttribute('disabled');
+				prev?.removeAttribute('data-disabled');
+			}
 
-      if (currentIndex === items.length - 1) {
-        next?.setAttribute("disabled", "");
-        next?.setAttribute("data-disabled", "");
-      } else {
-        next?.removeAttribute("disabled");
-        next?.removeAttribute("data-disabled");
-      }
-    }
+			if (currentIndex === items.length - 1) {
+				next?.setAttribute('disabled', '');
+				next?.setAttribute('data-disabled', '');
+			} else {
+				next?.removeAttribute('disabled');
+				next?.removeAttribute('data-disabled');
+			}
+		}
 
-    slider.scrollTo({
-      top: 0,
-      behavior: scroll,
-      left: item.offsetLeft - root.offsetLeft,
-    });
-  };
+		slider.scrollTo({
+			top: 0,
+			behavior: scroll,
+			left: item.offsetLeft - root.offsetLeft,
+		});
+	};
 
-  const onClickPrev = () => {
-    if (currentIndex === 0) return;
-    if (oneByOne) return goToItem(currentIndex - 1);
+	const onClickPrev = () => {
+		if (currentIndex === 0) return;
+		if (oneByOne) return goToItem(currentIndex - 1);
 
-    const indices = getElementsInsideContainer();
-    // Wow! items per page is how many elements are being displayed inside the container!!
-    const itemsPerPage = indices.length;
+		const indices = getElementsInsideContainer();
+		// Wow! items per page is how many elements are being displayed inside the container!!
+		const itemsPerPage = indices.length;
 
-    const isShowingFirst = indices[0] === 0;
-    const pageIndex = Math.floor(indices[indices.length - 1] / itemsPerPage);
+		const isShowingFirst = indices[0] === 0;
+		const pageIndex = Math.floor(indices[indices.length - 1] / itemsPerPage);
 
-    goToItem(
-      isShowingFirst ? items.length - 1 : (pageIndex - 1) * itemsPerPage,
-    );
-  };
+		goToItem(isShowingFirst ? items.length - 1 : (pageIndex - 1) * itemsPerPage);
+	};
 
-  const onClickNext = () => {
-    if (currentIndex === items.length - 1) return;
-    if (oneByOne) return goToItem(currentIndex + 1);
+	const onClickNext = () => {
+		if (currentIndex === items.length - 1) return;
+		if (oneByOne) return goToItem(currentIndex + 1);
 
-    const indices = getElementsInsideContainer();
-    // Wow! items per page is how many elements are being displayed inside the container!!
-    const itemsPerPage = indices.length;
+		const indices = getElementsInsideContainer();
+		// Wow! items per page is how many elements are being displayed inside the container!!
+		const itemsPerPage = indices.length;
 
-    const isShowingLast = indices[indices.length - 1] === items.length - 1;
-    const pageIndex = Math.floor(indices[0] / itemsPerPage);
+		const isShowingLast = indices[indices.length - 1] === items.length - 1;
+		const pageIndex = Math.floor(indices[0] / itemsPerPage);
 
-    goToItem(isShowingLast ? 0 : (pageIndex + 1) * itemsPerPage);
-  };
+		goToItem(isShowingLast ? 0 : (pageIndex + 1) * itemsPerPage);
+	};
 
-  const observer = new IntersectionObserver(
-    (elements) =>
-      elements.forEach((item) => {
-        const index = Number(item.target.getAttribute("data-slider-item")) || 0;
-        const dot = dots?.item(index);
+	const observer = new IntersectionObserver(
+		(elements) =>
+			elements.forEach((item) => {
+				const index = Number(item.target.getAttribute('data-slider-item')) || 0;
+				const dot = dots?.item(index);
 
-        if (item.isIntersecting) {
-          dot?.setAttribute("data-active", "");
-        } else {
-          dot?.removeAttribute("data-active");
-        }
+				if (item.isIntersecting) {
+					dot?.setAttribute('data-active', '');
+				} else {
+					dot?.removeAttribute('data-active');
+				}
 
-        if (!infinite) {
-          if (index === 0) {
-            if (item.isIntersecting) {
-              prev?.setAttribute("disabled", "");
-              prev?.setAttribute("data-disabled", "");
-            } else {
-              prev?.removeAttribute("disabled");
-              prev?.removeAttribute("data-disabled");
-            }
-          }
-          if (index === items.length - 1) {
-            if (item.isIntersecting) {
-              next?.setAttribute("disabled", "");
-              next?.setAttribute("data-disabled", "");
-            } else {
-              next?.removeAttribute("disabled");
-              next?.removeAttribute("data-disabled");
-            }
-          }
-        }
-      }),
-    { threshold: THRESHOLD, root: slider },
-  );
+				if (!infinite) {
+					if (index === 0) {
+						if (item.isIntersecting) {
+							prev?.setAttribute('disabled', '');
+							prev?.setAttribute('data-disabled', '');
+						} else {
+							prev?.removeAttribute('disabled');
+							prev?.removeAttribute('data-disabled');
+						}
+					}
+					if (index === items.length - 1) {
+						if (item.isIntersecting) {
+							next?.setAttribute('disabled', '');
+							next?.setAttribute('data-disabled', '');
+						} else {
+							next?.removeAttribute('disabled');
+							next?.removeAttribute('data-disabled');
+						}
+					}
+				}
+			}),
+		{ threshold: THRESHOLD, root: slider },
+	);
 
-  if (!oneByOne) items.forEach((item) => observer.observe(item));
+	if (!oneByOne) items.forEach((item) => observer.observe(item));
 
-  for (let it = 0; it < (dots?.length ?? 0); it++) {
-    dots?.item(it).addEventListener("click", () => goToItem(it));
-  }
+	for (let it = 0; it < (dots?.length ?? 0); it++) {
+		dots?.item(it).addEventListener('click', () => goToItem(it));
+	}
 
-  prev?.addEventListener("click", onClickPrev);
-  next?.addEventListener("click", onClickNext);
-  goToItem(0);
+	prev?.addEventListener('click', onClickPrev);
+	next?.addEventListener('click', onClickNext);
+	goToItem(0);
 
-  const timeout = interval && setInterval(onClickNext, interval);
+	const timeout = interval && setInterval(onClickNext, interval);
 
-  if (goToCallback) goToCallback(goToItem);
+	if (goToCallback) goToCallback(goToItem);
 
-  // Unregister callbacks
-  return () => {
-    for (let it = 0; it < (dots?.length ?? 0); it++) {
-      dots?.item(it).removeEventListener("click", () => goToItem(it));
-    }
+	// Unregister callbacks
+	return () => {
+		for (let it = 0; it < (dots?.length ?? 0); it++) {
+			dots?.item(it).removeEventListener('click', () => goToItem(it));
+		}
 
-    prev?.removeEventListener("click", onClickPrev);
-    next?.removeEventListener("click", onClickNext);
+		prev?.removeEventListener('click', onClickPrev);
+		next?.removeEventListener('click', onClickNext);
 
-    observer.disconnect();
+		observer.disconnect();
 
-    clearInterval(timeout);
-  };
+		clearInterval(timeout);
+	};
 };
-function SliderJS({
-  rootId,
-  scroll = "smooth",
-  interval,
-  infinite = false,
-  oneByOne = false,
-  goToCallback,
-}: Props) {
-  useEffect(
-    () => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback }),
-    [rootId, scroll, interval, infinite, oneByOne, goToCallback],
-  );
+function SliderJS({ rootId, scroll = 'smooth', interval, infinite = false, oneByOne = false, goToCallback }: Props) {
+	useEffect(
+		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback }),
+		[rootId, scroll, interval, infinite, oneByOne, goToCallback],
+	);
 
-  return <div className="hidden" data-slider-controller-js />;
+	return <div className="hidden" data-slider-controller-js />;
 }
 
 export default SliderJS;
