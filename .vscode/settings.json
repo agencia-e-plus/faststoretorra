@@ -1,3 +1,4 @@
 {
-	"cSpell.words": ["Adesc", "faststore", "maes"]
+	"cSpell.words": ["Adesc", "faststore", "maes"],
+	"typescript.tsdk": "node_modules/typescript/lib"
 }

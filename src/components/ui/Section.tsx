@@ -1,4 +1,5 @@
 import React, { CSSProperties, HTMLAttributes } from 'react';
+import { useDevice } from '../../hooks/useDevice';
 
 export interface SectionProps extends HTMLAttributes<HTMLDivElement> {
 	/**
@@ -20,8 +21,8 @@ const DEFAULT_MOBILE_MARGIN_BOTTOM = '0px';
 const DEFAULT_DESKTOP_MARGIN_TOP = '32px';
 const DEFAULT_DESKTOP_MARGIN_BOTTOM = '0px';
 
-const Section: SchemaDrivenComponent<SectionProps> = ({ mobile, desktop, ...htmlAttributes }) => {
-	const isMobile = true; // TODO: get viewport on server side
+export const Section: SchemaDrivenComponent<SectionProps> = ({ mobile, desktop, ...htmlAttributes }) => {
+	const { isMobile } = useDevice();
 
 	const marginTop = isMobile ? (mobile?.marginTop ?? DEFAULT_MOBILE_MARGIN_TOP) : (desktop?.marginTop ?? DEFAULT_DESKTOP_MARGIN_TOP);
 
@@ -72,5 +73,3 @@ Section.schema = {
 		},
 	},
 };
-
-export default Section;

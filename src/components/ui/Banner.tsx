@@ -1,13 +1,13 @@
 import React, { HTMLAttributes } from 'react';
 import Link from 'next/link';
-import Image, { Props as ImageProps } from './Image';
+import { Image, Props as ImageProps } from './Image';
 
 export interface BannerProps {
 	image: ImageProps;
 	link: { url: string; openInNewTab?: boolean };
 }
 
-const Banner: SchemaDrivenComponent<BannerProps & HTMLAttributes<HTMLAnchorElement>> = ({ image, link, ...props }) => {
+export const Banner: SchemaDrivenComponent<BannerProps & HTMLAttributes<HTMLAnchorElement>> = ({ image, link, ...props }) => {
 	return (
 		<Link href={link.url} target={link.openInNewTab ? '_blank' : '_self'} {...props}>
 			<Image {...image} />
@@ -41,5 +41,3 @@ Banner.schema = {
 		},
 	},
 };
-
-export default Banner;

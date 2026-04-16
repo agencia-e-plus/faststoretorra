@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import Banner, { BannerProps } from '../../ui/Banner';
+import { Banner, BannerProps } from '../../ui/Banner';
 import { Slider, PrevButton, NextButton, SliderItem } from '../../slider';
-import SliderJS from '../../slider/SliderJS';
+import { SliderJS } from '../../slider/SliderJS';
 
 import { produce } from 'immer';
 import { Icon } from '../../ui/Icon';
@@ -19,7 +19,7 @@ export interface AlertCarouselProps {
 	desktop: BannersConfig;
 }
 
-const AlertCarousel: SchemaDrivenComponent<AlertCarouselProps> = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
+export const AlertCarousel: SchemaDrivenComponent<AlertCarouselProps> = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
 	const { isMobile } = useDevice();
 	const id = useId();
 
@@ -110,5 +110,3 @@ AlertCarousel.schema = {
 		},
 	},
 };
-
-export default AlertCarousel;

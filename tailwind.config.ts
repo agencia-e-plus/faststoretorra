@@ -5,6 +5,9 @@ export default {
 	daisyui: { themes: [] },
 	content: ['./src/**/*.tsx'],
 	theme: {
+		screens: {
+			desktop: '1220px',
+		},
 		container: { center: true },
 		fontFamily: {
 			lato: ['Lato', 'sans-serif'],

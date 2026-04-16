@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 export const MOBILE_THRESHOLD = 1220;
 
+// TODO: get viewport on server side
+
 export function useDevice() {
 	const [isMobile, setIsMobile] = useState(true);
 	const [isLoading, setIsLoading] = useState(true);

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from './Image';
+import { Image } from './Image';
 
 import type { Props as ImageProps } from './Image';
 
@@ -8,7 +8,7 @@ export interface Props {
 	goToHome?: boolean;
 }
 
-const Logo: SchemaDrivenComponent<Props> = ({ image, goToHome = true }) => {
+export const Logo: SchemaDrivenComponent<Props> = ({ image, goToHome = true }) => {
 	return (
 		<Link href={goToHome ? '/' : '#'} title={image.alt}>
 			<Image {...image} />
@@ -30,5 +30,3 @@ Logo.schema = {
 		},
 	},
 };
-
-export default Logo;

@@ -6,7 +6,6 @@ export interface Props {
 	interval?: number;
 	infinite?: boolean;
 	oneByOne?: boolean;
-	indexSignal?: number; // TODO remover
 	goToCallback?: (goTo: (index: number) => void) => void;
 }
 
@@ -221,13 +220,11 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 		clearInterval(timeout);
 	};
 };
-function SliderJS({ rootId, scroll = 'smooth', interval, infinite = false, oneByOne = false, goToCallback }: Props) {
+export const SliderJS = ({ rootId, scroll = 'smooth', interval, infinite = false, oneByOne = false, goToCallback }: Props) => {
 	useEffect(
 		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback }),
 		[rootId, scroll, interval, infinite, oneByOne, goToCallback],
 	);
 
 	return <div className="hidden" data-slider-controller-js />;
-}
-
-export default SliderJS;
+};

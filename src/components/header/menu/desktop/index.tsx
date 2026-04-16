@@ -4,7 +4,7 @@ import { Icon } from '../../../ui/Icon';
 
 export const DesktopMenu = ({ items, gaEvent }: MenuProps) => {
 	return (
-		<div className="flex h-[70px] w-full items-center justify-center gap-0.5 text-sm">
+		<div className="desktop:flex hidden h-[70px] w-full items-center justify-center gap-0.5 text-sm">
 			{items.map((item) => (
 				<DepartmentItem {...item} />
 			))}

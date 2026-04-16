@@ -21,7 +21,6 @@ export const Icon: SchemaDrivenComponent<IconProps> = ({ id, strokeWidth = 16, s
 	return (
 		<svg {...otherProps} width={width ?? size} height={height ?? size} strokeWidth={strokeWidth}>
 			<use href={`/sprites.svg#${id}`} />
-			<title>{id}</title>
 		</svg>
 	);
 };

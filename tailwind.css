@@ -230,6 +230,7 @@ body {
 
 @layer utilities {
 	.container-center {
+		width: 100%;
 		max-width: var(--container-center-width);
 	}
 
