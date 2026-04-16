@@ -32,8 +32,8 @@ const AlertCarousel: SchemaDrivenComponent<AlertCarouselProps> = ({
   const showArrows = items.length > 1;
 
   return (
-    <div id={id} className="mx-auto flex justify-center lg:justify-between ">
-      <div className="w-full max-w-[737px] flex relative gap-4">
+    <div id={id} className="mx-auto flex justify-center lg:justify-between">
+      <div className="relative flex w-full max-w-[737px] gap-4">
         {/* ArrowLeft */}
         {showArrows && (
           <PrevButton className="data-disabled:opacity-50">
@@ -46,7 +46,7 @@ const AlertCarousel: SchemaDrivenComponent<AlertCarouselProps> = ({
           {items.map(({ image, link }, index) => (
             <SliderItem
               index={index}
-              className="carousel-item items-center justify-center w-full"
+              className="carousel-item w-full items-center justify-center"
             >
               <Banner image={{ ...image, width, height }} link={link} />
             </SliderItem>

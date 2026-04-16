@@ -14,7 +14,8 @@
     "sync": "bun run gens && faststore cms-sync",
     "gens": "bun scripts/gens.ts",
     "test": "faststore test",
-    "icons": "bun scripts/generate-icons.ts"
+    "icons": "bun scripts/generate-icons.ts",
+    "fmt": "prettier --write ."
   },
   "dependencies": {
     "@faststore/cli": "3.98.4",

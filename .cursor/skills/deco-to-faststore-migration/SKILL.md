@@ -39,13 +39,13 @@ Tipagem global: `SchemaDrivenComponent` em `src/typings/types.d.ts`.
 
 ### Adaptações comuns Preact → React
 
-| Tema | Orientação |
-|------|------------|
-| Imports | `preact`, `preact/hooks` → `react` (e `react-dom` quando necessário). Evitar dependências Preact-only. |
-| JSX | Em React, usar `className` (não `class`). Garantir `key` em listas. |
-| Tipos | `FunctionComponent` / props explícitas; alinhar ao padrão dos outros componentes em `src/components/`. |
+| Tema                    | Orientação                                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Imports                 | `preact`, `preact/hooks` → `react` (e `react-dom` quando necessário). Evitar dependências Preact-only.                                                   |
+| JSX                     | Em React, usar `className` (não `class`). Garantir `key` em listas.                                                                                      |
+| Tipos                   | `FunctionComponent` / props explícitas; alinhar ao padrão dos outros componentes em `src/components/`.                                                   |
 | Rotas / loaders (Fresh) | O componente migrado é só UI + props; lógica de rota fica nas páginas/overrides Fast Store, não copiar acoplamento Deno/Fresh para dentro do componente. |
-| Estado e efeitos | Reescrever com APIs React (`useState`, `useEffect`, etc.) equivalentes aos hooks Preact. |
+| Estado e efeitos        | Reescrever com APIs React (`useState`, `useEffect`, etc.) equivalentes aos hooks Preact.                                                                 |
 
 ### Checklist do componente
 

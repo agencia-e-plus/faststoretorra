@@ -61,12 +61,12 @@ declare global {
   type SchemaObject<T = unknown> = T extends boolean
     ? BooleanType
     : T extends number
-    ? NumberType
-    : T extends string
-    ? StringType
-    : T extends unknown[]
-    ? ArrayType<Partial<T>>
-    : ObjectType<Partial<T>>;
+      ? NumberType
+      : T extends string
+        ? StringType
+        : T extends unknown[]
+          ? ArrayType<Partial<T>>
+          : ObjectType<Partial<T>>;
 }
 
 // Google Analytics

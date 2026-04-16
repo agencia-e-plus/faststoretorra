@@ -28,12 +28,12 @@ const Section: SchemaDrivenComponent<SectionProps> = ({
   const isMobile = true; // TODO: get viewport on server side
 
   const marginTop = isMobile
-    ? mobile?.marginTop ?? DEFAULT_MOBILE_MARGIN_TOP
-    : desktop?.marginTop ?? DEFAULT_DESKTOP_MARGIN_TOP;
+    ? (mobile?.marginTop ?? DEFAULT_MOBILE_MARGIN_TOP)
+    : (desktop?.marginTop ?? DEFAULT_DESKTOP_MARGIN_TOP);
 
   const marginBottom = isMobile
-    ? mobile?.marginBottom ?? DEFAULT_MOBILE_MARGIN_BOTTOM
-    : desktop?.marginBottom ?? DEFAULT_DESKTOP_MARGIN_BOTTOM;
+    ? (mobile?.marginBottom ?? DEFAULT_MOBILE_MARGIN_BOTTOM)
+    : (desktop?.marginBottom ?? DEFAULT_DESKTOP_MARGIN_BOTTOM);
 
   return <section style={{ marginTop, marginBottom }} {...htmlAttributes} />;
 };

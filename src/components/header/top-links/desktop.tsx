@@ -10,15 +10,15 @@ export const DesktopLinks: SchemaDrivenComponent<
   DesktopLinksProps & HTMLAttributes<HTMLDivElement>
 > = ({ links, className }) => {
   return (
-    <div className="hidden lg:flex items-center text-white divide-x-2 divide-white">
+    <div className="hidden items-center divide-x-2 divide-white text-white lg:flex">
       {links?.map(({ url, openInNewTab, icon, text, width, height }) => (
         <a
           href={url}
           target={openInNewTab ? "_blank" : undefined}
-          className="text-white flex items-center pl-4 pr-4 xl:last:pr-0 gap-2 hover:text-primary-700 hover:underline whitespace-nowrap"
+          className="hover:text-primary-700 flex items-center gap-2 pr-4 pl-4 whitespace-nowrap text-white hover:underline xl:last:pr-0"
         >
           {icon && <Icon id={icon} height={height} width={width} />}
-          <span className="text-xs font-lato font-bold">{text}</span>
+          <span className="font-lato text-xs font-bold">{text}</span>
         </a>
       ))}
     </div>

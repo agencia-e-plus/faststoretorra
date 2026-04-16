@@ -37,14 +37,14 @@ bun install
 
 Na raiz do repositório:
 
-| Comando | Descrição |
-|--------|-----------|
-| `bun run dev` | FastStore em desenvolvimento **e** watcher do Tailwind (`concurrently`). Uso diário. |
-| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch). |
-| `bun run start:tailwind` | Só Tailwind: entrada `tailwind.css`, saída `src/styles.generated.css`. |
-| `bun run build` | Build de produção (`faststore build`). |
-| `bun run start` | Servidor após build (`faststore start`). |
-| `bun run test` | Testes (`faststore test`). |
+| Comando                   | Descrição                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `bun run dev`             | FastStore em desenvolvimento **e** watcher do Tailwind (`concurrently`). Uso diário. |
+| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                          |
+| `bun run start:tailwind`  | Só Tailwind: entrada `tailwind.css`, saída `src/styles.generated.css`.               |
+| `bun run build`           | Build de produção (`faststore build`).                                               |
+| `bun run start`           | Servidor após build (`faststore start`).                                             |
+| `bun run test`            | Testes (`faststore test`).                                                           |
 
 Fluxo típico: **`bun run dev`** e abrir a URL que o CLI mostrar no terminal.
 
@@ -70,10 +70,10 @@ Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbo
 
 ## `sections.json` e `cms-sync`
 
-| Arquivo | Papel |
-|---------|--------|
-| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina. |
-| `cms/faststore/sections.ts` | Fonte: lista seções e o componente React de cada uma. |
+| Arquivo                       | Papel                                                 |
+| ----------------------------- | ----------------------------------------------------- |
+| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                 |
+| `cms/faststore/sections.ts`   | Fonte: lista seções e o componente React de cada uma. |
 
 Regenerar o JSON e sincronizar o CMS:
 
@@ -102,12 +102,12 @@ O gerador exige `component.schema`; caso contrário falha com erro explícito.
 
 ### Resumo
 
-| Passo | Ação |
-|------|------|
-| 1 | `SchemaDrivenComponent<Props>` + `Componente.schema` |
-| 2 | Reutilizar schemas de filhos nas `properties` quando fizer sentido |
-| 3 | Entrada em `cms/faststore/sections.ts` |
-| 4 | `bun run gens` |
+| Passo | Ação                                                               |
+| ----- | ------------------------------------------------------------------ |
+| 1     | `SchemaDrivenComponent<Props>` + `Componente.schema`               |
+| 2     | Reutilizar schemas de filhos nas `properties` quando fizer sentido |
+| 3     | Entrada em `cms/faststore/sections.ts`                             |
+| 4     | `bun run gens`                                                     |
 
 ---
 
@@ -153,10 +153,10 @@ O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manual
 
 ## Referência rápida
 
-| Objetivo | Comando |
-|----------|---------|
-| Desenvolvimento (app + Tailwind) | `bun run dev` |
-| Sprite + tipos de ícones | `bun run icons` |
-| `sections.json` + CMS sync | `bun run gens` |
-| Só CMS sync | `bun run sync` |
-| Build | `bun run build` |
+| Objetivo                         | Comando         |
+| -------------------------------- | --------------- |
+| Desenvolvimento (app + Tailwind) | `bun run dev`   |
+| Sprite + tipos de ícones         | `bun run icons` |
+| `sections.json` + CMS sync       | `bun run gens`  |
+| Só CMS sync                      | `bun run sync`  |
+| Build                            | `bun run build` |

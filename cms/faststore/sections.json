@@ -51,10 +51,7 @@
             "image": {
               "type": "object",
               "title": "Imagem",
-              "required": [
-                "src",
-                "alt"
-              ],
+              "required": ["src", "alt"],
               "properties": {
                 "src": {
                   "type": "string",
@@ -116,10 +113,7 @@
                       "image": {
                         "type": "object",
                         "title": "Imagem",
-                        "required": [
-                          "src",
-                          "alt"
-                        ],
+                        "required": ["src", "alt"],
                         "properties": {
                           "src": {
                             "type": "string",
@@ -181,10 +175,7 @@
                       "image": {
                         "type": "object",
                         "title": "Imagem",
-                        "required": [
-                          "src",
-                          "alt"
-                        ],
+                        "required": ["src", "alt"],
                         "properties": {
                           "src": {
                             "type": "string",
@@ -232,11 +223,7 @@
           "items": {
             "type": "object",
             "title": "Item",
-            "required": [
-              "url",
-              "text",
-              "icon"
-            ],
+            "required": ["url", "text", "icon"],
             "properties": {
               "url": {
                 "type": "string",
@@ -465,16 +452,8 @@
                       "highlightType": {
                         "type": "string",
                         "title": "Tipo de destaque",
-                        "enum": [
-                          "regular",
-                          "new",
-                          "outlet"
-                        ],
-                        "enumNames": [
-                          "Padrão",
-                          "Novidade",
-                          "Outlet"
-                        ],
+                        "enum": ["regular", "new", "outlet"],
+                        "enumNames": ["Padrão", "Novidade", "Outlet"],
                         "default": "regular",
                         "widget": {
                           "ui:widget": "radio"
@@ -503,16 +482,8 @@
                             "highlightType": {
                               "type": "string",
                               "title": "Tipo de destaque",
-                              "enum": [
-                                "regular",
-                                "new",
-                                "outlet"
-                              ],
-                              "enumNames": [
-                                "Padrão",
-                                "Novidade",
-                                "Outlet"
-                              ],
+                              "enum": ["regular", "new", "outlet"],
+                              "enumNames": ["Padrão", "Novidade", "Outlet"],
                               "default": "regular",
                               "widget": {
                                 "ui:widget": "radio"
@@ -541,11 +512,7 @@
                                   "highlightType": {
                                     "type": "string",
                                     "title": "Tipo de destaque",
-                                    "enum": [
-                                      "regular",
-                                      "new",
-                                      "outlet"
-                                    ],
+                                    "enum": ["regular", "new", "outlet"],
                                     "enumNames": [
                                       "Padrão",
                                       "Novidade",

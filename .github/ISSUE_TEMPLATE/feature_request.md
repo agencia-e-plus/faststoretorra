@@ -1,11 +1,11 @@
 ---
 name: Feature request
 about:
-  'Thanks for contributing. In case this request is not related to the FastStore,
-  we recommend posting it on the VTEX community: https://community.vtex.com/'
-title: ''
+  "Thanks for contributing. In case this request is not related to the FastStore,
+  we recommend posting it on the VTEX community: https://community.vtex.com/"
+title: ""
 labels: enhancement
-assignees: ''
+assignees: ""
 ---
 
 **Describe the feature you'd like**
