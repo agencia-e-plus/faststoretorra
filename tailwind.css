@@ -5,6 +5,12 @@
 
 :root {
   --container-center-width: 1220px;
+  --font-family: "Lato", sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-family);
 }
 
 @layer base {
@@ -91,8 +97,9 @@
   .shadow-store {
     --tw-shadow: 0 0 15px rgb(0 0 0 / 20%);
     --tw-shadow-colored: 0 0 30px var(--tw-shadow-color);
-    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
-      var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    box-shadow:
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow);
   }
 
   @keyframes shimmer {
