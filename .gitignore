@@ -36,5 +36,4 @@ yarn-error.log*
 
 # faststore
 /.faststore
-.vscode/
 lighthouserc.js

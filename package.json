@@ -4,14 +4,16 @@
   "description": "FastStore Base Starter",
   "private": true,
   "scripts": {
+    "clear": "rm -rf node_modules .next .faststore",
+    "setup": "bun run clear && bun install; bun run gens; bun run icons",
     "start:faststore": "faststore dev",
     "start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch",
     "dev": "concurrently 'bun run start:faststore' 'bun run start:tailwind'",
     "build": "faststore build",
     "start": "faststore start",
-    "sync": "faststore cms-sync",
+    "sync": "bun run gens && faststore cms-sync",
+    "gens": "bun scripts/gens.ts",
     "test": "faststore test",
-    "gens": "bun scripts/gens.ts && faststore cms-sync",
     "icons": "bun scripts/generate-icons.ts"
   },
   "dependencies": {
