@@ -439,6 +439,135 @@
               }
             }
           }
+        },
+        "menu": {
+          "type": "object",
+          "title": "Configuração do menu (navbar)",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "title": "Nível 0 / Item",
+                "properties": {
+                  "label": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "title": "Nome/Título",
+                        "description": "Nome do item / Título do submenu"
+                      },
+                      "url": {
+                        "type": "string",
+                        "title": "URL"
+                      },
+                      "highlightType": {
+                        "type": "string",
+                        "title": "Tipo de destaque",
+                        "enum": [
+                          "regular",
+                          "new",
+                          "outlet"
+                        ],
+                        "enumNames": [
+                          "Padrão",
+                          "Novidade",
+                          "Outlet"
+                        ],
+                        "default": "regular",
+                        "widget": {
+                          "ui:widget": "radio"
+                        }
+                      }
+                    }
+                  },
+                  "children": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "title": "Nível 1 / Item",
+                      "properties": {
+                        "label": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "title": "Nome/Título",
+                              "description": "Nome do item / Título do submenu"
+                            },
+                            "url": {
+                              "type": "string",
+                              "title": "URL"
+                            },
+                            "highlightType": {
+                              "type": "string",
+                              "title": "Tipo de destaque",
+                              "enum": [
+                                "regular",
+                                "new",
+                                "outlet"
+                              ],
+                              "enumNames": [
+                                "Padrão",
+                                "Novidade",
+                                "Outlet"
+                              ],
+                              "default": "regular",
+                              "widget": {
+                                "ui:widget": "radio"
+                              }
+                            }
+                          }
+                        },
+                        "children": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "title": "Nível 2 / Item",
+                            "properties": {
+                              "label": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string",
+                                    "title": "Nome/Título",
+                                    "description": "Nome do item / Título do submenu"
+                                  },
+                                  "url": {
+                                    "type": "string",
+                                    "title": "URL"
+                                  },
+                                  "highlightType": {
+                                    "type": "string",
+                                    "title": "Tipo de destaque",
+                                    "enum": [
+                                      "regular",
+                                      "new",
+                                      "outlet"
+                                    ],
+                                    "enumNames": [
+                                      "Padrão",
+                                      "Novidade",
+                                      "Outlet"
+                                    ],
+                                    "default": "regular",
+                                    "widget": {
+                                      "ui:widget": "radio"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }
