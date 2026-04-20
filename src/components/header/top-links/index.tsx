@@ -9,7 +9,7 @@ export interface TopLinkProps {
 	openInNewTab: boolean;
 }
 
-export const TopLinkSchema: Schema<TopLinkProps> = {
+export const TopLinkSchema: SchemaObject<TopLinkProps> = {
 	type: 'object',
 	title: 'Item',
 	required: ['url', 'text', 'icon'],

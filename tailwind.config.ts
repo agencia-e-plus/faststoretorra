@@ -129,6 +129,12 @@ export default {
 			animation: {
 				'auto-slide': 'move-left var(--scroll-time) linear infinite',
 			},
+			zIndex: {
+				base: '0',
+				header: '10',
+				modal: '20',
+				drawer: '20',
+			},
 		},
 	},
 };

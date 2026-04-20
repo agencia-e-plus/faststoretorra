@@ -21,7 +21,7 @@ export const SearchBarForm = ({ formAction, placeholder, name, searchTerm, setSe
 		<form
 			id={formId}
 			action={formAction}
-			className="border-neutral-4 relative z-20 flex h-full max-h-11 min-h-[40px] flex-1 grow items-center overflow-visible rounded-full border bg-[#FAFAFA] lg:min-h-[38px]"
+			className="border-neutral-4 relative flex h-full max-h-11 min-h-[40px] flex-1 grow items-center overflow-visible rounded-full border bg-[#FAFAFA] lg:min-h-[38px]"
 		>
 			<Microphone setSearchTerm={setSearchTerm} />
 

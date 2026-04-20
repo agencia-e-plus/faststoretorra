@@ -1,3 +1,9 @@
+import { session } from '../../../discovery.config';
+
+const { currency, locale } = session;
+const CURRENCY = currency.code;
+const LOCALE = locale;
+
 const formatters = new Map<string, Intl.NumberFormat>();
 
 const formatter = (currency: string, locale: string) => {
@@ -16,6 +22,6 @@ const formatter = (currency: string, locale: string) => {
 	return formatters.get(key) as Intl.NumberFormat;
 };
 
-export const formatPrice = (price: number, currency = 'BRL', locale = 'pt-BR') => {
+export const formatPrice = (price: number, currency = CURRENCY, locale = LOCALE) => {
 	return formatter(currency, locale).format(price);
 };
