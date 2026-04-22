@@ -47,9 +47,10 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 						{/* Mobile - Menu, Logo & buttons */}
 						<div className="grid grid-cols-3 items-center md:hidden">
 							{/* Menu */}
-							<MobileMenu logo={logo} links={links} menuProps={{ ...menu, items: MENU_MOCK }} />
+							<MobileMenu links={links} menuProps={{ ...menu, items: MENU_MOCK }} />
 
 							{/* Logo */}
+							{/* TODO: Remover prop 'logo' */}
 							<Logo {...logo} />
 
 							{/* Buttons */}

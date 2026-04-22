@@ -5,18 +5,17 @@ import { MenuBody } from './body';
 import { MenuButton } from './MenuButton';
 
 export interface MobileMenuProps {
-	logo: LogoProps;
 	menuProps: MenuProps;
 	links: CustomLinkProps[];
 }
 
-export const MobileMenu = ({ logo, menuProps, links }: MobileMenuProps) => {
+export const MobileMenu = ({ menuProps, links }: MobileMenuProps) => {
 	console.log('[MOBILE MENU]', menuProps);
 
 	return (
 		<div>
 			<MenuButton />
-			<MenuBody logo={logo} navItemsProps={menuProps} links={links} />
+			<MenuBody navItemsProps={menuProps} links={links} />
 		</div>
 	);
 };
