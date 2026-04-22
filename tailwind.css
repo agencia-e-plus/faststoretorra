@@ -189,9 +189,9 @@ body {
 	}
 }
 
-.group:disabled .group-data-[active]\:animate-progress {
+/* .group:disabled .group-data-active:animate-progress {
 	animation: progress-frame ease normal;
-}
+} */
 
 @keyframes progress-frame {
 	0% {
