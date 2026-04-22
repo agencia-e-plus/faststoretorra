@@ -10,7 +10,7 @@ interface Props {
 export const TermList = ({ searchTerm, terms, loading }: Props) => {
 	return (
 		<div className="flex h-full min-w-[200px] flex-col">
-			<div className="flex h-full w-full items-center justify-center">
+			<div className="desktop:justify-center flex h-full w-full items-center">
 				{loading ? (
 					<Loader className="text-primary-700" />
 				) : (

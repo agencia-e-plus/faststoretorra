@@ -1,0 +1,155 @@
+import { useEffect, useRef, useState } from 'react';
+import { ItemProps, MenuProps } from '../..';
+import { Drawer } from '../../../../ui/Drawer';
+import { Icon } from '../../../../ui/Icon';
+import { useUI } from '../../../../../hooks/useUI';
+import { MenuButton } from '../MenuButton';
+import { Logo } from '../../../../ui/Logo';
+import { WishlistLink } from '../../../wishlist';
+import { CartButton } from '../../../cart/CartButton';
+import Collapsable from '../../../../ui/Collapsable';
+import { Button } from '../../../../ui/Button';
+
+export const NavItems = ({ items, gaEvent }: MenuProps) => {
+	console.log('[MENU]', items);
+
+	return (
+		<div className="font-lato text-neutral-0 text-sm">
+			{items.map((item, index) => {
+				return <NavItem key={index} {...item} />;
+			})}
+		</div>
+	);
+};
+
+export const NavItem = ({ label, children = [] }: ItemProps) => {
+	const { text, url, highlightType } = label ?? {};
+
+	const { menuVisible } = useUI();
+	const [open, setOpen] = useState(false);
+
+	useEffect(() => {
+		if (!menuVisible) setOpen(false);
+	}, [menuVisible]);
+
+	return (
+		<div>
+			<a
+				href={url}
+				data-highlight-type={highlightType}
+				className="border-neutral-5 data-[highlight-type=outlet]:text-primary-700 flex w-full items-center justify-between border-b py-4 pr-6 pl-5 data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold"
+				onClick={(event) => {
+					event.preventDefault();
+					if (children.length === 0) {
+						globalThis.location.href = url ?? '';
+						return;
+					}
+					setOpen(true);
+					// selectedItem.value = index;
+					// setTimeout(() => {
+					// 	const drawer = document.getElementById('mobile-menu') as HTMLDivElement;
+					// 	if (!drawer) throw new Error('Drawer not found');
+					// 	drawer.scrollTo({ top: 0, behavior: 'smooth' });
+					// });
+				}}
+			>
+				<span className="">{text}</span>
+				{children.length > 0 && <Icon id="ArrowRight" width={8} height={17} className="text-primary-700" />}
+			</a>
+
+			<Drawer asPortal backdrop={false} portalZLevel="z-drawer-l1" open={open} onClose={() => setOpen(false)}>
+				<div className="w-full">
+					<div className="grid grid-cols-3 items-center px-4 py-[18px] md:hidden">
+						{/* Menu */}
+						<Button
+							className="btn btn-circle btn-sm btn-ghost"
+							aria-label="Abrir menu"
+							onClick={() => {
+								setOpen(false);
+							}}
+						>
+							<Icon id={'XMark'} height={23} width={23} strokeWidth={0.01} />
+						</Button>
+
+						{/* Logo */}
+						<Logo />
+
+						{/* Buttons */}
+						<div className="flex items-center justify-end gap-4">
+							<WishlistLink />
+							<CartButton />
+						</div>
+					</div>
+
+					<div className="flex min-h-full w-full flex-col bg-white">
+						<a href={url} className="text-neutral-0 border-neutral-5 w-full border-b bg-white px-5 py-4 text-lg font-bold">
+							{text}
+						</a>
+
+						{/* Primeira seção de itens / Filhos dos filhos sem label */}
+						{children
+							.flatMap((child) => {
+								if (child.label) return [];
+
+								return child.children;
+							})
+							.map((item) => {
+								const { url, text } = item?.label ?? {};
+
+								if (!url || !text) return null;
+
+								return (
+									<a href={url} className="border-neutral-5 w-full border-b bg-white px-5 py-4">
+										{text}
+									</a>
+								);
+							})}
+
+						{/* Segunda seção de itens / Itens com label */}
+						{children
+							.filter((child) => child.label)
+							.map((child) => {
+								const { children = [], label } = child ?? {};
+								const { text, url } = label ?? {};
+
+								return (
+									<Collapsable
+										className="text-neutral-1 font-lato w-full bg-white"
+										titleNode={
+											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5 font-bold">
+												{children.length > 0 ? (
+													<>
+														<span>{text}</span>
+														<Icon
+															id="Arrow"
+															width={17}
+															height={8}
+															className="rotate-0 transition-all duration-400 ease-in-out group-open:rotate-180"
+														/>
+													</>
+												) : (
+													<>
+														<a href={url} className="w-ful">
+															{text}
+														</a>
+													</>
+												)}
+											</div>
+										}
+									>
+										<div className="mt-5 flex flex-col">
+											{children.map((navItem) => (
+												<a href={navItem.label?.url} className="menu-item">
+													{navItem.label?.text}
+												</a>
+											))}
+										</div>
+									</Collapsable>
+								);
+							})}
+					</div>
+				</div>
+			</Drawer>
+		</div>
+	);
+};

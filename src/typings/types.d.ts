@@ -1,6 +1,9 @@
 import { FunctionComponent } from 'react';
 
-// SchemaDrivenComponent
+// Utility Types
+declare global {
+	type ItemType<T> = T extends Array<infer U> ? U : never;
+}
 declare global {
 	interface SchemaDrivenComponent<T> extends FunctionComponent<T> {
 		schema: SchemaObject<T>;

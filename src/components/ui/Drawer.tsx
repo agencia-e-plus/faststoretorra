@@ -8,6 +8,8 @@ export interface DrawerProps extends HTMLAttributes<HTMLDivElement> {
 	backdrop?: boolean;
 	onClose?: () => void;
 	openMode?: 'ltr' | 'rtl';
+	asPortal?: boolean;
+	portalZLevel?: 'z-drawer' | 'z-drawer-l1' | 'z-drawer-l2' | 'z-drawer-l3';
 }
 
 export function Drawer({
@@ -18,6 +20,8 @@ export function Drawer({
 	onClose,
 	children,
 	className,
+	asPortal = true,
+	portalZLevel = 'z-drawer',
 	...props
 }: DrawerProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -36,24 +40,19 @@ export function Drawer({
 		};
 	}, [onClose]);
 
-	// useEffect(() => {
-	// 	if (!inputRef.current || !onClose) return;
-	// 	if (inputRef.current.checked === false) {
-	// 		onClose();
-	// 	}
-	// }, [inputRef, onClose]);
-	return createPortal(
+	const component = (
 		<div
 			data-drawer-open={open ? '' : undefined}
-			className={twMerge('drawer z-drawer', openMode === 'rtl' ? 'drawer-end' : undefined, className)}
+			className={twMerge('drawer', portalZLevel, openMode === 'rtl' ? 'drawer-end' : undefined, className)}
 			{...props}
 		>
 			<input id={uniqueID} type="checkbox" className="drawer-toggle" checked={open} ref={inputRef} />
-			<div className={twMerge('drawer-side')}>
+			<div className="drawer-side bg-white">
 				{backdrop && <label htmlFor={uniqueID} aria-label="close sidebar" className="drawer-overlay"></label>}
 				{children}
 			</div>
-		</div>,
-		document.body,
+		</div>
 	);
+
+	return asPortal ? createPortal(component, document.body) : component;
 }

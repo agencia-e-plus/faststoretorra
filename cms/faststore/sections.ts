@@ -5,7 +5,7 @@
  * @author alanvncs
  */
 
-import Header from '../../src/components/header';
+import { Header } from '../../src/components/header';
 
 type Section = {
 	name: string;

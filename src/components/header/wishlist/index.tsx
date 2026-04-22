@@ -1,12 +1,12 @@
 import { Icon } from '../../ui/Icon';
 
-export const WishlistButton = () => {
+export const WishlistLink = () => {
 	return (
 		<div className="dropdown dropdown-center dropdown-hover group">
 			<a className="flex px-0 font-normal" href="/wishlist">
 				<span className="sr-only">ver produtos favoritos</span>
-				<Icon id="Wishlist" width={18} height={18} className="text-neutral-0 transition-opacity group-hover:hidden" />
-				<Icon id="WishlistFill" width={18} height={18} className="text-primary-700 hidden transition-opacity group-hover:block" />
+				<Icon id="Wishlist" className="text-neutral-0 h-6 w-6 transition-opacity group-hover:hidden" />
+				<Icon id="WishlistFill" className="text-primary-700 hidden h-6 w-6 transition-opacity group-hover:block" />
 			</a>
 			<ul className="dropdown-content bg-primary-700 font-lato top-7 right-1/2 hidden translate-x-1/2 rounded-lg px-[11px] py-1 text-center text-xs text-white shadow-lg group-hover:block">
 				<div

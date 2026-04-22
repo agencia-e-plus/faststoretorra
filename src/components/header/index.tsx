@@ -1,24 +1,24 @@
-import { Logo, Props as LogoProps } from '../ui/Logo';
+import { Logo, LogoProps as LogoProps } from '../ui/Logo';
 import { Section, SectionProps } from '../ui/Section';
 import { AlertCarousel, AlertCarouselProps } from './alert-carousel';
-import { TopLinkProps, TopLinkSchema } from './top-links';
-import { DesktopLinks } from './top-links/desktop';
+import { CustomLinkProps, CustomLinkSchema, DesktopCustomLinks } from './custom-link';
 import { MenuProps, MenuSchema } from './menu';
 import { DesktopMenu } from './menu/desktop';
 import { Searchbar } from './search-bar';
 import { User } from './user';
 import { useScroll } from '../../hooks/useScroll';
-import { WishlistButton } from './wishlist';
+import { WishlistLink } from './wishlist';
+import { Cart } from './cart';
+import { MobileMenu } from './menu/mobile';
 
 import { MENU_MOCK } from './menu/menu.mock'; // TODO: Remover mock
-import { Cart } from './cart';
 
 export interface Props {
 	sectionProps: SectionProps;
 	logo: LogoProps;
 	alertCarousel: AlertCarouselProps;
-	links: TopLinkProps[];
-	menu: MenuProps;
+	links: CustomLinkProps[];
+	menu?: MenuProps;
 }
 
 export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alertCarousel, links, menu }) => {
@@ -27,7 +27,7 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 	return (
 		<Section
 			{...sectionProps}
-			className="border-primary-500 sticky top-0 z-header data-micro-header:border"
+			className="group/header border-primary-500 z-header sticky top-0"
 			data-micro-header={showMicroHeader ? '' : undefined}
 		>
 			<header id="header" className="w-full bg-white">
@@ -37,7 +37,7 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 						{/* Alerts */}
 						<AlertCarousel {...alertCarousel} />
 
-						<DesktopLinks links={links} />
+						<DesktopCustomLinks links={links} />
 					</div>
 				</div>
 
@@ -45,8 +45,18 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 				<div className="flex w-full items-center justify-center px-4 py-4">
 					<div className="container-center h-full">
 						{/* Mobile - Menu, Logo & buttons */}
-						<div className="flex items-center justify-between md:hidden">
+						<div className="grid grid-cols-3 items-center md:hidden">
+							{/* Menu */}
+							<MobileMenu logo={logo} links={links} menuProps={{ ...menu, items: MENU_MOCK }} />
+
+							{/* Logo */}
 							<Logo {...logo} />
+
+							{/* Buttons */}
+							<div className="flex flex-none items-center justify-end gap-4">
+								<WishlistLink />
+								<Cart />
+							</div>
 						</div>
 
 						{/* Desktop - Logo, Search & buttons */}
@@ -59,7 +69,7 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 
 							{/* Buttons */}
 							<div className="flex flex-none items-center justify-end gap-6">
-								<WishlistButton />
+								<WishlistLink />
 								<User />
 								<Cart />
 							</div>
@@ -68,10 +78,13 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 				</div>
 
 				{/* Search - Mobile */}
+				<div className="desktop:hidden w-full max-w-full px-4 py-2 group-data-micro-header/header:hidden">
+					<Searchbar />
+				</div>
 
 				{/* Menu - Desktop */}
 				{/* TODO use prop 'menu' from CMS */}
-				<DesktopMenu items={MENU_MOCK} />
+				<DesktopMenu {...menu} items={MENU_MOCK} />
 			</header>
 		</Section>
 	);
@@ -87,7 +100,7 @@ Header.schema = {
 		links: {
 			type: 'array',
 			title: 'Links do header',
-			items: TopLinkSchema,
+			items: CustomLinkSchema,
 		},
 		menu: MenuSchema,
 	},

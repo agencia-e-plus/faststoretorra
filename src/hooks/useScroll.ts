@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const DEFAULT_SCROLL_THRESHOLD_PX = 120;
 
@@ -9,6 +9,10 @@ const DEFAULT_SCROLL_THRESHOLD_PX = 120;
 export function useScroll(scrollThresholdPx: number = DEFAULT_SCROLL_THRESHOLD_PX) {
 	const [showMicroHeader, setShowMicroHeader] = useState(false);
 	const lastScrollYRef = useRef(0);
+
+	useLayoutEffect(() => {
+		lastScrollYRef.current = window.scrollY;
+	}, [showMicroHeader]);
 
 	useEffect(() => {
 		let rafId = 0;

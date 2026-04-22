@@ -1,15 +1,19 @@
 import { icons, type AvailableIcons } from '../../ui/IconTypes';
+export { DesktopCustomLinks } from './desktop';
+export { MobileCustomLink } from './mobile';
 
-export interface TopLinkProps {
+export interface CustomLinkProps {
 	url: string;
 	icon: AvailableIcons;
 	text: string;
 	width: number;
 	height: number;
 	openInNewTab: boolean;
+	showInDesktop: boolean;
+	highlightInMobile: boolean;
 }
 
-export const TopLinkSchema: SchemaObject<TopLinkProps> = {
+export const CustomLinkSchema: SchemaObject<CustomLinkProps> = {
 	type: 'object',
 	title: 'Item',
 	required: ['url', 'text', 'icon'],
@@ -20,5 +24,11 @@ export const TopLinkSchema: SchemaObject<TopLinkProps> = {
 		width: { type: 'number', title: 'Largura' },
 		height: { type: 'number', title: 'Altura' },
 		openInNewTab: { type: 'boolean', title: 'Abrir em nova aba?' },
+		showInDesktop: { type: 'boolean', title: 'Mostrar no desktop?', default: true },
+		highlightInMobile: {
+			type: 'boolean',
+			title: 'Destacar no mobile?',
+			description: 'Se marcado, o link aparecerá acima do menu (mobile)',
+		},
 	},
 };
