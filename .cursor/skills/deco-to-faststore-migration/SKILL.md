@@ -2,10 +2,11 @@
 name: deco-to-faststore-migration
 description: >-
     Migra a loja Lojas Torra de Deco (deco-sites/lojastorra-2) para este Fast
-    Store: (1) portar componentes Preact → React preservando layout, preferindo
-    SchemaDrivenComponent; (2) extrair conteúdo CMS da pasta .deco e mockar em
-    código até o preenchimento manual do CMS VTEX. Use em migração Deco → Fast
-    Store, portar seções, Preact/React, mocks de CMS ou conteúdo .deco.
+    Store: (1) portar componentes Preact → React preservando layout, com JSON
+    Schema via SchemaObject e export …Schema registrado em sections.ts; (2)
+    extrair conteúdo CMS da pasta .deco e mockar em código até o preenchimento
+    manual do CMS VTEX. Use em migração Deco → Fast Store, portar seções,
+    Preact/React, mocks de CMS ou conteúdo .deco.
 ---
 
 # Migração Deco → Fast Store (Lojas Torra)
@@ -13,6 +14,8 @@ description: >-
 **Origem:** repositório privado `deco-sites/lojastorra-2` — clone apenas via SSH: `git clone git@github.com:deco-sites/lojastorra-2.git`
 
 **Destino:** este monorepo (React / VTEX Fast Store).
+
+**Fluxo de pacotes e scripts:** o repositório assume **[Bun](https://bun.sh)** (`bun install`, `bun run …`). Detalhes, lockfile VTEX (`yarn.lock` via `bunfig.toml`) e tabela de comandos estão no **`README.md`** na raiz.
 
 ---
 
@@ -22,15 +25,14 @@ description: >-
 
 Levar o código do componente da Deco (**Preact**) para este projeto (**React**), de modo que **a aparência e o layout permaneçam os mesmos** (mesma hierarquia DOM, classes, espaçamentos e comportamento visual).
 
-### Modelo preferido: `SchemaDrivenComponent`
+### Modelo preferido: `SchemaObject` + registro em `sections.ts`
 
-Sempre que fizer sentido:
+Sempre que fizer sentido (alinhado ao código atual, ex.: `Header` / `Banner`):
 
-1. Tipar as props do componente.
-2. Expor **`Componente.schema`** (JSON Schema alinhado às props) para o Headless CMS.
-3. Registrar a seção em **`cms/faststore/sections.ts`** e rodar **`bun run gens`** (ver `README.md` na raiz).
-
-Tipagem global: `SchemaDrivenComponent` em `src/typings/types.d.ts`.
+1. Tipar as props do componente (`Props` / interfaces).
+2. Exportar uma constante **`NomeDoBlocoSchema`** tipada como **`SchemaObject<Props>`** (`type: 'object'`, `properties`, `title`, etc.) — tipos utilitários em **`src/typings/types.d.ts`**.
+3. Em **`cms/faststore/sections.ts`**, importar o schema e acrescentar **`{ name: 'NomeNoCMS', schema: NomeDoBlocoSchema }`** ao array exportado (cada entrada precisa de **`name`** e **`schema`**).
+4. Rodar **`bun run gens`** para regerar só `cms/faststore/sections.json`, ou **`bun run sync`** quando também for necessário **`faststore cms-sync`** com a VTEX (ver `README.md`).
 
 ### Props e contrato de dados
 
@@ -52,8 +54,8 @@ Tipagem global: `SchemaDrivenComponent` em `src/typings/types.d.ts`.
 ```
 - [ ] Imports e JSX válidos para React
 - [ ] Layout e estilos equivalentes à Deco (referência visual ou DOM)
-- [ ] Schema + SchemaDrivenComponent quando aplicável
-- [ ] Entrada em cms/faststore/sections.ts + bun run gens
+- [ ] Export …Schema (SchemaObject) alinhado às props + entrada em cms/faststore/sections.ts (name + schema)
+- [ ] bun run gens (local) e bun run sync quando for publicar schemas no CMS VTEX
 ```
 
 ---
@@ -98,7 +100,11 @@ Quando o usuário **preencher o CMS Fast Store** com os mesmos dados:
 
 ## Comandos úteis (este repositório)
 
-- **`bun run gens`** — gera `cms/faststore/sections.json` a partir de `sections.ts` e executa `faststore cms-sync`.
-- **`bun run sync`** — só `cms-sync`, sem regerar o JSON.
+Espelha o **`package.json`**; detalhes e demais scripts em **`README.md`**.
 
-Detalhes: **`README.md`** na raiz.
+- **`bun run gens`** — só **`bun scripts/gens.ts`**: regera **`cms/faststore/sections.json`** a partir de **`cms/faststore/sections.ts`**. **Não** executa `faststore cms-sync`.
+- **`bun run sync`** — **`bun run gens`** e, em seguida, **`faststore cms-sync`** (JSON atualizado + envio/sincronização com o CMS VTEX).
+- **`bun run dev`** — desenvolvimento (Fast Store + Tailwind em watch).
+- **`bun run icons`** — após alterar SVGs em **`icons/`**, regera sprite e tipos.
+
+Para **somente** `faststore cms-sync` sem passar pelo script `sync`, use o CLI instalado pelo projeto (ex.: **`npx faststore cms-sync`** na raiz), conforme o `README.md`.

@@ -1,5 +1,7 @@
 # Referência de migração (preencher)
 
+Após alterar seções em **`cms/faststore/sections.ts`**: **`bun run gens`** atualiza só o `sections.json` local; **`bun run sync`** faz `gens` + **`faststore cms-sync`**. Comandos completos: **`README.md`** na raiz do repositório.
+
 ## Componentes Preact → React
 
 | Componente (Deco / caminho) | Componente (Fast Store) | Paridade de layout OK? |
