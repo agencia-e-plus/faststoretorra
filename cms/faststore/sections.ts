@@ -1,21 +1,21 @@
 /**
  * @fileoverview Sections file for generating the sections.json file
  * @description This file is used to generate the sections.json file
- * @usage Run `bun run gens` (or `npm run gens` etc), which runs `scripts/gens.ts`, to generate `sections.json`. Components must follow the `SchemaDrivenComponent` interface.
+ * @usage Run `bun run gens` (or `npm run gens` etc), which runs `scripts/gens.ts`, to generate `sections.json`. Cada seção exporta um schema (ex.: `HeaderSchema`) tipado como `SchemaObject`.
  * @author alanvncs
  */
 
-import { Header } from '../../src/components/header';
+import { HeaderSchema } from '../../src/components/header';
 
 type Section = {
 	name: string;
-	component: SchemaDrivenComponent<any>;
+	schema: SchemaObject;
 };
 
 const sections: Section[] = [
 	{
 		name: 'Header',
-		component: Header,
+		schema: HeaderSchema,
 	},
 ];
 

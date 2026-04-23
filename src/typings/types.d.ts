@@ -1,14 +1,8 @@
-import { FunctionComponent } from 'react';
-
 // Utility Types
 declare global {
 	type ItemType<T> = T extends Array<infer U> ? U : never;
 }
 declare global {
-	interface SchemaDrivenComponent<T> extends FunctionComponent<T> {
-		schema: SchemaObject<T>;
-	}
-
 	interface BooleanType {
 		type: 'boolean';
 		default?: boolean;
@@ -152,3 +146,6 @@ declare global {
 		webkitSpeechRecognition?: { new (): SpeechRecognition };
 	}
 }
+
+/** Garante que este arquivo seja tratado como módulo, para que `declare global` amplie o escopo global (ex.: `SchemaObject`). Sem isso, um `.d.ts` só com `declare global` não expõe esses tipos aos demais arquivos. */
+export {};

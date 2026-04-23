@@ -1,6 +1,6 @@
-import { Logo, LogoProps as LogoProps } from '../ui/Logo';
-import { Section, SectionProps } from '../ui/Section';
-import { AlertCarousel, AlertCarouselProps } from './alert-carousel';
+import { Logo, LogoProps as LogoProps, LogoSchema } from '../ui/Logo';
+import { Section, SectionProps, SectionSchema } from '../ui/Section';
+import { AlertCarousel, AlertCarouselProps, AlertCarouselSchema } from './alert-carousel';
 import { CustomLinkProps, CustomLinkSchema, DesktopCustomLinks } from './custom-link';
 import { MenuProps, MenuSchema } from './menu';
 import { DesktopMenu } from './menu/desktop';
@@ -21,7 +21,7 @@ export interface Props {
 	menu?: MenuProps;
 }
 
-export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alertCarousel, links, menu }) => {
+export const Header = ({ logo, sectionProps, alertCarousel, links, menu }: Props) => {
 	const { showMicroHeader } = useScroll();
 
 	return (
@@ -91,13 +91,13 @@ export const Header: SchemaDrivenComponent<Props> = ({ logo, sectionProps, alert
 	);
 };
 
-Header.schema = {
+export const HeaderSchema: SchemaObject<Props> = {
 	type: 'object',
 	title: 'Header',
 	properties: {
-		sectionProps: Section.schema,
-		logo: Logo.schema,
-		alertCarousel: AlertCarousel.schema,
+		sectionProps: SectionSchema,
+		logo: LogoSchema,
+		alertCarousel: AlertCarouselSchema,
 		links: {
 			type: 'array',
 			title: 'Links do header',

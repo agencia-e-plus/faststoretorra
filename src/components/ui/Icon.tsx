@@ -17,7 +17,7 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
 	size?: number;
 }
 
-export const Icon: SchemaDrivenComponent<IconProps> = ({ id, strokeWidth = 16, size, width, height, ...otherProps }) => {
+export const Icon = ({ id, strokeWidth = 16, size, width, height, ...otherProps }: IconProps) => {
 	return (
 		<svg {...otherProps} width={width ?? size} height={height ?? size} strokeWidth={strokeWidth}>
 			<use href={`/sprites.svg#${id}`} />
@@ -25,7 +25,7 @@ export const Icon: SchemaDrivenComponent<IconProps> = ({ id, strokeWidth = 16, s
 	);
 };
 
-Icon.schema = {
+export const IconSchema: SchemaObject<IconProps> = {
 	type: 'object',
 	title: 'Ícone',
 	properties: {

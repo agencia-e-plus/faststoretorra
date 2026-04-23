@@ -3,13 +3,13 @@ import type { ImageProps } from 'next/image';
 
 export type Props = ImageProps;
 
-export const Image: SchemaDrivenComponent<Props> = ({ src, alt = 'Imagem - Lojas Torra', width, height, ...props }) => {
+export const Image = ({ src, alt = 'Imagem - Lojas Torra', width, height, ...props }: Props) => {
 	if (!src) throw new Error('Image src is required');
 
 	return <NextImage src={src} alt={alt} width={width} height={height} {...props} />;
 };
 
-Image.schema = {
+export const ImageSchema: SchemaObject<Props> = {
 	type: 'object',
 	title: 'Imagem',
 	required: ['src', 'alt'],

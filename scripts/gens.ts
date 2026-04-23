@@ -2,11 +2,7 @@ import sections from '../cms/faststore/sections';
 
 type SectionEntry = { name: string; schema: Record<string, unknown> };
 
-const out: SectionEntry[] = sections.map(({ name, component }) => {
-	const schema = component.schema;
-	if (!schema) {
-		throw new Error(`gens: a seção "${name}" não define component.schema`);
-	}
+const out: SectionEntry[] = sections.map(({ name, schema }) => {
 	return {
 		name,
 		schema: {

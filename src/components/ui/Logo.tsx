@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Image } from './Image';
+import { Image, ImageSchema } from './Image';
 
 import type { Props as ImageProps } from './Image';
 import { useGlobalConfig } from '../../hooks/useGlobalConfig';
@@ -9,7 +9,7 @@ export interface LogoProps {
 	goToHome?: boolean;
 }
 
-export const Logo: SchemaDrivenComponent<LogoProps> = (logoProps) => {
+export const Logo = (logoProps: LogoProps) => {
 	const { logo: globalLogo } = useGlobalConfig();
 
 	const image = logoProps.image ?? globalLogo.image;
@@ -24,10 +24,10 @@ export const Logo: SchemaDrivenComponent<LogoProps> = (logoProps) => {
 	);
 };
 
-Logo.schema = {
+export const LogoSchema: SchemaObject<LogoProps> = {
 	type: 'object',
 	properties: {
-		image: Image.schema,
+		image: ImageSchema,
 		goToHome: {
 			type: 'boolean',
 			title: 'Ir para home ao clicar',
