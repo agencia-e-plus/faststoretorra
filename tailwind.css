@@ -1,7 +1,139 @@
-@config './tailwind.config.ts';
-
 @import 'tailwindcss';
 @import 'tailwindcss/utilities';
+
+@source './src/**/*.tsx';
+
+@plugin 'daisyui' {
+	themes: false;
+}
+
+@theme {
+	--breakpoint-desktop: 1220px;
+
+	--font-lato: 'Lato', sans-serif;
+	--font-sofia: 'Sofia Pro', sans-serif;
+	--font-inter: 'Inter', sans-serif;
+
+	--color-white: #ffffff;
+	--color-black: #000000;
+
+	--color-success-700: #37bc8c;
+	--color-success-600: #1a9c6d;
+	--color-success-500: #41b932;
+
+	--color-danger-700: #e00000;
+	--color-danger-600: #a70b0b;
+
+	--color-info-700: #04ccf4;
+	--color-info-600: #029fd1;
+	--color-info-500: #0278af;
+	--color-info-400: #01558d;
+	--color-info-300: #003e75;
+	--color-info-200: #1f1f46;
+	--color-info-100: #181945;
+
+	--color-checkout-warning: #ffbd00;
+	--color-warning-700: #926e23;
+	--color-warning-600: #c2922f;
+	--color-warning-500: #f1b63b;
+	--color-warning-400: #f4c562;
+	--color-warning-300: #f7d389;
+
+	--color-primary-700: #ff5101;
+	--color-primary-600: #993101;
+	--color-primary-500: #cc4101;
+	--color-primary-400: #ff7434;
+	--color-primary-300: #ff9767;
+	--color-primary-200: #ffc5b0;
+	--color-primary-100: #ffe9cc;
+
+	--color-secondary-700: #37375b;
+	--color-secondary-600: #565677;
+	--color-secondary-500: #767692;
+	--color-secondary-400: #9595ae;
+	--color-secondary-300: #b5b5c9;
+	--color-secondary-200: #b5b5c9;
+
+	--color-neutral-0: #222222;
+	--color-neutral-1: #565554;
+	--color-a11y-neutral-2: #6b6b6b;
+	--color-neutral-2: #8e8d8d;
+	--color-a11y-neutral-3: #6b6b6b;
+	--color-neutral-3: #c4c4c4;
+	--color-neutral-4: #ebebeb;
+	--color-neutral-5: #f8f8f8;
+
+	--color-tertiary-700: #b1d5d4;
+	--color-tertiary-600: #c1dddd;
+	--color-tertiary-500: #d0e6e5;
+	--color-tertiary-400: #e0eeee;
+	--color-tertiary-300: #ffe9cc;
+	--color-tertiary-200: #ffebdf;
+
+	--color-default: #ffffff;
+	--color-header: #ffffff;
+	--color-badge: #8c3d3d;
+	--color-footer: #003232;
+	--color-interactive: #161616;
+	--color-interactive-inverse: #ffffff;
+	--color-hover: rgb(0 0 0 / 4%);
+	--color-hover-inverse: rgb(0 0 0 / 4%);
+
+	--color-coupon-bg: #f9f9f9;
+
+	--color-success-light: #b7dbda;
+	--color-successs: #37bc9b;
+	--color-success-hover: #31a789;
+	--color-success-dark: #2c9a7f;
+
+	--color-whatsapp: #25d366;
+	--color-whatsapp-hover: #1da851;
+
+	--color-danger-100: #f7d1bf;
+	--color-danger-200: #ffcccc;
+	--color-danger-500: #ff3c3c;
+
+	--color-primary: #ff5101;
+	--color-primary-hover: #e74900;
+
+	--color-grey-50: #f8f8f8;
+	--color-grey-100: #f1f1f1;
+	--color-grey-101: #f2f2f2;
+	--color-grey-102: #767676;
+	--color-grey-103: #bebebe;
+	--color-grey-200: #ebebeb;
+	--color-grey-250: #d7d7d7;
+	--color-grey-300: #b0b0b0;
+	--color-grey-400: #8f8f8f;
+	--color-grey-500: #707173;
+	--color-grey-700: #4c4c4c;
+	--color-grey-800: #333333;
+	--color-grey-900: #232224;
+
+	--color-blue-600: #181945;
+
+	@keyframes move-left {
+		0% {
+			transform: translateX(0);
+		}
+
+		100% {
+			transform: translateX(calc(var(--scroll-size) - 0.75rem));
+		}
+	}
+
+	--animate-auto-slide: move-left var(--scroll-time) linear infinite;
+
+	--grid-template-columns-16: repeat(16, minmax(0, 1fr));
+
+	--z-index-base: 0;
+	--z-index-header: 10;
+	--z-index-modal: 20;
+	--z-index-drawer: 20;
+	--z-index-drawer-l1: 21;
+	--z-index-drawer-l2: 22;
+	--z-index-drawer-l3: 23;
+}
 
 :root {
 	--container-center-width: 1220px;

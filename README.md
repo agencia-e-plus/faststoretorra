@@ -11,15 +11,25 @@ Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com
 ## Pré-requisitos
 
 - **Node.js** (o projeto declara Volta com Node `18.19.0`).
-- Dependências do projeto instaladas na raiz (veja abaixo).
+- **[Bun](https://bun.sh)** no `PATH` para instalar dependências e executar os scripts da raiz (veja abaixo).
 
-### Bun como dependência do projeto
+### Uso de Bun — recomendação forte
 
-O **Bun** está em `devDependencies` (`package.json`). Depois de instalar as dependências do repositório, o binário fica em `node_modules/.bin/bun`. Os scripts que chamam `bun` (por exemplo `gens` e `icons`) **usam essa cópia local** — **não é obrigatório** instalar o Bun globalmente (site [bun.sh](https://bun.sh)) só para rodar esses scripts via `package.json`.
+Embora seja tecnicamente possível instalar dependências com **npm**, **Yarn** ou **pnpm**, **este repositório assume e testa o fluxo com Bun**. Use **Bun** como gerenciador e runtime de scripts na sua máquina.
 
-**Observação:** para executar **`bun install`** ou **`bun run …`** direto no terminal, o CLI do Bun precisa estar disponível no `PATH` (instalação global ou outra forma que exponha o comando). Se você só tiver Node/npm, instale com `npm install` e use **`bun run …`** apontando para o local via `npm run …` (os scripts npm já enxergam `node_modules/.bin`).
+**Por quê:**
 
-Recomendado neste projeto: **[Bun](https://bun.sh)** para instalar dependências e rodar scripts (`bun install`, `bun run dev`, etc.).
+| Motivo                              | Detalhe                                                                                                                                                                                                                                                                                 |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rapidez**                         | Instalação e execução de scripts costumam ser bem mais rápidas que com ecossistema Node + npm clássico.                                                                                                                                                                                 |
+| **Compatibilidade com o projeto**   | O `package.json` chama `bun` explicitamente em vários scripts (`dev`, `setup`, `gens`, `icons`, `prepub`, etc.). O lockfile e o dia a dia da equipe são pensados em cima do Bun.                                                                                                        |
+| **Exigência da VTEX (`yarn.lock`)** | O **`bunfig.toml`** define `[install.lockfile] print = "yarn"`: ao instalar com **`bun install`**, o Bun **gera ou atualiza o `yarn.lock`**, exigência da **VTEX** para o build da loja.                                                                                                |
+| **Scripts auxiliares**              | Fluxos como geração de ícones (`scripts/generate-icons.ts`), CMS (`scripts/gens.ts`) e outros `.ts` na pasta `scripts/` rodam como **`bun …/arquivo.ts`**. Substituir por `tsx`, `ts-node` ou equivalentes **não é suportado** e costuma quebrar ou divergir do comportamento esperado. |
+| **Menos atrito**                    | Um único CLI cobre instalar pacotes e executar TypeScript sem pipeline extra de compilação só para scripts pontuais.                                                                                                                                                                    |
+
+**CLI do Bun no ambiente:** os scripts do `package.json` chamam o executável **`bun`** (por exemplo `bun scripts/gens.ts`). Ele precisa estar **instalado e no `PATH`** — veja [bun.sh](https://bun.sh). O projeto inclui **`@types/bun`** em `devDependencies` para tipagem ao editar os `.ts` em `scripts/`; isso não substitui o binário do Bun.
+
+Se, por política, outro gerenciador for usado só para **`npm install` / `yarn install`**, os pacotes até podem ser resolvidos, mas **qualquer script que invoque `bun` continua exigindo o Bun instalado**. Por isso o fluxo suportado e descrito aqui é **`bun install`** + **`bun run …`**.
 
 ---
 
@@ -29,7 +39,7 @@ Recomendado neste projeto: **[Bun](https://bun.sh)** para instalar dependências
 bun install
 ```
 
-(Equivalente: `npm install` ou `yarn install`, se preferir outro gerenciador.)
+Use **`bun install`** (não apenas um gerenciador “equivalente”) para alinhar lockfile, resolução de dependências e o fluxo descrito neste README.
 
 ---
 

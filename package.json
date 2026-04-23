@@ -5,7 +5,7 @@
 	"private": true,
 	"scripts": {
 		"clear": "rm -rf node_modules .next .faststore",
-		"setup": "bun run clear && bun install; bun run gens; bun run icons",
+		"setup": "bun run clear && bun install && bun prepub",
 		"dev": "concurrently 'bun run start:faststore' 'bun run start:tailwind'",
 		"start:faststore": "faststore dev",
 		"start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch",
@@ -16,7 +16,7 @@
 		"sync": "bun run gens && faststore cms-sync",
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css",
 		"icons": "bun scripts/generate-icons.ts",
-		"prepub": "bun install --yarn && bun run tailwind && bun run icons && bun run gens",
+		"prepub": "bun run tailwind && bun run icons && bun run gens && bun fmt",
 		"fmt": "prettier --write ."
 	},
 	"dependencies": {
