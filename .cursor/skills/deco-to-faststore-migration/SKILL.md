@@ -4,14 +4,17 @@ description: >-
     Migra a loja Lojas Torra de Deco (deco-sites/lojastorra-2) para este Fast
     Store: (1) portar componentes Preact → React preservando layout, com JSON
     Schema via SchemaObject e export …Schema registrado em sections.ts; (2)
-    extrair conteúdo CMS da pasta .deco e mockar em código até o preenchimento
-    manual do CMS VTEX. Use em migração Deco → Fast Store, portar seções,
-    Preact/React, mocks de CMS ou conteúdo .deco.
+    extrair conteúdo CMS da pasta .deco, do dump público /live/release ou
+    mockar em código até o preenchimento manual do CMS VTEX. Use em migração
+    Deco → Fast Store, portar seções, Preact/React, mocks de CMS ou conteúdo
+    .deco / release.
 ---
 
 # Migração Deco → Fast Store (Lojas Torra)
 
 **Origem:** repositório privado `deco-sites/lojastorra-2` — clone apenas via SSH: `git clone git@github.com:deco-sites/lojastorra-2.git`
+
+**Ecossistema Deco (`apps`):** alguns componentes, loaders, matchers ou outros recursos referenciados pela loja podem estar implementados (ou compartilhados) no monorepo público [**deco-cx/apps**](https://github.com/deco-cx/apps), não só dentro de `lojastorra-2`. Quando o `__resolveType`, imports ou documentação apontarem para esse repositório, vale clonar localmente para inspecionar código e extrair o que for necessário à migração, por exemplo: `git clone git@github.com:deco-cx/apps.git` (SSH; HTTPS também funciona para esse repo público).
 
 **Destino:** este monorepo (React / VTEX Fast Store).
 
@@ -66,13 +69,41 @@ Sempre que fizer sentido (alinhado ao código atual, ex.: `Header` / `Banner`):
 
 No repositório Deco, o conteúdo que alimenta seções e componentes fica na pasta **`.deco`** na **raiz** do projeto (arquivos geridos pelo ecossistema Deco — não versionar cópia integral no Fast Store sem necessidade; **ler** do clone do `lojastorra-2` durante a migração).
 
+### Dump público de “release” (site ao vivo)
+
+A loja em produção expõe um **JSON único** com o grafo de blocos da Deco (páginas, seções nomeadas, redirects, loaders, etc.):
+
+- **URL:** `https://www.lojastorra.com.br/live/release`
+- **Acesso:** público, sem autenticação no HTTP.
+- **Tamanho:** da ordem de **vários MB** (ex.: ~8 MB); o download pode levar alguns segundos — usar timeout generoso no cliente (`curl --max-time 120`, etc.).
+- **Formato:** um único objeto JSON na raiz. Cada **chave de primeiro nível** é o nome de um bloco (ex.: `Header - 01`, `pages-%20Bermuda%20Masculina%20Plus%20Size-452752`, `1 - LP Tendências Outono/Inverno`).
+
+**Como interpretar o arquivo (útil para migração de conteúdo):**
+
+| Ideia | Detalhe |
+| ----- | ------- |
+| **`__resolveType`** | Em geral é o **caminho do arquivo** da implementação no repo Deco (ex.: `site/sections/Footer/Footer.tsx`, `site/sections/v2/TorraBanner/BannerMosaic.ts`) — serve para localizar o componente-fonte em `deco-sites/lojastorra-2`. |
+| **Referência por nome** | Muitas entradas são só `{"__resolveType": "Nome do bloco"}` (um único campo). O conteúdo real está na **chave de topo** com esse mesmo nome (ex.: `Header - 01` → props do header). |
+| **Páginas** | Blocos com `__resolveType` `website/pages/Page.tsx` costumam ter `name`, `path`, `sections` (lista de seções da página). |
+| **Redirects** | `website/loaders/redirect.ts` com `redirect: { from, to, type }` (ex.: `permanent`) — útil para espelhar regras no Fast Store / VTEX. |
+| **Imagens e mídia** | URLs frequentemente em `https://assets.decocache.com/lojastorra-2/<uuid>/...` — podem ser reutilizadas como referência de asset ou baixadas e realojadas conforme política do projeto. |
+
+**Extrair um bloco sem abrir o arquivo inteiro no editor:** baixar para arquivo local e usar `jq`/Python, por exemplo:
+
+```bash
+curl -sS -L --max-time 120 -o /tmp/torra-release.json "https://www.lojastorra.com.br/live/release"
+jq '."Header - 01"' /tmp/torra-release.json   # ajustar o nome exato da chave
+```
+
+**Segurança (obrigatório):** o dump de `/live/release` pode incluir **segredos em texto claro** como chaves de topo (ex.: nomes no estilo de API keys / tokens de integração). **Não** commitar o JSON completo neste repositório, **não** colar o arquivo inteiro em issues/PRs/chats e **não** tratar o endpoint como “só conteúdo de marketing”. Para migração, copiar apenas **trechos** necessários (props de seção, textos, URLs públicas) para mocks ou documentação. Se o dump já vazou em algum canal, tratar como incidente de credenciais (rotação).
+
 ### Limitação
 
 **Não existe** fluxo automático confiável para enviar esse conteúdo direto ao **CMS do Fast Store (VTEX)**. O caminho suportado nesta migração é **intermediário em código**.
 
 ### Estratégia: mockar em código
 
-1. **Inspecionar** `.deco` no clone do `lojastorra-2` e identificar blocos que correspondem a cada seção/componente (textos, imagens, listas, flags).
+1. **Inspecionar** `.deco` no clone do `lojastorra-2` e/ou o **`/live/release`** (com os cuidados de segurança acima) e identificar blocos que correspondem a cada seção/componente (textos, imagens, listas, flags). O release ao vivo reflete o que está publicado no site; o `.deco` no git pode diferir em rascunhos.
 2. **Extrair** os valores necessários para as props do componente React (ou para o formato que o schema definir).
 3. **Definir mocks no código**, por exemplo:
     - constante exportada (`DEFAULT_*`, `mockSectionX`) em arquivo dedicado, ex. `*.mock.ts` ao lado do componente; ou
@@ -90,7 +121,7 @@ Quando o usuário **preencher o CMS Fast Store** com os mesmos dados:
 ### Checklist CMS
 
 ```
-- [ ] Conteúdo relevante localizado em .deco no repo Deco
+- [ ] Conteúdo relevante localizado em .deco no repo Deco e/ou em /live/release (sem versionar o JSON completo)
 - [ ] Valores extraídos e espelhados em mocks/defaultProps alinhados ao schema
 - [ ] reference.md atualizado para cópia manual no CMS VTEX
 - [ ] Transição: desligar mock quando o CMS estiver populado
