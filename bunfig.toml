@@ -1,0 +1,2 @@
+[install.lockfile]
+print = "yarn" # Extremamente importante, pois a Vtex precisa do yarn.lock (ou npm-lock.json ou pnpm-lock.yaml) para gerar o build.
