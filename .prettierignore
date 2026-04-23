@@ -5,3 +5,6 @@ node_modules
 public
 public/~partytown
 public/sprites.svg
+yarn.lock
+bunn.lock
+src/styles.generated.css
