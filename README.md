@@ -45,16 +45,21 @@ Use **`bun install`** (não apenas um gerenciador “equivalente”) para alinha
 
 ## Como rodar
 
-Na raiz do repositório:
+Na raiz do repositório (espelha os `scripts` do `package.json`):
 
-| Comando                   | Descrição                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------ |
-| `bun run dev`             | FastStore em desenvolvimento **e** watcher do Tailwind (`concurrently`). Uso diário. |
-| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                          |
-| `bun run start:tailwind`  | Só Tailwind: entrada `tailwind.css`, saída `src/styles.generated.css`.               |
-| `bun run build`           | Build de produção (`faststore build`).                                               |
-| `bun run start`           | Servidor após build (`faststore start`).                                             |
-| `bun run test`            | Testes (`faststore test`).                                                           |
+| Comando                   | Descrição                                                                                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run dev`             | `concurrently`: **`faststore dev`** e **`start:tailwind`** em paralelo (Tailwind em watch). Uso diário.                                         |
+| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                                                                                    |
+| `bun run start:tailwind`  | Só Tailwind em watch: `npx @tailwindcss/cli` de `tailwind.css` → `src/styles.generated.css`.                                                     |
+| `bun run tailwind`        | Gera o CSS **uma vez** (mesmo CLI, **sem** `--watch`). Útil antes de commit ou no `prepub`.                                                    |
+| `bun run build`           | Build de produção (`faststore build`).                                                                                                         |
+| `bun run start`           | Servidor após build (`faststore start`).                                                                                                       |
+| `bun run test`            | Testes (`faststore test`).                                                                                                                     |
+| `bun run setup`           | `clear` → `bun install` → `prepub` (limpa artefatos, reinstala deps e roda preparação).                                                       |
+| `bun run clear`           | Remove `node_modules`, `.next` e `.faststore`.                                                                                                 |
+| `bun run prepub`          | `tailwind` (1×) → `icons` → `gens` → `fmt` (pipeline antes de publicar / alinhar artefatos).                                                   |
+| `bun run fmt`             | `prettier --write .`                                                                                                                           |
 
 Fluxo típico: **`bun run dev`** e abrir a URL que o CLI mostrar no terminal.
 
@@ -83,57 +88,62 @@ Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbo
 | Arquivo                       | Papel                                                 |
 | ----------------------------- | ----------------------------------------------------- |
 | `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                 |
-| `cms/faststore/sections.ts`   | Fonte: lista seções e o componente React de cada uma. |
+| `cms/faststore/sections.ts`   | Fonte: array com **`name`** + **`schema`** (`SchemaObject`) por seção (ex.: `HeaderSchema`). |
 
-Regenerar o JSON e sincronizar o CMS:
+Só regerar **`sections.json`** a partir de `sections.ts` (sem falar com o CMS):
 
 ```bash
 bun run gens
 ```
 
-Isso roda `bun scripts/gens.ts` (lê `component.schema` de cada seção em `sections.ts`, grava `sections.json`) e em seguida `faststore cms-sync`.
+Isso executa **apenas** `bun scripts/gens.ts`: monta o JSON a partir das seções registradas e grava `cms/faststore/sections.json`. **Não** roda `faststore cms-sync`.
 
-Só sincronizar CMS, sem regerar o JSON:
+Regerar o JSON **e** sincronizar com o CMS VTEX:
 
 ```bash
 bun run sync
 ```
 
+Isso é o encadeamento **`bun run gens`** (atualiza `sections.json`) **+** **`faststore cms-sync`**. Ou seja, `sync` **sempre** passa pelo `gens` antes do sync.
+
+Para rodar **somente** `faststore cms-sync` (sem regerar o JSON pelo script deste repo), use o CLI direto na raiz: `npx faststore cms-sync` ou o binário exposto pelo `@faststore/cli` no seu ambiente.
+
 ---
 
 ## Schemas nos componentes (para o CMS ler)
 
-1. **`SchemaDrivenComponent`** (`src/typings/types.d.ts`): o componente expõe **`schema`** além das props.
-2. Anexe **`SeuComponente.schema`** com JSON Schema (`type`, `properties`, `title`, etc.) alinhado às props.
-3. Registre em **`cms/faststore/sections.ts`**: `{ name: "NomeDaSecao", component: SeuComponente }`.
-4. Rode **`bun run gens`**.
+1. Use **`SchemaObject<Props>`** e tipos relacionados em **`src/typings/types.d.ts`** para o JSON Schema ficar alinhado às props em TypeScript.
+2. No módulo da UI (ex.: `Header`, `Banner`), exporte uma constante **`…Schema`** (`type: 'object'`, `properties`, `title`, etc.) — padrão do repositório, não `Componente.schema` em classe.
+3. Em **`cms/faststore/sections.ts`**, importe o schema e acrescente ao array: `{ name: 'NomeNoCMS', schema: HeaderSchema }` (veja o `Header` atual).
+4. Rode **`bun run gens`** para atualizar só o `sections.json` local, ou **`bun run sync`** se também precisar enviar as definições ao CMS VTEX.
 
-O gerador exige `component.schema`; caso contrário falha com erro explícito.
+O **`gens.ts`** serializa cada entrada com **`name`** e **`schema`**; faltando um dos dois ou com `schema` inválido, o fluxo quebra na geração ou no TypeScript.
 
 ### Resumo
 
 | Passo | Ação                                                               |
 | ----- | ------------------------------------------------------------------ |
-| 1     | `SchemaDrivenComponent<Props>` + `Componente.schema`               |
-| 2     | Reutilizar schemas de filhos nas `properties` quando fizer sentido |
-| 3     | Entrada em `cms/faststore/sections.ts`                             |
-| 4     | `bun run gens`                                                     |
+| 1     | Props tipadas + export `…Schema` como `SchemaObject<Props>`       |
+| 2     | Reutilizar schemas de filhos em `properties` quando fizer sentido  |
+| 3     | Entrada em `cms/faststore/sections.ts` (`name` + `schema`)       |
+| 4     | `bun run gens` ou `bun run sync` (se for publicar no CMS)          |
 
 ---
 
 ## Exemplo: Immer + schema derivado do `Banner` (`AlertCarousel`)
 
-Em `src/components/header/alert-carousel/index.tsx`, o schema dos itens reaproveita **`Banner.schema`**, removendo `width` e `height` de `image` (dimensões vêm da config mobile/desktop).
+Em `src/components/header/alert-carousel/index.tsx`, o schema dos itens reaproveita **`BannerSchema`**, removendo `width` e `height` de `image` (dimensões vêm da config mobile/desktop).
 
 ```ts
 import { produce } from 'immer';
+import { BannerSchema } from '../../ui/Banner';
 
-const BannerSchema = produce(Banner.schema, (draft) => {
+const alertCarouselBannerItemSchema = produce(BannerSchema, (draft) => {
 	delete draft.properties.image?.properties?.width;
 	delete draft.properties.image?.properties?.height;
 });
 
-AlertCarousel.schema = {
+export const AlertCarouselSchema: SchemaObject<AlertCarouselProps> = {
 	title: 'Alertas',
 	type: 'object',
 	properties: {
@@ -146,27 +156,30 @@ AlertCarousel.schema = {
 				items: {
 					type: 'array',
 					title: 'Banners',
-					items: BannerSchema,
+					items: alertCarouselBannerItemSchema,
 				},
 			},
 		},
 		desktop: {
-			/* mesma ideia para desktop */
+			/* espelhar mobile (largura, altura, items) — ver `alert-carousel/index.tsx` */
 		},
 	},
 };
 ```
 
-O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manualmente o schema inteiro só para remover duas chaves.
+O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manualmente o schema inteiro só para remover duas chaves. `SchemaObject` e `AlertCarouselProps` vêm dos tipos do projeto (`types.d.ts` e props do componente).
 
 ---
 
 ## Referência rápida
 
-| Objetivo                         | Comando         |
-| -------------------------------- | --------------- |
-| Desenvolvimento (app + Tailwind) | `bun run dev`   |
-| Sprite + tipos de ícones         | `bun run icons` |
-| `sections.json` + CMS sync       | `bun run gens`  |
-| Só CMS sync                      | `bun run sync`  |
-| Build                            | `bun run build` |
+| Objetivo                              | Comando           |
+| ------------------------------------- | ----------------- |
+| Desenvolvimento (app + Tailwind)      | `bun run dev`     |
+| Sprite + tipos de ícones              | `bun run icons`   |
+| Só `sections.json` (sem `cms-sync`)                  | `bun run gens`      |
+| `sections.json` + `faststore cms-sync`               | `bun run sync`      |
+| Tailwind 1× (sem watch)               | `bun run tailwind` |
+| Preparar artefatos (tailwind + ícones + gens + fmt) | `bun run prepub` |
+| Limpar + instalar + prepub            | `bun run setup`   |
+| Build                                 | `bun run build`   |
