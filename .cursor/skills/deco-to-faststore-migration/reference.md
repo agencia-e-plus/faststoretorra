@@ -4,15 +4,15 @@ Após alterar seções em **`cms/faststore/sections.ts`**: **`bun run gens`** at
 
 ## Componentes Preact → React
 
-| Componente (Deco / caminho) | Componente (Fast Store) | Paridade de layout OK? |
-| --------------------------- | ----------------------- | ---------------------- |
-|                             |                         |                        |
+| Componente (Deco / caminho)                                               | Componente (Fast Store)            | Paridade de layout OK?                                                         |
+| ------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| `site/sections/Footer/Footer.tsx` → `$store/components/footer/Footer.tsx` | `src/components/footer/Footer.tsx` | Sim (mobile colapsáveis + desktop em colunas; Konfidency / parceiros mantidos) |
 
 ## Conteúdo `.deco` → mocks → CMS manual
 
-| Seção / bloco | Arquivo ou trecho em `.deco` | Arquivo de mock neste repo | Campos a replicar no CMS VTEX |
-| ------------- | ---------------------------- | -------------------------- | ----------------------------- |
-|               |                              |                            |                               |
+| Seção / bloco                             | Arquivo ou trecho em `.deco`   | Arquivo de mock neste repo                             | Campos a replicar no CMS VTEX                                                                                                                                                                                    |
+| ----------------------------------------- | ------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Footer (`Footer - 01` em `/live/release`) | Bloco público homônimo na Deco | `src/components/footer/footer.mock.ts` (`FOOTER_MOCK`) | `FooterSchema`: incluir **`sectionProps`** (`SectionSchema`); logo via **`useGlobalConfig`**; `paymentMethods[].image` → **`media-gallery`**; `seo`, `card.benefits`, `sac` → **`draftjs-rich-text`**; ver skill |
 
 ## Assets
 

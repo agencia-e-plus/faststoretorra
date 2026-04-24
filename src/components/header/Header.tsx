@@ -18,7 +18,8 @@ export interface HeaderProps {
 	menu: MenuProps;
 }
 
-export const Header = ({ sectionProps, alertCarousel, links, menu }: HeaderProps) => {
+export const Header = (props: HeaderProps) => {
+	const { sectionProps, alertCarousel, links, menu } = props;
 	const { showMicroHeader } = useScroll();
 
 	return (

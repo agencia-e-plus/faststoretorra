@@ -3,7 +3,8 @@ name: deco-to-faststore-migration
 description: >-
     Migra a loja Lojas Torra de Deco (deco-sites/lojastorra-2) para este Fast
     Store: (1) portar componentes Preact → React preservando layout, com JSON
-    Schema via SchemaObject e export …Schema registrado em sections.ts; (2)
+    Schema via SchemaObject, export …Schema em sections.ts, pastas da seção em
+    NomeDoComponente.tsx quando fizer sentido; (2)
     extrair conteúdo CMS da pasta .deco, do dump público /live/release ou
     mockar em código até o preenchimento manual do CMS VTEX. Use em migração
     Deco → Fast Store, portar seções, Preact/React, mocks de CMS ou conteúdo
@@ -32,32 +33,78 @@ Levar o código do componente da Deco (**Preact**) para este projeto (**React**)
 
 Sempre que fizer sentido (alinhado ao código atual, ex.: `Header` / `Banner`):
 
+**`Section`:** seções de página (blocos completos como **Header** e **Footer**) devem envolver a marcação em **`<Section {...sectionProps}>`** (`src/components/ui/Section.tsx`), declarando **`sectionProps: SectionProps`** nas props do componente e **`sectionProps: SectionSchema`** no schema agregado exportado — o mesmo padrão de margens mobile/desktop no CMS.
+
 1. Tipar as props do componente (`Props` / interfaces).
 2. Exportar uma constante **`NomeDoBlocoSchema`** tipada como **`SchemaObject<Props>`** (`type: 'object'`, `properties`, `title`, etc.) — tipos utilitários em **`src/typings/types.d.ts`**.
 3. Em **`cms/faststore/sections.ts`**, importar o schema e acrescentar **`{ name: 'NomeNoCMS', schema: NomeDoBlocoSchema }`** ao array exportado (cada entrada precisa de **`name`** e **`schema`**).
 4. Rodar **`bun run gens`** para regerar só `cms/faststore/sections.json`, ou **`bun run sync`** quando também for necessário **`faststore cms-sync`** com a VTEX (ver `README.md`).
+
+### Organização de arquivos: `NomeDoComponente.tsx`
+
+Para **seções grandes** (referência atual: **`src/components/footer/`**), prefira **um arquivo PascalCase por componente** (`FooterBrandStrip.tsx`, `FooterMobileNav.tsx`, `HtmlContent.tsx`, etc.), cada um exportando o componente homônimo.
+
+- **Subobjetos do CMS** (lista de links, bandeira de pagamento, etc.): no **mesmo arquivo** colocar a **interface** (ou type) e o **`SchemaObject`** correspondente com nome estável (ex.: `FooterLink` + `FooterLinkSchema` em `FooterLink.tsx`; `PaymentMethod` + `PaymentMethodSchema` em `PaymentMethod.tsx`).
+- **Arquivo raiz da seção** (ex.: `Footer.tsx`): monta a UI importando os subcomponentes; define a **interface principal** das props da seção (ex.: `FooterProps`); exporta o **schema agregado** (ex.: `FooterSchema`) referenciando os subschemas importados; **reexporte tipos** só quando outro arquivo do monorepo precisar importá-los pelo caminho curto — mocks podem importar direto de `./Footer` ou do módulo do tipo.
+- **`index.tsx` da pasta da seção** (`src/components/footer/index.tsx`, etc.): exportar apenas o necessário para o restante do app e para o CMS — em geral a **seção pública** (ex.: `Footer`) e o **`…Schema`** registrado em `sections.ts`. **Não** reexportar subcomponentes nem tipos internos da seção só por conveniência; quem precisar importa do arquivo onde estão definidos.
+- **Helpers mínimos** usados só por um subcomponente (ex.: parse de dimensão para ícone) podem ficar **no mesmo arquivo** desse componente; extraia um util compartilhado só quando outro módulo precisar do mesmo código.
+
+Seções menores ou blocos únicos podem permanecer em **um único arquivo**; use esta divisão quando o arquivo único dificultar leitura, review ou reuso.
+
+### CMS Fast Store: `ui:widget` e ausência de `format`
+
+No admin do Fast Store, **`properties` dos schemas JSON** aceitam apenas estes valores em **`widget['ui:widget']`**:
+
+| Valor                   | Uso                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| **`checkboxes`**        | Opções em formulário (adequado a booleanos / flags quando o CMS mapeia assim).                     |
+| **`image-uploader`**    | Upload de imagem a partir da máquina local.                                                        |
+| **`date-time`**         | Data e hora com calendário.                                                                        |
+| **`draftjs-rich-text`** | Texto rico (HTML/formatado) — equivalente natural ao conteúdo `HTMLWidget` / blocos ricos da Deco. |
+| **`media-gallery`**     | Escolher ou enviar imagem/vídeo já na biblioteca de mídia (URLs geridas pelo VTEX).                |
+
+**Não** declarar campo JSON Schema **`format`** (ex.: `format: 'RichText'`, `format: 'color'`): o CMS do Fast Store **não** usa `format`; controle de apresentação do campo é feito só via **`ui:widget`** quando houver widget compatível.
+
+Quando nenhum dos cinco widgets se encaixar (ex.: string simples de URL, número, `enum` de string para escolha única), **omitir `widget`** e deixar o tipo (`string`, `number`, `boolean`, `enum`) definir o controle padrão do admin.
+
+Tipos globais do projeto: **`FastStoreCmsWidget`** e **`StringType` / `BooleanType`** em **`src/typings/types.d.ts`** — manter alinhados a esta lista.
+
+**JSDoc só da Deco** (ex.: `/** @titleBy label */` em cima de interfaces): **não** surtem efeito no admin do Fast Store VTEX. Ao portar, **remover** essas anotações; rótulos e textos de ajuda do CMS vêm dos campos **`title`** e **`description`** dentro do **`SchemaObject`**, não de comentários TypeScript.
 
 ### Props e contrato de dados
 
 - A **interface de props pode ser alterada** (renomear campos, achatar objetos, tipos mais estritos) se isso simplificar o schema ou o uso no Fast Store.
 - **Restrição:** o componente deve **continuar renderizando como na Deco** (paridade visual). Ajustes só de implementação, não de desenho da interface, salvo se o time decidir refino visual explícito.
 
+### Fonte única de verdade: hooks e config já existentes
+
+Antes de criar uma **nova prop** na seção e no **`SchemaObject`**, verificar se o dado **já está disponível** no projeto: hooks globais (ex.: **`useGlobalConfig`** para logo da loja, metas de frete, etc.), contextos do Fast Store, SDK, tema ou dados da sessão.
+
+- **Não duplicar** o mesmo conceito em duas fontes (ex.: logo no CMS do Footer _e_ logo no Header / store global): isso **quebra consistência** e permite divergência entre blocos.
+- Quando o dado existir num hook ou store **reutilizado pela loja**, **consumir** esse hook no componente e **omitir** a prop da interface da seção e do schema agregado — mantendo **uma única fonte de verdade** e alinhamento com o restante do código (ex.: footer usa o mesmo `logo` que o header via `useGlobalConfig`).
+
 ### Adaptações comuns Preact → React
 
-| Tema                    | Orientação                                                                                                                                               |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Imports                 | `preact`, `preact/hooks` → `react` (e `react-dom` quando necessário). Evitar dependências Preact-only.                                                   |
-| JSX                     | Em React, usar `className` (não `class`). Garantir `key` em listas.                                                                                      |
-| Tipos                   | `FunctionComponent` / props explícitas; alinhar ao padrão dos outros componentes em `src/components/`.                                                   |
-| Rotas / loaders (Fresh) | O componente migrado é só UI + props; lógica de rota fica nas páginas/overrides Fast Store, não copiar acoplamento Deno/Fresh para dentro do componente. |
-| Estado e efeitos        | Reescrever com APIs React (`useState`, `useEffect`, etc.) equivalentes aos hooks Preact.                                                                 |
+| Tema                    | Orientação                                                                                                                                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Imports                 | `preact`, `preact/hooks` → `react` (e `react-dom` quando necessário). Evitar dependências Preact-only.                                                                                                                                                       |
+| JSX                     | Em React, usar `className` (não `class`). Garantir `key` em listas.                                                                                                                                                                                          |
+| Tipos                   | `FunctionComponent` / props explícitas; alinhar ao padrão dos outros componentes em `src/components/`.                                                                                                                                                       |
+| Export do componente    | **`export const Nome = (props: NomeProps) => { const { … } = props; … }`** — arrow com primeiro argumento `props` tipado; desestruturar dentro do corpo. **Não** usar `export function Nome` neste repo salvo pedido explícito do usuário para outro padrão. |
+| Rotas / loaders (Fresh) | O componente migrado é só UI + props; lógica de rota fica nas páginas/overrides Fast Store, não copiar acoplamento Deno/Fresh para dentro do componente.                                                                                                     |
+| Estado e efeitos        | Reescrever com APIs React (`useState`, `useEffect`, etc.) equivalentes aos hooks Preact.                                                                                                                                                                     |
 
 ### Checklist do componente
 
 ```
+- [ ] Componentes: `export const Nome = (props: NomeProps) => { … }` (salvo outro padrão pedido explicitamente)
 - [ ] Imports e JSX válidos para React
 - [ ] Layout e estilos equivalentes à Deco (referência visual ou DOM)
-- [ ] Export …Schema (SchemaObject) alinhado às props + entrada em cms/faststore/sections.ts (name + schema)
+- [ ] Seções de página: `<Section {...sectionProps}>` + `SectionSchema` no schema exportado
+- [ ] Export …Schema (`SchemaObject`) alinhado às props: só widgets Fast Store (`checkboxes`, `image-uploader`, `date-time`, `draftjs-rich-text`, `media-gallery`) ou sem `widget`; sem `format`
+- [ ] Entrada em cms/faststore/sections.ts (name + schema)
+- [ ] Seções grandes: pastas com um `NomeDoComponente.tsx` por bloco de UI; tipos + subschemas colocados com o trecho que descrevem; raiz só orquestra + schema agregado
+- [ ] Props/schema sem duplicar dados já cobertos por hooks globais / config (fonte única de verdade)
 - [ ] bun run gens (local) e bun run sync quando for publicar schemas no CMS VTEX
 ```
 
@@ -80,13 +127,13 @@ A loja em produção expõe um **JSON único** com o grafo de blocos da Deco (p�
 
 **Como interpretar o arquivo (útil para migração de conteúdo):**
 
-| Ideia | Detalhe |
-| ----- | ------- |
-| **`__resolveType`** | Em geral é o **caminho do arquivo** da implementação no repo Deco (ex.: `site/sections/Footer/Footer.tsx`, `site/sections/v2/TorraBanner/BannerMosaic.ts`) — serve para localizar o componente-fonte em `deco-sites/lojastorra-2`. |
-| **Referência por nome** | Muitas entradas são só `{"__resolveType": "Nome do bloco"}` (um único campo). O conteúdo real está na **chave de topo** com esse mesmo nome (ex.: `Header - 01` → props do header). |
-| **Páginas** | Blocos com `__resolveType` `website/pages/Page.tsx` costumam ter `name`, `path`, `sections` (lista de seções da página). |
-| **Redirects** | `website/loaders/redirect.ts` com `redirect: { from, to, type }` (ex.: `permanent`) — útil para espelhar regras no Fast Store / VTEX. |
-| **Imagens e mídia** | URLs frequentemente em `https://assets.decocache.com/lojastorra-2/<uuid>/...` — podem ser reutilizadas como referência de asset ou baixadas e realojadas conforme política do projeto. |
+| Ideia                   | Detalhe                                                                                                                                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`__resolveType`**     | Em geral é o **caminho do arquivo** da implementação no repo Deco (ex.: `site/sections/Footer/Footer.tsx`, `site/sections/v2/TorraBanner/BannerMosaic.ts`) — serve para localizar o componente-fonte em `deco-sites/lojastorra-2`. |
+| **Referência por nome** | Muitas entradas são só `{"__resolveType": "Nome do bloco"}` (um único campo). O conteúdo real está na **chave de topo** com esse mesmo nome (ex.: `Header - 01` → props do header).                                                |
+| **Páginas**             | Blocos com `__resolveType` `website/pages/Page.tsx` costumam ter `name`, `path`, `sections` (lista de seções da página).                                                                                                           |
+| **Redirects**           | `website/loaders/redirect.ts` com `redirect: { from, to, type }` (ex.: `permanent`) — útil para espelhar regras no Fast Store / VTEX.                                                                                              |
+| **Imagens e mídia**     | URLs frequentemente em `https://assets.decocache.com/lojastorra-2/<uuid>/...` — podem ser reutilizadas como referência de asset ou baixadas e realojadas conforme política do projeto.                                             |
 
 **Extrair um bloco sem abrir o arquivo inteiro no editor:** baixar para arquivo local e usar `jq`/Python, por exemplo:
 

@@ -17,7 +17,7 @@
 								"marginTop": {
 									"type": "string",
 									"title": "Margem superior",
-									"default": "16px"
+									"default": "0px"
 								},
 								"marginBottom": {
 									"type": "string",
@@ -34,55 +34,13 @@
 								"marginTop": {
 									"type": "string",
 									"title": "Margem superior",
-									"default": "32px"
+									"default": "0px"
 								},
 								"marginBottom": {
 									"type": "string",
 									"title": "Margem inferior",
 									"default": "0px"
 								}
-							}
-						}
-					}
-				},
-				"logo": {
-					"type": "object",
-					"properties": {
-						"image": {
-							"type": "object",
-							"title": "Imagem",
-							"required": ["src", "alt"],
-							"properties": {
-								"src": {
-									"type": "string",
-									"title": "Imagem",
-									"widget": {
-										"ui:widget": "media-gallery"
-									}
-								},
-								"alt": {
-									"type": "string",
-									"title": "Texto alternativo",
-									"description": "Texto alternativo da imagem"
-								},
-								"width": {
-									"type": "number",
-									"title": "Largura (opcional)",
-									"description": "Largura da imagem"
-								},
-								"height": {
-									"type": "number",
-									"title": "Altura (opcional)",
-									"description": "Altura da imagem"
-								}
-							}
-						},
-						"goToHome": {
-							"type": "boolean",
-							"title": "Ir para home ao clicar",
-							"description": "Se marcado, o logo redireciona para a home ao ser clicado",
-							"widget": {
-								"ui:widget": "radio"
 							}
 						}
 					}
@@ -143,7 +101,7 @@
 														"title": "Abrir em nova aba?",
 														"description": "Se marcado, o banner redireciona para a URL em uma nova aba",
 														"widget": {
-															"ui:widget": "radio"
+															"ui:widget": "checkboxes"
 														}
 													}
 												}
@@ -205,7 +163,7 @@
 														"title": "Abrir em nova aba?",
 														"description": "Se marcado, o banner redireciona para a URL em uma nova aba",
 														"widget": {
-															"ui:widget": "radio"
+															"ui:widget": "checkboxes"
 														}
 													}
 												}
@@ -464,10 +422,7 @@
 												"title": "Tipo de destaque",
 												"enum": ["regular", "new", "outlet"],
 												"enumNames": ["Padrão", "Novidade", "Outlet"],
-												"default": "regular",
-												"widget": {
-													"ui:widget": "radio"
-												}
+												"default": "regular"
 											}
 										}
 									},
@@ -494,10 +449,7 @@
 															"title": "Tipo de destaque",
 															"enum": ["regular", "new", "outlet"],
 															"enumNames": ["Padrão", "Novidade", "Outlet"],
-															"default": "regular",
-															"widget": {
-																"ui:widget": "radio"
-															}
+															"default": "regular"
 														}
 													}
 												},
@@ -524,10 +476,7 @@
 																		"title": "Tipo de destaque",
 																		"enum": ["regular", "new", "outlet"],
 																		"enumNames": ["Padrão", "Novidade", "Outlet"],
-																		"default": "regular",
-																		"widget": {
-																			"ui:widget": "radio"
-																		}
+																		"default": "regular"
 																	}
 																}
 															}
@@ -541,6 +490,598 @@
 							}
 						}
 					}
+				}
+			}
+		}
+	},
+	{
+		"name": "Footer",
+		"schema": {
+			"title": "Footer",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"seo": {
+					"type": "string",
+					"title": "Texto SEO (rich text)",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				},
+				"aboutUs": {
+					"type": "array",
+					"title": "Sobre a Torra",
+					"items": {
+						"type": "object",
+						"title": "Link",
+						"required": ["label", "url"],
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto"
+							},
+							"url": {
+								"type": "string",
+								"title": "URL"
+							}
+						}
+					}
+				},
+				"help": {
+					"type": "array",
+					"title": "Ajuda",
+					"items": {
+						"type": "object",
+						"title": "Link",
+						"required": ["label", "url"],
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto"
+							},
+							"url": {
+								"type": "string",
+								"title": "URL"
+							}
+						}
+					}
+				},
+				"card": {
+					"type": "object",
+					"title": "Cartão Torra",
+					"properties": {
+						"links": {
+							"type": "array",
+							"title": "Links",
+							"items": {
+								"type": "object",
+								"title": "Link",
+								"required": ["label", "url"],
+								"properties": {
+									"label": {
+										"type": "string",
+										"title": "Texto"
+									},
+									"url": {
+										"type": "string",
+										"title": "URL"
+									}
+								}
+							}
+						},
+						"benefits": {
+							"type": "string",
+							"title": "Benefícios (rich text)",
+							"widget": {
+								"ui:widget": "draftjs-rich-text"
+							}
+						}
+					}
+				},
+				"specialCollections": {
+					"type": "array",
+					"title": "Coleções especiais",
+					"items": {
+						"type": "object",
+						"title": "Link",
+						"required": ["label", "url"],
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto"
+							},
+							"url": {
+								"type": "string",
+								"title": "URL"
+							}
+						}
+					}
+				},
+				"certificates": {
+					"type": "array",
+					"title": "Certificados",
+					"items": {
+						"type": "object",
+						"title": "Certificado",
+						"properties": {
+							"icon": {
+								"type": "string",
+								"title": "Ícone",
+								"enum": [
+									"Alert",
+									"App",
+									"Arrow",
+									"ArrowDown",
+									"ArrowLeft",
+									"ArrowLeftCircle",
+									"ArrowLeftCircleBg",
+									"ArrowLeftCircleCart",
+									"ArrowLeftCircleDark",
+									"ArrowLeftVar",
+									"ArrowRight",
+									"ArrowRightCircle",
+									"ArrowRightCircleBg",
+									"ArrowRightCircleDark",
+									"ArrowRightDown",
+									"ArrowRightVar",
+									"ArrowsPointingOut",
+									"Bag",
+									"BannerArrowLeft",
+									"Bars3",
+									"Bars3White",
+									"Blog",
+									"BlogWithB",
+									"BreadcrumbArrow",
+									"BuyTogetherChecked",
+									"Calculator",
+									"Card",
+									"Chat",
+									"Check",
+									"Checked",
+									"CheckoutBag",
+									"CheckoutBuyTogetherEqual",
+									"CheckoutBuyTogetherPlus",
+									"CheckoutChevronDown",
+									"CheckoutEdit",
+									"CheckoutGift",
+									"CheckoutHomePin",
+									"CheckoutInputCheck",
+									"CheckoutLock",
+									"CheckoutMapPin",
+									"CheckoutMapPinStar",
+									"CheckoutMinus",
+									"CheckoutMobileMinus",
+									"CheckoutMobilePlus",
+									"CheckoutMoney",
+									"CheckoutPin",
+									"CheckoutPlus",
+									"CheckoutRedudantX",
+									"CheckoutRefresh",
+									"CheckoutShipping",
+									"CheckoutTrash",
+									"CheckoutUnion",
+									"CheckoutWarning",
+									"ChevronDown",
+									"ChevronDownOld",
+									"ChevronLeft",
+									"ChevronRight",
+									"ChevronUp",
+									"Circle",
+									"Clipboard",
+									"Close",
+									"Close-Cookie",
+									"Close-Shipping",
+									"CollapsableArrow",
+									"creditCard",
+									"DebitCard",
+									"Deco",
+									"Delivery",
+									"Diners",
+									"Discord",
+									"Discount",
+									"DiscountRounded",
+									"DiscountTag",
+									"DiscountWithBg",
+									"DownloadApp",
+									"Ellipse",
+									"Elo",
+									"Email",
+									"EPlus",
+									"Facebook",
+									"FaleConosco",
+									"Faq",
+									"Filter",
+									"FilterBars",
+									"FilterList",
+									"FindStore",
+									"FindStoreWhite",
+									"FreeShipping",
+									"Gift",
+									"Heart",
+									"Help",
+									"Home",
+									"Horizontal3Bars",
+									"House",
+									"Hypercard",
+									"Info",
+									"InputError",
+									"InputSuccess",
+									"Instagram",
+									"Iphone",
+									"LayoutHorizontal",
+									"LayoutMosaic",
+									"LayoutSquare",
+									"LetsEncrypt",
+									"Linkedin",
+									"LinkProductAnalysis",
+									"Loading",
+									"Location",
+									"LocationPin",
+									"Logo",
+									"LogoNormalized",
+									"MagnifyingGlass",
+									"MagnifyingGlassOld",
+									"MagnifyingGlassProductAnalysis",
+									"Map",
+									"MapPin",
+									"Mastercard",
+									"Microphone",
+									"Minus",
+									"OrderBy",
+									"PaymentMethodsChevron",
+									"Percent",
+									"Person",
+									"Phone",
+									"PhoneCall",
+									"Pix",
+									"pixCard",
+									"Plus",
+									"ProductCard",
+									"ProductZoom",
+									"QuestionMarkCircle",
+									"Questions",
+									"Replace",
+									"Return",
+									"RoundCheck",
+									"RoundedEmail",
+									"Sac",
+									"Sale",
+									"Security",
+									"ShoppingCart",
+									"SizeArrowLeft",
+									"SizeArrowRight",
+									"SolarSaleLinear",
+									"SpecialCollection",
+									"Spinner",
+									"Store",
+									"TableSearch",
+									"Tiktok",
+									"Timer",
+									"torraCard",
+									"TorraLogo",
+									"TorraLogoBg",
+									"TorraSkewFill",
+									"Trash",
+									"TriangleDown",
+									"Trolley",
+									"Truck",
+									"TruckCheckout",
+									"Twitter",
+									"TwoCards",
+									"User",
+									"Vertical3Bars",
+									"Vertical4Bars",
+									"Visa",
+									"Vtex",
+									"VtexCertified",
+									"WhatsApp",
+									"WhatsAppPrimary",
+									"Wishlist",
+									"WishlistFill",
+									"X",
+									"XMark",
+									"Youtube"
+								]
+							},
+							"width": {
+								"type": "string",
+								"title": "Largura (px)"
+							},
+							"height": {
+								"type": "string",
+								"title": "Altura (px)"
+							}
+						}
+					}
+				},
+				"findShopLink": {
+					"type": "string",
+					"title": "Encontrar uma loja (URL)"
+				},
+				"sac": {
+					"type": "string",
+					"title": "SAC (rich text)",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				},
+				"socialLinks": {
+					"type": "array",
+					"title": "Redes sociais",
+					"items": {
+						"type": "object",
+						"title": "Rede social",
+						"properties": {
+							"text": {
+								"type": "string",
+								"title": "Nome / aria-label"
+							},
+							"icon": {
+								"type": "string",
+								"title": "Ícone",
+								"enum": [
+									"Alert",
+									"App",
+									"Arrow",
+									"ArrowDown",
+									"ArrowLeft",
+									"ArrowLeftCircle",
+									"ArrowLeftCircleBg",
+									"ArrowLeftCircleCart",
+									"ArrowLeftCircleDark",
+									"ArrowLeftVar",
+									"ArrowRight",
+									"ArrowRightCircle",
+									"ArrowRightCircleBg",
+									"ArrowRightCircleDark",
+									"ArrowRightDown",
+									"ArrowRightVar",
+									"ArrowsPointingOut",
+									"Bag",
+									"BannerArrowLeft",
+									"Bars3",
+									"Bars3White",
+									"Blog",
+									"BlogWithB",
+									"BreadcrumbArrow",
+									"BuyTogetherChecked",
+									"Calculator",
+									"Card",
+									"Chat",
+									"Check",
+									"Checked",
+									"CheckoutBag",
+									"CheckoutBuyTogetherEqual",
+									"CheckoutBuyTogetherPlus",
+									"CheckoutChevronDown",
+									"CheckoutEdit",
+									"CheckoutGift",
+									"CheckoutHomePin",
+									"CheckoutInputCheck",
+									"CheckoutLock",
+									"CheckoutMapPin",
+									"CheckoutMapPinStar",
+									"CheckoutMinus",
+									"CheckoutMobileMinus",
+									"CheckoutMobilePlus",
+									"CheckoutMoney",
+									"CheckoutPin",
+									"CheckoutPlus",
+									"CheckoutRedudantX",
+									"CheckoutRefresh",
+									"CheckoutShipping",
+									"CheckoutTrash",
+									"CheckoutUnion",
+									"CheckoutWarning",
+									"ChevronDown",
+									"ChevronDownOld",
+									"ChevronLeft",
+									"ChevronRight",
+									"ChevronUp",
+									"Circle",
+									"Clipboard",
+									"Close",
+									"Close-Cookie",
+									"Close-Shipping",
+									"CollapsableArrow",
+									"creditCard",
+									"DebitCard",
+									"Deco",
+									"Delivery",
+									"Diners",
+									"Discord",
+									"Discount",
+									"DiscountRounded",
+									"DiscountTag",
+									"DiscountWithBg",
+									"DownloadApp",
+									"Ellipse",
+									"Elo",
+									"Email",
+									"EPlus",
+									"Facebook",
+									"FaleConosco",
+									"Faq",
+									"Filter",
+									"FilterBars",
+									"FilterList",
+									"FindStore",
+									"FindStoreWhite",
+									"FreeShipping",
+									"Gift",
+									"Heart",
+									"Help",
+									"Home",
+									"Horizontal3Bars",
+									"House",
+									"Hypercard",
+									"Info",
+									"InputError",
+									"InputSuccess",
+									"Instagram",
+									"Iphone",
+									"LayoutHorizontal",
+									"LayoutMosaic",
+									"LayoutSquare",
+									"LetsEncrypt",
+									"Linkedin",
+									"LinkProductAnalysis",
+									"Loading",
+									"Location",
+									"LocationPin",
+									"Logo",
+									"LogoNormalized",
+									"MagnifyingGlass",
+									"MagnifyingGlassOld",
+									"MagnifyingGlassProductAnalysis",
+									"Map",
+									"MapPin",
+									"Mastercard",
+									"Microphone",
+									"Minus",
+									"OrderBy",
+									"PaymentMethodsChevron",
+									"Percent",
+									"Person",
+									"Phone",
+									"PhoneCall",
+									"Pix",
+									"pixCard",
+									"Plus",
+									"ProductCard",
+									"ProductZoom",
+									"QuestionMarkCircle",
+									"Questions",
+									"Replace",
+									"Return",
+									"RoundCheck",
+									"RoundedEmail",
+									"Sac",
+									"Sale",
+									"Security",
+									"ShoppingCart",
+									"SizeArrowLeft",
+									"SizeArrowRight",
+									"SolarSaleLinear",
+									"SpecialCollection",
+									"Spinner",
+									"Store",
+									"TableSearch",
+									"Tiktok",
+									"Timer",
+									"torraCard",
+									"TorraLogo",
+									"TorraLogoBg",
+									"TorraSkewFill",
+									"Trash",
+									"TriangleDown",
+									"Trolley",
+									"Truck",
+									"TruckCheckout",
+									"Twitter",
+									"TwoCards",
+									"User",
+									"Vertical3Bars",
+									"Vertical4Bars",
+									"Visa",
+									"Vtex",
+									"VtexCertified",
+									"WhatsApp",
+									"WhatsAppPrimary",
+									"Wishlist",
+									"WishlistFill",
+									"X",
+									"XMark",
+									"Youtube"
+								]
+							},
+							"iconWidth": {
+								"type": "number",
+								"title": "Largura do ícone"
+							},
+							"iconHeight": {
+								"type": "number",
+								"title": "Altura do ícone"
+							},
+							"bgColor": {
+								"type": "string",
+								"title": "Cor de fundo (hex, ex.: #206ae5)"
+							},
+							"href": {
+								"type": "string",
+								"title": "URL"
+							},
+							"external": {
+								"type": "boolean",
+								"title": "Abrir em nova aba"
+							}
+						}
+					}
+				},
+				"paymentMethods": {
+					"type": "array",
+					"title": "Formas de pagamento",
+					"items": {
+						"type": "object",
+						"title": "Bandeira",
+						"required": ["image", "alt"],
+						"properties": {
+							"image": {
+								"type": "string",
+								"title": "Imagem",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"alt": {
+								"type": "string",
+								"title": "Texto alternativo"
+							}
+						}
+					}
+				},
+				"copyrightNotice": {
+					"type": "string",
+					"title": "Aviso de copyright (texto simples; vazio = padrão Magazine Torra / CNPJ)"
 				}
 			}
 		}

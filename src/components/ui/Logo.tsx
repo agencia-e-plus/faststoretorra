@@ -9,11 +9,11 @@ export interface LogoProps {
 	goToHome?: boolean;
 }
 
-export const Logo = (logoProps: LogoProps) => {
+export const Logo = (props: LogoProps) => {
 	const { logo: globalLogo } = useGlobalConfig();
 
-	const image = logoProps.image ?? globalLogo.image;
-	const goToHome = logoProps.goToHome ?? globalLogo.goToHome;
+	const image = props.image ?? globalLogo.image;
+	const goToHome = props.goToHome ?? globalLogo.goToHome;
 
 	if (!image) return null;
 

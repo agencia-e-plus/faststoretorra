@@ -6,6 +6,7 @@
  */
 
 import { HeaderSchema } from '../../src/components/header';
+import { FooterSchema } from '../../src/components/footer';
 
 type Section = {
 	name: string;
@@ -16,6 +17,10 @@ const sections: Section[] = [
 	{
 		name: 'Header',
 		schema: HeaderSchema,
+	},
+	{
+		name: 'Footer',
+		schema: FooterSchema,
 	},
 ];
 
