@@ -6,11 +6,11 @@ export interface CustomLinkProps {
 	url: string;
 	icon: AvailableIcons;
 	text: string;
-	width: number;
-	height: number;
-	openInNewTab: boolean;
-	showInDesktop: boolean;
-	highlightInMobile: boolean;
+	width?: number;
+	height?: number;
+	openInNewTab?: boolean;
+	showInDesktop?: boolean;
+	highlightInMobile?: boolean;
 }
 
 export const CustomLinkSchema: SchemaObject<CustomLinkProps> = {
