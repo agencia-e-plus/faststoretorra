@@ -33,7 +33,7 @@ export const LogoSchema: SchemaObject<LogoProps> = {
 			title: 'Ir para home ao clicar',
 			description: 'Se marcado, o logo redireciona para a home ao ser clicado',
 			widget: {
-				'ui:widget': 'radio',
+				'ui:widget': 'checkboxes',
 			},
 		},
 	},

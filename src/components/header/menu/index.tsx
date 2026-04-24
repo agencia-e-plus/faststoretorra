@@ -33,9 +33,6 @@ const LabelSchema: SchemaObject<LabelProps> = {
 			enum: ['regular', 'new', 'outlet'],
 			enumNames: ['Padrão', 'Novidade', 'Outlet'],
 			default: 'regular',
-			widget: {
-				'ui:widget': 'radio',
-			},
 		},
 	},
 };

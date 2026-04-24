@@ -3,13 +3,19 @@ declare global {
 	type ItemType<T> = T extends Array<infer U> ? U : never;
 }
 declare global {
+	/**
+	 * Widgets suportados pelo CMS do Fast Store (VTEX).
+	 * Não usar outros valores em `ui:widget` — o admin só reconhece estes.
+	 */
+	type FastStoreCmsWidget = 'checkboxes' | 'image-uploader' | 'date-time' | 'draftjs-rich-text' | 'media-gallery';
+
 	interface BooleanType {
 		type: 'boolean';
 		default?: boolean;
 		title?: string;
 		description?: string;
 		widget?: {
-			'ui:widget': 'radio';
+			'ui:widget': 'checkboxes';
 		};
 	}
 
@@ -27,11 +33,10 @@ declare global {
 		id?: string;
 		label?: string;
 		description?: string;
-		format?: 'RichText';
 		enum?: string[] | readonly string[];
 		enumNames?: string[];
 		widget?: {
-			'ui:widget': 'media-gallery' | 'radio' | 'image-uploader' | 'color';
+			'ui:widget': FastStoreCmsWidget;
 		};
 	}
 

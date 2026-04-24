@@ -47,19 +47,19 @@ Use **`bun install`** (não apenas um gerenciador “equivalente”) para alinha
 
 Na raiz do repositório (espelha os `scripts` do `package.json`):
 
-| Comando                   | Descrição                                                                                                                                      |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun run dev`             | `concurrently`: **`faststore dev`** e **`start:tailwind`** em paralelo (Tailwind em watch). Uso diário.                                         |
-| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                                                                                    |
-| `bun run start:tailwind`  | Só Tailwind em watch: `npx @tailwindcss/cli` de `tailwind.css` → `src/styles.generated.css`.                                                     |
-| `bun run tailwind`        | Gera o CSS **uma vez** (mesmo CLI, **sem** `--watch`). Útil antes de commit ou no `prepub`.                                                    |
-| `bun run build`           | Build de produção (`faststore build`).                                                                                                         |
-| `bun run start`           | Servidor após build (`faststore start`).                                                                                                       |
-| `bun run test`            | Testes (`faststore test`).                                                                                                                     |
-| `bun run setup`           | `clear` → `bun install` → `prepub` (limpa artefatos, reinstala deps e roda preparação).                                                       |
-| `bun run clear`           | Remove `node_modules`, `.next` e `.faststore`.                                                                                                 |
-| `bun run prepub`          | `tailwind` (1×) → `icons` → `gens` → `fmt` (pipeline antes de publicar / alinhar artefatos).                                                   |
-| `bun run fmt`             | `prettier --write .`                                                                                                                           |
+| Comando                   | Descrição                                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `bun run dev`             | `concurrently`: **`faststore dev`** e **`start:tailwind`** em paralelo (Tailwind em watch). Uso diário. |
+| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                                             |
+| `bun run start:tailwind`  | Só Tailwind em watch: `npx @tailwindcss/cli` de `tailwind.css` → `src/styles.generated.css`.            |
+| `bun run tailwind`        | Gera o CSS **uma vez** (mesmo CLI, **sem** `--watch`). Útil antes de commit ou no `prepub`.             |
+| `bun run build`           | Build de produção (`faststore build`).                                                                  |
+| `bun run start`           | Servidor após build (`faststore start`).                                                                |
+| `bun run test`            | Testes (`faststore test`).                                                                              |
+| `bun run setup`           | `clear` → `bun install` → `prepub` (limpa artefatos, reinstala deps e roda preparação).                 |
+| `bun run clear`           | Remove `node_modules`, `.next` e `.faststore`.                                                          |
+| `bun run prepub`          | `tailwind` (1×) → `icons` → `gens` → `fmt` (pipeline antes de publicar / alinhar artefatos).            |
+| `bun run fmt`             | `prettier --write .`                                                                                    |
 
 Fluxo típico: **`bun run dev`** e abrir a URL que o CLI mostrar no terminal.
 
@@ -85,9 +85,9 @@ Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbo
 
 ## `sections.json` e `cms-sync`
 
-| Arquivo                       | Papel                                                 |
-| ----------------------------- | ----------------------------------------------------- |
-| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                 |
+| Arquivo                       | Papel                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                                                        |
 | `cms/faststore/sections.ts`   | Fonte: array com **`name`** + **`schema`** (`SchemaObject`) por seção (ex.: `HeaderSchema`). |
 
 Só regerar **`sections.json`** a partir de `sections.ts` (sem falar com o CMS):
@@ -121,12 +121,12 @@ O **`gens.ts`** serializa cada entrada com **`name`** e **`schema`**; faltando u
 
 ### Resumo
 
-| Passo | Ação                                                               |
-| ----- | ------------------------------------------------------------------ |
+| Passo | Ação                                                              |
+| ----- | ----------------------------------------------------------------- |
 | 1     | Props tipadas + export `…Schema` como `SchemaObject<Props>`       |
-| 2     | Reutilizar schemas de filhos em `properties` quando fizer sentido  |
-| 3     | Entrada em `cms/faststore/sections.ts` (`name` + `schema`)       |
-| 4     | `bun run gens` ou `bun run sync` (se for publicar no CMS)          |
+| 2     | Reutilizar schemas de filhos em `properties` quando fizer sentido |
+| 3     | Entrada em `cms/faststore/sections.ts` (`name` + `schema`)        |
+| 4     | `bun run gens` ou `bun run sync` (se for publicar no CMS)         |
 
 ---
 
@@ -173,13 +173,13 @@ O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manual
 
 ## Referência rápida
 
-| Objetivo                              | Comando           |
-| ------------------------------------- | ----------------- |
-| Desenvolvimento (app + Tailwind)      | `bun run dev`     |
-| Sprite + tipos de ícones              | `bun run icons`   |
-| Só `sections.json` (sem `cms-sync`)                  | `bun run gens`      |
-| `sections.json` + `faststore cms-sync`               | `bun run sync`      |
-| Tailwind 1× (sem watch)               | `bun run tailwind` |
-| Preparar artefatos (tailwind + ícones + gens + fmt) | `bun run prepub` |
-| Limpar + instalar + prepub            | `bun run setup`   |
-| Build                                 | `bun run build`   |
+| Objetivo                                            | Comando            |
+| --------------------------------------------------- | ------------------ |
+| Desenvolvimento (app + Tailwind)                    | `bun run dev`      |
+| Sprite + tipos de ícones                            | `bun run icons`    |
+| Só `sections.json` (sem `cms-sync`)                 | `bun run gens`     |
+| `sections.json` + `faststore cms-sync`              | `bun run sync`     |
+| Tailwind 1× (sem watch)                             | `bun run tailwind` |
+| Preparar artefatos (tailwind + ícones + gens + fmt) | `bun run prepub`   |
+| Limpar + instalar + prepub                          | `bun run setup`    |
+| Build                                               | `bun run build`    |

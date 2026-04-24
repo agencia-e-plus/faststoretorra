@@ -34,7 +34,7 @@ export const BannerSchema: SchemaObject<BannerProps> = {
 					title: 'Abrir em nova aba?',
 					description: 'Se marcado, o banner redireciona para a URL em uma nova aba',
 					widget: {
-						'ui:widget': 'radio',
+						'ui:widget': 'checkboxes',
 					},
 				},
 			},
