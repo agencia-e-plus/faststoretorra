@@ -73,7 +73,6 @@ declare global {
 
 // Google Analytics
 declare global {
-	/** @titleBy promotion_id */
 	export interface GAEvent {
 		/**
 		 * @title Tipo de evendo
