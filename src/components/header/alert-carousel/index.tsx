@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Banner, BannerProps, BannerSchema } from '../../ui/Banner';
-import { Slider, PrevButton, NextButton, SliderItem } from '../../slider';
-import { SliderJS } from '../../slider/SliderJS';
+import { Slider, PrevButton, NextButton, SliderItem } from '../../ui/slider';
+import { SliderJS } from '../../ui/slider/SliderJS';
 
 import { produce } from 'immer';
 import { Icon } from '../../ui/Icon';
