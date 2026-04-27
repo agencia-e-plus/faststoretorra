@@ -2859,8 +2859,8 @@
   resolved "https://registry.npmjs.org/@types/draft-js/-/draft-js-0.11.20.tgz"
   integrity sha512-bZHtHxXnCu4wlUXlDWrIlJSG2LJ6wcycSWoxcTCcGd0cVOm35p0vh87qpIPzGK2NALMMvJhQXdS330iYB3iGlw==
   dependencies:
-    immutable "~3.7.4"
     "@types/react" "*"
+    immutable "~3.7.4"
 
 "@types/draftjs-to-html@^0.8.4":
   version "0.8.4"

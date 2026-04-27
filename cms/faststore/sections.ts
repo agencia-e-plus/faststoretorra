@@ -16,7 +16,7 @@ type Section = {
 
 const sections: Section[] = [
 	{
-		name: 'GlobalConfig',
+		name: 'Configurações globais',
 		schema: GlobalConfigSchema,
 	},
 	{

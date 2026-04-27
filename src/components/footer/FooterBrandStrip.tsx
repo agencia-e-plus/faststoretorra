@@ -9,11 +9,11 @@ export interface FooterBrandStripProps {
 export const FooterBrandStrip = (props: FooterBrandStripProps) => {
 	const { seo } = props;
 	const { logo } = useGlobalConfig();
-	const image = logo.image;
+	const image = logo?.image;
 
 	return (
 		<div className="bg-neutral-5 flex flex-col items-center gap-6 px-5 pt-[30px] pb-[26px] md:pb-10">
-			{image?.src ? (
+			{image ? (
 				<Image
 					src={image.src}
 					alt={image.alt ?? 'Logo das lojas Torra'}

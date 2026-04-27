@@ -1,8 +1,8 @@
 [
 	{
-		"name": "GlobalConfig",
+		"name": "Configurações globais",
 		"schema": {
-			"title": "GlobalConfig",
+			"title": "Configurações globais",
 			"type": "object",
 			"properties": {
 				"freeShippingTarget": {

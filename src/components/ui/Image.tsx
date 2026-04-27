@@ -4,7 +4,7 @@ import type { ImageProps } from 'next/image';
 export type Props = ImageProps;
 
 export const Image = ({ src, alt = 'Imagem - Lojas Torra', width, height, ...props }: Props) => {
-	if (!src) throw new Error('Image src is required');
+	if (!src) return null;
 
 	return <NextImage src={src} alt={alt} width={width} height={height} {...props} />;
 };

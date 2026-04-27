@@ -12,8 +12,8 @@ export interface LogoProps {
 export const Logo = (props: LogoProps) => {
 	const { logo: globalLogo } = useGlobalConfig();
 
-	const image = props.image ?? globalLogo.image;
-	const goToHome = props.goToHome ?? globalLogo.goToHome;
+	const image = props.image ?? globalLogo?.image;
+	const goToHome = props.goToHome ?? globalLogo?.goToHome;
 
 	if (!image) return null;
 
@@ -26,6 +26,7 @@ export const Logo = (props: LogoProps) => {
 
 export const LogoSchema: SchemaObject<LogoProps> = {
 	type: 'object',
+	title: 'Logo',
 	properties: {
 		image: ImageSchema,
 		goToHome: {
