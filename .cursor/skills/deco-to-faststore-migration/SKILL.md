@@ -75,8 +75,20 @@ Para **seções grandes** (referência: **`src/components/footer/`**), prefira *
 
 - **Subobjetos do CMS** (lista de links, meio de pagamento, etc.): no **mesmo arquivo**, interface (ou type) + **`SchemaObject`** estável (ex.: `FooterLink` + `FooterLinkSchema` em `FooterLink.tsx`).
 - **Arquivo raiz da seção** (ex.: `Footer.tsx`): monta a UI; define **`FooterProps`**; exporta **`FooterSchema`** agregando subschemas; reexporte tipos só se outro módulo precisar do caminho curto.
-- **`index.tsx`** da pasta (`src/components/footer/index.tsx`): exportar o que o app e o CMS precisam — em geral a **seção** (ex.: `Footer`) e o **`…Schema`**. **Não** reexportar subcomponentes só por conveniência.
+- **`index.tsx`** da pasta da seção: ver subseção obrigatória abaixo (**contrato igual ao Header**).
 - **Helpers** usados por um único arquivo podem ficar **nele**; extraia util compartilhado só quando outro módulo precisar.
+
+### `index.tsx` da seção (entrada — contrato fixo)
+
+O arquivo **`src/components/<NomeDaSecao>/index.tsx`** deve seguir **o mesmo comportamento** de **`src/components/header/index.tsx`**. Nada além do descrito a seguir entra neste arquivo.
+
+1. **Importar** de `./NomeDaSecao` (ou `./Header`, etc.): o tipo **`NomeDaSecaoProps`** e o componente de implementação com **alias** (ex.: `Header as HeaderComponent`).
+2. **Importar** a constante de mock de **`./nomeDaSecao.mock`** (ex.: **`HEADER_MOCK`** de **`./header.mock`**).
+3. **Exportar o componente público** da seção (ex.: `export const Header = …`) como **wrapper** que recebe **`props: NomeDaSecaoProps`** e retorna **`<NomeDaSecaoComponente {...MOCK_DA_SECAO} />`**, espalhando **o mock** na implementação (igual ao Header com `HEADER_MOCK`). Manter a assinatura tipada com **`NomeDaSecaoProps`** mesmo quando o mock for a única fonte no render — alinha o contrato ao CMS/preview.
+4. **Reexportar somente** o schema: **`export { NomeDaSecaoSchema } from './NomeDaSecao'`** (ou caminho equivalente ao arquivo que define o schema).
+5. **Proibido** neste `index.tsx`: reexport de tipos (`export type …`), subcomponentes, helpers ou qualquer outro export. Quem precisar de tipos ou peças internas importa direto de **`NomeDaSecao.tsx`** ou dos arquivos da pasta.
+
+Seções antigas que ainda não usam mock + wrapper devem **convergir** a este padrão quando forem tocadas.
 
 Seções menores podem ficar em **um único arquivo**; divida quando melhorar leitura, review ou reuso **dentro** da mesma seção.
 
@@ -135,6 +147,7 @@ Antes de criar **nova prop** na seção, verificar se o dado **já existe** no p
 - [ ] Seção no default export de `src/components/index.tsx` (chave = nome do componente, sem `.tsx`)
 - [ ] Entrada em `cms/faststore/sections.ts` (name + schema): mesmas seções que em `index.tsx`; `name` idêntico à chave em `index.tsx`
 - [ ] Seção grande: pasta com um `.tsx` por trecho de UI; tipos + subschemas junto do trecho; raiz orquestra + schema agregado
+- [ ] `index.tsx` da pasta: só imports + wrapper com mock + reexport do `…Schema` (padrão **`header/index.tsx`**; sem reexport extra)
 - [ ] Props/schema sem duplicar dados já cobertos por hooks globais / config
 - [ ] bun run gens (local) e bun run sync quando for publicar schemas no CMS VTEX
 ```
