@@ -1,6 +1,6 @@
 import { useGlobalConfig } from '../../hooks/useGlobalConfig';
 import { Image } from '../ui/Image';
-import { HtmlRender } from '../ui/HtmlRender';
+import { RichText } from '../ui/RichText';
 
 export interface FooterBrandStripProps {
 	seo: string;
@@ -24,7 +24,7 @@ export const FooterBrandStrip = (props: FooterBrandStripProps) => {
 				/>
 			) : null}
 			<div>
-				<HtmlRender html={seo} className="font-lato text-neutral-1 mb-2 max-w-fit text-center [&_p]:text-sm [&_strong]:text-lg" />
+				<RichText content={seo} className="font-lato text-neutral-1 mb-2 max-w-fit text-center [&_p]:text-sm [&_strong]:text-lg" />
 			</div>
 		</div>
 	);

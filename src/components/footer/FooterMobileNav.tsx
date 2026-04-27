@@ -1,5 +1,5 @@
 import { Icon } from '../ui/Icon';
-import { HtmlRender } from '../ui/HtmlRender';
+import { RichText } from '../ui/RichText';
 import type { CardBlock } from './CardBlock';
 import type { CertificateBadge } from './CertificateBadge';
 import { FooterCertificates } from './FooterCertificates';
@@ -61,7 +61,10 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 							</li>
 						))}
 					</ul>
-					<HtmlRender html={card.benefits} className="font-lato text-neutral-1 [&_h3]:text-neutral-0 [&_p]:mt-3 [&_p]:text-sm" />
+					<RichText
+						content={card.benefits}
+						className="font-lato text-neutral-1 [&_h3]:text-neutral-0 [&_li]:text-sm [&_p]:mt-3 [&_p]:text-sm [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-4"
+					/>
 				</div>
 			</FooterMobileCollapsable>
 
@@ -90,7 +93,10 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 
 			<FooterMobileCollapsable title="SAC" titleIcon={<Icon id="Sac" width={25} height={20} />}>
 				<div className="mt-2 flex flex-col gap-4 text-sm">
-					<HtmlRender html={sac} className="font-lato text-neutral-1 [&_h3]:text-neutral-0 [&_p]:mt-3 [&_p]:text-sm" />
+					<RichText
+						content={sac}
+						className="font-lato text-neutral-1 [&_h3]:text-neutral-0 [&_a]:underline [&_p]:mt-3 [&_p]:text-sm"
+					/>
 				</div>
 			</FooterMobileCollapsable>
 

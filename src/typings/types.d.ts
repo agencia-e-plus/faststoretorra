@@ -45,6 +45,7 @@ declare global {
 		title?: string;
 		description?: string;
 		items: SchemaObject<TypeOfArrayItem<T>>;
+		default?: T;
 	}
 
 	interface ObjectType<T> {
@@ -53,6 +54,7 @@ declare global {
 		description?: string;
 		required?: (keyof T)[];
 		properties: Properties<T>;
+		default?: T;
 	}
 
 	type Properties<T> = { [K in keyof T]: SchemaObject<T[K]> };

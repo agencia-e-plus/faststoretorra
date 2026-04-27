@@ -114,7 +114,5 @@ export function useCart() {
 		};
 	}, [cart]);
 
-	console.log({ state });
-
 	return state;
 }
