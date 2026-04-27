@@ -5,6 +5,7 @@
  * @author alanvncs
  */
 
+import { GlobalConfigSchema } from '../../src/components/global-config';
 import { HeaderSchema } from '../../src/components/header';
 import { FooterSchema } from '../../src/components/footer';
 
@@ -14,6 +15,10 @@ type Section = {
 };
 
 const sections: Section[] = [
+	{
+		name: 'GlobalConfig',
+		schema: GlobalConfigSchema,
+	},
 	{
 		name: 'Header',
 		schema: HeaderSchema,
