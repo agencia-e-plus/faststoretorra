@@ -1,3 +1,4 @@
+import { Benefits } from './benefits';
 import { GlobalConfig } from './global-config';
 import { Footer } from './footer';
 import { Header } from './header';
@@ -7,5 +8,6 @@ import { Header } from './header';
 export default {
 	GlobalConfig,
 	Header,
+	Benefits,
 	Footer,
 };

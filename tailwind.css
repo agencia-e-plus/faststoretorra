@@ -138,11 +138,13 @@
 :root {
 	--container-center-width: 1220px;
 	--font-family: 'Lato', sans-serif;
+	--default-letter-spacing: normal;
 }
 
 html,
 body {
 	font-family: var(--font-family);
+	letter-spacing: var(--default-letter-spacing);
 }
 
 @layer base {

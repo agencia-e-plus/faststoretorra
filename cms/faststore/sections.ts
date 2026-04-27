@@ -5,6 +5,7 @@
  * @author alanvncs
  */
 
+import { BenefitsSchema } from '../../src/components/benefits';
 import { GlobalConfigSchema } from '../../src/components/global-config';
 import { HeaderSchema } from '../../src/components/header';
 import { FooterSchema } from '../../src/components/footer';
@@ -22,6 +23,10 @@ const sections: Section[] = [
 	{
 		name: 'Header',
 		schema: HeaderSchema,
+	},
+	{
+		name: 'Benefits',
+		schema: BenefitsSchema,
 	},
 	{
 		name: 'Footer',

@@ -552,6 +552,145 @@
 		}
 	},
 	{
+		"name": "Benefits",
+		"schema": {
+			"title": "Benefícios",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"interval": 2,
+				"benefits": [
+					{
+						"icon": "FreeShipping",
+						"title": "FRETE GRÁTIS*",
+						"label": ["Acima de R$ 199,99 (Sul e Sudeste)", "Exceto categ. Casa"],
+						"width": "35",
+						"height": "20"
+					},
+					{
+						"icon": "Card",
+						"title": "ATÉ 10X SEM JUROS*",
+						"label": ["Com o Cartão Torra"],
+						"width": "27",
+						"height": "20"
+					},
+					{
+						"icon": "Discount",
+						"title": "COMPRE, RETIRE NA LOJA",
+						"label": ["Rápido, grátis e fácil: compre", "no site e retire na Loja Torra."],
+						"width": "27.8",
+						"height": "29"
+					},
+					{
+						"icon": "DownloadApp",
+						"title": "BAIXE O APP",
+						"label": ["Ganhe 10% OFF", "Válido na 1ª Compra*"],
+						"width": "20",
+						"height": "30",
+						"link": "https://www.lojastorra.com.br/app-torra"
+					}
+				]
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"interval": {
+					"type": "number",
+					"title": "Intervalo do carrossel (segundos)",
+					"default": 5,
+					"description": "Use 0 para desativar o avanço automático."
+				},
+				"benefits": {
+					"type": "array",
+					"title": "Lista de benefícios",
+					"items": {
+						"type": "object",
+						"title": "Benefício",
+						"properties": {
+							"icon": {
+								"type": "string",
+								"title": "Ícone",
+								"enum": ["FreeShipping", "Card", "Discount", "DownloadApp"]
+							},
+							"title": {
+								"type": "string",
+								"title": "Título"
+							},
+							"label": {
+								"type": "array",
+								"title": "Linhas de texto",
+								"items": {
+									"type": "string",
+									"title": "Linha"
+								}
+							},
+							"width": {
+								"type": "string",
+								"title": "Largura do ícone (px ou número como string)"
+							},
+							"height": {
+								"type": "string",
+								"title": "Altura do ícone (px ou número como string)"
+							},
+							"link": {
+								"type": "string",
+								"title": "URL (opcional; transforma o bloco em link)"
+							}
+						},
+						"required": ["icon", "title", "label"]
+					}
+				}
+			}
+		}
+	},
+	{
 		"name": "Footer",
 		"schema": {
 			"title": "Footer",

@@ -129,8 +129,13 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 	};
 
 	const onClickPrev = () => {
-		if (currentIndex === 0) return;
-		if (oneByOne) return goToItem(currentIndex - 1);
+		if (oneByOne) {
+			if (currentIndex <= 0) {
+				if (infinite) return goToItem(items.length - 1);
+				return;
+			}
+			return goToItem(currentIndex - 1);
+		}
 
 		const indices = getElementsInsideContainer();
 		// Wow! items per page is how many elements are being displayed inside the container!!
@@ -143,8 +148,15 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 	};
 
 	const onClickNext = () => {
-		if (currentIndex === items.length - 1) return;
-		if (oneByOne) return goToItem(currentIndex + 1);
+		if (oneByOne) {
+			if (currentIndex >= items.length - 1) {
+				if (infinite) return goToItem(0);
+				return;
+			}
+			return goToItem(currentIndex + 1);
+		}
+
+		if (currentIndex === items.length - 1 && !infinite) return;
 
 		const indices = getElementsInsideContainer();
 		// Wow! items per page is how many elements are being displayed inside the container!!
