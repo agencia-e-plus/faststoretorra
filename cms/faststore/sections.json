@@ -1,6 +1,6 @@
 [
 	{
-		"name": "Configurações globais",
+		"name": "GlobalConfig",
 		"schema": {
 			"title": "Configurações globais",
 			"type": "object",
@@ -12,6 +12,7 @@
 				},
 				"logo": {
 					"type": "object",
+					"title": "Logo",
 					"properties": {
 						"image": {
 							"type": "object",

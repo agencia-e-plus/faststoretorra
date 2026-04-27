@@ -29,7 +29,6 @@ export interface FooterProps {
 	sac: string;
 	socialLinks: SocialLink[];
 	paymentMethods: PaymentMethod[];
-	/** Texto legal abaixo das formas de pagamento (ex.: razão social e CNPJ). */
 	copyrightNotice?: string;
 }
 
