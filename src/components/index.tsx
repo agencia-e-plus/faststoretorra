@@ -1,3 +1,4 @@
+import { BannerSlider } from './banner-slider';
 import { Benefits } from './benefits';
 import { GlobalConfig } from './global-config';
 import { Footer } from './footer';
@@ -8,6 +9,7 @@ import { Header } from './header';
 export default {
 	GlobalConfig,
 	Header,
+	BannerSlider,
 	Benefits,
 	Footer,
 };

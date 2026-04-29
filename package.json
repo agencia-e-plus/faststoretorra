@@ -12,7 +12,7 @@
 		"start": "faststore start",
 		"build": "faststore build",
 		"test": "faststore test",
-		"gens": "bun scripts/gens.ts && bun fmt",
+		"gens": "bun scripts/gens.ts",
 		"sync": "bun run gens && faststore cms-sync",
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css",
 		"icons": "bun scripts/generate-icons.ts",

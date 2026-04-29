@@ -44,7 +44,11 @@ declare global {
 		type: 'array';
 		title?: string;
 		description?: string;
-		items: SchemaObject<TypeOfArrayItem<T>>;
+		items:
+			| SchemaObject<TypeOfArrayItem<T>>
+			| {
+					anyOf: Array<SchemaObject>;
+			  };
 		default?: T;
 	}
 

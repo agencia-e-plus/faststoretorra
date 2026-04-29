@@ -552,6 +552,201 @@
 		}
 	},
 	{
+		"name": "BannerSlider",
+		"schema": {
+			"title": "Carrossel de banners Banner slider (Torra)",
+			"type": "object",
+			"description": "Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"mode": {
+					"type": "string",
+					"title": "Modo de dimensão",
+					"description": "Define width/height declarados das imagens por breakpoint.",
+					"enum": ["1920x550 | 570x650", "1920x350 | 570x650", "1920x350 | 720x750"],
+					"default": "1920x550 | 570x650"
+				},
+				"banners": {
+					"type": "array",
+					"title": "Slides",
+					"items": {
+						"type": "object",
+						"title": "Slide",
+						"required": ["desktop", "mobile", "alt"],
+						"properties": {
+							"desktop": {
+								"type": "string",
+								"title": "Imagem desktop",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"mobile": {
+								"type": "string",
+								"title": "Imagem mobile",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"alt": {
+								"type": "string",
+								"title": "Texto alternativo"
+							},
+							"href": {
+								"type": "string",
+								"title": "URL de destino (opcional)"
+							},
+							"target": {
+								"type": "boolean",
+								"title": "Abrir em nova aba",
+								"default": false
+							},
+							"gaEvent": {
+								"type": "object",
+								"title": "Evento Analytics (opcional)",
+								"properties": {
+									"promotionID": {
+										"type": "string",
+										"title": "promotion-id"
+									},
+									"promotionName": {
+										"type": "string",
+										"title": "promotion-name"
+									},
+									"locationID": {
+										"type": "string",
+										"title": "location-id"
+									},
+									"creativeName": {
+										"type": "string",
+										"title": "creative-name"
+									},
+									"creativeSlot": {
+										"type": "string",
+										"title": "creative-slot"
+									}
+								}
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								},
+								"required": ["matchers"]
+							}
+						}
+					}
+				},
+				"interval": {
+					"type": "number",
+					"title": "Autoplay (segundos)",
+					"description": "0 desliga o avanço automático.",
+					"default": 0
+				},
+				"infinite": {
+					"type": "boolean",
+					"title": "Slider infinito",
+					"default": false
+				},
+				"preload": {
+					"type": "boolean",
+					"title": "Priorizar primeiro slide (LCP)",
+					"default": false
+				}
+			}
+		}
+	},
+	{
 		"name": "Benefits",
 		"schema": {
 			"title": "Benefícios",

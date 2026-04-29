@@ -9,6 +9,7 @@ import { BenefitsSchema } from '../../src/components/benefits';
 import { GlobalConfigSchema } from '../../src/components/global-config';
 import { HeaderSchema } from '../../src/components/header';
 import { FooterSchema } from '../../src/components/footer';
+import { BannerSliderSchema } from '../../src/components/banner-slider';
 
 type Section = {
 	name: string;
@@ -23,6 +24,10 @@ const sections: Section[] = [
 	{
 		name: 'Header',
 		schema: HeaderSchema,
+	},
+	{
+		name: 'BannerSlider',
+		schema: BannerSliderSchema,
 	},
 	{
 		name: 'Benefits',
