@@ -15,7 +15,7 @@ export const useMatching = <T extends Matchable>(array: Array<T>): Array<T> => {
 		};
 
 		const matching = array.filter(({ matcherConfig }) => {
-			if (!matcherConfig) return true;
+			if (!matcherConfig?.matchers) return true;
 			return matcherConfig.matchers.some((matcher) => {
 				if (matcher.matcherType === 'date') {
 					return dateMatcher(matcher, context);
