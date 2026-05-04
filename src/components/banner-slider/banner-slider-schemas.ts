@@ -1,6 +1,7 @@
 import { SectionSchema } from '../ui/Section';
 import { bannerDimensionModes } from './banner-slider-dimension-presets';
 import type { BannerSliderProps } from './BannerSlider';
+import { BANNER_SLIDER_MOCK } from './banner-slider.mock';
 import type { BannerSliderSlide, BannerSliderSlideGaEvent } from './banner-slider.types';
 import { MatcherConfigSchema } from '../../sdk/matcher';
 
@@ -53,6 +54,7 @@ export const BannerSliderSchema: SchemaObject<BannerSliderProps> = {
 	type: 'object',
 	title: 'Banner Slider - Lojas Torra',
 	description: 'Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.',
+	default: BANNER_SLIDER_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		mode: {

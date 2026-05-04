@@ -1,6 +1,6 @@
 import { BannerMosaic as BannerMosaicComponent, BannerMosaicProps } from './BannerMosaic';
 
-/** Preview local: ignora props do CMS e renderiza o mock (mesmo objeto dos `default` do schema). */
+/** Props do CMS / da página; valores iniciais vêm de `default` em `BannerMosaicSchema` (mock). */
 export const BannerMosaic = (props: BannerMosaicProps) => {
 	return <BannerMosaicComponent {...props} />;
 };

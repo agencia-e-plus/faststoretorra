@@ -3,14 +3,13 @@ import { ItemProps, MenuProps } from '../..';
 import { Drawer } from '../../../../ui/Drawer';
 import { Icon } from '../../../../ui/Icon';
 import { useUI } from '../../../../../hooks/useUI';
-import { MenuButton } from '../MenuButton';
 import { Logo } from '../../../../ui/Logo';
 import { WishlistLink } from '../../../wishlist';
 import { CartButton } from '../../../cart/CartButton';
 import Collapsable from '../../../../ui/Collapsable';
 import { Button } from '../../../../ui/Button';
 
-export const NavItems = ({ items, gaEvent }: MenuProps) => {
+export const NavItems = ({ items = [], gaEvent }: MenuProps) => {
 	console.log('[MENU]', items);
 
 	return (

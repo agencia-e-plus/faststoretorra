@@ -8,6 +8,7 @@ import { FooterDesktopNav } from './FooterDesktopNav';
 import { FooterLinkSchema, type FooterLink } from './FooterLink';
 import { FooterMobileNav } from './FooterMobileNav';
 import { FooterPaymentSocialRow } from './FooterPaymentSocialRow';
+import { FOOTER_MOCK } from './footer.mock';
 import { PaymentMethodSchema, type PaymentMethod } from './PaymentMethod';
 import { SocialLinkSchema, type SocialLink } from './SocialLink';
 
@@ -89,6 +90,7 @@ export const Footer = (props: FooterProps) => {
 export const FooterSchema: SchemaObject<FooterProps> = {
 	type: 'object',
 	title: 'Footer - Lojas Torra',
+	default: FOOTER_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		seo: {

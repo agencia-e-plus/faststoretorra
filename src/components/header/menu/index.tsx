@@ -11,7 +11,7 @@ export interface ItemProps {
 
 export interface MenuProps {
 	gaEvent?: GAEvent;
-	items: ItemProps[];
+	items?: ItemProps[];
 }
 
 // Schema
