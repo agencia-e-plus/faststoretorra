@@ -4,7 +4,6 @@ import { Icon } from '../ui/Icon';
 import { Section, SectionProps, SectionSchema } from '../ui/Section';
 import { NextButton, PrevButton, Slider, SliderItem } from '../ui/slider';
 import { SliderJS } from '../ui/slider/SliderJS';
-import { BENEFITS_MOCK } from './benefits.mock';
 
 const benefitIconIds = ['FreeShipping', 'Card', 'Discount', 'DownloadApp'] as const;
 
@@ -140,7 +139,6 @@ export const Benefits = (props: BenefitsProps) => {
 export const BenefitsSchema: SchemaObject<BenefitsProps> = {
 	type: 'object',
 	title: 'Benefits - Lojas Torra',
-	default: BENEFITS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		interval: {

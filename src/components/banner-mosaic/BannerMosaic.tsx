@@ -17,7 +17,6 @@ import {
 	type BannerMosaicTitleOptions,
 } from './BannerMosaicTitle';
 import { bannerMosaicDimensionModes, type BannerMosaicDimensionMode } from './banner-mosaic-dimension-presets';
-import { BANNER_MOSAIC_MOCK } from './banner-mosaic.mock';
 import {
 	buildRuntimeSliderLayout,
 	buildTitleOptions,
@@ -319,7 +318,6 @@ export const BannerMosaicSchema: SchemaObject<BannerMosaicProps> = {
 	type: 'object',
 	title: 'Banner Mosaic - Lojas Torra',
 	description: 'Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.',
-	default: BANNER_MOSAIC_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		sliderOptions: BannerMosaicSliderOptionsSchema,

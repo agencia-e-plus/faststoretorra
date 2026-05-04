@@ -9,7 +9,6 @@ import { User } from './user';
 import { useScroll } from '../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart } from './cart';
-import { HEADER_MOCK } from './header.mock';
 import { MobileMenu } from './menu/mobile';
 
 export interface HeaderProps {
@@ -92,7 +91,6 @@ export const Header = (props: HeaderProps) => {
 export const HeaderSchema: SchemaObject<HeaderProps> = {
 	type: 'object',
 	title: 'Header - Lojas Torra',
-	default: HEADER_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		alertCarousel: AlertCarouselSchema,

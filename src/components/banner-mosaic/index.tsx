@@ -1,6 +1,6 @@
 import { BannerMosaic as BannerMosaicComponent, BannerMosaicProps } from './BannerMosaic';
 
-/** Props do CMS / da página; valores iniciais vêm de `default` em `BannerMosaicSchema` (mock). */
+/** Props do CMS / da página. */
 export const BannerMosaic = (props: BannerMosaicProps) => {
 	return <BannerMosaicComponent {...props} />;
 };
