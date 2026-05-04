@@ -90,7 +90,7 @@ export const Header = (props: HeaderProps) => {
 
 export const HeaderSchema: SchemaObject<HeaderProps> = {
 	type: 'object',
-	title: 'Header',
+	title: 'Header - Lojas Torra',
 	properties: {
 		sectionProps: SectionSchema,
 		alertCarousel: AlertCarouselSchema,

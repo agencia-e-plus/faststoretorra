@@ -139,7 +139,7 @@ export const Benefits = (props: BenefitsProps) => {
 
 export const BenefitsSchema: SchemaObject<BenefitsProps> = {
 	type: 'object',
-	title: 'Benefícios',
+	title: 'Benefits - Lojas Torra',
 	default: BENEFITS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,

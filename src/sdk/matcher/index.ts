@@ -29,5 +29,4 @@ export const MatcherConfigSchema: SchemaObject<MatcherConfig> = {
 			},
 		},
 	},
-	required: ['matchers'],
 };

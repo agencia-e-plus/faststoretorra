@@ -7,6 +7,8 @@ export interface Props {
 	infinite?: boolean;
 	oneByOne?: boolean;
 	goToCallback?: (goTo: (index: number) => void) => void;
+	/** When set, each dot maps to a "page" of this many slides (mosaic). */
+	dotPageStride?: number;
 }
 
 const ATTRIBUTES = {
@@ -48,7 +50,7 @@ const isHTMLElement = (x: Element): x is HTMLElement =>
 	// deno-lint-ignore no-explicit-any
 	typeof (x as any).offsetLeft === 'number';
 
-const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: Props) => {
+const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }: Props) => {
 	const root = document.getElementById(rootId);
 	const slider = root?.querySelector(`[${ATTRIBUTES['data-slider']}]`);
 	const items = root?.querySelectorAll(`[${ATTRIBUTES['data-slider-item']}]`);
@@ -88,6 +90,19 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 		return indices;
 	};
 
+	const pagedDots = Boolean(dotPageStride && dotPageStride > 0);
+
+	const syncPagedDotActive = (slideIndex: number) => {
+		if (!pagedDots || !dots || dots.length === 0) return;
+		const stride = dotPageStride as number;
+		const dotIdx = Math.min(Math.floor(slideIndex / stride), dots.length - 1);
+		for (let d = 0; d < dots.length; d++) {
+			const el = dots.item(d);
+			if (d === dotIdx) el?.setAttribute('data-active', '');
+			else el?.removeAttribute('data-active');
+		}
+	};
+
 	const goToItem = (index: number) => {
 		const item = items.item(index);
 
@@ -102,6 +117,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 		currentIndex = index;
 		items.forEach((element) => element.removeAttribute('data-active'));
 		item.setAttribute('data-active', '');
+
+		if (pagedDots) syncPagedDotActive(index);
 
 		if (oneByOne) {
 			if (currentIndex === 0) {
@@ -169,15 +186,19 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 	};
 
 	const observer = new IntersectionObserver(
-		(elements) =>
+		(elements) => {
 			elements.forEach((item) => {
 				const index = Number(item.target.getAttribute('data-slider-item')) || 0;
-				const dot = dots?.item(index);
 
-				if (item.isIntersecting) {
-					dot?.setAttribute('data-active', '');
-				} else {
-					dot?.removeAttribute('data-active');
+				if (!pagedDots) {
+					const dot = dots?.item(index);
+					if (item.isIntersecting) {
+						dot?.setAttribute('data-active', '');
+					} else {
+						dot?.removeAttribute('data-active');
+					}
+				} else if (item.isIntersecting) {
+					syncPagedDotActive(index);
 				}
 
 				if (!infinite) {
@@ -200,14 +221,21 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 						}
 					}
 				}
-			}),
+			});
+		},
 		{ threshold: THRESHOLD, root: slider },
 	);
 
 	if (!oneByOne) items.forEach((item) => observer.observe(item));
 
+	const dotHandlers: Array<() => void> = [];
 	for (let it = 0; it < (dots?.length ?? 0); it++) {
-		dots?.item(it).addEventListener('click', () => goToItem(it));
+		const handler = () => {
+			const target = pagedDots ? Math.min(it * (dotPageStride as number), items.length - 1) : Math.min(it, items.length - 1);
+			goToItem(target);
+		};
+		dotHandlers.push(handler);
+		dots?.item(it).addEventListener('click', handler);
 	}
 
 	prev?.addEventListener('click', onClickPrev);
@@ -221,7 +249,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 	// Unregister callbacks
 	return () => {
 		for (let it = 0; it < (dots?.length ?? 0); it++) {
-			dots?.item(it).removeEventListener('click', () => goToItem(it));
+			const h = dotHandlers[it];
+			if (h) dots?.item(it).removeEventListener('click', h);
 		}
 
 		prev?.removeEventListener('click', onClickPrev);
@@ -232,10 +261,18 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback }: P
 		clearInterval(timeout);
 	};
 };
-export const SliderJS = ({ rootId, scroll = 'smooth', interval, infinite = false, oneByOne = false, goToCallback }: Props) => {
+export const SliderJS = ({
+	rootId,
+	scroll = 'smooth',
+	interval,
+	infinite = false,
+	oneByOne = false,
+	goToCallback,
+	dotPageStride,
+}: Props) => {
 	useEffect(
-		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback }),
-		[rootId, scroll, interval, infinite, oneByOne, goToCallback],
+		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }),
+		[rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride],
 	);
 
 	return <div className="hidden" data-slider-controller-js />;

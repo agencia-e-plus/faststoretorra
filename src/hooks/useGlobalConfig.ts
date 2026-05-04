@@ -18,7 +18,7 @@ export const useGlobalConfig = create<GlobalConfigStateProps>((set) => ({
 
 export const GlobalConfigSchema: SchemaObject<GlobalConfigProps> = {
 	type: 'object',
-	title: 'Configurações globais',
+	title: 'Global Config - Lojas Torra',
 	properties: {
 		freeShippingTarget: { type: 'number', title: 'Frete grátis', description: 'Valor mínimo para ativar o frete grátis' },
 		logo: LogoSchema,

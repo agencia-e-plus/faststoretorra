@@ -51,7 +51,7 @@ const BannerSliderSlideSchema: SchemaObject<BannerSliderSlide> = {
 
 export const BannerSliderSchema: SchemaObject<BannerSliderProps> = {
 	type: 'object',
-	title: 'Carrossel de banners Banner slider (Torra)',
+	title: 'Banner Slider - Lojas Torra',
 	description: 'Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.',
 	properties: {
 		sectionProps: SectionSchema,

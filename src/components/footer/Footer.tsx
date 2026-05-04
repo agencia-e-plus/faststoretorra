@@ -88,7 +88,7 @@ export const Footer = (props: FooterProps) => {
 
 export const FooterSchema: SchemaObject<FooterProps> = {
 	type: 'object',
-	title: 'Footer',
+	title: 'Footer - Lojas Torra',
 	properties: {
 		sectionProps: SectionSchema,
 		seo: {

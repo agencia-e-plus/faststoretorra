@@ -1,3 +1,4 @@
+import { BannerMosaic } from './banner-mosaic';
 import { BannerSlider } from './banner-slider';
 import { Benefits } from './benefits';
 import { GlobalConfig } from './global-config';
@@ -10,6 +11,7 @@ export default {
 	GlobalConfig,
 	Header,
 	BannerSlider,
+	BannerMosaic,
 	Benefits,
 	Footer,
 };

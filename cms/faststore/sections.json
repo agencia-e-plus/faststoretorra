@@ -2,7 +2,7 @@
 	{
 		"name": "GlobalConfig",
 		"schema": {
-			"title": "Configurações globais",
+			"title": "Global Config - Lojas Torra",
 			"type": "object",
 			"properties": {
 				"freeShippingTarget": {
@@ -59,7 +59,7 @@
 	{
 		"name": "Header",
 		"schema": {
-			"title": "Header",
+			"title": "Header - Lojas Torra",
 			"type": "object",
 			"properties": {
 				"sectionProps": {
@@ -554,7 +554,7 @@
 	{
 		"name": "BannerSlider",
 		"schema": {
-			"title": "Carrossel de banners Banner slider (Torra)",
+			"title": "Banner Slider - Lojas Torra",
 			"type": "object",
 			"description": "Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.",
 			"properties": {
@@ -721,8 +721,7 @@
 											]
 										}
 									}
-								},
-								"required": ["matchers"]
+								}
 							}
 						}
 					}
@@ -747,9 +746,457 @@
 		}
 	},
 	{
+		"name": "BannerMosaic",
+		"schema": {
+			"title": "Banner Mosaic - Lojas Torra",
+			"type": "object",
+			"description": "Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.",
+			"default": {
+				"sectionProps": {},
+				"preload": true,
+				"titleOptions": {
+					"title": "PARA OS PEQUENOS",
+					"mobile": {
+						"center": true,
+						"line": false,
+						"uppercase": false,
+						"size": "Médio"
+					},
+					"desktop": {
+						"center": true,
+						"line": false,
+						"uppercase": false,
+						"size": "Grande"
+					}
+				},
+				"sliderOptions": {
+					"mode": "293x394 | 367x493",
+					"itemsPerDevice": {
+						"mobile": 2,
+						"tablet": 3,
+						"desktop": 4
+					},
+					"arrowControl": {
+						"type": "v3"
+					},
+					"dotsControl": {
+						"type": "v1",
+						"hideControls": {
+							"mobile": false,
+							"desktop": true
+						}
+					},
+					"infinite": true,
+					"brightness": false,
+					"zoom": true,
+					"showAllButton": false,
+					"center": false,
+					"breathing": false,
+					"interval": 0,
+					"banners": [
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/3b4a4a72-b323-4156-9b05-29a64ed828af/WEB---Meninas-Camisetas.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/118b6eb2-60f7-4ee8-98d6-1ee12667095f/WEB---Meninas-Camisetas.jpg",
+							"alt": "Camisetas Menina (do 1 a 16 anos) - A partir de R$13,99",
+							"href": "https://www.lojastorra.com.br/5459?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+							"gaEvent": {
+								"promotionName": "mosaico_pequenos_camisetas_menina",
+								"locationID": "Banner_Carrossel"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/d514fca7-f85c-4aa9-9d00-b2d2d2df55d0/WEB---Meninas-Shorts-e-Leggings.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/b178f47d-0a22-4b86-87fd-267c511829b5/WEB---Meninas-Shorts-e-Leggings.jpg",
+							"alt": "Shorts e Leggings a partir de R$13,99 (do 1 a 16 anos)",
+							"href": "https://www.lojastorra.com.br/5460?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+							"gaEvent": {
+								"promotionName": "mosaico_pequenos_shorts_leggings",
+								"locationID": "Banner_Carrossel"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/cad84978-e509-494f-a8bf-071fb020836d/WEB---Meninas-Calca-Jeans.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/cfa27e3b-ea38-442f-98e8-2ccfacde57a2/WEB---Meninas-Calca-Jeans.jpg",
+							"alt": "Calça Jeans a partir de R$69,99 (do 1 a 16 anos)",
+							"href": "https://www.lojastorra.com.br/5461?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+							"gaEvent": {
+								"promotionName": "mosaico_pequenos_calca_jeans_menina",
+								"locationID": "Banner_Carrossel"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/140c5087-4de4-4be9-926d-bc0d7e1c8580/WEB---Meninos-Camisetas.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/af094207-dcb4-4ecc-ae84-5bfce10c7f54/WEB---Meninos-Camisetas.jpg",
+							"alt": "Camisetas menino",
+							"href": "https://www.lojastorra.com.br/5463?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+							"gaEvent": {
+								"promotionName": "mosaico_pequenos_camisetas_menino",
+								"locationID": "Banner_Carrossel"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/77961fc1-b945-4707-ba5c-bbda9aafafab/WEB---Meninos-Bermudas.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/43929208-afb4-499c-a367-63794d29a3b2/WEB---Meninos-Bermudas.jpg",
+							"alt": "Bermuda menino",
+							"href": "https://www.lojastorra.com.br/5464?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+							"gaEvent": {
+								"promotionName": "mosaico_pequenos_bermudas_menino",
+								"locationID": "Banner_Carrossel"
+							}
+						}
+					]
+				}
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"sliderOptions": {
+					"type": "object",
+					"title": "Slider / mosaico",
+					"properties": {
+						"mode": {
+							"type": "string",
+							"title": "Modo de dimensão",
+							"enum": [
+								"293x394 | 367x493",
+								"250x350 | 182x255",
+								"285x125 | 350x150",
+								"150x205 | 160x215",
+								"400x280 | 400x280",
+								"140x189 | 140x189"
+							]
+						},
+						"banners": {
+							"type": "array",
+							"title": "Banners",
+							"items": {
+								"type": "object",
+								"title": "Banner",
+								"properties": {
+									"desktop": {
+										"type": "string",
+										"title": "Imagem desktop",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									},
+									"mobile": {
+										"type": "string",
+										"title": "Imagem mobile",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									},
+									"alt": {
+										"type": "string",
+										"title": "Texto alternativo"
+									},
+									"href": {
+										"type": "string",
+										"title": "URL de destino (opcional)"
+									},
+									"target": {
+										"type": "boolean",
+										"title": "Abrir em nova aba"
+									},
+									"title": {
+										"type": "string",
+										"title": "Título abaixo da imagem"
+									},
+									"description": {
+										"type": "string",
+										"title": "Descrição abaixo da imagem"
+									},
+									"gaEvent": {
+										"type": "object",
+										"title": "Evento Analytics (opcional)",
+										"properties": {
+											"promotionID": {
+												"type": "string",
+												"title": "promotion-id"
+											},
+											"promotionName": {
+												"type": "string",
+												"title": "promotion-name"
+											},
+											"locationID": {
+												"type": "string",
+												"title": "location-id"
+											},
+											"creativeName": {
+												"type": "string",
+												"title": "creative-name"
+											},
+											"creativeSlot": {
+												"type": "string",
+												"title": "creative-slot"
+											}
+										}
+									},
+									"matcherConfig": {
+										"type": "object",
+										"title": "Configuração de exibição (matcher)",
+										"description": "Defina as condições de visibilidade do elemento",
+										"properties": {
+											"matchers": {
+												"type": "array",
+												"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+												"items": {
+													"anyOf": [
+														{
+															"type": "object",
+															"title": "Período",
+															"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["date"],
+																	"default": "date"
+																},
+																"start": {
+																	"title": "Data de início (opcional)",
+																	"type": "string",
+																	"widget": {
+																		"ui:widget": "date-time"
+																	}
+																},
+																"end": {
+																	"title": "Data de fim (opcional)",
+																	"type": "string",
+																	"widget": {
+																		"ui:widget": "date-time"
+																	}
+																}
+															}
+														},
+														{
+															"type": "object",
+															"title": "Padrão de URL (regex)",
+															"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["url"],
+																	"default": "url"
+																},
+																"urlRegex": {
+																	"title": "Regex da URL",
+																	"type": "string"
+																}
+															}
+														}
+													]
+												}
+											}
+										}
+									}
+								}
+							}
+						},
+						"itemsPerDevice": {
+							"type": "object",
+							"title": "Quantidade por dispositivo",
+							"properties": {
+								"mobile": {
+									"type": "number",
+									"title": "Mobile"
+								},
+								"tablet": {
+									"type": "number",
+									"title": "Tablet"
+								},
+								"desktop": {
+									"type": "number",
+									"title": "Desktop"
+								}
+							}
+						},
+						"arrowControl": {
+							"type": "object",
+							"title": "Setas",
+							"properties": {
+								"type": {
+									"type": "string",
+									"title": "Estilo",
+									"enum": ["v1", "v2", "v3", "v4"]
+								},
+								"hideControls": {
+									"type": "object",
+									"title": "Esconder setas",
+									"properties": {
+										"mobile": {
+											"type": "boolean",
+											"title": "Mobile"
+										},
+										"desktop": {
+											"type": "boolean",
+											"title": "Desktop"
+										}
+									}
+								}
+							}
+						},
+						"dotsControl": {
+							"type": "object",
+							"title": "Indicadores (dots)",
+							"properties": {
+								"type": {
+									"type": "string",
+									"title": "Estilo",
+									"enum": ["v1", "v2"]
+								},
+								"hideControls": {
+									"type": "object",
+									"title": "Esconder dots",
+									"properties": {
+										"mobile": {
+											"type": "boolean",
+											"title": "Mobile"
+										},
+										"desktop": {
+											"type": "boolean",
+											"title": "Desktop"
+										}
+									}
+								}
+							}
+						},
+						"infinite": {
+							"type": "boolean",
+							"title": "Slider infinito"
+						},
+						"brightness": {
+							"type": "boolean",
+							"title": "Brilho reduzido até hover"
+						},
+						"zoom": {
+							"type": "boolean",
+							"title": "Zoom no hover (desktop)"
+						},
+						"showAllButton": {
+							"type": "boolean",
+							"title": "Botão Ver tudo"
+						},
+						"center": {
+							"type": "boolean",
+							"title": "Centralizar quando couber tudo"
+						},
+						"breathing": {
+							"type": "boolean",
+							"title": "Respiro no mobile"
+						},
+						"interval": {
+							"type": "number",
+							"title": "Autoplay (segundos)",
+							"description": "Omitir ou 0 desliga."
+						}
+					}
+				},
+				"titleOptions": {
+					"type": "object",
+					"title": "Título da seção",
+					"properties": {
+						"title": {
+							"type": "string",
+							"title": "Texto"
+						},
+						"mobile": {
+							"type": "object",
+							"title": "Estilo do título",
+							"properties": {
+								"center": {
+									"type": "boolean",
+									"title": "Centralizar"
+								},
+								"line": {
+									"type": "boolean",
+									"title": "Linha nas laterais"
+								},
+								"uppercase": {
+									"type": "boolean",
+									"title": "Maiúsculas"
+								},
+								"size": {
+									"type": "string",
+									"title": "Tamanho",
+									"enum": ["Pequeno", "Médio", "Grande"]
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Estilo do título",
+							"properties": {
+								"center": {
+									"type": "boolean",
+									"title": "Centralizar"
+								},
+								"line": {
+									"type": "boolean",
+									"title": "Linha nas laterais"
+								},
+								"uppercase": {
+									"type": "boolean",
+									"title": "Maiúsculas"
+								},
+								"size": {
+									"type": "string",
+									"title": "Tamanho",
+									"enum": ["Pequeno", "Médio", "Grande"]
+								}
+							}
+						}
+					}
+				},
+				"preload": {
+					"type": "boolean",
+					"title": "Priorizar primeiro banner (LCP)"
+				}
+			}
+		}
+	},
+	{
 		"name": "Benefits",
 		"schema": {
-			"title": "Benefícios",
+			"title": "Benefits - Lojas Torra",
 			"type": "object",
 			"default": {
 				"sectionProps": {
@@ -888,7 +1335,7 @@
 	{
 		"name": "Footer",
 		"schema": {
-			"title": "Footer",
+			"title": "Footer - Lojas Torra",
 			"type": "object",
 			"properties": {
 				"sectionProps": {
