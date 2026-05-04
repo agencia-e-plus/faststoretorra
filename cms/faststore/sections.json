@@ -755,17 +755,18 @@
 				"sectionProps": {},
 				"preload": true,
 				"titleOptions": {
+					"title": "Fique por Dentro",
 					"mobile": {
-						"center": false,
+						"center": true,
 						"line": false,
-						"uppercase": false,
-						"size": "Médio"
+						"uppercase": true,
+						"size": "Grande"
 					},
 					"desktop": {
 						"center": true,
 						"line": false,
-						"uppercase": false,
-						"size": "Médio"
+						"uppercase": true,
+						"size": "Grande"
 					}
 				},
 				"sliderOptions": {
@@ -773,21 +774,13 @@
 					"itemsPerDevice": {
 						"mobile": 1,
 						"tablet": 3,
-						"desktop": 2
+						"desktop": 3
 					},
 					"arrowControl": {
-						"type": "v2",
-						"hideControls": {
-							"desktop": true,
-							"mobile": false
-						}
+						"type": "v4"
 					},
 					"dotsControl": {
-						"type": "v1",
-						"hideControls": {
-							"mobile": false,
-							"desktop": true
-						}
+						"type": "v1"
 					},
 					"infinite": true,
 					"brightness": false,
@@ -795,21 +788,39 @@
 					"breathing": false,
 					"banners": [
 						{
-							"desktop": "https://decoims.com/lojastorra-2/49e2ece9-6541-4859-9214-4e3fdc7aebe6/quintess-home-middle-1.jpg",
-							"mobile": "https://decoims.com/lojastorra-2/fdfa1607-2ea1-4099-9db6-df68ea7a449c/quintess-home-middle-1.jpg",
-							"alt": "Quintess a partir de R$49,99",
-							"href": "/quintess",
+							"desktop": "https://assets.decocache.com/lojastorra-2/43fa1829-80fb-4d6c-9188-b6925f70b661/tendencias.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/1665e6a4-95ed-411b-98b9-3a48deea6429/tendencias.jpg",
+							"alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
+							"href": "/tendencias-de-moda",
 							"gaEvent": {
-								"promotionName": "quintess_home_middle1"
+								"promotionName": "tendencias-de-moda_fiquepordentro_home"
 							}
 						},
 						{
-							"desktop": "https://decoims.com/lojastorra-2/6e33e053-f0f6-476c-a2f9-dd355e88ac11/Marguerite-home-middle-2.jpg",
-							"mobile": "https://decoims.com/lojastorra-2/2154a95f-6675-42f4-be07-8ea3b7b3e742/Marguerite-home-middle-2.jpg",
-							"alt": "Marguerite a partir de R$39,99",
-							"href": "/marguerite",
+							"desktop": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
+							"mobile": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
+							"alt": "Baixe o APP Torra",
+							"href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
 							"gaEvent": {
-								"promotionName": "marguerite_middle_home2"
+								"promotionName": "baixe-o-app_fiquepordentro_home"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
+							"alt": "BLOG TORRA",
+							"href": "https://blog.lojastorra.com.br/",
+							"gaEvent": {
+								"promotionName": "blog_fiquepordentro_home"
+							}
+						},
+						{
+							"desktop": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
+							"mobile": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
+							"alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
+							"href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+							"gaEvent": {
+								"promotionName": "fretegratis_fiquepordentro_home"
 							}
 						}
 					]
