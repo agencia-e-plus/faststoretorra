@@ -11,8 +11,6 @@ export const useSuggestions = (searchTerm: string) => {
 	const { suggestions } = search ?? {};
 	const { products = [], terms = [] } = suggestions ?? {};
 
-	console.log(search);
-
 	return { error, products, terms, loading: !data && !error };
 };
 

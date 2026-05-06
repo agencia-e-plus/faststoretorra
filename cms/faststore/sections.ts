@@ -11,6 +11,7 @@ import { HeaderSchema } from '../../src/components/header';
 import { FooterSchema } from '../../src/components/footer';
 import { BannerMosaicSchema } from '../../src/components/banner-mosaic';
 import { BannerSliderSchema } from '../../src/components/banner-slider';
+import { ProductShelfSchema } from '../../src/components/product-shelf';
 
 type Section = {
 	name: string;
@@ -37,6 +38,10 @@ const sections: Section[] = [
 	{
 		name: 'Benefits',
 		schema: BenefitsSchema,
+	},
+	{
+		name: 'ProductShelfCustom',
+		schema: ProductShelfSchema,
 	},
 	{
 		name: 'Footer',

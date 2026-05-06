@@ -52,14 +52,15 @@ declare global {
 		default?: T;
 	}
 
-	interface ObjectType<T> {
-		type: 'object';
+	type ObjectType<T> = {
+		type?: 'object';
 		title?: string;
 		description?: string;
 		required?: (keyof T)[];
-		properties: Properties<T>;
+		properties?: Properties<T>;
 		default?: T;
-	}
+		anyOf?: Array<SchemaObject>;
+	};
 
 	type Properties<T> = { [K in keyof T]: SchemaObject<T[K]> };
 

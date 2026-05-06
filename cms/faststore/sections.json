@@ -1193,6 +1193,159 @@
 		}
 	},
 	{
+		"name": "ProductShelfCustom",
+		"schema": {
+			"title": "Product Shelf - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"searchProps": {
+					"anyOf": [
+						{
+							"type": "object",
+							"title": "ID de coleção",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["cluster"],
+									"default": "cluster"
+								},
+								"clusterId": {
+									"type": "number",
+									"title": "Cluster ID"
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 10
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "IDs de SKUs",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["skus"],
+									"default": "skus"
+								},
+								"skus": {
+									"type": "array",
+									"items": {
+										"type": "number"
+									}
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "IDs de produtos",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["products"],
+									"default": "products"
+								},
+								"products": {
+									"type": "array",
+									"title": "Lista de IDs de produtos",
+									"items": {
+										"type": "number"
+									}
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "Busca avançada",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["advanced"],
+									"default": "advanced"
+								},
+								"term": {
+									"type": "string",
+									"title": "Termo de busca (opcional)"
+								},
+								"selectedFacets": {
+									"type": "array",
+									"title": "Filtros de busca (opcional)",
+									"items": {
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string"
+											},
+											"value": {
+												"type": "string"
+											}
+										}
+									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 10
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
+								}
+							}
+						}
+					]
+				}
+			}
+		}
+	},
+	{
 		"name": "Footer",
 		"schema": {
 			"title": "Footer - Lojas Torra",
