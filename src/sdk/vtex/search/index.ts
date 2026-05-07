@@ -74,7 +74,7 @@ export const fromAdvancedProps = (props: AdvancedSearchProps): ClientManyProduct
 	return mergeDefaultVariables(props);
 };
 
-export const fromSearchProps = (props: SearchProps): ClientManyProductsQueryQueryVariables => {
+export const parseSearchProps = (props: SearchProps): ClientManyProductsQueryQueryVariables => {
 	switch (props.type) {
 		case 'cluster':
 			return fromClusterProps(props);
@@ -100,7 +100,7 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 			title: 'ID de coleção',
 			properties: {
 				type: { type: 'string', enum: ['cluster'], default: 'cluster' },
-				clusterId: { type: 'number', title: 'Cluster ID' },
+				clusterId: { type: 'string', title: 'Cluster ID' },
 				first: { type: 'number', title: 'Quantidade de produtos', default: 10 },
 				sort: {
 					type: 'string',
@@ -134,7 +134,7 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 			title: 'IDs de SKUs',
 			properties: {
 				type: { type: 'string', enum: ['skus'], default: 'skus' },
-				skus: { type: 'array', items: { type: 'number' } },
+				skus: { type: 'array', items: { type: 'string' } },
 			},
 		},
 		{
@@ -142,7 +142,7 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 			title: 'IDs de produtos',
 			properties: {
 				type: { type: 'string', enum: ['products'], default: 'products' },
-				products: { type: 'array', title: 'Lista de IDs de produtos', items: { type: 'number' } },
+				products: { type: 'array', title: 'Lista de IDs de produtos', items: { type: 'string' } },
 			},
 		},
 		{
