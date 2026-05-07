@@ -1,0 +1,10 @@
+type Installments {
+	installmentPaymentSystemName: String!
+	installmentValue: Float!
+	installmentInterest: Float!
+	installmentNumber: Float!
+}
+
+extend type StoreProduct {
+	availableInstallments: [Installments!]!
+}

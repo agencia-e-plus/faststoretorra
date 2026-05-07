@@ -12,6 +12,7 @@ export const useMatching = <T extends Matchable>(array: Array<T>): Array<T> => {
 		const context: MatcherContext = {
 			currentUrl: window.location.href,
 			isMobile,
+			// product: product ?? undefined,
 		};
 
 		const matching = array.filter(({ matcherConfig }) => {

@@ -4,6 +4,7 @@ import { Benefits } from './benefits';
 import { GlobalConfig } from './global-config';
 import { Footer } from './footer';
 import { Header } from './header';
+import { ProductShelf } from './product-shelf';
 
 // Exports all sections
 
@@ -13,5 +14,6 @@ export default {
 	BannerSlider,
 	BannerMosaic,
 	Benefits,
+	ProductShelf,
 	Footer,
 };

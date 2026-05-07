@@ -5,8 +5,6 @@ export const GlobalConfig = (props: GlobalConfigProps) => {
 	const { setState } = useGlobalConfig();
 
 	useEffect(() => {
-		console.log({ props });
-
 		setState(props);
 	}, [props, setState]);
 

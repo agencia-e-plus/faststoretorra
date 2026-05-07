@@ -40,7 +40,7 @@ const sections: Section[] = [
 		schema: BenefitsSchema,
 	},
 	{
-		name: 'ProductShelfCustom',
+		name: 'ProductShelf',
 		schema: ProductShelfSchema,
 	},
 	{

@@ -1,0 +1,56 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import { Icon } from '../ui/Icon';
+import type { ProductShelfTimer as ProductShelfTimerConfig } from './product-shelf-data';
+
+const pad = (n: number) => n.toString().padStart(2, '0');
+
+export const ProductShelfTimer = ({ timer }: { timer: ProductShelfTimerConfig }) => {
+	const startMs = timer.start ? new Date(timer.start).getTime() : Date.now();
+	const endMs = new Date(timer.end).getTime();
+	const { layout } = timer;
+
+	const [now, setNow] = useState<number | null>(null);
+
+	useEffect(() => {
+		setNow(Date.now());
+		const id = window.setInterval(() => setNow(Date.now()), 1000);
+		return () => window.clearInterval(id);
+	}, []);
+
+	if (now === null || now < startMs || now > endMs) return null;
+
+	const left = endMs - now;
+	const hours = Math.floor(left / 3600000);
+	const minutes = Math.floor((left % 3600000) / 60000);
+	const seconds = Math.floor((left % 60000) / 1000);
+
+	return (
+		<div className="mt-2 flex h-[45px] w-full bg-white px-3 duration-500 md:px-0">
+			<span
+				className="bg-primary flex h-[45px] w-[45px] items-center justify-center rounded-s-md"
+				style={{ backgroundColor: layout?.bgColor }}
+			>
+				<Icon id="Timer" width={24} height={23} className="text-white" />
+			</span>
+			<div
+				className="border-primary flex grow flex-wrap items-center justify-center gap-x-1 border py-1 text-center leading-none"
+				style={{
+					border: layout?.bgColor ? `1px solid ${layout.bgColor}` : undefined,
+				}}
+			>
+				<span
+					className="text-primary text-sm leading-none font-semibold whitespace-nowrap uppercase"
+					style={{ color: layout?.bgColor }}
+				>
+					Termina em:
+				</span>{' '}
+				<span className="w-[58px] text-sm leading-none font-semibold text-[#191A45]" style={{ color: layout?.textColor }}>
+					{pad(hours)}:{pad(minutes)}:{pad(seconds)}
+				</span>
+			</div>
+		</div>
+	);
+};

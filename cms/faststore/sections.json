@@ -1193,11 +1193,314 @@
 		}
 	},
 	{
-		"name": "ProductShelfCustom",
+		"name": "ProductShelf",
 		"schema": {
 			"title": "Product Shelf - Lojas Torra",
 			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "32px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "16px",
+						"marginBottom": "0px"
+					}
+				},
+				"title": "NOVIDADES OUTONO INVERNO",
+				"seeMore": {
+					"description": "Ver tudo",
+					"href": "/5608?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+				},
+				"itemListId": "novidades-outono-inverno_home_bottom",
+				"itemListName": "Novidades Outono Inverno Home Button",
+				"backgroundColors": {
+					"backgroundColor": "#37bc8c",
+					"hoverBackgroundColor": "#1A9C6D"
+				},
+				"seals": [
+					{
+						"position": "top-left",
+						"matchers": [
+							{
+								"matcherType": "cluster",
+								"label": "Coleção 1337 - Blusas amarelas",
+								"id": 1337
+							}
+						],
+						"label": "Teste",
+						"dateMatcher": {
+							"start": "2026-07-01T03:00:00.000Z",
+							"end": "2026-08-10T03:00:00.000Z"
+						}
+					}
+				],
+				"searchProps": {
+					"type": "cluster",
+					"clusterId": "5608",
+					"first": 9,
+					"sort": "release_desc"
+				}
+			},
 			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"title": {
+					"type": "string",
+					"title": "Título da prateleira"
+				},
+				"seeMore": {
+					"type": "object",
+					"title": "Link \"Ver tudo\"",
+					"properties": {
+						"description": {
+							"type": "string",
+							"title": "Texto"
+						},
+						"href": {
+							"type": "string",
+							"title": "URL"
+						}
+					}
+				},
+				"itemListId": {
+					"type": "string",
+					"title": "ID da lista (analytics)"
+				},
+				"itemListName": {
+					"type": "string",
+					"title": "Nome da lista (analytics)"
+				},
+				"seals": {
+					"type": "array",
+					"title": "Selos",
+					"items": {
+						"type": "object",
+						"title": "Selo",
+						"required": ["matchers"],
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto do selo"
+							},
+							"image": {
+								"type": "string",
+								"title": "Imagem (URL)",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"size": {
+								"type": "string",
+								"title": "Tamanho (ex.: 32x32)"
+							},
+							"bgColor": {
+								"type": "string",
+								"title": "Cor de fundo"
+							},
+							"bgTransparent": {
+								"type": "boolean",
+								"title": "Fundo transparente"
+							},
+							"color": {
+								"type": "string",
+								"title": "Cor do texto"
+							},
+							"position": {
+								"type": "string",
+								"title": "Posição",
+								"enum": ["top-left", "bottom-left", "bottom-right"],
+								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"urlMatcher": {
+								"type": "string",
+								"title": "Matcher de URL (regex a partir da raiz)"
+							},
+							"matchers": {
+								"type": "array",
+								"title": "Condições de exibição",
+								"items": {
+									"type": "object",
+									"title": "Condição",
+									"required": ["label", "matcherType", "id"],
+									"properties": {
+										"label": {
+											"type": "string",
+											"title": "Nome da condição"
+										},
+										"matcherType": {
+											"type": "string",
+											"title": "Tipo",
+											"enum": ["category", "cluster", "product"],
+											"enumNames": ["Categoria", "Cluster", "Produto"]
+										},
+										"id": {
+											"type": "number",
+											"title": "ID"
+										}
+									}
+								}
+							},
+							"dateMatcher": {
+								"type": "object",
+								"title": "Agendamento (selo)",
+								"properties": {
+									"start": {
+										"type": "string",
+										"title": "Início",
+										"widget": {
+											"ui:widget": "date-time"
+										}
+									},
+									"end": {
+										"type": "string",
+										"title": "Fim",
+										"widget": {
+											"ui:widget": "date-time"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"timers": {
+					"type": "array",
+					"title": "Cronômetros",
+					"items": {
+						"type": "object",
+						"title": "Cronômetro",
+						"required": ["end", "matchers"],
+						"properties": {
+							"start": {
+								"type": "string",
+								"title": "Data inicial",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"end": {
+								"type": "string",
+								"title": "Data final",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"layout": {
+								"type": "object",
+								"title": "Layout do cronômetro",
+								"properties": {
+									"bgColor": {
+										"type": "string",
+										"title": "Cor de fundo"
+									},
+									"textColor": {
+										"type": "string",
+										"title": "Cor do texto"
+									}
+								}
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"urlMatcher": {
+								"type": "string",
+								"title": "Matcher de URL"
+							},
+							"matchers": {
+								"type": "array",
+								"title": "Condições de exibição",
+								"items": {
+									"type": "object",
+									"title": "Condição",
+									"required": ["label", "matcherType", "id"],
+									"properties": {
+										"label": {
+											"type": "string",
+											"title": "Nome da condição"
+										},
+										"matcherType": {
+											"type": "string",
+											"title": "Tipo",
+											"enum": ["category", "cluster", "product"],
+											"enumNames": ["Categoria", "Cluster", "Produto"]
+										},
+										"id": {
+											"type": "number",
+											"title": "ID"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"backgroundColors": {
+					"type": "object",
+					"title": "Cores dos botões (comprar)",
+					"properties": {
+						"backgroundColor": {
+							"type": "string",
+							"title": "Cor de fundo"
+						},
+						"hoverBackgroundColor": {
+							"type": "string",
+							"title": "Cor ao passar o mouse"
+						}
+					}
+				},
 				"searchProps": {
 					"anyOf": [
 						{
@@ -1210,7 +1513,7 @@
 									"default": "cluster"
 								},
 								"clusterId": {
-									"type": "number",
+									"type": "string",
 									"title": "Cluster ID"
 								},
 								"first": {
@@ -1257,7 +1560,7 @@
 								"skus": {
 									"type": "array",
 									"items": {
-										"type": "number"
+										"type": "string"
 									}
 								}
 							}
@@ -1275,7 +1578,7 @@
 									"type": "array",
 									"title": "Lista de IDs de produtos",
 									"items": {
-										"type": "number"
+										"type": "string"
 									}
 								}
 							}

@@ -103,6 +103,30 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 		}
 	};
 
+	const syncPagedArrowDisabled = (index: number) => {
+		if (!pagedDots || !dotPageStride || oneByOne || infinite) return;
+		const stride = dotPageStride;
+		const lastPageStart = Math.floor((items.length - 1) / stride) * stride;
+		const pageIndex = Math.floor(index / stride);
+		const onFirstPage = pageIndex <= 0;
+		const onLastPage = index >= lastPageStart;
+
+		if (onFirstPage) {
+			prev?.setAttribute('disabled', '');
+			prev?.setAttribute('data-disabled', '');
+		} else {
+			prev?.removeAttribute('disabled');
+			prev?.removeAttribute('data-disabled');
+		}
+		if (onLastPage) {
+			next?.setAttribute('disabled', '');
+			next?.setAttribute('data-disabled', '');
+		} else {
+			next?.removeAttribute('disabled');
+			next?.removeAttribute('data-disabled');
+		}
+	};
+
 	const goToItem = (index: number) => {
 		const item = items.item(index);
 
@@ -119,6 +143,7 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 		item.setAttribute('data-active', '');
 
 		if (pagedDots) syncPagedDotActive(index);
+		syncPagedArrowDisabled(index);
 
 		if (oneByOne) {
 			if (currentIndex === 0) {
@@ -138,10 +163,13 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			}
 		}
 
+		const sliderEl = slider as HTMLElement;
+		const targetLeft = sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
+
 		slider.scrollTo({
 			top: 0,
 			behavior: scroll,
-			left: item.offsetLeft - root.offsetLeft,
+			left: targetLeft,
 		});
 	};
 
@@ -154,9 +182,22 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			return goToItem(currentIndex - 1);
 		}
 
+		if (pagedDots && dotPageStride && dotPageStride > 0) {
+			const stride = dotPageStride;
+			const lastPageStart = Math.floor((items.length - 1) / stride) * stride;
+			const pageIndex = Math.floor(currentIndex / stride);
+
+			if (pageIndex <= 0) {
+				if (infinite) goToItem(lastPageStart);
+				return;
+			}
+			goToItem((pageIndex - 1) * stride);
+			return;
+		}
+
 		const indices = getElementsInsideContainer();
-		// Wow! items per page is how many elements are being displayed inside the container!!
 		const itemsPerPage = indices.length;
+		if (itemsPerPage === 0) return;
 
 		const isShowingFirst = indices[0] === 0;
 		const pageIndex = Math.floor(indices[indices.length - 1] / itemsPerPage);
@@ -173,11 +214,25 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			return goToItem(currentIndex + 1);
 		}
 
+		if (pagedDots && dotPageStride && dotPageStride > 0) {
+			const stride = dotPageStride;
+			const lastPageStart = Math.floor((items.length - 1) / stride) * stride;
+			const pageIndex = Math.floor(currentIndex / stride);
+			const nextStart = (pageIndex + 1) * stride;
+
+			if (nextStart > lastPageStart) {
+				if (infinite) goToItem(0);
+				return;
+			}
+			goToItem(Math.min(nextStart, items.length - 1));
+			return;
+		}
+
 		if (currentIndex === items.length - 1 && !infinite) return;
 
 		const indices = getElementsInsideContainer();
-		// Wow! items per page is how many elements are being displayed inside the container!!
 		const itemsPerPage = indices.length;
+		if (itemsPerPage === 0) return;
 
 		const isShowingLast = indices[indices.length - 1] === items.length - 1;
 		const pageIndex = Math.floor(indices[0] / itemsPerPage);
@@ -201,7 +256,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 					syncPagedDotActive(index);
 				}
 
-				if (!infinite) {
+				/* Com dotPageStride, prev/next usam páginas fixas; desabilitar pelo 1º/último slide quebra o meio do carrossel. */
+				if (!infinite && !pagedDots) {
 					if (index === 0) {
 						if (item.isIntersecting) {
 							prev?.setAttribute('disabled', '');
@@ -275,5 +331,5 @@ export const SliderJS = ({
 		[rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride],
 	);
 
-	return <div className="hidden" data-slider-controller-js />;
+	return <div className="hidden" data-slider-controller-js={rootId} />;
 };

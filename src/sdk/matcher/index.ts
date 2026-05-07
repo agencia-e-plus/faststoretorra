@@ -1,9 +1,11 @@
+import { Product } from '../vtex/search';
 import { DateMatcherProps, DateSchema } from './date';
 import { UrlMatcherProps, UrlSchema } from './url';
 
 export interface MatcherContext {
 	currentUrl: string;
 	isMobile: boolean;
+	product?: Product;
 }
 
 export type Matcher<P> = (props: P, context: MatcherContext) => boolean;
