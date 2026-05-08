@@ -37,7 +37,8 @@ export const BANNER_MOSAIC_MOCK: BannerMosaicProps = {
 		breathing: false,
 		banners: [
 			{
-				desktop: 'https://assets.decocache.com/lojastorra-2/43fa1829-80fb-4d6c-9188-b6925f70b661/tendencias.jpg',
+				desktop:
+					'https://assets.decocache.com/lojastorra-2/43fa1829-80fb-4d6c-9188-b6925f70b661/tendencias.jpg',
 				mobile: 'https://assets.decocache.com/lojastorra-2/1665e6a4-95ed-411b-98b9-3a48deea6429/tendencias.jpg',
 				alt: 'Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você',
 				href: '/tendencias-de-moda',
@@ -65,7 +66,8 @@ export const BANNER_MOSAIC_MOCK: BannerMosaicProps = {
 				},
 			},
 			{
-				desktop: 'https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg',
+				desktop:
+					'https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg',
 				mobile: 'https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg',
 				alt: 'Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa',
 				href: '/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr',

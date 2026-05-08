@@ -29,7 +29,9 @@ export const User = ({ isWhite }: UserProps) => {
 						strokeWidth={0}
 						fill="none"
 					/>
-					{!isLoggedIn && <span className="font-lato text-sm font-bold text-white md:hidden">Login/Cadastre-se</span>}
+					{!isLoggedIn && (
+						<span className="font-lato text-sm font-bold text-white md:hidden">Login/Cadastre-se</span>
+					)}
 					{isLoggedIn && (
 						<span className="font-lato text-neutral-1 group-hover:text-primary-700 text-sm font-bold group-data-[is-white='true']:text-white lg:hidden">
 							{user?.value?.email}

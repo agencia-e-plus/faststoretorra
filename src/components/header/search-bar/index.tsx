@@ -12,7 +12,11 @@ export interface Props {
 	queryKey?: string;
 }
 
-export const Searchbar = ({ placeholder = 'O que você procura hoje?', formAction = '/s', queryKey: name = 'q' }: Props) => {
+export const Searchbar = ({
+	placeholder = 'O que você procura hoje?',
+	formAction = '/s',
+	queryKey: name = 'q',
+}: Props) => {
 	const [searchTerm, setSearchTerm] = useState('');
 
 	const searchId = useId();

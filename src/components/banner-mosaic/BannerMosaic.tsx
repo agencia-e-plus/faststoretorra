@@ -73,7 +73,10 @@ export interface BannerMosaicProps {
 export const BannerMosaic = (props: BannerMosaicProps) => {
 	const { sectionProps, sliderOptions, titleOptions, preload = false } = props;
 	const banners = useMatching(sliderOptions.banners ?? []);
-	const images = useMemo(() => resolveMosaicSlides(sliderOptions.mode, banners, preload), [sliderOptions.mode, banners, preload]);
+	const images = useMemo(
+		() => resolveMosaicSlides(sliderOptions.mode, banners, preload),
+		[sliderOptions.mode, banners, preload],
+	);
 
 	const [viewportWidth, setViewportWidth] = useState(1024);
 
@@ -137,14 +140,21 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 					paddingRight: runtimeSlider.layout.containerPaddingX,
 				}}
 			>
-				<BannerMosaicSectionTitle title={builtTitle.title} classNames={builtTitle.classNames} line={builtTitle.line} />
+				<BannerMosaicSectionTitle
+					title={builtTitle.title}
+					classNames={builtTitle.classNames}
+					line={builtTitle.line}
+				/>
 				<div
 					id={mosaicId}
 					className="group/mosaic relative mx-auto flex max-w-[100vw] flex-col pb-4"
 					data-has-invisible={hasInvisible ? 'true' : 'false'}
 				>
 					<Slider
-						className={twMerge('carousel w-full snap-start', runtimeSlider.layout.center ? 'justify-center' : 'justify-start')}
+						className={twMerge(
+							'carousel w-full snap-start',
+							runtimeSlider.layout.center ? 'justify-center' : 'justify-start',
+						)}
 						style={{ gap: runtimeSlider.layout.sliderGap }}
 					>
 						{images.map((image, idx) => {
@@ -152,7 +162,9 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 							const gaAttrs = gaDataAttributes(image.gaEvent);
 							const wrapClass = twMerge(
 								'relative group overflow-hidden transition-all duration-300',
-								runtimeSlider.layout.brightness ? 'brightness-90 hover:brightness-100' : 'brightness-100',
+								runtimeSlider.layout.brightness
+									? 'brightness-90 hover:brightness-100'
+									: 'brightness-100',
 							);
 							const imgClass = twMerge(
 								'h-full w-full transition-all duration-300',
@@ -220,8 +232,15 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 						})}
 					</Slider>
 
-					<BannerMosaicArrow arrowControl={runtimeSlider.arrowControl} imageHeight={runtimeSlider.layout.imageHeight} />
-					<BannerMosaicDots mosaicId={mosaicId} pageCount={pageCount} dotsControl={runtimeSlider.dotsControl} />
+					<BannerMosaicArrow
+						arrowControl={runtimeSlider.arrowControl}
+						imageHeight={runtimeSlider.layout.imageHeight}
+					/>
+					<BannerMosaicDots
+						mosaicId={mosaicId}
+						pageCount={pageCount}
+						dotsControl={runtimeSlider.dotsControl}
+					/>
 
 					<SliderJS
 						rootId={mosaicId}

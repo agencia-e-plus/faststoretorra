@@ -100,7 +100,13 @@ export const ProductShelfProductCard = ({ product, seals = [], timers = [] }: Pr
 						</div>
 					) : null}
 
-					<Image src={front.url} alt={front.alternateName ?? displayName} width={298} height={373} className="w-full" />
+					<Image
+						src={front.url}
+						alt={front.alternateName ?? displayName}
+						width={298}
+						height={373}
+						className="w-full"
+					/>
 					{back?.url ? (
 						<Image
 							src={back.url}
@@ -121,7 +127,9 @@ export const ProductShelfProductCard = ({ product, seals = [], timers = [] }: Pr
 						<div className="flex flex-col gap-1">
 							<div className="flex flex-row items-center gap-x-2">
 								{hasDiscount ? (
-									<div className="text-light text-neutral-2 text-sm line-through">{formatPrice(listPrice)}</div>
+									<div className="text-light text-neutral-2 text-sm line-through">
+										{formatPrice(listPrice)}
+									</div>
 								) : null}
 								<div className="text-primary-700 font-lato text-lg font-bold">{formatPrice(price)}</div>
 							</div>

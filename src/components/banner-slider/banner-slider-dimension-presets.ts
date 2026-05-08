@@ -15,4 +15,8 @@ export const dimensionPresets = {
 
 export type BannerSliderDimensionMode = keyof typeof dimensionPresets;
 
-export const bannerDimensionModes = ['1920x550 | 570x650', '1920x350 | 570x650', '1920x350 | 720x750'] as BannerSliderDimensionMode[];
+export const bannerDimensionModes = [
+	'1920x550 | 570x650',
+	'1920x350 | 570x650',
+	'1920x350 | 720x750',
+] as BannerSliderDimensionMode[];

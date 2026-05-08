@@ -30,7 +30,10 @@ export function mosaicViewportKind(width: number): MosaicDevice {
 	return 'desktop';
 }
 
-export function getItemsQuantityForViewport(kind: MosaicDevice, options?: BannerMosaicSliderOptions['itemsPerDevice']): number {
+export function getItemsQuantityForViewport(
+	kind: MosaicDevice,
+	options?: BannerMosaicSliderOptions['itemsPerDevice'],
+): number {
 	if (kind === 'mobile') return options?.mobile ?? 2;
 	if (kind === 'tablet') return options?.tablet ?? 3;
 	return options?.desktop ?? 4;
@@ -47,7 +50,8 @@ export function getImageHeight(
 ): number {
 	const effectivePaddingX = (isMobileLayout && breathing ? 16 : containerPaddingX) || 0;
 	const containerInnerWidth = containerMaxWidth - effectivePaddingX * 2;
-	const itemWidthPx = quantity > 0 ? (containerInnerWidth - (quantity - 1) * sliderGap) / quantity : containerInnerWidth;
+	const itemWidthPx =
+		quantity > 0 ? (containerInnerWidth - (quantity - 1) * sliderGap) / quantity : containerInnerWidth;
 	const preset = bannerMosaicDimensionPresets[mode][isMobileLayout ? 'mobile' : 'desktop'];
 	const aspectRatio = preset.height / preset.width;
 	return Math.round(itemWidthPx * aspectRatio);
@@ -58,13 +62,22 @@ export function getAspectRatio(mode: BannerMosaicDimensionMode, isMobileLayout: 
 	return preset.height / preset.width;
 }
 
-export function computeMobileHeightExpression(paddingX: number, quantity: number, sliderGap: number, aspectRatio: number): string {
+export function computeMobileHeightExpression(
+	paddingX: number,
+	quantity: number,
+	sliderGap: number,
+	aspectRatio: number,
+): string {
 	return `calc(((100vw - ${paddingX * 2}px) - ${(quantity - 1) * sliderGap}px) / ${quantity} * ${aspectRatio})`;
 }
 
 export function computeContainerPaddingX(
 	isMobileLayout: boolean,
-	arrowType?: BannerMosaicSliderOptions['arrowControl'] extends infer A ? (A extends { type?: infer T } ? T : never) : never,
+	arrowType?: BannerMosaicSliderOptions['arrowControl'] extends infer A
+		? A extends { type?: infer T }
+			? T
+			: never
+		: never,
 ) {
 	if (!isMobileLayout && arrowType === 'v3') return 34;
 	return 0;

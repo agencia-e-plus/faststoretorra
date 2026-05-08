@@ -81,7 +81,10 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 					</div>
 
 					<div className="flex min-h-full w-full flex-col bg-white">
-						<a href={url} className="text-neutral-0 border-neutral-5 w-full border-b bg-white px-5 py-4 text-lg font-bold">
+						<a
+							href={url}
+							className="text-neutral-0 border-neutral-5 w-full border-b bg-white px-5 py-4 text-lg font-bold"
+						>
 							{text}
 						</a>
 

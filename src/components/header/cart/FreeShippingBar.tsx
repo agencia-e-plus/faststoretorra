@@ -71,7 +71,10 @@ export const FreeShippingBar = ({ total, currency, locale, variant }: Props) => 
 								alt="freeShipping"
 								width={75}
 								height={70}
-								className={twMerge('translate-y-6', isCheckoutLayout2 && 'absolute top-2/4 left-0 -translate-y-2/4!')}
+								className={twMerge(
+									'translate-y-6',
+									isCheckoutLayout2 && 'absolute top-2/4 left-0 -translate-y-2/4!',
+								)}
 							/>
 						)}
 
@@ -93,7 +96,11 @@ export const FreeShippingBar = ({ total, currency, locale, variant }: Props) => 
 			<div
 				className={twMerge(
 					'relative flex w-full flex-col items-end',
-					variant === 'checkout' ? 'max-w-[420px]' : isCheckoutLayout2 ? 'max-w-none pt-0' : 'max-w-[282px] pt-3',
+					variant === 'checkout'
+						? 'max-w-[420px]'
+						: isCheckoutLayout2
+							? 'max-w-none pt-0'
+							: 'max-w-[282px] pt-3',
 					((remaining > 0 && !isCheckoutLayout2) || variant === 'checkout') &&
 						'before:bg-neutral-3 before:absolute before:top-0 before:left-1/2 before:h-px before:w-[290px] before:-translate-x-1/2',
 				)}

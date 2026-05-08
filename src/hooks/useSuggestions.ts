@@ -6,7 +6,10 @@ export type SuggestionProduct = SuggestionsObject['products'][number];
 export type SuggestionTerm = SuggestionsObject['terms'][number];
 
 export const useSuggestions = (searchTerm: string) => {
-	const { data, error } = useSuggestions_unstable(searchTerm) as { data: ClientSearchSuggestionsQueryQuery; error: any };
+	const { data, error } = useSuggestions_unstable(searchTerm) as {
+		data: ClientSearchSuggestionsQueryQuery;
+		error: any;
+	};
 	const { search } = data ?? {};
 	const { suggestions } = search ?? {};
 	const { products = [], terms = [] } = suggestions ?? {};

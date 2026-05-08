@@ -25,7 +25,9 @@ export const Section = (props: SectionProps) => {
 	const { mobile, desktop, ...htmlAttributes } = props;
 	const { isMobile } = useDevice();
 
-	const marginTop = isMobile ? (mobile?.marginTop ?? DEFAULT_MOBILE_MARGIN_TOP) : (desktop?.marginTop ?? DEFAULT_DESKTOP_MARGIN_TOP);
+	const marginTop = isMobile
+		? (mobile?.marginTop ?? DEFAULT_MOBILE_MARGIN_TOP)
+		: (desktop?.marginTop ?? DEFAULT_DESKTOP_MARGIN_TOP);
 
 	const marginBottom = isMobile
 		? (mobile?.marginBottom ?? DEFAULT_MOBILE_MARGIN_BOTTOM)

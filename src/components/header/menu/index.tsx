@@ -43,7 +43,8 @@ const buildSchema = (depth: number, currentLevel: number = 0): SchemaObject<Item
 		title: `Nível ${currentLevel} / Item`,
 		properties: {
 			label: LabelSchema,
-			children: currentLevel === depth ? undefined : { type: 'array', items: buildSchema(depth, currentLevel + 1) },
+			children:
+				currentLevel === depth ? undefined : { type: 'array', items: buildSchema(depth, currentLevel + 1) },
 		},
 	};
 };

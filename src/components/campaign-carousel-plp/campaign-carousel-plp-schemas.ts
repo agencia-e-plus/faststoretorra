@@ -38,7 +38,8 @@ export const CampaignCarouselPLPSchema: SchemaObject<CampaignCarouselPLPProps> =
 	type: 'object',
 	title: 'Campaign Carousel PLP - Lojas Torra',
 	default: CAMPAIGN_CAROUSEL_PLP_MOCK,
-	description: 'Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).',
+	description:
+		'Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).',
 	properties: {
 		sectionProps: SectionSchema,
 		mode: {

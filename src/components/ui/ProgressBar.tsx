@@ -33,7 +33,10 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 			)}
 		>
 			<div
-				className={twMerge('relative flex h-[6px] w-full items-center bg-[#e2e2e2]', isCheckoutLayout2 && 'max-sm:max-w-[265px]!')}
+				className={twMerge(
+					'relative flex h-[6px] w-full items-center bg-[#e2e2e2]',
+					isCheckoutLayout2 && 'max-sm:max-w-[265px]!',
+				)}
 				style={container}
 			>
 				{/* Bar */}
@@ -51,7 +54,10 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 						<Icon className="left-0 h-8 w-8" id="TruckCheckout" />
 					</div>
 				) : (
-					<span className="absolute left-0 -translate-x-1/2 rounded-full bg-[#1e1f44]" style={{ ...dot, left }} />
+					<span
+						className="absolute left-0 -translate-x-1/2 rounded-full bg-[#1e1f44]"
+						style={{ ...dot, left }}
+					/>
 				)}
 
 				{/* Current value */}
@@ -69,7 +75,10 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 				{!isCheckoutLayout2 && (
 					<span className={twMerge('text-neutral-2 font-lato absolute top-[calc(100%+8px)] right-0 text-xs')}>
 						{value >= max ? (
-							<span className='data-[checkout="true"]:text-primary-700 font-bold' data-checkout={isCheckout}>
+							<span
+								className='data-[checkout="true"]:text-primary-700 font-bold'
+								data-checkout={isCheckout}
+							>
 								Frete grátis!
 							</span>
 						) : (
@@ -84,7 +93,11 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 				)}
 
 				{isCheckoutLayout2 && value >= max && (
-					<span className={twMerge('text-neutral-2 font-lato absolute top-[calc(100%+3px)] right-0 translate-x-1/2 text-xs')}>
+					<span
+						className={twMerge(
+							'text-neutral-2 font-lato absolute top-[calc(100%+3px)] right-0 translate-x-1/2 text-xs',
+						)}
+					>
 						<span className='data-[checkout="true"]:text-primary-700 font-bold' data-checkout={isCheckout}>
 							Frete grátis!
 						</span>
@@ -101,7 +114,10 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 						variant === 'isCheckoutLayout2' ? '' : 'absolute',
 					)}
 				>
-					<span className='data-[checkout="true"]:text-primary-700 data-[checkout="true"]:font-bold' data-checkout={isCheckout}>
+					<span
+						className='data-[checkout="true"]:text-primary-700 data-[checkout="true"]:font-bold'
+						data-checkout={isCheckout}
+					>
 						{formatPrice(max, currency, locale)}
 					</span>
 				</span>

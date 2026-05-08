@@ -20,7 +20,11 @@ export const GlobalConfigSchema: SchemaObject<GlobalConfigProps> = {
 	type: 'object',
 	title: 'Global Config - Lojas Torra',
 	properties: {
-		freeShippingTarget: { type: 'number', title: 'Frete grátis', description: 'Valor mínimo para ativar o frete grátis' },
+		freeShippingTarget: {
+			type: 'number',
+			title: 'Frete grátis',
+			description: 'Valor mínimo para ativar o frete grátis',
+		},
 		logo: LogoSchema,
 	},
 };

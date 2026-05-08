@@ -10,7 +10,15 @@ export interface CollapsableProps extends HTMLAttributes<HTMLDivElement> {
 	detailsClass?: string;
 }
 
-const Collapsable = ({ titleNode, open = false, contentClass, detailsClass, children, className, ...htmlAttributes }: CollapsableProps) => {
+const Collapsable = ({
+	titleNode,
+	open = false,
+	contentClass,
+	detailsClass,
+	children,
+	className,
+	...htmlAttributes
+}: CollapsableProps) => {
 	return (
 		<div className={twMerge(className)} {...htmlAttributes}>
 			<details className={`group peer cursor-pointer select-none marker:content-[""] ${detailsClass ?? ''}`}>

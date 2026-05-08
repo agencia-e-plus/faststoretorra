@@ -29,7 +29,11 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 			>
 				<div className="mt-5 flex flex-col">
 					{aboutUs.map(({ label, url }) => (
-						<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+						<a
+							key={`${url}-${label}`}
+							className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+							href={url}
+						>
 							{label}
 						</a>
 					))}
@@ -41,7 +45,11 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 			<FooterMobileCollapsable title="Ajuda" titleIcon={<Icon id="Help" width={25} height={20} />}>
 				<div className="mt-5 flex flex-col">
 					{help.map(({ label, url }) => (
-						<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+						<a
+							key={`${url}-${label}`}
+							className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+							href={url}
+						>
 							{label}
 						</a>
 					))}
@@ -70,10 +78,17 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 
 			<FooterDivider isMobile />
 
-			<FooterMobileCollapsable title="Coleções Especiais" titleIcon={<Icon id="SpecialCollection" width={25} height={20} />}>
+			<FooterMobileCollapsable
+				title="Coleções Especiais"
+				titleIcon={<Icon id="SpecialCollection" width={25} height={20} />}
+			>
 				<div className="mt-5 flex flex-col text-sm">
 					{specialCollections.map(({ label, url }) => (
-						<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+						<a
+							key={`${url}-${label}`}
+							className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+							href={url}
+						>
 							{label}
 						</a>
 					))}

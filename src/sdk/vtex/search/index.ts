@@ -27,7 +27,9 @@ export interface AdvancedSearchProps extends Partial<ClientManyProductsQueryQuer
 
 export type SearchProps = ClusterSearchProps | SkusSearchProps | ProductsSearchProps | AdvancedSearchProps;
 
-export const mergeSelectedFacets = (...args: Array<IStoreSelectedFacet[] | IStoreSelectedFacet | undefined>): IStoreSelectedFacet[] => {
+export const mergeSelectedFacets = (
+	...args: Array<IStoreSelectedFacet[] | IStoreSelectedFacet | undefined>
+): IStoreSelectedFacet[] => {
 	// Flatten the array of selected facets
 	const allFacets = args.flatMap((item) => (!item ? [] : Array.isArray(item) ? item : [item]));
 
@@ -43,7 +45,9 @@ export const mergeSelectedFacets = (...args: Array<IStoreSelectedFacet[] | IStor
 	}, []);
 };
 
-export const mergeDefaultVariables = (variables: Partial<ClientManyProductsQueryQueryVariables>): ClientManyProductsQueryQueryVariables => {
+export const mergeDefaultVariables = (
+	variables: Partial<ClientManyProductsQueryQueryVariables>,
+): ClientManyProductsQueryQueryVariables => {
 	return {
 		first: 10,
 		sort: 'release_desc',

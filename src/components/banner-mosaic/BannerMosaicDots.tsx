@@ -57,7 +57,10 @@ const V2Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' 
 			{Array.from({ length: pageCount }).map((_, i) => (
 				<li key={`${mosaicId}-dot-${i}`} className="carousel-item">
 					<Dot index={i} className="group cursor-pointer rounded focus:outline-none">
-						<div id={`${mosaicId}--${i}`} className="bg-neutral-3 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12" />
+						<div
+							id={`${mosaicId}--${i}`}
+							className="bg-neutral-3 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12"
+						/>
 					</Dot>
 				</li>
 			))}

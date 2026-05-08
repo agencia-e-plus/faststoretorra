@@ -3,7 +3,8 @@ const sliderSrcMock = {
 		mode: '1920x350 | 570x650',
 		banners: [
 			{
-				desktop: 'https://assets.decocache.com/lojastorra-2/ea4cc633-9598-4d69-b451-cfc0bcc49373/1920x350px--full_middle.jpg',
+				desktop:
+					'https://assets.decocache.com/lojastorra-2/ea4cc633-9598-4d69-b451-cfc0bcc49373/1920x350px--full_middle.jpg',
 				mobile: 'https://assets.decocache.com/lojastorra-2/d0f66528-42d5-4a28-807b-6afd6cb68114/570x650px-mobile.jpg',
 				gaEvent: {
 					promotionName: 'cama-quentinha_home_full1',
@@ -16,7 +17,8 @@ const sliderSrcMock = {
 				alt: 'Cama quentinha a partir de R$ 19,99',
 			},
 			{
-				desktop: 'https://assets.decocache.com/lojastorra-2/b21eec7f-3ff6-4180-9730-170aff9b9f0b/1920x350px-.jpg',
+				desktop:
+					'https://assets.decocache.com/lojastorra-2/b21eec7f-3ff6-4180-9730-170aff9b9f0b/1920x350px-.jpg',
 				mobile: 'https://assets.decocache.com/lojastorra-2/81bb3a58-6b51-4f73-9311-75c2d04e0d04/570x650px-mob.jpg',
 				href: '/5319?sort=release%3Adesc&filter.productClusterIds=5319&page=1',
 				gaEvent: {
@@ -29,7 +31,8 @@ const sliderSrcMock = {
 				alt: 'SPACE',
 			},
 			{
-				desktop: 'https://decoims.com/lojastorra-2/98a4a0b4-bf0a-4049-9048-45f8e113532f/1920x350px--full_middle.jpg',
+				desktop:
+					'https://decoims.com/lojastorra-2/98a4a0b4-bf0a-4049-9048-45f8e113532f/1920x350px--full_middle.jpg',
 				mobile: 'https://decoims.com/lojastorra-2/e429eb36-75de-4fce-86c1-e441cd5027dc/570x650px-mobile.jpg',
 				gaEvent: {
 					promotionName: 'achadinhos-para-casa_home_full1',

@@ -37,7 +37,11 @@ export function Slider(props: SliderProps) {
 	return <ul data-slider {...props} />;
 }
 
-export function Step({ currentIndex = 1, className: _className, ...props }: { currentIndex?: number } & HTMLAttributes<HTMLSpanElement>) {
+export function Step({
+	currentIndex = 1,
+	className: _className,
+	...props
+}: { currentIndex?: number } & HTMLAttributes<HTMLSpanElement>) {
 	return (
 		<span data-step className={twMerge('carousel-step', _className?.toString())} {...props}>
 			{currentIndex}

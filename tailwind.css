@@ -842,11 +842,17 @@ body {
 	}
 }
 
-.product-analysis-departaments-categories #product-analysis-view-all:checked ~ div label[for='product-analysis-view-all'] {
+.product-analysis-departaments-categories
+	#product-analysis-view-all:checked
+	~ div
+	label[for='product-analysis-view-all'] {
 	display: none;
 }
 
-.product-analysis-departaments-categories #product-analysis-view-separated:checked ~ div label[for='product-analysis-view-separated'] {
+.product-analysis-departaments-categories
+	#product-analysis-view-separated:checked
+	~ div
+	label[for='product-analysis-view-separated'] {
 	display: none;
 }
 

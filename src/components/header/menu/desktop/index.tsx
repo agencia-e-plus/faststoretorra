@@ -64,7 +64,11 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 	);
 };
 
-export const SubCategoryMenu = ({ label, children = [], departmentLabel }: ItemProps & { departmentLabel?: LabelProps }) => {
+export const SubCategoryMenu = ({
+	label,
+	children = [],
+	departmentLabel,
+}: ItemProps & { departmentLabel?: LabelProps }) => {
 	const { url, text } = label ?? {};
 
 	return (

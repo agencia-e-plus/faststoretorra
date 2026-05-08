@@ -13,7 +13,10 @@ function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
 	return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-function useSpeechRecognition(onSpeech: (text: string) => void, onError?: (event: SpeechRecognitionErrorEvent) => void) {
+function useSpeechRecognition(
+	onSpeech: (text: string) => void,
+	onError?: (event: SpeechRecognitionErrorEvent) => void,
+) {
 	const [isListening, setIsListening] = useState(false);
 	const recognitionRef = useRef<SpeechRecognition | null>(null);
 	const onSpeechRef = useRef(onSpeech);

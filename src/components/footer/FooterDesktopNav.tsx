@@ -27,7 +27,11 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 					<span className="font-lato text-neutral-0 font-bold whitespace-nowrap">Sobre a Torra</span>
 				</div>
 				{aboutUs.map(({ label, url }) => (
-					<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+					<a
+						key={`${url}-${label}`}
+						className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+						href={url}
+					>
 						{label}
 					</a>
 				))}
@@ -41,7 +45,11 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 					<span className="text-neutral-0 font-lato font-bold">Ajuda</span>
 				</div>
 				{help.map(({ label, url }) => (
-					<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+					<a
+						key={`${url}-${label}`}
+						className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+						href={url}
+					>
 						{label}
 					</a>
 				))}
@@ -81,7 +89,11 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 						<span className="font-lato text-neutral-0 font-bold whitespace-nowrap">Coleções especiais</span>
 					</div>
 					{specialCollections.map(({ label, url }) => (
-						<a key={`${url}-${label}`} className="font-lato text-neutral-1 mb-4 text-sm hover:underline" href={url}>
+						<a
+							key={`${url}-${label}`}
+							className="font-lato text-neutral-1 mb-4 text-sm hover:underline"
+							href={url}
+						>
 							{label}
 						</a>
 					))}

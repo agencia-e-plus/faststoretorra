@@ -22,7 +22,9 @@ export const ProductList = ({ products, searchTerm, loading }: Props) => {
 				<Loader className="text-primary-700" />
 			) : (
 				<>
-					<span className="font-lato text-neutral-1 mb-4 hidden self-start font-extrabold lg:block">Produtos em destaques</span>
+					<span className="font-lato text-neutral-1 mb-4 hidden self-start font-extrabold lg:block">
+						Produtos em destaques
+					</span>
 
 					<ul className="scrollbar flex h-[250px] flex-col gap-px overflow-y-auto lg:h-full lg:flex-row lg:gap-6">
 						{firstThreeProducts.map((product) => {
@@ -41,9 +43,21 @@ export const ProductList = ({ products, searchTerm, loading }: Props) => {
 										href={url}
 										className="flex w-full max-w-[375] flex-row items-center justify-center gap-8 py-1 align-middle lg:max-w-[172px] lg:flex-col lg:items-start lg:gap-1"
 									>
-										<Image height={258} width={172} alt="" src={imageUrl} className="hidden lg:block" />
+										<Image
+											height={258}
+											width={172}
+											alt=""
+											src={imageUrl}
+											className="hidden lg:block"
+										/>
 
-										<Image height={99} width={66} alt="" src={imageUrl} className="block lg:hidden" />
+										<Image
+											height={99}
+											width={66}
+											alt=""
+											src={imageUrl}
+											className="block lg:hidden"
+										/>
 
 										<div className="flex flex-col">
 											<h3 className="font-lato text-neutral-0 line-clamp-3 text-left text-xs font-bold text-ellipsis lg:h-[40px] lg:text-sm">

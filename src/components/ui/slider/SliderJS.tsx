@@ -164,7 +164,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 		}
 
 		const sliderEl = slider as HTMLElement;
-		const targetLeft = sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
+		const targetLeft =
+			sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
 
 		slider.scrollTo({
 			top: 0,
@@ -287,7 +288,9 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	const dotHandlers: Array<() => void> = [];
 	for (let it = 0; it < (dots?.length ?? 0); it++) {
 		const handler = () => {
-			const target = pagedDots ? Math.min(it * (dotPageStride as number), items.length - 1) : Math.min(it, items.length - 1);
+			const target = pagedDots
+				? Math.min(it * (dotPageStride as number), items.length - 1)
+				: Math.min(it, items.length - 1);
 			goToItem(target);
 		};
 		dotHandlers.push(handler);

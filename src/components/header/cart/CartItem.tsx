@@ -52,7 +52,13 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 			}}
 		>
 			<Link href={url ?? '#'}>
-				<Image width={79} height={118} className="aspect-79/118 h-full object-contain" src={image.url} alt={image.alternateName} />
+				<Image
+					width={79}
+					height={118}
+					className="aspect-79/118 h-full object-contain"
+					src={image.url}
+					alt={image.alternateName}
+				/>
 			</Link>
 
 			<div className="flex flex-col gap-1">
@@ -73,7 +79,11 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 					</div>
 
 					<div className="mt-2 shrink-0 sm:mt-0 sm:ml-2">
-						<QuantitySelector disabled={loading} quantity={quantity} handleUpdateQuantity={handleUpdateQuantity} />
+						<QuantitySelector
+							disabled={loading}
+							quantity={quantity}
+							handleUpdateQuantity={handleUpdateQuantity}
+						/>
 					</div>
 				</div>
 			</div>

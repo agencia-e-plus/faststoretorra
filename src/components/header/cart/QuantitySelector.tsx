@@ -29,7 +29,10 @@ function QuantitySelector({ handleUpdateQuantity, quantity, disabled, loading, v
 					id="CheckoutMinus"
 					width={14}
 					height={2}
-					className={twMerge('hidden duration-200 sm:block', quantity === 0 ? 'text-neutral-3' : 'text-neutral-1')}
+					className={twMerge(
+						'hidden duration-200 sm:block',
+						quantity === 0 ? 'text-neutral-3' : 'text-neutral-1',
+					)}
 				/>
 				<Icon id="CheckoutMobileMinus" width={26} height={26} className="sm:hidden" strokeWidth={1} />
 			</Button>
@@ -65,7 +68,10 @@ function QuantitySelector({ handleUpdateQuantity, quantity, disabled, loading, v
 					id="CheckoutPlus"
 					width={14}
 					height={12.5}
-					className={twMerge('hidden duration-200 sm:block', quantity === 0 ? 'text-neutral-3' : 'text-neutral-1')}
+					className={twMerge(
+						'hidden duration-200 sm:block',
+						quantity === 0 ? 'text-neutral-3' : 'text-neutral-1',
+					)}
 				/>
 				<Icon id="CheckoutMobilePlus" width={26} height={26} strokeWidth={1} className="sm:hidden" />
 			</Button>

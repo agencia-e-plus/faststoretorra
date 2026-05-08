@@ -47,7 +47,13 @@ const V4ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<PrevButton>
-				<Icon className="text-neutral-1 cursor-pointer" width={34} height={34} id="ArrowLeftCircleBg" strokeWidth={3} />
+				<Icon
+					className="text-neutral-1 cursor-pointer"
+					width={34}
+					height={34}
+					id="ArrowLeftCircleBg"
+					strokeWidth={3}
+				/>
 			</PrevButton>
 		</div>
 		<div
@@ -55,7 +61,13 @@ const V4ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<NextButton>
-				<Icon className="text-neutral-1 cursor-pointer" width={34} height={34} id="ArrowRightCircleBg" strokeWidth={3} />
+				<Icon
+					className="text-neutral-1 cursor-pointer"
+					width={34}
+					height={34}
+					id="ArrowRightCircleBg"
+					strokeWidth={3}
+				/>
 			</NextButton>
 		</div>
 	</>
@@ -68,7 +80,13 @@ const V3ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<PrevButton>
-				<Icon className="text-neutral-1 cursor-pointer" width={34} height={34} id="ArrowLeftCircleBg" strokeWidth={3} />
+				<Icon
+					className="text-neutral-1 cursor-pointer"
+					width={34}
+					height={34}
+					id="ArrowLeftCircleBg"
+					strokeWidth={3}
+				/>
 			</PrevButton>
 		</div>
 		<div
@@ -76,7 +94,13 @@ const V3ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<NextButton>
-				<Icon className="text-neutral-1 cursor-pointer" width={34} height={34} id="ArrowRightCircleBg" strokeWidth={3} />
+				<Icon
+					className="text-neutral-1 cursor-pointer"
+					width={34}
+					height={34}
+					id="ArrowRightCircleBg"
+					strokeWidth={3}
+				/>
 			</NextButton>
 		</div>
 	</>

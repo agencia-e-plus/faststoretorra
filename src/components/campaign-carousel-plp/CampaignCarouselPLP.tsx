@@ -120,7 +120,11 @@ export const CampaignCarouselPLP = (props: CampaignCarouselPLPProps) => {
 			>
 				<Slider className="carousel carousel-center col-span-full row-span-full w-full">
 					{images.map((image, idx) => (
-						<BannerSliderSlideItem key={`${image.desktop}-${image.mobile}-${idx}`} image={image} idx={idx} />
+						<BannerSliderSlideItem
+							key={`${image.desktop}-${image.mobile}-${idx}`}
+							image={image}
+							idx={idx}
+						/>
 					))}
 				</Slider>
 

@@ -24,7 +24,10 @@ export const FooterBrandStrip = (props: FooterBrandStripProps) => {
 				/>
 			) : null}
 			<div>
-				<RichText content={seo} className="font-lato text-neutral-1 mb-2 max-w-fit text-center [&_p]:text-sm [&_strong]:text-lg" />
+				<RichText
+					content={seo}
+					className="font-lato text-neutral-1 mb-2 max-w-fit text-center [&_p]:text-sm [&_strong]:text-lg"
+				/>
 			</div>
 		</div>
 	);

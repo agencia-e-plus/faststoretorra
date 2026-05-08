@@ -9,7 +9,8 @@ export const BANNER_SLIDER_MOCK: BannerSliderProps = {
 	infinite: true,
 	banners: [
 		{
-			desktop: 'https://assets.decocache.com/lojastorra-2/ea4cc633-9598-4d69-b451-cfc0bcc49373/1920x350px--full_middle.jpg',
+			desktop:
+				'https://assets.decocache.com/lojastorra-2/ea4cc633-9598-4d69-b451-cfc0bcc49373/1920x350px--full_middle.jpg',
 			mobile: 'https://assets.decocache.com/lojastorra-2/d0f66528-42d5-4a28-807b-6afd6cb68114/570x650px-mobile.jpg',
 			gaEvent: {
 				promotionName: 'cama-quentinha_home_full1',
@@ -49,7 +50,8 @@ export const BANNER_SLIDER_MOCK: BannerSliderProps = {
 			href: '/5319?sort=release%3Adesc&filter.productClusterIds=5319&page=1',
 		},
 		{
-			desktop: 'https://decoims.com/lojastorra-2/98a4a0b4-bf0a-4049-9048-45f8e113532f/1920x350px--full_middle.jpg',
+			desktop:
+				'https://decoims.com/lojastorra-2/98a4a0b4-bf0a-4049-9048-45f8e113532f/1920x350px--full_middle.jpg',
 			mobile: 'https://decoims.com/lojastorra-2/e429eb36-75de-4fce-86c1-e441cd5027dc/570x650px-mobile.jpg',
 			gaEvent: {
 				promotionName: 'achadinhos-para-casa_home_full1',

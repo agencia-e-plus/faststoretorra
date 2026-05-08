@@ -18,7 +18,9 @@ export const SearchBarResult = ({ searchTerm = '' }: Props) => {
 			<div className="desktop:justify-between desktop:gap-14 flex h-full w-full flex-col gap-4 py-2 pr-4 pl-4 lg:flex-row lg:pr-[48px] lg:pl-[56px]">
 				<TermList searchTerm={searchTerm} terms={terms} loading={loading} />
 
-				{terms.length > 0 && products.length > 0 && <div className="border-neutral-4 desktop:block hidden h-full border-l" />}
+				{terms.length > 0 && products.length > 0 && (
+					<div className="border-neutral-4 desktop:block hidden h-full border-l" />
+				)}
 
 				<ProductList products={products} searchTerm={searchTerm} loading={loading} />
 			</div>

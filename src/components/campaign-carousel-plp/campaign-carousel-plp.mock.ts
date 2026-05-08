@@ -36,7 +36,8 @@ export const CAMPAIGN_CAROUSEL_PLP_MOCK: CampaignCarouselPLPProps = {
 					},
 				},
 				{
-					desktop: 'https://decoims.com/lojastorra-2/01620a03-66ab-46bf-b8a6-da514ba4588d/1920x550px--Quintess-1-copiar.jpg',
+					desktop:
+						'https://decoims.com/lojastorra-2/01620a03-66ab-46bf-b8a6-da514ba4588d/1920x550px--Quintess-1-copiar.jpg',
 					mobile: 'https://decoims.com/lojastorra-2/c65d4f55-2369-446c-9c23-f091c7cdfc6b/570x650px-mobile-Quintess-1.jpg',
 					alt: 'Quintess a partir de R$49,99',
 					href: '/quintess',
@@ -53,7 +54,8 @@ export const CAMPAIGN_CAROUSEL_PLP_MOCK: CampaignCarouselPLPProps = {
 					},
 				},
 				{
-					desktop: 'https://assets.decocache.com/lojastorra-2/382840ef-101b-4074-8992-8d784224f90f/1920x350px--full_middle.jpg',
+					desktop:
+						'https://assets.decocache.com/lojastorra-2/382840ef-101b-4074-8992-8d784224f90f/1920x350px--full_middle.jpg',
 					mobile: 'https://assets.decocache.com/lojastorra-2/84100578-39c8-45a0-a382-0045f55daea9/570x650px-mobile.jpg',
 					alt: 'Jeans e Básicos a partir de 29,99',
 					href: '/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=feminino&filter.category-1=jeans&filter.category-1=basicos',

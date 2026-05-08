@@ -16,7 +16,13 @@ export interface CartBodyProps {
 	checkoutHref?: string;
 }
 
-export const CartBody = ({ loading, freeShippingTarget, checkoutHref = '/checkout', locale, currency }: CartBodyProps) => {
+export const CartBody = ({
+	loading,
+	freeShippingTarget,
+	checkoutHref = '/checkout',
+	locale,
+	currency,
+}: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
 	const { items, total, discounts, subtotal, updateItemQuantity, removeItem, messages } = useCart();
 
@@ -87,7 +93,9 @@ export const CartBody = ({ loading, freeShippingTarget, checkoutHref = '/checkou
 								{discounts > 0 && (
 									<div className="flex items-center justify-between px-4">
 										<span className="text-success-700 text-sm">Descontos:</span>
-										<span className="text-success-700 text-sm">{formatPrice(discounts, currency, locale)}</span>
+										<span className="text-success-700 text-sm">
+											{formatPrice(discounts, currency, locale)}
+										</span>
 									</div>
 								)}
 							</div>
@@ -122,7 +130,11 @@ export const CartBody = ({ loading, freeShippingTarget, checkoutHref = '/checkou
 										Fechar pedido
 									</Button>
 								</a>
-								<Button type="button" className="text-neutral-2 h-full text-center underline" onClick={dismiss}>
+								<Button
+									type="button"
+									className="text-neutral-2 h-full text-center underline"
+									onClick={dismiss}
+								>
 									Continuar comprando
 								</Button>
 							</div>

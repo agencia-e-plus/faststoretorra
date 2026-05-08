@@ -47,7 +47,10 @@ export const ProductShelfTimer = ({ timer }: { timer: ProductShelfTimerConfig })
 				>
 					Termina em:
 				</span>{' '}
-				<span className="w-[58px] text-sm leading-none font-semibold text-[#191A45]" style={{ color: layout?.textColor }}>
+				<span
+					className="w-[58px] text-sm leading-none font-semibold text-[#191A45]"
+					style={{ color: layout?.textColor }}
+				>
 					{pad(hours)}:{pad(minutes)}:{pad(seconds)}
 				</span>
 			</div>

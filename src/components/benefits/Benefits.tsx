@@ -121,7 +121,9 @@ export const Benefits = (props: BenefitsProps) => {
 												{inner}
 											</a>
 										) : (
-											<div className="flex max-w-full items-center justify-center gap-x-2">{inner}</div>
+											<div className="flex max-w-full items-center justify-center gap-x-2">
+												{inner}
+											</div>
 										)}
 									</div>
 								</SliderItem>
