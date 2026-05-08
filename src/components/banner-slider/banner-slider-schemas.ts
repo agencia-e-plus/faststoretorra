@@ -4,7 +4,7 @@ import type { BannerSliderProps } from './BannerSlider';
 import type { BannerSliderSlide, BannerSliderSlideGaEvent } from './banner-slider.types';
 import { MatcherConfigSchema } from '../../sdk/matcher';
 
-const BannerSliderSlideGaSchema: SchemaObject<BannerSliderSlideGaEvent> = {
+export const BannerSliderSlideGaSchema: SchemaObject<BannerSliderSlideGaEvent> = {
 	type: 'object',
 	title: 'Evento Analytics (opcional)',
 	properties: {
@@ -16,7 +16,7 @@ const BannerSliderSlideGaSchema: SchemaObject<BannerSliderSlideGaEvent> = {
 	},
 };
 
-const BannerSliderSlideSchema: SchemaObject<BannerSliderSlide> = {
+export const BannerSliderSlideSchema: SchemaObject<BannerSliderSlide> = {
 	type: 'object',
 	title: 'Slide',
 	required: ['desktop', 'mobile', 'alt'],

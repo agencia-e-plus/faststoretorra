@@ -9,8 +9,9 @@ export const useMatching = <T extends Matchable>(array: Array<T>): Array<T> => {
 	const { isMobile } = useDevice();
 
 	useEffect(() => {
+		const { pathname } = new URL(window.location.href);
 		const context: MatcherContext = {
-			currentUrl: window.location.href,
+			currentUrl: pathname,
 			isMobile,
 			// product: product ?? undefined,
 		};

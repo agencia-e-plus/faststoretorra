@@ -80,7 +80,9 @@ export const fromAdvancedProps = (props: AdvancedSearchProps): ClientManyProduct
 	return mergeDefaultVariables(props);
 };
 
-export const parseSearchProps = (props: SearchProps): ClientManyProductsQueryQueryVariables => {
+export const parseSearchProps = (props?: SearchProps): ClientManyProductsQueryQueryVariables => {
+	if (!props) return mergeDefaultVariables({});
+
 	switch (props.type) {
 		case 'cluster':
 			return fromClusterProps(props);

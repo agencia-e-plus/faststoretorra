@@ -11,6 +11,7 @@ import { HeaderSchema } from '../../src/components/header';
 import { FooterSchema } from '../../src/components/footer';
 import { BannerMosaicSchema } from '../../src/components/banner-mosaic';
 import { BannerSliderSchema } from '../../src/components/banner-slider';
+import { CampaignCarouselPLPSchema } from '../../src/components/campaign-carousel-plp';
 import { ProductShelfSchema } from '../../src/components/product-shelf';
 
 type Section = {
@@ -34,6 +35,10 @@ const sections: Section[] = [
 	{
 		name: 'BannerMosaic',
 		schema: BannerMosaicSchema,
+	},
+	{
+		name: 'CampaignCarouselPLP',
+		schema: CampaignCarouselPLPSchema,
 	},
 	{
 		name: 'Benefits',

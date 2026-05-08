@@ -2,7 +2,7 @@ import { useProductsQuery } from '@faststore/core';
 import { ClientManyProductsQueryQuery } from '@faststore/core/@generated/graphql';
 import { SearchProps, parseSearchProps } from '../sdk/vtex/search';
 
-export const useProducts = (searchProps: SearchProps) => {
+export const useProducts = (searchProps?: SearchProps) => {
 	const mergedVariables = parseSearchProps(searchProps);
 
 	const result = useProductsQuery(mergedVariables) as ClientManyProductsQueryQuery | undefined;

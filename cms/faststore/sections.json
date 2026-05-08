@@ -1098,6 +1098,371 @@
 		}
 	},
 	{
+		"name": "CampaignCarouselPLP",
+		"schema": {
+			"title": "Campaign Carousel PLP - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {},
+				"mode": "1920x350 | 570x650",
+				"groups": [
+					{
+						"label": "/feminino",
+						"preload": true,
+						"interval": 8,
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "url",
+									"urlRegex": "/feminino"
+								}
+							]
+						},
+						"images": [
+							{
+								"desktop": "https://assets.decocache.com/lojastorra-2/e1534ab1-ce9c-404b-b087-02f84e491171/1920x350px--full_middle-LP.jpg",
+								"mobile": "https://assets.decocache.com/lojastorra-2/79d09b1d-ca8f-4473-aa30-1269fbb54cc8/570x650px-mobile-LP.jpg",
+								"alt": "Tricôs L3P2",
+								"href": "/5584?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+								"gaEvent": {
+									"promotionName": "Tricos-fem_dpto-feminino_rotativo"
+								},
+								"matcherConfig": {
+									"matchers": [
+										{
+											"matcherType": "date",
+											"end": "2026-05-11T02:59:00.000Z"
+										}
+									]
+								}
+							},
+							{
+								"desktop": "https://decoims.com/lojastorra-2/01620a03-66ab-46bf-b8a6-da514ba4588d/1920x550px--Quintess-1-copiar.jpg",
+								"mobile": "https://decoims.com/lojastorra-2/c65d4f55-2369-446c-9c23-f091c7cdfc6b/570x650px-mobile-Quintess-1.jpg",
+								"alt": "Quintess a partir de R$49,99",
+								"href": "/quintess",
+								"gaEvent": {
+									"promotionName": "quintess_dpto-feminino_rotativo"
+								},
+								"matcherConfig": {
+									"matchers": [
+										{
+											"matcherType": "date",
+											"end": "2026-07-21T02:59:00.000Z"
+										}
+									]
+								}
+							},
+							{
+								"desktop": "https://assets.decocache.com/lojastorra-2/382840ef-101b-4074-8992-8d784224f90f/1920x350px--full_middle.jpg",
+								"mobile": "https://assets.decocache.com/lojastorra-2/84100578-39c8-45a0-a382-0045f55daea9/570x650px-mobile.jpg",
+								"alt": "Jeans e Básicos a partir de 29,99",
+								"href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=feminino&filter.category-1=jeans&filter.category-1=basicos",
+								"gaEvent": {
+									"promotionName": "jeans-e-basicos_dpto-feminino_rotativo"
+								},
+								"matcherConfig": {
+									"matchers": [
+										{
+											"matcherType": "date",
+											"end": "2026-07-11T02:59:00.000Z"
+										}
+									]
+								}
+							}
+						]
+					},
+					{
+						"label": "/feminino/blusas",
+						"interval": 8,
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "url",
+									"urlRegex": "/feminino/blusas"
+								}
+							]
+						},
+						"images": [
+							{
+								"desktop": "https://assets.decocache.com/lojastorra-2/9aa0d54b-072e-4297-8b1b-4199dfc4c197/1920x350px--full_middle-home.jpg",
+								"mobile": "https://assets.decocache.com/lojastorra-2/b4401e52-fb34-4264-bbae-11e2ed9dd4af/570x650px-mobile-home.gif",
+								"alt": "Blusas 2 peça",
+								"href": "/5684?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+								"gaEvent": {
+									"promotionName": "dep-blusas-fem_rotativo1"
+								},
+								"matcherConfig": {
+									"matchers": [
+										{
+											"matcherType": "date",
+											"start": "2026-04-07T14:59:00.000Z",
+											"end": "2026-05-11T02:59:00.000Z"
+										}
+									]
+								}
+							}
+						]
+					}
+				]
+			},
+			"description": "Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"mode": {
+					"type": "string",
+					"title": "Modo de dimensão",
+					"description": "Define width/height declarados das imagens por breakpoint.",
+					"enum": ["1920x550 | 570x650", "1920x350 | 570x650", "1920x350 | 720x750"],
+					"default": "1920x350 | 570x650"
+				},
+				"groups": {
+					"type": "array",
+					"title": "Grupos de banners",
+					"items": {
+						"type": "object",
+						"title": "Grupo de banners",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Nome do grupo (referência)"
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							},
+							"images": {
+								"type": "array",
+								"title": "Imagens",
+								"items": {
+									"type": "object",
+									"title": "Slide",
+									"required": ["desktop", "mobile", "alt"],
+									"properties": {
+										"desktop": {
+											"type": "string",
+											"title": "Imagem desktop",
+											"widget": {
+												"ui:widget": "media-gallery"
+											}
+										},
+										"mobile": {
+											"type": "string",
+											"title": "Imagem mobile",
+											"widget": {
+												"ui:widget": "media-gallery"
+											}
+										},
+										"alt": {
+											"type": "string",
+											"title": "Texto alternativo"
+										},
+										"href": {
+											"type": "string",
+											"title": "URL de destino (opcional)"
+										},
+										"target": {
+											"type": "boolean",
+											"title": "Abrir em nova aba",
+											"default": false
+										},
+										"gaEvent": {
+											"type": "object",
+											"title": "Evento Analytics (opcional)",
+											"properties": {
+												"promotionID": {
+													"type": "string",
+													"title": "promotion-id"
+												},
+												"promotionName": {
+													"type": "string",
+													"title": "promotion-name"
+												},
+												"locationID": {
+													"type": "string",
+													"title": "location-id"
+												},
+												"creativeName": {
+													"type": "string",
+													"title": "creative-name"
+												},
+												"creativeSlot": {
+													"type": "string",
+													"title": "creative-slot"
+												}
+											}
+										},
+										"matcherConfig": {
+											"type": "object",
+											"title": "Configuração de exibição (matcher)",
+											"description": "Defina as condições de visibilidade do elemento",
+											"properties": {
+												"matchers": {
+													"type": "array",
+													"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+													"items": {
+														"anyOf": [
+															{
+																"type": "object",
+																"title": "Período",
+																"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["date"],
+																		"default": "date"
+																	},
+																	"start": {
+																		"title": "Data de início (opcional)",
+																		"type": "string",
+																		"widget": {
+																			"ui:widget": "date-time"
+																		}
+																	},
+																	"end": {
+																		"title": "Data de fim (opcional)",
+																		"type": "string",
+																		"widget": {
+																			"ui:widget": "date-time"
+																		}
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Padrão de URL (regex)",
+																"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["url"],
+																		"default": "url"
+																	},
+																	"urlRegex": {
+																		"title": "Regex da URL",
+																		"type": "string"
+																	}
+																}
+															}
+														]
+													}
+												}
+											}
+										}
+									}
+								}
+							},
+							"preload": {
+								"type": "boolean",
+								"title": "Priorizar primeiro slide (LCP)",
+								"description": "Marque quando este banner for a maior imagem visível para otimização.",
+								"default": false
+							},
+							"interval": {
+								"type": "number",
+								"title": "Autoplay (segundos)",
+								"description": "0 desliga o avanço automático.",
+								"default": 5
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	{
 		"name": "Benefits",
 		"schema": {
 			"title": "Benefits - Lojas Torra",
