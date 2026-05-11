@@ -2,6 +2,7 @@ import { ProductGallerySection as RootProductGallerySection, getOverriddenSectio
 import { ProductShelfProductCard } from '../product-shelf/ProductShelfProductCard';
 import { DesktopProductFilters } from './DesktopProductFilters';
 import type { DesktopProductFiltersProps } from './desktop-filters.types';
+import { Section } from '../ui/Section';
 
 export const DesktopFilters = (props: DesktopProductFiltersProps) => {
 	return <DesktopProductFilters {...props} />;
@@ -20,5 +21,10 @@ const OverriddenProductGallerySection = getOverriddenSection({
 });
 
 export const ProductGallery = (props: any) => {
-	return <OverriddenProductGallerySection {...props} />;
+	const { sectionProps } = props;
+	return (
+		<Section {...sectionProps}>
+			<OverriddenProductGallerySection {...props} />
+		</Section>
+	);
 };
