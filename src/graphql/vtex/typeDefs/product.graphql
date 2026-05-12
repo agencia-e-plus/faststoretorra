@@ -1,10 +1,10 @@
-type Installments {
-	installmentPaymentSystemName: String!
-	installmentValue: Float!
-	installmentInterest: Float!
-	installmentNumber: Float!
+type UnitPriceSpecification {
+	priceComponentType: String!
+	priceType: String!
+	billingDuration: Float!
+	billingIncrement: Float!
 }
 
-extend type StoreProduct {
-	availableInstallments: [Installments!]!
+extend type StoreOffer {
+	priceSpecification: [UnitPriceSpecification!]!
 }

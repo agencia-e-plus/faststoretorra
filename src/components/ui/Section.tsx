@@ -1,5 +1,6 @@
 import React, { CSSProperties, HTMLAttributes } from 'react';
 import { useDevice } from '../../hooks/useDevice';
+import { twMerge } from 'tailwind-merge';
 
 export interface SectionProps extends HTMLAttributes<HTMLDivElement> {
 	/**
@@ -22,7 +23,7 @@ const DEFAULT_DESKTOP_MARGIN_TOP = '0px';
 const DEFAULT_DESKTOP_MARGIN_BOTTOM = '0px';
 
 export const Section = (props: SectionProps) => {
-	const { mobile, desktop, ...htmlAttributes } = props;
+	const { mobile, desktop, className, ...htmlAttributes } = props;
 	const { isMobile } = useDevice();
 
 	const marginTop = isMobile
@@ -33,7 +34,13 @@ export const Section = (props: SectionProps) => {
 		? (mobile?.marginBottom ?? DEFAULT_MOBILE_MARGIN_BOTTOM)
 		: (desktop?.marginBottom ?? DEFAULT_DESKTOP_MARGIN_BOTTOM);
 
-	return <section style={{ marginTop, marginBottom }} {...htmlAttributes} />;
+	return (
+		<section
+			style={{ marginTop, marginBottom }}
+			className={twMerge('z-base relative', className)}
+			{...htmlAttributes}
+		/>
+	);
 };
 
 export const SectionSchema: SchemaObject<SectionProps> = {

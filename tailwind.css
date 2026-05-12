@@ -900,3 +900,7 @@ body {
 .microphone-icon-active {
 	color: #e00000;
 }
+
+.section-scroll-to-top-button {
+	display: none;
+}

@@ -1,5 +1,3 @@
-import type { ProductSummary_ProductFragment } from '@faststore/core/@generated/graphql';
-
 import { formatPrice } from '../../sdk/format';
 import { Image } from '../ui/Image';
 import type { ProductShelfSeal, ProductShelfTimer as ProductShelfTimerConfig } from './product-shelf-data';
@@ -11,6 +9,8 @@ import {
 	shelfDiscountPercent,
 } from './product-shelf-data';
 import { ProductShelfTimer } from './ProductShelfTimer';
+import { Icon } from '../ui/Icon';
+import { Product, getProductPricing } from '../../sdk/vtex/product';
 
 const SealBadge = ({ seal }: { seal: ProductShelfSeal }) => {
 	const sizeParts = seal.size?.split('x');
@@ -35,7 +35,7 @@ const SealBadge = ({ seal }: { seal: ProductShelfSeal }) => {
 };
 
 export interface ProductShelfProductCardProps {
-	product: ProductSummary_ProductFragment;
+	product: Product;
 	seals?: ProductShelfSeal[];
 	timers?: ProductShelfTimerConfig[];
 }
@@ -51,6 +51,8 @@ export const ProductShelfProductCard = ({ product, seals = [], timers = [] }: Pr
 	const hasDiscount = !!price && !!listPrice && listPrice > price;
 	const discountPct = shelfDiscountPercent(listPrice, price);
 	const available = isShelfProductAvailable(product);
+
+	const { bestInstallment } = getProductPricing(product);
 
 	const images = product.image ?? [];
 	const front = images[0];
@@ -124,16 +126,29 @@ export const ProductShelfProductCard = ({ product, seals = [], timers = [] }: Pr
 					</h3>
 
 					{available ? (
-						<div className="flex flex-col gap-1">
-							<div className="flex flex-row items-center gap-x-2">
-								{hasDiscount ? (
-									<div className="text-light text-neutral-2 text-sm line-through">
-										{formatPrice(listPrice)}
+						<>
+							<div className="flex flex-col gap-1">
+								<div className="flex flex-row items-center gap-x-2">
+									{hasDiscount ? (
+										<div className="text-light text-neutral-2 text-sm line-through">
+											{formatPrice(listPrice)}
+										</div>
+									) : null}
+									<div className="text-primary-700 font-lato text-lg font-bold">
+										{formatPrice(price)}
 									</div>
-								) : null}
-								<div className="text-primary-700 font-lato text-lg font-bold">{formatPrice(price)}</div>
+								</div>
 							</div>
-						</div>
+
+							<div className="text-neutral-1 flex items-center gap-2 text-sm">
+								<Icon id="Card" width={21} height={15} />
+								<div>
+									<span className="font-semibold">Parcele</span>{' '}
+									<strong>{bestInstallment.billingDuration}x</strong> de{' '}
+									<strong>{formatPrice(bestInstallment.billingIncrement)}</strong>
+								</div>
+							</div>
+						</>
 					) : (
 						<div className="text-neutral-1 font-lato flex flex-col gap-2">
 							<span className="text-lg font-extrabold">Produto Indisponível</span>

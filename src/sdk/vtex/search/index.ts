@@ -1,10 +1,4 @@
-import {
-	ClientManyProductsQueryQuery,
-	ClientManyProductsQueryQueryVariables,
-	IStoreSelectedFacet,
-} from '@faststore/core/@generated/graphql';
-
-export type Product = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];
+import { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from '@faststore/core/@generated/graphql';
 
 export interface ClusterSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
 	type: 'cluster';
