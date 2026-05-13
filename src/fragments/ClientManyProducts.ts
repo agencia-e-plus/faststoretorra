@@ -16,7 +16,28 @@ export const fragment = gql`
 				}
 				edges {
 					node {
-						...CustomProductSummary_product
+						...ProductSummary_product
+						offers {
+							lowPrice
+							lowPriceWithTaxes
+							offers {
+								availability
+								price
+								listPrice
+								listPriceWithTaxes
+								priceWithTaxes
+								quantity
+								seller {
+									identifier
+								}
+								priceSpecification {
+									priceComponentType
+									priceType
+									billingDuration
+									billingIncrement
+								}
+							}
+						}
 					}
 				}
 			}
