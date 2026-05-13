@@ -1,0 +1,1722 @@
+{
+	"facets": [
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "category-2",
+			"label": "Categoria",
+			"values": [
+				{
+					"label": "Blusas",
+					"quantity": 3429,
+					"selected": false,
+					"value": "blusas"
+				},
+				{
+					"label": "Calças",
+					"quantity": 770,
+					"selected": false,
+					"value": "calcas"
+				},
+				{
+					"label": "Camisas",
+					"quantity": 152,
+					"selected": false,
+					"value": "camisas"
+				},
+				{
+					"label": "Cardigans e Suéteres",
+					"quantity": 177,
+					"selected": false,
+					"value": "cardigans-e-sueteres"
+				},
+				{
+					"label": "Casacos e Jaquetas",
+					"quantity": 259,
+					"selected": false,
+					"value": "casacos-e-jaquetas"
+				},
+				{
+					"label": "Esporte Feminino",
+					"quantity": 40,
+					"selected": false,
+					"value": "esporte-feminino"
+				},
+				{
+					"label": "Esporte Plus Feminino",
+					"quantity": 22,
+					"selected": false,
+					"value": "esporte-plus-feminino"
+				},
+				{
+					"label": "Feminino",
+					"quantity": 6,
+					"selected": false,
+					"value": "feminino"
+				},
+				{
+					"label": "Feminino Básicos",
+					"quantity": 275,
+					"selected": false,
+					"value": "feminino-basicos"
+				},
+				{
+					"label": "Feminino Calçados",
+					"quantity": 1,
+					"selected": false,
+					"value": "feminino-calcados"
+				},
+				{
+					"label": "Feminino Jeans",
+					"quantity": 671,
+					"selected": false,
+					"value": "feminino-jeans"
+				},
+				{
+					"label": "Feminino Personagens",
+					"quantity": 299,
+					"selected": false,
+					"value": "feminino-personagens"
+				},
+				{
+					"label": "Feminino Plus Size",
+					"quantity": 890,
+					"selected": false,
+					"value": "feminino-plus-size"
+				},
+				{
+					"label": "Feminino Plus Size Básicos",
+					"quantity": 14,
+					"selected": false,
+					"value": "feminino-plus-size-basicos"
+				},
+				{
+					"label": "Feminino Plus Size Jeans",
+					"quantity": 61,
+					"selected": false,
+					"value": "feminino-plus-size-jeans"
+				},
+				{
+					"label": "Infantil Personagens",
+					"quantity": 3,
+					"selected": false,
+					"value": "infantil-personagens"
+				},
+				{
+					"label": "Moda Praia",
+					"quantity": 343,
+					"selected": false,
+					"value": "moda-praia"
+				},
+				{
+					"label": "Moletons",
+					"quantity": 211,
+					"selected": false,
+					"value": "moletons"
+				},
+				{
+					"label": "Saias",
+					"quantity": 351,
+					"selected": false,
+					"value": "saias"
+				},
+				{
+					"label": "Shorts e Bermudas",
+					"quantity": 751,
+					"selected": false,
+					"value": "shorts-e-bermudas"
+				},
+				{
+					"label": "Vestidos e Macacões",
+					"quantity": 817,
+					"selected": false,
+					"value": "vestidos-e-macacoes"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "category-3",
+			"label": "Subcategoria",
+			"values": [
+				{
+					"label": "Bermudas, Shorts e Saias",
+					"quantity": 22,
+					"selected": false,
+					"value": "bermudas-shorts-e-saias"
+				},
+				{
+					"label": "Blusas",
+					"quantity": 417,
+					"selected": false,
+					"value": "blusas"
+				},
+				{
+					"label": "Blusas e Camisas",
+					"quantity": 202,
+					"selected": false,
+					"value": "blusas-e-camisas"
+				},
+				{
+					"label": "Blusas e Regatas",
+					"quantity": 13,
+					"selected": false,
+					"value": "blusas-e-regatas"
+				},
+				{
+					"label": "Calças",
+					"quantity": 453,
+					"selected": false,
+					"value": "calcas"
+				},
+				{
+					"label": "Calças e Leggings",
+					"quantity": 28,
+					"selected": false,
+					"value": "calcas-e-leggings"
+				},
+				{
+					"label": "Camisas",
+					"quantity": 25,
+					"selected": false,
+					"value": "camisas"
+				},
+				{
+					"label": "Cardigans e Suéteres",
+					"quantity": 28,
+					"selected": false,
+					"value": "cardigans-e-sueteres"
+				},
+				{
+					"label": "Casacos e Jaquetas",
+					"quantity": 54,
+					"selected": false,
+					"value": "casacos-e-jaquetas"
+				},
+				{
+					"label": "Chinelos Feminino",
+					"quantity": 1,
+					"selected": false,
+					"value": "chinelos-feminino"
+				},
+				{
+					"label": "Jaquetas e Parkas",
+					"quantity": 20,
+					"selected": false,
+					"value": "jaquetas-e-parkas"
+				},
+				{
+					"label": "Moda Praia",
+					"quantity": 48,
+					"selected": false,
+					"value": "moda-praia"
+				},
+				{
+					"label": "Moletons",
+					"quantity": 22,
+					"selected": false,
+					"value": "moletons"
+				},
+				{
+					"label": "Saia",
+					"quantity": 74,
+					"selected": false,
+					"value": "saia"
+				},
+				{
+					"label": "Saias",
+					"quantity": 31,
+					"selected": false,
+					"value": "saias"
+				},
+				{
+					"label": "Shorts e Bermudas",
+					"quantity": 402,
+					"selected": false,
+					"value": "shorts-e-bermudas"
+				},
+				{
+					"label": "Suéteres e Tricôs",
+					"quantity": 3,
+					"selected": false,
+					"value": "sueteres-e-tricos"
+				},
+				{
+					"label": "Tops",
+					"quantity": 6,
+					"selected": false,
+					"value": "tops"
+				},
+				{
+					"label": "Vestidos e Macacões",
+					"quantity": 137,
+					"selected": false,
+					"value": "vestidos-e-macacoes"
+				},
+				{
+					"label": "Vestidos, Macacões e Tops",
+					"quantity": 1,
+					"selected": false,
+					"value": "vestidos-macacoes-e-tops"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetRange",
+			"key": "price",
+			"label": "Preço",
+			"max": {
+				"absolute": 359.99,
+				"selected": 359.99
+			},
+			"min": {
+				"absolute": 11.99,
+				"selected": 11.99
+			}
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "cintura",
+			"label": "Cintura",
+			"values": [
+				{
+					"label": "Cintura Alta",
+					"quantity": 111,
+					"selected": false,
+					"value": "cintura-alta"
+				},
+				{
+					"label": "Cintura Baixa",
+					"quantity": 2,
+					"selected": false,
+					"value": "cintura-baixa"
+				},
+				{
+					"label": "Cintura Média",
+					"quantity": 134,
+					"selected": false,
+					"value": "cintura-media"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "comprimento",
+			"label": "Comprimento",
+			"values": [
+				{
+					"label": "Curto",
+					"quantity": 674,
+					"selected": false,
+					"value": "curto"
+				},
+				{
+					"label": "Longo",
+					"quantity": 176,
+					"selected": false,
+					"value": "longo"
+				},
+				{
+					"label": "Midi",
+					"quantity": 292,
+					"selected": false,
+					"value": "midi"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "cor",
+			"label": "Cor",
+			"values": [
+				{
+					"label": "Amarelo",
+					"quantity": 98,
+					"selected": false,
+					"value": "amarelo"
+				},
+				{
+					"label": "Azul",
+					"quantity": 543,
+					"selected": false,
+					"value": "azul"
+				},
+				{
+					"label": "Bege",
+					"quantity": 783,
+					"selected": false,
+					"value": "bege"
+				},
+				{
+					"label": "Branco",
+					"quantity": 753,
+					"selected": false,
+					"value": "branco"
+				},
+				{
+					"label": "Cinza",
+					"quantity": 332,
+					"selected": false,
+					"value": "cinza"
+				},
+				{
+					"label": "Cores Sortidas",
+					"quantity": 5,
+					"selected": false,
+					"value": "cores-sortidas"
+				},
+				{
+					"label": "Dourado",
+					"quantity": 4,
+					"selected": false,
+					"value": "dourado"
+				},
+				{
+					"label": "Laranja",
+					"quantity": 115,
+					"selected": false,
+					"value": "laranja"
+				},
+				{
+					"label": "Lilás",
+					"quantity": 18,
+					"selected": false,
+					"value": "lilas"
+				},
+				{
+					"label": "Marinho",
+					"quantity": 245,
+					"selected": false,
+					"value": "marinho"
+				},
+				{
+					"label": "Marrom",
+					"quantity": 195,
+					"selected": false,
+					"value": "marrom"
+				},
+				{
+					"label": "Mostarda",
+					"quantity": 5,
+					"selected": false,
+					"value": "mostarda"
+				},
+				{
+					"label": "Off White",
+					"quantity": 347,
+					"selected": false,
+					"value": "off-white"
+				},
+				{
+					"label": "Prateado",
+					"quantity": 7,
+					"selected": false,
+					"value": "prateado"
+				},
+				{
+					"label": "Preto",
+					"quantity": 2036,
+					"selected": false,
+					"value": "preto"
+				},
+				{
+					"label": "Rosa",
+					"quantity": 577,
+					"selected": false,
+					"value": "rosa"
+				},
+				{
+					"label": "Roxo",
+					"quantity": 22,
+					"selected": false,
+					"value": "roxo"
+				},
+				{
+					"label": "Terracota",
+					"quantity": 31,
+					"selected": false,
+					"value": "terracota"
+				},
+				{
+					"label": "Verde",
+					"quantity": 484,
+					"selected": false,
+					"value": "verde"
+				},
+				{
+					"label": "Vermelho",
+					"quantity": 331,
+					"selected": false,
+					"value": "vermelho"
+				},
+				{
+					"label": "Vinho",
+					"quantity": 168,
+					"selected": false,
+					"value": "vinho"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "genero",
+			"label": "Gênero",
+			"values": [
+				{
+					"label": "Feminino",
+					"quantity": 7073,
+					"selected": false,
+					"value": "feminino"
+				},
+				{
+					"label": "Menina",
+					"quantity": 1,
+					"selected": false,
+					"value": "menina"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "gola-decote",
+			"label": "Gola/Decote",
+			"values": [
+				{
+					"label": "Decote Canoa",
+					"quantity": 57,
+					"selected": false,
+					"value": "decote-canoa"
+				},
+				{
+					"label": "Decote Degagê",
+					"quantity": 17,
+					"selected": false,
+					"value": "decote-degage"
+				},
+				{
+					"label": "Decote Quadrado",
+					"quantity": 170,
+					"selected": false,
+					"value": "decote-quadrado"
+				},
+				{
+					"label": "Decote Redondo",
+					"quantity": 2334,
+					"selected": false,
+					"value": "decote-redondo"
+				},
+				{
+					"label": "Decote V",
+					"quantity": 549,
+					"selected": false,
+					"value": "decote-v"
+				},
+				{
+					"label": "Gola Alta",
+					"quantity": 159,
+					"selected": false,
+					"value": "gola-alta"
+				},
+				{
+					"label": "Gola Careca",
+					"quantity": 1,
+					"selected": false,
+					"value": "gola-careca"
+				},
+				{
+					"label": "Gola Padre",
+					"quantity": 2,
+					"selected": false,
+					"value": "gola-padre"
+				},
+				{
+					"label": "Gola Polo",
+					"quantity": 40,
+					"selected": false,
+					"value": "gola-polo"
+				},
+				{
+					"label": "Gola V",
+					"quantity": 1,
+					"selected": false,
+					"value": "gola-v"
+				},
+				{
+					"label": "Ombro a Ombro",
+					"quantity": 107,
+					"selected": false,
+					"value": "ombro-a-ombro"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "lavagem",
+			"label": "Lavagem",
+			"values": [
+				{
+					"label": "Color",
+					"quantity": 171,
+					"selected": false,
+					"value": "color"
+				},
+				{
+					"label": "Estonado",
+					"quantity": 10,
+					"selected": false,
+					"value": "estonado"
+				},
+				{
+					"label": "Jeans Black",
+					"quantity": 51,
+					"selected": false,
+					"value": "jeans-black"
+				},
+				{
+					"label": "Jeans Claro",
+					"quantity": 114,
+					"selected": false,
+					"value": "jeans-claro"
+				},
+				{
+					"label": "Jeans Escuro",
+					"quantity": 119,
+					"selected": false,
+					"value": "jeans-escuro"
+				},
+				{
+					"label": "Marmorizado",
+					"quantity": 12,
+					"selected": false,
+					"value": "marmorizado"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "mangas",
+			"label": "Mangas",
+			"values": [
+				{
+					"label": "Manga 3/4",
+					"quantity": 35,
+					"selected": false,
+					"value": "manga-3-4"
+				},
+				{
+					"label": "Manga 7/8",
+					"quantity": 24,
+					"selected": false,
+					"value": "manga-7-8"
+				},
+				{
+					"label": "Manga Curta",
+					"quantity": 1992,
+					"selected": false,
+					"value": "manga-curta"
+				},
+				{
+					"label": "Manga Longa",
+					"quantity": 415,
+					"selected": false,
+					"value": "manga-longa"
+				},
+				{
+					"label": "Sem Mangas",
+					"quantity": 1087,
+					"selected": false,
+					"value": "sem-mangas"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "brand",
+			"label": "Marca",
+			"values": [
+				{
+					"label": "Aishty",
+					"quantity": 49,
+					"selected": false,
+					"value": "aishty"
+				},
+				{
+					"label": "Basicamente",
+					"quantity": 14,
+					"selected": false,
+					"value": "basicamente"
+				},
+				{
+					"label": "Berry & Co.",
+					"quantity": 1014,
+					"selected": false,
+					"value": "berry---co-"
+				},
+				{
+					"label": "Biotipo",
+					"quantity": 26,
+					"selected": false,
+					"value": "biotipo"
+				},
+				{
+					"label": "Cartoon Network",
+					"quantity": 1,
+					"selected": false,
+					"value": "cartoon-network"
+				},
+				{
+					"label": "DC Comics",
+					"quantity": 1,
+					"selected": false,
+					"value": "dc-comics"
+				},
+				{
+					"label": "Disney",
+					"quantity": 195,
+					"selected": false,
+					"value": "disney"
+				},
+				{
+					"label": "Donatta",
+					"quantity": 529,
+					"selected": false,
+					"value": "donatta"
+				},
+				{
+					"label": "Fitter",
+					"quantity": 35,
+					"selected": false,
+					"value": "fitter"
+				},
+				{
+					"label": "Gangster",
+					"quantity": 1,
+					"selected": false,
+					"value": "gangster"
+				},
+				{
+					"label": "Girl's Talk",
+					"quantity": 559,
+					"selected": false,
+					"value": "girl-s-talk"
+				},
+				{
+					"label": "Go Inside",
+					"quantity": 2,
+					"selected": false,
+					"value": "go-inside"
+				},
+				{
+					"label": "Havaianas",
+					"quantity": 1,
+					"selected": false,
+					"value": "havaianas"
+				},
+				{
+					"label": "Lola",
+					"quantity": 7,
+					"selected": false,
+					"value": "lola"
+				},
+				{
+					"label": "Looney Tunes",
+					"quantity": 13,
+					"selected": false,
+					"value": "looney-tunes"
+				},
+				{
+					"label": "LUV",
+					"quantity": 912,
+					"selected": false,
+					"value": "luv"
+				},
+				{
+					"label": "Marguerite",
+					"quantity": 183,
+					"selected": false,
+					"value": "marguerite"
+				},
+				{
+					"label": "Nickelodeon",
+					"quantity": 11,
+					"selected": false,
+					"value": "nickelodeon"
+				},
+				{
+					"label": "Peanuts",
+					"quantity": 13,
+					"selected": false,
+					"value": "peanuts"
+				},
+				{
+					"label": "Quintess",
+					"quantity": 304,
+					"selected": false,
+					"value": "quintess"
+				},
+				{
+					"label": "Sanrio",
+					"quantity": 36,
+					"selected": false,
+					"value": "sanrio"
+				},
+				{
+					"label": "Sawary",
+					"quantity": 22,
+					"selected": false,
+					"value": "sawary"
+				},
+				{
+					"label": "Selene",
+					"quantity": 2,
+					"selected": false,
+					"value": "selene"
+				},
+				{
+					"label": "TORRA",
+					"quantity": 2801,
+					"selected": false,
+					"value": "torra"
+				},
+				{
+					"label": "Unique",
+					"quantity": 291,
+					"selected": false,
+					"value": "unique"
+				},
+				{
+					"label": "Vizzy",
+					"quantity": 13,
+					"selected": false,
+					"value": "vizzy"
+				},
+				{
+					"label": "Vizzy Jeans",
+					"quantity": 41,
+					"selected": false,
+					"value": "vizzy-jeans"
+				},
+				{
+					"label": "Warner",
+					"quantity": 30,
+					"selected": false,
+					"value": "warner"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "material",
+			"label": "Material",
+			"values": [
+				{
+					"label": "Algodão",
+					"quantity": 24,
+					"selected": false,
+					"value": "algodao"
+				},
+				{
+					"label": "Bengaline",
+					"quantity": 1,
+					"selected": false,
+					"value": "bengaline"
+				},
+				{
+					"label": "Cirrê",
+					"quantity": 3,
+					"selected": false,
+					"value": "cirre"
+				},
+				{
+					"label": "Cotelê",
+					"quantity": 2,
+					"selected": false,
+					"value": "cotele"
+				},
+				{
+					"label": "Crepe",
+					"quantity": 13,
+					"selected": false,
+					"value": "crepe"
+				},
+				{
+					"label": "Jeans",
+					"quantity": 433,
+					"selected": false,
+					"value": "jeans"
+				},
+				{
+					"label": "Laise",
+					"quantity": 5,
+					"selected": false,
+					"value": "laise"
+				},
+				{
+					"label": "Linho",
+					"quantity": 6,
+					"selected": false,
+					"value": "linho"
+				},
+				{
+					"label": "Liocel",
+					"quantity": 4,
+					"selected": false,
+					"value": "liocel"
+				},
+				{
+					"label": "Moletinho",
+					"quantity": 14,
+					"selected": false,
+					"value": "moletinho"
+				},
+				{
+					"label": "Moletom",
+					"quantity": 28,
+					"selected": false,
+					"value": "moletom"
+				},
+				{
+					"label": "Poliamida",
+					"quantity": 23,
+					"selected": false,
+					"value": "poliamida"
+				},
+				{
+					"label": "Poliéster",
+					"quantity": 258,
+					"selected": false,
+					"value": "poliester"
+				},
+				{
+					"label": "Sarja",
+					"quantity": 230,
+					"selected": false,
+					"value": "sarja"
+				},
+				{
+					"label": "Sintético",
+					"quantity": 2,
+					"selected": false,
+					"value": "sintetico"
+				},
+				{
+					"label": "Suplex",
+					"quantity": 2,
+					"selected": false,
+					"value": "suplex"
+				},
+				{
+					"label": "Tricô",
+					"quantity": 13,
+					"selected": false,
+					"value": "trico"
+				},
+				{
+					"label": "Veludo",
+					"quantity": 2,
+					"selected": false,
+					"value": "veludo"
+				},
+				{
+					"label": "Viscose",
+					"quantity": 128,
+					"selected": false,
+					"value": "viscose"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "modelo",
+			"label": "Modelo",
+			"values": [
+				{
+					"label": "Balloon",
+					"quantity": 6,
+					"selected": false,
+					"value": "balloon"
+				},
+				{
+					"label": "Baloon",
+					"quantity": 1,
+					"selected": false,
+					"value": "baloon"
+				},
+				{
+					"label": "Boot Cut",
+					"quantity": 1,
+					"selected": false,
+					"value": "boot-cut"
+				},
+				{
+					"label": "Cargo",
+					"quantity": 11,
+					"selected": false,
+					"value": "cargo"
+				},
+				{
+					"label": "Cenoura",
+					"quantity": 2,
+					"selected": false,
+					"value": "cenoura"
+				},
+				{
+					"label": "Cigarrete",
+					"quantity": 35,
+					"selected": false,
+					"value": "cigarrete"
+				},
+				{
+					"label": "Clochard",
+					"quantity": 12,
+					"selected": false,
+					"value": "clochard"
+				},
+				{
+					"label": "Cropped",
+					"quantity": 8,
+					"selected": false,
+					"value": "cropped"
+				},
+				{
+					"label": "Flare",
+					"quantity": 25,
+					"selected": false,
+					"value": "flare"
+				},
+				{
+					"label": "Jogger",
+					"quantity": 4,
+					"selected": false,
+					"value": "jogger"
+				},
+				{
+					"label": "Legging",
+					"quantity": 1,
+					"selected": false,
+					"value": "legging"
+				},
+				{
+					"label": "Mom",
+					"quantity": 23,
+					"selected": false,
+					"value": "mom"
+				},
+				{
+					"label": "Pantalona",
+					"quantity": 6,
+					"selected": false,
+					"value": "pantalona"
+				},
+				{
+					"label": "Paper Bag",
+					"quantity": 3,
+					"selected": false,
+					"value": "paper-bag"
+				},
+				{
+					"label": "Reta",
+					"quantity": 24,
+					"selected": false,
+					"value": "reta"
+				},
+				{
+					"label": "Skinny",
+					"quantity": 52,
+					"selected": false,
+					"value": "skinny"
+				},
+				{
+					"label": "Slim",
+					"quantity": 1,
+					"selected": false,
+					"value": "slim"
+				},
+				{
+					"label": "Wide Leg",
+					"quantity": 54,
+					"selected": false,
+					"value": "wide-leg"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "personagem",
+			"label": "Personagem",
+			"values": [
+				{
+					"label": "Angel",
+					"quantity": 2,
+					"selected": false,
+					"value": "angel"
+				},
+				{
+					"label": "Bambi",
+					"quantity": 3,
+					"selected": false,
+					"value": "bambi"
+				},
+				{
+					"label": "Cartoon Network",
+					"quantity": 1,
+					"selected": false,
+					"value": "cartoon-network"
+				},
+				{
+					"label": "Cinnamoroll",
+					"quantity": 1,
+					"selected": false,
+					"value": "cinnamoroll"
+				},
+				{
+					"label": "Disney",
+					"quantity": 173,
+					"selected": false,
+					"value": "disney"
+				},
+				{
+					"label": "Frajola",
+					"quantity": 1,
+					"selected": false,
+					"value": "frajola"
+				},
+				{
+					"label": "Garfield",
+					"quantity": 12,
+					"selected": false,
+					"value": "garfield"
+				},
+				{
+					"label": "Hello Kitty",
+					"quantity": 27,
+					"selected": false,
+					"value": "hello-kitty"
+				},
+				{
+					"label": "Kuromi",
+					"quantity": 6,
+					"selected": false,
+					"value": "kuromi"
+				},
+				{
+					"label": "Lola",
+					"quantity": 5,
+					"selected": false,
+					"value": "lola"
+				},
+				{
+					"label": "Looney Tunes",
+					"quantity": 30,
+					"selected": false,
+					"value": "looney-tunes"
+				},
+				{
+					"label": "Margarida",
+					"quantity": 4,
+					"selected": false,
+					"value": "margarida"
+				},
+				{
+					"label": "Mickey",
+					"quantity": 47,
+					"selected": false,
+					"value": "mickey"
+				},
+				{
+					"label": "Minnie",
+					"quantity": 42,
+					"selected": false,
+					"value": "minnie"
+				},
+				{
+					"label": "Monstros SA",
+					"quantity": 2,
+					"selected": false,
+					"value": "monstros-sa"
+				},
+				{
+					"label": "Nickelodeon",
+					"quantity": 9,
+					"selected": false,
+					"value": "nickelodeon"
+				},
+				{
+					"label": "O Laboratório de Dexter",
+					"quantity": 1,
+					"selected": false,
+					"value": "o-laboratorio-de-dexter"
+				},
+				{
+					"label": "Os Flintstones",
+					"quantity": 1,
+					"selected": false,
+					"value": "os-flintstones"
+				},
+				{
+					"label": "Pato Donald",
+					"quantity": 2,
+					"selected": false,
+					"value": "pato-donald"
+				},
+				{
+					"label": "Patolino",
+					"quantity": 3,
+					"selected": false,
+					"value": "patolino"
+				},
+				{
+					"label": "Pernalonga",
+					"quantity": 24,
+					"selected": false,
+					"value": "pernalonga"
+				},
+				{
+					"label": "Piu-Piu",
+					"quantity": 9,
+					"selected": false,
+					"value": "piu-piu"
+				},
+				{
+					"label": "Pluto",
+					"quantity": 1,
+					"selected": false,
+					"value": "pluto"
+				},
+				{
+					"label": "Rugrats - Os Anjinhos",
+					"quantity": 2,
+					"selected": false,
+					"value": "rugrats---os-anjinhos"
+				},
+				{
+					"label": "Sanrio",
+					"quantity": 19,
+					"selected": false,
+					"value": "sanrio"
+				},
+				{
+					"label": "Sasuke",
+					"quantity": 1,
+					"selected": false,
+					"value": "sasuke"
+				},
+				{
+					"label": "Scooby Doo",
+					"quantity": 3,
+					"selected": false,
+					"value": "scooby-doo"
+				},
+				{
+					"label": "Sininho",
+					"quantity": 1,
+					"selected": false,
+					"value": "sininho"
+				},
+				{
+					"label": "Snoopy",
+					"quantity": 14,
+					"selected": false,
+					"value": "snoopy"
+				},
+				{
+					"label": "Stitch",
+					"quantity": 93,
+					"selected": false,
+					"value": "stitch"
+				},
+				{
+					"label": "Taz",
+					"quantity": 1,
+					"selected": false,
+					"value": "taz"
+				},
+				{
+					"label": "Tico e Teco",
+					"quantity": 1,
+					"selected": false,
+					"value": "tico-e-teco"
+				},
+				{
+					"label": "Tom e Jerry",
+					"quantity": 3,
+					"selected": false,
+					"value": "tom-e-jerry"
+				},
+				{
+					"label": "Toy Story",
+					"quantity": 3,
+					"selected": false,
+					"value": "toy-story"
+				},
+				{
+					"label": "Ursinhos Carinhosos",
+					"quantity": 8,
+					"selected": false,
+					"value": "ursinhos-carinhosos"
+				},
+				{
+					"label": "Wandinha",
+					"quantity": 1,
+					"selected": false,
+					"value": "wandinha"
+				},
+				{
+					"label": "Warner",
+					"quantity": 26,
+					"selected": false,
+					"value": "warner"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "subcategorias",
+			"label": "Subcategorias",
+			"values": [
+				{
+					"label": "Batas",
+					"quantity": 1,
+					"selected": false,
+					"value": "batas"
+				},
+				{
+					"label": "Bermudas",
+					"quantity": 89,
+					"selected": false,
+					"value": "bermudas"
+				},
+				{
+					"label": "Blazer",
+					"quantity": 13,
+					"selected": false,
+					"value": "blazer"
+				},
+				{
+					"label": "Blusas",
+					"quantity": 1946,
+					"selected": false,
+					"value": "blusas"
+				},
+				{
+					"label": "Blusões",
+					"quantity": 80,
+					"selected": false,
+					"value": "blusoes"
+				},
+				{
+					"label": "Bodies",
+					"quantity": 67,
+					"selected": false,
+					"value": "bodies"
+				},
+				{
+					"label": "Bolsas",
+					"quantity": 4,
+					"selected": false,
+					"value": "bolsas"
+				},
+				{
+					"label": "Calças",
+					"quantity": 782,
+					"selected": false,
+					"value": "calcas"
+				},
+				{
+					"label": "Calcinhas",
+					"quantity": 136,
+					"selected": false,
+					"value": "calcinhas"
+				},
+				{
+					"label": "Camisas",
+					"quantity": 154,
+					"selected": false,
+					"value": "camisas"
+				},
+				{
+					"label": "Camisetas",
+					"quantity": 494,
+					"selected": false,
+					"value": "camisetas"
+				},
+				{
+					"label": "Capas",
+					"quantity": 7,
+					"selected": false,
+					"value": "capas"
+				},
+				{
+					"label": "Cardigans",
+					"quantity": 68,
+					"selected": false,
+					"value": "cardigans"
+				},
+				{
+					"label": "Casacos",
+					"quantity": 41,
+					"selected": false,
+					"value": "casacos"
+				},
+				{
+					"label": "Chinelos",
+					"quantity": 1,
+					"selected": false,
+					"value": "chinelos"
+				},
+				{
+					"label": "Colchas",
+					"quantity": 1,
+					"selected": false,
+					"value": "colchas"
+				},
+				{
+					"label": "Coletes",
+					"quantity": 29,
+					"selected": false,
+					"value": "coletes"
+				},
+				{
+					"label": "Conjuntos",
+					"quantity": 15,
+					"selected": false,
+					"value": "conjuntos"
+				},
+				{
+					"label": "Jaquetas",
+					"quantity": 123,
+					"selected": false,
+					"value": "jaquetas"
+				},
+				{
+					"label": "Jardineiras",
+					"quantity": 4,
+					"selected": false,
+					"value": "jardineiras"
+				},
+				{
+					"label": "Kimonos",
+					"quantity": 1,
+					"selected": false,
+					"value": "kimonos"
+				},
+				{
+					"label": "Macacões",
+					"quantity": 21,
+					"selected": false,
+					"value": "macacoes"
+				},
+				{
+					"label": "Macaquinhos",
+					"quantity": 28,
+					"selected": false,
+					"value": "macaquinhos"
+				},
+				{
+					"label": "Maiôs",
+					"quantity": 32,
+					"selected": false,
+					"value": "maios"
+				},
+				{
+					"label": "Parkas",
+					"quantity": 8,
+					"selected": false,
+					"value": "parkas"
+				},
+				{
+					"label": "Polos",
+					"quantity": 26,
+					"selected": false,
+					"value": "polos"
+				},
+				{
+					"label": "Regatas",
+					"quantity": 876,
+					"selected": false,
+					"value": "regatas"
+				},
+				{
+					"label": "Saias",
+					"quantity": 348,
+					"selected": false,
+					"value": "saias"
+				},
+				{
+					"label": "Saídas de Praia",
+					"quantity": 45,
+					"selected": false,
+					"value": "saidas-de-praia"
+				},
+				{
+					"label": "Short Saias",
+					"quantity": 135,
+					"selected": false,
+					"value": "short-saias"
+				},
+				{
+					"label": "Shorts",
+					"quantity": 523,
+					"selected": false,
+					"value": "shorts"
+				},
+				{
+					"label": "Suéteres",
+					"quantity": 96,
+					"selected": false,
+					"value": "sueteres"
+				},
+				{
+					"label": "Tops",
+					"quantity": 130,
+					"selected": false,
+					"value": "tops"
+				},
+				{
+					"label": "Vestidos",
+					"quantity": 761,
+					"selected": false,
+					"value": "vestidos"
+				}
+			]
+		},
+		{
+			"__typename": "StoreFacetBoolean",
+			"key": "tamanho",
+			"label": "Tamanho",
+			"values": [
+				{
+					"label": "33/34",
+					"quantity": 1,
+					"selected": false,
+					"value": "33-34"
+				},
+				{
+					"label": "34",
+					"quantity": 163,
+					"selected": false,
+					"value": "34"
+				},
+				{
+					"label": "35/36",
+					"quantity": 1,
+					"selected": false,
+					"value": "35-36"
+				},
+				{
+					"label": "36",
+					"quantity": 390,
+					"selected": false,
+					"value": "36"
+				},
+				{
+					"label": "37/38",
+					"quantity": 1,
+					"selected": false,
+					"value": "37-38"
+				},
+				{
+					"label": "38",
+					"quantity": 458,
+					"selected": false,
+					"value": "38"
+				},
+				{
+					"label": "39/40",
+					"quantity": 1,
+					"selected": false,
+					"value": "39-40"
+				},
+				{
+					"label": "40",
+					"quantity": 482,
+					"selected": false,
+					"value": "40"
+				},
+				{
+					"label": "42",
+					"quantity": 473,
+					"selected": false,
+					"value": "42"
+				},
+				{
+					"label": "44",
+					"quantity": 386,
+					"selected": false,
+					"value": "44"
+				},
+				{
+					"label": "46",
+					"quantity": 270,
+					"selected": false,
+					"value": "46"
+				},
+				{
+					"label": "48",
+					"quantity": 165,
+					"selected": false,
+					"value": "48"
+				},
+				{
+					"label": "50",
+					"quantity": 112,
+					"selected": false,
+					"value": "50"
+				},
+				{
+					"label": "52",
+					"quantity": 79,
+					"selected": false,
+					"value": "52"
+				},
+				{
+					"label": "54",
+					"quantity": 48,
+					"selected": false,
+					"value": "54"
+				},
+				{
+					"label": "56",
+					"quantity": 24,
+					"selected": false,
+					"value": "56"
+				},
+				{
+					"label": "58",
+					"quantity": 22,
+					"selected": false,
+					"value": "58"
+				},
+				{
+					"label": "60",
+					"quantity": 17,
+					"selected": false,
+					"value": "60"
+				},
+				{
+					"label": "EX1",
+					"quantity": 5,
+					"selected": false,
+					"value": "ex1"
+				},
+				{
+					"label": "EX2",
+					"quantity": 5,
+					"selected": false,
+					"value": "ex2"
+				},
+				{
+					"label": "EXG",
+					"quantity": 5,
+					"selected": false,
+					"value": "exg"
+				},
+				{
+					"label": "EXG1",
+					"quantity": 4,
+					"selected": false,
+					"value": "exg1"
+				},
+				{
+					"label": "G",
+					"quantity": 4555,
+					"selected": false,
+					"value": "g"
+				},
+				{
+					"label": "G1",
+					"quantity": 595,
+					"selected": false,
+					"value": "g1"
+				},
+				{
+					"label": "G2",
+					"quantity": 574,
+					"selected": false,
+					"value": "g2"
+				},
+				{
+					"label": "G3",
+					"quantity": 437,
+					"selected": false,
+					"value": "g3"
+				},
+				{
+					"label": "G4",
+					"quantity": 1,
+					"selected": false,
+					"value": "g4"
+				},
+				{
+					"label": "GG",
+					"quantity": 2666,
+					"selected": false,
+					"value": "gg"
+				},
+				{
+					"label": "M",
+					"quantity": 4843,
+					"selected": false,
+					"value": "m"
+				},
+				{
+					"label": "P",
+					"quantity": 4472,
+					"selected": false,
+					"value": "p"
+				},
+				{
+					"label": "PP",
+					"quantity": 338,
+					"selected": false,
+					"value": "pp"
+				},
+				{
+					"label": "UN",
+					"quantity": 10,
+					"selected": false,
+					"value": "un"
+				},
+				{
+					"label": "XG",
+					"quantity": 1,
+					"selected": false,
+					"value": "xg"
+				},
+				{
+					"label": "XGG",
+					"quantity": 2,
+					"selected": false,
+					"value": "xgg"
+				},
+				{
+					"label": "XLG",
+					"quantity": 242,
+					"selected": false,
+					"value": "xlg"
+				},
+				{
+					"label": "XXG",
+					"quantity": 421,
+					"selected": false,
+					"value": "xxg"
+				}
+			]
+		}
+	],
+	"selected": [
+		{
+			"key": "category-1",
+			"value": "feminino"
+		},
+		{
+			"key": "fuzzy",
+			"value": "0"
+		},
+		{
+			"key": "operator",
+			"value": "and"
+		}
+	],
+	"expanded": {},
+	"title": "Filters"
+}
