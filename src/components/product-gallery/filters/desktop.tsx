@@ -223,7 +223,7 @@ export const DesktopProductFilters = ({
 			aria-label={title?.trim() || 'Filters'}
 			data-testid={testId ? `desktop-${testId}-torra-filters` : undefined}
 		>
-			<div className="scrollbar-none flex max-h-[calc(100vh-8rem)] flex-col overflow-y-auto pr-2 md:max-h-none">
+			<div className="flex max-h-[calc(100vh-8rem)] scrollbar-none flex-col overflow-y-auto pr-2 md:max-h-none">
 				<div className="border-neutral-3 relative flex flex-col border-b pb-4">
 					<div className="flex items-center gap-2">
 						<Icon id="Filter" width={16} height={16} className="text-primary-700" strokeWidth={0.01} />
