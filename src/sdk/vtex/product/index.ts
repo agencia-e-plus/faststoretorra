@@ -1,6 +1,6 @@
-import { StoreProduct } from '@faststore/core/@generated/graphql';
+import { StoreProduct, ProductSummary_ProductFragment } from '@faststore/core/@generated/graphql';
 
-export type Product = StoreProduct;
+export type Product = StoreProduct & ProductSummary_ProductFragment;
 
 export const getProductPricing = (product: Product) => {
 	const { offers: offersObject } = product ?? {};
