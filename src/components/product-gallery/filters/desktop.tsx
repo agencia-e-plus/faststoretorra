@@ -5,13 +5,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { Icon } from '../ui/Icon';
 import type {
 	DesktopFiltersFacet,
 	DesktopFiltersFacetBoolean,
 	DesktopFiltersSelectedItem,
 	DesktopProductFiltersProps,
 } from './desktop-filters.types';
+import { Icon } from '../../ui/Icon';
 
 const FILTER_LABEL_MAP: Record<string, string> = {
 	Departments: 'Departamento',

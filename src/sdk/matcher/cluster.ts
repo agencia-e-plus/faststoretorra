@@ -6,21 +6,26 @@ export interface ClusterMatcherProps {
 }
 
 export const clusterMatcher: Matcher<ClusterMatcherProps> = ({ id }, context) => {
-	return context.product?.isVariantOf.productGroupID.toString() === id;
+	// TODO Compatibilizar com o que foi feito no graphql
+	return (
+		context.product?.additionalProperty.some(
+			(ap) => ap.name === 'cluster' && String(ap.propertyID) === String(id),
+		) ?? false
+	);
 };
 
-export const UrlSchema: SchemaObject<ClusterMatcherProps> = {
+export const ClusterSchema: SchemaObject<ClusterMatcherProps> = {
 	type: 'object',
-	title: 'Padrão de URL (regex)',
-	description: 'Defina o padrão (regex) de URL onde o elemento deve ser exibido',
+	title: 'Cluster',
+	description: 'Defina o cluster onde o elemento deve ser exibido',
 	properties: {
 		matcherType: {
 			type: 'string',
-			enum: ['url'],
-			default: 'url',
+			enum: ['cluster'],
+			default: 'cluster',
 		},
 		id: {
-			title: 'ID da coleção',
+			title: 'ID do cluster',
 			type: 'string',
 		},
 	},

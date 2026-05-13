@@ -7,7 +7,8 @@ import { GlobalConfig } from './global-config';
 import { Footer } from './footer';
 import { Header } from './header';
 import { ProductShelf } from './product-shelf';
-import { ProductGallery } from './search-result';
+import { ProductGallery } from './product-gallery';
+
 // Exports all sections
 
 export default {

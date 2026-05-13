@@ -72,7 +72,7 @@ export interface BannerMosaicProps {
 
 export const BannerMosaic = (props: BannerMosaicProps) => {
 	const { sectionProps, sliderOptions, titleOptions, preload = false } = props;
-	const banners = useMatching(sliderOptions.banners ?? []);
+	const banners = useMatching(sliderOptions.banners);
 	const images = useMemo(
 		() => resolveMosaicSlides(sliderOptions.mode, banners, preload),
 		[sliderOptions.mode, banners, preload],

@@ -1,5 +1,8 @@
-import { Product } from '../vtex/search';
+import { Product } from '../vtex/product';
+import { CategoryMatcherProps, CategorySchema } from './category';
+import { ClusterMatcherProps, ClusterSchema } from './cluster';
 import { DateMatcherProps, DateSchema } from './date';
+import { ProductMatcherProps, ProductSchema } from './product';
 import { UrlMatcherProps, UrlSchema } from './url';
 
 export interface MatcherContext {
@@ -15,7 +18,9 @@ export interface Matchable {
 }
 
 export interface MatcherConfig {
-	matchers: Array<DateMatcherProps | UrlMatcherProps>;
+	matchers: Array<
+		DateMatcherProps | UrlMatcherProps | ProductMatcherProps | ClusterMatcherProps | CategoryMatcherProps
+	>;
 }
 
 export const MatcherConfigSchema: SchemaObject<MatcherConfig> = {
@@ -27,7 +32,7 @@ export const MatcherConfigSchema: SchemaObject<MatcherConfig> = {
 			type: 'array',
 			description: 'Se um dos matchers for verdadeiro, o elemento ficará visível.',
 			items: {
-				anyOf: [DateSchema, UrlSchema],
+				anyOf: [DateSchema, UrlSchema, ProductSchema, ClusterSchema, CategorySchema],
 			},
 		},
 	},

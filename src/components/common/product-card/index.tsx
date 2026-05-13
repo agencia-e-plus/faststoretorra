@@ -1,0 +1,151 @@
+import type { ImageProps } from 'next/image';
+import { useMemo } from 'react';
+
+import { useMatching } from '../../../hooks/useMatching';
+import { type Product, getProductPricing } from '../../../sdk/vtex/product';
+import { ProductCardBody } from './ProductCardBody';
+import { ProductCardMedia } from './ProductCardMedia';
+import type { ProductCardSeal } from './seal';
+import { ProductCardTimerBar, type ProductCardTimer } from './timer';
+
+/**
+ * Props do card de produto (prateleiras + PLP via override do ProductGallery).
+ * Campos opcionais espelham o contrato do ProductCard do @faststore/core para o grid de busca.
+ */
+export interface ProductCardProps {
+	product: Product;
+	seals?: ProductCardSeal[];
+	timers?: ProductCardTimer[];
+	/** Pré-carrega a imagem principal (ex.: primeiro item do grid). */
+	preload?: boolean;
+	index?: number;
+	bordered?: boolean;
+	/** Quando false, oculta o selo "% OFF" (preço riscado permanece). */
+	showDiscountBadge?: boolean;
+	aspectRatio?: number;
+	imgProps?: Partial<ImageProps>;
+	enableCompareCheckbox?: boolean;
+	compareLabel?: string;
+	taxesConfiguration?: { usePriceWithTaxes?: boolean; taxesLabel?: string };
+	sponsoredLabel?: string;
+	onButtonClick?: () => void;
+	buttonLabel?: string;
+	ratingValue?: number;
+	variant?: 'wide' | 'default';
+	/** Atributos extras do grid (ex.: data-af-*). */
+	[key: string]: unknown;
+}
+
+export const ProductCard = (props: ProductCardProps) => {
+	const {
+		product,
+		seals,
+		timers,
+		preload,
+		imgProps,
+		showDiscountBadge = true,
+		bordered,
+		index: _index,
+		aspectRatio: _aspectRatio,
+		enableCompareCheckbox: _enableCompareCheckbox,
+		compareLabel: _compareLabel,
+		taxesConfiguration: _taxesConfiguration,
+		sponsoredLabel: _sponsoredLabel,
+		onButtonClick: _onButtonClick,
+		buttonLabel: _buttonLabel,
+		ratingValue: _ratingValue,
+		variant: _variant,
+		className: passthroughClassName,
+		...rootHtmlProps
+	} = props;
+
+	const matchedSeals = useMatching(seals, product);
+	const matchedTimers = useMatching(timers, product);
+
+	const resolvedSeals = useMemo(
+		() =>
+			matchedSeals
+				.filter((s) => s.showInShelf !== false)
+				.map((s) => ({
+					...s,
+					bgColor: s.bgTransparent ? 'transparent' : s.bgColor,
+				})),
+		[matchedSeals],
+	);
+	const topLeftSeals = resolvedSeals.filter((s) => s.position === 'top-left');
+	const bottomLeftSeals = resolvedSeals.filter((s) => !s.position || s.position === 'bottom-left');
+	const bottomRightSeals = resolvedSeals.filter((s) => s.position === 'bottom-right');
+	const resolvedTimers = useMemo(() => matchedTimers.filter((t) => t.showInShelf !== false), [matchedTimers]);
+
+	const {
+		bestInstallment,
+		isAvailable: available,
+		listPrice,
+		price,
+		discountPercent: discountPct,
+	} = getProductPricing(product);
+	const hasDiscount = !!price && !!listPrice && listPrice > price;
+
+	const images = product.image ?? [];
+	const front = images[0];
+	const back = images[1];
+	const displayName = product.isVariantOf.name ?? product.name;
+	const href = `/${product.slug}/p`;
+
+	const activeTimer = resolvedTimers[0];
+
+	const { width: imgW, height: imgH, loading: imgLoading, ...restImgProps } = imgProps ?? {};
+	const imageWidth = typeof imgW === 'number' ? imgW : 298;
+	const imageHeight = typeof imgH === 'number' ? imgH : 373;
+	const imageLoading = imgLoading ?? (preload ? 'eager' : 'lazy');
+
+	const showOffBadge = showDiscountBadge !== false && hasDiscount;
+
+	if (!front?.url) return null;
+
+	const installment =
+		bestInstallment && bestInstallment.billingDuration > 1 && bestInstallment.billingIncrement != null
+			? {
+					billingDuration: bestInstallment.billingDuration,
+					billingIncrement: bestInstallment.billingIncrement,
+				}
+			: null;
+
+	const rootClassName = [
+		'group/slide h-full w-full rounded-b-[6px] p-0 opacity-100 transition-opacity max-lg:group-data-not-visible/slide:opacity-50',
+		bordered ? 'border-neutral-3 border' : '',
+		typeof passthroughClassName === 'string' ? passthroughClassName : '',
+	]
+		.filter(Boolean)
+		.join(' ');
+
+	return (
+		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
+			<a href={href} className="flex h-full flex-col overflow-hidden">
+				<ProductCardMedia
+					displayName={displayName}
+					front={front}
+					back={back}
+					imageWidth={imageWidth}
+					imageHeight={imageHeight}
+					imageLoading={imageLoading}
+					restImgProps={restImgProps}
+					topLeftSeals={topLeftSeals}
+					bottomLeftSeals={bottomLeftSeals}
+					bottomRightSeals={bottomRightSeals}
+					showOffBadge={showOffBadge}
+					discountPct={discountPct}
+				/>
+				<ProductCardBody
+					displayName={displayName}
+					available={available}
+					hasDiscount={hasDiscount}
+					listPrice={listPrice}
+					price={price}
+					installment={installment}
+				/>
+			</a>
+			{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
+		</div>
+	);
+};

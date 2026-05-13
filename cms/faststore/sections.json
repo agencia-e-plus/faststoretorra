@@ -717,6 +717,54 @@
 															"type": "string"
 														}
 													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
 												}
 											]
 										}
@@ -923,6 +971,54 @@
 																},
 																"urlRegex": {
 																	"title": "Regex da URL",
+																	"type": "string"
+																}
+															}
+														},
+														{
+															"type": "object",
+															"title": "Produto (grupo)",
+															"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["product"],
+																	"default": "product"
+																},
+																"id": {
+																	"title": "ID do produto",
+																	"type": "string"
+																}
+															}
+														},
+														{
+															"type": "object",
+															"title": "Cluster",
+															"description": "Defina o cluster onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["cluster"],
+																	"default": "cluster"
+																},
+																"id": {
+																	"title": "ID do cluster",
+																	"type": "string"
+																}
+															}
+														},
+														{
+															"type": "object",
+															"title": "Categoria",
+															"description": "Defina a categoria onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["category"],
+																	"default": "category"
+																},
+																"id": {
+																	"title": "ID da categoria",
 																	"type": "string"
 																}
 															}
@@ -1317,6 +1413,54 @@
 															"type": "string"
 														}
 													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
 												}
 											]
 										}
@@ -1432,6 +1576,54 @@
 																	},
 																	"urlRegex": {
 																		"title": "Regex da URL",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Produto (grupo)",
+																"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["product"],
+																		"default": "product"
+																	},
+																	"id": {
+																		"title": "ID do produto",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Cluster",
+																"description": "Defina o cluster onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["cluster"],
+																		"default": "cluster"
+																	},
+																	"id": {
+																		"title": "ID do cluster",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Categoria",
+																"description": "Defina a categoria onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["category"],
+																		"default": "category"
+																	},
+																	"id": {
+																		"title": "ID da categoria",
 																		"type": "string"
 																	}
 																}
@@ -1564,6 +1756,54 @@
 														},
 														"urlRegex": {
 															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
 															"type": "string"
 														}
 													}
@@ -1704,24 +1944,43 @@
 				},
 				"itemListId": "novidades-outono-inverno_home_bottom",
 				"itemListName": "Novidades Outono Inverno Home Button",
-				"backgroundColors": {
-					"backgroundColor": "#37bc8c",
-					"hoverBackgroundColor": "#1A9C6D"
-				},
+				"timers": [
+					{
+						"start": "2026-04-01T03:00:00.000Z",
+						"end": "2026-08-10T03:00:00.000Z",
+						"showInShelf": true,
+						"showInPDP": true,
+						"layout": {
+							"textColor": "#1A9C6D",
+							"bgColor": "#ff0000"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "date",
+									"start": "2026-04-01T03:00:00.000Z",
+									"end": "2026-08-10T03:00:00.000Z"
+								}
+							]
+						}
+					}
+				],
 				"seals": [
 					{
 						"position": "top-left",
-						"matchers": [
-							{
-								"matcherType": "cluster",
-								"label": "Coleção 1337 - Blusas amarelas",
-								"id": 1337
-							}
-						],
 						"label": "Teste",
-						"dateMatcher": {
-							"start": "2026-07-01T03:00:00.000Z",
-							"end": "2026-08-10T03:00:00.000Z"
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "date",
+									"start": "2026-04-01T03:00:00.000Z",
+									"end": "2026-08-10T03:00:00.000Z"
+								},
+								{
+									"matcherType": "cluster",
+									"id": "5608"
+								}
+							]
 						}
 					}
 				],
@@ -1805,7 +2064,6 @@
 					"items": {
 						"type": "object",
 						"title": "Selo",
-						"required": ["matchers"],
 						"properties": {
 							"label": {
 								"type": "string",
@@ -1848,51 +2106,107 @@
 								"type": "boolean",
 								"title": "Mostrar na PDP"
 							},
-							"urlMatcher": {
-								"type": "string",
-								"title": "Matcher de URL (regex a partir da raiz)"
-							},
-							"matchers": {
-								"type": "array",
-								"title": "Condições de exibição",
-								"items": {
-									"type": "object",
-									"title": "Condição",
-									"required": ["label", "matcherType", "id"],
-									"properties": {
-										"label": {
-											"type": "string",
-											"title": "Nome da condição"
-										},
-										"matcherType": {
-											"type": "string",
-											"title": "Tipo",
-											"enum": ["category", "cluster", "product"],
-											"enumNames": ["Categoria", "Cluster", "Produto"]
-										},
-										"id": {
-											"type": "number",
-											"title": "ID"
-										}
-									}
-								}
-							},
-							"dateMatcher": {
+							"matcherConfig": {
 								"type": "object",
-								"title": "Agendamento (selo)",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
 								"properties": {
-									"start": {
-										"type": "string",
-										"title": "Início",
-										"widget": {
-											"ui:widget": "date-time"
-										}
-									},
-									"end": {
-										"type": "string",
-										"title": "Fim",
-										"widget": {
-											"ui:widget": "date-time"
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
 										}
 									}
 								}
@@ -1906,7 +2220,7 @@
 					"items": {
 						"type": "object",
 						"title": "Cronômetro",
-						"required": ["end", "matchers"],
+						"required": ["end"],
 						"properties": {
 							"start": {
 								"type": "string",
@@ -1944,49 +2258,111 @@
 								"type": "boolean",
 								"title": "Mostrar na PDP"
 							},
-							"urlMatcher": {
-								"type": "string",
-								"title": "Matcher de URL"
-							},
-							"matchers": {
-								"type": "array",
-								"title": "Condições de exibição",
-								"items": {
-									"type": "object",
-									"title": "Condição",
-									"required": ["label", "matcherType", "id"],
-									"properties": {
-										"label": {
-											"type": "string",
-											"title": "Nome da condição"
-										},
-										"matcherType": {
-											"type": "string",
-											"title": "Tipo",
-											"enum": ["category", "cluster", "product"],
-											"enumNames": ["Categoria", "Cluster", "Produto"]
-										},
-										"id": {
-											"type": "number",
-											"title": "ID"
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
 										}
 									}
 								}
 							}
-						}
-					}
-				},
-				"backgroundColors": {
-					"type": "object",
-					"title": "Cores dos botões (comprar)",
-					"properties": {
-						"backgroundColor": {
-							"type": "string",
-							"title": "Cor de fundo"
-						},
-						"hoverBackgroundColor": {
-							"type": "string",
-							"title": "Cor ao passar o mouse"
 						}
 					}
 				},

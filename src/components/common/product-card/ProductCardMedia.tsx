@@ -1,0 +1,95 @@
+import type { ImageProps } from 'next/image';
+
+import { Image } from '../../ui/Image';
+import { SealBadge, type ProductCardSeal } from './seal';
+
+export interface ProductCardImageSource {
+	url?: string | null;
+	alternateName?: string | null;
+}
+
+export interface ProductCardMediaProps {
+	displayName: string;
+	front: ProductCardImageSource;
+	back?: ProductCardImageSource;
+	imageWidth: number;
+	imageHeight: number;
+	imageLoading: ImageProps['loading'];
+	restImgProps: Omit<Partial<ImageProps>, 'width' | 'height' | 'loading' | 'alt' | 'src'>;
+	topLeftSeals: ProductCardSeal[];
+	bottomLeftSeals: ProductCardSeal[];
+	bottomRightSeals: ProductCardSeal[];
+	showOffBadge: boolean;
+	discountPct: number;
+}
+
+export const ProductCardMedia = (props: ProductCardMediaProps) => {
+	const {
+		displayName,
+		front,
+		back,
+		imageWidth,
+		imageHeight,
+		imageLoading,
+		restImgProps,
+		topLeftSeals,
+		bottomLeftSeals,
+		bottomRightSeals,
+		showOffBadge,
+		discountPct,
+	} = props;
+
+	return (
+		<div className="relative w-full overflow-hidden">
+			{bottomLeftSeals.length > 0 || showOffBadge ? (
+				<div className="absolute bottom-[10px] left-[10px] z-10 flex flex-col gap-2">
+					<div className="flex flex-col gap-1">
+						{bottomLeftSeals.map((seal, i) => (
+							<SealBadge key={`bl-${i}`} seal={seal} />
+						))}
+					</div>
+					{showOffBadge ? (
+						<div className="bg-secondary-700 w-fit px-2 py-0.5 text-xs font-bold text-white lg:text-base">
+							{discountPct}% OFF
+						</div>
+					) : null}
+				</div>
+			) : null}
+
+			{topLeftSeals.length > 0 ? (
+				<div className="absolute top-[10px] left-[10px] z-10 flex max-w-[calc(100%-70px)] flex-col gap-1">
+					{topLeftSeals.map((seal, i) => (
+						<SealBadge key={`tl-${i}`} seal={seal} />
+					))}
+				</div>
+			) : null}
+
+			{bottomRightSeals.length > 0 ? (
+				<div className="absolute right-[10px] bottom-[10px] z-10 flex max-w-[150px] flex-col gap-1">
+					{bottomRightSeals.map((seal, i) => (
+						<SealBadge key={`br-${i}`} seal={seal} />
+					))}
+				</div>
+			) : null}
+
+			<Image
+				src={front.url ?? ''}
+				alt={front.alternateName ?? displayName}
+				width={imageWidth}
+				height={imageHeight}
+				loading={imageLoading}
+				{...restImgProps}
+			/>
+			{back?.url ? (
+				<Image
+					src={back.url}
+					alt={back.alternateName ?? displayName}
+					width={imageWidth}
+					height={imageHeight}
+					className="max-md:animate-blink absolute inset-0 w-full opacity-0 transition-opacity md:group-hover/slide:opacity-100"
+					{...restImgProps}
+				/>
+			) : null}
+		</div>
+	);
+};
