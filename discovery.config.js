@@ -1,9 +1,9 @@
 module.exports = {
 	seo: {
-		title: 'FastStore',
-		description: 'A fast and performant store framework',
-		titleTemplate: '%s | FastStore',
-		author: 'FastStore',
+		title: 'Lojas Torra',
+		description: 'Lojas Torra',
+		titleTemplate: '%s | Lojas Torra',
+		author: 'Lojas Torra',
 	},
 
 	// Theming
@@ -82,7 +82,7 @@ module.exports = {
 
 	analytics: {
 		// https://developers.google.com/tag-platform/tag-manager/web#standard_web_page_installation,
-		gtmContainerId: '',
+		gtmContainerId: 'GTM-PGVW3R29',
 	},
 
 	experimental: {
