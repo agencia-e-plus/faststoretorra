@@ -10,8 +10,6 @@ import Collapsable from '../../../../ui/Collapsable';
 import { Button } from '../../../../ui/Button';
 
 export const NavItems = ({ items = [], gaEvent }: MenuProps) => {
-	console.log('[MENU]', items);
-
 	return (
 		<div className="font-lato text-neutral-0 text-sm">
 			{items.map((item, index) => {

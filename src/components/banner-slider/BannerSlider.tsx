@@ -32,8 +32,6 @@ export const BannerSlider = (props: BannerSliderProps) => {
 	const sliderId = `torra-banner-slider-${useId().replace(/:/g, '')}`;
 	const images = resolveSlides(mode, banners, preload);
 
-	console.log('banner slider', { props });
-
 	if (!images.length) {
 		return null;
 	}

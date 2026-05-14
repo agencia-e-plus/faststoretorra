@@ -1,13 +1,48 @@
-import { useProductsQuery } from '@faststore/core';
 import { SearchProps, parseSearchProps } from '../sdk/vtex/search';
 import { Product } from '../sdk/vtex/product';
+import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
+import {
+	ClientManyProductsQueryDocument,
+	type ClientManyProductsQueryQuery,
+	type ClientManyProductsQueryQueryVariables,
+} from '@faststore/core/api';
 
-export const useProducts = (searchProps?: SearchProps): { products: Product[] } => {
+type QueryOptions = Parameters<typeof useQuery<ClientManyProductsQueryQuery, ClientManyProductsQueryQueryVariables>>[2];
+
+export const useProductsQuery = (variables: ClientManyProductsQueryQueryVariables, options?: QueryOptions) => {
+	return useQuery<ClientManyProductsQueryQuery, ClientManyProductsQueryQueryVariables>(
+		ClientManyProductsQueryDocument,
+		variables,
+		options,
+	);
+};
+
+export type UseProductsResult = {
+	isLoading: boolean;
+	products: Product[];
+	totalCount: number;
+};
+
+export const useProducts = (searchProps?: SearchProps): UseProductsResult => {
 	const mergedVariables = parseSearchProps(searchProps);
 
-	const result = useProductsQuery(mergedVariables);
+	const { data, isLoading, error } = useProductsQuery(mergedVariables, {
+		fallbackData: null,
+		doNotRun: false,
+	});
 
-	const { products } = result?.search ?? {};
-	const { edges = [] } = products ?? {};
-	return { products: edges.map((edge: { node: Product }) => edge.node) };
+	if (error) throw error;
+
+	const { search } = data ?? {};
+	const { products: productsData } = search ?? {};
+	const { pageInfo, edges = [] } = productsData ?? {};
+	const { totalCount = 0 } = pageInfo ?? {};
+
+	const products = edges.map((edge) => edge.node);
+
+	return {
+		isLoading,
+		products,
+		totalCount,
+	};
 };

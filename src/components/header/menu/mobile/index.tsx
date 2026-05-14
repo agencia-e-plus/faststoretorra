@@ -10,8 +10,6 @@ export interface MobileMenuProps {
 }
 
 export const MobileMenu = ({ menuProps, links }: MobileMenuProps) => {
-	console.log('[MOBILE MENU]', menuProps);
-
 	return (
 		<div>
 			<MenuButton />

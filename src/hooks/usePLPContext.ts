@@ -1,0 +1,145 @@
+import { usePLP } from '@faststore/core';
+import { useSearch } from '@faststore/sdk';
+import { IStoreSelectedFacet } from '@faststore/core/@generated/graphql';
+import {
+	toggleFacet as coreToggleFacet,
+	removeFacet as coreRemoveFacet,
+	setFacet as coreSetFacet,
+} from '@faststore/sdk';
+import type { Filter_FacetsFragment } from '@faststore/core/@generated/graphql';
+import { useProducts } from './useProducts';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Product } from '../sdk/vtex/product';
+
+// ClientProductGalleryQueryQuery
+export type Facet = Filter_FacetsFragment;
+export type SelectedFacet = IStoreSelectedFacet;
+
+const DEFAULT_ITEMS_PER_PAGE = 24;
+const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
+
+export const DEFAULT_CONTEXT_DATA: ContextData = {
+	isLoading: true,
+	availableFacets: [],
+	selectedFacets: [],
+	products: [],
+	totalCount: 0,
+	currentPage: 0,
+	itemsPerPage: DEFAULT_ITEMS_PER_PAGE,
+	toggleFacet: () => {},
+	removeFacet: () => {},
+	removeAllFacets: () => {},
+	setRangeFacet: () => {},
+	loadNextProducts: () => {},
+};
+
+export type ContextData = {
+	isLoading: boolean;
+	availableFacets: Facet[];
+	selectedFacets: SelectedFacet[];
+	products: Product[];
+	totalCount: number;
+	currentPage: number;
+	itemsPerPage: number;
+	toggleFacet: (facet: SelectedFacet, unique?: boolean) => void;
+	removeFacet: (facet: SelectedFacet) => void;
+	removeAllFacets: () => void;
+	setRangeFacet: (facetKey: string, min: number, max: number) => void;
+	loadNextProducts: () => void;
+};
+
+export const useAvailableFacets = () => {
+	const { data } = usePLP();
+	const { search } = data ?? {};
+	const { facets } = search ?? {};
+	const [availableFacets, setAvailableFacets] = useState<Facet[]>([]);
+
+	useEffect(() => {
+		if (facets === undefined) return;
+		setAvailableFacets(facets);
+	}, [facets]);
+
+	return availableFacets;
+};
+
+export const usePLPContext = () => {
+	const availableFacets = useAvailableFacets();
+	const { state, setState, itemsPerPage, addNextPage } = useSearch();
+	const { selectedFacets, page, sort, term } = state;
+
+	const { isLoading, products, totalCount } = useProducts({
+		type: 'advanced',
+		selectedFacets: [...selectedFacets, ...MANDATORY_SELECTED_FACETS],
+		first: itemsPerPage,
+		after: String(page * itemsPerPage),
+		sort,
+		term: term ?? '',
+	});
+
+	// `unique` -> only one value can be selected at a time
+	const toggleFacet = useCallback(
+		(facet: SelectedFacet, unique = false) => {
+			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
+			setState({
+				...state,
+				selectedFacets: newSelectedFacets,
+			});
+		},
+		[setState, selectedFacets, state],
+	);
+
+	const removeFacet = useCallback(
+		(facet: SelectedFacet) => {
+			const newSelectedFacets = coreRemoveFacet(selectedFacets, facet);
+			setState({
+				...state,
+				selectedFacets: newSelectedFacets,
+			});
+		},
+		[setState, selectedFacets, state],
+	);
+
+	const removeAllFacets = useCallback(() => {
+		const facetsToKeep = selectedFacets.filter((facet) => {
+			return facet.key.startsWith('category-');
+		});
+		setState({
+			...state,
+			selectedFacets: facetsToKeep,
+		});
+	}, [setState, state]);
+
+	const setRangeFacet = useCallback(
+		(facetKey: string, min: number, max: number) => {
+			setState({
+				...state,
+				selectedFacets: coreSetFacet(
+					selectedFacets,
+					{ key: facetKey, value: `${min.toFixed(2)}-to-${max.toFixed(2)}` },
+					true,
+				),
+				page: 0,
+			});
+		},
+		[setState, state, selectedFacets],
+	);
+
+	const loadNextProducts = useCallback(() => {
+		addNextPage();
+	}, [addNextPage]);
+
+	return {
+		isLoading,
+		availableFacets,
+		selectedFacets,
+		currentPage: page,
+		products,
+		totalCount,
+		toggleFacet,
+		removeFacet,
+		removeAllFacets,
+		setRangeFacet,
+		loadNextProducts,
+		itemsPerPage,
+	};
+};

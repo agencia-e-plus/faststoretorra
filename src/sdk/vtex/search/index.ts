@@ -21,35 +21,27 @@ export interface AdvancedSearchProps extends Partial<ClientManyProductsQueryQuer
 
 export type SearchProps = ClusterSearchProps | SkusSearchProps | ProductsSearchProps | AdvancedSearchProps;
 
-export const mergeSelectedFacets = (
-	...args: Array<IStoreSelectedFacet[] | IStoreSelectedFacet | undefined>
+export const getFlattenSelectedFacets = (
+	selectedFacets: IStoreSelectedFacet[] | IStoreSelectedFacet | undefined,
 ): IStoreSelectedFacet[] => {
-	// Flatten the array of selected facets
-	const allFacets = args.flatMap((item) => (!item ? [] : Array.isArray(item) ? item : [item]));
+	if (!selectedFacets) return [];
 
-	// Reduce the array of selected facets to one with no duplicates by key
-	return allFacets.reduce<IStoreSelectedFacet[]>((acc, curr) => {
-		const foundIndex = acc.findIndex((item) => item.key === curr.key);
+	if (!Array.isArray(selectedFacets)) return [selectedFacets];
 
-		if (foundIndex === -1) {
-			return [...acc, curr];
-		}
-		acc[foundIndex] = curr;
-		return acc;
-	}, []);
+	return selectedFacets.flatMap((item) => (!item ? [] : Array.isArray(item) ? item : [item]));
 };
 
 export const mergeDefaultVariables = (
 	variables: Partial<ClientManyProductsQueryQueryVariables>,
 ): ClientManyProductsQueryQueryVariables => {
 	return {
-		first: 10,
-		sort: 'release_desc',
+		first: 24,
+		sort: 'score_desc',
 		term: '',
 		sponsoredCount: 0,
-		after: '',
+		after: '0',
 		...variables,
-		selectedFacets: mergeSelectedFacets(variables.selectedFacets),
+		selectedFacets: getFlattenSelectedFacets(variables.selectedFacets),
 	};
 };
 

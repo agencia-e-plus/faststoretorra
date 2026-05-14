@@ -1,0 +1,80 @@
+/* Scoped dual-range slider (ported from Deco PLP global rules). */
+
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.track {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 5px;
+}
+
+.trackBg {
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	background-color: var(--color-neutral-3, #c4c4c4);
+}
+
+.trackFill {
+	position: absolute;
+	height: 100%;
+	width: 100%;
+}
+
+.sliders {
+	position: relative;
+	height: 5px;
+	width: 100%;
+}
+
+.root input[type='range'] {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 5px;
+	width: 100%;
+	position: absolute;
+	background-color: transparent;
+	pointer-events: none;
+}
+
+.root input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	pointer-events: auto;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	cursor: pointer;
+	background-color: var(--color-neutral-0, #222);
+}
+
+.root input[type='range']::-moz-range-thumb {
+	pointer-events: auto;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	cursor: pointer;
+	border: 0;
+	background-color: var(--color-neutral-0, #222);
+}
+
+.fromSlider {
+	height: 0;
+	z-index: 1;
+}
+
+.labels {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.25rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: var(--color-neutral-1, #565554);
+	font-family: var(--font-lato, 'Lato', sans-serif);
+}

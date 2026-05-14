@@ -1,6 +1,6 @@
-import { StoreProduct, ProductSummary_ProductFragment } from '@faststore/core/@generated/graphql';
+import { ClientManyProductsQueryQuery } from '@faststore/core/@generated/graphql';
 
-export type Product = StoreProduct & ProductSummary_ProductFragment;
+export type Product = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];
 
 export const getProductPricing = (product: Product) => {
 	const { offers: offersObject } = product ?? {};

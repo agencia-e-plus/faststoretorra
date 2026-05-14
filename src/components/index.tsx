@@ -7,7 +7,7 @@ import { GlobalConfig } from './global-config';
 import { Footer } from './footer';
 import { Header } from './header';
 import { ProductShelf } from './product-shelf';
-import { ProductGallery } from './product-gallery';
+import { SearchResult } from './search-result';
 
 // Exports all sections
 
@@ -20,6 +20,6 @@ export default {
 	DescriptionSEOPLP,
 	Benefits,
 	ProductShelf,
-	ProductGallery,
+	SearchResult,
 	Footer,
 };

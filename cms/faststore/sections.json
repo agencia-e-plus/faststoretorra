@@ -2514,6 +2514,431 @@
 		}
 	},
 	{
+		"name": "SearchResult",
+		"schema": {
+			"title": "Search Result - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"seals": [
+					{
+						"position": "top-left",
+						"label": "Exemplo",
+						"showInShelf": true,
+						"showInPDP": true,
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "date",
+									"start": "2026-04-01T03:00:00.000Z",
+									"end": "2026-08-10T03:00:00.000Z"
+								},
+								{
+									"matcherType": "cluster",
+									"id": "5608"
+								}
+							]
+						}
+					}
+				],
+				"timers": [
+					{
+						"start": "2026-04-01T03:00:00.000Z",
+						"end": "2026-08-10T03:00:00.000Z",
+						"showInShelf": true,
+						"showInPDP": true,
+						"layout": {
+							"textColor": "#1A9C6D",
+							"bgColor": "#ff0000"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "date",
+									"start": "2026-04-01T03:00:00.000Z",
+									"end": "2026-08-10T03:00:00.000Z"
+								}
+							]
+						}
+					}
+				],
+				"showMosaicoMobile": false,
+				"showInfiniteScroll": false
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"seals": {
+					"type": "array",
+					"title": "Selos",
+					"items": {
+						"type": "object",
+						"title": "Selo",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto do selo"
+							},
+							"image": {
+								"type": "string",
+								"title": "Imagem (URL)",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"size": {
+								"type": "string",
+								"title": "Tamanho (ex.: 32x32)"
+							},
+							"bgColor": {
+								"type": "string",
+								"title": "Cor de fundo"
+							},
+							"bgTransparent": {
+								"type": "boolean",
+								"title": "Fundo transparente"
+							},
+							"color": {
+								"type": "string",
+								"title": "Cor do texto"
+							},
+							"position": {
+								"type": "string",
+								"title": "Posição",
+								"enum": ["top-left", "bottom-left", "bottom-right"],
+								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"timers": {
+					"type": "array",
+					"title": "Cronômetros",
+					"items": {
+						"type": "object",
+						"title": "Cronômetro",
+						"required": ["end"],
+						"properties": {
+							"start": {
+								"type": "string",
+								"title": "Data inicial",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"end": {
+								"type": "string",
+								"title": "Data final",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"layout": {
+								"type": "object",
+								"title": "Layout do cronômetro",
+								"properties": {
+									"bgColor": {
+										"type": "string",
+										"title": "Cor de fundo"
+									},
+									"textColor": {
+										"type": "string",
+										"title": "Cor do texto"
+									}
+								}
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"showMosaicoMobile": {
+					"type": "boolean",
+					"title": "Mosaico no mobile",
+					"description": "Terceira miniatura do grid em largura dupla.",
+					"default": false
+				},
+				"showInfiniteScroll": {
+					"type": "boolean",
+					"title": "Carregar mais",
+					"description": "Exibe botão para carregar mais itens no lugar da paginação.",
+					"default": false
+				}
+			}
+		}
+	},
+	{
 		"name": "Footer",
 		"schema": {
 			"title": "Footer - Lojas Torra",
