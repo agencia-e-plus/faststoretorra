@@ -163,7 +163,7 @@ export function FacetFilterValues({
 
 			<div className="relative">
 				{filteredValues.length > 10 ? (
-					<details className="peer group/details absolute bottom-[2px] z-[1] translate-y-full select-none">
+					<details className="peer group/details absolute bottom-[2px] z-1 translate-y-full select-none">
 						<summary className="text-primary-700 font-lato cursor-pointer list-none text-sm marker:content-none">
 							<span className="block group-open/details:hidden">Ver mais (+)</span>
 							<span className="hidden group-open/details:block">Ver menos (-)</span>

@@ -7,6 +7,7 @@ import { useSearchResultContext } from '../../hooks/useSearchResultContext';
 import { Facet } from '../../hooks/usePLPContext';
 import { DesktopFacets } from './facets';
 import { ProductGallery } from './ProductGallery';
+import { useEffect, useState } from 'react';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
@@ -17,10 +18,10 @@ export interface SearchResultProps {
 	/** Botão “Carregar mais” em vez de paginação clássica — espelha `showInfiniteScroll` da Deco. */
 	showInfiniteScroll?: boolean;
 	facets?: Facet[];
+	// titlesSEOPLPs?: TextSEO[];
 	// --- Migração pendente (Deco `components/search/SearchResult.tsx` / `Result`) ---
 	// filterSetup?: FilterSetup[];
 	// variant?: 'aside' | 'drawer';
-	// titlesSEOPLPs?: TextSEO[];
 	// CategoryFiltersMatcher?: CategoryFiltersMatcher[];
 	// notFoundBanners?: NotFoundBanners[];
 	// /** Shelf “busca não encontrada” */
@@ -50,8 +51,13 @@ export const SearchResult = (props: SearchResultProps) => {
 	const { sectionProps, seals, timers, showMosaicoMobile = false, showInfiniteScroll = false } = props;
 	const { isLoading, products, totalCount, loadNextProducts } = useSearchResultContext();
 	const { isMobile } = useDevice();
+	const [showSkeleton, setShowSkeleton] = useState(true);
 	// const id = useId();
 	// const galleryId = `search-result-gallery-${id}`;
+
+	useEffect(() => {
+		if (!isLoading) setShowSkeleton(false);
+	}, [isLoading]);
 
 	const hasMore = totalCount > products.length;
 
@@ -60,33 +66,33 @@ export const SearchResult = (props: SearchResultProps) => {
 			{/* <ModalBuy /> */}
 			{/* {renderModalSimilars && <ModalSimilars />} */}
 			{/* <CustomFilters path={path} customFilters={customFilters} /> */}
-			<Section {...sectionProps} className="container-center mx-auto my-7 lg:px-4">
-				<div className="flex flex-col items-center lg:block">
-					{/* <TitleSEO url={url} items={titlesSEOPLPs} /> */}
-					<div className="flex flex-row gap-8 max-lg:px-2" id="search-result-products">
-						{/* Desktop only */}
-						<DesktopFacets />
-						{isLoading ? (
-							<div className="skeleton grow" />
-						) : (
-							<div className="flex grow flex-col">
+			<Section {...sectionProps} className="flex w-full justify-center px-4">
+				<div
+					data-show-skeleton={showSkeleton ? '' : undefined}
+					className="container-center data-show-skeleton:skeleton data-show-skeleton:*:opacity-0"
+				>
+					<div className="flex flex-col items-center lg:block">
+						{/* <TitleSEO url={url} items={titlesSEOPLPs} /> */}
+						<div className="flex w-full flex-row gap-8 max-lg:px-2" id="search-result-products">
+							{/* Desktop only */}
+							<DesktopFacets />
+							<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
 								{/* {floatingControls && device !== 'desktop' && (
-								<FloatingControls
-									selectedSort={selectedSort ?? 'release:desc'}
-									sortOptions={sortOptions}
-									filters={filters}
-									pageInfo={pageInfo}
-									url={url}
-									isDepartment={isDepartment}
-									isCollection={Boolean(isCollection)}
-									categories={categories}
-									filterNotDepartament={filterNotDepartament}
-									isMobile={device !== 'desktop'}
-									formattedFilters={formattedFilters}
-									currentPath={path}
-								/>
-							)} */}
-
+										<FloatingControls
+											selectedSort={selectedSort ?? 'release:desc'}
+											sortOptions={sortOptions}
+											filters={filters}
+											pageInfo={pageInfo}
+											url={url}
+											isDepartment={isDepartment}
+											isCollection={Boolean(isCollection)}
+											categories={categories}
+											filterNotDepartament={filterNotDepartament}
+											isMobile={device !== 'desktop'}
+											formattedFilters={formattedFilters}
+											currentPath={path}
+										/>
+									)} */}
 								<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 									<div className="flex w-full justify-between px-2 lg:px-0">
 										<span className="text-neutral-0 font-lato text-sm">
@@ -164,9 +170,8 @@ export const SearchResult = (props: SearchResultProps) => {
 								)} */}
 								</div>
 							</div>
-						)}
-					</div>
-					{/* {search && (
+						</div>
+						{/* {search && (
 						<InitialScroll
 							delay={1000}
 							containerQuery="html"
@@ -174,6 +179,7 @@ export const SearchResult = (props: SearchResultProps) => {
 							offset={{ desktop: -114, mobile: -143 }}
 						/>
 					)} */}
+					</div>
 				</div>
 
 				{/* <SendEventOnLoad
