@@ -6,26 +6,21 @@ import { Section, SectionProps, SectionSchema } from '../ui/Section';
 import { SEARCH_RESULT_MOCK } from './search-result.mock';
 import { useSearchResultContext } from '../../hooks/useSearchResultContext';
 import { Facet } from '../../hooks/usePLPContext';
-import { DesktopFacets } from './facets';
-import { ProductGallery } from './ProductGallery';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
-import { SortSelectorDesktop } from './sort';
-import { InfiniteScrollMessage } from './infinite-scroll/message';
-import { InfiniteScrollNextButton } from './infinite-scroll/next';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../sdk/analytics';
-// import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
-
+import { ProductGallery } from './ProductGallery';
+import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
 export interface SearchResultProps {
 	sectionProps: SectionProps;
 	seals?: ProductCardSeal[];
 	timers?: ProductCardTimer[];
 	facets?: Facet[];
 	titlesSEOPLPs?: TextSEO[];
+	notFoundBanners?: NotFoundBannerItem[];
 	// --- Migração pendente (Deco `components/search/SearchResult.tsx` / `Result`) ---
 	// filterSetup?: FilterSetup[];
 	// variant?: 'aside' | 'drawer';
 	// CategoryFiltersMatcher?: CategoryFiltersMatcher[];
-	// notFoundBanners?: NotFoundBanners[];
 	// /** Shelf “busca não encontrada” */
 	// title?: string;
 	// products?: Product[] | null;
@@ -49,11 +44,11 @@ export interface SearchResultProps {
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, seals, timers, titlesSEOPLPs } = props;
+	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [] } = props;
 	const { isLoading, totalCount, products, breadcrumbList } = useSearchResultContext();
 	const [showSkeleton, setShowSkeleton] = useState(true);
 
-	const listName = breadcrumbList.itemListElement.at(-1)?.name ?? '';
+	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });
 
 	useEffect(() => {
@@ -76,39 +71,10 @@ export const SearchResult = (props: SearchResultProps) => {
 					})
 				}
 			>
-				<div
-					data-show-skeleton={showSkeleton ? '' : undefined}
-					className="container-center data-show-skeleton:skeleton data-show-skeleton:*:opacity-0"
-				>
-					<div className="flex flex-col items-center lg:block">
-						<TitleSEO items={titlesSEOPLPs} />
-						<div className="flex w-full flex-row gap-8 max-lg:px-2" id="search-result-products">
-							{/* Desktop only */}
-							<DesktopFacets />
-							<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
-								<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
-									<div className="flex w-full items-center justify-between gap-3 px-2 lg:px-0">
-										<span className="text-neutral-0 font-lato text-sm">
-											<strong>{totalCount}</strong> produtos encontrados
-										</span>
-										<SortSelectorDesktop />
-									</div>
-								</div>
-
-								<div className="border-neutral-3 mb-6 w-full border-b" />
-
-								<div className="flex flex-col items-center gap-6">
-									{/* <InfiniteScrollPrevButton /> */}
-
-									<ProductGallery seals={seals} timers={timers} />
-
-									<InfiniteScrollMessage />
-
-									<InfiniteScrollNextButton />
-								</div>
-							</div>
-						</div>
-					</div>
+				<div className="flex w-full flex-col items-center gap-6">
+					<TitleSEO items={titlesSEOPLPs} />
+					{totalCount > 0 && <ProductGallery seals={seals} timers={timers} />}
+					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>
 		</>
@@ -138,8 +104,9 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 				'Bloco de H1 + descrição HTML por página, com matchers (URL, data etc.). Prioriza a entrada cujo label coincide com o pathname.',
 			items: TextSEOPLPEntrySchema,
 		},
+		notFoundBanners: notFoundBannersPropertySchema,
 		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
-		// notFoundBanners, title (shelf 404), products (shelf 404), backgroundColors, customPage,
+		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
 		// floatingControls, renderModalBuy, renderModalSimilars, filterNotDepartament, preload, algolia.
 	},
 };

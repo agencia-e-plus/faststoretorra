@@ -47,7 +47,7 @@ export type ContextData = {
 	currentPage: number;
 	itemsPerPage: number;
 	sort: SearchSort;
-	breadcrumbList: StoreBreadcrumbList;
+	breadcrumbList?: StoreBreadcrumbList;
 	setSort: (sort: SearchSort) => void;
 	toggleFacet: (facet: SelectedFacet, unique?: boolean) => void;
 	removeFacet: (facet: SelectedFacet) => void;
