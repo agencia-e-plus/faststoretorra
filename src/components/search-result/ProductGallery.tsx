@@ -1,5 +1,4 @@
 import { useSearchResultContext } from '../../hooks/useSearchResultContext';
-import { Product } from '../../sdk/vtex/product';
 import { ProductCard } from '../common/product-card';
 import { ProductCardSeal } from '../common/product-card/seal';
 import { ProductCardTimer } from '../common/product-card/timer';
@@ -7,12 +6,9 @@ import { ProductCardTimer } from '../common/product-card/timer';
 export interface ProductGalleryProps {
 	seals?: ProductCardSeal[];
 	timers?: ProductCardTimer[];
-	showMosaicoMobile: boolean;
-	isMobile: boolean;
-	// galleryId: string;
 }
 
-export const ProductGallery = ({ seals, timers, showMosaicoMobile, isMobile }: ProductGalleryProps) => {
+export const ProductGallery = ({ seals, timers }: ProductGalleryProps) => {
 	const { isLoading, products } = useSearchResultContext();
 
 	return (

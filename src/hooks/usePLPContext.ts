@@ -68,9 +68,16 @@ export const useAvailableFacets = () => {
 	return availableFacets;
 };
 
+type FetchedPages = Record<number, Product[]>;
+
 export const usePLPContext = () => {
+	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
+	const allProducts = useMemo(() => {
+		return Object.values(fetchedPages).flat();
+	}, [fetchedPages]);
+
 	const availableFacets = useAvailableFacets();
-	const { state, setState, itemsPerPage, addNextPage } = useSearch();
+	const { state, setState, itemsPerPage, reset } = useSearch();
 	const { selectedFacets, page, sort, term } = state;
 
 	const { isLoading, products, totalCount } = useProducts({
@@ -81,6 +88,11 @@ export const usePLPContext = () => {
 		sort,
 		term: term ?? '',
 	});
+
+	useEffect(() => {
+		if (fetchedPages[page] && fetchedPages[page].length > 0) return;
+		setFetchedPages((prev) => ({ ...prev, [page]: products }));
+	}, [products, page, setFetchedPages, fetchedPages]);
 
 	// `unique` -> only one value can be selected at a time
 	const toggleFacet = useCallback(
@@ -108,14 +120,15 @@ export const usePLPContext = () => {
 	);
 
 	const removeAllFacets = useCallback(() => {
-		const facetsToKeep = selectedFacets.filter((facet) => {
-			return facet.key.startsWith('category-');
-		});
-		setState({
-			...state,
-			selectedFacets: facetsToKeep,
-			page: 0,
-		});
+		reset();
+		// const facetsToKeep = selectedFacets.filter((facet) => {
+		// 	return facet.key.startsWith('category-');
+		// });
+		// setState({
+		// 	...state,
+		// 	selectedFacets: facetsToKeep,
+		// 	page: 0,
+		// });
 	}, [setState, state]);
 
 	const setRangeFacet = useCallback(
@@ -134,8 +147,8 @@ export const usePLPContext = () => {
 	);
 
 	const loadNextProducts = useCallback(() => {
-		addNextPage();
-	}, [addNextPage]);
+		setState({ ...state, page: page + 1 });
+	}, [setState, state, page]);
 
 	const setSort = useCallback(
 		(next: SearchSort) => {
@@ -149,7 +162,7 @@ export const usePLPContext = () => {
 		availableFacets,
 		selectedFacets,
 		currentPage: page,
-		products,
+		products: allProducts,
 		totalCount,
 		sort,
 		setSort,

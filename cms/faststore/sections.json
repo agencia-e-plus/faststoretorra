@@ -2681,7 +2681,7 @@
 								{
 									"matcherType": "date",
 									"start": "2026-04-01T03:00:00.000Z",
-									"end": "2026-08-10T03:00:00.000Z"
+									"end": "2026-04-01T03:00:00.000Z"
 								}
 							]
 						}
@@ -3053,18 +3053,6 @@
 							}
 						}
 					}
-				},
-				"showMosaicoMobile": {
-					"type": "boolean",
-					"title": "Mosaico no mobile",
-					"description": "Terceira miniatura do grid em largura dupla.",
-					"default": false
-				},
-				"showInfiniteScroll": {
-					"type": "boolean",
-					"title": "Carregar mais",
-					"description": "Exibe botão para carregar mais itens no lugar da paginação.",
-					"default": false
 				},
 				"titlesSEOPLPs": {
 					"type": "array",

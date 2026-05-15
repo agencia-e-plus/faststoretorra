@@ -10,15 +10,14 @@ import { DesktopFacets } from './facets';
 import { ProductGallery } from './ProductGallery';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { SortSelectorDesktop } from './sort';
+import { InfiniteScrollMessage } from './infinite-scroll/message';
+import { InfiniteScrollNextButton } from './infinite-scroll/next';
+// import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
 	seals?: ProductCardSeal[];
 	timers?: ProductCardTimer[];
-	/** Terceira miniatura em destaque (2 colunas) no mobile — espelha `showMosaicoMobile` da Deco. */
-	showMosaicoMobile?: boolean;
-	/** Botão “Carregar mais” em vez de paginação clássica — espelha `showInfiniteScroll` da Deco. */
-	showInfiniteScroll?: boolean;
 	facets?: Facet[];
 	titlesSEOPLPs?: TextSEO[];
 	// --- Migração pendente (Deco `components/search/SearchResult.tsx` / `Result`) ---
@@ -49,18 +48,13 @@ export interface SearchResultProps {
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, seals, timers, showMosaicoMobile = false, showInfiniteScroll = false, titlesSEOPLPs } = props;
+	const { sectionProps, seals, timers, titlesSEOPLPs } = props;
 	const { isLoading, products, totalCount, loadNextProducts } = useSearchResultContext();
-	const { isMobile } = useDevice();
 	const [showSkeleton, setShowSkeleton] = useState(true);
-	// const id = useId();
-	// const galleryId = `search-result-gallery-${id}`;
 
 	useEffect(() => {
 		if (!isLoading) setShowSkeleton(false);
 	}, [isLoading]);
-
-	const hasMore = totalCount > products.length;
 
 	return (
 		<>
@@ -105,54 +99,13 @@ export const SearchResult = (props: SearchResultProps) => {
 								<div className="border-neutral-3 mb-6 w-full border-b" />
 
 								<div className="flex flex-col items-center gap-6">
-									{/* <ProductGallery
-									selectedSort={selectedSort}
-									products={products}
-									itemListName={listName}
-									itemListId={listId}
-									seals={seals}
-									timers={timers}
-									sort={selectedSort ?? ''}
-									pageInfo={pageInfo}
-									backgroundColors={backgroundColors}
-									collectionId={isCollection ? isCollection[1] : undefined}
-									showInfiniteScroll={showInfiniteScroll}
-									showMosaicoMobile={showMosaicoMobile}
-									device={device}
-									pageType={pageType}
-									renderModalBuy={renderModalBuy}
-									renderModalSimilars={renderModalSimilars}
-									isMobile={device !== 'desktop'}
-									pixDiscount={pixDiscount}
-									hidePixDiscountInShelf={hidePixDiscountInShelf}
-									fuzzy={fuzzy}
-									facets={selectedFacets}
-									preload={preload}
-								/> */}
-									<ProductGallery
-										seals={seals}
-										timers={timers}
-										showMosaicoMobile={showMosaicoMobile}
-										isMobile={isMobile}
-										// galleryId={galleryId}
-									/>
+									{/* <InfiniteScrollPrevButton /> */}
 
-									{showInfiniteScroll && hasMore ? (
-										<div className="mt-[89px] flex justify-center">
-											<button
-												type="button"
-												onClick={loadNextProducts}
-												className="border-primary-700 text-neutral-0 font-lato hover:bg-neutral-3/20 rounded border bg-white px-6 py-2 text-sm font-bold"
-											>
-												Carregar mais
-											</button>
-										</div>
-									) : null}
-									{/* {!showInfiniteScroll && (
-									<div className="mt-[89px] flex justify-center">
-										<PaginationControls pageInfo={pageInfo} url={url} />
-									</div>
-								)} */}
+									<ProductGallery seals={seals} timers={timers} />
+
+									<InfiniteScrollMessage />
+
+									<InfiniteScrollNextButton />
 								</div>
 							</div>
 						</div>
@@ -206,18 +159,6 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			type: 'array',
 			title: 'Cronômetros',
 			items: ProductCardTimerSchema,
-		},
-		showMosaicoMobile: {
-			type: 'boolean',
-			title: 'Mosaico no mobile',
-			description: 'Terceira miniatura do grid em largura dupla.',
-			default: false,
-		},
-		showInfiniteScroll: {
-			type: 'boolean',
-			title: 'Carregar mais',
-			description: 'Exibe botão para carregar mais itens no lugar da paginação.',
-			default: false,
 		},
 		titlesSEOPLPs: {
 			type: 'array',
