@@ -1,3 +1,4 @@
+import { MatcherConfigSchema } from '../../sdk/matcher';
 import { useDevice } from '../../hooks/useDevice';
 import { ProductCardSealSchema, type ProductCardSeal } from '../common/product-card/seal';
 import { ProductCardTimerSchema, type ProductCardTimer } from '../common/product-card/timer';
@@ -7,6 +8,7 @@ import { useSearchResultContext } from '../../hooks/useSearchResultContext';
 import { Facet } from '../../hooks/usePLPContext';
 import { DesktopFacets } from './facets';
 import { ProductGallery } from './ProductGallery';
+import { TitleSEO, type TextSEO } from './TitleSEO';
 import { useEffect, useState } from 'react';
 
 export interface SearchResultProps {
@@ -18,7 +20,7 @@ export interface SearchResultProps {
 	/** Botão “Carregar mais” em vez de paginação clássica — espelha `showInfiniteScroll` da Deco. */
 	showInfiniteScroll?: boolean;
 	facets?: Facet[];
-	// titlesSEOPLPs?: TextSEO[];
+	titlesSEOPLPs?: TextSEO[];
 	// --- Migração pendente (Deco `components/search/SearchResult.tsx` / `Result`) ---
 	// filterSetup?: FilterSetup[];
 	// variant?: 'aside' | 'drawer';
@@ -39,7 +41,6 @@ export interface SearchResultProps {
 	// page?: ProductListingPage;
 	// selectedSort?: string | null;
 	// path?: string;
-	// url?: string;
 	// categories?: string[];
 	// formattedFilters?: {
 	// 	selectedLabels?: FilterToggleValueWithCategory[];
@@ -47,8 +48,37 @@ export interface SearchResultProps {
 	// fuzzy?: 'enabled';
 }
 
+const TextSEOPLPEntrySchema: SchemaObject<TextSEO> = {
+	type: 'object',
+	title: 'Título SEO (PLP)',
+	properties: {
+		label: {
+			type: 'string',
+			title: 'Identificador',
+			description:
+				'Opcional. Se coincidir com o pathname atual (ex.: /nike), esta entrada é escolhida entre as que passaram nos matchers.',
+		},
+		matcherConfig: MatcherConfigSchema,
+		title: {
+			type: 'string',
+			title: 'Título (H1)',
+		},
+		description: {
+			type: 'string',
+			title: 'Descrição',
+			widget: { 'ui:widget': 'draftjs-rich-text' },
+		},
+		showMore: {
+			type: 'boolean',
+			title: 'Esconder botão ver mais?',
+			description:
+				'Campo herdado da Deco; o “Ver mais” no mobile continua automático quando o HTML tem mais de 200 caracteres.',
+		},
+	},
+};
+
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, seals, timers, showMosaicoMobile = false, showInfiniteScroll = false } = props;
+	const { sectionProps, seals, timers, showMosaicoMobile = false, showInfiniteScroll = false, titlesSEOPLPs } = props;
 	const { isLoading, products, totalCount, loadNextProducts } = useSearchResultContext();
 	const { isMobile } = useDevice();
 	const [showSkeleton, setShowSkeleton] = useState(true);
@@ -72,7 +102,7 @@ export const SearchResult = (props: SearchResultProps) => {
 					className="container-center data-show-skeleton:skeleton data-show-skeleton:*:opacity-0"
 				>
 					<div className="flex flex-col items-center lg:block">
-						{/* <TitleSEO url={url} items={titlesSEOPLPs} /> */}
+						<TitleSEO items={titlesSEOPLPs} />
 						<div className="flex w-full flex-row gap-8 max-lg:px-2" id="search-result-products">
 							{/* Desktop only */}
 							<DesktopFacets />
@@ -234,7 +264,14 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			description: 'Exibe botão para carregar mais itens no lugar da paginação.',
 			default: false,
 		},
-		// Migração CMS pendente: filterSetup, variant, titlesSEOPLPs, CategoryFiltersMatcher,
+		titlesSEOPLPs: {
+			type: 'array',
+			title: 'Títulos e textos SEO (PLP)',
+			description:
+				'Bloco de H1 + descrição HTML por página, com matchers (URL, data etc.). Prioriza a entrada cujo label coincide com o pathname.',
+			items: TextSEOPLPEntrySchema,
+		},
+		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
 		// notFoundBanners, title (shelf 404), products (shelf 404), backgroundColors, customPage,
 		// floatingControls, renderModalBuy, renderModalSimilars, filterNotDepartament, preload, algolia.
 	},

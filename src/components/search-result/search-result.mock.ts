@@ -50,4 +50,202 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 	],
 	showMosaicoMobile: false,
 	showInfiniteScroll: false,
+	// filterSetup: [
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				isOpen: true,
+	// 			},
+	// 		],
+	// 		label: 'Subcategorias',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/calcados',
+	// 				notRender: false,
+	// 				isOpen: true,
+	// 			},
+	// 			{
+	// 				url: '/casa',
+	// 				notRender: false,
+	// 				isOpen: true,
+	// 			},
+	// 			{
+	// 				url: '/*',
+	// 				notRender: false,
+	// 			},
+	// 			{
+	// 				url: '/feminino',
+	// 				notRender: true,
+	// 			},
+	// 			{
+	// 				url: '/masculino',
+	// 			},
+	// 			{
+	// 				url: '/plus-size',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Categoria',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				notRender: true,
+	// 			},
+	// 			{
+	// 				url: '/calcados',
+	// 				isOpen: true,
+	// 			},
+	// 			{
+	// 				url: '/casa',
+	// 				isOpen: true,
+	// 			},
+	// 		],
+	// 		label: 'Departamento',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 			{
+	// 				url: '/casa/cortinas',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Tamanho',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Preço',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Cor',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 			{
+	// 				url: '/feminino',
+	// 				notRender: false,
+	// 			},
+	// 			{
+	// 				url: '/masculino',
+	// 				notRender: false,
+	// 			},
+	// 			{
+	// 				url: '/casa',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Gênero',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Personagem',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Mangas',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Gola/Decote',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				notRender: false,
+	// 			},
+	// 		],
+	// 		label: 'Modelo',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				notRender: true,
+	// 				url: '/*',
+	// 			},
+	// 		],
+	// 		label: 'Material',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Marcas',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Lavagem',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 				notRender: true,
+	// 			},
+	// 		],
+	// 		label: 'Cintura',
+	// 	},
+	// 	{
+	// 		config: [
+	// 			{
+	// 				url: '/*',
+	// 			},
+	// 			{
+	// 				url: '/casa/cortinas',
+	// 				notRender: false,
+	// 			},
+	// 		],
+	// 		label: 'Medida',
+	// 	},
+	// ],
+	titlesSEOPLPs: [
+		{
+			label: '/feminino',
+			matcherConfig: {
+				matchers: [{ matcherType: 'url', urlRegex: '^/feminino$' }],
+			},
+			title: 'Roupas Femininas',
+			description:
+				'<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>',
+		},
+	],
 };
