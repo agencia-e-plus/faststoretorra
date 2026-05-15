@@ -1,4 +1,3 @@
-import { MatcherConfigSchema } from '../../sdk/matcher';
 import { useDevice } from '../../hooks/useDevice';
 import { ProductCardSealSchema, type ProductCardSeal } from '../common/product-card/seal';
 import { ProductCardTimerSchema, type ProductCardTimer } from '../common/product-card/timer';
@@ -8,7 +7,7 @@ import { useSearchResultContext } from '../../hooks/useSearchResultContext';
 import { Facet } from '../../hooks/usePLPContext';
 import { DesktopFacets } from './facets';
 import { ProductGallery } from './ProductGallery';
-import { TitleSEO, type TextSEO } from './TitleSEO';
+import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { useEffect, useState } from 'react';
 
 export interface SearchResultProps {
@@ -47,35 +46,6 @@ export interface SearchResultProps {
 	// };
 	// fuzzy?: 'enabled';
 }
-
-const TextSEOPLPEntrySchema: SchemaObject<TextSEO> = {
-	type: 'object',
-	title: 'Título SEO (PLP)',
-	properties: {
-		label: {
-			type: 'string',
-			title: 'Identificador',
-			description:
-				'Opcional. Se coincidir com o pathname atual (ex.: /nike), esta entrada é escolhida entre as que passaram nos matchers.',
-		},
-		matcherConfig: MatcherConfigSchema,
-		title: {
-			type: 'string',
-			title: 'Título (H1)',
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		showMore: {
-			type: 'boolean',
-			title: 'Esconder botão ver mais?',
-			description:
-				'Campo herdado da Deco; o “Ver mais” no mobile continua automático quando o HTML tem mais de 200 caracteres.',
-		},
-	},
-};
 
 export const SearchResult = (props: SearchResultProps) => {
 	const { sectionProps, seals, timers, showMosaicoMobile = false, showInfiniteScroll = false, titlesSEOPLPs } = props;

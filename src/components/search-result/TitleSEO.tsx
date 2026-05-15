@@ -1,7 +1,7 @@
 import { useMemo, useState, useEffect } from 'react';
 
 import { useMatching } from '../../hooks/useMatching';
-import type { Matchable } from '../../sdk/matcher';
+import { MatcherConfigSchema, type Matchable } from '../../sdk/matcher';
 import { Icon } from '../ui/Icon';
 
 /** Entrada de título + texto SEO na PLP (paridade com `TextSEO` em `lojastorra-2/components/ui/TitleSEO.tsx`). */
@@ -16,6 +16,35 @@ export interface TextSEO extends Matchable {
 export interface TitleSEOProps {
 	items?: TextSEO[];
 }
+
+export const TextSEOPLPEntrySchema: SchemaObject<TextSEO> = {
+	type: 'object',
+	title: 'Título SEO (PLP)',
+	properties: {
+		label: {
+			type: 'string',
+			title: 'Identificador',
+			description:
+				'Opcional. Se coincidir com o pathname atual (ex.: /nike), esta entrada é escolhida entre as que passaram nos matchers.',
+		},
+		matcherConfig: MatcherConfigSchema,
+		title: {
+			type: 'string',
+			title: 'Título (H1)',
+		},
+		description: {
+			type: 'string',
+			title: 'Descrição',
+			widget: { 'ui:widget': 'draftjs-rich-text' },
+		},
+		showMore: {
+			type: 'boolean',
+			title: 'Esconder botão ver mais?',
+			description:
+				'Campo herdado da Deco; o “Ver mais” no mobile continua automático quando o HTML tem mais de 200 caracteres.',
+		},
+	},
+};
 
 const EMPTY_ITEMS: TextSEO[] = [];
 
