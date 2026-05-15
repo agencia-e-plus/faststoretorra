@@ -478,13 +478,13 @@
     p-limit "^3.1.0"
     sanitize-html "^2.11.0"
 
-"@faststore/cli@3.98.4":
-  version "3.98.4"
-  resolved "https://registry.yarnpkg.com/@faststore/cli/-/cli-3.98.4.tgz#6df19b1b9df0612a154eff482535c334f83299a7"
-  integrity sha512-wcdzSV2rg0Xj72oe6srIqyjEhC5asIJbYY1wGoUnB4HV3o2Q+/QV2BeJYWpN9BpKTX8kwlcueD1g2e6VGq9RPw==
+"@faststore/cli@3.99.4":
+  version "3.99.4"
+  resolved "https://registry.yarnpkg.com/@faststore/cli/-/cli-3.99.4.tgz#dc3087e5cf4dc3c1b3ca45b10828e951291371aa"
+  integrity sha512-qG86cwhe7IMdcHIawo3k8CVR5q/bpYXAloin/zXH8jbVSGZv+CBfslnIdunN1GkeLUkEkKTi7UZcmll2FNpAdg==
   dependencies:
     "@antfu/ni" "^0.21.12"
-    "@faststore/core" "^3.98.4"
+    "@faststore/core" "^3.99.4"
     "@inquirer/prompts" "^5.1.2"
     "@oclif/core" "^1.16.4"
     "@oclif/plugin-help" "^5"
@@ -508,7 +508,7 @@
     react-swipeable "^7.0.0"
     tabbable "^5.2.1"
 
-"@faststore/core@^3.98.4":
+"@faststore/core@^3.99.4":
   version "3.99.4"
   resolved "https://registry.yarnpkg.com/@faststore/core/-/core-3.99.4.tgz#cc67f0925fb0905a37202cb39405d4c819a86f48"
   integrity sha512-06HLYMQdv64nX3m1dLH4ZX4YLylKjhjPHB6yLw2JycslzqLTzcpg7QJqGX2CaopBsAwus9zAVW1mmPqt9yG+xg==
