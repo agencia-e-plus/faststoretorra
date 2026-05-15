@@ -1,6 +1,18 @@
-import { ClientManyProductsQueryQuery } from '@faststore/core/@generated/graphql';
+import {
+	ClientManyProductsQueryQuery,
+	StoreAggregateOffer as CoreStoreAggregateOffer,
+} from '@faststore/core/@generated/graphql';
+import { StoreOffer } from '../../extended-types';
 
-export type Product = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];
+export type RootProduct = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];
+
+export interface StoreAggregateOffer extends CoreStoreAggregateOffer {
+	offers: StoreOffer[];
+}
+
+export interface Product extends RootProduct {
+	offers: StoreAggregateOffer;
+}
 
 export const getProductPricing = (product: Product) => {
 	const { offers: offersObject } = product ?? {};

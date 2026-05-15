@@ -38,7 +38,7 @@ export const useProducts = (searchProps?: SearchProps): UseProductsResult => {
 	const { pageInfo, edges = [] } = productsData ?? {};
 	const { totalCount = 0 } = pageInfo ?? {};
 
-	const products = edges.map((edge) => edge.node);
+	const products = edges.map((edge) => edge.node) as Product[];
 
 	return {
 		isLoading,
