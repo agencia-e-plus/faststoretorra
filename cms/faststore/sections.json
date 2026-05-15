@@ -840,355 +840,471 @@
 						}
 					}
 				},
-				"sliderOptions": {
-					"type": "object",
-					"title": "Slider / mosaico",
-					"properties": {
-						"mode": {
-							"type": "string",
-							"title": "Modo de dimensão",
-							"enum": [
-								"293x394 | 367x493",
-								"250x350 | 182x255",
-								"285x125 | 350x150",
-								"150x205 | 160x215",
-								"400x280 | 400x280",
-								"140x189 | 140x189"
-							]
-						},
-						"banners": {
-							"type": "array",
-							"title": "Banners",
-							"items": {
+				"items": {
+					"type": "array",
+					"title": "Variantes por contexto",
+					"items": {
+						"type": "object",
+						"title": "Variante do mosaico",
+						"description": "Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).",
+						"properties": {
+							"matcherConfig": {
 								"type": "object",
-								"title": "Banner",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
 								"properties": {
-									"desktop": {
-										"type": "string",
-										"title": "Imagem desktop",
-										"widget": {
-											"ui:widget": "media-gallery"
-										}
-									},
-									"mobile": {
-										"type": "string",
-										"title": "Imagem mobile",
-										"widget": {
-											"ui:widget": "media-gallery"
-										}
-									},
-									"alt": {
-										"type": "string",
-										"title": "Texto alternativo"
-									},
-									"href": {
-										"type": "string",
-										"title": "URL de destino (opcional)"
-									},
-									"target": {
-										"type": "boolean",
-										"title": "Abrir em nova aba"
-									},
-									"title": {
-										"type": "string",
-										"title": "Título abaixo da imagem"
-									},
-									"description": {
-										"type": "string",
-										"title": "Descrição abaixo da imagem"
-									},
-									"gaEvent": {
-										"type": "object",
-										"title": "Evento Analytics (opcional)",
-										"properties": {
-											"promotionID": {
-												"type": "string",
-												"title": "promotion-id"
-											},
-											"promotionName": {
-												"type": "string",
-												"title": "promotion-name"
-											},
-											"locationID": {
-												"type": "string",
-												"title": "location-id"
-											},
-											"creativeName": {
-												"type": "string",
-												"title": "creative-name"
-											},
-											"creativeSlot": {
-												"type": "string",
-												"title": "creative-slot"
-											}
-										}
-									},
-									"matcherConfig": {
-										"type": "object",
-										"title": "Configuração de exibição (matcher)",
-										"description": "Defina as condições de visibilidade do elemento",
-										"properties": {
-											"matchers": {
-												"type": "array",
-												"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-												"items": {
-													"anyOf": [
-														{
-															"type": "object",
-															"title": "Período",
-															"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-															"properties": {
-																"matcherType": {
-																	"type": "string",
-																	"enum": ["date"],
-																	"default": "date"
-																},
-																"start": {
-																	"title": "Data de início (opcional)",
-																	"type": "string",
-																	"widget": {
-																		"ui:widget": "date-time"
-																	}
-																},
-																"end": {
-																	"title": "Data de fim (opcional)",
-																	"type": "string",
-																	"widget": {
-																		"ui:widget": "date-time"
-																	}
-																}
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
 															}
 														},
-														{
-															"type": "object",
-															"title": "Padrão de URL (regex)",
-															"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-															"properties": {
-																"matcherType": {
-																	"type": "string",
-																	"enum": ["url"],
-																	"default": "url"
-																},
-																"urlRegex": {
-																	"title": "Regex da URL",
-																	"type": "string"
-																}
-															}
-														},
-														{
-															"type": "object",
-															"title": "Produto (grupo)",
-															"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-															"properties": {
-																"matcherType": {
-																	"type": "string",
-																	"enum": ["product"],
-																	"default": "product"
-																},
-																"id": {
-																	"title": "ID do produto",
-																	"type": "string"
-																}
-															}
-														},
-														{
-															"type": "object",
-															"title": "Cluster",
-															"description": "Defina o cluster onde o elemento deve ser exibido",
-															"properties": {
-																"matcherType": {
-																	"type": "string",
-																	"enum": ["cluster"],
-																	"default": "cluster"
-																},
-																"id": {
-																	"title": "ID do cluster",
-																	"type": "string"
-																}
-															}
-														},
-														{
-															"type": "object",
-															"title": "Categoria",
-															"description": "Defina a categoria onde o elemento deve ser exibido",
-															"properties": {
-																"matcherType": {
-																	"type": "string",
-																	"enum": ["category"],
-																	"default": "category"
-																},
-																"id": {
-																	"title": "ID da categoria",
-																	"type": "string"
-																}
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
 															}
 														}
-													]
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							},
+							"sliderOptions": {
+								"type": "object",
+								"title": "Slider / mosaico",
+								"properties": {
+									"mode": {
+										"type": "string",
+										"title": "Modo de dimensão",
+										"enum": [
+											"293x394 | 367x493",
+											"250x350 | 182x255",
+											"285x125 | 350x150",
+											"150x205 | 160x215",
+											"400x280 | 400x280",
+											"140x189 | 140x189"
+										]
+									},
+									"banners": {
+										"type": "array",
+										"title": "Banners",
+										"items": {
+											"type": "object",
+											"title": "Banner",
+											"properties": {
+												"desktop": {
+													"type": "string",
+													"title": "Imagem desktop",
+													"widget": {
+														"ui:widget": "media-gallery"
+													}
+												},
+												"mobile": {
+													"type": "string",
+													"title": "Imagem mobile",
+													"widget": {
+														"ui:widget": "media-gallery"
+													}
+												},
+												"alt": {
+													"type": "string",
+													"title": "Texto alternativo"
+												},
+												"href": {
+													"type": "string",
+													"title": "URL de destino (opcional)"
+												},
+												"target": {
+													"type": "boolean",
+													"title": "Abrir em nova aba"
+												},
+												"title": {
+													"type": "string",
+													"title": "Título abaixo da imagem"
+												},
+												"description": {
+													"type": "string",
+													"title": "Descrição abaixo da imagem"
+												},
+												"gaEvent": {
+													"type": "object",
+													"title": "Evento Analytics (opcional)",
+													"properties": {
+														"promotionID": {
+															"type": "string",
+															"title": "promotion-id"
+														},
+														"promotionName": {
+															"type": "string",
+															"title": "promotion-name"
+														},
+														"locationID": {
+															"type": "string",
+															"title": "location-id"
+														},
+														"creativeName": {
+															"type": "string",
+															"title": "creative-name"
+														},
+														"creativeSlot": {
+															"type": "string",
+															"title": "creative-slot"
+														}
+													}
+												},
+												"matcherConfig": {
+													"type": "object",
+													"title": "Configuração de exibição (matcher)",
+													"description": "Defina as condições de visibilidade do elemento",
+													"properties": {
+														"matchers": {
+															"type": "array",
+															"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+															"items": {
+																"anyOf": [
+																	{
+																		"type": "object",
+																		"title": "Período",
+																		"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+																		"properties": {
+																			"matcherType": {
+																				"type": "string",
+																				"enum": ["date"],
+																				"default": "date"
+																			},
+																			"start": {
+																				"title": "Data de início (opcional)",
+																				"type": "string",
+																				"widget": {
+																					"ui:widget": "date-time"
+																				}
+																			},
+																			"end": {
+																				"title": "Data de fim (opcional)",
+																				"type": "string",
+																				"widget": {
+																					"ui:widget": "date-time"
+																				}
+																			}
+																		}
+																	},
+																	{
+																		"type": "object",
+																		"title": "Padrão de URL (regex)",
+																		"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+																		"properties": {
+																			"matcherType": {
+																				"type": "string",
+																				"enum": ["url"],
+																				"default": "url"
+																			},
+																			"urlRegex": {
+																				"title": "Regex da URL",
+																				"type": "string"
+																			}
+																		}
+																	},
+																	{
+																		"type": "object",
+																		"title": "Produto (grupo)",
+																		"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+																		"properties": {
+																			"matcherType": {
+																				"type": "string",
+																				"enum": ["product"],
+																				"default": "product"
+																			},
+																			"id": {
+																				"title": "ID do produto",
+																				"type": "string"
+																			}
+																		}
+																	},
+																	{
+																		"type": "object",
+																		"title": "Cluster",
+																		"description": "Defina o cluster onde o elemento deve ser exibido",
+																		"properties": {
+																			"matcherType": {
+																				"type": "string",
+																				"enum": ["cluster"],
+																				"default": "cluster"
+																			},
+																			"id": {
+																				"title": "ID do cluster",
+																				"type": "string"
+																			}
+																		}
+																	},
+																	{
+																		"type": "object",
+																		"title": "Categoria",
+																		"description": "Defina a categoria onde o elemento deve ser exibido",
+																		"properties": {
+																			"matcherType": {
+																				"type": "string",
+																				"enum": ["category"],
+																				"default": "category"
+																			},
+																			"id": {
+																				"title": "ID da categoria",
+																				"type": "string"
+																			}
+																		}
+																	}
+																]
+															}
+														}
+													}
 												}
 											}
 										}
+									},
+									"itemsPerDevice": {
+										"type": "object",
+										"title": "Quantidade por dispositivo",
+										"properties": {
+											"mobile": {
+												"type": "number",
+												"title": "Mobile"
+											},
+											"tablet": {
+												"type": "number",
+												"title": "Tablet"
+											},
+											"desktop": {
+												"type": "number",
+												"title": "Desktop"
+											}
+										}
+									},
+									"arrowControl": {
+										"type": "object",
+										"title": "Setas",
+										"properties": {
+											"type": {
+												"type": "string",
+												"title": "Estilo",
+												"enum": ["v1", "v2", "v3", "v4"]
+											},
+											"hideControls": {
+												"type": "object",
+												"title": "Esconder setas",
+												"properties": {
+													"mobile": {
+														"type": "boolean",
+														"title": "Mobile"
+													},
+													"desktop": {
+														"type": "boolean",
+														"title": "Desktop"
+													}
+												}
+											}
+										}
+									},
+									"dotsControl": {
+										"type": "object",
+										"title": "Indicadores (dots)",
+										"properties": {
+											"type": {
+												"type": "string",
+												"title": "Estilo",
+												"enum": ["v1", "v2"]
+											},
+											"hideControls": {
+												"type": "object",
+												"title": "Esconder dots",
+												"properties": {
+													"mobile": {
+														"type": "boolean",
+														"title": "Mobile"
+													},
+													"desktop": {
+														"type": "boolean",
+														"title": "Desktop"
+													}
+												}
+											}
+										}
+									},
+									"infinite": {
+										"type": "boolean",
+										"title": "Slider infinito"
+									},
+									"brightness": {
+										"type": "boolean",
+										"title": "Brilho reduzido até hover"
+									},
+									"zoom": {
+										"type": "boolean",
+										"title": "Zoom no hover (desktop)"
+									},
+									"showAllButton": {
+										"type": "boolean",
+										"title": "Botão Ver tudo"
+									},
+									"center": {
+										"type": "boolean",
+										"title": "Centralizar quando couber tudo"
+									},
+									"breathing": {
+										"type": "boolean",
+										"title": "Respiro no mobile"
+									},
+									"interval": {
+										"type": "number",
+										"title": "Autoplay (segundos)",
+										"description": "Omitir ou 0 desliga."
 									}
 								}
-							}
-						},
-						"itemsPerDevice": {
-							"type": "object",
-							"title": "Quantidade por dispositivo",
-							"properties": {
-								"mobile": {
-									"type": "number",
-									"title": "Mobile"
-								},
-								"tablet": {
-									"type": "number",
-									"title": "Tablet"
-								},
-								"desktop": {
-									"type": "number",
-									"title": "Desktop"
-								}
-							}
-						},
-						"arrowControl": {
-							"type": "object",
-							"title": "Setas",
-							"properties": {
-								"type": {
-									"type": "string",
-									"title": "Estilo",
-									"enum": ["v1", "v2", "v3", "v4"]
-								},
-								"hideControls": {
-									"type": "object",
-									"title": "Esconder setas",
-									"properties": {
-										"mobile": {
-											"type": "boolean",
-											"title": "Mobile"
-										},
-										"desktop": {
-											"type": "boolean",
-											"title": "Desktop"
+							},
+							"titleOptions": {
+								"type": "object",
+								"title": "Título da seção",
+								"properties": {
+									"title": {
+										"type": "string",
+										"title": "Texto"
+									},
+									"mobile": {
+										"type": "object",
+										"title": "Estilo do título",
+										"properties": {
+											"center": {
+												"type": "boolean",
+												"title": "Centralizar"
+											},
+											"line": {
+												"type": "boolean",
+												"title": "Linha nas laterais"
+											},
+											"uppercase": {
+												"type": "boolean",
+												"title": "Maiúsculas"
+											},
+											"size": {
+												"type": "string",
+												"title": "Tamanho",
+												"enum": ["Pequeno", "Médio", "Grande"]
+											}
+										}
+									},
+									"desktop": {
+										"type": "object",
+										"title": "Estilo do título",
+										"properties": {
+											"center": {
+												"type": "boolean",
+												"title": "Centralizar"
+											},
+											"line": {
+												"type": "boolean",
+												"title": "Linha nas laterais"
+											},
+											"uppercase": {
+												"type": "boolean",
+												"title": "Maiúsculas"
+											},
+											"size": {
+												"type": "string",
+												"title": "Tamanho",
+												"enum": ["Pequeno", "Médio", "Grande"]
+											}
 										}
 									}
 								}
-							}
-						},
-						"dotsControl": {
-							"type": "object",
-							"title": "Indicadores (dots)",
-							"properties": {
-								"type": {
-									"type": "string",
-									"title": "Estilo",
-									"enum": ["v1", "v2"]
-								},
-								"hideControls": {
-									"type": "object",
-									"title": "Esconder dots",
-									"properties": {
-										"mobile": {
-											"type": "boolean",
-											"title": "Mobile"
-										},
-										"desktop": {
-											"type": "boolean",
-											"title": "Desktop"
-										}
-									}
-								}
-							}
-						},
-						"infinite": {
-							"type": "boolean",
-							"title": "Slider infinito"
-						},
-						"brightness": {
-							"type": "boolean",
-							"title": "Brilho reduzido até hover"
-						},
-						"zoom": {
-							"type": "boolean",
-							"title": "Zoom no hover (desktop)"
-						},
-						"showAllButton": {
-							"type": "boolean",
-							"title": "Botão Ver tudo"
-						},
-						"center": {
-							"type": "boolean",
-							"title": "Centralizar quando couber tudo"
-						},
-						"breathing": {
-							"type": "boolean",
-							"title": "Respiro no mobile"
-						},
-						"interval": {
-							"type": "number",
-							"title": "Autoplay (segundos)",
-							"description": "Omitir ou 0 desliga."
-						}
-					}
-				},
-				"titleOptions": {
-					"type": "object",
-					"title": "Título da seção",
-					"properties": {
-						"title": {
-							"type": "string",
-							"title": "Texto"
-						},
-						"mobile": {
-							"type": "object",
-							"title": "Estilo do título",
-							"properties": {
-								"center": {
-									"type": "boolean",
-									"title": "Centralizar"
-								},
-								"line": {
-									"type": "boolean",
-									"title": "Linha nas laterais"
-								},
-								"uppercase": {
-									"type": "boolean",
-									"title": "Maiúsculas"
-								},
-								"size": {
-									"type": "string",
-									"title": "Tamanho",
-									"enum": ["Pequeno", "Médio", "Grande"]
-								}
-							}
-						},
-						"desktop": {
-							"type": "object",
-							"title": "Estilo do título",
-							"properties": {
-								"center": {
-									"type": "boolean",
-									"title": "Centralizar"
-								},
-								"line": {
-									"type": "boolean",
-									"title": "Linha nas laterais"
-								},
-								"uppercase": {
-									"type": "boolean",
-									"title": "Maiúsculas"
-								},
-								"size": {
-									"type": "string",
-									"title": "Tamanho",
-									"enum": ["Pequeno", "Médio", "Grande"]
-								}
+							},
+							"preload": {
+								"type": "boolean",
+								"title": "Priorizar primeiro banner (LCP)"
 							}
 						}
 					}
-				},
-				"preload": {
-					"type": "boolean",
-					"title": "Priorizar primeiro banner (LCP)"
 				}
 			}
 		}
@@ -2572,7 +2688,22 @@
 					}
 				],
 				"showMosaicoMobile": false,
-				"showInfiniteScroll": false
+				"showInfiniteScroll": false,
+				"titlesSEOPLPs": [
+					{
+						"label": "/feminino",
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "url",
+									"urlRegex": "^/feminino$"
+								}
+							]
+						},
+						"title": "Roupas Femininas",
+						"description": "<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>"
+					}
+				]
 			},
 			"properties": {
 				"sectionProps": {
@@ -2934,6 +3065,143 @@
 					"title": "Carregar mais",
 					"description": "Exibe botão para carregar mais itens no lugar da paginação.",
 					"default": false
+				},
+				"titlesSEOPLPs": {
+					"type": "array",
+					"title": "Títulos e textos SEO (PLP)",
+					"description": "Bloco de H1 + descrição HTML por página, com matchers (URL, data etc.). Prioriza a entrada cujo label coincide com o pathname.",
+					"items": {
+						"type": "object",
+						"title": "Título SEO (PLP)",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Identificador",
+								"description": "Opcional. Se coincidir com o pathname atual (ex.: /nike), esta entrada é escolhida entre as que passaram nos matchers."
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							},
+							"title": {
+								"type": "string",
+								"title": "Título (H1)"
+							},
+							"description": {
+								"type": "string",
+								"title": "Descrição",
+								"widget": {
+									"ui:widget": "draftjs-rich-text"
+								}
+							},
+							"showMore": {
+								"type": "boolean",
+								"title": "Esconder botão ver mais?",
+								"description": "Campo herdado da Deco; o “Ver mais” no mobile continua automático quando o HTML tem mais de 200 caracteres."
+							}
+						}
+					}
 				}
 			}
 		}

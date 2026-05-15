@@ -1,0 +1,1502 @@
+{
+	"__resolveType": "site/sections/v2/TorraBanner/BannerMosaic.ts",
+	"pages": [
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/5582"
+			},
+			"sliderOptions": {
+				"mode": "285x125 | 350x150",
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 5
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": true,
+				"breathing": false,
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/f6e42aa3-36dc-45cf-a61f-4892fc8110d7/feminino.jpg",
+						"alt": "Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/6404337d-44af-4ff6-b995-0834c0348539/feminino.jpg",
+						"gaEvent": {},
+						"href": "/5582?sort=release%3Adesc&filter.productClusterIds=5582&filter.genero=feminino&page=1",
+						"date": {}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/b6c7afe5-25d5-4a77-8071-fa4a53fece25/Masculino.jpg",
+						"alt": "Masculino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/f2dd77e2-6888-47ad-9941-e58f797fb734/Masculino.jpg",
+						"gaEvent": {},
+						"href": "/5582?sort=release%3Adesc&filter.productClusterIds=5582&filter.genero=masculino&page=1",
+						"date": {}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/22c0647c-ee27-475b-8e23-ec9122f4b464/Infantil-Menina-(0-ao-16).jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/e6753419-8e72-44eb-bf5d-8b5ebcf405ba/Infantil-Menina-(0-ao-16).jpg",
+						"href": "/5582?sort=release%3Adesc&filter.productClusterIds=5582&filter.genero=menina&page=1",
+						"gaEvent": {},
+						"alt": "Infantil Menina (0 ao 16)",
+						"date": {}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/ccf3329d-6466-43d2-b171-dfe64c1571bb/Infantil-Menino-(0-ao-16).jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/a9766478-840b-4a8d-8acc-fe90256f915d/Infantil-Menino-(0-ao-16).jpg",
+						"gaEvent": {},
+						"alt": "Infantil Menino (0 ao 16)",
+						"href": "/5582?sort=release%3Adesc&filter.productClusterIds=5582&filter.genero=menino&page=1",
+						"date": {}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/17b3ca83-602c-44e8-8dab-cb5e155fab95/Praia.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/d4fdc710-2509-4f2e-9f36-a64f25453384/Praia.jpg",
+						"gaEvent": {
+							"locationID": "praia_coleçao5582"
+						},
+						"alt": "Praia pra toda família",
+						"href": "/5260?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"date": {}
+					}
+				]
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/modatesteintima"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/04fc8b6a-2098-472e-99be-238170d9fb38/sem-costura.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/8eac2790-3e14-4fb5-b8ae-ca1b7e13e7c2/sem-costura.jpg",
+						"href": "/3416?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "sem-costura-19,99_dpto-moda-intima1"
+						},
+						"alt": "Sem costura a partir de R$19,99",
+						"date": {
+							"start": "2026-01-12T03:00:00.000Z",
+							"end": "2028-02-11T02:59:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/ffb8174b-eb05-4380-b778-1ccd5be4a3b0/Kits-e-Combos.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/62ed4c11-bcff-496c-89a4-7d6059977bda/Kits-e-Combos.jpg",
+						"href": "/kits-e-combos",
+						"gaEvent": {
+							"promotionName": "kits-e-combos-9,99_dpto-moda-intima2"
+						},
+						"alt": "Kits de calcinhas, meias, tops, sutiãs, cuecas a partir de R$9,99",
+						"date": {
+							"start": "2026-02-03T03:00:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/912a7376-0958-4078-8069-7a8caae733fc/Sutia.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/612a46df-1164-48d2-b6da-696b3498c194/Sutia.jpg",
+						"href": "/5349?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "sutia-17,99-calcinha-ate-9,99_dpto-moda-intima3"
+						},
+						"alt": "Sutiã - 17,99 - Calcinha até 9,99",
+						"date": {
+							"start": "2026-02-02T03:00:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/7e3e455d-b703-4a2a-a36d-6f3feec23b97/praia.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/7e3e455d-b703-4a2a-a36d-6f3feec23b97/praia.jpg",
+						"href": "/5260?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"alt": "Praia a apartir de 9,99",
+						"gaEvent": {
+							"promotionName": "praia_dpto-moda-intima4"
+						},
+						"date": {
+							"start": "2026-02-02T03:00:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/56dce9f5-ad7c-4e5c-91de-c0cb867533b0/Sutia-e-calcinha-(1).jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/03866d90-da90-417e-85be-ee500be84c35/Sutia-e-calcinha-(1).jpg",
+						"alt": "Sutiã por 17,99 e calcinha até 9,99",
+						"gaEvent": {
+							"promotionName": "sutiaecalcinha_campanhalingerie_ret1"
+						},
+						"href": "/5349?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"date": {
+							"start": "2026-02-18T11:59:00.000Z",
+							"end": "2026-03-03T11:59:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/2b2668ef-aec4-4439-895f-1307843619b8/Plus-Size_.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/2b2668ef-aec4-4439-895f-1307843619b8/Plus-Size_.jpg",
+						"href": "/moda-intima/feminino-plus-size-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=feminino-plus-size-moda-intima&filter.subcategorias=calcinhas&filter.subcategorias=sutias&filter.subcategorias=tops&filter.subcategorias=kit-calcinhas&page=1",
+						"alt": "Lingerie Plus size a partir de 24,99",
+						"gaEvent": {
+							"promotionName": "plussize_campanhalingerie_ret2"
+						},
+						"date": {
+							"start": "2026-02-18T11:59:00.000Z",
+							"end": "2026-03-03T11:59:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/6a2c34bd-51e1-4a7d-ae03-c6b8574984b8/Sensual_.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/71e7db13-7fd4-4ba5-93cd-2b0401dea958/Sensual_.jpg",
+						"href": "/4943?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"alt": "Sensual a partir 19,99",
+						"gaEvent": {
+							"promotionName": "sensual_campanhalingerie_ret3"
+						},
+						"date": {
+							"start": "2026-02-18T11:59:00.000Z",
+							"end": "2026-03-03T11:59:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/b67ce0d4-4072-4a8a-ac5a-4b9b1ab3ed51/Sem-costura.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/6384a2f4-d5bf-4c09-b82f-758838f10928/Sem-costura.jpg",
+						"href": "/3416?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"alt": "Sem costura a partir 19,99",
+						"gaEvent": {
+							"promotionName": "semcostura_campanhalingerie_ret4"
+						},
+						"date": {
+							"start": "2026-02-18T11:59:00.000Z",
+							"end": "2026-03-03T11:59:00.000Z"
+						}
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": true,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/calcados"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/33599bb0-4027-4f4d-b184-16650fbe41b9/calcados-femininos.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/d71cbaad-c221-4e2f-b4aa-28dd96ddffd6/calcados-femininos.jpg",
+						"href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=feminino&page=1",
+						"gaEvent": {
+							"promotionName": "calçadosfemininos-49,99_dpto-calçados1"
+						},
+						"alt": "Calçados Feminino a partir 49,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/9cc7029c-3dbe-415f-aef3-3f75a950a076/infantil.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/09a88748-73f3-4aa8-9cb2-7a321d98d7ce/infantil.jpg",
+						"href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
+						"gaEvent": {
+							"promotionName": "calçadosinfants-29,99_dpto-calçados2"
+						},
+						"alt": "Calçados Infantis a partir 29,00"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/ac082068-19ed-4ffb-af0a-0f8cb6fc4f50/masc.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/4991f1ef-8d22-4d68-89c0-dda11ff0f1a5/masc.jpg",
+						"href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=masculino&page=1",
+						"gaEvent": {
+							"promotionName": "calçadosmasculinos-99,99_dpto-calçados3"
+						},
+						"alt": "Calçados Masculinos a partir 99,99"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casabkp"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/5749550d-c460-45de-b052-0a2e74881964/jogos-de-cama.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/d1e0302b-dac4-4994-8a3a-25c9f106be07/jogos-de-cama.jpg",
+						"href": "/casa/cama/jogos-de-cama?sort=price%3Aasc&page=1",
+						"gaEvent": {
+							"promotionName": "jogos-de-cama-24,99_dpto-casa1"
+						},
+						"alt": "Jogos de cama a partir 24,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/ba56f712-f1c2-40b3-8e0f-9154ccd07d91/travesseiros.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/e9cd4945-c745-48e3-8002-317e398202ad/travesseiros.jpg",
+						"href": "/casa/cama/travesseiros?page=1",
+						"gaEvent": {
+							"promotionName": "travesseiros-29,99_dpto-casa2"
+						},
+						"alt": "Travesseiros a partir 29,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/5124113a-81d4-4be4-9eeb-b163efb63e1f/CAMA.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/1618219f-edf1-4d8c-a8a0-e0ae269884ed/CAMA.jpg",
+						"href": "/5428?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "cama-ate-24_dpto-casa3"
+						},
+						"alt": "Cama até 24,99"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/5526"
+			},
+			"sliderOptions": {
+				"mode": "285x125 | 350x150",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/c1e5e86f-398d-45d8-a616-46a5334b69ae/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c1e5e86f-398d-45d8-a616-46a5334b69ae/1.jpg",
+						"href": "/5612?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "romantico_dpto-cama"
+						},
+						"alt": "Estilo Romântico "
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/8bf993d1-699c-4637-bac0-26706ece7e4f/2.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/8bf993d1-699c-4637-bac0-26706ece7e4f/2.jpg",
+						"href": "/5614?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "moderno_dpto-cama"
+						},
+						"alt": "Estilo Moderno "
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/5f63c9c2-7261-40dc-abfc-0baad4778543/3.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/60a412dd-29e4-4c79-92ad-eb21d35d782c/3.jpg",
+						"href": "/5613?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Étnico_dpto-cama"
+						},
+						"alt": "Estilo Étnico "
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": true,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": true,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": true,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"title": "COMPRE POR ESTILO"
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casa/cama$"
+			},
+			"sliderOptions": {
+				"mode": "285x125 | 350x150",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/c1e5e86f-398d-45d8-a616-46a5334b69ae/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c1e5e86f-398d-45d8-a616-46a5334b69ae/1.jpg",
+						"href": "/5612?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "romantico_dpto-cama"
+						},
+						"alt": "Estilo Romântico "
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/8bf993d1-699c-4637-bac0-26706ece7e4f/2.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/8bf993d1-699c-4637-bac0-26706ece7e4f/2.jpg",
+						"href": "/5614?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "moderno_dpto-cama"
+						},
+						"alt": "Estilo Moderno "
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/5f63c9c2-7261-40dc-abfc-0baad4778543/3.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/60a412dd-29e4-4c79-92ad-eb21d35d782c/3.jpg",
+						"href": "/5613?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Étnico_dpto-cama"
+						},
+						"alt": "Estilo Étnico "
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": true,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": true,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": true,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"title": "COMPRE POR ESTILO"
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casa/banho"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/3eeb562c-c636-4482-9648-b0a1693a51d7/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/b09d9512-e9d9-45d4-8c87-c771a9f62fa8/1.jpg",
+						"href": "https://www.lojastorra.com.br/5627?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalhas de Banho 2º por 19,99_dpto-casabanho"
+						},
+						"alt": "Toalhas de Banho 2º por 19,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/25ef1c7c-ee86-4a4f-a509-99879131d246/4.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/83140b8d-9d02-4560-b2b2-18baa44fa6cb/4.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha Banhão 2° por 29,99_dpto-casabanho"
+						},
+						"alt": "Toalha Banhão 2° por 29,99",
+						"href": "https://www.lojastorra.com.br/5432?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/18137efd-6f72-4f0e-8de0-d2a79dcb2855/2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2f63e16c-f9cf-4a14-9615-b55579d9aefc/2.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 7,99_dpto-casabanho"
+						},
+						"alt": "Toalha de Rosto 2° por 7,99",
+						"href": "https://www.lojastorra.com.br/5631?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/fd613bcd-4aee-47a2-a8c2-05e2b5fdf202/2-copiar.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/4903e1f6-9d1c-4f78-bc92-e751c93e34a7/2-copiar.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 12,99_dpto-casabanho"
+						},
+						"alt": "Toalha de Rosto 2° por 12,99",
+						"href": "https://www.lojastorra.com.br/5632?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/def579b3-cb46-445b-b7d1-133285b0e7f7/2-copiar-2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/e03adec0-bdff-4936-a23c-c6cc907f930e/2-copiar-2.jpg",
+						"href": "https://www.lojastorra.com.br/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Personagens 2° por 29,99_dpto-casabanho"
+						},
+						"alt": "Toalha Personagens 2° por 29,99"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/4d63cabe-4af4-486d-8c1e-860625b6c47b/3.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/5e6e3ff6-12dd-4dbe-8f19-fc75107d5803/3.jpg",
+						"href": "https://www.lojastorra.com.br/5015?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Pixel 2º por 9,99_dpto-casabanho"
+						},
+						"alt": "Toalha Pixel 2º por 9,99"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v2",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true,
+				"interval": 7
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casa/banho/toalhas"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/3eeb562c-c636-4482-9648-b0a1693a51d7/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/b09d9512-e9d9-45d4-8c87-c771a9f62fa8/1.jpg",
+						"href": "https://www.lojastorra.com.br/5627?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalhas de Banho 2º por 19,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalhas de Banho 2º por 19,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/25ef1c7c-ee86-4a4f-a509-99879131d246/4.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/83140b8d-9d02-4560-b2b2-18baa44fa6cb/4.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha Banhão 2° por 29,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalha Banhão 2° por 29,99",
+						"href": "https://www.lojastorra.com.br/5432?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/18137efd-6f72-4f0e-8de0-d2a79dcb2855/2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2f63e16c-f9cf-4a14-9615-b55579d9aefc/2.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 7,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalha de Rosto 2° por 7,99",
+						"href": "https://www.lojastorra.com.br/5631?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/fd613bcd-4aee-47a2-a8c2-05e2b5fdf202/2-copiar.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/4903e1f6-9d1c-4f78-bc92-e751c93e34a7/2-copiar.jpg",
+						"href": "https://www.lojastorra.com.br/5632?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 12,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalha de Rosto 2° por 12,99"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/def579b3-cb46-445b-b7d1-133285b0e7f7/2-copiar-2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/e03adec0-bdff-4936-a23c-c6cc907f930e/2-copiar-2.jpg",
+						"href": "https://www.lojastorra.com.br/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Personagens 2° por 29,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalha Personagens 2° por 29,99"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/4d63cabe-4af4-486d-8c1e-860625b6c47b/3.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/5e6e3ff6-12dd-4dbe-8f19-fc75107d5803/3.jpg",
+						"href": "https://www.lojastorra.com.br/5015?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Pixel 2º por 9,99_dpto-casabanhotoalhas"
+						},
+						"alt": "Toalha Pixel 2º por 9,99"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v2",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true,
+				"interval": 7
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casa"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v2",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": false
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/3eeb562c-c636-4482-9648-b0a1693a51d7/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/b09d9512-e9d9-45d4-8c87-c771a9f62fa8/1.jpg",
+						"href": "https://www.lojastorra.com.br/5627?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalhas de Banho 2º por 19,99_dpto-casa"
+						},
+						"alt": "Toalhas de Banho 2º por 19,99"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/25ef1c7c-ee86-4a4f-a509-99879131d246/4.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/83140b8d-9d02-4560-b2b2-18baa44fa6cb/4.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha Banhão 2° por 29,99_dpto-casa"
+						},
+						"alt": "Toalha Banhão 2° por 29,99",
+						"href": "https://www.lojastorra.com.br/5432?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/18137efd-6f72-4f0e-8de0-d2a79dcb2855/2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2f63e16c-f9cf-4a14-9615-b55579d9aefc/2.jpg",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 7,99_dpto-casa"
+						},
+						"alt": "Toalha de Rosto 2° por 7,99",
+						"href": "https://www.lojastorra.com.br/5631?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/fd613bcd-4aee-47a2-a8c2-05e2b5fdf202/2-copiar.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/4903e1f6-9d1c-4f78-bc92-e751c93e34a7/2-copiar.jpg",
+						"href": "https://www.lojastorra.com.br/5632?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha de Rosto 2° por 12,99_dpto-casa"
+						},
+						"alt": "Toalha de Rosto 2° por 12,99"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/def579b3-cb46-445b-b7d1-133285b0e7f7/2-copiar-2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/e03adec0-bdff-4936-a23c-c6cc907f930e/2-copiar-2.jpg",
+						"href": "https://www.lojastorra.com.br/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Personagens 2° por 29,99_dpto-casa"
+						},
+						"alt": "Toalha Personagens 2° por 29,99"
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/4d63cabe-4af4-486d-8c1e-860625b6c47b/3.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/5e6e3ff6-12dd-4dbe-8f19-fc75107d5803/3.jpg",
+						"href": "https://www.lojastorra.com.br/5015?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "Toalha Pixel 2º por 9,99_dpto-casa"
+						},
+						"alt": "Toalha Pixel 2º por 9,99"
+					}
+				],
+				"center": true,
+				"interval": 7
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/casa/decoracao"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 2,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/0bca6568-7e65-45fd-a0e8-d28fcec688cb/TAPETES.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/2e722ad5-fdfc-46d5-a336-401e223c4d90/TAPETES.jpg",
+						"href": "/5368?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+						"gaEvent": {
+							"promotionName": "tapetes-a-partir-de-19,99_dpto-decoracao2"
+						},
+						"alt": "Tapetes a partir de R$19,99",
+						"date": {
+							"end": "2026-03-26T22:35:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/0950eb01-a1f3-494c-938f-6da98d87d9cf/CORTINAS.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/498c98cd-f4c2-48d2-bc67-234e81eeb012/CORTINAS.jpg",
+						"gaEvent": {
+							"promotionName": "cortinas-a-partir-de-49,99_dpto-decoracao3"
+						},
+						"alt": "Cortinas a partir de R$49,99",
+						"href": "/casa/decoracao?sort=release%3Adesc&filter.category-1=casa&filter.category-2=decoracao&filter.subcategorias=cortinas&page=1",
+						"date": {
+							"end": "2026-03-26T22:35:00.000Z"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/4afe2e82-53c4-4004-81b4-e88bb2ef62f6/1.jpg",
+						"mobile": "https://assets.decocache.com/lojastorra-2/4afe2e82-53c4-4004-81b4-e88bb2ef62f6/1.jpg",
+						"gaEvent": {
+							"promotionName": "almofadas-a-partir-de-15,99_dpto-decoracao"
+						},
+						"alt": "Almofadas a partir de R$15,99",
+						"href": "/casa/decoracao?sort=release%3Adesc&filter.category-1=casa&filter.category-2=decoracao&filter.subcategorias=almofadas&page=1",
+						"date": {
+							"end": "2026-03-26T22:35:00.000Z"
+						}
+					}
+				]
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/plus-size"
+			},
+			"sliderOptions": {
+				"mode": "400x280 | 400x280",
+				"itemsPerDevice": {
+					"mobile": 1,
+					"tablet": 2,
+					"desktop": 1
+				},
+				"arrowControl": {
+					"type": "v4"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				},
+				"desktop": {
+					"center": true,
+					"line": false,
+					"uppercase": true,
+					"size": "Grande"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/masculino"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/b94e031d-85e4-4d73-bbc2-f759d59726c6/1.jpg",
+						"alt": "Tricôs a partir de R$49,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/b94e031d-85e4-4d73-bbc2-f759d59726c6/1.jpg",
+						"gaEvent": {
+							"promotionName": "tricos-masc_dpto-masculino_retangulo"
+						},
+						"href": "/5590?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/2984a379-f086-4116-8eaa-bc8d9469a8bc/2.jpg",
+						"alt": "Casacos e jaquetas a partir de R$79,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/82d221cb-874f-4439-99e4-67f2186ab3bf/2.jpg",
+						"gaEvent": {
+							"promotionName": "casacosejaquetas-masc_dpto-masculino_retangulo"
+						},
+						"href": "/5591?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/e5c8647d-829a-4ab2-9b88-b4bd7a67ef00/3.jpg",
+						"alt": "Básicos e Jeans a partir de R$29,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/b3dd03d4-bc00-4f5e-a1d9-0be6c0b640c2/3.jpg",
+						"gaEvent": {
+							"promotionName": "basicosejeans-masc_dpto-masculino_retangulo"
+						},
+						"href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=masculino&filter.category-1=jeans&filter.category-1=basicos"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"title": " "
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/jeans/masculino-jeans"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/bb879de4-50b4-4ecf-97e4-a2e588b7436a/1_MASC.jpg",
+						"alt": "Slim e Skinny Jeans Masculino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/329f0876-e841-4dc7-a0df-3ce26c694a56/1_MASC.jpg",
+						"gaEvent": {
+							"promotionName": "Slim_Skinny_Dpto_jeans_masculino_retangulo1"
+						},
+						"href": "/jeans/masculino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=masculino-jeans&filter.category-3=calcas&filter.modelo=slim&filter.modelo=skinny&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/baf0b5b6-c85a-4162-98ee-f44d50a121f8/4_MASC.jpg",
+						"alt": "Reta Jeans Masculino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/209fba69-a1d9-457d-b2b3-b1a6a8023c56/4_MASC.jpg",
+						"gaEvent": {
+							"promotionName": "Dpto_jeans_masculino_retangulo2"
+						},
+						"href": "/jeans/masculino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=masculino-jeans&filter.category-3=calcas&filter.modelo=reta&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/f2f8c9da-390b-454c-b7ad-6526b3523b81/3_MASC.jpg",
+						"alt": "Cargo Jeans Masculino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c136ca57-f75f-4d57-9bc3-821110a8e50c/3_MASC.jpg",
+						"gaEvent": {
+							"promotionName": "Dpto_jeans_masculino_retangulo3"
+						},
+						"href": "/jeans/masculino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=masculino-jeans&filter.category-3=calcas&filter.modelo=cargo&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/f94e0c4c-a1fa-4ff2-b608-655a36f24142/2_MASC.jpg",
+						"alt": "Jogger Jeans Masculino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c4f197af-14ec-48a8-9f92-8290e366a7a9/2_MASC.jpg",
+						"href": "/jeans/masculino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=masculino-jeans&filter.category-3=calcas&filter.modelo=jogger&page=1",
+						"gaEvent": {
+							"promotionName": "Dpto_jeans_masculino_retangulo4"
+						}
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"title": " "
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/jeans/feminino-jeans"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/7d21956e-3904-4d39-aa24-0387faeac051/1.jpg",
+						"alt": "Wide Leg Jeans Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/fe845ed7-dce5-4e5e-afed-e62dae5da346/1.jpg",
+						"gaEvent": {
+							"promotionName": "Wide_leg_Dpto_jeans_fem_retangulo1"
+						},
+						"href": "/jeans/feminino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=feminino-jeans&filter.category-3=calcas&filter.modelo=wide-leg"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/c4e4d366-d1f9-4d88-bbf6-64182a5e5a3f/2.jpg",
+						"alt": "Cargo Jeans Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/5803096e-7757-4272-8fbe-1ab583e6ca62/2.jpg",
+						"gaEvent": {
+							"promotionName": "Cargo_Dpto_jeans_feminino_retangulo2"
+						},
+						"href": "/jeans/feminino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=feminino-jeans&filter.category-3=calcas&filter.modelo=cargo"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/bfe69e13-392d-49b6-92dc-190b47460f00/3.jpg",
+						"alt": "Skinny e Cigarrete Jeans Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/8b475487-e592-4f99-be6c-adac018cbe7a/3.jpg",
+						"gaEvent": {
+							"promotionName": "Skinny e Cigarrete Dep Jeans Feminino_retangulo3"
+						},
+						"href": "/jeans/feminino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=feminino-jeans&filter.category-3=calcas&filter.modelo=cigarrete&filter.modelo=skinny&filter.modelo=slim&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/28a23a0b-a988-4937-af6c-8443679f9fb3/4.jpg",
+						"alt": "Mom Jeans Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/25c3244c-66d5-46a7-ac00-9e1ba11a3335/4.jpg",
+						"href": "/jeans/feminino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=feminino-jeans&filter.category-3=calcas&filter.modelo=mom&page=1",
+						"gaEvent": {
+							"promotionName": "Mom_Dpto_Jeans_Feminino_retangulo4"
+						}
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/0db1ae44-2006-484d-83f4-6dca6018dc33/5.jpg",
+						"alt": "Flare jeans Feminino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/414f04a3-0993-451c-8fb5-56eedf4f2707/5.jpg",
+						"href": "/jeans/feminino-jeans/calcas?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=feminino-jeans&filter.category-3=calcas&filter.modelo=flare",
+						"gaEvent": {
+							"promotionName": "Flare jeans Feminino_dpto_retangulo5"
+						}
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 5
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"title": " "
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/jeans/infantil--4--8-anos--jeans"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/87cc058e-703b-47a1-a7df-87d8d539de1f/1.jpg",
+						"alt": "Calças Meninas",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c5ac69f5-5484-41d1-a7e9-05fe0f3ff1d1/1.jpg",
+						"gaEvent": {
+							"promotionName": "Calças Meninas_Dpto_jeans_meninas_retangulo1"
+						},
+						"href": "/jeans/infantil--4--8-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menina&filter.subcategorias=calcas&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/2ab31664-e5af-4068-869d-e1f67647d4c7/2.jpg",
+						"alt": "Shorts e Saias meninas",
+						"mobile": "https://assets.decocache.com/lojastorra-2/92698c41-8217-4f19-a602-4d44ea3b8a39/2.jpg",
+						"gaEvent": {
+							"promotionName": "Shorts e Saias meninas_Dpto_jeans_meninas_retangulo2"
+						},
+						"href": "/jeans/infantil--4--8-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menina&filter.subcategorias=shorts&filter.subcategorias=short-saias&filter.subcategorias=saias&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/412112d2-4f09-4369-a645-faa7414f0552/3.jpg",
+						"alt": "Calças meninos",
+						"mobile": "https://assets.decocache.com/lojastorra-2/72d6191c-4dca-4ed1-adf2-b7653ba7d0ca/3.jpg",
+						"gaEvent": {
+							"promotionName": "Calças meninos_Dpto_jeans_meninos_retangulo3"
+						},
+						"href": "/jeans/infantil--4--8-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menino&filter.subcategorias=calcas&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/8309dcbd-020a-4dc5-907b-e33591d42d6c/4.jpg",
+						"alt": "Bermuda menino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/34afe73c-531c-4d9a-a72f-5fc4da70348f/4.jpg",
+						"gaEvent": {
+							"promotionName": "Bermuda menino_Dpto_jeans_menino_retangulo4"
+						},
+						"href": "/jeans/infantil--4--8-anos--jeans?filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menino&filter.subcategorias=bermudas&sort=release%3Adesc&page=1"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"title": " "
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/jeans/juvenil---10---16-anos--jeans"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/97ad3e65-3eca-4801-8839-94cd40176ac3/1_10-16.jpg",
+						"alt": "Calça Menina",
+						"mobile": "https://assets.decocache.com/lojastorra-2/4c23f43d-81d2-4aa4-b626-7f0996cf1087/1_10-16.jpg",
+						"gaEvent": {
+							"promotionName": "Calça Menina_Dpto_jeans_menina_retangulo1"
+						},
+						"href": "https://www.lojastorra.com.br/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menina&filter.subcategorias=calcas&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/8e6d415e-6a2a-431a-9fc4-3e71c45a16b8/2_10-16.jpg",
+						"alt": "Shorts e Saias meninas",
+						"mobile": "https://assets.decocache.com/lojastorra-2/f6ef8000-bbe4-4d38-864c-79050b2dc32f/2_10-16.jpg",
+						"gaEvent": {
+							"promotionName": "Shorts e Saias meninas_Dpto_jeans_meninas_retangulo2"
+						},
+						"href": "/jeans/juvenil---10---16-anos--jeans?filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menina&filter.subcategorias=shorts&filter.subcategorias=saias&filter.subcategorias=short-saias&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/a7eb82dd-722f-4819-81bf-c76a57c32e25/3_10-16.jpg",
+						"alt": "Calças meninos",
+						"mobile": "https://assets.decocache.com/lojastorra-2/5fded95d-edb4-457c-afd7-6ad1743eea5f/3_10-16.jpg",
+						"gaEvent": {
+							"promotionName": "Calça menino_Dpto_jeans_meninos_retangulo3"
+						},
+						"href": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menino&filter.subcategorias=calcas&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/69beab67-06f4-4bf3-b73d-5131043f806c/4_10-16.jpg",
+						"alt": "Bermuda menino",
+						"mobile": "https://assets.decocache.com/lojastorra-2/f5061e70-7524-4d8b-aa95-59d1cec74376/4_10-16.jpg",
+						"gaEvent": {
+							"promotionName": "Bermuda menino_Dpto_jeans_menino_retangulo4"
+						},
+						"href": "/jeans/juvenil---10---16-anos--jeans?filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menino&filter.subcategorias=bermudas&sort=release%3Adesc&page=1"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"title": " "
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/feminino"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/f51405ca-face-4491-aeb0-2c704d49a1b9/1_moletons.jpg",
+						"alt": "Moletons a partir de R$59,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/aea1e642-21eb-4832-8f8f-a629ff4700d4/1_moletons.jpg",
+						"gaEvent": {
+							"promotionName": "Moletons-fem_dpto-feminino_retangulo"
+						},
+						"href": "/5586?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/fe4f45da-89a6-4385-ac01-555c29a13698/2.jpg",
+						"alt": "Casacos e jaquetas a partir de R$69,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/fe4f45da-89a6-4385-ac01-555c29a13698/2.jpg",
+						"gaEvent": {
+							"promotionName": "casacosejaquetas-fem_dpto-feminino_retangulo"
+						},
+						"href": "/5585?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/fac81289-e64f-4518-9e3b-40a000d4f068/670x900px---biotipo.jpg",
+						"alt": "Biotipo Tam 36 ao 50 a partir de 139,99 ",
+						"mobile": "https://assets.decocache.com/lojastorra-2/eba3d60e-bac8-45c2-aa24-36b11062dc1b/670x900px---biotipo.jpg",
+						"gaEvent": {
+							"promotionName": "biotipo_dpto-feminino_retangulo"
+						},
+						"href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=biotipo&page=1",
+						"target": false,
+						"title": "DO 36 AO 50"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/fd014f39-8303-47ff-a7a5-dbb2d5002ed7/670x900px---sawary.jpg",
+						"alt": "Sawary Tam 34 ao 54 a partir de 139,99 ",
+						"mobile": "https://assets.decocache.com/lojastorra-2/dd2587e4-0aae-486b-ad0d-17613b50d38f/670x900px---sawary.jpg",
+						"gaEvent": {
+							"promotionName": "sawary_dpto-feminino_retangulo"
+						},
+						"target": false,
+						"title": "DO 34 AO 54",
+						"href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=sawary&page=1"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 4
+				},
+				"arrowControl": {
+					"type": "v2"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				}
+			}
+		},
+		{
+			"canonicalMatcher": {
+				"matchAll": false,
+				"matcher": "/infantil"
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"banners": [
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/4c7b4f5f-818a-481f-b3fa-b1c5af293da8/1.jpg",
+						"alt": "Moletons a partir de R$29,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/4c7b4f5f-818a-481f-b3fa-b1c5af293da8/1.jpg",
+						"gaEvent": {
+							"promotionName": "moletom_dpto-infantil_retangulo"
+						},
+						"href": "/5458?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/843f1e43-8be8-4a2c-97ae-b2d8c300dd6e/3.jpg",
+						"alt": "Básicos e Jeans a partir de R$19,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c2a48555-a367-4026-8e1d-9da57c72a2bf/3.jpg",
+						"gaEvent": {
+							"promotionName": "basicosejeans_dpto-infantil_retangulo"
+						},
+						"href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.category-1=jeans&filter.category-1=basicos&filter.genero=menina&filter.genero=menino"
+					},
+					{
+						"desktop": "https://assets.decocache.com/lojastorra-2/43878f90-0b3e-485e-b8e3-4c47df5797ca/2.jpg",
+						"alt": "Conjunto a partir de R$24,99",
+						"mobile": "https://assets.decocache.com/lojastorra-2/c252d1ae-5238-46b5-bddb-2dcfbe4eb277/2.jpg",
+						"gaEvent": {
+							"promotionName": "conjuntos_dpto-infantil_retangulo"
+						},
+						"href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1"
+					}
+				],
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 3
+				},
+				"arrowControl": {
+					"type": "v1"
+				},
+				"dotsControl": {
+					"type": "v1",
+					"hideControls": {
+						"desktop": true
+					}
+				},
+				"infinite": true,
+				"brightness": false,
+				"zoom": false,
+				"breathing": false,
+				"center": true
+			},
+			"titleOptions": {
+				"mobile": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				},
+				"desktop": {
+					"center": false,
+					"line": false,
+					"uppercase": false,
+					"size": "Médio"
+				}
+			}
+		}
+	]
+}

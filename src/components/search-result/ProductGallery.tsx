@@ -16,12 +16,7 @@ export const ProductGallery = ({ seals, timers, showMosaicoMobile, isMobile }: P
 	const { isLoading, products } = useSearchResultContext();
 
 	return (
-		<div
-			className="group/gallery search-result-gallery relative grid grid-cols-2 items-center gap-2 gap-y-6 data-[cols-layout=cols-1]:grid-cols-1 md:data-[cols-layout=cols-3]:grid-cols-3 md:data-[cols-layout=cols-4]:grid-cols-4 lg:gap-3 lg:gap-y-5"
-			data-cols-layout="cols-3"
-			data-mosaico-mobile={showMosaicoMobile && isMobile ? 'true' : undefined}
-			// id={galleryId}
-		>
+		<div className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:grid-cols-3 relative grid grid-cols-2 items-center gap-2 gap-y-6">
 			{products.map((product, index) => (
 				<div
 					key={product.id}

@@ -42,7 +42,7 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 					{
 						matcherType: 'date',
 						start: '2026-04-01T03:00:00.000Z',
-						end: '2026-08-10T03:00:00.000Z',
+						end: '2026-04-01T03:00:00.000Z',
 					},
 				],
 			},

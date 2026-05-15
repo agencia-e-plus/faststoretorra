@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useDevice } from '../../hooks/useDevice';
 import { ProductCardSealSchema, type ProductCardSeal } from '../common/product-card/seal';
 import { ProductCardTimerSchema, type ProductCardTimer } from '../common/product-card/timer';
@@ -8,7 +9,7 @@ import { Facet } from '../../hooks/usePLPContext';
 import { DesktopFacets } from './facets';
 import { ProductGallery } from './ProductGallery';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
-import { useEffect, useState } from 'react';
+import { SortSelectorDesktop } from './sort';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
@@ -77,28 +78,12 @@ export const SearchResult = (props: SearchResultProps) => {
 							{/* Desktop only */}
 							<DesktopFacets />
 							<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
-								{/* {floatingControls && device !== 'desktop' && (
-										<FloatingControls
-											selectedSort={selectedSort ?? 'release:desc'}
-											sortOptions={sortOptions}
-											filters={filters}
-											pageInfo={pageInfo}
-											url={url}
-											isDepartment={isDepartment}
-											isCollection={Boolean(isCollection)}
-											categories={categories}
-											filterNotDepartament={filterNotDepartament}
-											isMobile={device !== 'desktop'}
-											formattedFilters={formattedFilters}
-											currentPath={path}
-										/>
-									)} */}
 								<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
-									<div className="flex w-full justify-between px-2 lg:px-0">
+									<div className="flex w-full items-center justify-between gap-3 px-2 lg:px-0">
 										<span className="text-neutral-0 font-lato text-sm">
 											<strong>{totalCount}</strong> produtos encontrados
 										</span>
-										{/* <GallerySwitcher /> */}
+										<SortSelectorDesktop />
 									</div>
 									{/* {(!floatingControls || device === 'desktop') && (
 									<SearchControls

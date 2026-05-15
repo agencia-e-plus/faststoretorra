@@ -62,21 +62,33 @@ export interface BannerMosaicSliderOptions {
 	interval?: number;
 }
 
-export interface BannerMosaicProps {
-	sectionProps: SectionProps;
+export interface ItemProps extends Matchable {
 	sliderOptions: BannerMosaicSliderOptions;
 	titleOptions?: BannerMosaicTitleOptions | null;
-	/** Prioriza carregamento do primeiro banner (LCP). */
 	preload?: boolean;
 }
 
+export interface BannerMosaicProps {
+	sectionProps: SectionProps;
+	items: ItemProps[];
+}
+
+const EMPTY_BANNERS: BannerMosaicSlide[] = [];
+
 export const BannerMosaic = (props: BannerMosaicProps) => {
-	const { sectionProps, sliderOptions, titleOptions, preload = false } = props;
-	const banners = useMatching(sliderOptions.banners);
-	const images = useMemo(
-		() => resolveMosaicSlides(sliderOptions.mode, banners, preload),
-		[sliderOptions.mode, banners, preload],
-	);
+	const { sectionProps, items = [] } = props;
+	const matchedItems = useMatching(items);
+	const [firstItem] = matchedItems;
+	const bannersSource = firstItem?.sliderOptions?.banners ?? EMPTY_BANNERS;
+	const banners = useMatching(bannersSource);
+	const titleOptions = firstItem?.titleOptions;
+	const preload = firstItem?.preload ?? false;
+
+	const images = useMemo(() => {
+		const sliderOptions = firstItem?.sliderOptions;
+		if (!sliderOptions) return [];
+		return resolveMosaicSlides(sliderOptions.mode, banners, preload);
+	}, [firstItem, banners, preload]);
 
 	const [viewportWidth, setViewportWidth] = useState(1024);
 
@@ -87,13 +99,18 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 		return () => window.removeEventListener('resize', onResize);
 	}, []);
 
+	const mosaicReactId = useId().replace(/:/g, '');
+	const mosaicId = `torra-banner-mosaic-${mosaicReactId}`;
+
+	const sliderOptions = firstItem?.sliderOptions;
+	if (!sliderOptions) {
+		return null;
+	}
+
 	const vKind = mosaicViewportKind(viewportWidth);
 	const isMobileLayout = vKind === 'mobile';
 	const itemsInView = getItemsQuantityForViewport(vKind, sliderOptions.itemsPerDevice);
 	const pageCount = Math.max(1, Math.ceil(images.length / Math.max(1, itemsInView)));
-
-	const mosaicReactId = useId().replace(/:/g, '');
-	const mosaicId = `torra-banner-mosaic-${mosaicReactId}`;
 
 	const containerMaxWidth = 1222;
 	const sliderGap = 8;
@@ -333,17 +350,32 @@ const BannerMosaicSliderOptionsSchema: SchemaObject<BannerMosaicSliderOptions> =
 	},
 };
 
+const BannerMosaicItemPropsSchema: SchemaObject<ItemProps> = {
+	type: 'object',
+	title: 'Variante do mosaico',
+	description:
+		'Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).',
+	properties: {
+		matcherConfig: MatcherConfigSchema,
+		sliderOptions: BannerMosaicSliderOptionsSchema,
+		titleOptions: BannerMosaicTitleOptionsSchema,
+		preload: {
+			type: 'boolean',
+			title: 'Priorizar primeiro banner (LCP)',
+		},
+	},
+};
+
 export const BannerMosaicSchema: SchemaObject<BannerMosaicProps> = {
 	type: 'object',
 	title: 'Banner Mosaic - Lojas Torra',
 	description: 'Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.',
 	properties: {
 		sectionProps: SectionSchema,
-		sliderOptions: BannerMosaicSliderOptionsSchema,
-		titleOptions: BannerMosaicTitleOptionsSchema,
-		preload: {
-			type: 'boolean',
-			title: 'Priorizar primeiro banner (LCP)',
+		items: {
+			type: 'array',
+			title: 'Variantes por contexto',
+			items: BannerMosaicItemPropsSchema,
 		},
 	},
 };

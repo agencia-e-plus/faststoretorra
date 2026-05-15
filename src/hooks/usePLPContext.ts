@@ -1,5 +1,5 @@
 import { usePLP } from '@faststore/core';
-import { useSearch } from '@faststore/sdk';
+import { useSearch, type SearchState } from '@faststore/sdk';
 import { IStoreSelectedFacet } from '@faststore/core/@generated/graphql';
 import {
 	toggleFacet as coreToggleFacet,
@@ -15,6 +15,8 @@ import { Product } from '../sdk/vtex/product';
 export type Facet = Filter_FacetsFragment;
 export type SelectedFacet = IStoreSelectedFacet;
 
+export type SearchSort = SearchState['sort'];
+
 const DEFAULT_ITEMS_PER_PAGE = 24;
 const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
 
@@ -26,6 +28,8 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	totalCount: 0,
 	currentPage: 0,
 	itemsPerPage: DEFAULT_ITEMS_PER_PAGE,
+	sort: 'score_desc',
+	setSort: () => {},
 	toggleFacet: () => {},
 	removeFacet: () => {},
 	removeAllFacets: () => {},
@@ -41,6 +45,8 @@ export type ContextData = {
 	totalCount: number;
 	currentPage: number;
 	itemsPerPage: number;
+	sort: SearchSort;
+	setSort: (sort: SearchSort) => void;
 	toggleFacet: (facet: SelectedFacet, unique?: boolean) => void;
 	removeFacet: (facet: SelectedFacet) => void;
 	removeAllFacets: () => void;
@@ -83,6 +89,7 @@ export const usePLPContext = () => {
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
+				page: 0,
 			});
 		},
 		[setState, selectedFacets, state],
@@ -94,6 +101,7 @@ export const usePLPContext = () => {
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
+				page: 0,
 			});
 		},
 		[setState, selectedFacets, state],
@@ -106,6 +114,7 @@ export const usePLPContext = () => {
 		setState({
 			...state,
 			selectedFacets: facetsToKeep,
+			page: 0,
 		});
 	}, [setState, state]);
 
@@ -128,6 +137,13 @@ export const usePLPContext = () => {
 		addNextPage();
 	}, [addNextPage]);
 
+	const setSort = useCallback(
+		(next: SearchSort) => {
+			setState({ ...state, sort: next, page: 0 });
+		},
+		[setState, state],
+	);
+
 	return {
 		isLoading,
 		availableFacets,
@@ -135,6 +151,8 @@ export const usePLPContext = () => {
 		currentPage: page,
 		products,
 		totalCount,
+		sort,
+		setSort,
 		toggleFacet,
 		removeFacet,
 		removeAllFacets,
