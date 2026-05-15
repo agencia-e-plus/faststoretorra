@@ -2668,27 +2668,29 @@
 				],
 				"timers": [
 					{
-						"start": "2026-04-01T03:00:00.000Z",
-						"end": "2026-08-10T03:00:00.000Z",
-						"showInShelf": true,
-						"showInPDP": true,
-						"layout": {
-							"textColor": "#1A9C6D",
-							"bgColor": "#ff0000"
-						},
+						"start": "2226-05-14T16:00:00.000Z",
+						"end": "2027-07-15T03:00:00.000Z",
 						"matcherConfig": {
 							"matchers": [
 								{
 									"matcherType": "date",
-									"start": "2026-04-01T03:00:00.000Z",
-									"end": "2026-04-01T03:00:00.000Z"
+									"start": "2226-05-14T16:00:00.000Z",
+									"end": "2027-07-15T03:00:00.000Z"
+								},
+								{
+									"matcherType": "url",
+									"urlRegex": "/*"
 								}
 							]
-						}
+						},
+						"layout": {
+							"bgColor": "#b85656",
+							"textColor": "#39779d"
+						},
+						"showInShelf": true,
+						"showInPDP": true
 					}
 				],
-				"showMosaicoMobile": false,
-				"showInfiniteScroll": false,
 				"titlesSEOPLPs": [
 					{
 						"label": "/feminino",

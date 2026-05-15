@@ -29,27 +29,40 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 	],
 	timers: [
 		{
-			start: '2026-04-01T03:00:00.000Z',
-			end: '2026-08-10T03:00:00.000Z',
-			showInShelf: true,
-			showInPDP: true,
-			layout: {
-				textColor: '#1A9C6D',
-				bgColor: '#ff0000',
-			},
+			start: '2226-05-14T16:00:00.000Z',
+			end: '2027-07-15T03:00:00.000Z',
 			matcherConfig: {
 				matchers: [
 					{
 						matcherType: 'date',
-						start: '2026-04-01T03:00:00.000Z',
-						end: '2026-04-01T03:00:00.000Z',
+						start: '2226-05-14T16:00:00.000Z',
+						end: '2027-07-15T03:00:00.000Z',
+					},
+					{
+						matcherType: 'url',
+						urlRegex: '/*',
 					},
 				],
 			},
+			layout: {
+				bgColor: '#b85656',
+				textColor: '#39779d',
+			},
+			showInShelf: true,
+			showInPDP: true,
 		},
 	],
-	showMosaicoMobile: false,
-	showInfiniteScroll: false,
+	titlesSEOPLPs: [
+		{
+			label: '/feminino',
+			matcherConfig: {
+				matchers: [{ matcherType: 'url', urlRegex: '^/feminino$' }],
+			},
+			title: 'Roupas Femininas',
+			description:
+				'<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>',
+		},
+	],
 	// filterSetup: [
 	// 	{
 	// 		config: [
@@ -237,15 +250,4 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 	// 		label: 'Medida',
 	// 	},
 	// ],
-	titlesSEOPLPs: [
-		{
-			label: '/feminino',
-			matcherConfig: {
-				matchers: [{ matcherType: 'url', urlRegex: '^/feminino$' }],
-			},
-			title: 'Roupas Femininas',
-			description:
-				'<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>',
-		},
-	],
 };

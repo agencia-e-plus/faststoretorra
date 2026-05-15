@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useDevice } from '../../hooks/useDevice';
+import slugify from 'slugify';
 import { ProductCardSealSchema, type ProductCardSeal } from '../common/product-card/seal';
 import { ProductCardTimerSchema, type ProductCardTimer } from '../common/product-card/timer';
 import { Section, SectionProps, SectionSchema } from '../ui/Section';
@@ -12,6 +12,7 @@ import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { SortSelectorDesktop } from './sort';
 import { InfiniteScrollMessage } from './infinite-scroll/message';
 import { InfiniteScrollNextButton } from './infinite-scroll/next';
+import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../sdk/analytics';
 // import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 
 export interface SearchResultProps {
@@ -49,8 +50,11 @@ export interface SearchResultProps {
 
 export const SearchResult = (props: SearchResultProps) => {
 	const { sectionProps, seals, timers, titlesSEOPLPs } = props;
-	const { isLoading, products, totalCount, loadNextProducts } = useSearchResultContext();
+	const { isLoading, totalCount, products, breadcrumbList } = useSearchResultContext();
 	const [showSkeleton, setShowSkeleton] = useState(true);
+
+	const listName = breadcrumbList.itemListElement.at(-1)?.name ?? '';
+	const listId = slugify(listName, { lower: true });
 
 	useEffect(() => {
 		if (!isLoading) setShowSkeleton(false);
@@ -60,8 +64,18 @@ export const SearchResult = (props: SearchResultProps) => {
 		<>
 			{/* <ModalBuy /> */}
 			{/* {renderModalSimilars && <ModalSimilars />} */}
-			{/* <CustomFilters path={path} customFilters={customFilters} /> */}
-			<Section {...sectionProps} className="flex w-full justify-center px-4">
+			<Section
+				{...sectionProps}
+				className="flex w-full justify-center px-4"
+				onLoad={() =>
+					sendViewItemListEvent({
+						products,
+						listId,
+						listName,
+						categories: getCategoriesFromBreadcrumb(breadcrumbList),
+					})
+				}
+			>
 				<div
 					data-show-skeleton={showSkeleton ? '' : undefined}
 					className="container-center data-show-skeleton:skeleton data-show-skeleton:*:opacity-0"
@@ -79,21 +93,6 @@ export const SearchResult = (props: SearchResultProps) => {
 										</span>
 										<SortSelectorDesktop />
 									</div>
-									{/* {(!floatingControls || device === 'desktop') && (
-									<SearchControls
-										selectedSort={selectedSort ?? 'release:desc'}
-										sortOptions={sortOptions}
-										filters={filters}
-										pageInfo={pageInfo}
-										url={url}
-										isDepartment={isDepartment}
-										isCollection={Boolean(isCollection)}
-										categories={categories}
-										filterNotDepartament={filterNotDepartament}
-										formattedFilters={formattedFilters}
-										currentPath={path}
-									/>
-								)} */}
 								</div>
 
 								<div className="border-neutral-3 mb-6 w-full border-b" />
@@ -109,36 +108,8 @@ export const SearchResult = (props: SearchResultProps) => {
 								</div>
 							</div>
 						</div>
-						{/* {search && (
-						<InitialScroll
-							delay={1000}
-							containerQuery="html"
-							elementQuery="#search-result-products"
-							offset={{ desktop: -114, mobile: -143 }}
-						/>
-					)} */}
 					</div>
 				</div>
-
-				{/* <SendEventOnLoad
-					event={{
-						name: 'view_item_list',
-						params: {
-							item_list_name: listName,
-							item_list_id: listId,
-							items: page.products?.map((product, index) =>
-								mapProductToAnalyticsItem({
-									...useOffer(product.offers),
-									product,
-									breadcrumbList: page.breadcrumb,
-									index,
-									item_list_name: listName,
-									item_list_id: listId,
-								}),
-							),
-						},
-					}}
-				/> */}
 			</Section>
 		</>
 	);
