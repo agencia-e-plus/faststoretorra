@@ -21,6 +21,7 @@
 	},
 	"dependencies": {
 		"@faststore/cli": "3.99.4",
+		"autoprefixer": "^10.5.0",
 		"baseline-browser-mapping": "^2.10.19",
 		"caniuse-lite": "^1.0.30001788",
 		"draftjs-to-html": "^0.9.1",
