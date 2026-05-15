@@ -77,7 +77,7 @@ export const usePLPContext = () => {
 	}, [fetchedPages]);
 
 	const availableFacets = useAvailableFacets();
-	const { state, setState, itemsPerPage, reset } = useSearch();
+	const { state, setState, itemsPerPage } = useSearch();
 	const { selectedFacets, page, sort, term } = state;
 
 	const { isLoading, products, totalCount } = useProducts({
@@ -120,15 +120,14 @@ export const usePLPContext = () => {
 	);
 
 	const removeAllFacets = useCallback(() => {
-		reset();
-		// const facetsToKeep = selectedFacets.filter((facet) => {
-		// 	return facet.key.startsWith('category-');
-		// });
-		// setState({
-		// 	...state,
-		// 	selectedFacets: facetsToKeep,
-		// 	page: 0,
-		// });
+		const facetsToKeep = selectedFacets.filter((facet) => {
+			return facet.key.startsWith('category-');
+		});
+		setState({
+			...state,
+			selectedFacets: facetsToKeep,
+			page: 0,
+		});
 	}, [setState, state]);
 
 	const setRangeFacet = useCallback(
