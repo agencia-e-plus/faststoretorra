@@ -7,6 +7,7 @@ import { ProductCardBody } from './ProductCardBody';
 import { ProductCardMedia } from './ProductCardMedia';
 import type { ProductCardSeal } from './seal';
 import { ProductCardTimerBar, type ProductCardTimer } from './timer';
+import { SimilarsDrawerTrigger } from '../../search-result/similars-drawer';
 
 /**
  * Props do card de produto (prateleiras + PLP via override do ProductGallery).
@@ -32,6 +33,7 @@ export interface ProductCardProps {
 	buttonLabel?: string;
 	ratingValue?: number;
 	variant?: 'wide' | 'default';
+	renderSimilars?: boolean; // Not included in schema
 	/** Atributos extras do grid (ex.: data-af-*). */
 	[key: string]: unknown;
 }
@@ -56,6 +58,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		ratingValue: _ratingValue,
 		variant: _variant,
 		className: passthroughClassName,
+		renderSimilars = false,
 		...rootHtmlProps
 	} = props;
 
@@ -136,6 +139,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					showOffBadge={showOffBadge}
 					discountPct={discountPct}
 				/>
+				<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+
 				<ProductCardBody
 					displayName={displayName}
 					available={available}

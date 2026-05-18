@@ -1,4 +1,14 @@
 {
-	"cSpell.words": ["commertial", "draftjs", "faststore", "konfidency", "prepub", "SEOPLP", "skus", "Skus"],
+	"cSpell.words": [
+		"commertial",
+		"draftjs",
+		"faststore",
+		"konfidency",
+		"prepub",
+		"SEOPLP",
+		"similars",
+		"skus",
+		"Skus"
+	],
 	"typescript.tsdk": "node_modules/typescript/lib"
 }

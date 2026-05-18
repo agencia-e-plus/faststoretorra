@@ -28,8 +28,8 @@ export function Drawer({
 
 	useEffect(() => {
 		const handler = (e: KeyboardEvent) => {
-			if (e.key === 'Escape' || e.keyCode === 27) {
-				onClose?.();
+			if (onClose && (e.key === 'Escape' || e.keyCode === 27)) {
+				onClose();
 			}
 		};
 
@@ -47,7 +47,7 @@ export function Drawer({
 			{...props}
 		>
 			<input id={uniqueID} type="checkbox" className="drawer-toggle" checked={open} ref={inputRef} />
-			<div className="drawer-side bg-white">
+			<div className="drawer-side">
 				{backdrop && <label htmlFor={uniqueID} aria-label="close sidebar" className="drawer-overlay"></label>}
 				{children}
 			</div>

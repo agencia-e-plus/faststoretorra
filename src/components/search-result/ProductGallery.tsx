@@ -42,7 +42,13 @@ export const ProductGallery = ({ seals, timers }: ProductGalleryProps) => {
 								key={product.id}
 								className="flex h-full group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
 							>
-								<ProductCard product={product} seals={seals} timers={timers} preload={index === 0} />
+								<ProductCard
+									product={product}
+									seals={seals}
+									timers={timers}
+									preload={index === 0}
+									renderSimilars={true}
+								/>
 							</div>
 						))}
 					</div>

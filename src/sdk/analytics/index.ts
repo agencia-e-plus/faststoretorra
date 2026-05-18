@@ -61,7 +61,6 @@ export const sendViewItemListEvent = ({
 	listName: string;
 	categories: string[];
 }) => {
-	console.log('[DEBUG] BEFORE', { products, listId, listName, categories });
 	sendAnalyticsEvent({
 		name: 'view_item_list',
 		params: {
@@ -78,5 +77,4 @@ export const sendViewItemListEvent = ({
 			),
 		},
 	});
-	console.log('[DEBUG] AFTER', { products, listId, listName, categories });
 };
