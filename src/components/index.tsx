@@ -1,13 +1,13 @@
-import { BannerMosaic } from './banner-mosaic';
-import { BannerSlider } from './banner-slider';
-import { CampaignCarouselPLP } from './campaign-carousel-plp';
-import { DescriptionSEOPLP } from './description-seo-plp';
-import { Benefits } from './benefits';
-import { GlobalConfig } from './global-config';
-import { Footer } from './footer';
-import { Header } from './header';
-import { ProductShelf } from './product-shelf';
-import { SearchResult } from './search-result';
+import { BannerMosaic } from './sections/banner-mosaic';
+import { BannerSlider } from './sections/banner-slider';
+import { CampaignCarouselPLP } from './sections/campaign-carousel-plp';
+import { DescriptionSEOPLP } from './sections/description-seo-plp';
+import { Benefits } from './sections/benefits';
+import { GlobalConfig } from './sections/global-config';
+import { Footer } from './sections/footer';
+import { Header } from './sections/header';
+import { ProductShelf } from './sections/product-shelf';
+import { SearchResult } from './sections/search-result';
 
 // Exports all sections
 

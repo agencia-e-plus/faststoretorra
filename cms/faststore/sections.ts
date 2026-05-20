@@ -5,16 +5,16 @@
  * @author alanvncs
  */
 
-import { BenefitsSchema } from '../../src/components/benefits';
-import { GlobalConfigSchema } from '../../src/components/global-config';
-import { HeaderSchema } from '../../src/components/header';
-import { FooterSchema } from '../../src/components/footer';
-import { BannerMosaicSchema } from '../../src/components/banner-mosaic';
-import { BannerSliderSchema } from '../../src/components/banner-slider';
-import { CampaignCarouselPLPSchema } from '../../src/components/campaign-carousel-plp';
-import { DescriptionSEOPLPSchema } from '../../src/components/description-seo-plp';
-import { ProductShelfSchema } from '../../src/components/product-shelf';
-import { SearchResultSchema } from '../../src/components/search-result';
+import { BenefitsSchema } from '../../src/components/sections/benefits';
+import { GlobalConfigSchema } from '../../src/components/sections/global-config';
+import { HeaderSchema } from '../../src/components/sections/header';
+import { FooterSchema } from '../../src/components/sections/footer';
+import { BannerMosaicSchema } from '../../src/components/sections/banner-mosaic';
+import { BannerSliderSchema } from '../../src/components/sections/banner-slider';
+import { CampaignCarouselPLPSchema } from '../../src/components/sections/campaign-carousel-plp';
+import { DescriptionSEOPLPSchema } from '../../src/components/sections/description-seo-plp';
+import { ProductShelfSchema } from '../../src/components/sections/product-shelf';
+import { SearchResultSchema } from '../../src/components/sections/search-result';
 
 type Section = {
 	name: string;

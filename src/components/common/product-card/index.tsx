@@ -7,7 +7,7 @@ import { ProductCardBody } from './ProductCardBody';
 import { ProductCardMedia } from './ProductCardMedia';
 import type { ProductCardSeal } from './seal';
 import { ProductCardTimerBar, type ProductCardTimer } from './timer';
-import { SimilarsDrawerTrigger } from '../../search-result/similars-drawer';
+import { SimilarsDrawerTrigger } from '../../sections/search-result/similars-drawer';
 
 /**
  * Props do card de produto (prateleiras + PLP via override do ProductGallery).
