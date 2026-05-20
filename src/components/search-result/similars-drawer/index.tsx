@@ -27,12 +27,12 @@ export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; 
 					<h3 className="text-neutral-0 mb-2 flex h-[36px] w-full items-center justify-between text-base font-bold lg:text-2xl">
 						<span>Resultado do Filtro</span>
 
-						<button
+						<Button
 							className="top-10 right-[10px] flex h-6 w-6 items-center justify-center lg:top-1 lg:right-[14px]"
 							onClick={() => setOpen(false)}
 						>
 							<Icon width={24} height={24} fill={'#171717'} id="X" />
-						</button>
+						</Button>
 					</h3>
 
 					<div className="flex h-full w-full flex-col lg:flex-row lg:justify-between">
