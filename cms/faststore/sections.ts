@@ -15,6 +15,7 @@ import { CampaignCarouselPLPSchema } from '../../src/components/sections/campaig
 import { DescriptionSEOPLPSchema } from '../../src/components/sections/description-seo-plp';
 import { ProductShelfSchema } from '../../src/components/sections/product-shelf';
 import { SearchResultSchema } from '../../src/components/sections/search-result';
+import { ProductDetailsSchema } from '../../src/components/sections/product-details';
 
 type Section = {
 	name: string;
@@ -57,6 +58,10 @@ const sections: Section[] = [
 	{
 		name: 'SearchResult',
 		schema: SearchResultSchema,
+	},
+	{
+		name: 'ProductDetails',
+		schema: ProductDetailsSchema,
 	},
 	{
 		name: 'Footer',

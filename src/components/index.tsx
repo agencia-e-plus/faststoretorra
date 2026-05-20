@@ -8,6 +8,7 @@ import { Footer } from './sections/footer';
 import { Header } from './sections/header';
 import { ProductShelf } from './sections/product-shelf';
 import { SearchResult } from './sections/search-result';
+import { ProductDetails } from './sections/product-details';
 
 // Exports all sections
 
@@ -21,5 +22,6 @@ export default {
 	Benefits,
 	ProductShelf,
 	SearchResult,
+	ProductDetails,
 	Footer,
 };
