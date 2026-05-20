@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSearchResultContext } from '../../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from '../SearchResultContext';
 import { Icon } from '../../../ui/Icon';
 import { SORT_OPTIONS, labelForSort, type SearchSort } from '.';
 

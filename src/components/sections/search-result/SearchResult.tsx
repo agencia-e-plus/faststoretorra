@@ -4,7 +4,7 @@ import { ProductCardSealSchema, type ProductCardSeal } from '../../common/produc
 import { ProductCardTimerSchema, type ProductCardTimer } from '../../common/product-card/timer';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 import { SEARCH_RESULT_MOCK } from './search-result.mock';
-import { useSearchResultContext } from '../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from './SearchResultContext';
 import { Facet } from '../../../hooks/usePLPContext';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';

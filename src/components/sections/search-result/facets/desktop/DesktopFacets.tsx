@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSearchResultContext } from '../../../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from '../../SearchResultContext';
 import type { Facet, SelectedFacet } from '../../../../../hooks/usePLPContext';
 import { Icon } from '../../../../ui/Icon';
 import { formatPrice } from '../../../../../sdk/format';

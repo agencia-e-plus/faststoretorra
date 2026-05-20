@@ -1,7 +1,11 @@
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 import { ContextData, DEFAULT_CONTEXT_DATA, usePLPContext } from '../../../hooks/usePLPContext';
 
 export const SearchResultContext = createContext<ContextData>(DEFAULT_CONTEXT_DATA);
+
+export const useSearchResultContext = () => {
+	return useContext(SearchResultContext);
+};
 
 export interface SearchResultProviderProps extends React.PropsWithChildren {}
 

@@ -1,4 +1,4 @@
-import { useSearchResultContext } from '../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from './SearchResultContext';
 import { ProductCard } from '../../common/product-card';
 import { ProductCardSeal } from '../../common/product-card/seal';
 import { ProductCardTimer } from '../../common/product-card/timer';

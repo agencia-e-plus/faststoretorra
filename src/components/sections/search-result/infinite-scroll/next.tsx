@@ -1,4 +1,4 @@
-import { useSearchResultContext } from '../../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from '../SearchResultContext';
 import { Button } from '../../../ui/Button';
 
 export const InfiniteScrollNextButton = () => {

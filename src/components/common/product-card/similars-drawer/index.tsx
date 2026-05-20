@@ -1,10 +1,11 @@
+import { useState } from 'react';
+
 import { useSimilarsProduct } from '../../../../hooks/useProductSimilars';
 import { Product, getProductPricing } from '../../../../sdk/vtex/product';
 import { Button } from '../../../ui/Button';
-import { Icon } from '../../../ui/Icon';
 import { Drawer } from '../../../ui/Drawer';
-import { useState } from 'react';
-import { ProductCard } from '../../../../components/common/product-card';
+import { Icon } from '../../../ui/Icon';
+import { ProductCard } from '..';
 
 export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; setOpen: (open: boolean) => void }) => {
 	const { similars } = useSimilarsProduct(product);

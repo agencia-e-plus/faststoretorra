@@ -1,4 +1,4 @@
-import { useSearchResultContext } from '../../../../hooks/useSearchResultContext';
+import { useSearchResultContext } from '../SearchResultContext';
 
 export const InfiniteScrollMessage = () => {
 	const { isLoading, totalCount, itemsPerPage, currentPage } = useSearchResultContext();
