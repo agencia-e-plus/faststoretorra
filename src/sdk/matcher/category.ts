@@ -7,7 +7,6 @@ export interface CategoryMatcherProps {
 
 export const categoryMatcher: Matcher<CategoryMatcherProps> = ({ id }, context) => {
 	return (
-		// TODO Compatibilizar com o que foi feito no graphql
 		context.product?.additionalProperty.some(
 			(ap) => ap.name === 'category' && String(ap.propertyID) === String(id),
 		) ?? false

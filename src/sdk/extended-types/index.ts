@@ -1,4 +1,4 @@
-import { StoreOffer as CoreStoreOffer, Scalars } from '@faststore/core/@generated/graphql';
+import { StoreOffer as CoreStoreOffer, Scalars } from '@faststore/core/api';
 
 // Precisa ser alterado quando houver mudanças no resolvers
 // Por algum motivo, o deploy está falhando pois a Vtex não está gerando os tipos corretamente

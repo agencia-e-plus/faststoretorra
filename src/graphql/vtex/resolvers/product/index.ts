@@ -1,6 +1,12 @@
-import type { StoreProductRoot, StoreOfferRoot } from '@faststore/api';
+import type { StoreOfferRoot, StoreProductRoot } from '@faststore/api';
 
 export const productResolver = {
+	StoreProduct: {
+		customProperties: ({ isVariantOf }: StoreProductRoot) => {
+			const { properties } = isVariantOf;
+			return properties;
+		},
+	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {
 			const { sellers } = product;

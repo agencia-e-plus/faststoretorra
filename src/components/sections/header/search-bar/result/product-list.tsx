@@ -1,4 +1,4 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/@generated/graphql';
+import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
 import { Icon } from '../../../../ui/Icon';
 import { Image } from '../../../../ui/Image';
 import { Loader } from '../../../../ui/Loader';

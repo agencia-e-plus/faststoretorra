@@ -26,10 +26,7 @@ export type UseProductsResult = {
 export const useProducts = (searchProps?: SearchProps): UseProductsResult => {
 	const mergedVariables = parseSearchProps(searchProps);
 
-	const { data, isLoading, error } = useProductsQuery(mergedVariables, {
-		fallbackData: null,
-		doNotRun: false,
-	});
+	const { data, isLoading, error } = useProductsQuery(mergedVariables);
 
 	if (error) throw error;
 

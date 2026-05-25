@@ -814,8 +814,10 @@ body {
 		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	[data-show-skeleton] {
+	/* [data-show-skeleton], */
+	[data-show-skeleton='true'] {
 		@apply skeleton;
+		aspect-ratio: 1;
 
 		& > * {
 			opacity: 0;

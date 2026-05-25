@@ -1,0 +1,13 @@
+extend type Query {
+	getCrossSellingIds(crossSellingType: CrossSellingType!, productId: ID!): [String!]!
+}
+
+enum CrossSellingType {
+	whosawalsosaw
+	whosawalsobought
+	whoboughtalsobought
+	showtogether
+	accessories
+	similars
+	suggestions
+}

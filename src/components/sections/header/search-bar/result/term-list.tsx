@@ -1,4 +1,4 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/@generated/graphql';
+import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
 import { Loader } from '../../../../ui/Loader';
 
 interface Props {

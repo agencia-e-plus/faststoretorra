@@ -6,7 +6,6 @@ export interface ClusterMatcherProps {
 }
 
 export const clusterMatcher: Matcher<ClusterMatcherProps> = ({ id }, context) => {
-	// TODO Compatibilizar com o que foi feito no graphql
 	return (
 		context.product?.additionalProperty.some(
 			(ap) => ap.name === 'cluster' && String(ap.propertyID) === String(id),

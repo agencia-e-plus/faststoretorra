@@ -1,5 +1,5 @@
 import { sendAnalyticsEvent, Item } from '@faststore/sdk';
-import { StoreBreadcrumbList } from '@faststore/core/@generated/graphql';
+import { StoreBreadcrumbList } from '@faststore/core/api';
 import { Product, getProductPricing } from '../vtex/product';
 
 export const getCategoriesFromBreadcrumb = (breadcrumbList?: StoreBreadcrumbList): string[] => {

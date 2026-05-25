@@ -1,7 +1,8 @@
 import {
 	ClientManyProductsQueryQuery,
 	StoreAggregateOffer as CoreStoreAggregateOffer,
-} from '@faststore/core/@generated/graphql';
+	StoreBreadcrumbList,
+} from '@faststore/core/api';
 import { StoreOffer } from '../../extended-types';
 
 export type RootProduct = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];
@@ -12,6 +13,8 @@ export interface StoreAggregateOffer extends CoreStoreAggregateOffer {
 
 export interface Product extends RootProduct {
 	offers: StoreAggregateOffer;
+	/** Presente na PDP (`ServerProductQuery`); opcional em listagens. */
+	breadcrumbList?: StoreBreadcrumbList;
 }
 
 export const getProductPricing = (product: Product) => {
@@ -44,9 +47,43 @@ export const getProductPricing = (product: Product) => {
 
 	return {
 		bestInstallment,
+		installments: allInstallments,
 		isAvailable,
 		listPrice,
 		price,
 		discountPercent,
 	};
+};
+
+// export type PropertyDictionary<T extends string> = Record<T, string>;
+// export type PropertyIds<T extends string> = keyof PropertyDictionary<T>;
+
+// export type Rule = {
+// 	originalKey: string;
+// 	newKey: string;
+// };
+
+export type PropertiesDictionary<T extends string> = Record<T, string>;
+export type ReturnType<T extends string> = Record<T, string[]>;
+
+export const getProductProperties = <T extends string>(product: Product, dictionary: PropertiesDictionary<T>) => {
+	const { customProperties = [] } = product;
+
+	const result = Object.entries(dictionary).reduce(
+		(acc, [key, originalKey]) => {
+			const foundProperty = customProperties.find(({ name }) => {
+				return name.toLowerCase() === (originalKey as string).toLowerCase();
+			});
+
+			if (!foundProperty) return acc;
+
+			return {
+				...acc,
+				[key]: foundProperty.values,
+			};
+		},
+		{} as Record<T, string[]>,
+	);
+
+	return result;
 };

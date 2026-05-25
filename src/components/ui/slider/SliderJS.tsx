@@ -59,6 +59,10 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	const dots = root?.querySelectorAll(`[${ATTRIBUTES['data-dot']}]`);
 	const step = root?.querySelector(`[data-step]`);
 
+	const debug = (data: unknown, id?: string) => {
+		if (!id || id === rootId) console.log(`[SliderJS] ${rootId}`, data);
+	};
+
 	let currentIndex = 0;
 
 	if (!root || !slider || !items || items.length === 0) {

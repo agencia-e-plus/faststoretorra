@@ -6,7 +6,6 @@ export interface ProductMatcherProps {
 }
 
 export const productMatcher: Matcher<ProductMatcherProps> = ({ id }, context) => {
-	// TODO Compatibilizar com o que foi feito no graphql
 	return String(id) === String(context.product?.isVariantOf.productGroupID ?? '');
 };
 

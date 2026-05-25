@@ -1,5 +1,6 @@
 import { HTMLAttributes } from 'react';
 import { twMerge } from 'tailwind-merge';
+import { Button } from '../Button';
 
 export type DotProps = {
 	index: number;
@@ -17,11 +18,11 @@ export function Dot({ index, ...props }: DotProps) {
 export type ButtonProps = HTMLAttributes<HTMLButtonElement>;
 
 export function NextButton(props: ButtonProps) {
-	return <button data-slide="next" aria-label="Next item" rel="prev" {...props} />;
+	return <Button data-slide="next" aria-label="Next item" rel="prev" {...props} />;
 }
 
 export function PrevButton(props: ButtonProps) {
-	return <button data-slide="prev" aria-label="Previous item" rel="next" {...props} />;
+	return <Button data-slide="prev" aria-label="Previous item" rel="next" {...props} />;
 }
 
 export type ItemProps = {

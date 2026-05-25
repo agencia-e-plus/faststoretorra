@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useSimilarsProduct } from '../../../../hooks/useProductSimilars';
+import { useCrossSellingProducts } from '../../../../hooks/useCrossSellingProducts';
 import { Product, getProductPricing } from '../../../../sdk/vtex/product';
 import { Button } from '../../../ui/Button';
 import { Drawer } from '../../../ui/Drawer';
@@ -8,7 +8,7 @@ import { Icon } from '../../../ui/Icon';
 import { ProductCard } from '..';
 
 export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; setOpen: (open: boolean) => void }) => {
-	const { similars } = useSimilarsProduct(product);
+	const { similars } = useCrossSellingProducts('similars', product);
 
 	const currentProduct = product;
 
@@ -72,10 +72,10 @@ export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; 
 };
 
 export const SimilarsDrawerTrigger = ({ product, renderSimilars }: { product: Product; renderSimilars: boolean }) => {
-	const { similars } = useSimilarsProduct(product);
+	const { similars } = useCrossSellingProducts('similars', product);
 	const [open, setOpen] = useState(false);
 
-	const active = renderSimilars && similars.length > 0;
+	const active = renderSimilars && similars.length > 1;
 
 	const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
 		e.preventDefault();

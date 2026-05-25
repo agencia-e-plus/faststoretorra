@@ -81,7 +81,6 @@ export const Header = (props: HeaderProps) => {
 				</div>
 
 				{/* Menu - Desktop */}
-				{/* TODO use prop 'menu' from CMS */}
 				<DesktopMenu {...menu} />
 			</header>
 		</Section>

@@ -24,6 +24,11 @@ export const fragment = gql`
 					}
 				}
 			}
+			customProperties {
+				name
+				originalName
+				values
+			}
 		}
 	}
 `;

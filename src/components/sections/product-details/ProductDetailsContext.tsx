@@ -1,31 +1,49 @@
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { usePDP } from '@faststore/core';
-import { ServerProductQueryQuery, ClientProductQueryQuery } from '@faststore/core/@generated/graphql';
 import { Product } from '../../../sdk/vtex/product';
+import { ServerProductQueryQuery, ClientProductQueryQuery } from '@faststore/core/api';
+import { useProducts } from '../../../hooks/useProducts';
 
-export type Data = ServerProductQueryQuery & ClientProductQueryQuery['product'] & { isValidating?: boolean };
-
-export type PDPContext = {
-	data?: Data;
-};
+export interface PDPContext {
+	data?: ServerProductQueryQuery & ClientProductQueryQuery['product'] & { isValidating?: boolean };
+}
 
 type ContextData = {
 	product?: Product;
+	selectedSkuId?: string;
+	isLoading: boolean;
 };
 
-export const ProductDetailsContext = createContext<ContextData>({});
+export const ProductDetailsContext = createContext<ContextData>({
+	isLoading: true,
+});
 
 export interface ProductDetailsProviderProps extends React.PropsWithChildren {}
 
 export const ProductDetailsProvider = ({ children }: ProductDetailsProviderProps) => {
-	const { data } = usePDP();
+	const searchParams = useSearchParams();
+
+	const { data } = usePDP() as PDPContext;
+	const { product: pdpProduct, isValidating } = data ?? {};
+	const { isVariantOf } = pdpProduct ?? {};
+	const { productGroupID } = isVariantOf ?? {};
+
+	// Chamando useProducts para que o resultado seja consistente com o restante da loja
+	const { products, isLoading } = useProducts({ type: 'products', products: [productGroupID ?? ''] });
+	const product = products[0] as Product | undefined;
+
+	const selectedSkuId = useMemo(() => {
+		return searchParams.get('skuId') ?? product?.sku;
+	}, [product, searchParams]);
 
 	const value: ContextData = {
-		product: data?.product,
+		product,
+		selectedSkuId,
+		isLoading: isValidating || isLoading,
 	};
+
 	return <ProductDetailsContext.Provider value={value}>{children}</ProductDetailsContext.Provider>;
 };
 
-export const useProductDetailsContext = () => {
-	return useContext(ProductDetailsContext);
-};
+export const useProductDetailsContext = () => useContext(ProductDetailsContext);

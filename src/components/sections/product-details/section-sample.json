@@ -1,0 +1,274 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"sections": [
+		{
+			"__resolveType": "site/sections/SEO/SeoPDPMiddleware.tsx",
+			"jsonLD": {
+				"__resolveType": "Legacy - Página de Produtos"
+			},
+			"favicon": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/1bf0428c-dfa0-47b7-b930-84693c14c885/favicon-torra-192x192.png"
+		},
+		{
+			"__resolveType": "Header - 01"
+		},
+		{
+			"__resolveType": "site/sections/Product/ProductDetails.tsx",
+			"page": {
+				"__resolveType": "Legacy - Página de Produtos"
+			},
+			"seals": {
+				"__resolveType": "Global seals"
+			},
+			"texts": {
+				"skusText": [
+					{
+						"text": "<p>Escolha seu tamanho:</p>",
+						"skuName": "Tamanho"
+					}
+				],
+				"shippingTexts": {
+					"label": "Calcule o frete",
+					"button": "Simular",
+					"dontKnowCEP": "Não sei meu CEP",
+					"placeholder": "Digite seu CEP"
+				},
+				"imageHoverText": "Passe o mouse sobre a imagem para dar zoom",
+				"installmentText": "<p>Parcele em até <strong>{{duration}}x</strong> de <strong>{{price}}</strong></p>",
+				"outOfStockTexts": {
+					"title": "Produto Indisponível",
+					"backText": "Voltar",
+					"nameLabel": "Informe seu nome",
+					"acceptText": "Permito o recebimento por e-mail de promoções e novidades das Lojas Torra",
+					"emailLabel": "Informe seu e-mail",
+					"submitText": "Avise-me quando chegar",
+					"description": "Preencha seus dados e te avisaremos quando estiver disponível",
+					"successText": "<p><strong><span style=\"white-space: pre-wrap;\" data-mce-style=\"white-space: pre-wrap;\"><img style=\"display: block; margin-left: auto; margin-right: auto;\" src=\"https://torratorra.vteximg.com.br/arquivos/sucess-notifydc.gif\" alt=\"Imagem\" data-mce-style=\"display: block; margin-left: auto; margin-right: auto;\" data-mce-src=\"https://torratorra.vteximg.com.br/arquivos/sucess-notifydc.gif\"></span></strong></p><p style=\"text-align: center;\" data-mce-style=\"text-align: center;\"><strong><span style=\"white-space: pre-wrap;\" data-mce-style=\"white-space: pre-wrap;\">E-mail enviado com sucesso!</span></strong></p><p style=\"text-align: center;\" data-mce-style=\"text-align: center;\"><span style=\"white-space: pre-wrap;\" data-mce-style=\"white-space: pre-wrap;\">Avisaremos quando estiver disponível</span></p>",
+					"emptyNameError": "O nome não pode estar vazio",
+					"emptyEmailError": "O e-mail não pode estar vazio",
+					"namePlaceholder": "Ex: Seu nome",
+					"emailPlaceholder": "Ex: seuemail@seuemail.com.br",
+					"invalidEmailError": "Digite seu e-mail corretamente"
+				},
+				"pixDiscountText": "<p>ou <strong>3% de desconto no Pix</strong></p>",
+				"productCodeText": "<p><strong>Código:</strong> {{code}}</p>",
+				"similarSizesText": "Outras opções de tamanhos:",
+				"similarColorsText": "Outras opções de cores:",
+				"priceWithDiscountText": "<p>Por: {{price}}</p>",
+				"priceWithoutDiscountText": "<p>De: {{price}}</p>",
+				"priceIfDontHaveDiscountText": "<div><div><div><div>{{price}}</div></div></div></div>",
+				"miniBannerPDP": {
+					"rule": {
+						"__resolveType": "website/matchers/date.ts",
+						"start": "2025-03-31T15:00:00.000Z",
+						"end": "2025-04-03T15:00:00.000Z"
+					},
+					"title": "Sua 1ª Compra mais barata no APP. Clique e descubra",
+					"imageSrc": "https://assets.decocache.com/lojastorra-2/9b307d4b-b860-40d2-9f0e-4988ecbbed09/489729601_9491892170918313_1602824488491861642_n.jpg",
+					"urlText": "https://app.lojastorra.com.br/Jsk9/hfuql1dp",
+					"startAt": "2025-07-07T12:00:00.000Z",
+					"expiresAt": "2025-07-07T16:00:00.000Z"
+				}
+			},
+			"timers": {
+				"__resolveType": "Cronômetros - Default"
+			},
+			"variant": "slider",
+			"pixDiscount": {
+				"__resolveType": "Pix"
+			},
+			"paymentMethods": {
+				"0": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/f55da665-30fc-4a8f-9a24-3669f5d9787a/1742417572488-1ab09a08-e0fb-40b3-8ee7-9abca169739e",
+						"width": 43,
+						"height": 28
+					},
+					"title": "PIX",
+					"priceFormat": "<p>(3% OFF)&nbsp;<span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\"><strong>﻿{{price}}</strong></span><br data-mce-bogus=\"1\"></p>"
+				},
+				"1": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/bcf1a491-19c5-4697-bb5d-9b4475dcf2ea/1742417573946-d36cc0dc-3d2e-489a-a714-3d723a091fc9",
+						"width": 43,
+						"height": 28
+					},
+					"title": "Boleto",
+					"priceFormat": "<p><span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\"><strong>﻿{{price}}</strong></span><br data-mce-bogus=\"1\"></p>"
+				},
+				"2": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/2d0ae559-1e60-4e58-82b3-b51ec3f8f586/1742417575514-521bc622-f67c-45ab-92f1-32c6540c8f81",
+						"width": 43,
+						"height": 28
+					},
+					"title": "Ame",
+					"priceFormat": "<p><strong>5% cashback</strong><br data-mce-bogus=\"1\"></p>"
+				},
+				"3": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/b0141fe0-4602-4e41-951c-11b5a82be0f2/1742417576853-b825f4c2-1af8-4133-bd8e-78f96d265403",
+						"width": 43,
+						"height": 28
+					},
+					"title": "Pic pay",
+					"priceFormat": "<p><span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\"><strong>﻿{{price}}</strong></span><br data-mce-bogus=\"1\"></p>"
+				},
+				"4": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/74fcf809-7ebe-4958-bff8-ca1246dce6a1/1742417578266-8e618ca9-7b57-4de2-9478-5977076b8fda",
+						"width": 46,
+						"height": 30
+					},
+					"title": "Cartão Torra",
+					"priceFormat": "<p><strong>{{torraBillingDuration}}x</strong> de <strong>{{torraBillingIncrement}}</strong> sem juros<br></p>"
+				},
+				"5": {
+					"image": {
+						"src": "https://assets.decocache.com/lojastorra-2/4cd9ccfa-037f-4fb1-bb12-78c07d4912e1/1742417579780-c0402d39-cdde-4ae5-b266-505b7bba0c28",
+						"width": 46,
+						"height": 30
+					},
+					"title": "Cartão de Crédito",
+					"priceFormat": "<p><strong>{{billingDuration}}x</strong> de <strong>{{billingIncrement}}<span style=\"color: #bfbdb6;\" data-mce-style=\"color: #bfbdb6;\"></span></strong> sem juros<br></p>"
+				},
+				"buttonText": "Formas de Pagamento",
+				"modalTexts": [
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/bbeb2ea4-cb1b-48c4-be40-16a5975cf487/1742417580860-805e6e89-05d2-4a6d-ad29-e7a4a16a1fe8",
+							"width": 43,
+							"height": 28
+						},
+						"title": "PIX",
+						"priceFormat": "<p>(3% OFF)&nbsp;<span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\"><strong>﻿{{price}}</strong></span><br data-mce-bogus=\"1\"></p>"
+					},
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/889fda7e-65d1-4b5b-9a9c-b314d1239f2b/1742417582354-4cc5756f-2ef4-44fa-91d7-9963a367a7fd",
+							"width": 43,
+							"height": 28
+						},
+						"title": "Boleto",
+						"priceFormat": "<p><strong>{{price}}</strong></p>"
+					},
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/3f6a308b-e733-446b-903f-3b86f31dcbeb/1742417583734-a0495c69-0b22-4706-933b-5c7b635bc2fa",
+							"width": 43,
+							"height": 28
+						},
+						"title": "Ame",
+						"priceFormat": "<p><strong>5% Cashback</strong><br></p>"
+					},
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/e1693c77-471b-4e31-b878-8fb0184efeec/1742417584815-46c8b4b2-d8b9-48d4-8485-bc3d201b066b",
+							"width": 43,
+							"height": 28
+						},
+						"title": "Pic Pay",
+						"priceFormat": "<p><strong>{{price}}</strong></p>"
+					},
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/cdd4a528-7a20-4b2b-b5e4-f7603f32e568/1742417585779-b2d89748-f647-4e36-8380-3a913ad93172",
+							"width": 46,
+							"height": 30
+						},
+						"title": "Cartão Torra",
+						"priceFormat": "<p><strong>{{torraBillingDuration}}x&nbsp;</strong><span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\">﻿de&nbsp;<strong>{{torraBillingIncrement}}&nbsp;</strong><span id=\"_mce_caret\" data-mce-bogus=\"1\" data-mce-type=\"format-caret\">﻿sem juros</span></span><br data-mce-bogus=\"1\"></p>"
+					},
+					{
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/21910379-d234-4f4c-9c32-28da5fb94322/1742417586739-20d1c9f2-1508-423a-964c-5408a62faf5c",
+							"width": 46,
+							"height": 30
+						},
+						"title": "Cartão de Crédito",
+						"priceFormat": "<p><strong>{{billingDuration}}x </strong>de&nbsp;<strong>{{billingIncrement}} </strong>sem juros</p>"
+					}
+				],
+				"__resolveType": "Formas de pagamento"
+			},
+			"installmentText": "<p>Parcele em ate <strong>{{duration}}x</strong> de <strong>{{price}}</strong></p>",
+			"paymentMethodsButtonText": "Formas de pagamento",
+			"imagesFiveToEightRender": false,
+			"imagesOneToFour": false,
+			"similarsVariantions": true,
+			"shippingVariant": "open",
+			"appPrice": {
+				"bgTransparent": false,
+				"bgColor": "#ff5101",
+				"textOne": "MELHOR PREÇO NO APP",
+				"link": "https://app.lojastorra.com.br/Jsk9/hfuql1dp",
+				"textThree": "Exclusivo no APP Torra",
+				"color": "#ffffff"
+			},
+			"descriptionLayout": "collapsed",
+			"descriptionVariant": "alt"
+		},
+		{
+			"__resolveType": "website/sections/Rendering/Lazy.tsx",
+			"section": {
+				"__resolveType": "Compre Junto - Buy Together"
+			}
+		},
+		{
+			"__resolveType": "site/sections/Yourviews/Inputs.tsx",
+			"page": {
+				"slug": {
+					"param": "slug",
+					"__resolveType": "website/functions/requestToParam.ts"
+				},
+				"__resolveType": "vtex/loaders/intelligentSearch/productDetailsPage.ts"
+			}
+		},
+		{
+			"__resolveType": "site/sections/Yourviews/ProductReviews.tsx",
+			"page": {
+				"slug": {
+					"param": "slug",
+					"__resolveType": "website/functions/requestToParam.ts"
+				},
+				"__resolveType": "vtex/loaders/intelligentSearch/productDetailsPage.ts"
+			}
+		},
+		{
+			"__resolveType": "site/sections/Layout/Space.tsx",
+			"size": "20px",
+			"sizeMobile": "10px"
+		},
+		{
+			"__resolveType": "Konfidency Reviews Details"
+		},
+		{
+			"__resolveType": "Newsletter - 01"
+		},
+		{
+			"__resolveType": "Footer - 01"
+		},
+		{
+			"__resolveType": "site/sections/Tools/InsertCode.tsx",
+			"items": [
+				{
+					"type": "css",
+					"name": "CSS",
+					"content": ".bt-proveiai{\r\n  background-image: linear-gradient(25deg,#ff5101 5%,#4747c1 90%,teal)!important;\r\n}\r\n#szb-container {\r\n    display: block;\r\n}\r\n#szb-vfr-recommendation {\r\n    display: block;\r\n}\r\n#szb-vfr-recommendation + #szb-container + #szb-vfr-recommendation + #szb-container,\r\n#szb-vfr-recommendation + #szb-container + #szb-vfr-recommendation,\r\n#szb-container + #szb-container {\r\n    display: none !important;\r\n    height: 0px !important;\r\n    overflow: hidden;\r\n}\r\n@import url('https://fonts.googleapis.com/css2?family=Outfit&display=swap');\r\n\r\n@font-face {\r\n  font-family: 'Sizebay';\r\n  src: url('https://static.sizebay.technology/font/stores/fontRuler/fonts/buttons-icons.woff');\r\n}\r\n\r\n@font-face {\r\n  font-family: 'Sizebay';\r\n  src: url('https://static.sizebay.technology/font/stores/fontRuler/fonts/untitled-font-3.woff');\r\n}\r\n\r\nspan#szb-vfr-recommendation {\r\n  gap: 5px;\r\n  margin-top: 20px;\r\n  margin-bottom: -4px;\r\n  display: flex;\r\n}\r\n\r\ndiv.szb-vfr-btns {\r\n  gap: 10px;\r\n  flex-direction: row;\r\n  display: flex;\r\n  width: 100%;\r\n}\r\n\r\n.vfr__container {\r\n  width: 100%!important;\r\n  margin-left: 0px;\r\n  display: flex;\r\n  justify-content: center;\r\n}\r\n\r\nbutton.vfr__button--clean {\r\n  font-family: 'DM Sans'sans-serif;\r\n  font-weight: 600;\r\n  font-size: 13px;\r\n  color: var(--main-color);\r\n  margin: 0;\r\n  height: max-content;\r\n  line-height: normal;\r\n  background: none;\r\n  border: 1px solid #646464;\r\n  border-radius: 6px;\r\n  display: flex;\r\n  padding: 10px;\r\n  position: relative;\r\n  height: 40px;\r\n  width: 50%;\r\n  justify-content: center;\r\n  align-self: center;\r\n}\r\n\r\n.vfr__button--clean:hover {\r\n  text-decoration: none;\r\n}\r\n\r\nbutton.vfr__button--clean::before {\r\n  display: flex;\r\n  font-family: 'Sizebay';\r\n  font-size: 19px;\r\n  text-transform: none;\r\n  color: #000;\r\n  align-self: center;\r\n  margin-right: 5px;\r\n}\r\n\r\nbutton#szb-vfr-button:before {\r\n  height: 13px;\r\n  content: '\\61';\r\n}\r\n\r\nbutton#szb-chart-button:before {\r\n  height: 11px;\r\n  content: '\\62';\r\n}\r\n\r\n@media screen and (max-width: 768px) {\r\n  .vfr__container {\r\n    margin-left: 0px;\r\n  }\r\n}\r\n\r\n@media screen and (max-width: 390px) {\r\n  button.vfr__button--clean {\r\n    font-size: 12px;\r\n  }\r\n  button#szb-vfr-button div.div-novo{\r\n    left: 125px;\r\n  }\r\n}\r\n\r\nbutton#szb-vfr-button div.div-novo {\r\n  display: flex;\r\n}\r\n\r\ndiv.vfr__container--backdrop.szb-modal-open,\r\niframe#szb-modal {\r\n  z-index: 99999999999999999 !important;\r\n}\r\n\r\nbutton#szb-vfr-button div.div-novo {\r\n  color: #fff;\r\n  font-weight: bold;\r\n  font-size: 13px;\r\n  border-radius: 4px;\r\n  border: 1px solid #d15437;\r\n  background-color: #d15437;\r\n  padding: 0px 5px 1px 5px;\r\n  position: absolute;\r\n  left: inherit;\r\n  right: 5%;\r\n  display: flex;\r\n  width: max-content;\r\n  top: -12px;\r\n}\r\n\r\ndiv.div-novo img {\r\n  width: 15px;\r\n  height: 15px;\r\n  display: flex;\r\n\r\n}\r\n\r\nbutton#szb-vfr-button div.div-novo img {\r\n  animation: alternarElementos 1s linear infinite;\r\n}\r\n\r\n@keyframes alternarElementos {\r\n\r\n  0%,\r\n  24.99% {\r\n    opacity: 0;\r\n  }\r\n\r\n  25%,\r\n  49.99% {\r\n    opacity: 1;\r\n  }\r\n\r\n  75%,\r\n  100% {\r\n    opacity: 1;\r\n  }\r\n}\r\n",
+					"active": true
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/Tools/ThirdPartyScriptsNoDelay.tsx",
+			"scriptDataArray": [
+				{
+					"htmlID": "sizebay-vfr-v4",
+					"url": "//static.sizebay.technology/2853/prescript.js",
+					"active": true
+				}
+			]
+		}
+	],
+	"name": "Product Page",
+	"path": "/:slug/p"
+}

@@ -1,14 +1,22 @@
 {
 	"cSpell.words": [
+		"appsflyer",
 		"commertial",
+		"crossselling",
 		"draftjs",
 		"faststore",
 		"konfidency",
 		"prepub",
+		"quickreview",
 		"SEOPLP",
+		"showtogether",
 		"similars",
 		"skus",
-		"Skus"
+		"Skus",
+		"vtexcommercestable",
+		"whoboughtalsobought",
+		"whosawalsobought",
+		"whosawalsosaw"
 	],
 	"typescript.tsdk": "node_modules/typescript/lib"
 }

@@ -1,12 +1,12 @@
 import { usePLP } from '@faststore/core';
 import { useSearch, type SearchState } from '@faststore/sdk';
-import { IStoreSelectedFacet, StoreBreadcrumbList } from '@faststore/core/@generated/graphql';
+import { IStoreSelectedFacet, StoreBreadcrumbList } from '@faststore/core/api';
 import {
 	toggleFacet as coreToggleFacet,
 	removeFacet as coreRemoveFacet,
 	setFacet as coreSetFacet,
 } from '@faststore/sdk';
-import type { Filter_FacetsFragment } from '@faststore/core/@generated/graphql';
+import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useProducts } from './useProducts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';

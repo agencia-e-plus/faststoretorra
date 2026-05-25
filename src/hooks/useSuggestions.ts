@@ -1,4 +1,4 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/@generated/graphql';
+import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
 import { useSuggestions_unstable } from '@faststore/core/experimental';
 
 export type SuggestionsObject = ClientSearchSuggestionsQueryQuery['search']['suggestions'];

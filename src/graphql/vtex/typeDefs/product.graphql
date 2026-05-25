@@ -9,4 +9,12 @@ extend type StoreOffer {
 	priceSpecification: [UnitPriceSpecification!]!
 }
 
-# TODO Extender StoreProduct para que contenha informações adicionais (cluster e categoria)
+type CustomProperty {
+	name: String!
+	originalName: String!
+	values: [String!]!
+}
+
+extend type StoreProduct {
+	customProperties: [CustomProperty!]!
+}
