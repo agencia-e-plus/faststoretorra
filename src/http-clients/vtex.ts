@@ -1,13 +1,11 @@
 import { CrossSellingType } from '@faststore/core/api';
 import { HttpClient } from '.';
-import { api } from '../../discovery.config';
+import { BASE_URL } from '../constants';
 
 interface CrossSellingProduct {
 	productId: string;
 	items: { itemId: string }[];
 }
-
-export const BASE_URL = `https://${api.storeId}.${api.environment}.${api.environment === 'vtexcommercestable' ? 'com.br' : 'com'}`;
 
 export class VtexHttpClient extends HttpClient {
 	constructor() {

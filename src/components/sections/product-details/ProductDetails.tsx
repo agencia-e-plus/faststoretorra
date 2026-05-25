@@ -5,8 +5,9 @@ import { Section } from '../../ui/Section';
 import { ProductDetailsGallery } from './ProductDetailsGallery';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
 import { useProductDetailsContext } from './ProductDetailsContext';
-import type { ProductDetailsProps } from './product-details.types';
 import { SectionSchema } from '../../ui/Section';
+import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
+import type { ProductDetailsProps } from './product-details.types';
 import { PRODUCT_DETAILS_MOCK } from './product-details.mock';
 
 export type { ProductDetailsProps } from './product-details.types';
@@ -25,7 +26,7 @@ const NotFound = () => (
 export const ProductDetails = (props: ProductDetailsProps) => {
 	const { sectionProps, pdpPriceBanners } = props;
 	const { product, isLoading } = useProductDetailsContext();
-
+	const breadcrumbList = useBreadcrumb();
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
 	const wasNotFound = !isLoading && !product;
 
@@ -38,7 +39,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 					{product && (
 						<>
 							<div className="mt-2 mb-2 lg:mt-0 lg:mb-0">
-								<Breadcrumb breadcrumbList={product.breadcrumbList} />
+								<Breadcrumb breadcrumbList={breadcrumbList} />
 							</div>
 
 							<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">

@@ -55,14 +55,6 @@ export const getProductPricing = (product: Product) => {
 	};
 };
 
-// export type PropertyDictionary<T extends string> = Record<T, string>;
-// export type PropertyIds<T extends string> = keyof PropertyDictionary<T>;
-
-// export type Rule = {
-// 	originalKey: string;
-// 	newKey: string;
-// };
-
 export type PropertiesDictionary<T extends string> = Record<T, string>;
 export type ReturnType<T extends string> = Record<T, string[]>;
 
@@ -86,4 +78,21 @@ export const getProductProperties = <T extends string>(product: Product, diction
 	);
 
 	return result;
+};
+
+export const getProductSizes = (product: Product) => {
+	const { isVariantOf } = product;
+	const { skuVariants } = isVariantOf ?? {};
+	const allSizes = skuVariants?.allVariantProducts ?? [];
+	const availableSizes = (skuVariants?.allVariantsByName ?? []) as { Tamanho?: string[] };
+
+	return allSizes.map(({ name, productID }) => {
+		const { Tamanho: sizes = [] } = availableSizes;
+
+		return {
+			size: name,
+			skuId: productID,
+			inStock: sizes.includes(name),
+		};
+	});
 };

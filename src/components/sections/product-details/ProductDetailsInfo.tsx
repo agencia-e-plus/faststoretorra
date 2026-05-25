@@ -13,6 +13,7 @@ import { Props as ImageProps } from '../../ui/Image';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Similars } from './similars';
 import { OutOfStock } from './out-of-stock';
+import { VariantSelector } from './variant-selector';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -34,15 +35,15 @@ export interface ProductDetailsInfoProps {
  * Blocos abaixo estão comentados até migrar islands/componentes dependentes.
  */
 export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps) => {
-	const { product, selectedSkuId } = useProductDetailsContext();
+	const { product, isUnavailable } = useProductDetailsContext();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
 
 	if (!product) return null;
 
-	const { isVariantOf, gtin, additionalProperty } = product;
+	const { isVariantOf, gtin, additionalProperty, sku } = product;
 	const { name, productGroupID } = isVariantOf;
-	const { price, listPrice, bestInstallment, isAvailable } = getProductPricing(product);
+	const { price, listPrice, bestInstallment } = getProductPricing(product);
 	const { billingDuration, billingIncrement } = bestInstallment;
 
 	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
@@ -208,17 +209,17 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 			{/* Other colors */}
 			{!isKitLook && <Similars product={product} />}
 
+			{/* Sku Selector */}
+			<div className="mt-4 mb-4 sm:mb-6">
+				<VariantSelector product={product} />
+			</div>
+
 			{/* OutOfStock */}
-			{!isAvailable && (
+			{isUnavailable && (
 				<div className="mt-4">
 					<OutOfStock product={product} />
 				</div>
 			)}
-
-			{/* Sku Selector */}
-			{/* <div className="mt-4 mb-4 sm:mb-6">
-						<ProductDetailsVariantSelector product={product} skusText={texts.skusText} />
-					</div> */}
 
 			{/* Container do Widget Reverbs */}
 			{/* <button
@@ -299,7 +300,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 						{description && <Description text={description} variant={descriptionVariant} />}
 					</div> */}
 
-			{/* TODO: ProductDetailsVariantSelector + `skusText` + signal `productSelectedSkuID` */}
 			{/* TODO: ProductDetailsAddToCart island */}
 			{/* TODO: ShippingSimulation (`texts.shippingTexts`, `shippingVariant`, `renderOnlyShipping`) */}
 			{/* TODO: Description (`descriptionVariant`: accordion vs truncado) */}

@@ -20,7 +20,7 @@ function WishlistButton({ product, onProductAdded }: Props) {
 	const listItem = getItem();
 
 	const isUserLoggedIn = Boolean(user.value?.email);
-	const inWishlist = Boolean(listItem);
+	const inWishlist = false; // Boolean(listItem);
 
 	return (
 		<Button
