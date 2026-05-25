@@ -12,6 +12,7 @@ import { Matchable } from '../../../sdk/matcher';
 import { Props as ImageProps } from '../../ui/Image';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Similars } from './similars';
+import { OutOfStock } from './out-of-stock';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -41,7 +42,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 
 	const { isVariantOf, gtin, additionalProperty } = product;
 	const { name, productGroupID } = isVariantOf;
-	const { price, listPrice, bestInstallment, installments } = getProductPricing(product);
+	const { price, listPrice, bestInstallment, isAvailable } = getProductPricing(product);
 	const { billingDuration, billingIncrement } = bestInstallment;
 
 	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
@@ -208,11 +209,11 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 			{!isKitLook && <Similars product={product} />}
 
 			{/* OutOfStock */}
-			{/* {!isAvailable && (
-						<div className="mt-4">
-							<OutOfStock productID={productID} texts={texts.outOfStockTexts} />
-						</div>
-					)} */}
+			{!isAvailable && (
+				<div className="mt-4">
+					<OutOfStock product={product} />
+				</div>
+			)}
 
 			{/* Sku Selector */}
 			{/* <div className="mt-4 mb-4 sm:mb-6">
@@ -300,7 +301,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 
 			{/* TODO: ProductDetailsVariantSelector + `skusText` + signal `productSelectedSkuID` */}
 			{/* TODO: ProductDetailsAddToCart island */}
-			{/* TODO: OutOfStock (`texts.outOfStockTexts`) quando indisponível */}
 			{/* TODO: ShippingSimulation (`texts.shippingTexts`, `shippingVariant`, `renderOnlyShipping`) */}
 			{/* TODO: Description (`descriptionVariant`: accordion vs truncado) */}
 			{/* TODO: KitLookDetails quando `additionalProperty` propertyID 2268 */}

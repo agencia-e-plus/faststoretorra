@@ -25,3 +25,7 @@ const formatter = (currency: string, locale: string) => {
 export const formatPrice = (price: number, currency = CURRENCY, locale = LOCALE) => {
 	return formatter(currency, locale).format(price);
 };
+
+export const isValidEmail = (email: string) => {
+	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+};
