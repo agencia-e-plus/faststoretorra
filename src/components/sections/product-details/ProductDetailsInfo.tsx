@@ -198,6 +198,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 			)}
 
 			{/* KitLookDetails */}
+			{/* TODO: KitLookDetails quando `additionalProperty` propertyID 2268 */}
 			{/* {isKitLook && (
 				<KitLookDetails
 					parts={isAccessoryOrSparePartFor}
@@ -215,6 +216,35 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 				<VariantSelector product={product} />
 			</div>
 
+			{/* Container do Widget Reverbs */}
+			<button
+				data-reverbs-trigger
+				data-reverbs-auto-show
+				style={{ display: 'none' }}
+				className="bt-proveiai bg-primary-700 hover:bg-primary-500 mb-3 rounded-md px-4 py-2 text-base font-bold text-white transition delay-150 duration-300 ease-in-out hover:-translate-y-1"
+			>
+				<span style={{ marginRight: '8px', display: 'inline-flex', verticalAlign: 'middle' }}>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+						<path d="M20 3v4"></path>
+						<path d="M22 5h-4"></path>
+						<path d="M4 17v2"></path>
+						<path d="M5 18H3"></path>
+					</svg>
+				</span>
+				PROVE COM I.A.
+			</button>
+
 			{/* Add to Cart */}
 			{!isUnavailable && <PDPAddToCartButton />}
 
@@ -224,37 +254,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 					<OutOfStock product={product} />
 				</div>
 			)}
-
-			{/* Container do Widget Reverbs */}
-			{/* <button
-						data-reverbs-trigger
-						data-reverbs-auto-show
-						style="display:none"
-						className="bt-proveiai bg-primary-700 hover:bg-primary-500 mb-3 rounded-md px-4 py-2 text-base font-bold text-white transition delay-150 duration-300 ease-in-out hover:-translate-y-1"
-					>
-						<span style="margin-right:8px;display:inline-flex;vertical-align:middle">
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="18"
-								height="18"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-							>
-								<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
-								<path d="M20 3v4"></path>
-								<path d="M22 5h-4"></path>
-								<path d="M4 17v2"></path>
-								<path d="M5 18H3"></path>
-							</svg>
-						</span>
-						PROVE COM I.A.
-					</button> */}
-
-			{/* <div id="doris-trigger-wrapper" data-skus={skus.join(',')}></div> */}
 
 			{/* {isAvailable && (
 						<ShippingSimulation
@@ -272,14 +271,11 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 					)} */}
 
 			{/* Description */}
+			{/* TODO: Description (`descriptionVariant`: accordion vs truncado) */}
 			{/* <div className="mt-5">
 						{description && <Description text={description} variant={descriptionVariant} />}
 					</div> */}
 
-			{/* TODO: ProductDetailsAddToCart island */}
-			{/* TODO: ShippingSimulation (`texts.shippingTexts`, `shippingVariant`, `renderOnlyShipping`) */}
-			{/* TODO: Description (`descriptionVariant`: accordion vs truncado) */}
-			{/* TODO: KitLookDetails quando `additionalProperty` propertyID 2268 */}
 			{/* TODO: SendEventOnLoad / analytics (`mapProductToAnalyticsItem`, view_item) */}
 			{/* <SendEventOnLoad
                 event={{
@@ -302,8 +298,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
                     },
                 }}
             /> */}
-
-			{/* TODO: ProductDetailsTemplate VTEX data layer (comentado na Deco) */}
 		</div>
 	);
 };
