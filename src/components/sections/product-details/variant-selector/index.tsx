@@ -3,6 +3,9 @@ import { Product, getProductSizes } from '../../../../sdk/vtex/product';
 import { SIZE_ORDER } from '../../../../constants';
 import { useProductDetailsContext } from '../ProductDetailsContext';
 import { Button } from '../../../ui/Button';
+import { useUI } from '../../../../hooks/useUI';
+import { SizeAlert } from './SizeAlert';
+import { useEffect, useMemo, useRef } from 'react';
 
 const MAX_ITEMS_QUANTITY = 8;
 
@@ -42,7 +45,15 @@ const SizeItem = ({
 
 export const VariantSelector = ({ product }: VariantSelectorProps) => {
 	const { selectedSkuId, setSelectedSkuId } = useProductDetailsContext();
+	const { showSizeAlert, setShowSizeAlert } = useUI();
+	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);
+
+	useEffect(() => {
+		if (showSizeAlert > 0) {
+			skuSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		}
+	}, [showSizeAlert]); // As a number, when set higher (Data.now) it will trigger the effect
 
 	if (sizes.length === 0) return null;
 
@@ -55,8 +66,8 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 	const overflow = sortedSizes.length > MAX_ITEMS_QUANTITY;
 
 	return (
-		<div id="sku-selector">
-			<div className="relative flex flex-col gap-y-2">
+		<div ref={skuSelectorRef} className="flex flex-col gap-2">
+			<div id="pdp-sku-selector" className="relative flex flex-col gap-y-2">
 				<div className="text-xs [&>*:empty]:h-5">Escolha seu tamanho:</div>
 
 				<div className="group flex flex-col gap-4">
@@ -68,6 +79,7 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 							const isSelected = skuId === selectedSkuId;
 							const onSelect = () => {
 								setSelectedSkuId(skuId);
+								setShowSizeAlert(0);
 							};
 
 							return (
@@ -91,6 +103,8 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 					)}
 				</div>
 			</div>
+
+			<SizeAlert />
 		</div>
 	);
 };

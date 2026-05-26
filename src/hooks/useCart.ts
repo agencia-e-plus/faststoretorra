@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { createCartStore, Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
-import { storeUrl, cart as defaultCart, api } from '../../discovery.config';
+import { storeUrl, cart as defaultCart } from '../../discovery.config';
+import { Product, getProductPricing, getProductSizes } from '../sdk/vtex/product';
 
 export interface CartItemImage {
 	url: string;
@@ -37,8 +38,6 @@ export interface CartItemProps extends SDKCartItem {
 	quantity: number;
 	price: number;
 	listPrice: number;
-	priceWithTaxes: number;
-	listPriceWithTaxes: number;
 	seller: { identifier: string };
 	itemOffered: CartItemOffered;
 }
@@ -55,12 +54,41 @@ export interface CartProps extends SDKCart<CartItemProps> {
 	shouldSplitItem?: boolean;
 }
 
-const cartStore = createCartStore(defaultCart as CartProps);
+const cartStore = createCartStore<CartProps>(defaultCart);
+
+export const parseProduct = (product: Product, selectedSkuId: string) => {
+	const { listPrice, price, defaultOffer } = getProductPricing(product);
+	const { isVariantOf, image, brand, additionalProperty, gtin, name } = product;
+	const sizes = getProductSizes(product);
+	const foundSize = sizes.find((size) => size.skuId === selectedSkuId) ?? sizes[0];
+
+	const cartItem: CartItemProps = {
+		id: selectedSkuId,
+		quantity: 1,
+		price,
+		listPrice,
+		seller: {
+			identifier: defaultOffer?.seller?.identifier ?? '1',
+		},
+		itemOffered: {
+			name: foundSize.size,
+			sku: selectedSkuId,
+			unitMultiplier: 1,
+			image,
+			brand,
+			additionalProperty,
+			isVariantOf,
+			gtin,
+		},
+	};
+
+	return cartItem;
+};
 
 export function useCart() {
 	const cart = useSyncExternalStore(cartStore.subscribe, cartStore.read, cartStore.readInitial);
 
-	const { getItem, addItem, updateItemQuantity, removeItem, emptyCart, inCart, isEmpty } = cartStore;
+	const { getItem, addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart, inCart, isEmpty } = cartStore;
 
 	const addCoupon = useCallback(
 		async (code: string) => {
@@ -79,6 +107,14 @@ export function useCart() {
 			}).catch((error) => console.log('Erro', error));
 		},
 		[cart],
+	);
+
+	const addItem = useCallback(
+		(product: Product, selectedSkuId: string) => {
+			const cartItem = parseProduct(product, selectedSkuId);
+			coreAddItem(cartItem);
+		},
+		[coreAddItem],
 	);
 
 	const state = useMemo(() => {

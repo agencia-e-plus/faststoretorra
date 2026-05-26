@@ -14,6 +14,7 @@ import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Similars } from './similars';
 import { OutOfStock } from './out-of-stock';
 import { VariantSelector } from './variant-selector';
+import { PDPAddToCartButton } from './add-to-cart';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -214,6 +215,9 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 				<VariantSelector product={product} />
 			</div>
 
+			{/* Add to Cart */}
+			{!isUnavailable && <PDPAddToCartButton />}
+
 			{/* OutOfStock */}
 			{isUnavailable && (
 				<div className="mt-4">
@@ -249,34 +253,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 						</span>
 						PROVE COM I.A.
 					</button> */}
-
-			{/* Add to Cart */}
-			{/* {isAvailable && (
-						<ProductDetailsAddToCart
-							variant="addToCart"
-							//selectedSkuId={selectedSkuId}
-							isAvailable={isAvailableVariant}
-							texts={texts}
-							itemsToAdd={[
-								{
-									brand: product.brand,
-									category: product.category ?? '',
-									breadcrumbListItems: breadcrumbList.itemListElement.slice(0, -1),
-									productGroupID: product.isVariantOf?.productGroupID,
-									productGroupName: product.isVariantOf?.name,
-									listPrice: listPrice ?? price ?? 0,
-									productID: productID,
-									url: product.url ?? '',
-									skuId: productID,
-									sellerId: seller,
-									price: price ?? 0,
-									discount: price && listPrice ? listPrice - price : 0,
-									name: selectedVariantName ?? '',
-									productGroupId: product.isVariantOf?.productGroupID ?? '',
-								},
-							]}
-						/>
-					)} */}
 
 			{/* <div id="doris-trigger-wrapper" data-skus={skus.join(',')}></div> */}
 
