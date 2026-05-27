@@ -15,6 +15,7 @@ import { Similars } from './similars';
 import { OutOfStock } from './out-of-stock';
 import { VariantSelector } from './variant-selector';
 import { PDPAddToCartButton } from './add-to-cart';
+import { Description } from './description';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -271,10 +272,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 					)} */}
 
 			{/* Description */}
-			{/* TODO: Description (`descriptionVariant`: accordion vs truncado) */}
-			{/* <div className="mt-5">
-						{description && <Description text={description} variant={descriptionVariant} />}
-					</div> */}
+			<Description text={product.description} />
 
 			{/* TODO: SendEventOnLoad / analytics (`mapProductToAnalyticsItem`, view_item) */}
 			{/* <SendEventOnLoad

@@ -29,6 +29,7 @@ export const fragment = gql`
 				originalName
 				values
 			}
+			description
 		}
 	}
 `;

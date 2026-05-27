@@ -35,7 +35,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 			{wasNotFound ? (
 				<NotFound />
 			) : (
-				<div data-show-skeleton={isLoading} className="container-center border px-4 pb-8">
+				<div data-show-skeleton={isLoading} className="container-center px-4 pb-8">
 					{product && (
 						<>
 							<div className="mt-2 mb-2 lg:mt-0 lg:mb-0">

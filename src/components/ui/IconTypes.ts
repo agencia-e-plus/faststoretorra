@@ -67,6 +67,8 @@ export const icons = [
 	'DebitCard',
 	'Deco',
 	'Delivery',
+	'DescChevronDown',
+	'DescChevronUp',
 	'Diners',
 	'Discord',
 	'Discount',

@@ -6,6 +6,10 @@ export const productResolver = {
 			const { properties } = isVariantOf;
 			return properties;
 		},
+		description: ({ isVariantOf }: StoreProductRoot) => {
+			const { description } = isVariantOf;
+			return description;
+		},
 	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {

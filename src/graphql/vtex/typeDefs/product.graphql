@@ -17,4 +17,5 @@ type CustomProperty {
 
 extend type StoreProduct {
 	customProperties: [CustomProperty!]!
+	description: String!
 }
