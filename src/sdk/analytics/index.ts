@@ -2,9 +2,18 @@ import { sendAnalyticsEvent, Item } from '@faststore/sdk';
 import { StoreBreadcrumbList } from '@faststore/core/api';
 import { Product, getProductPricing } from '../vtex/product';
 
-export const getCategoriesFromBreadcrumb = (breadcrumbList?: StoreBreadcrumbList): string[] => {
+export const getCategoriesFromBreadcrumb = ({
+	breadcrumbList,
+	cutLastLevel = false,
+}: {
+	breadcrumbList?: StoreBreadcrumbList;
+	cutLastLevel?: boolean;
+}): string[] => {
 	const { itemListElement = [] } = breadcrumbList ?? {};
-	return itemListElement.toSorted((a, b) => a.position - b.position).map((item) => item.name);
+	const sortedItemListElement = itemListElement.toSorted((a, b) => a.position - b.position);
+	const mappedCategories = sortedItemListElement.map((item) => item.name);
+
+	return mappedCategories.slice(0, cutLastLevel ? -1 : undefined);
 };
 
 export const mapCategoryList = (categories: string[]): Record<`item_category${number | ''}`, string> => {
@@ -14,10 +23,11 @@ export const mapCategoryList = (categories: string[]): Record<`item_category${nu
 
 export const mapProductToAnalyticsItem = ({
 	product,
-	index,
+	index = 0,
 	quantity = 1,
 	item_list_id = '',
 	item_list_name = '',
+	coupon = '',
 	categories = [],
 }: {
 	product: Product;
@@ -25,25 +35,28 @@ export const mapProductToAnalyticsItem = ({
 	quantity?: number;
 	item_list_id?: string;
 	item_list_name?: string;
+	coupon?: string;
 	categories?: string[];
 }): Item => {
-	const { name, id, isVariantOf, sku } = product;
+	const { name: variantName, isVariantOf, sku, brand } = product;
+	const { productGroupID, name } = isVariantOf;
 	const { price, listPrice } = getProductPricing(product);
 
 	const discount = Number((price && listPrice ? listPrice - price : 0).toFixed(2));
 
 	const obj: Item = {
 		// Important! otherwise Algolia and other analytics will not work
-		item_id: `${id}_${sku}`,
+		item_id: `${productGroupID}_${sku}`,
 		quantity,
-		index: index ? index - 1 : -1, // Necessário devido à auto "correção" que o app da Sourei faz
+		index,
 		price: price ? price - discount : undefined, // Necessário devido à auto "correção" que o app da Sourei faz
 		discount,
-		item_name: name ?? isVariantOf?.name ?? '',
-		item_variant: name,
-		item_brand: product.brand ? product.brand?.name : '',
+		item_name: name,
+		item_variant: variantName,
+		item_brand: brand.name,
 		item_list_id,
 		item_list_name,
+		coupon,
 		...mapCategoryList(categories),
 	};
 

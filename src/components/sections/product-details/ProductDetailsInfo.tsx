@@ -1,6 +1,6 @@
 import { twMerge } from 'tailwind-merge';
 import { sendAnalyticsEvent } from '@faststore/sdk';
-import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
+import { getCategoriesFromBreadcrumb, mapProductToAnalyticsItem } from '../../../sdk/analytics';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import { useProductDetailsContext } from './ProductDetailsContext';
 import { useMatching } from '../../../hooks/useMatching';
@@ -16,6 +16,7 @@ import { OutOfStock } from './out-of-stock';
 import { VariantSelector } from './variant-selector';
 import { PDPAddToCartButton } from './add-to-cart';
 import { Description } from './description';
+import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -38,6 +39,7 @@ export interface ProductDetailsInfoProps {
  */
 export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps) => {
 	const { product, isUnavailable } = useProductDetailsContext();
+	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
 
@@ -55,8 +57,25 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 
 	const isKitLook = false; // verify 'isAccessoryOrSparePartFor'
 
+	const handleLoad = () => {
+		sendAnalyticsEvent({
+			name: 'view_item',
+			params: {
+				currency: 'BRL',
+				value: price,
+				items: [
+					mapProductToAnalyticsItem({
+						product,
+						index: 0,
+						categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
+					}),
+				],
+			},
+		});
+	};
+
 	return (
-		<div className="flex max-w-[392px] flex-col lg:w-[392px]">
+		<div className="flex max-w-[392px] flex-col lg:w-[392px]" onLoad={handleLoad}>
 			{/* <PDPTimer /> */}
 			<div className="flex items-center">
 				{/* Seals & Name */}
@@ -273,29 +292,6 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 
 			{/* Description */}
 			<Description text={product.description} />
-
-			{/* TODO: SendEventOnLoad / analytics (`mapProductToAnalyticsItem`, view_item) */}
-			{/* <SendEventOnLoad
-                event={{
-                    name: 'view_item',
-                    params: {
-                        currency: offers?.priceCurrency ?? 'BRL',
-                        value: price,
-                        items: [
-                            mapProductToAnalyticsItem({
-                                product: hasVariant[0],
-                                breadcrumbList: {
-                                    ...breadcrumbList,
-                                    itemListElement: breadcrumbList.itemListElement.slice(0, -1),
-                                },
-                                index: 0,
-                                price,
-                                listPrice,
-                            }),
-                        ],
-                    },
-                }}
-            /> */}
 		</div>
 	);
 };

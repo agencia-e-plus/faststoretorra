@@ -10,6 +10,7 @@ import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
+import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 export interface SearchResultProps {
 	sectionProps: SectionProps;
 	seals?: ProductCardSeal[];
@@ -17,35 +18,12 @@ export interface SearchResultProps {
 	facets?: Facet[];
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];
-	// --- Migração pendente (Deco `components/search/SearchResult.tsx` / `Result`) ---
-	// filterSetup?: FilterSetup[];
-	// variant?: 'aside' | 'drawer';
-	// CategoryFiltersMatcher?: CategoryFiltersMatcher[];
-	// /** Shelf “busca não encontrada” */
-	// title?: string;
-	// products?: Product[] | null;
-	// backgroundColors?: ButtonColorsProps;
-	// customPage?: boolean;
-	// isCollection?: string[];
-	// floatingControls?: boolean;
-	// renderModalBuy?: boolean;
-	// renderModalSimilars?: boolean;
-	// filterNotDepartament?: boolean;
-	// preload?: boolean;
-	// algolia?: boolean;
-	// page?: ProductListingPage;
-	// selectedSort?: string | null;
-	// path?: string;
-	// categories?: string[];
-	// formattedFilters?: {
-	// 	selectedLabels?: FilterToggleValueWithCategory[];
-	// };
-	// fuzzy?: 'enabled';
 }
 
 export const SearchResult = (props: SearchResultProps) => {
 	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [] } = props;
-	const { isLoading, totalCount, products, breadcrumbList } = useSearchResultContext();
+	const { isLoading, totalCount, products } = useSearchResultContext();
+	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
 
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
@@ -67,7 +45,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						products,
 						listId,
 						listName,
-						categories: getCategoriesFromBreadcrumb(breadcrumbList),
+						categories: getCategoriesFromBreadcrumb({ breadcrumbList }),
 					})
 				}
 			>

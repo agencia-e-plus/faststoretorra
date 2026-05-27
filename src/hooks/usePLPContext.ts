@@ -29,7 +29,6 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	currentPage: 0,
 	itemsPerPage: DEFAULT_ITEMS_PER_PAGE,
 	sort: 'score_desc',
-	breadcrumbList: { itemListElement: [], numberOfItems: 0 },
 	setSort: () => {},
 	toggleFacet: () => {},
 	removeFacet: () => {},
@@ -47,7 +46,6 @@ export type ContextData = {
 	currentPage: number;
 	itemsPerPage: number;
 	sort: SearchSort;
-	breadcrumbList?: StoreBreadcrumbList;
 	setSort: (sort: SearchSort) => void;
 	toggleFacet: (facet: SelectedFacet, unique?: boolean) => void;
 	removeFacet: (facet: SelectedFacet) => void;
@@ -70,18 +68,9 @@ export const useAvailableFacets = () => {
 	return availableFacets;
 };
 
-export const useBreadcrumb = () => {
-	const { data } = usePLP();
-	const { collection } = data ?? {};
-	const { breadcrumbList } = collection ?? {};
-
-	return breadcrumbList as StoreBreadcrumbList;
-};
-
 type FetchedPages = Record<number, Product[]>;
 
 export const usePLPContext = () => {
-	const breadcrumbList = useBreadcrumb();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
 		return Object.values(fetchedPages).flat();
@@ -176,7 +165,6 @@ export const usePLPContext = () => {
 		products: allProducts,
 		totalCount,
 		sort,
-		breadcrumbList,
 		setSort,
 		toggleFacet,
 		removeFacet,

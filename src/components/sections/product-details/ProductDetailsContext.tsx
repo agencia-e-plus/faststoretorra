@@ -29,8 +29,6 @@ export const ProductDetailsProvider = ({ children }: ProductDetailsProviderProps
 	const { isVariantOf } = pdpProduct ?? {};
 	const { productGroupID } = isVariantOf ?? {};
 
-	console.log('[Debug] PDP data', { data, ...rest });
-
 	// Chamando useProducts para que o resultado seja consistente com o restante da loja
 	const { products, isLoading } = useProducts({ type: 'products', products: [productGroupID ?? ''] });
 	const product = products[0] as Product | undefined;
