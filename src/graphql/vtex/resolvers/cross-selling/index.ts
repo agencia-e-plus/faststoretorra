@@ -7,7 +7,7 @@ export const crossSellingResolver = {
 			const vtexApi = new VtexHttpClient();
 
 			const { crossSellingType, productId } = args;
-			return await vtexApi.getCrossSellingIds(crossSellingType, productId);
+			return await vtexApi.getCrossSellingIds({ crossSellingType, productId });
 		},
 	},
 };

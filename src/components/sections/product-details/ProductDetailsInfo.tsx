@@ -17,6 +17,7 @@ import { VariantSelector } from './variant-selector';
 import { PDPAddToCartButton } from './add-to-cart';
 import { Description } from './description';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
+import { ShippingSimulator } from './shipping-simulator';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -275,20 +276,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 				</div>
 			)}
 
-			{/* {isAvailable && (
-						<ShippingSimulation
-							items={[
-								{
-									id: Number(sku),
-									quantity: 1,
-									seller: seller,
-								},
-							]}
-							texts={texts.shippingTexts}
-							renderOnlyShipping={renderOnlyShipping}
-							variant={shippingVariant}
-						/>
-					)} */}
+			{!isUnavailable && <ShippingSimulator />}
 
 			{/* Description */}
 			<Description text={product.description} />

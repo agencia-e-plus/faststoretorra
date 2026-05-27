@@ -26,6 +26,22 @@ export const formatPrice = (price: number, currency = CURRENCY, locale = LOCALE)
 	return formatter(currency, locale).format(price);
 };
 
+export const formatShippingEstimate = (estimate: string) => {
+	const [, time, type] = estimate.split(/(\d+)/);
+	const isSingular = time === '1';
+	const timeValue = parseInt(time, 10);
+
+	if (timeValue === 0) {
+		return 'Hoje até as 20hs';
+	}
+
+	if (type === 'bd') return `${time} ${isSingular ? 'dia útil' : 'dias úteis'}`;
+	if (type === 'd') return `${time} ${isSingular ? 'dia' : 'dias'}`;
+	if (type === 'h') return `${time} ${isSingular ? 'hora' : 'horas'}`;
+
+	return estimate;
+};
+
 export const isValidEmail = (email: string) => {
 	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 };

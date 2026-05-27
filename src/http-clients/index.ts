@@ -12,13 +12,16 @@ interface POSTProps<D extends PostData> extends MethodBaseProps {
 }
 
 export class HttpClient {
-	constructor(private readonly baseUrl?: string) {}
+	constructor(
+		private readonly baseUrl?: string,
+		private readonly defaultHeaders?: Record<string, string>,
+	) {}
 
 	async get<T>({ url, options }: GETProps): Promise<T> {
 		return this.exec<T>({ url, options });
 	}
 
-	async post<T, D extends PostData>({ url, data, options }: POSTProps<D>): Promise<T> {
+	async post<T, D extends PostData = PostData>({ url, data, options }: POSTProps<D>): Promise<T> {
 		return this.exec<T>({ url, options: { ...options, method: 'POST', body: JSON.stringify(data) } });
 	}
 
@@ -26,7 +29,10 @@ export class HttpClient {
 		const finalUrl = `${this.baseUrl}${url}`;
 
 		try {
-			const response = await fetch(finalUrl, options);
+			const response = await fetch(finalUrl, {
+				...options,
+				headers: { ...this.defaultHeaders, ...options?.headers },
+			});
 			return response.json() as T;
 		} catch (error) {
 			throw new Error(`Failed to execute request to ${url}: ${error}`);
