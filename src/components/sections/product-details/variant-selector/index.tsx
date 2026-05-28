@@ -1,7 +1,7 @@
 import { twMerge } from 'tailwind-merge';
 import { Product, getProductSizes } from '../../../../sdk/vtex/product';
 import { SIZE_ORDER } from '../../../../constants';
-import { useProductDetailsContext } from '../ProductDetailsContext';
+import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { Button } from '../../../ui/Button';
 import { useUI } from '../../../../hooks/useUI';
 import { SizeAlert } from './SizeAlert';
@@ -44,7 +44,7 @@ const SizeItem = ({
 };
 
 export const VariantSelector = ({ product }: VariantSelectorProps) => {
-	const { selectedSkuId, setSelectedSkuId } = useProductDetailsContext();
+	const { selectedSkuId, setSelectedSkuId } = usePDPContext();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
 	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);

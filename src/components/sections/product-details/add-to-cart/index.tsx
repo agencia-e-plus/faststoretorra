@@ -3,14 +3,14 @@ import { Button } from '../../../ui/Button';
 import { useUI } from '../../../../hooks/useUI';
 import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../../ui/Icon';
-import { useProductDetailsContext } from '../ProductDetailsContext';
+import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { useCart } from '../../../../hooks/useCart';
 
 export interface PDPAddToCartButtonProps extends HTMLAttributes<HTMLButtonElement> {}
 
 export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonProps) => {
 	const { setShowSizeAlert, setCartVisible } = useUI();
-	const { selectedSkuId, product } = useProductDetailsContext();
+	const { selectedSkuId, product } = usePDPContext();
 	const { addItem } = useCart();
 
 	const handleAddToCart = () => {

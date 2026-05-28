@@ -2,7 +2,7 @@ import { FormEvent, useCallback, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { useShippingSimulation } from '../../../../hooks/useShippingSimulation';
 import { Button } from '../../../ui/Button';
-import { useProductDetailsContext } from '../ProductDetailsContext';
+import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { ShippingResults } from './ShippingResults';
 import { formatPostalCodeInput, validatePostalCode } from './utils';
 import type { ShippingSla } from '@faststore/core/api';
@@ -10,7 +10,7 @@ import type { ShippingSla } from '@faststore/core/api';
 const COUNTRY = 'BRA';
 
 export const ShippingSimulator = () => {
-	const { selectedSkuId, product } = useProductDetailsContext();
+	const { selectedSkuId, product } = usePDPContext();
 	const { sku: defaultSkuId } = product ?? {};
 	const { simulate } = useShippingSimulation();
 

@@ -2,7 +2,7 @@ import { twMerge } from 'tailwind-merge';
 import { sendAnalyticsEvent } from '@faststore/sdk';
 import { getCategoriesFromBreadcrumb, mapProductToAnalyticsItem } from '../../../sdk/analytics';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
-import { useProductDetailsContext } from './ProductDetailsContext';
+import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useMatching } from '../../../hooks/useMatching';
 import { getProductPricing } from '../../../sdk/vtex/product';
 import { Icon } from '../../ui/Icon';
@@ -40,7 +40,7 @@ export interface ProductDetailsInfoProps {
  * Blocos abaixo estão comentados até migrar islands/componentes dependentes.
  */
 export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps) => {
-	const { product, isUnavailable } = useProductDetailsContext();
+	const { product, isUnavailable } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);

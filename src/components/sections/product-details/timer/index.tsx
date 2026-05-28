@@ -2,10 +2,10 @@ import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
 import { useMatching } from '../../../../hooks/useMatching';
 import { useTimer } from '../../../../hooks/useTimer';
 import { Icon } from '../../../ui/Icon';
-import { useProductDetailsContext } from '../ProductDetailsContext';
+import { usePDPContext } from '../../../../hooks/usePDPContext';
 
 function PDPTimer() {
-	const { product } = useProductDetailsContext();
+	const { product } = usePDPContext();
 	const { timers = [] } = useGlobalConfig();
 	const filteredTimers = useMatching(timers, product).filter((timer) => timer.showInPDP);
 	const [timer] = filteredTimers;

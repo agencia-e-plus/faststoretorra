@@ -4,7 +4,7 @@ import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
 import { ProductDetailsGallery } from './ProductDetailsGallery';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
-import { useProductDetailsContext } from './ProductDetailsContext';
+import { usePDPContext } from '../../../hooks/usePDPContext';
 import { SectionSchema } from '../../ui/Section';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
@@ -25,7 +25,7 @@ const NotFound = () => (
 
 export const ProductDetails = (props: ProductDetailsProps) => {
 	const { sectionProps, pdpPriceBanners } = props;
-	const { product, isLoading } = useProductDetailsContext();
+	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
 	const wasNotFound = !isLoading && !product;

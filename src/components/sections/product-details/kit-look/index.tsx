@@ -5,7 +5,7 @@ import { formatPrice } from '../../../../sdk/format';
 import { SIZE_ORDER } from '../../../../constants';
 import { useCart } from '../../../../hooks/useCart';
 import { useUI } from '../../../../hooks/useUI';
-import { useProductDetailsContext } from '../ProductDetailsContext';
+import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
 import { Image } from '../../../ui/Image';
@@ -210,7 +210,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 }
 
 export const KitLook = ({}: KitLookProps) => {
-	const { product } = useProductDetailsContext();
+	const { product } = usePDPContext();
 	const { addItem } = useCart();
 	const { setCartVisible } = useUI();
 	const [selectedSkus, setSelectedSkus] = useState<Record<string, string | null>>({});
