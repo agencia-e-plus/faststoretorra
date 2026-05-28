@@ -8,7 +8,7 @@ import {
 } from '@faststore/sdk';
 import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useProducts } from './useProducts';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 
 // ClientProductGalleryQueryQuery
