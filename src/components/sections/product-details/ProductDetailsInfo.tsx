@@ -18,6 +18,7 @@ import { PDPAddToCartButton } from './add-to-cart';
 import { Description } from './description';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { ShippingSimulator } from './shipping-simulator';
+import { KitLook, isKitLookProduct } from './kit-look';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -46,7 +47,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 
 	if (!product) return null;
 
-	const { isVariantOf, gtin, additionalProperty, sku } = product;
+	const { isVariantOf, gtin, additionalProperty } = product;
 	const { name, productGroupID } = isVariantOf;
 	const { price, listPrice, bestInstallment } = getProductPricing(product);
 	const { billingDuration, billingIncrement } = bestInstallment;
@@ -56,7 +57,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 	const { value: appsFlyerLink } =
 		additionalProperty.find((property) => property.name.toLowerCase() === 'link appsflyer') ?? {};
 
-	const isKitLook = false; // verify 'isAccessoryOrSparePartFor'
+	const isKitLook = isKitLookProduct(product);
 
 	const handleLoad = () => {
 		sendAnalyticsEvent({
@@ -219,15 +220,7 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 			)}
 
 			{/* KitLookDetails */}
-			{/* TODO: KitLookDetails quando `additionalProperty` propertyID 2268 */}
-			{/* {isKitLook && (
-				<KitLookDetails
-					parts={isAccessoryOrSparePartFor}
-					name={isVariantOf?.name ?? name ?? ''}
-					gtin={gtin}
-					layoutVariant="details"
-				/>
-			)} */}
+			{isKitLook && <KitLook />}
 
 			{/* Other colors */}
 			{!isKitLook && <Similars product={product} />}
