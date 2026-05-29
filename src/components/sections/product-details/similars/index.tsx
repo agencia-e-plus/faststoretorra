@@ -12,7 +12,7 @@ export type SimilarsProps = {
 
 export const Similars = ({ product }: SimilarsProps) => {
 	const id = useId();
-	const { similars, isLoading } = useCrossSellingProducts('similars', product);
+	const { products: similars, isLoading } = useCrossSellingProducts('similars', product);
 
 	const { isVariantOf } = product;
 	const { colors } = getProductProperties(product, { colors: 'Cor' });

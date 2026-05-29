@@ -1,13 +1,12 @@
 import NextImage from 'next/image';
 import type { ImageProps } from 'next/image';
+import { forwardRef } from 'react';
 
 export type Props = ImageProps;
 
-export const Image = ({ src, alt = 'Imagem - Lojas Torra', width, height, ...props }: Props) => {
-	if (!src) return null;
-
-	return <NextImage src={src} alt={alt} width={width} height={height} {...props} />;
-};
+export const Image = forwardRef<HTMLImageElement, Props>(({ alt = 'Imagem - Lojas Torra', ...props }, ref) => {
+	return <NextImage ref={ref} {...props} alt={alt} />;
+});
 
 export const ImageSchema: SchemaObject<Props> = {
 	type: 'object',

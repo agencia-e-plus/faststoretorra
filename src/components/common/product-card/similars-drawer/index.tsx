@@ -8,7 +8,7 @@ import { Icon } from '../../../ui/Icon';
 import { ProductCard } from '..';
 
 export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; setOpen: (open: boolean) => void }) => {
-	const { similars } = useCrossSellingProducts('similars', product);
+	const { products: similars } = useCrossSellingProducts('similars', product);
 
 	const currentProduct = product;
 
@@ -72,7 +72,7 @@ export const SimilarsDrawerContent = ({ product, setOpen }: { product: Product; 
 };
 
 export const SimilarsDrawerTrigger = ({ product, renderSimilars }: { product: Product; renderSimilars: boolean }) => {
-	const { similars } = useCrossSellingProducts('similars', product);
+	const { products: similars } = useCrossSellingProducts('similars', product);
 	const [open, setOpen] = useState(false);
 
 	const active = renderSimilars && similars.length > 1;

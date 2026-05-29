@@ -10,6 +10,381 @@
 					"title": "Frete grátis",
 					"description": "Valor mínimo para ativar o frete grátis"
 				},
+				"timers": {
+					"type": "array",
+					"title": "Cronômetros",
+					"items": {
+						"type": "object",
+						"title": "Cronômetro",
+						"required": ["end"],
+						"properties": {
+							"start": {
+								"type": "string",
+								"title": "Data inicial",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"end": {
+								"type": "string",
+								"title": "Data final",
+								"widget": {
+									"ui:widget": "date-time"
+								}
+							},
+							"layout": {
+								"type": "object",
+								"title": "Layout do cronômetro",
+								"properties": {
+									"bgColor": {
+										"type": "string",
+										"title": "Cor de fundo"
+									},
+									"textColor": {
+										"type": "string",
+										"title": "Cor do texto"
+									}
+								}
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"seals": {
+					"type": "array",
+					"title": "Selos",
+					"items": {
+						"type": "object",
+						"title": "Selo",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Texto do selo"
+							},
+							"image": {
+								"type": "string",
+								"title": "Imagem (URL)",
+								"widget": {
+									"ui:widget": "media-gallery"
+								}
+							},
+							"size": {
+								"type": "string",
+								"title": "Tamanho (ex.: 32x32)"
+							},
+							"bgColor": {
+								"type": "string",
+								"title": "Cor de fundo"
+							},
+							"bgTransparent": {
+								"type": "boolean",
+								"title": "Fundo transparente"
+							},
+							"color": {
+								"type": "string",
+								"title": "Cor do texto"
+							},
+							"position": {
+								"type": "string",
+								"title": "Posição",
+								"enum": ["top-left", "bottom-left", "bottom-right"],
+								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
+							},
+							"showInShelf": {
+								"type": "boolean",
+								"title": "Mostrar na prateleira"
+							},
+							"showInPDP": {
+								"type": "boolean",
+								"title": "Mostrar na PDP"
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"paymentMethodsConfigs": {
+					"type": "array",
+					"title": "Configurações de métodos de pagamento",
+					"items": {
+						"type": "object",
+						"title": "Configuração de método de pagamento",
+						"required": ["id", "image"],
+						"properties": {
+							"id": {
+								"type": "string",
+								"title": "ID",
+								"description": "ID do método de pagamento",
+								"enum": ["Cartão Torra", "Pix", "Boleto", "Ame", "Pic Pay", "Cartão de Crédito"]
+							},
+							"image": {
+								"type": "object",
+								"title": "Imagem",
+								"required": ["src", "alt"],
+								"properties": {
+									"src": {
+										"type": "string",
+										"title": "Imagem",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									},
+									"alt": {
+										"type": "string",
+										"title": "Texto alternativo",
+										"description": "Texto alternativo da imagem"
+									},
+									"width": {
+										"type": "number",
+										"title": "Largura (opcional)",
+										"description": "Largura da imagem"
+									},
+									"height": {
+										"type": "number",
+										"title": "Altura (opcional)",
+										"description": "Altura da imagem"
+									}
+								}
+							},
+							"label": {
+								"type": "string",
+								"title": "Label",
+								"description": "Nome a ser exibido no método de pagamento"
+							},
+							"active": {
+								"type": "boolean",
+								"title": "Ativo",
+								"default": true
+							},
+							"installmentText": {
+								"type": "string",
+								"title": "Texto de parcelamento",
+								"description": "{{billingDuration}} -> Quantidade de parcelas, {{billingIncrement}} -> Valor da parcela",
+								"default": "**{{billingDuration}}x** de **{{billingIncrement}}** sem juros"
+							},
+							"max": {
+								"type": "number",
+								"title": "Máximo de parcelas",
+								"default": 10
+							}
+						}
+					}
+				},
 				"logo": {
 					"type": "object",
 					"title": "Logo",
@@ -52,6 +427,11 @@
 							}
 						}
 					}
+				},
+				"pixDiscount": {
+					"type": "number",
+					"title": "Desconto no Pix",
+					"description": "Deixe vazio para desativar o desconto no Pix"
 				}
 			}
 		}
@@ -320,6 +700,8 @@
 									"DebitCard",
 									"Deco",
 									"Delivery",
+									"DescChevronDown",
+									"DescChevronUp",
 									"Diners",
 									"Discord",
 									"Discount",
@@ -3327,69 +3709,27 @@
 						"marginBottom": "0px"
 					}
 				},
-				"texts": {
-					"skusText": [
-						{
-							"text": "<p>Escolha seu tamanho:</p>",
-							"skuName": "Tamanho"
-						}
-					],
-					"shippingTexts": {
-						"label": "Calcule o frete",
-						"button": "Simular",
-						"dontKnowCEP": "Não sei meu CEP",
-						"placeholder": "Digite seu CEP"
-					},
-					"imageHoverText": "Passe o mouse sobre a imagem para dar zoom",
-					"installmentText": "<p>Parcele em até <strong>{{duration}}x</strong> de <strong>{{price}}</strong></p>",
-					"outOfStockTexts": {
-						"title": "Produto Indisponível",
-						"backText": "Voltar",
-						"nameLabel": "Informe seu nome",
-						"acceptText": "Permito o recebimento por e-mail de promoções e novidades das Lojas Torra",
-						"emailLabel": "Informe seu e-mail",
-						"submitText": "Avise-me quando chegar",
-						"description": "Preencha seus dados e te avisaremos quando estiver disponível",
-						"successText": "<p><strong>E-mail enviado com sucesso!</strong></p><p style=\"text-align: center;\">Avisaremos quando estiver disponível</p>",
-						"emptyNameError": "O nome não pode estar vazio",
-						"emptyEmailError": "O e-mail não pode estar vazio",
-						"namePlaceholder": "Ex: Seu nome",
-						"emailPlaceholder": "Ex: seuemail@seuemail.com.br",
-						"invalidEmailError": "Digite seu e-mail corretamente"
-					},
-					"pixDiscountText": "<p>ou <strong>3% de desconto no Pix</strong></p>",
-					"productCodeText": "<p><strong>Código:</strong> {{code}}</p>",
-					"similarSizesText": "Outras opções de tamanhos:",
-					"similarColorsText": "Outras opções de cores:",
-					"priceWithDiscountText": "<p>Por: {{price}}</p>",
-					"priceWithoutDiscountText": "<p>De: {{price}}</p>",
-					"priceIfDontHaveDiscountText": "<div><div><div><div>{{price}}</div></div></div></div>",
-					"miniBannerPDP": {
-						"title": "Sua 1ª Compra mais barata no APP. Clique e descubra",
-						"imageSrc": "https://assets.decocache.com/lojastorra-2/9b307d4b-b860-40d2-9f0e-4988ecbbed09/489729601_9491892170918313_1602824488491861642_n.jpg",
-						"urlText": "https://app.lojastorra.com.br/Jsk9/hfuql1dp",
-						"startAt": "2025-07-07T12:00:00.000Z",
-						"expiresAt": "2025-07-07T16:00:00.000Z"
-					}
-				},
-				"paymentMethods": {
-					"buttonText": "Formas de Pagamento",
-					"modalTitle": "Formas de pagamento"
-				},
-				"paymentMethodsButtonText": "Formas de pagamento",
 				"imagesFiveToEightRender": false,
 				"imagesOneToFour": false,
-				"similarsVariantions": true,
-				"shippingVariant": "open",
-				"appPrice": {
-					"bgTransparent": false,
-					"bgColor": "#ff5101",
-					"textOne": "MELHOR PREÇO NO APP",
-					"link": "https://app.lojastorra.com.br/Jsk9/hfuql1dp",
-					"textThree": "Exclusivo no APP Torra",
-					"color": "#ffffff"
-				},
-				"descriptionVariant": "alt"
+				"pdpPriceBanners": [
+					{
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "date",
+									"start": "2025-03-31T15:00:00.000Z",
+									"end": "2025-04-03T15:00:00.000Z"
+								}
+							]
+						},
+						"title": "Sua 1ª Compra mais barata no APP. Clique e descubra",
+						"url": "https://app.lojastorra.com.br/Jsk9/hfuql1dp",
+						"image": {
+							"src": "https://assets.decocache.com/lojastorra-2/9b307d4b-b860-40d2-9f0e-4988ecbbed09/489729601_9491892170918313_1602824488491861642_n.jpg",
+							"alt": "Sua 1ª Compra mais barata no APP. Clique e descubra"
+						}
+					}
+				]
 			},
 			"properties": {
 				"sectionProps": {
@@ -3432,617 +3772,6 @@
 						}
 					}
 				},
-				"seals": {
-					"type": "array",
-					"title": "Selos",
-					"items": {
-						"type": "object",
-						"title": "Selo",
-						"properties": {
-							"label": {
-								"type": "string",
-								"title": "Texto do selo"
-							},
-							"image": {
-								"type": "string",
-								"title": "Imagem (URL)",
-								"widget": {
-									"ui:widget": "media-gallery"
-								}
-							},
-							"size": {
-								"type": "string",
-								"title": "Tamanho (ex.: 32x32)"
-							},
-							"bgColor": {
-								"type": "string",
-								"title": "Cor de fundo"
-							},
-							"bgTransparent": {
-								"type": "boolean",
-								"title": "Fundo transparente"
-							},
-							"color": {
-								"type": "string",
-								"title": "Cor do texto"
-							},
-							"position": {
-								"type": "string",
-								"title": "Posição",
-								"enum": ["top-left", "bottom-left", "bottom-right"],
-								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
-				},
-				"timers": {
-					"type": "array",
-					"title": "Cronômetros",
-					"items": {
-						"type": "object",
-						"title": "Cronômetro",
-						"required": ["end"],
-						"properties": {
-							"start": {
-								"type": "string",
-								"title": "Data inicial",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"end": {
-								"type": "string",
-								"title": "Data final",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"layout": {
-								"type": "object",
-								"title": "Layout do cronômetro",
-								"properties": {
-									"bgColor": {
-										"type": "string",
-										"title": "Cor de fundo"
-									},
-									"textColor": {
-										"type": "string",
-										"title": "Cor do texto"
-									}
-								}
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
-				},
-				"texts": {
-					"type": "object",
-					"title": "Textos da PDP",
-					"required": ["skusText", "shippingTexts", "outOfStockTexts", "imageHoverText"],
-					"properties": {
-						"installmentText": {
-							"type": "string",
-							"title": "Parcelamento",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"priceWithoutDiscountText": {
-							"type": "string",
-							"title": "Preço sem desconto (De:)",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"priceWithDiscountText": {
-							"type": "string",
-							"title": "Preço com desconto (Por:)",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"priceIfDontHaveDiscountText": {
-							"type": "string",
-							"title": "Preço sem promoção",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"productCodeText": {
-							"type": "string",
-							"title": "Código do produto",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"pixDiscountText": {
-							"type": "string",
-							"title": "Texto Pix",
-							"widget": {
-								"ui:widget": "draftjs-rich-text"
-							}
-						},
-						"miniBannerPDP": {
-							"type": "object",
-							"title": "Mini banner PDP",
-							"properties": {
-								"startAt": {
-									"type": "string",
-									"title": "Início",
-									"widget": {
-										"ui:widget": "date-time"
-									}
-								},
-								"expiresAt": {
-									"type": "string",
-									"title": "Fim",
-									"widget": {
-										"ui:widget": "date-time"
-									}
-								},
-								"title": {
-									"type": "string",
-									"title": "Título"
-								},
-								"urlText": {
-									"type": "string",
-									"title": "URL do link"
-								},
-								"imageSrc": {
-									"type": "string",
-									"title": "Imagem",
-									"widget": {
-										"ui:widget": "media-gallery"
-									}
-								}
-							}
-						},
-						"skusText": {
-							"type": "array",
-							"title": "Textos dos SKUs",
-							"items": {
-								"type": "object",
-								"title": "Texto dos SKUs",
-								"required": ["text", "skuName"],
-								"properties": {
-									"text": {
-										"type": "string",
-										"title": "Texto",
-										"widget": {
-											"ui:widget": "draftjs-rich-text"
-										}
-									},
-									"skuName": {
-										"type": "string",
-										"title": "Nome do SKU (ex.: Tamanho)"
-									}
-								}
-							}
-						},
-						"imageHoverText": {
-							"type": "string",
-							"title": "Texto zoom na imagem"
-						},
-						"similarSizesText": {
-							"type": "string",
-							"title": "Tamanhos similares"
-						},
-						"similarColorsText": {
-							"type": "string",
-							"title": "Cores similares"
-						},
-						"shippingTexts": {
-							"type": "object",
-							"title": "Textos do frete",
-							"properties": {
-								"label": {
-									"type": "string",
-									"title": "Label do CEP"
-								},
-								"placeholder": {
-									"type": "string",
-									"title": "Placeholder do CEP"
-								},
-								"button": {
-									"type": "string",
-									"title": "Botão simular"
-								},
-								"dontKnowCEP": {
-									"type": "string",
-									"title": "Não sei meu CEP"
-								}
-							}
-						},
-						"outOfStockTexts": {
-							"type": "object",
-							"title": "Textos — produto indisponível",
-							"properties": {
-								"title": {
-									"type": "string",
-									"title": "Título"
-								},
-								"description": {
-									"type": "string",
-									"title": "Descrição"
-								},
-								"emailLabel": {
-									"type": "string",
-									"title": "Label e-mail"
-								},
-								"emailPlaceholder": {
-									"type": "string",
-									"title": "Placeholder e-mail"
-								},
-								"nameLabel": {
-									"type": "string",
-									"title": "Label nome"
-								},
-								"namePlaceholder": {
-									"type": "string",
-									"title": "Placeholder nome"
-								},
-								"acceptText": {
-									"type": "string",
-									"title": "Texto aceite e-mail"
-								},
-								"submitText": {
-									"type": "string",
-									"title": "Botão enviar"
-								},
-								"emptyNameError": {
-									"type": "string",
-									"title": "Erro nome vazio"
-								},
-								"emptyEmailError": {
-									"type": "string",
-									"title": "Erro e-mail vazio"
-								},
-								"invalidEmailError": {
-									"type": "string",
-									"title": "Erro e-mail inválido"
-								},
-								"backText": {
-									"type": "string",
-									"title": "Voltar"
-								},
-								"successText": {
-									"type": "string",
-									"title": "Sucesso",
-									"widget": {
-										"ui:widget": "draftjs-rich-text"
-									}
-								}
-							}
-						}
-					}
-				},
-				"paymentMethods": {
-					"type": "object",
-					"title": "Formas de pagamento",
-					"properties": {
-						"visuals": {
-							"type": "array",
-							"title": "Visuais",
-							"items": {
-								"type": "object",
-								"title": "Meio de pagamento",
-								"properties": {
-									"title": {
-										"type": "string",
-										"title": "Nome"
-									},
-									"image": {
-										"type": "object",
-										"title": "Imagem",
-										"properties": {
-											"src": {
-												"type": "string",
-												"title": "Imagem",
-												"widget": {
-													"ui:widget": "media-gallery"
-												}
-											},
-											"width": {
-												"type": "number",
-												"title": "Largura"
-											},
-											"height": {
-												"type": "number",
-												"title": "Altura"
-											}
-										}
-									},
-									"priceFormat": {
-										"type": "string",
-										"title": "Formato do preço",
-										"widget": {
-											"ui:widget": "draftjs-rich-text"
-										}
-									}
-								}
-							}
-						},
-						"modalTitle": {
-							"type": "string",
-							"title": "Título da modal"
-						},
-						"buttonText": {
-							"type": "string",
-							"title": "Texto do botão"
-						},
-						"modalTexts": {
-							"type": "array",
-							"title": "Itens da modal",
-							"items": {
-								"type": "object",
-								"title": "Meio de pagamento",
-								"properties": {
-									"title": {
-										"type": "string",
-										"title": "Nome"
-									},
-									"image": {
-										"type": "object",
-										"title": "Imagem",
-										"properties": {
-											"src": {
-												"type": "string",
-												"title": "Imagem",
-												"widget": {
-													"ui:widget": "media-gallery"
-												}
-											},
-											"width": {
-												"type": "number",
-												"title": "Largura"
-											},
-											"height": {
-												"type": "number",
-												"title": "Altura"
-											}
-										}
-									},
-									"priceFormat": {
-										"type": "string",
-										"title": "Formato do preço",
-										"widget": {
-											"ui:widget": "draftjs-rich-text"
-										}
-									}
-								}
-							}
-						}
-					}
-				},
-				"paymentMethodsButtonText": {
-					"type": "string",
-					"title": "Texto do botão de pagamentos"
-				},
 				"imagesOneToFour": {
 					"type": "boolean",
 					"title": "Renderizar imagens 1 a 4"
@@ -4050,74 +3779,55 @@
 				"imagesFiveToEightRender": {
 					"type": "boolean",
 					"title": "Renderizar imagens 5 a 8"
-				},
-				"renderOnlyShipping": {
-					"type": "boolean",
-					"title": "Somente transportadoras (sem retirada em loja)"
-				},
-				"similarsVariantions": {
-					"type": "boolean",
-					"title": "Variação de layout de similares"
-				},
-				"shippingVariant": {
-					"type": "string",
-					"title": "Variante do frete",
-					"enum": ["open", "closed"],
-					"enumNames": ["Aberto", "Fechado"]
-				},
-				"appPrice": {
+				}
+			}
+		}
+	},
+	{
+		"name": "BuyTogether",
+		"schema": {
+			"title": "Buy Together - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
 					"type": "object",
-					"title": "App Preço",
+					"title": "Propriedades da seção",
 					"properties": {
-						"textOne": {
-							"type": "string",
-							"title": "Primeiro texto"
-						},
-						"textTwo": {
-							"type": "string",
-							"title": "Segundo texto"
-						},
-						"textThree": {
-							"type": "string",
-							"title": "Terceiro texto"
-						},
-						"bgColor": {
-							"type": "string",
-							"title": "Cor de fundo"
-						},
-						"bgTransparent": {
-							"type": "boolean",
-							"title": "Fundo transparente"
-						},
-						"color": {
-							"type": "string",
-							"title": "Cor do texto"
-						},
-						"startAt": {
-							"type": "string",
-							"title": "Início",
-							"widget": {
-								"ui:widget": "date-time"
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
 							}
 						},
-						"expiresAt": {
-							"type": "string",
-							"title": "Fim",
-							"widget": {
-								"ui:widget": "date-time"
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
 							}
-						},
-						"link": {
-							"type": "string",
-							"title": "Link"
 						}
 					}
-				},
-				"descriptionVariant": {
-					"type": "string",
-					"title": "Layout da descrição",
-					"enum": ["default", "alt"],
-					"enumNames": ["Accordion (padrão)", "Texto truncado"]
 				}
 			}
 		}
@@ -4343,6 +4053,8 @@
 									"DebitCard",
 									"Deco",
 									"Delivery",
+									"DescChevronDown",
+									"DescChevronUp",
 									"Diners",
 									"Discord",
 									"Discount",
@@ -4555,6 +4267,8 @@
 									"DebitCard",
 									"Deco",
 									"Delivery",
+									"DescChevronDown",
+									"DescChevronUp",
 									"Diners",
 									"Discord",
 									"Discount",

@@ -6,8 +6,6 @@ export const PRODUCT_DETAILS_MOCK: ProductDetailsProps = {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },
 	},
-	imagesFiveToEightRender: false,
-	imagesOneToFour: false,
 	pdpPriceBanners: [
 		{
 			matcherConfig: {

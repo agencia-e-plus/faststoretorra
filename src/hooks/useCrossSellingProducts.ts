@@ -4,15 +4,17 @@ import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
 import { useProducts } from './useProducts';
 import { GET_CROSS_SELLING_IDS_QUERY } from '../queries/vtex/cross-selling';
 
-export const useCrossSellingIds = (crossSellingType: CrossSellingType, product: Product) => {
-	const { isVariantOf } = product;
-	const { productGroupID } = isVariantOf ?? {};
+export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?: Product) => {
+	const productGroupID = product?.isVariantOf?.productGroupID;
 
 	const { data, isLoading } = useQuery<GetCrossSellingIdsQuery, GetCrossSellingIdsQueryVariables>(
 		GET_CROSS_SELLING_IDS_QUERY,
 		{
 			crossSellingType,
-			productId: productGroupID,
+			productId: productGroupID ?? '',
+		},
+		{
+			doNotRun: !productGroupID,
 		},
 	);
 
@@ -21,7 +23,7 @@ export const useCrossSellingIds = (crossSellingType: CrossSellingType, product: 
 	return { ids: isLoading ? [] : getCrossSellingIds };
 };
 
-export const useCrossSellingProducts = (crossSellingType: CrossSellingType, product: Product) => {
+export const useCrossSellingProducts = (crossSellingType: CrossSellingType, product?: Product) => {
 	const { ids } = useCrossSellingIds(crossSellingType, product);
 
 	const { products, isLoading } = useProducts({
@@ -30,5 +32,5 @@ export const useCrossSellingProducts = (crossSellingType: CrossSellingType, prod
 		first: 50,
 	});
 
-	return { similars: products, isLoading };
+	return { products, isLoading };
 };

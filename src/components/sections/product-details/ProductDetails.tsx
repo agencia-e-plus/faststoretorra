@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
-import { ProductDetailsGallery } from './ProductDetailsGallery';
+import { ProductDetailsGallery } from './gallery';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
 import { usePDPContext } from '../../../hooks/usePDPContext';
 import { SectionSchema } from '../../ui/Section';
@@ -44,11 +44,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 
 							<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">
 								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
-									<ProductDetailsGallery
-										product={product}
-										imagesOneToFour={props.imagesOneToFour}
-										imagesFiveToEightRender={props.imagesFiveToEightRender}
-									/>
+									<ProductDetailsGallery product={product} />
 								</div>
 
 								<div className="row-start-1 flex flex-col sm:col-span-1 sm:col-start-3">
@@ -69,7 +65,5 @@ export const ProductDetailsSchema: SchemaObject<ProductDetailsProps> = {
 	default: PRODUCT_DETAILS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
-		imagesOneToFour: { type: 'boolean', title: 'Renderizar imagens 1 a 4' },
-		imagesFiveToEightRender: { type: 'boolean', title: 'Renderizar imagens 5 a 8' },
 	},
 };

@@ -1,0 +1,33 @@
+{
+	"__resolveType": "site/sections/Product/BuyTogether.tsx",
+	"page": {
+		"__resolveType": "vtex/loaders/intelligentSearch/productDetailsPage.ts",
+		"slug": {
+			"param": "slug",
+			"__resolveType": "website/functions/requestToParam.ts"
+		}
+	},
+	"firstCrossSelling": {
+		"__resolveType": "vtex/loaders/legacy/relatedProductsLoader.ts",
+		"slug": {
+			"param": "slug",
+			"__resolveType": "website/functions/requestToParam.ts"
+		},
+		"crossSelling": "showtogether",
+		"hideUnavailableItems": false
+	},
+	"secondCrossSelling": {
+		"__resolveType": "vtex/loaders/legacy/relatedProductsLoader.ts",
+		"slug": {
+			"param": "slug",
+			"__resolveType": "website/functions/requestToParam.ts"
+		},
+		"crossSelling": "suggestions",
+		"hideUnavailableItems": false
+	},
+	"texts": {
+		"priceWithDiscountText": "<p><span id=\"root_sections_2_texts_priceWithDiscountText-helper\" class=\"text-base-500 undefined text-caption-regular font-caption-regular inline-flex items-center justify-start gap-1  \">Por: {{price}}</span></p>",
+		"priceWithoutDiscountText": "<p><span id=\"root_sections_2_texts_priceWithoutDiscountText-helper\" class=\"text-base-500 undefined text-caption-regular font-caption-regular inline-flex items-center justify-start gap-1  \">De: {{price}}</span></p>",
+		"priceIfDontHaveDiscountText": "<p><span id=\"root_sections_2_texts_priceIfDontHaveDiscountText-helper\" class=\"text-base-500 undefined text-caption-regular font-caption-regular inline-flex items-center justify-start gap-1  \">{{price}}</span></p>"
+	}
+}

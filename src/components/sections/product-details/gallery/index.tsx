@@ -1,9 +1,11 @@
 import { useId } from 'react';
-import { getProductPricing, type Product } from '../../../sdk/vtex/product';
-import { Icon } from '../../ui/Icon';
-import { Image } from '../../ui/Image';
-import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
-import { SliderJS } from '../../ui/slider/SliderJS';
+import { getProductPricing, type Product } from '../../../../sdk/vtex/product';
+import { Icon } from '../../../ui/Icon';
+import { Image } from '../../../ui/Image';
+import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
+import { SliderJS } from '../../../ui/slider/SliderJS';
+import { ZoomableImage } from '../../../ui/ZoomableImage';
+import { useDevice } from '../../../../hooks/useDevice';
 
 const WIDTH = 480;
 const HEIGHT = 600;
@@ -11,34 +13,17 @@ const ASPECT_RATIO = `${WIDTH} / ${HEIGHT}`;
 
 export interface ProductDetailsGalleryProps {
 	product: Product;
-	imagesOneToFour: boolean;
-	imagesFiveToEightRender: boolean;
 }
 
-const resolveGalleryImages = (product: Product, imagesOneToFour: boolean, imagesFiveToEightRender: boolean) => {
-	let images = product.image ?? [];
-
-	const formatImages =
-		images.length > 4 && imagesFiveToEightRender
-			? images.slice(4, 8)
-			: images.length > 4 && imagesOneToFour
-				? images.slice(0, 4)
-				: images.slice(0, images.length);
-
-	return formatImages.length > 0 ? formatImages : images;
-};
-
-export const ProductDetailsGallery = ({
-	product,
-	imagesOneToFour,
-	imagesFiveToEightRender,
-}: ProductDetailsGalleryProps) => {
-	const galleryRootId = useId().replace(/:/g, '');
-	const images = resolveGalleryImages(product, imagesOneToFour, imagesFiveToEightRender);
+export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) => {
+	const galleryRootId = useId();
+	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
 	const hasDiscount = discountPercent > 0;
 
 	if (images.length === 0) return null;
+
+	const { isMobile } = useDevice();
 
 	return (
 		<div id={galleryRootId}>
@@ -88,27 +73,11 @@ export const ProductDetailsGallery = ({
 								key={img.url ?? index}
 								index={index}
 								className="carousel-item w-screen sm:w-[480px]"
+								style={{ aspectRatio: ASPECT_RATIO }}
 							>
-								{/*
-									TODO (Deco): `ZoomableImage` — hover no desktop, click no mobile.
-									Enquanto isso, imagem estática com mesmas dimensões/aspect-ratio.
-								*/}
-								<Image
-									className="hidden max-w-full lg:block"
-									sizes="(max-width: 640px) 100vw, 38vw"
-									style={{ aspectRatio: ASPECT_RATIO }}
-									src={img.url ?? ''}
-									alt={img.alternateName ?? product.name}
-									width={WIDTH}
-									height={HEIGHT}
-									priority={index === 0}
-									loading={index === 0 ? 'eager' : 'lazy'}
-								/>
-								<Image
-									className="block max-w-[100vw] md:min-w-[50vw] lg:hidden 2xl:min-w-[38vw]"
-									sizes="(max-width: 640px) 100vw, 38vw"
-									style={{ aspectRatio: ASPECT_RATIO }}
-									src={img.url ?? ''}
+								<ZoomableImage
+									className="w-full"
+									src={img.url}
 									alt={img.alternateName ?? product.name}
 									width={WIDTH}
 									height={HEIGHT}

@@ -9,6 +9,7 @@ import { Header } from './sections/header';
 import { ProductShelf } from './sections/product-shelf';
 import { SearchResult } from './sections/search-result';
 import { ProductDetails } from './sections/product-details';
+import { BuyTogether } from './sections/buy-together';
 
 // Exports all sections
 
@@ -23,5 +24,6 @@ export default {
 	ProductShelf,
 	SearchResult,
 	ProductDetails,
+	BuyTogether,
 	Footer,
 };

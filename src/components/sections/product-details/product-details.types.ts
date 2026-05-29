@@ -10,13 +10,4 @@ export interface ProductDetailsPaymentMethodVisual {
 export interface ProductDetailsProps {
 	sectionProps: SectionProps;
 	pdpPriceBanners: PDPPriceBannerProps[];
-	//
-	imagesOneToFour: boolean;
-	imagesFiveToEightRender: boolean;
-	//
-	// paymentMethodsButtonText: string;
-	// renderOnlyShipping?: boolean;
-	// similarsVariantions?: boolean;
-	// shippingVariant?: 'open' | 'closed';
-	// descriptionVariant?: 'default' | 'alt';
 }

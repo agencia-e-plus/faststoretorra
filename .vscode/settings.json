@@ -16,7 +16,9 @@
 		"vtexcommercestable",
 		"whoboughtalsobought",
 		"whosawalsobought",
-		"whosawalsosaw"
+		"whosawalsosaw",
+		"zoomable",
+		"Zoomable"
 	],
 	"typescript.tsdk": "node_modules/typescript/lib"
 }
