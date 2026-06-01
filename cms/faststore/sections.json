@@ -3709,8 +3709,6 @@
 						"marginBottom": "0px"
 					}
 				},
-				"imagesFiveToEightRender": false,
-				"imagesOneToFour": false,
 				"pdpPriceBanners": [
 					{
 						"matcherConfig": {
@@ -3771,14 +3769,6 @@
 							}
 						}
 					}
-				},
-				"imagesOneToFour": {
-					"type": "boolean",
-					"title": "Renderizar imagens 1 a 4"
-				},
-				"imagesFiveToEightRender": {
-					"type": "boolean",
-					"title": "Renderizar imagens 5 a 8"
 				}
 			}
 		}
@@ -4424,6 +4414,176 @@
 				"copyrightNotice": {
 					"type": "string",
 					"title": "Aviso de copyright (texto simples; vazio = padrão Magazine Torra / CNPJ)"
+				}
+			}
+		}
+	},
+	{
+		"name": "CodePlayer",
+		"schema": {
+			"title": "Code Player - Lojas Torra",
+			"type": "object",
+			"default": {
+				"items": [
+					{
+						"name": "exemplo-css-home",
+						"type": "css",
+						"active": true,
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "url",
+									"urlRegex": "^/$"
+								}
+							]
+						},
+						"content": "/* Exemplo: estilo condicional na home */"
+					}
+				]
+			},
+			"description": "Injeta CSS e JavaScript condicionais por matchers (URL, data, produto, etc.). Snippets inativos ou sem match não são aplicados.",
+			"properties": {
+				"items": {
+					"type": "array",
+					"title": "Snippets",
+					"items": {
+						"type": "object",
+						"title": "Snippet de código",
+						"properties": {
+							"name": {
+								"type": "string",
+								"title": "Nome (identificação)",
+								"description": "Rótulo interno; também usado no id do elemento injetado no DOM."
+							},
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							},
+							"type": {
+								"type": "string",
+								"title": "Tipo",
+								"enum": ["css", "js"],
+								"default": "js"
+							},
+							"content": {
+								"type": "string",
+								"title": "Conteúdo",
+								"description": "CSS ou JavaScript puro. TypeScript, SASS e SCSS não são compilados no navegador — cole aqui o resultado já compilado (JS ou CSS)."
+							},
+							"active": {
+								"type": "boolean",
+								"title": "Ativo",
+								"default": true
+							},
+							"delay": {
+								"type": "number",
+								"title": "Atraso de execução (ms)",
+								"description": "Apenas para JavaScript. Tempo até o script ser injetado após o match.",
+								"default": 0
+							}
+						}
+					}
 				}
 			}
 		}

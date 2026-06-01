@@ -17,6 +17,7 @@ import { ProductShelfSchema } from '../../src/components/sections/product-shelf'
 import { SearchResultSchema } from '../../src/components/sections/search-result';
 import { ProductDetailsSchema } from '../../src/components/sections/product-details';
 import { BuyTogetherSchema } from '../../src/components/sections/buy-together';
+import { CodePlayerSchema } from '../../src/components/sections/code-player';
 
 type Section = {
 	name: string;
@@ -71,6 +72,10 @@ const sections: Section[] = [
 	{
 		name: 'Footer',
 		schema: FooterSchema,
+	},
+	{
+		name: 'CodePlayer',
+		schema: CodePlayerSchema,
 	},
 ];
 

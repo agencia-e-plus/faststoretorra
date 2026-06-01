@@ -1,0 +1,54 @@
+import { MatcherConfigSchema } from '../../../sdk/matcher';
+import { CODE_PLAYER_MOCK } from './code-player.mock';
+import type { CodePlayerItem, CodePlayerProps } from './code-player.types';
+
+const CodePlayerItemSchema: SchemaObject<CodePlayerItem> = {
+	type: 'object',
+	title: 'Snippet de código',
+	properties: {
+		name: {
+			type: 'string',
+			title: 'Nome (identificação)',
+			description: 'Rótulo interno; também usado no id do elemento injetado no DOM.',
+		},
+		matcherConfig: MatcherConfigSchema,
+		type: {
+			type: 'string',
+			title: 'Tipo',
+			enum: ['css', 'js'],
+			default: 'js',
+		},
+		content: {
+			type: 'string',
+			title: 'Conteúdo',
+			description:
+				'CSS ou JavaScript puro. TypeScript, SASS e SCSS não são compilados no navegador — cole aqui o resultado já compilado (JS ou CSS).',
+		},
+		active: {
+			type: 'boolean',
+			title: 'Ativo',
+			default: true,
+		},
+		delay: {
+			type: 'number',
+			title: 'Atraso de execução (ms)',
+			description: 'Apenas para JavaScript. Tempo até o script ser injetado após o match.',
+			default: 0,
+		},
+	},
+};
+
+export const CodePlayerSchema: SchemaObject<CodePlayerProps> = {
+	type: 'object',
+	title: 'Code Player - Lojas Torra',
+	default: CODE_PLAYER_MOCK,
+	description:
+		'Injeta CSS e JavaScript condicionais por matchers (URL, data, produto, etc.). Snippets inativos ou sem match não são aplicados.',
+	properties: {
+		items: {
+			type: 'array',
+			title: 'Snippets',
+			items: CodePlayerItemSchema,
+		},
+	},
+};
