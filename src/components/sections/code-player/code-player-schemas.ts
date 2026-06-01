@@ -23,11 +23,17 @@ const CodePlayerItemSchema: SchemaObject<CodePlayerItem> = {
 			enum: ['css', 'js'],
 			default: 'js',
 		},
+		src: {
+			type: 'string',
+			title: 'URL (src)',
+			description:
+				'Link do arquivo .css ou .js (caminho relativo, absoluto ou protocol-relative). Quando preenchido, substitui o conteúdo inline.',
+		},
 		content: {
 			type: 'string',
 			title: 'Conteúdo',
 			description:
-				'CSS ou JavaScript puro. TypeScript, SASS e SCSS não são compilados no navegador — cole aqui o resultado já compilado (JS ou CSS).',
+				'CSS ou JavaScript inline. Usado apenas se URL estiver vazia. TypeScript e SASS/SCSS devem ser colados já compilados.',
 		},
 		active: {
 			type: 'boolean',

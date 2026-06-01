@@ -1,6 +1,14 @@
 import { useSearchResultContext } from '../SearchResultContext';
 import { Button } from '../../../ui/Button';
 
+declare global {
+	interface Window {
+		konfidencyLoader: {
+			loadShowcase: () => void;
+		};
+	}
+}
+
 export const InfiniteScrollNextButton = () => {
 	const { isLoading, currentPage, loadNextProducts } = useSearchResultContext();
 	const anchorLinkSEO = '/feminino?page=2';
@@ -15,6 +23,10 @@ export const InfiniteScrollNextButton = () => {
 				try {
 					// await fetchNextPage();
 					loadNextProducts();
+
+					if ('konfidencyLoader' in window) {
+						// window.konfidencyLoader.loadShowcase();
+					}
 				} finally {
 					target.removeAttribute('data-loading');
 				}

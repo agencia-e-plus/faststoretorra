@@ -4430,14 +4430,21 @@
 						"htmlId": "smart-banner",
 						"type": "js",
 						"active": true,
-						"content": "/custom-scripts/smart-banner.js"
+						"content": "!function(e,n,t,s,a,c,r,o,p){e.AppsFlyerSdkObject=\"AF\",e.AF=e.AF||function(){(e.AF.q=e.AF.q||[]).push([Date.now()].concat(Array.prototype.slice.call(arguments)))},e.AF.id=e.AF.id||r,e.AF.plugins={},o=n.createElement(t),p=n.getElementsByTagName(t)[0],o.async=1,o.src=\"https://websdk.appsflyer.com?\"+(c.length>0?\"st=\"+c.split(\",\").sort().join(\",\")+\"&\":\"\")+(r.length>0?\"af_id=\"+r:\"\"),p.parentNode.insertBefore(o,p)}(window,document,\"script\",0,\"AF\",\"banners\",{banners:{key:\"badf34f2-ed16-4ac2-9d1f-955a23dcb861\"}}),AF(\"banners\",\"showBanner\");"
 					},
 					{
 						"name": "Konfidency",
 						"htmlId": "konfidency",
 						"type": "js",
 						"active": true,
-						"content": "//reviews.konfidency.com.br/lojastorra/loader.js"
+						"src": "//reviews.konfidency.com.br/lojastorra/loader.js"
+					},
+					{
+						"name": "Sizebay",
+						"htmlId": "sizebay-vfr-v4",
+						"type": "js",
+						"active": true,
+						"src": "//static.sizebay.technology/2853/prescript.js"
 					}
 				]
 			},
@@ -4571,10 +4578,15 @@
 								"enum": ["css", "js"],
 								"default": "js"
 							},
+							"src": {
+								"type": "string",
+								"title": "URL (src)",
+								"description": "Link do arquivo .css ou .js (caminho relativo, absoluto ou protocol-relative). Quando preenchido, substitui o conteúdo inline."
+							},
 							"content": {
 								"type": "string",
 								"title": "Conteúdo",
-								"description": "CSS ou JavaScript puro. TypeScript, SASS e SCSS não são compilados no navegador — cole aqui o resultado já compilado (JS ou CSS)."
+								"description": "CSS ou JavaScript inline. Usado apenas se URL estiver vazia. TypeScript e SASS/SCSS devem ser colados já compilados."
 							},
 							"active": {
 								"type": "boolean",
@@ -4586,6 +4598,55 @@
 								"title": "Atraso de execução (ms)",
 								"description": "Apenas para JavaScript. Tempo até o script ser injetado após o match.",
 								"default": 0
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	{
+		"name": "KonfidencyReviews",
+		"schema": {
+			"title": "Konfidency Reviews - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
 							}
 						}
 					}

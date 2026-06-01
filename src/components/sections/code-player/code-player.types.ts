@@ -9,7 +9,10 @@ export interface CodePlayerItem extends Matchable {
 	/** Id do elemento `<style>` ou `<script>` no DOM. Se vazio, deriva do nome. */
 	htmlId?: string;
 	type: CodePlayerSnippetType;
-	content: string;
+	/** URL do arquivo .css ou .js. Tem prioridade sobre `content` quando preenchido. */
+	src?: string;
+	/** CSS ou JS inline. Ignorado se `src` estiver preenchido. */
+	content?: string;
 	active?: boolean;
 	/**
 	 * Atraso antes de injetar JS (ms). Ignorado para CSS.

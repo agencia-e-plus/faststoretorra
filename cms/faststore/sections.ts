@@ -18,6 +18,7 @@ import { SearchResultSchema } from '../../src/components/sections/search-result'
 import { ProductDetailsSchema } from '../../src/components/sections/product-details';
 import { BuyTogetherSchema } from '../../src/components/sections/buy-together';
 import { CodePlayerSchema } from '../../src/components/sections/code-player';
+import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidency-reviews';
 
 type Section = {
 	name: string;
@@ -76,6 +77,10 @@ const sections: Section[] = [
 	{
 		name: 'CodePlayer',
 		schema: CodePlayerSchema,
+	},
+	{
+		name: 'KonfidencyReviews',
+		schema: KonfidencyReviewsSchema,
 	},
 ];
 

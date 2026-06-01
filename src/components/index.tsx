@@ -11,6 +11,7 @@ import { SearchResult } from './sections/search-result';
 import { ProductDetails } from './sections/product-details';
 import { BuyTogether } from './sections/buy-together';
 import { CodePlayer } from './sections/code-player';
+import { KonfidencyReviews } from './sections/konfidency-reviews';
 
 // Exports all sections
 
@@ -28,4 +29,5 @@ export default {
 	BuyTogether,
 	Footer,
 	CodePlayer,
+	KonfidencyReviews,
 };
