@@ -3,13 +3,18 @@ import type { CodePlayerProps } from './code-player.types';
 export const CODE_PLAYER_MOCK: CodePlayerProps = {
 	items: [
 		{
-			name: 'exemplo-css-home',
-			type: 'css',
+			name: 'Smart banner',
+			htmlId: 'smart-banner',
+			type: 'js',
 			active: true,
-			matcherConfig: {
-				matchers: [{ matcherType: 'url', urlRegex: '^/$' }],
-			},
-			content: '/* Exemplo: estilo condicional na home */',
+			content: '/custom-scripts/smart-banner.js',
+		},
+		{
+			name: 'Konfidency',
+			htmlId: 'konfidency',
+			type: 'js',
+			active: true,
+			content: '//reviews.konfidency.com.br/lojastorra/loader.js',
 		},
 	],
 };

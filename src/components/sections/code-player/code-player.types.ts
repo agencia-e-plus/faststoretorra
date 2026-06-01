@@ -4,8 +4,10 @@ import type { Matchable } from '../../../sdk/matcher';
 export type CodePlayerSnippetType = 'css' | 'js';
 
 export interface CodePlayerItem extends Matchable {
-	/** Identificador único para o snippet (usado no id do elemento no DOM). */
+	/** Rótulo interno no CMS. */
 	name: string;
+	/** Id do elemento `<style>` ou `<script>` no DOM. Se vazio, deriva do nome. */
+	htmlId?: string;
 	type: CodePlayerSnippetType;
 	content: string;
 	active?: boolean;

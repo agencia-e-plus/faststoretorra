@@ -9,7 +9,12 @@ const CodePlayerItemSchema: SchemaObject<CodePlayerItem> = {
 		name: {
 			type: 'string',
 			title: 'Nome (identificação)',
-			description: 'Rótulo interno; também usado no id do elemento injetado no DOM.',
+			description: 'Rótulo interno no CMS.',
+		},
+		htmlId: {
+			type: 'string',
+			title: 'ID HTML',
+			description: 'Atributo id do elemento injetado (<style> ou <script>). Se vazio, deriva do nome.',
 		},
 		matcherConfig: MatcherConfigSchema,
 		type: {

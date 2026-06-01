@@ -3,8 +3,13 @@ import { useEffect } from 'react';
 import { useMatching } from '../../../hooks/useMatching';
 import type { CodePlayerItem } from './code-player.types';
 
-const toElementId = (name: string, index: number) => {
-	const slug = name
+const toElementId = (item: CodePlayerItem, index: number) => {
+	const fromHtmlId = item.htmlId?.trim();
+	if (fromHtmlId) {
+		return fromHtmlId;
+	}
+
+	const slug = item.name
 		.trim()
 		.toLowerCase()
 		.replace(/[^a-z0-9-_]+/g, '-')
@@ -26,7 +31,7 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 		const cleanups: Array<() => void> = [];
 
 		active.forEach((item, index) => {
-			const elementId = toElementId(item.name, index);
+			const elementId = toElementId(item, index);
 
 			if (item.type === 'css') {
 				const style = document.createElement('style');

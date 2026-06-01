@@ -14,8 +14,9 @@ export const fromPLPContext = (context: PLPContext): StoreBreadcrumbList => {
 	const { data } = context;
 	const { collection } = data ?? {};
 	const { breadcrumbList } = collection ?? {};
+	const { itemListElement = [] } = breadcrumbList ?? {};
 
-	return breadcrumbList;
+	return { itemListElement, numberOfItems: itemListElement.length };
 };
 
 export const useBreadcrumb = (): StoreBreadcrumbList => {
