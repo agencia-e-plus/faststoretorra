@@ -1,5 +1,3 @@
-'use client';
-
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useSearchResultContext } from '../SearchResultContext';
 import { Icon } from '../../../ui/Icon';

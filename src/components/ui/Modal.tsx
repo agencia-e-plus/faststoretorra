@@ -1,5 +1,3 @@
-'use client';
-
 import { ComponentPropsWithoutRef, forwardRef } from 'react';
 import { createPortal } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
