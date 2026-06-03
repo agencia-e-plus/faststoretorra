@@ -4653,5 +4653,66 @@
 				}
 			}
 		}
+	},
+	{
+		"name": "InstitutionalMenu",
+		"schema": {
+			"title": "Institutional Menu - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "16px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "32px",
+						"marginBottom": "0px"
+					}
+				}
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 ]

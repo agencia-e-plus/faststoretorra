@@ -12,6 +12,7 @@ import { ProductDetails } from './sections/product-details';
 import { BuyTogether } from './sections/buy-together';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
+import { InstitutionalMenu } from './sections/institutional/menu';
 
 // Exports all sections
 
@@ -30,4 +31,5 @@ export default {
 	Footer,
 	CodePlayer,
 	KonfidencyReviews,
+	InstitutionalMenu,
 };

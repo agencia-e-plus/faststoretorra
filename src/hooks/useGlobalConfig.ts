@@ -3,6 +3,7 @@ import { LogoSchema, type LogoProps } from '../components/ui/Logo';
 import { ProductCardTimer, ProductCardTimerSchema } from '../components/common/product-card/timer';
 import { ProductCardSeal, ProductCardSealSchema } from '../components/common/product-card/seal';
 import { PaymentMethodConfig, PaymentMethodConfigSchema } from '../components/sections/product-details/payment-methods';
+import { InstitutionalLink } from '../components/sections/institutional/menu/InstitutionalMenu';
 
 export interface GlobalConfigProps {
 	freeShippingTarget?: number;
@@ -11,6 +12,7 @@ export interface GlobalConfigProps {
 	paymentMethodsConfigs: PaymentMethodConfig[];
 	logo?: LogoProps;
 	pixDiscount?: number;
+	institutionalLinks?: InstitutionalLink[];
 }
 
 export interface GlobalConfigStateProps extends GlobalConfigProps {
@@ -93,6 +95,36 @@ export const useGlobalConfig = create<GlobalConfigStateProps>((set) => ({
 	],
 	logo: undefined,
 	pixDiscount: 0,
+	institutionalLinks: [
+		{
+			url: '/institucional/quem-somos',
+			label: 'Quem Somos',
+		},
+		{
+			url: '/institucional/fale-conosco',
+			label: 'Fale Conosco',
+		},
+		{
+			url: '/institucional/trocas-e-devolucoes',
+			label: 'Trocas e Devoluções',
+		},
+		{
+			url: '/institucional/politica-de-pagamento',
+			label: 'Política de Pagamento',
+		},
+		{
+			url: '/institucional/politica-de-entrega',
+			label: 'Política de Entrega',
+		},
+		{
+			url: '/institucional/politica-de-privacidade',
+			label: 'Política de Privacidade',
+		},
+		{
+			url: '/institucional/regulamentos-promocionais',
+			label: 'Regulamentos Promocionais',
+		},
+	],
 	setState: (value) => set(value),
 }));
 
