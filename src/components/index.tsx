@@ -13,6 +13,7 @@ import { BuyTogether } from './sections/buy-together';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { InstitutionalMenu } from './sections/institutional/menu';
+import { StaticBreadcrumb } from './sections/breadcrumb';
 
 // Exports all sections
 
@@ -32,4 +33,5 @@ export default {
 	CodePlayer,
 	KonfidencyReviews,
 	InstitutionalMenu,
+	StaticBreadcrumb,
 };

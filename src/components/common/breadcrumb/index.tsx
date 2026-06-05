@@ -4,14 +4,14 @@ import { Icon } from '../../ui/Icon';
 
 export interface BreadcrumbProps {
 	breadcrumbList?: StoreBreadcrumbList;
-	includeHome?: boolean;
+	hideHome?: boolean;
 }
 
-export const Breadcrumb = ({ breadcrumbList, includeHome = true }: BreadcrumbProps) => {
+export const Breadcrumb = ({ breadcrumbList, hideHome = false }: BreadcrumbProps) => {
 	const { itemListElement = [] } = breadcrumbList ?? {};
 	if (itemListElement.length === 0) return null;
 
-	const items = includeHome ? [{ name: 'Home', item: '/' }, ...itemListElement] : itemListElement;
+	const items = hideHome ? itemListElement : [{ name: 'Home', item: '/' }, ...itemListElement];
 
 	return (
 		<ul className="flex scrollbar-none gap-x-2 overflow-x-auto lg:pt-4 lg:pb-4">

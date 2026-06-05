@@ -20,6 +20,7 @@ import { BuyTogetherSchema } from '../../src/components/sections/buy-together';
 import { CodePlayerSchema } from '../../src/components/sections/code-player';
 import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidency-reviews';
 import { InstitutionalMenuSchema } from '../../src/components/sections/institutional/menu';
+import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
 
 type Section = {
 	name: string;
@@ -86,6 +87,10 @@ const sections: Section[] = [
 	{
 		name: 'InstitutionalMenu',
 		schema: InstitutionalMenuSchema,
+	},
+	{
+		name: 'StaticBreadcrumb',
+		schema: StaticBreadcrumbSchema,
 	},
 ];
 
