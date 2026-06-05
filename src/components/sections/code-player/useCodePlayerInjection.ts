@@ -3,6 +3,9 @@ import { useEffect } from 'react';
 import { useMatching } from '../../../hooks/useMatching';
 import type { CodePlayerItem } from './code-player.types';
 
+/** Itens já injetados ou agendados nesta sessão de página (sobrevive a remounts do React). */
+const injectedElementIds = new Set<string>();
+
 const toElementId = (item: CodePlayerItem, index: number) => {
 	const fromHtmlId = item.htmlId?.trim();
 	if (fromHtmlId) {
@@ -14,7 +17,16 @@ const toElementId = (item: CodePlayerItem, index: number) => {
 		.toLowerCase()
 		.replace(/[^a-z0-9-_]+/g, '-')
 		.replace(/^-+|-+$/g, '');
-	return `code-player-${slug || index}`;
+	if (slug) {
+		return `code-player-${slug}`;
+	}
+
+	const src = resolveSrc(item);
+	if (src) {
+		return `code-player-src-${encodeURIComponent(src).replace(/%/g, '')}`;
+	}
+
+	return `code-player-${index}`;
 };
 
 const resolveSrc = (item: CodePlayerItem) => item.src?.trim() || undefined;
@@ -25,71 +37,100 @@ const hasSnippetSource = (item: CodePlayerItem) => Boolean(resolveSrc(item) || r
 
 const isActiveSnippet = (item: CodePlayerItem) => item.active !== false && hasSnippetSource(item);
 
+const isAlreadyInjected = (elementId: string) =>
+	injectedElementIds.has(elementId) || document.getElementById(elementId) !== null;
+
+const markInjected = (elementId: string) => {
+	injectedElementIds.add(elementId);
+};
+
+const injectCss = (elementId: string, item: CodePlayerItem) => {
+	if (isAlreadyInjected(elementId)) {
+		return;
+	}
+
+	const src = resolveSrc(item);
+	const content = resolveContent(item);
+
+	if (src) {
+		const link = document.createElement('link');
+		link.id = elementId;
+		link.rel = 'stylesheet';
+		link.href = src;
+		document.head.appendChild(link);
+		markInjected(elementId);
+		return;
+	}
+
+	if (content) {
+		const style = document.createElement('style');
+		style.id = elementId;
+		style.textContent = content;
+		document.head.appendChild(style);
+		markInjected(elementId);
+	}
+};
+
+const injectJs = (elementId: string, item: CodePlayerItem) => {
+	if (isAlreadyInjected(elementId)) {
+		return;
+	}
+
+	const src = resolveSrc(item);
+	const content = resolveContent(item);
+
+	const script = document.createElement('script');
+	script.id = elementId;
+
+	if (src) {
+		script.src = src;
+		script.async = true;
+	} else if (content) {
+		script.text = content;
+	} else {
+		return;
+	}
+
+	document.body.appendChild(script);
+	markInjected(elementId);
+};
+
 /**
  * Injeta no DOM os snippets que passam nos matchers.
- * Com `src`: <link rel="stylesheet"> (CSS) ou <script src async> (JS).
- * Sem `src`: <style> ou <script> inline via `content`.
+ * Cada item é aplicado no máximo uma vez por carregamento de página.
  */
 export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 	const matched = useMatching(items);
 
 	useEffect(() => {
-		const active = matched.filter(isActiveSnippet);
-		const cleanups: Array<() => void> = [];
+		const pendingTimeouts: number[] = [];
 
-		active.forEach((item, index) => {
+		matched.filter(isActiveSnippet).forEach((item, index) => {
 			const elementId = toElementId(item, index);
-			const src = resolveSrc(item);
-			const content = resolveContent(item);
 
 			if (item.type === 'css') {
-				if (src) {
-					const link = document.createElement('link');
-					link.id = elementId;
-					link.rel = 'stylesheet';
-					link.href = src;
-					document.head.appendChild(link);
-					cleanups.push(() => link.remove());
-				} else if (content) {
-					const style = document.createElement('style');
-					style.id = elementId;
-					style.textContent = content;
-					document.head.appendChild(style);
-					cleanups.push(() => style.remove());
-				}
+				injectCss(elementId, item);
 				return;
 			}
 
 			if (item.type === 'js') {
-				const inject = () => {
-					const script = document.createElement('script');
-					script.id = elementId;
+				const delay = item.delay ?? 0;
 
-					if (src) {
-						script.src = src;
-						script.async = true;
-					} else if (content) {
-						script.text = content;
-					} else {
+				if (delay > 0) {
+					if (isAlreadyInjected(elementId)) {
 						return;
 					}
 
-					document.body.appendChild(script);
-					cleanups.push(() => script.remove());
-				};
-
-				const delay = item.delay ?? 0;
-				if (delay > 0) {
-					const timeoutId = window.setTimeout(inject, delay);
-					cleanups.push(() => window.clearTimeout(timeoutId));
+					const timeoutId = window.setTimeout(() => injectJs(elementId, item), delay);
+					pendingTimeouts.push(timeoutId);
 				} else {
-					inject();
+					injectJs(elementId, item);
 				}
 			}
 		});
 
 		return () => {
-			cleanups.forEach((fn) => fn());
+			pendingTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
 		};
 	}, [matched]);
 };
