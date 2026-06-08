@@ -21,6 +21,7 @@ import { CodePlayerSchema } from '../../src/components/sections/code-player';
 import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidency-reviews';
 import { InstitutionalMenuSchema } from '../../src/components/sections/institutional/menu';
 import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
+import { AboutUsSchema } from '../../src/components/sections/about-us';
 
 type Section = {
 	name: string;
@@ -91,6 +92,10 @@ const sections: Section[] = [
 	{
 		name: 'StaticBreadcrumb',
 		schema: StaticBreadcrumbSchema,
+	},
+	{
+		name: 'AboutUs',
+		schema: AboutUsSchema,
 	},
 ];
 

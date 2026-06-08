@@ -10,7 +10,7 @@ export interface StaticBreadcrumbItem {
 
 export interface StaticBreadcrumbProps {
 	sectionProps: SectionProps;
-	items: StaticBreadcrumbItem[];
+	items?: StaticBreadcrumbItem[];
 	hideHome?: boolean;
 }
 
@@ -25,7 +25,7 @@ const StaticBreadcrumbItemSchema: SchemaObject<StaticBreadcrumbItem> = {
 };
 
 export const StaticBreadcrumb = (props: StaticBreadcrumbProps) => {
-	const { sectionProps, items, hideHome } = props;
+	const { sectionProps, items = [], hideHome } = props;
 
 	if (items.length === 0) return null;
 

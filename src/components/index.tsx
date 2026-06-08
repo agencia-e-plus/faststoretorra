@@ -14,6 +14,7 @@ import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { InstitutionalMenu } from './sections/institutional/menu';
 import { StaticBreadcrumb } from './sections/breadcrumb';
+import { AboutUs } from './sections/about-us';
 
 // Exports all sections
 
@@ -34,4 +35,5 @@ export default {
 	KonfidencyReviews,
 	InstitutionalMenu,
 	StaticBreadcrumb,
+	AboutUs,
 };
