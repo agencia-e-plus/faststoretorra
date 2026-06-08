@@ -25,6 +25,7 @@ import { AboutUsSchema } from '../../src/components/sections/about-us';
 import { NewsletterSchema } from '../../src/components/sections/newsletter';
 import { ContactUsSchema } from '../../src/components/sections/contact-us';
 import { ParagraphSchema } from '../../src/components/sections/paragraph';
+import { BannerCompreERetireSchema } from '../../src/components/sections/banner-compre-e-retire';
 
 type Section = {
 	name: string;
@@ -111,6 +112,10 @@ const sections: Section[] = [
 	{
 		name: 'Paragraph',
 		schema: ParagraphSchema,
+	},
+	{
+		name: 'BannerCompreERetire',
+		schema: BannerCompreERetireSchema,
 	},
 ];
 

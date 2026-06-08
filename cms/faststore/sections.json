@@ -5576,5 +5576,80 @@
 			},
 			"required": ["section"]
 		}
+	},
+	{
+		"name": "BannerCompreERetire",
+		"schema": {
+			"title": "Banner Compre E Retire - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"text": {
+					"type": "string",
+					"title": "Texto",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				},
+				"banner": {
+					"type": "string",
+					"title": "Banner desktop",
+					"widget": {
+						"ui:widget": "media-gallery"
+					}
+				},
+				"bannerMobile": {
+					"type": "string",
+					"title": "Banner mobile",
+					"widget": {
+						"ui:widget": "media-gallery"
+					}
+				},
+				"bannerAlt": {
+					"type": "string",
+					"title": "Texto alternativo do banner"
+				}
+			},
+			"required": ["text", "banner", "bannerMobile", "bannerAlt"]
+		}
 	}
 ]
