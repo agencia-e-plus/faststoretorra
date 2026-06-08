@@ -5847,6 +5847,16 @@
       color: var(--color-neutral-2);
     }
   }
+  .\[\&_p\:empty\]\:mt-2 {
+    & p:empty {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+  .\[\&_p\:empty\]\:mb-2 {
+    & p:empty {
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+  }
   .\[\&_strong\]\:text-2xl {
     & strong {
       font-size: var(--text-2xl);

@@ -24,6 +24,7 @@ import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb
 import { AboutUsSchema } from '../../src/components/sections/about-us';
 import { NewsletterSchema } from '../../src/components/sections/newsletter';
 import { ContactUsSchema } from '../../src/components/sections/contact-us';
+import { ParagraphSchema } from '../../src/components/sections/paragraph';
 
 type Section = {
 	name: string;
@@ -106,6 +107,10 @@ const sections: Section[] = [
 	{
 		name: 'ContactUs',
 		schema: ContactUsSchema,
+	},
+	{
+		name: 'Paragraph',
+		schema: ParagraphSchema,
 	},
 ];
 

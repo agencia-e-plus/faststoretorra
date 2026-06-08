@@ -17,6 +17,7 @@ import { StaticBreadcrumb } from './sections/breadcrumb';
 import { AboutUs } from './sections/about-us';
 import { Newsletter } from './sections/newsletter';
 import { ContactUs } from './sections/contact-us';
+import { Paragraph } from './sections/paragraph';
 
 // Exports all sections
 
@@ -40,4 +41,5 @@ export default {
 	AboutUs,
 	Newsletter,
 	ContactUs,
+	Paragraph,
 };
