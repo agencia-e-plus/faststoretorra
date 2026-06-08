@@ -12,6 +12,7 @@
     --color-white: #ffffff;
     --spacing: 0.25rem;
     --container-xs: 20rem;
+    --container-4xl: 56rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
     --text-sm: 0.875rem;
@@ -1560,6 +1561,9 @@
   .right-\[13px\] {
     right: 13px;
   }
+  .-bottom-1 {
+    bottom: calc(var(--spacing) * -1);
+  }
   .bottom-0 {
     bottom: calc(var(--spacing) * 0);
   }
@@ -1604,6 +1608,9 @@
   }
   .left-\[10px\] {
     left: 10px;
+  }
+  .left-\[52px\] {
+    left: 52px;
   }
   .left-full {
     left: 100%;
@@ -1888,6 +1895,9 @@
   .mx-2 {
     margin-inline: calc(var(--spacing) * 2);
   }
+  .mx-3 {
+    margin-inline: calc(var(--spacing) * 3);
+  }
   .mx-4 {
     margin-inline: calc(var(--spacing) * 4);
   }
@@ -1996,6 +2006,9 @@
   .mt-\[23px\] {
     margin-top: 23px;
   }
+  .mt-\[26px\] {
+    margin-top: 26px;
+  }
   .mt-\[27px\] {
     margin-top: 27px;
   }
@@ -2056,6 +2069,9 @@
   .mb-\[19px\] {
     margin-bottom: 19px;
   }
+  .mb-\[29px\] {
+    margin-bottom: 29px;
+  }
   .mb-px {
     margin-bottom: 1px;
   }
@@ -2079,6 +2095,9 @@
   }
   .ml-\[2px\] {
     margin-left: 2px;
+  }
+  .ml-\[26px\] {
+    margin-left: 26px;
   }
   .ml-auto {
     margin-left: auto;
@@ -2131,6 +2150,15 @@
       &::-webkit-scrollbar {
         display: none;
       }
+    }
+  }
+  .chat {
+    @layer daisyui.l1.l2.l3 {
+      display: grid;
+      grid-auto-rows: min-content;
+      column-gap: calc(0.25rem * 3);
+      padding-block: calc(0.25rem * 1);
+      --mask-chat: url("data:image/svg+xml,%3csvg width='13' height='13' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill='black' d='M0 11.5004C0 13.0004 2 13.0004 2 13.0004H12H13V0.00036329L12.5 0C12.5 0 11.977 2.09572 11.8581 2.50033C11.6075 3.35237 10.9149 4.22374 9 5.50036C6 7.50036 0 10.0004 0 11.5004Z'/%3e%3c/svg%3e");
     }
   }
   .line-clamp-1 {
@@ -2386,6 +2414,9 @@
   .max-h-28 {
     max-height: calc(var(--spacing) * 28);
   }
+  .max-h-\[20px\] {
+    max-height: 20px;
+  }
   .max-h-\[38px\] {
     max-height: 38px;
   }
@@ -2403,6 +2434,9 @@
   }
   .max-h-\[600px\] {
     max-height: 600px;
+  }
+  .max-h-\[740px\] {
+    max-height: 740px;
   }
   .max-h-\[799px\] {
     max-height: 799px;
@@ -2424,6 +2458,9 @@
   }
   .min-h-\[40px\] {
     min-height: 40px;
+  }
+  .min-h-\[336px\] {
+    min-height: 336px;
   }
   .min-h-full {
     min-height: 100%;
@@ -2523,8 +2560,14 @@
   .max-w-0 {
     max-width: calc(var(--spacing) * 0);
   }
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
   .max-w-\[6px\] {
     max-width: 6px;
+  }
+  .max-w-\[20px\] {
+    max-width: 20px;
   }
   .max-w-\[90\%\] {
     max-width: 90%;
@@ -2570,6 +2613,9 @@
   }
   .max-w-\[282px\] {
     max-width: 282px;
+  }
+  .max-w-\[285px\] {
+    max-width: 285px;
   }
   .max-w-\[300px\] {
     max-width: 300px;
@@ -2618,6 +2664,9 @@
   }
   .max-w-\[737px\] {
     max-width: 737px;
+  }
+  .max-w-\[903px\] {
+    max-width: 903px;
   }
   .max-w-\[1052px\] {
     max-width: 1052px;
@@ -2843,6 +2892,9 @@
   .items-start\! {
     align-items: flex-start !important;
   }
+  .justify-around {
+    justify-content: space-around;
+  }
   .justify-between {
     justify-content: space-between;
   }
@@ -2924,6 +2976,9 @@
   .gap-x-12 {
     column-gap: calc(var(--spacing) * 12);
   }
+  .gap-x-\[9px\] {
+    column-gap: 9px;
+  }
   .gap-y-1 {
     row-gap: calc(var(--spacing) * 1);
   }
@@ -3003,6 +3058,9 @@
   }
   .rounded {
     border-radius: 0.25rem;
+  }
+  .rounded-\[3px\] {
+    border-radius: 3px;
   }
   .rounded-\[10px\] {
     border-radius: 10px;
@@ -3167,6 +3225,9 @@
   }
   .bg-\[\#fff6f6\] {
     background-color: #fff6f6;
+  }
+  .bg-black {
+    background-color: var(--color-black);
   }
   .bg-black\/50 {
     background-color: color-mix(in srgb, #000000 50%, transparent);
@@ -3452,6 +3513,9 @@
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
+  }
   .pt-\[21px\] {
     padding-top: 21px;
   }
@@ -3508,6 +3572,9 @@
   }
   .pb-\[26px\] {
     padding-bottom: 26px;
+  }
+  .pb-\[56px\] {
+    padding-bottom: 56px;
   }
   .pl-1 {
     padding-left: calc(var(--spacing) * 1);

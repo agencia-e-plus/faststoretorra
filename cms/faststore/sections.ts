@@ -23,6 +23,7 @@ import { InstitutionalMenuSchema } from '../../src/components/sections/instituti
 import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
 import { AboutUsSchema } from '../../src/components/sections/about-us';
 import { NewsletterSchema } from '../../src/components/sections/newsletter';
+import { ContactUsSchema } from '../../src/components/sections/contact-us';
 
 type Section = {
 	name: string;
@@ -101,6 +102,10 @@ const sections: Section[] = [
 	{
 		name: 'Newsletter',
 		schema: NewsletterSchema,
+	},
+	{
+		name: 'ContactUs',
+		schema: ContactUsSchema,
 	},
 ];
 

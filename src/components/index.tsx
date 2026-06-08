@@ -16,6 +16,7 @@ import { InstitutionalMenu } from './sections/institutional/menu';
 import { StaticBreadcrumb } from './sections/breadcrumb';
 import { AboutUs } from './sections/about-us';
 import { Newsletter } from './sections/newsletter';
+import { ContactUs } from './sections/contact-us';
 
 // Exports all sections
 
@@ -38,4 +39,5 @@ export default {
 	StaticBreadcrumb,
 	AboutUs,
 	Newsletter,
+	ContactUs,
 };

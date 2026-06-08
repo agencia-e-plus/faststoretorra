@@ -5066,5 +5066,454 @@
 				}
 			}
 		}
+	},
+	{
+		"name": "ContactUs",
+		"schema": {
+			"title": "Contact Us - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"title": "Fale Conosco",
+				"cards": [
+					{
+						"label": "Cartão Torra",
+						"items": [
+							{
+								"text": "<p>FAQ</p>",
+								"srcIcon": "Faq",
+								"featured": true,
+								"hrefLink": "https://cartaotorra.com.br/",
+								"emailType": "Loja Física",
+								"iconWidth": 19,
+								"labelChat": false,
+								"iconHeight": 16
+							},
+							{
+								"text": "<p>Whatsapp<br>11 4020-9766</p>",
+								"srcIcon": "WhatsAppPrimary",
+								"external": true,
+								"featured": false,
+								"hrefLink": "https://api.whatsapp.com/send?phone=551140209766",
+								"emailType": "Loja Física",
+								"iconWidth": 19,
+								"iconHeight": 16
+							},
+							{
+								"text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 1</p>",
+								"srcIcon": "PhoneCall",
+								"emailType": "Loja Física",
+								"iconWidth": 16,
+								"iconHeight": 15
+							},
+							{
+								"text": "<p>Demais localidades</p><p>0800-60-86772</p>",
+								"srcIcon": "App",
+								"emailType": "Loja Física",
+								"iconWidth": 16,
+								"iconHeight": 15
+							},
+							{
+								"text": "<p>Chat</p>",
+								"srcIcon": "Chat",
+								"emailType": "Loja Virtual",
+								"iconWidth": 16,
+								"labelChat": true,
+								"iconHeight": 12,
+								"isSendEmail": false
+							}
+						]
+					},
+					{
+						"label": "Loja Virtual",
+						"items": [
+							{
+								"text": "<p>Acompanhar meu pedidos</p>",
+								"srcIcon": "Horizontal3Bars",
+								"featured": true,
+								"hrefLink": "https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/",
+								"emailType": "Loja Física",
+								"iconWidth": 17,
+								"iconHeight": 17
+							},
+							{
+								"text": "<p>Solicitar troca e devolução</p>",
+								"srcIcon": "Return",
+								"featured": true,
+								"hrefLink": "https://www.lojastorra.com.br/institucional/trocas-e-devolucoes",
+								"emailType": "Loja Física",
+								"iconWidth": 18,
+								"iconHeight": 18
+							},
+							{
+								"text": "<p>Chat</p>",
+								"srcIcon": "Chat",
+								"emailType": "Loja Virtual",
+								"iconWidth": 16,
+								"labelChat": true,
+								"iconHeight": 12,
+								"isSendEmail": false
+							},
+							{
+								"text": "<p>Whatsapp<br>11 4020-9766 - opção 2</p>",
+								"srcIcon": "WhatsAppPrimary",
+								"external": true,
+								"featured": false,
+								"hrefLink": "https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.",
+								"emailType": "Loja Física",
+								"iconWidth": 17,
+								"iconHeight": 18
+							},
+							{
+								"text": "<p>(11) 4020-9766 - Opção 2</p><p>Seg a Sexta das 8h às 17h.</p><p>Exceto feriados.</p>",
+								"srcIcon": "PhoneCall",
+								"emailType": "Loja Física",
+								"iconWidth": 16,
+								"iconHeight": 15
+							}
+						]
+					},
+					{
+						"label": "Loja Física",
+						"items": [
+							{
+								"text": "<p>Loja mais próxima</p>",
+								"srcIcon": "LocationPin",
+								"featured": true,
+								"hrefLink": "https://www.lojastorra.com.br/encontre-uma-loja",
+								"emailType": "Loja Física",
+								"iconWidth": 15,
+								"iconHeight": 17
+							},
+							{
+								"text": "<p>Chat</p>",
+								"srcIcon": "Chat",
+								"emailType": "Loja Virtual",
+								"iconWidth": 16,
+								"labelChat": true,
+								"iconHeight": 12,
+								"isSendEmail": false
+							},
+							{
+								"text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 3</p>",
+								"srcIcon": "PhoneCall",
+								"emailType": "Loja Física",
+								"iconWidth": 16,
+								"iconHeight": 15
+							},
+							{
+								"text": "<p>Demais localidades</p><p>0800-60-86772</p>",
+								"srcIcon": "App",
+								"emailType": "Loja Física",
+								"iconWidth": 16,
+								"iconHeight": 15
+							}
+						]
+					}
+				]
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"title": {
+					"type": "string",
+					"title": "Título"
+				},
+				"cards": {
+					"type": "array",
+					"title": "Cards",
+					"items": {
+						"type": "object",
+						"title": "Card",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Título"
+							},
+							"items": {
+								"type": "array",
+								"title": "Itens",
+								"items": {
+									"type": "object",
+									"title": "Item",
+									"properties": {
+										"srcIcon": {
+											"type": "string",
+											"title": "Ícone",
+											"enum": [
+												"Alert",
+												"App",
+												"Arrow",
+												"ArrowDown",
+												"ArrowLeft",
+												"ArrowLeftCircle",
+												"ArrowLeftCircleBg",
+												"ArrowLeftCircleCart",
+												"ArrowLeftCircleDark",
+												"ArrowLeftVar",
+												"ArrowRight",
+												"ArrowRightCircle",
+												"ArrowRightCircleBg",
+												"ArrowRightCircleDark",
+												"ArrowRightDown",
+												"ArrowRightVar",
+												"ArrowsPointingOut",
+												"Bag",
+												"BannerArrowLeft",
+												"Bars3",
+												"Bars3White",
+												"Blog",
+												"BlogWithB",
+												"BreadcrumbArrow",
+												"BuyTogetherChecked",
+												"Calculator",
+												"Card",
+												"Chat",
+												"Check",
+												"Checked",
+												"CheckoutBag",
+												"CheckoutBuyTogetherEqual",
+												"CheckoutBuyTogetherPlus",
+												"CheckoutChevronDown",
+												"CheckoutEdit",
+												"CheckoutGift",
+												"CheckoutHomePin",
+												"CheckoutInputCheck",
+												"CheckoutLock",
+												"CheckoutMapPin",
+												"CheckoutMapPinStar",
+												"CheckoutMinus",
+												"CheckoutMobileMinus",
+												"CheckoutMobilePlus",
+												"CheckoutMoney",
+												"CheckoutPin",
+												"CheckoutPlus",
+												"CheckoutRedudantX",
+												"CheckoutRefresh",
+												"CheckoutShipping",
+												"CheckoutTrash",
+												"CheckoutUnion",
+												"CheckoutWarning",
+												"ChevronDown",
+												"ChevronDownOld",
+												"ChevronLeft",
+												"ChevronRight",
+												"ChevronUp",
+												"Circle",
+												"Clipboard",
+												"Close",
+												"Close-Cookie",
+												"Close-Shipping",
+												"CollapsableArrow",
+												"creditCard",
+												"DebitCard",
+												"Deco",
+												"Delivery",
+												"DescChevronDown",
+												"DescChevronUp",
+												"Diners",
+												"Discord",
+												"Discount",
+												"DiscountRounded",
+												"DiscountTag",
+												"DiscountWithBg",
+												"DownloadApp",
+												"Ellipse",
+												"Elo",
+												"Email",
+												"EPlus",
+												"Facebook",
+												"FaleConosco",
+												"Faq",
+												"Filter",
+												"FilterBars",
+												"FilterList",
+												"FindStore",
+												"FindStoreWhite",
+												"FreeShipping",
+												"Gift",
+												"Heart",
+												"Help",
+												"Home",
+												"Horizontal3Bars",
+												"House",
+												"Hypercard",
+												"Info",
+												"InputError",
+												"InputSuccess",
+												"Instagram",
+												"Iphone",
+												"LayoutHorizontal",
+												"LayoutMosaic",
+												"LayoutSquare",
+												"LetsEncrypt",
+												"Linkedin",
+												"LinkProductAnalysis",
+												"Loading",
+												"Location",
+												"LocationPin",
+												"Logo",
+												"LogoNormalized",
+												"MagnifyingGlass",
+												"MagnifyingGlassOld",
+												"MagnifyingGlassProductAnalysis",
+												"Map",
+												"MapPin",
+												"Mastercard",
+												"Microphone",
+												"Minus",
+												"OrderBy",
+												"PaymentMethodsChevron",
+												"Percent",
+												"Person",
+												"Phone",
+												"PhoneCall",
+												"Pix",
+												"pixCard",
+												"Plus",
+												"ProductCard",
+												"ProductZoom",
+												"QuestionMarkCircle",
+												"Questions",
+												"Replace",
+												"Return",
+												"RoundCheck",
+												"RoundedEmail",
+												"Sac",
+												"Sale",
+												"Security",
+												"ShoppingCart",
+												"SizeArrowLeft",
+												"SizeArrowRight",
+												"SolarSaleLinear",
+												"SpecialCollection",
+												"Spinner",
+												"Store",
+												"TableSearch",
+												"Tiktok",
+												"Timer",
+												"torraCard",
+												"TorraLogo",
+												"TorraLogoBg",
+												"TorraSkewFill",
+												"Trash",
+												"TriangleDown",
+												"Trolley",
+												"Truck",
+												"TruckCheckout",
+												"Twitter",
+												"TwoCards",
+												"User",
+												"Vertical3Bars",
+												"Vertical4Bars",
+												"Visa",
+												"Vtex",
+												"VtexCertified",
+												"WhatsApp",
+												"WhatsAppPrimary",
+												"Wishlist",
+												"WishlistFill",
+												"X",
+												"XMark",
+												"Youtube"
+											]
+										},
+										"iconHeight": {
+											"type": "number",
+											"title": "Altura do ícone"
+										},
+										"iconWidth": {
+											"type": "number",
+											"title": "Largura do ícone"
+										},
+										"text": {
+											"type": "string",
+											"title": "Texto",
+											"widget": {
+												"ui:widget": "draftjs-rich-text"
+											}
+										},
+										"hrefLink": {
+											"type": "string",
+											"title": "Link"
+										},
+										"external": {
+											"type": "boolean",
+											"title": "Abrir em nova aba"
+										},
+										"featured": {
+											"type": "boolean",
+											"title": "Destaque em laranja"
+										},
+										"isSendEmail": {
+											"type": "boolean",
+											"title": "Abrir formulário de e-mail"
+										},
+										"emailType": {
+											"type": "string",
+											"title": "Tipo de e-mail",
+											"enum": ["Loja Física", "Loja Virtual"]
+										},
+										"labelChat": {
+											"type": "boolean",
+											"title": "Abrir chat"
+										}
+									}
+								}
+							}
+						},
+						"required": ["label", "items"]
+					}
+				}
+			},
+			"required": ["cards"]
+		}
 	}
 ]
