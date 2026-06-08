@@ -4915,5 +4915,156 @@
 			},
 			"required": ["contact"]
 		}
+	},
+	{
+		"name": "Newsletter",
+		"schema": {
+			"title": "Newsletter - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"newsletter": {
+					"title": "Cadastre-se em nossa Newsletter",
+					"subtitle": "Cadastre-se e receba promoções, novidades e ofertas exclusivas."
+				},
+				"app": {
+					"qrCode": "https://assets.decocache.com/lojastorra-2/8ae55bd8-b082-42d3-9d7e-b38586ff21eb/1742417549242-babeeb39-f555-4711-8c0d-f15e013107a5",
+					"ios": {
+						"src": "https://assets.decocache.com/lojastorra-2/f2c1d808-b458-44b8-8f6e-1929f11990a0/1742417548296-b8224053-096f-4c17-90ae-369c3bbeadcf",
+						"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+						"alt": "Baixar na app store"
+					},
+					"android": {
+						"src": "https://assets.decocache.com/lojastorra-2/b2c63458-f532-4e12-b7d6-bff891d302d7/1742417550178-aa5eb341-891f-45e8-a22a-ecebcf58a852",
+						"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+						"alt": "Disponível no google play"
+					}
+				}
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"newsletter": {
+					"type": "object",
+					"title": "Newsletter",
+					"required": ["title", "subtitle"],
+					"properties": {
+						"title": {
+							"type": "string",
+							"title": "Título"
+						},
+						"subtitle": {
+							"type": "string",
+							"title": "Subtítulo"
+						}
+					}
+				},
+				"app": {
+					"type": "object",
+					"title": "App Torra",
+					"required": ["qrCode", "ios", "android"],
+					"properties": {
+						"qrCode": {
+							"type": "string",
+							"title": "QR Code",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"ios": {
+							"type": "object",
+							"title": "Badge da loja de apps",
+							"required": ["src", "href", "alt"],
+							"properties": {
+								"src": {
+									"type": "string",
+									"title": "Imagem",
+									"widget": {
+										"ui:widget": "media-gallery"
+									}
+								},
+								"href": {
+									"type": "string",
+									"title": "URL"
+								},
+								"alt": {
+									"type": "string",
+									"title": "Texto alternativo"
+								}
+							}
+						},
+						"android": {
+							"type": "object",
+							"title": "Badge da loja de apps",
+							"required": ["src", "href", "alt"],
+							"properties": {
+								"src": {
+									"type": "string",
+									"title": "Imagem",
+									"widget": {
+										"ui:widget": "media-gallery"
+									}
+								},
+								"href": {
+									"type": "string",
+									"title": "URL"
+								},
+								"alt": {
+									"type": "string",
+									"title": "Texto alternativo"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 ]

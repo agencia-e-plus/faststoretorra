@@ -22,6 +22,7 @@ import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidenc
 import { InstitutionalMenuSchema } from '../../src/components/sections/institutional/menu';
 import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
 import { AboutUsSchema } from '../../src/components/sections/about-us';
+import { NewsletterSchema } from '../../src/components/sections/newsletter';
 
 type Section = {
 	name: string;
@@ -96,6 +97,10 @@ const sections: Section[] = [
 	{
 		name: 'AboutUs',
 		schema: AboutUsSchema,
+	},
+	{
+		name: 'Newsletter',
+		schema: NewsletterSchema,
 	},
 ];
 

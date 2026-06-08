@@ -15,6 +15,7 @@ import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { InstitutionalMenu } from './sections/institutional/menu';
 import { StaticBreadcrumb } from './sections/breadcrumb';
 import { AboutUs } from './sections/about-us';
+import { Newsletter } from './sections/newsletter';
 
 // Exports all sections
 
@@ -36,4 +37,5 @@ export default {
 	InstitutionalMenu,
 	StaticBreadcrumb,
 	AboutUs,
+	Newsletter,
 };
