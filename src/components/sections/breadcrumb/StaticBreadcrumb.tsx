@@ -40,8 +40,10 @@ export const StaticBreadcrumb = (props: StaticBreadcrumbProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div className="container-center w-full px-5 lg:px-0">
-				<BreadcrumbComponent breadcrumbList={breadcrumbList} hideHome={hideHome} />
+			<div className="flex w-full justify-center">
+				<div className="container-center w-full px-5 lg:px-0">
+					<BreadcrumbComponent breadcrumbList={breadcrumbList} hideHome={hideHome} />
+				</div>
 			</div>
 		</Section>
 	);
