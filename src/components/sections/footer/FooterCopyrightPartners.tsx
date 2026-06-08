@@ -24,9 +24,6 @@ export const FooterCopyrightPartners = (props: FooterCopyrightPartnersProps) => 
 				<a href="https://vtex.com/br-pt/" target="_blank" rel="noopener noreferrer">
 					<Icon id="Vtex" width={60} height={21} />
 				</a>
-				<a href="https://deco.cx/" target="_blank" rel="noopener noreferrer">
-					<Icon id="Deco" width={90} height={20} />
-				</a>
 			</div>
 		</div>
 	);
