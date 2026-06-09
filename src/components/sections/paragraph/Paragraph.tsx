@@ -13,7 +13,7 @@ export const Paragraph = ({ sectionProps, title, section }: ParagraphProps) => {
 			<div id="content" className="font-lato mx-auto w-full max-w-[1220px] px-5 pb-12 lg:px-0">
 				{title && <h1 className="text-neutral-0 pt-8 pb-4 text-center text-[32px] font-extrabold">{title}</h1>}
 				<div className="border-neutral-4 mx-auto mb-8 w-full border-b lg:w-[861px]" />
-				<RichText content={section} className="[&_p:empty]:mt-2 [&_p:empty]:mb-2" />
+				<RichText content={section} className="[&_p:empty]:h-6" />
 			</div>
 		</Section>
 	);
