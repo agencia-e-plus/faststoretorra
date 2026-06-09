@@ -16,7 +16,7 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 					clipPath: 'polygon(0 13%,100% 0,100% 100%,0 87%)',
 				}}
 			>
-				{label?.text}
+				<span className="whitespace-nowrap max-[1331px]:text-xs min-[1332px]:text-sm">{label?.text}</span>
 
 				{hasChildren && (
 					<Icon
