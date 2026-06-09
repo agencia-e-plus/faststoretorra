@@ -1,0 +1,35 @@
+{
+	"name": "Trocas e Devoluções",
+	"path": "/institucional/trocas-e-devolucoes",
+	"sections": [
+		{
+			"name": "StaticBreadcrumb",
+			"props": {
+				"items": [
+					{
+						"label": "Trocas e Devoluções",
+						"url": "/institucional/trocas-e-devolucoes"
+					}
+				]
+			}
+		},
+		{
+			"name": "InstitutionalMenu"
+		},
+		{
+			"name": "BannerCompreERetire",
+			"props": {
+				"text": "<h1 style=\"text-align: center;\"><span style=\"line-height: 45px; font-size: 46px!important; color: rgb(236, 240, 241); background-color: rgb(55, 55, 91);\">Trocas e Devoluções</span></h1><p style=\"text-align: center;\"><span style=\"font-size: 26px!important; color: rgb(236, 240, 241); background-color: rgb(55, 55, 91);\">Na Lojas Torra a troca é facilitada!</span></p>",
+				"banner": "https://assets.decocache.com/lojastorra-2/53d1fc0f-8c0e-4c0a-a608-02fd549ec332/1742417718065-b0632b97-34fc-4907-90e1-0523a4ad9477",
+				"bannerMobile": "https://assets.decocache.com/lojastorra-2/1f433005-0140-41d2-a032-ad17ffd42224/1742417719332-3a47c39f-6f0b-4f9a-b063-27e8fbdec72a",
+				"bannerAlt": "Trocas e Devoluções"
+			}
+		},
+		{
+			"name": "ExchangesAndReturns"
+		},
+		{
+			"name": "Newsletter"
+		}
+	]
+}

@@ -17,7 +17,7 @@ import { StaticBreadcrumb } from './sections/breadcrumb';
 import { AboutUs } from './sections/about-us';
 import { Newsletter } from './sections/newsletter';
 import { ContactUs } from './sections/contact-us';
-import { Paragraph } from './sections/paragraph';
+import { ExchangesAndReturns } from './sections/exchanges-and-returns';
 import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 
 // Exports all sections
@@ -42,6 +42,6 @@ export default {
 	AboutUs,
 	Newsletter,
 	ContactUs,
-	Paragraph,
+	ExchangesAndReturns,
 	BannerCompreERetire,
 };

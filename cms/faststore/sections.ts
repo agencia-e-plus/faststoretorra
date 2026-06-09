@@ -24,7 +24,7 @@ import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb
 import { AboutUsSchema } from '../../src/components/sections/about-us';
 import { NewsletterSchema } from '../../src/components/sections/newsletter';
 import { ContactUsSchema } from '../../src/components/sections/contact-us';
-import { ParagraphSchema } from '../../src/components/sections/paragraph';
+import { ExchangesAndReturnsSchema } from '../../src/components/sections/exchanges-and-returns';
 import { BannerCompreERetireSchema } from '../../src/components/sections/banner-compre-e-retire';
 
 type Section = {
@@ -110,8 +110,8 @@ const sections: Section[] = [
 		schema: ContactUsSchema,
 	},
 	{
-		name: 'Paragraph',
-		schema: ParagraphSchema,
+		name: 'ExchangesAndReturns',
+		schema: ExchangesAndReturnsSchema,
 	},
 	{
 		name: 'BannerCompreERetire',

@@ -5517,9 +5517,9 @@
 		}
 	},
 	{
-		"name": "Paragraph",
+		"name": "ExchangesAndReturns",
 		"schema": {
-			"title": "Paragraph - Lojas Torra",
+			"title": "Exchanges and Returns - Lojas Torra",
 			"type": "object",
 			"properties": {
 				"sectionProps": {
@@ -5561,20 +5561,8 @@
 							}
 						}
 					}
-				},
-				"title": {
-					"type": "string",
-					"title": "Título"
-				},
-				"section": {
-					"type": "string",
-					"title": "Texto",
-					"widget": {
-						"ui:widget": "draftjs-rich-text"
-					}
 				}
-			},
-			"required": ["section"]
+			}
 		}
 	},
 	{
