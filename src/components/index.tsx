@@ -14,10 +14,10 @@ import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { InstitutionalMenu } from './sections/institutional/menu';
 import { StaticBreadcrumb } from './sections/breadcrumb';
-import { AboutUs } from './sections/about-us';
+import { AboutUs } from './sections/institutional/about-us';
 import { Newsletter } from './sections/newsletter';
-import { ContactUs } from './sections/contact-us';
-import { ExchangesAndReturns } from './sections/exchanges-and-returns';
+import { ContactUs } from './sections/institutional/contact-us';
+import { ExchangesAndReturns } from './sections/institutional/exchanges-and-returns';
 import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 
 // Exports all sections

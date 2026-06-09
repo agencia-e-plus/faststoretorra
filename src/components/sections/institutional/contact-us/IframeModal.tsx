@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react';
-import { Icon } from '../../ui/Icon';
+import { Icon } from '../../../ui/Icon';
 
 export interface IframeModalProps {
 	children: ReactNode;

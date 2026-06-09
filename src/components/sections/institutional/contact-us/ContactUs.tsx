@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
 import { ContactUsItem, ContactUsItemSchema, type ContactUsItemData } from './ContactUsItem';
 import { CONTACT_US_MOCK } from './contact-us.mock';
 

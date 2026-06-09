@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-import { Image } from '../../ui/Image';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Image } from '../../../ui/Image';
+import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
 import {
 	EXCHANGES_AND_RETURNS_IMAGES,
 	GENIUS_RETURNS_URL,

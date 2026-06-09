@@ -1,5 +1,5 @@
-import { Image } from '../../ui/Image';
-import { Modal } from '../../ui/Modal';
+import { Image } from '../../../ui/Image';
+import { Modal } from '../../../ui/Modal';
 import { EXCHANGES_AND_RETURNS_IMAGES, FIND_STORE_URL, actionButtonClassName } from './exchanges-and-returns.constants';
 
 export interface StoreExchangeModalProps {

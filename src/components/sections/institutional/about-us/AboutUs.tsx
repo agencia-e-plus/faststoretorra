@@ -1,6 +1,6 @@
-import { Image } from '../../ui/Image';
-import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Image } from '../../../ui/Image';
+import { RichText } from '../../../ui/RichText';
+import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
 import { ABOUT_US_MOCK } from './about-us.mock';
 
 export interface AboutUsSectionItem {

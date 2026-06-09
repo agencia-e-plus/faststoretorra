@@ -197,7 +197,7 @@ export const Newsletter = (props: NewsletterProps) => {
 											<input
 												id="email"
 												ref={emailInputRef}
-												className={`font-lato h-full w-full max-w-[266px] px-5 text-xs outline-none bg-white ${
+												className={`font-lato h-full w-full max-w-[266px] bg-white px-5 text-xs outline-none ${
 													errors.LGPD || errors.email ? 'border-primary-700 border' : ''
 												}`}
 												placeholder="seuemail@seuemail.com.br"

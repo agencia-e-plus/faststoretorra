@@ -21,10 +21,10 @@ import { CodePlayerSchema } from '../../src/components/sections/code-player';
 import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidency-reviews';
 import { InstitutionalMenuSchema } from '../../src/components/sections/institutional/menu';
 import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
-import { AboutUsSchema } from '../../src/components/sections/about-us';
+import { AboutUsSchema } from '../../src/components/sections/institutional/about-us';
 import { NewsletterSchema } from '../../src/components/sections/newsletter';
-import { ContactUsSchema } from '../../src/components/sections/contact-us';
-import { ExchangesAndReturnsSchema } from '../../src/components/sections/exchanges-and-returns';
+import { ContactUsSchema } from '../../src/components/sections/institutional/contact-us';
+import { ExchangesAndReturnsSchema } from '../../src/components/sections/institutional/exchanges-and-returns';
 import { BannerCompreERetireSchema } from '../../src/components/sections/banner-compre-e-retire';
 
 type Section = {

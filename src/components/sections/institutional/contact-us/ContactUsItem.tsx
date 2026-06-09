@@ -1,7 +1,7 @@
-import type { AvailableIcons } from '../../ui/Icon';
-import { Icon, isIcon } from '../../ui/Icon';
-import { icons } from '../../ui/IconTypes';
-import { RichText } from '../../ui/RichText';
+import type { AvailableIcons } from '../../../ui/Icon';
+import { Icon, isIcon } from '../../../ui/Icon';
+import { icons } from '../../../ui/IconTypes';
+import { RichText } from '../../../ui/RichText';
 import { HiBotButton } from './HiBotButton';
 import { IframeModal } from './IframeModal';
 
