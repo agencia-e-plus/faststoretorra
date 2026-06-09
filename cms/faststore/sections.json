@@ -5639,5 +5639,73 @@
 			},
 			"required": ["text", "banner", "bannerMobile", "bannerAlt"]
 		}
+	},
+	{
+		"name": "Paragraph",
+		"schema": {
+			"title": "Paragraph - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"className": "bg-neutral-0"
+				},
+				"title": "Lorem ipsum dolor sit amet",
+				"section": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"title": {
+					"type": "string",
+					"title": "Título"
+				},
+				"section": {
+					"type": "string",
+					"title": "Texto",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				}
+			},
+			"required": ["section"]
+		}
 	}
 ]
