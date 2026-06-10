@@ -1,6 +1,8 @@
 import type { ImageProps } from 'next/image';
 
+import type { Product } from '../../../sdk/vtex/product';
 import { Image } from '../../ui/Image';
+import { ProductCardSizeOverlay } from './ProductCardSizeOverlay';
 import { SealBadge, type ProductCardSeal } from './seal';
 
 export interface ProductCardImageSource {
@@ -9,6 +11,8 @@ export interface ProductCardImageSource {
 }
 
 export interface ProductCardMediaProps {
+	product: Product;
+	isAvailable: boolean;
 	displayName: string;
 	front: ProductCardImageSource;
 	back?: ProductCardImageSource;
@@ -25,6 +29,8 @@ export interface ProductCardMediaProps {
 
 export const ProductCardMedia = (props: ProductCardMediaProps) => {
 	const {
+		product,
+		isAvailable,
 		displayName,
 		front,
 		back,
@@ -91,6 +97,8 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					{...restImgProps}
 				/>
 			) : null}
+
+			<ProductCardSizeOverlay product={product} isAvailable={isAvailable} />
 		</div>
 	);
 };

@@ -126,6 +126,8 @@ export const ProductCard = (props: ProductCardProps) => {
 		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
 			<a href={href} className="flex h-full flex-col overflow-hidden">
 				<ProductCardMedia
+					product={product}
+					isAvailable={available}
 					displayName={displayName}
 					front={front}
 					back={back}
