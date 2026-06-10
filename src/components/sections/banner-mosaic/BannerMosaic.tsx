@@ -203,7 +203,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 											width={image.layout.mobile.width}
 											height={image.layout.mobile.height}
 											loading={image.loading}
-											fetchpriority={image.fetchPriority}
+											fetchPriority={image.fetchPriority}
 											decoding="async"
 										/>
 									</picture>
