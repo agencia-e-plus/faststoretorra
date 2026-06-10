@@ -55,7 +55,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 			</a>
 
 			<Drawer asPortal backdrop={false} portalZLevel="z-drawer-l1" open={open} onClose={() => setOpen(false)}>
-				<div className="w-full">
+				<div className="h-full w-full">
 					<div className="grid grid-cols-3 items-center px-4 py-[18px] md:hidden">
 						{/* Menu */}
 						<Button

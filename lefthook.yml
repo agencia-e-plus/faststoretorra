@@ -1,5 +1,5 @@
 pre-commit:
-  jobs:
-    - name: format
-      run: bun fmt
-      stage_fixed: true
+    commands:
+        lint:
+            run: bun prettier --write {staged_files}
+            stage_fixed: true
