@@ -2,11 +2,25 @@ import NextImage from 'next/image';
 import type { ImageProps } from 'next/image';
 import { forwardRef } from 'react';
 
-export type Props = ImageProps;
+export type Props = ImageProps & {
+	fetchPriority?: 'high' | 'low' | 'auto';
+};
 
-export const Image = forwardRef<HTMLImageElement, Props>(({ alt = 'Imagem - Lojas Torra', ...props }, ref) => {
-	return <NextImage ref={ref} {...props} alt={alt} />;
-});
+export const Image = forwardRef<HTMLImageElement, Props>(
+	({ alt = 'Imagem - Lojas Torra', fetchPriority, priority, loading, style, ...props }, ref) => {
+		const eager = priority === true || fetchPriority === 'high';
+
+		return (
+			<NextImage
+				ref={ref}
+				{...props}
+				alt={alt}
+				loading={loading ?? (eager ? 'eager' : undefined)}
+				style={{ height: 'auto', ...style }}
+			/>
+		);
+	},
+);
 
 export const ImageSchema: SchemaObject<Props> = {
 	type: 'object',

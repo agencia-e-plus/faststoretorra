@@ -27,7 +27,7 @@ export const BannerCompreERetire = ({
 					<img
 						className="h-[300px] w-full object-cover"
 						loading="eager"
-						fetchPriority="high"
+						fetchpriority="high"
 						src={banner}
 						alt={bannerAlt}
 						width={1920}

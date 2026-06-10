@@ -46,7 +46,7 @@ export function Drawer({
 			className={twMerge('drawer', portalZLevel, openMode === 'rtl' ? 'drawer-end' : undefined, className)}
 			{...props}
 		>
-			<input id={uniqueID} type="checkbox" className="drawer-toggle" checked={open} ref={inputRef} />
+			<input id={uniqueID} type="checkbox" className="drawer-toggle" checked={open} readOnly ref={inputRef} />
 			<div className="drawer-side">
 				{backdrop && <label htmlFor={uniqueID} aria-label="close sidebar" className="drawer-overlay"></label>}
 				{children}

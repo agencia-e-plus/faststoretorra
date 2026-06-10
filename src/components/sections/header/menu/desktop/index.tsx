@@ -5,8 +5,8 @@ import { Icon } from '../../../../ui/Icon';
 export const DesktopMenu = ({ items = [], gaEvent }: MenuProps) => {
 	return (
 		<div className="desktop:flex hidden h-[70px] w-full items-center justify-center gap-0.5 text-sm">
-			{items.map((item) => (
-				<DepartmentItem {...item} />
+			{items.map((item, index) => (
+				<DepartmentItem key={item.label?.url ?? item.label?.text ?? `department-${index}`} {...item} />
 			))}
 		</div>
 	);
@@ -55,8 +55,14 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 		>
 			<div className="flex w-full max-w-[1150px] flex-col gap-5">
 				<div className="scrollbar flex justify-between gap-5 overflow-auto pr-2">
-					{children.map((menuItem) => {
-						return <SubCategoryMenu {...menuItem} departmentLabel={label} />;
+					{children.map((menuItem, index) => {
+						return (
+							<SubCategoryMenu
+								key={menuItem.label?.url ?? menuItem.label?.text ?? `subcategory-${index}`}
+								{...menuItem}
+								departmentLabel={label}
+							/>
+						);
 					})}
 				</div>
 			</div>
@@ -81,9 +87,13 @@ export const SubCategoryMenu = ({
 			)}
 
 			{/* Items */}
-			{children.map(({ label }) => {
+			{children.map(({ label }, index) => {
 				return (
-					<a className="hover:underline" href={url}>
+					<a
+						key={label?.url ?? label?.text ?? `subcategory-item-${index}`}
+						className="hover:underline"
+						href={label?.url}
+					>
 						{label?.text}
 					</a>
 				);

@@ -40,7 +40,11 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 				{/* Slider */}
 				<Slider className="carousel carousel-center gap-6">
 					{items.map(({ image, link }, index) => (
-						<SliderItem index={index} className="carousel-item w-full items-center justify-center">
+						<SliderItem
+							key={link?.url ?? index}
+							index={index}
+							className="carousel-item w-full items-center justify-center"
+						>
 							<Banner image={{ ...image, width, height }} link={link} />
 						</SliderItem>
 					))}

@@ -20,7 +20,7 @@ export const TermList = ({ searchTerm, terms, loading }: Props) => {
 						</span>
 						<ul className="flex flex-col gap-1">
 							{terms?.map(({ value: term }) => (
-								<li>
+								<li key={term}>
 									<a
 										href={`/s?q=${searchTerm ? `${searchTerm} ${term}` : term}`}
 										className="block items-center transition-all hover:underline"

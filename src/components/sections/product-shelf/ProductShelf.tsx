@@ -38,7 +38,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 	if (products.length === 0) return <Loader />;
 
 	const itemsPerPage = isMobile ? 1 : 4;
-	const dotPageStride = Math.ceil(products.length / itemsPerPage);
+	const pageCount = Math.ceil(products.length / itemsPerPage);
 
 	return (
 		<Section {...sectionProps} className="flex justify-center px-4">
@@ -58,7 +58,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 
 				<div>
 					<div className="relative">
-						<div className="container grid grid-cols-[48px_1fr_48px] px-0">
+						<div className="container mx-auto grid grid-cols-[48px_1fr_48px] px-0">
 							<Slider className="carousel col-span-full row-start-2 row-end-5 gap-2 lg:gap-x-4">
 								{products.map((product, index) => (
 									<SliderItem
@@ -101,7 +101,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 
 				<div className="grid h-fit w-full place-items-center">
 					<ul className="z-10 flex flex-wrap justify-center gap-2">
-						{Array.from({ length: dotPageStride }, (_, pageIdx) => (
+						{Array.from({ length: pageCount }, (_, pageIdx) => (
 							<Dot
 								index={pageIdx}
 								key={pageIdx}
@@ -121,7 +121,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 					</a>
 				) : null}
 
-				<SliderJS rootId={id} dotPageStride={dotPageStride} />
+				<SliderJS rootId={id} dotPageStride={itemsPerPage} />
 			</div>
 		</Section>
 	);

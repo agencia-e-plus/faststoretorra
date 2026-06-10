@@ -78,6 +78,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				width={imageWidth}
 				height={imageHeight}
 				loading={imageLoading}
+				className="w-full"
 				{...restImgProps}
 			/>
 			{back?.url ? (

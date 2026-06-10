@@ -24,7 +24,7 @@ export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps
 				width={image.layout.mobile.width}
 				height={image.layout.mobile.height}
 				loading={image.loading}
-				fetchPriority={image.fetchPriority}
+				fetchpriority={image.fetchPriority}
 				decoding="async"
 			/>
 		</picture>

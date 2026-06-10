@@ -149,8 +149,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					price={price}
 					installment={installment}
 				/>
+				{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
 			</a>
-			{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
 		</div>
 	);
 };

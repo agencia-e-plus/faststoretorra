@@ -6,5 +6,5 @@ public
 public/~partytown
 public/sprites.svg
 yarn.lock
-bunn.lock
+bun.lock
 src/styles.generated.css

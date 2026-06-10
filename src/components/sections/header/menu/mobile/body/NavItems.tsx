@@ -93,13 +93,17 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 
 								return child.children;
 							})
-							.map((item) => {
+							.map((item, index) => {
 								const { url, text } = item?.label ?? {};
 
 								if (!url || !text) return null;
 
 								return (
-									<a href={url} className="border-neutral-5 w-full border-b bg-white px-5 py-4">
+									<a
+										key={url ?? `nav-flat-${index}`}
+										href={url}
+										className="border-neutral-5 w-full border-b bg-white px-5 py-4"
+									>
 										{text}
 									</a>
 								);
@@ -108,12 +112,13 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 						{/* Segunda seção de itens / Itens com label */}
 						{children
 							.filter((child) => child.label)
-							.map((child) => {
+							.map((child, index) => {
 								const { children = [], label } = child ?? {};
 								const { text, url } = label ?? {};
 
 								return (
 									<Collapsable
+										key={url ?? text ?? `nav-collapsable-${index}`}
 										className="text-neutral-1 font-lato w-full bg-white"
 										titleNode={
 											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5 font-bold">
@@ -138,8 +143,16 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 										}
 									>
 										<div className="mt-5 flex flex-col">
-											{children.map((navItem) => (
-												<a href={navItem.label?.url} className="menu-item">
+											{children.map((navItem, childIndex) => (
+												<a
+													key={
+														navItem.label?.url ??
+														navItem.label?.text ??
+														`nav-child-${childIndex}`
+													}
+													href={navItem.label?.url}
+													className="menu-item"
+												>
 													{navItem.label?.text}
 												</a>
 											))}
