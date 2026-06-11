@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { NextSeo } from 'next-seo';
 import slugify from 'slugify';
 import { ProductCardSealSchema, type ProductCardSeal } from '../../common/product-card/seal';
 import { ProductCardTimerSchema, type ProductCardTimer } from '../../common/product-card/timer';
@@ -11,6 +12,7 @@ import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
+import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 export interface SearchResultProps {
 	sectionProps: SectionProps;
 	seals?: ProductCardSeal[];
@@ -22,12 +24,13 @@ export interface SearchResultProps {
 
 export const SearchResult = (props: SearchResultProps) => {
 	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [] } = props;
-	const { isLoading, totalCount, products } = useSearchResultContext();
+	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
 
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });
+	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
 
 	useEffect(() => {
 		if (!isLoading) setShowSkeleton(false);
@@ -35,6 +38,7 @@ export const SearchResult = (props: SearchResultProps) => {
 
 	return (
 		<>
+			{hasFilters ? <NextSeo noindex nofollow /> : null}
 			{/* <ModalBuy /> */}
 			{/* {renderModalSimilars && <ModalSimilars />} */}
 			<Section
