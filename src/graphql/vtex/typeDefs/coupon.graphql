@@ -1,0 +1,6 @@
+extend type Query {
+	"""
+	Lista nomes de cupons cadastrados no Master Data (entidade CO).
+	"""
+	masterdataCoupons: [String!]!
+}

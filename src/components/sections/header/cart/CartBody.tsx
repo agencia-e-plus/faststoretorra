@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { twMerge } from 'tailwind-merge';
 import { useCart } from '../../../../hooks/useCart';
 import { useUI } from '../../../../hooks/useUI';
 import { formatPrice } from '../../../../sdk/format';
@@ -6,7 +8,9 @@ import { Drawer } from '../../../ui/Drawer';
 import { Icon } from '../../../ui/Icon';
 import { CartButton } from './CartButton';
 import CartItem from './CartItem';
+import { Coupon } from './Coupon';
 import { FreeShippingBar } from './FreeShippingBar';
+import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
 
 export interface CartBodyProps {
 	loading?: boolean;
@@ -14,19 +18,28 @@ export interface CartBodyProps {
 	currency?: string;
 	freeShippingTarget?: number;
 	checkoutHref?: string;
+	couponMessages?: string;
 }
 
 export const CartBody = ({
 	loading,
 	freeShippingTarget,
 	checkoutHref = '/checkout',
+	couponMessages,
 	locale,
 	currency,
 }: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
-	const { items, total, discounts, subtotal, updateItemQuantity, removeItem, messages } = useCart();
+	const { items, total, discounts, subtotal, updateItemQuantity, removeItem } = useCart();
+	const [shippingPrice, setShippingPrice] = useState<number | null>(null);
 
 	const isEmpty = items.length === 0;
+	const shippingItems = items.map((item) => ({
+		id: item.id,
+		seller: item.seller.identifier,
+		quantity: item.quantity,
+	}));
+	const footerHeightClass = shippingPrice != null ? 'h-[280px]' : 'h-[270px]';
 
 	const dismiss = () => {
 		setCartVisible(false);
@@ -82,20 +95,50 @@ export const CartBody = ({
 							))}
 						</ul>
 
+						{/* Shipping simulation (minicart) placed above footer */}
+						<div className="w-full bg-[#37375B] px-4 pt-[10px] pb-[10px]">
+							<ShippingSimulationMinicart
+								items={shippingItems}
+								shippingPrice={shippingPrice}
+								onShippingChange={setShippingPrice}
+								texts={{
+									label: '',
+									placeholder: 'Insira o seu CEP',
+									button: 'Calcular',
+									dontKnowCEP: 'Não sei meu CEP',
+								}}
+							/>
+						</div>
+
 						{/* Cart Footer */}
-						<footer className="bottom-0 h-[215px] w-full bg-[#f6f6f6]">
+						<footer className={twMerge('bottom-0 z-50 w-full bg-[#f6f6f6]', footerHeightClass)}>
 							{/* Compra */}
 							<div className="flex flex-col gap-3 pt-4 pb-3">
+								<Coupon
+									couponMessages={couponMessages}
+									discountValue={discounts > 0 ? discounts : undefined}
+									currency={currency}
+									locale={locale}
+								/>
+
 								<div className="text-neutral-1 flex w-full justify-between px-4 text-sm">
 									<span>Valor da compra:</span>
 									<span>{formatPrice(total, currency, locale)}</span>
 								</div>
-								{discounts > 0 && (
+
+								{!!discounts && (
 									<div className="flex items-center justify-between px-4">
 										<span className="text-success-700 text-sm">Descontos:</span>
 										<span className="text-success-700 text-sm">
 											{formatPrice(discounts, currency, locale)}
 										</span>
+									</div>
+								)}
+
+								{shippingPrice != null && (
+									<div className="text-neutral-1 flex w-full justify-between px-4 text-sm">
+										<span>Entrega:</span>
+										<span>{formatPrice(shippingPrice, currency, locale)}</span>
 									</div>
 								)}
 							</div>
@@ -104,7 +147,7 @@ export const CartBody = ({
 							<div className="mx-4 flex flex-col items-end justify-end gap-2">
 								<div className="text-neutral-0 flex w-full items-center justify-between font-bold">
 									<span>Subtotal</span>
-									<span>{formatPrice(subtotal, currency, locale)}</span>
+									<span>{formatPrice(subtotal + (shippingPrice ?? 0), currency, locale)}</span>
 								</div>
 							</div>
 
