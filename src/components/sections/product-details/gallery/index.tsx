@@ -26,7 +26,7 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 	const { isMobile } = useDevice();
 
 	return (
-		<div id={galleryRootId}>
+		<div id={galleryRootId} className="contents">
 			<div className="sticky top-[100px] flex w-full flex-col items-center gap-x-12 gap-y-2 max-lg:justify-center lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
 				<div className="relative order-1 mt-6 flex max-h-[600px] items-center gap-y-2 max-lg:justify-center lg:-order-1 lg:mt-0 lg:max-w-[480px] lg:flex-col">
 					<PrevButton className="top-1/2 left-[-18px] grid place-content-center transition-opacity disabled:opacity-50 max-lg:absolute max-lg:-translate-y-1/2 max-md:p-3 md:left-0">
