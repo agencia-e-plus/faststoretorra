@@ -923,3 +923,7 @@ body {
 	border-color: hsl(0 0% 20% / 0.2);
 	border-radius: 0.2rem;
 }
+
+.section-breadcrumb {
+	display: none;
+}

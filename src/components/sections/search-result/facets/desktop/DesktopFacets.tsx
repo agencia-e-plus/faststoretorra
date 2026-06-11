@@ -140,69 +140,69 @@ export const DesktopFacets = ({ matchersFilters = [] }: DesktopFacetsProps) => {
 						) : null}
 					</div>
 
-					{availableFacets.map((facet) => {
-						if (facet.__typename === 'StoreFacetBoolean' && facet.values.length === 0) {
-							return null;
-						}
+					{availableFacets
+						.filter((facet) => !(facet.__typename === 'StoreFacetBoolean' && facet.values.length === 0))
+						.map((facet, index) => {
+							const isFacetOpen =
+								index === 0 ||
+								(facet.__typename === 'StoreFacetRange'
+									? facet.min.selected !== facet.min.absolute ||
+										facet.max.selected !== facet.max.absolute
+									: selectedFacets.some((sf) => sf.key === facet.key) ||
+										facet.values.some((v) => v.selected));
 
-						const isFacetOpen =
-							facet.__typename === 'StoreFacetRange'
-								? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
-								: selectedFacets.some((sf) => sf.key === facet.key) ||
-									facet.values.some((v) => v.selected);
+							const title = facetSectionTitle(facet.label);
 
-						const title = facetSectionTitle(facet.label);
+							return (
+								<li
+									key={`${facet.__typename}-${facet.key}`}
+									className="border-neutral-3 flex flex-col border-b last:border-none"
+								>
+									<details className="group" open={isFacetOpen}>
+										<summary className="flex cursor-pointer items-center justify-between px-1.5">
+											<span className="text-neutral-0 font-lato block py-4 font-semibold">
+												{title}
+											</span>
+											<Icon
+												id="Arrow"
+												width={17}
+												height={8}
+												strokeWidth={16}
+												className="text-primary-700 rotate-0 transition-all duration-400 ease-in-out group-open:rotate-180"
+											/>
+										</summary>
 
-						return (
-							<li
-								key={`${facet.__typename}-${facet.key}`}
-								className="border-neutral-3 flex flex-col border-b last:border-none"
-							>
-								<details className="group" open={isFacetOpen}>
-									<summary className="flex cursor-pointer items-center justify-between px-1.5">
-										<span className="text-neutral-0 font-lato block py-4 font-semibold">
-											{title}
-										</span>
-										<Icon
-											id="Arrow"
-											width={17}
-											height={8}
-											strokeWidth={16}
-											className="text-primary-700 rotate-0 transition-all duration-400 ease-in-out group-open:rotate-180"
-										/>
-									</summary>
-
-									{facet.__typename === 'StoreFacetRange' ? (
-										<FacetRangeBlock
-											facet={facet}
-											onApply={(min, max) => setRangeFacet(facet.key, min, max)}
-										/>
-									) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											matchersFilters={matchersFilters}
-											placeholder={`Busque por ${facet.label.toLowerCase()}`}
-											onToggleValue={onToggleBoolean}
-										/>
-									) : facet.label === 'Tamanho' ? (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											placeholder="Busque por tamanho"
-											onToggleValue={onToggleBoolean}
-										/>
-									) : (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											onToggleValue={onToggleBoolean}
-										/>
-									)}
-								</details>
-							</li>
-						);
-					})}
+										{facet.__typename === 'StoreFacetRange' ? (
+											<FacetRangeBlock
+												facet={facet}
+												onApply={(min, max) => setRangeFacet(facet.key, min, max)}
+											/>
+										) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (
+											<FacetFilterValues
+												facet={facet}
+												selectedFacets={selectedFacets}
+												matchersFilters={matchersFilters}
+												placeholder={`Busque por ${facet.label.toLowerCase()}`}
+												onToggleValue={onToggleBoolean}
+											/>
+										) : facet.label === 'Tamanho' ? (
+											<FacetFilterValues
+												facet={facet}
+												selectedFacets={selectedFacets}
+												placeholder="Busque por tamanho"
+												onToggleValue={onToggleBoolean}
+											/>
+										) : (
+											<FacetFilterValues
+												facet={facet}
+												selectedFacets={selectedFacets}
+												onToggleValue={onToggleBoolean}
+											/>
+										)}
+									</details>
+								</li>
+							);
+						})}
 				</ul>
 			</div>
 		</aside>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { produce } from 'immer';
 
 import { useDevice } from '../../../../hooks/useDevice';
+import { Breadcrumb } from '../../../common/breadcrumb';
 import { BannerProps, BannerSchema } from '../../../ui/Banner';
 import { Icon } from '../../../ui/Icon';
 import { Image, ImageSchema } from '../../../ui/Image';
@@ -48,8 +49,19 @@ export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 	const pageCount = Math.ceil(notFoundBanners.length / itemsPerPage);
 	const showCarouselChrome = notFoundBanners.length > itemsPerPage;
 
+	const notFoundBreadcrumbList = {
+		itemListElement: [{ name: 'Busca não encontrada', item: '#', position: 1 }],
+		numberOfItems: 1,
+	};
+
 	return (
 		<div className="w-full">
+			<div className="container-center px-4 xl:px-0">
+				<div className="flex justify-start">
+					<Breadcrumb breadcrumbList={notFoundBreadcrumbList} />
+				</div>
+			</div>
+
 			{/* Faixa laranja */}
 			<div className="bg-primary-700 mb-14 flex w-full flex-col items-center justify-center">
 				<div className="font-lato container-center flex w-full flex-col items-center justify-between gap-y-4 px-16 py-10 text-white lg:flex-row">

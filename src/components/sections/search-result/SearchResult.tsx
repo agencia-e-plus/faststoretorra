@@ -9,6 +9,7 @@ import { useSearchResultContext } from './SearchResultContext';
 import { Facet } from '../../../hooks/usePLPContext';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
+import { Breadcrumb } from '../../common/breadcrumb';
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
@@ -31,6 +32,7 @@ export const SearchResult = (props: SearchResultProps) => {
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });
 	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
+	const hasBreadcrumb = (breadcrumbList?.itemListElement?.length ?? 0) > 0;
 
 	useEffect(() => {
 		if (!isLoading) setShowSkeleton(false);
@@ -54,6 +56,13 @@ export const SearchResult = (props: SearchResultProps) => {
 				}
 			>
 				<div className="flex w-full flex-col items-center gap-6">
+					{totalCount > 0 && hasBreadcrumb ? (
+						<div className="border-neutral-5 container-center mt-3 w-full border-t px-5 lg:px-0">
+							<div className="flex justify-start">
+								<Breadcrumb breadcrumbList={breadcrumbList} />
+							</div>
+						</div>
+					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
 					{totalCount > 0 && <ProductGallery seals={seals} timers={timers} />}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
