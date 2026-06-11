@@ -21,7 +21,7 @@ export const FooterCopyrightPartners = (props: FooterCopyrightPartnersProps) => 
 				<a href="https://www.agenciaeplus.com.br/" target="_blank" rel="noopener noreferrer">
 					<Icon id="EPlus" width={110} height={20} />
 				</a>
-				<a href="https://vtex.com/br-pt/" target="_blank" rel="noopener noreferrer">
+				<a href="https://www.vtex.com/pt-br/" target="_blank" rel="noopener noreferrer">
 					<Icon id="Vtex" width={60} height={21} />
 				</a>
 			</div>

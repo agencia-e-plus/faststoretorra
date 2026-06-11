@@ -34,6 +34,7 @@ export interface ProductCardProps {
 	ratingValue?: number;
 	variant?: 'wide' | 'default';
 	renderSimilars?: boolean; // Not included in schema
+	onWishlistAdd?: () => void;
 	/** Atributos extras do grid (ex.: data-af-*). */
 	[key: string]: unknown;
 }
@@ -59,6 +60,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		variant: _variant,
 		className: passthroughClassName,
 		renderSimilars = false,
+		onWishlistAdd,
 		...rootHtmlProps
 	} = props;
 
@@ -140,6 +142,7 @@ export const ProductCard = (props: ProductCardProps) => {
 					bottomRightSeals={bottomRightSeals}
 					showOffBadge={showOffBadge}
 					discountPct={discountPct}
+					onWishlistAdd={onWishlistAdd}
 				/>
 				<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
 

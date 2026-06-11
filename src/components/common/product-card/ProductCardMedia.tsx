@@ -1,6 +1,7 @@
 import type { ImageProps } from 'next/image';
 
 import type { Product } from '../../../sdk/vtex/product';
+import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Image } from '../../ui/Image';
 import { ProductCardSizeOverlay } from './ProductCardSizeOverlay';
 import { SealBadge, type ProductCardSeal } from './seal';
@@ -25,6 +26,7 @@ export interface ProductCardMediaProps {
 	bottomRightSeals: ProductCardSeal[];
 	showOffBadge: boolean;
 	discountPct: number;
+	onWishlistAdd?: () => void;
 }
 
 export const ProductCardMedia = (props: ProductCardMediaProps) => {
@@ -43,6 +45,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		bottomRightSeals,
 		showOffBadge,
 		discountPct,
+		onWishlistAdd,
 	} = props;
 
 	return (
@@ -77,6 +80,10 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					))}
 				</div>
 			) : null}
+
+			<div className="absolute top-[10px] right-[15px] z-10 grid">
+				<WishlistButton product={product} onProductAdded={onWishlistAdd} />
+			</div>
 
 			<Image
 				src={front.url ?? ''}

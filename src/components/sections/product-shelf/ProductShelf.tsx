@@ -1,6 +1,9 @@
+import { sendAnalyticsEvent } from '@faststore/sdk';
 import { useId } from 'react';
 
 import { useProducts } from '../../../hooks/useProducts';
+import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
+import { getProductPricing } from '../../../sdk/vtex/product';
 import { SearchProps, SearchPropsSchema } from '../../../sdk/vtex/search';
 import { Icon } from '../../ui/Icon';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
@@ -30,7 +33,7 @@ export interface ProductShelfProps {
 }
 
 export const ProductShelf = (props: ProductShelfProps) => {
-	const { sectionProps, title, seeMore, searchProps, seals, timers } = props;
+	const { sectionProps, title, seeMore, searchProps, seals, timers, itemListId, itemListName } = props;
 	const { products } = useProducts(searchProps);
 	const { isMobile } = useDevice();
 	const id = useId();
@@ -66,7 +69,33 @@ export const ProductShelf = (props: ProductShelfProps) => {
 										index={index}
 										className="group/slide carousel-item w-full max-w-[90%] md:w-[calc((100%-16px)/3)] lg:w-[calc((100%-48px)/4)] lg:pr-0"
 									>
-										<ProductCard product={product} seals={seals} timers={timers} />
+										<ProductCard
+											product={product}
+											seals={seals}
+											timers={timers}
+											onWishlistAdd={() => {
+												const { price } = getProductPricing(product);
+												sendAnalyticsEvent({
+													name: 'add_to_wishlist',
+													params: {
+														items: [
+															mapProductToAnalyticsItem({
+																product,
+																item_list_id: itemListId,
+																item_list_name: itemListName,
+															}),
+														],
+														value: price,
+														// @ts-ignore
+														view: {
+															id: itemListId ?? 'product_shelf',
+															name: itemListName ?? title ?? 'Prateleira de Produtos',
+															pageType: 'showcase',
+														},
+													},
+												});
+											}}
+										/>
 									</SliderItem>
 								))}
 							</Slider>

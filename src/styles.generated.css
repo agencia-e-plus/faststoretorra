@@ -1993,9 +1993,6 @@
   .top-11 {
     top: calc(var(--spacing) * 11);
   }
-  .top-\[-7px\] {
-    top: -7px;
-  }
   .top-\[10px\] {
     top: 10px;
   }
@@ -2062,6 +2059,9 @@
   .right-\[13px\] {
     right: 13px;
   }
+  .right-\[15px\] {
+    right: 15px;
+  }
   .-bottom-1 {
     bottom: calc(var(--spacing) * -1);
   }
@@ -2103,9 +2103,6 @@
   }
   .left-5 {
     left: calc(var(--spacing) * 5);
-  }
-  .left-\[-8px\] {
-    left: -8px;
   }
   .left-\[-18px\] {
     left: -18px;
@@ -4080,15 +4077,6 @@
   .fill-none {
     fill: none;
   }
-  .fill-primary-700 {
-    fill: var(--color-primary-700);
-  }
-  .fill-white {
-    fill: var(--color-white);
-  }
-  .stroke-primary-700 {
-    stroke: var(--color-primary-700);
-  }
   .object-contain {
     object-fit: contain;
   }
@@ -4774,13 +4762,6 @@
       padding-inline: calc(var(--spacing) * 0);
     }
   }
-  .group-hover\:invisible {
-    &:is(:where(.group):hover *) {
-      @media (hover: hover) {
-        visibility: hidden;
-      }
-    }
-  }
   .group-hover\:block {
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
@@ -4952,11 +4933,6 @@
       display: block;
     }
   }
-  .group-data-\[highlight-type\=outlet\]\:block {
-    &:is(:where(.group)[data-highlight-type="outlet"] *) {
-      display: block;
-    }
-  }
   .group-data-\[highlight-type\=outlet\]\:bg-white {
     &:is(:where(.group)[data-highlight-type="outlet"] *) {
       background-color: var(--color-white);
@@ -4965,11 +4941,6 @@
   .group-data-\[highlight-type\=outlet\]\:stroke-primary-700 {
     &:is(:where(.group)[data-highlight-type="outlet"] *) {
       stroke: var(--color-primary-700);
-    }
-  }
-  .group-data-\[highlight-type\=outlet\]\:text-primary-700 {
-    &:is(:where(.group)[data-highlight-type="outlet"] *) {
-      color: var(--color-primary-700);
     }
   }
   .group-data-\[is-white\=\'true\'\]\:text-white {
@@ -5346,13 +5317,6 @@
       }
     }
   }
-  .hover\:fill-primary-700 {
-    &:hover {
-      @media (hover: hover) {
-        fill: var(--color-primary-700);
-      }
-    }
-  }
   .hover\:text-neutral-1 {
     &:hover {
       @media (hover: hover) {
@@ -5394,15 +5358,6 @@
       @media (hover: hover) {
         --tw-outline-style: none;
         outline-style: none;
-      }
-    }
-  }
-  .group-data-\[highlight-type\=outlet\]\:hover\:bg-primary-700 {
-    &:is(:where(.group)[data-highlight-type="outlet"] *) {
-      &:hover {
-        @media (hover: hover) {
-          background-color: var(--color-primary-700);
-        }
       }
     }
   }
@@ -5612,19 +5567,9 @@
       font-weight: var(--font-weight-bold);
     }
   }
-  .data-\[highlight-type\=outlet\]\:block {
-    &[data-highlight-type="outlet"] {
-      display: block;
-    }
-  }
   .data-\[highlight-type\=outlet\]\:bg-primary-700 {
     &[data-highlight-type="outlet"] {
       background-color: var(--color-primary-700);
-    }
-  }
-  .data-\[highlight-type\=outlet\]\:bg-white {
-    &[data-highlight-type="outlet"] {
-      background-color: var(--color-white);
     }
   }
   .data-\[highlight-type\=outlet\]\:font-bold {
@@ -5641,20 +5586,6 @@
   .data-\[highlight-type\=outlet\]\:text-white {
     &[data-highlight-type="outlet"] {
       color: var(--color-white);
-    }
-  }
-  .data-\[highlight-type\=outlet\]\:\[clip-path\:none\] {
-    &[data-highlight-type="outlet"] {
-      clip-path: none;
-    }
-  }
-  .data-\[highlight-type\=outlet\]\:hover\:bg-primary-700 {
-    &[data-highlight-type="outlet"] {
-      &:hover {
-        @media (hover: hover) {
-          background-color: var(--color-primary-700);
-        }
-      }
     }
   }
   .data-\[highlight-type\=outlet\]\:hover\:text-white {
