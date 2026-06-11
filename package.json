@@ -20,7 +20,7 @@
 		"fmt": "prettier --write ."
 	},
 	"dependencies": {
-		"@faststore/cli": "3.99.4",
+		"@faststore/cli": "3.100.2",
 		"autoprefixer": "^10.5.0",
 		"baseline-browser-mapping": "^2.10.19",
 		"caniuse-lite": "^1.0.30001788",
