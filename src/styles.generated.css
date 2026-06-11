@@ -1993,6 +1993,9 @@
   .top-11 {
     top: calc(var(--spacing) * 11);
   }
+  .top-\[-7px\] {
+    top: -7px;
+  }
   .top-\[10px\] {
     top: 10px;
   }
@@ -2100,6 +2103,9 @@
   }
   .left-5 {
     left: calc(var(--spacing) * 5);
+  }
+  .left-\[-8px\] {
+    left: -8px;
   }
   .left-\[-18px\] {
     left: -18px;
@@ -2901,6 +2907,14 @@
       width: var(--size);
       height: var(--size);
     }
+  }
+  .size-4 {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  .size-5 {
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
   }
   .h-0 {
     height: calc(var(--spacing) * 0);
@@ -4063,6 +4077,18 @@
   .mask-repeat {
     mask-repeat: repeat;
   }
+  .fill-none {
+    fill: none;
+  }
+  .fill-primary-700 {
+    fill: var(--color-primary-700);
+  }
+  .fill-white {
+    fill: var(--color-white);
+  }
+  .stroke-primary-700 {
+    stroke: var(--color-primary-700);
+  }
   .object-contain {
     object-fit: contain;
   }
@@ -4748,6 +4774,13 @@
       padding-inline: calc(var(--spacing) * 0);
     }
   }
+  .group-hover\:invisible {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        visibility: hidden;
+      }
+    }
+  }
   .group-hover\:block {
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
@@ -4773,6 +4806,13 @@
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
         scale: 105%;
+      }
+    }
+  }
+  .group-hover\:fill-primary-700 {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        fill: var(--color-primary-700);
       }
     }
   }
@@ -4910,6 +4950,26 @@
   .group-data-\[has-invisible\=true\]\/mosaic\:block {
     &:is(:where(.group\/mosaic)[data-has-invisible="true"] *) {
       display: block;
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:block {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      display: block;
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:bg-white {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      background-color: var(--color-white);
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:stroke-primary-700 {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      stroke: var(--color-primary-700);
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:text-primary-700 {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      color: var(--color-primary-700);
     }
   }
   .group-data-\[is-white\=\'true\'\]\:text-white {
@@ -5286,6 +5346,13 @@
       }
     }
   }
+  .hover\:fill-primary-700 {
+    &:hover {
+      @media (hover: hover) {
+        fill: var(--color-primary-700);
+      }
+    }
+  }
   .hover\:text-neutral-1 {
     &:hover {
       @media (hover: hover) {
@@ -5327,6 +5394,24 @@
       @media (hover: hover) {
         --tw-outline-style: none;
         outline-style: none;
+      }
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:hover\:bg-primary-700 {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--color-primary-700);
+        }
+      }
+    }
+  }
+  .group-data-\[highlight-type\=outlet\]\:hover\:fill-primary-700 {
+    &:is(:where(.group)[data-highlight-type="outlet"] *) {
+      &:hover {
+        @media (hover: hover) {
+          fill: var(--color-primary-700);
+        }
       }
     }
   }
@@ -5527,9 +5612,19 @@
       font-weight: var(--font-weight-bold);
     }
   }
+  .data-\[highlight-type\=outlet\]\:block {
+    &[data-highlight-type="outlet"] {
+      display: block;
+    }
+  }
   .data-\[highlight-type\=outlet\]\:bg-primary-700 {
     &[data-highlight-type="outlet"] {
       background-color: var(--color-primary-700);
+    }
+  }
+  .data-\[highlight-type\=outlet\]\:bg-white {
+    &[data-highlight-type="outlet"] {
+      background-color: var(--color-white);
     }
   }
   .data-\[highlight-type\=outlet\]\:font-bold {
@@ -5546,6 +5641,29 @@
   .data-\[highlight-type\=outlet\]\:text-white {
     &[data-highlight-type="outlet"] {
       color: var(--color-white);
+    }
+  }
+  .data-\[highlight-type\=outlet\]\:\[clip-path\:none\] {
+    &[data-highlight-type="outlet"] {
+      clip-path: none;
+    }
+  }
+  .data-\[highlight-type\=outlet\]\:hover\:bg-primary-700 {
+    &[data-highlight-type="outlet"] {
+      &:hover {
+        @media (hover: hover) {
+          background-color: var(--color-primary-700);
+        }
+      }
+    }
+  }
+  .data-\[highlight-type\=outlet\]\:hover\:text-white {
+    &[data-highlight-type="outlet"] {
+      &:hover {
+        @media (hover: hover) {
+          color: var(--color-white);
+        }
+      }
     }
   }
   .data-\[position-left\=\"true\"\]\:-translate-x-full {

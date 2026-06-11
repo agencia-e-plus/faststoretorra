@@ -22,19 +22,25 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 			<a
 				data-highlight-type={label?.highlightType}
 				href={label?.url}
-				className="text-neutral-0 font-lato border-primary-700 hover:bg-primary-700 data-[highlight-type=outlet]:bg-primary-700 relative flex h-8 items-center justify-center gap-2 overflow-hidden px-2 text-sm transition-all ease-in-out hover:text-white data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold data-[highlight-type=outlet]:text-white"
-				style={{
-					clipPath: 'polygon(0 13%,100% 0,100% 100%,0 87%)',
-				}}
+				className="group text-neutral-0 font-lato data-[highlight-type=outlet]:text-primary-700 relative flex h-8 items-center justify-center gap-2 overflow-hidden px-2 text-sm transition-all ease-in-out hover:text-white data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold data-[highlight-type=outlet]:hover:text-white"
 			>
-				<span className="whitespace-nowrap max-[1331px]:text-xs min-[1332px]:text-sm">{label?.text}</span>
+				<svg
+					className="group-hover:fill-primary-700 group-data-[highlight-type=outlet]:stroke-primary-700 group-data-[highlight-type=outlet]:hover:fill-primary-700 absolute inset-0 h-full w-full fill-none group-data-[highlight-type=outlet]:bg-white"
+					viewBox="0 0 59 33"
+					xmlns="http://www.w3.org/2000/svg"
+					preserveAspectRatio="none"
+				>
+					<path id="Vector" d="M58.5 32.4093 L0.5 30.0 V5.5 L58.5 1.08529 V32.4093Z"></path>
+				</svg>
+
+				<span className="z-10 whitespace-nowrap max-[1331px]:text-xs min-[1332px]:text-sm">{label?.text}</span>
 
 				{hasChildren && (
 					<Icon
 						id="ArrowDown"
 						width={10}
 						height={5.8}
-						className="text-neutral-3 rotate-0 transition-all duration-400 ease-in-out group-hover/department-item:-rotate-180 group-hover/department-item:text-white"
+						className="text-neutral-3 z-10 rotate-0 transition-all duration-400 ease-in-out group-hover/department-item:-rotate-180 group-hover/department-item:text-white"
 					/>
 				)}
 			</a>
