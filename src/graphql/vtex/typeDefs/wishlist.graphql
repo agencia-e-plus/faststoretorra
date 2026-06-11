@@ -1,0 +1,68 @@
+"""
+Item da wishlist no Master Data v2 (`wishlist`), um documento por combinação userId + productId + skuId.
+"""
+type WishlistItem {
+	"""
+	Id do documento no Master Data (quando disponível).
+	"""
+	id: ID
+
+	"""
+	Id do usuário (perfil VTEX / sessão).
+	"""
+	userId: String!
+
+	"""
+	Id do produto no catálogo (product / product group).
+	"""
+	productId: String!
+
+	"""
+	Id do SKU (variante).
+	"""
+	skuId: String!
+}
+
+"""
+Visão agregada da wishlist do usuário.
+"""
+type Wishlist {
+	"""
+	Id sintético ou nulo; favoritos vêm de vários documentos MD.
+	"""
+	id: ID
+
+	"""
+	Usuário dono da lista.
+	"""
+	userId: String!
+
+	"""
+	Itens favoritados.
+	"""
+	items: [WishlistItem!]!
+}
+
+input WishlistItemInput {
+	productId: String!
+	skuId: String!
+}
+
+extend type Query {
+	"""
+	Lista todos os itens da wishlist do `userId` informado (Master Data `wishlist`).
+	"""
+	wishlist(userId: String!): Wishlist
+}
+
+extend type Mutation {
+	"""
+	Adiciona um favorito (cria documento se ainda não existir a mesma trinca userId/productId/skuId).
+	"""
+	addWishlistItem(userId: String!, item: WishlistItemInput!): Wishlist
+
+	"""
+	Remove o favorito correspondente a userId, productId e skuId.
+	"""
+	removeWishlistItem(userId: String!, productId: String!, skuId: String!): Wishlist
+}

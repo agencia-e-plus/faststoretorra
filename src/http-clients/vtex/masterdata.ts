@@ -1,0 +1,62 @@
+import { BASE_URL } from '../../constants';
+import { HttpClient } from '../index';
+
+export type MasterDataMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+
+export interface MasterDataFetchConfig {
+	method?: MasterDataMethod;
+	data?: unknown;
+}
+
+function getMasterDataHeaders(): Record<string, string> {
+	const appKey = process.env.VTEX_APP_KEY;
+	const appToken = process.env.VTEX_APP_TOKEN;
+
+	if (!appKey || !appToken) {
+		throw new Error('VTEX_APP_KEY and VTEX_APP_TOKEN must be set to access Master Data v2');
+	}
+
+	return {
+		Accept: 'application/vnd.vtex.ds.v10+json',
+		'Content-Type': 'application/json',
+		'X-VTEX-API-AppKey': appKey,
+		'X-VTEX-API-AppToken': appToken,
+	};
+}
+
+export class VtexMasterDataHttpClient extends HttpClient {
+	constructor() {
+		super(BASE_URL, getMasterDataHeaders());
+	}
+
+	async fetch<T>(entity: string, path: string, config?: MasterDataFetchConfig): Promise<T | null> {
+		const method = config?.method ?? 'GET';
+		const url = `/api/dataentities/${entity}${path}`;
+
+		try {
+			const response = await globalThis.fetch(`${BASE_URL}${url}`, {
+				method,
+				headers: getMasterDataHeaders(),
+				body: config?.data != null ? JSON.stringify(config.data) : undefined,
+			});
+
+			if (response.status === 404 || response.status === 204) {
+				return null;
+			}
+
+			if (!response.ok) {
+				const body = await response.text();
+				throw new Error(`Master Data request failed (${response.status}): ${body}`);
+			}
+
+			const text = await response.text();
+			return text ? (JSON.parse(text) as T) : null;
+		} catch (error) {
+			if (error instanceof Error && error.message.includes('404')) {
+				return null;
+			}
+
+			throw error;
+		}
+	}
+}

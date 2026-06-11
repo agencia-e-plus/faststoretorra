@@ -114,7 +114,8 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 				{/* WishlistButton */}
 				<div className="ml-auto">
 					<WishlistButton
-						product={product}
+						productID={product.sku}
+						productGroupID={product.isVariantOf.productGroupID}
 						onProductAdded={() => {
 							sendAnalyticsEvent({
 								name: 'add_to_wishlist',

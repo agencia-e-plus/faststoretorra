@@ -82,7 +82,11 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			) : null}
 
 			<div className="absolute top-[10px] right-[15px] z-10 grid">
-				<WishlistButton product={product} onProductAdded={onWishlistAdd} />
+				<WishlistButton
+					productID={product.sku}
+					productGroupID={product.isVariantOf.productGroupID}
+					onProductAdded={onWishlistAdd}
+				/>
 			</div>
 
 			<Image
