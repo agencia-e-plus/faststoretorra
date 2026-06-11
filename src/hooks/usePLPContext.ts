@@ -8,7 +8,7 @@ import {
 } from '@faststore/sdk';
 import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useProducts } from './useProducts';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 
 // ClientProductGalleryQueryQuery
@@ -81,6 +81,27 @@ export const usePLPContext = () => {
 	const { state, setState, itemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
 
+	const queryKey = useMemo(
+		() =>
+			JSON.stringify({
+				sort,
+				term: term ?? '',
+				selectedFacets,
+				itemsPerPage,
+			}),
+		[sort, term, selectedFacets, itemsPerPage],
+	);
+
+	const lastQueryKeyRef = useRef<string | null>(null);
+
+	useEffect(() => {
+		if (lastQueryKeyRef.current !== null && lastQueryKeyRef.current !== queryKey) {
+			setFetchedPages({});
+		}
+
+		lastQueryKeyRef.current = queryKey;
+	}, [queryKey]);
+
 	const { isLoading, products, totalCount } = useProducts({
 		type: 'advanced',
 		selectedFacets: [...selectedFacets, ...MANDATORY_SELECTED_FACETS],
@@ -91,9 +112,12 @@ export const usePLPContext = () => {
 	});
 
 	useEffect(() => {
-		if (fetchedPages[page] && fetchedPages[page].length > 0) return;
-		setFetchedPages((prev) => ({ ...prev, [page]: products }));
-	}, [products, page, setFetchedPages, fetchedPages]);
+		if (isLoading || !products.length) return;
+		setFetchedPages((prev) => {
+			if (prev[page]?.length) return prev;
+			return { ...prev, [page]: products };
+		});
+	}, [products, page, isLoading]);
 
 	// `unique` -> only one value can be selected at a time
 	const toggleFacet = useCallback(
