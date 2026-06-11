@@ -4,7 +4,7 @@
 node_modules
 public
 public/~partytown
-public/sprites.svg
+*.svg
 yarn.lock
 bun.lock
 src/styles.generated.css
