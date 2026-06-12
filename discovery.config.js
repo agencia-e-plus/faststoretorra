@@ -93,4 +93,14 @@ module.exports = {
 	vtexHeadlessCms: {
 		webhookUrls: ['https://torrafaststore.myvtex.com/cms-releases/webhook-releases'],
 	},
+
+	rewrites: async () => ({
+		beforeFiles: [
+			{
+				source: '/sitemap.xml',
+				destination: '/v0/sitemap',
+				locale: false,
+			},
+		],
+	}),
 };
