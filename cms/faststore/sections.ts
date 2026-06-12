@@ -13,6 +13,7 @@ import { BannerMosaicSchema } from '../../src/components/sections/banner-mosaic'
 import { BannerSliderSchema } from '../../src/components/sections/banner-slider';
 import { CampaignCarouselPLPSchema } from '../../src/components/sections/campaign-carousel-plp';
 import { DescriptionSEOPLPSchema } from '../../src/components/sections/description-seo-plp';
+import { SuggestionsPLPSchema } from '../../src/components/sections/suggestions-plp';
 import { ProductShelfSchema } from '../../src/components/sections/product-shelf';
 import { SearchResultSchema } from '../../src/components/sections/search-result';
 import { ProductDetailsSchema } from '../../src/components/sections/product-details';
@@ -57,6 +58,10 @@ const sections: Section[] = [
 	{
 		name: 'DescriptionSEOPLP',
 		schema: DescriptionSEOPLPSchema,
+	},
+	{
+		name: 'SuggestionsPLP',
+		schema: SuggestionsPLPSchema,
 	},
 	{
 		name: 'Benefits',

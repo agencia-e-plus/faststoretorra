@@ -2,6 +2,7 @@ import { BannerMosaic } from './sections/banner-mosaic';
 import { BannerSlider } from './sections/banner-slider';
 import { CampaignCarouselPLP } from './sections/campaign-carousel-plp';
 import { DescriptionSEOPLP } from './sections/description-seo-plp';
+import { SuggestionsPLP } from './sections/suggestions-plp';
 import { Benefits } from './sections/benefits';
 import { GlobalConfig } from './sections/global-config';
 import { Footer } from './sections/footer';
@@ -30,6 +31,7 @@ export default {
 	BannerMosaic,
 	CampaignCarouselPLP,
 	DescriptionSEOPLP,
+	SuggestionsPLP,
 	Benefits,
 	ProductShelf,
 	SearchResult,
