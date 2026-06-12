@@ -22,6 +22,7 @@ const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
 
 export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoading: true,
+	isLoadingMore: false,
 	availableFacets: [],
 	selectedFacets: [],
 	products: [],
@@ -39,6 +40,7 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 
 export type ContextData = {
 	isLoading: boolean;
+	isLoadingMore: boolean;
 	availableFacets: Facet[];
 	selectedFacets: SelectedFacet[];
 	products: Product[];
@@ -73,13 +75,16 @@ type FetchedPages = Record<number, Product[]>;
 export const usePLPContext = () => {
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
-		return Object.values(fetchedPages).flat();
+		return Object.keys(fetchedPages)
+			.sort((a, b) => Number(a) - Number(b))
+			.flatMap((pageKey) => fetchedPages[Number(pageKey)]);
 	}, [fetchedPages]);
 
 	const availableFacets = useAvailableFacets();
 	const searchState = useSearch();
 	const { state, setState, itemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
+	const totalCountRef = useRef(0);
 
 	const queryKey = useMemo(
 		() =>
@@ -97,6 +102,7 @@ export const usePLPContext = () => {
 	useEffect(() => {
 		if (lastQueryKeyRef.current !== null && lastQueryKeyRef.current !== queryKey) {
 			setFetchedPages({});
+			totalCountRef.current = 0;
 		}
 
 		lastQueryKeyRef.current = queryKey;
@@ -118,6 +124,16 @@ export const usePLPContext = () => {
 			return { ...prev, [page]: products };
 		});
 	}, [products, page, isLoading]);
+
+	useEffect(() => {
+		if (totalCount > 0) {
+			totalCountRef.current = totalCount;
+		}
+	}, [totalCount]);
+
+	const stableTotalCount = totalCount > 0 ? totalCount : totalCountRef.current;
+	const isInitialLoading = isLoading && allProducts.length === 0;
+	const isLoadingMore = isLoading && allProducts.length > 0;
 
 	// `unique` -> only one value can be selected at a time
 	const toggleFacet = useCallback(
@@ -182,12 +198,13 @@ export const usePLPContext = () => {
 	);
 
 	return {
-		isLoading,
+		isLoading: isInitialLoading,
+		isLoadingMore,
 		availableFacets,
 		selectedFacets,
 		currentPage: page,
 		products: allProducts,
-		totalCount,
+		totalCount: stableTotalCount,
 		sort,
 		setSort,
 		toggleFacet,

@@ -64,7 +64,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{totalCount > 0 && <ProductGallery seals={seals} timers={timers} />}
+					{(totalCount > 0 || products.length > 0) && <ProductGallery seals={seals} timers={timers} />}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>

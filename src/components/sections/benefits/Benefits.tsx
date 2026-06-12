@@ -81,7 +81,7 @@ export const Benefits = (props: BenefitsProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div id={id} className="bg-neutral-5 relative py-2">
+			<div id={id} className="bg-neutral-5 relative py-3">
 				<h1 className="text-primary-500 sr-only">Lojas Torra</h1>
 				<div className="mx-2 my-0 lg:mx-auto lg:max-w-[1222px]">
 					<Slider className="carousel carousel-center flex items-center justify-between overflow-x-auto">

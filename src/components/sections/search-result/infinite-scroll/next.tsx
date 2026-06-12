@@ -10,25 +10,21 @@ declare global {
 }
 
 export const InfiniteScrollNextButton = () => {
-	const { isLoading, currentPage, loadNextProducts } = useSearchResultContext();
+	const { isLoadingMore, currentPage, loadNextProducts, products, totalCount } = useSearchResultContext();
 	const anchorLinkSEO = '/feminino?page=2';
+	const hasMoreProducts = products.length < totalCount;
+
+	if (!hasMoreProducts) return null;
 
 	return (
 		<Button
 			aria-label="Botão para ver mais produtos"
-			data-show-skeleton={isLoading ? '' : undefined}
-			onClick={async (event) => {
-				const target = event.currentTarget as HTMLElement;
-				target.setAttribute('data-loading', '');
-				try {
-					// await fetchNextPage();
-					loadNextProducts();
+			loading={isLoadingMore}
+			onClick={() => {
+				loadNextProducts();
 
-					if ('konfidencyLoader' in window) {
-						// window.konfidencyLoader.loadShowcase();
-					}
-				} finally {
-					target.removeAttribute('data-loading');
+				if ('konfidencyLoader' in window) {
+					// window.konfidencyLoader.loadShowcase();
 				}
 			}}
 			className="bg-primary-700 hover:bg-primary-500 group h-12 w-52 font-semibold text-white transition-colors"
