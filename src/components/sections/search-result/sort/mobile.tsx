@@ -33,7 +33,7 @@ export const SortSelectorMobile = () => {
 		<div className="relative">
 			<button
 				type="button"
-				className="text-neutral-0 flex cursor-pointer items-center p-0 text-sm"
+				className="text-neutral-0 flex cursor-pointer items-center p-3 text-sm"
 				onClick={() => setOpen(true)}
 				aria-expanded={open}
 				aria-haspopup="dialog"

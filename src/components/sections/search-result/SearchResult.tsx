@@ -21,10 +21,11 @@ export interface SearchResultProps {
 	facets?: Facet[];
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];
+	floatingControls?: boolean;
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [] } = props;
+	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [], floatingControls = true } = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
@@ -64,7 +65,9 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{(totalCount > 0 || products.length > 0) && <ProductGallery seals={seals} timers={timers} />}
+					{(totalCount > 0 || products.length > 0) && (
+						<ProductGallery seals={seals} timers={timers} floatingControls={floatingControls} />
+					)}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>
@@ -96,8 +99,14 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			items: TextSEOPLPEntrySchema,
 		},
 		notFoundBanners: notFoundBannersPropertySchema,
+		floatingControls: {
+			type: 'boolean',
+			title: 'Controles flutuantes (mobile)',
+			description: 'Barra fixa inferior no mobile com filtro, ordenação e layout da vitrine (paridade Deco).',
+			default: true,
+		},
 		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
 		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
-		// floatingControls, renderModalBuy, renderModalSimilars, filterNotDepartament, preload, algolia.
+		// renderModalBuy, renderModalSimilars, filterNotDepartament, preload, algolia.
 	},
 };
