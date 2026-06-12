@@ -4158,6 +4158,9 @@
   .border-b-grey-250 {
     border-bottom-color: var(--color-grey-250);
   }
+  .border-b-neutral-4 {
+    border-bottom-color: var(--color-neutral-4);
+  }
   .border-l-transparent {
     border-left-color: transparent;
   }

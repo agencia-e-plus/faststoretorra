@@ -20,7 +20,7 @@ export const Similars = ({ product }: SimilarsProps) => {
 
 	const currentProductGroupID = isVariantOf.productGroupID;
 
-	if (similars.length === 0) return null;
+	if (similars.length <= 1) return null;
 
 	return (
 		<div data-show-skeleton={isLoading} className="my-8 md:max-w-[440px]">
