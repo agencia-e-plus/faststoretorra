@@ -4,7 +4,7 @@ import { Icon } from '../../../../ui/Icon';
 
 export const DesktopMenu = ({ items = [], gaEvent }: MenuProps) => {
 	return (
-		<div className="desktop:flex hidden h-[70px] w-full items-center justify-center gap-0.5 text-sm">
+		<div className="desktop:flex group-data-[micro-header=true]/header:border-neutral-4 hidden h-[70px] w-full items-center justify-center gap-0.5 text-sm group-data-[micro-header=true]/header:invisible group-data-[micro-header=true]/header:absolute group-data-[micro-header=true]/header:top-[72px] group-data-[micro-header=true]/header:left-0 group-data-[micro-header=true]/header:z-50 group-data-[micro-header=true]/header:border-b group-data-[micro-header=true]/header:bg-white group-data-[micro-header=true]/header:opacity-0 peer-checked:transition-all peer-checked:duration-400 peer-checked:ease-in-out peer-checked:group-data-[micro-header=true]/header:visible! peer-checked:group-data-[micro-header=true]/header:opacity-100! peer-checked:group-data-[micro-header=true]/header:shadow-2xl">
 			{items.map((item, index) => (
 				<DepartmentItem key={item.label?.url ?? item.label?.text ?? `department-${index}`} {...item} />
 			))}

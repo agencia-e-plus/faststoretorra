@@ -2606,6 +2606,9 @@
   .h-\[128px\] {
     height: 128px;
   }
+  .h-\[136px\] {
+    height: 136px;
+  }
   .h-\[250px\] {
     height: 250px;
   }
@@ -3861,8 +3864,14 @@
   .pr-4 {
     padding-right: calc(var(--spacing) * 4);
   }
+  .pr-5 {
+    padding-right: calc(var(--spacing) * 5);
+  }
   .pr-6 {
     padding-right: calc(var(--spacing) * 6);
+  }
+  .pr-9 {
+    padding-right: calc(var(--spacing) * 9);
   }
   .pr-\[12px\] {
     padding-right: 12px;
@@ -4259,6 +4268,11 @@
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
+  .transition-\[max-height\] {
+    transition-property: max-height;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .transition-all {
     transition-property: all;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -4534,11 +4548,6 @@
       opacity: 100%;
     }
   }
-  .group-data-micro-header\/header\:hidden {
-    &:is(:where(.group\/header)[data-micro-header] *) {
-      display: none;
-    }
-  }
   .group-data-\[active\=true\]\:text-neutral-1 {
     &:is(:where(.group)[data-active="true"] *) {
       color: var(--color-neutral-1);
@@ -4577,6 +4586,83 @@
   .group-data-\[logged\=false\]\:hidden {
     &:is(:where(.group)[data-logged="false"] *) {
       display: none;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:invisible {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      visibility: hidden;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:absolute {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      position: absolute;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:top-\[72px\] {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      top: 72px;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:left-0 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      left: calc(var(--spacing) * 0);
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:z-50 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      z-index: 50;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:block {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      display: block;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:flex {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      display: flex;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:hidden {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      display: none;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:h-20 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      height: calc(var(--spacing) * 20);
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:max-h-0 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      max-height: calc(var(--spacing) * 0);
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:border-b {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      border-bottom-style: var(--tw-border-style);
+      border-bottom-width: 1px;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:border-neutral-4 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      border-color: var(--color-neutral-4);
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:bg-white {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      background-color: var(--color-white);
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:opacity-0 {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      opacity: 0%;
+    }
+  }
+  .group-data-\[micro-header\=true\]\/header\:shadow-lg {
+    &:is(:where(.group\/header)[data-micro-header="true"] *) {
+      --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     }
   }
   .group-data-\[selected\=true\]\:block {
@@ -4637,6 +4723,47 @@
   .peer-checked\:grid-rows-\[1fr\] {
     &:is(:where(.peer):checked ~ *) {
       grid-template-rows: 1fr;
+    }
+  }
+  .peer-checked\:transition-all {
+    &:is(:where(.peer):checked ~ *) {
+      transition-property: all;
+      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+      transition-duration: var(--tw-duration, var(--default-transition-duration));
+    }
+  }
+  .peer-checked\:duration-400 {
+    &:is(:where(.peer):checked ~ *) {
+      --tw-duration: 400ms;
+      transition-duration: 400ms;
+    }
+  }
+  .peer-checked\:ease-in-out {
+    &:is(:where(.peer):checked ~ *) {
+      --tw-ease: var(--ease-in-out);
+      transition-timing-function: var(--ease-in-out);
+    }
+  }
+  .peer-checked\:group-data-\[micro-header\=true\]\/header\:visible\! {
+    &:is(:where(.peer):checked ~ *) {
+      &:is(:where(.group\/header)[data-micro-header="true"] *) {
+        visibility: visible !important;
+      }
+    }
+  }
+  .peer-checked\:group-data-\[micro-header\=true\]\/header\:opacity-100\! {
+    &:is(:where(.peer):checked ~ *) {
+      &:is(:where(.group\/header)[data-micro-header="true"] *) {
+        opacity: 100% !important;
+      }
+    }
+  }
+  .peer-checked\:group-data-\[micro-header\=true\]\/header\:shadow-2xl {
+    &:is(:where(.peer):checked ~ *) {
+      &:is(:where(.group\/header)[data-micro-header="true"] *) {
+        --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+        box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+      }
     }
   }
   .marker\:content-\[\"\"\] {
@@ -5615,6 +5742,11 @@
   .md\:hidden {
     @media (width >= 48rem) {
       display: none;
+    }
+  }
+  .md\:max-h-\[40px\] {
+    @media (width >= 48rem) {
+      max-height: 40px;
     }
   }
   .md\:max-h-\[874px\] {

@@ -13,6 +13,9 @@ export interface CustomLinkProps {
 	highlightInMobile?: boolean;
 }
 
+export const filterDesktopLinks = (links: CustomLinkProps[] = []) =>
+	links.filter((link) => link.showInDesktop !== false);
+
 export const CustomLinkSchema: SchemaObject<CustomLinkProps> = {
 	type: 'object',
 	title: 'Item',

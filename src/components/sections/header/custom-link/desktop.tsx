@@ -1,4 +1,4 @@
-import { CustomLinkProps } from '.';
+import { CustomLinkProps, filterDesktopLinks } from '.';
 import { Icon } from '../../../ui/Icon';
 
 export interface DesktopCustomLinksProps {
@@ -6,15 +6,13 @@ export interface DesktopCustomLinksProps {
 }
 
 export const DesktopCustomLinks = ({ links = [] }: DesktopCustomLinksProps) => {
-	if (links.length === 0) return null;
+	const filteredLinks = filterDesktopLinks(links);
 
-	//TODO: Filter links that should be shown in desktop
-	// const filteredLinks = links.filter((link) => link.showInDesktop);
-	// if (filteredLinks.length === 0) return null;
+	if (filteredLinks.length === 0) return null;
 
 	return (
 		<div className="hidden items-center divide-x-2 divide-white text-white lg:flex">
-			{links.map((link) => {
+			{filteredLinks.map((link) => {
 				return <DesktopCustomLink key={link.url} {...link} />;
 			})}
 		</div>

@@ -1,5 +1,7 @@
+import { useId } from 'react';
 import { Logo } from '../../ui/Logo';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Icon } from '../../ui/Icon';
 import { AlertCarousel, AlertCarouselProps, AlertCarouselSchema } from './alert-carousel';
 import { CustomLinkProps, CustomLinkSchema, DesktopCustomLinks } from './custom-link';
 import { MenuProps, MenuSchema } from './menu';
@@ -21,63 +23,80 @@ export interface HeaderProps {
 export const Header = (props: HeaderProps) => {
 	const { sectionProps, alertCarousel, links, menu } = props;
 	const { showMicroHeader } = useScroll();
+	const menuToggleId = useId();
 
 	return (
 		<Section
 			{...sectionProps}
 			className="group/header border-primary-500 z-header sticky top-0"
-			data-micro-header={showMicroHeader ? '' : undefined}
+			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			<header id="header" className="w-full bg-white">
-				{/* Top - Mobile & Desktop */}
-				<div className="bg-secondary-700 flex h-10 justify-center px-4 py-1">
-					<div className="container-center flex w-full justify-between">
-						{/* Alerts */}
-						<AlertCarousel {...alertCarousel} />
+			<header id="header" className="relative w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
+				<span className="sr-only" id={`${menuToggleId}-label`}>
+					Abrir menu
+				</span>
+				<input
+					type="checkbox"
+					id={menuToggleId}
+					className="peer hidden"
+					aria-labelledby={`${menuToggleId}-label`}
+				/>
 
+				{/* Top - Mobile & Desktop */}
+				<div className="bg-secondary-700 flex h-fit justify-center overflow-hidden px-4 transition-[max-height] group-data-[micro-header=true]/header:max-h-0 md:max-h-[40px]">
+					<div className="container-center flex w-full justify-between">
+						<AlertCarousel {...alertCarousel} />
 						<DesktopCustomLinks links={links} />
 					</div>
 				</div>
 
-				{/* Middle bar */}
-				<div className="flex w-full items-center justify-center px-4 py-4">
-					<div className="container-center h-full">
-						{/* Mobile - Menu, Logo & buttons */}
-						<div className="grid grid-cols-3 items-center md:hidden">
-							{/* Menu */}
-							<MobileMenu links={links} menuProps={menu} />
+				{/* Mobile navbar */}
+				<div className="desktop:hidden flex h-[136px] w-full flex-col gap-2 bg-white pr-9 pl-5 group-data-[micro-header=true]/header:h-20">
+					<div className="flex flex-row items-center justify-between py-[18px]">
+						<MobileMenu links={links} menuProps={menu} />
 
-							{/* Logo */}
-							<Logo />
-
-							{/* Buttons */}
-							<div className="flex flex-none items-center justify-end gap-4">
-								<WishlistLink />
-								<Cart />
-							</div>
-						</div>
-
-						{/* Desktop - Logo, Search & buttons */}
-						<div className="hidden items-center justify-between gap-5 md:flex">
-							{/* Logo */}
-							<Logo />
-
-							{/* Search */}
+						<div className="hidden w-full px-5 group-data-[micro-header=true]/header:flex">
 							<Searchbar />
-
-							{/* Buttons */}
-							<div className="flex flex-none items-center justify-end gap-6">
-								<WishlistLink />
-								<User />
-								<Cart />
-							</div>
 						</div>
+
+						<div className="absolute left-1/2 -translate-x-1/2 group-data-[micro-header=true]/header:hidden">
+							<Logo />
+						</div>
+
+						<div className="flex items-center gap-4">
+							<div className="group-data-[micro-header=true]/header:hidden">
+								<WishlistLink />
+							</div>
+							<Cart />
+						</div>
+					</div>
+
+					<div className="w-full max-w-full px-5 group-data-[micro-header=true]/header:hidden">
+						<Searchbar />
 					</div>
 				</div>
 
-				{/* Search - Mobile */}
-				<div className="desktop:hidden w-full max-w-full px-4 py-2 group-data-micro-header/header:hidden">
-					<Searchbar />
+				{/* Desktop - Logo, Search & buttons */}
+				<div className="relative hidden w-full items-center justify-center px-4 py-4 md:flex">
+					<div className="container-center flex h-full items-center justify-between gap-5">
+						<label
+							htmlFor={menuToggleId}
+							className="hidden shrink-0 cursor-pointer pr-5 group-data-[micro-header=true]/header:block"
+							aria-label="Abrir menu"
+						>
+							<Icon id="Bars3" width={30} height={21} />
+						</label>
+
+						<Logo />
+
+						<Searchbar />
+
+						<div className="flex flex-none items-center justify-end gap-6">
+							<WishlistLink />
+							<User />
+							<Cart />
+						</div>
+					</div>
 				</div>
 
 				{/* Menu - Desktop */}
