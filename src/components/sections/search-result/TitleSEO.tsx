@@ -3,6 +3,8 @@ import { useMemo, useState, useEffect } from 'react';
 import { useMatching } from '../../../hooks/useMatching';
 import { MatcherConfigSchema, type Matchable } from '../../../sdk/matcher';
 import { Icon } from '../../ui/Icon';
+import { RichText } from '../../ui/RichText';
+import { twMerge } from 'tailwind-merge';
 
 /** Entrada de título + texto SEO na PLP (paridade com `TextSEO` em `lojastorra-2/components/ui/TitleSEO.tsx`). */
 export interface TextSEO extends Matchable {
@@ -106,11 +108,13 @@ export function TitleSEO({ items }: TitleSEOProps) {
 				</details>
 			) : null}
 			{description ? (
-				<div
-					className={`text-grey-700 text-justify text-xs leading-[18px] lg:text-start lg:text-sm ${
-						showMoreToggle ? 'h-[52px] overflow-hidden peer-open:h-auto' : 'h-auto'
-					} lg:h-auto`}
-					dangerouslySetInnerHTML={{ __html: description }}
+				<RichText
+					className={twMerge(
+						'text-grey-700 text-justify text-xs leading-[18px] lg:text-start lg:text-sm',
+						showMoreToggle ? 'h-[52px] overflow-hidden peer-open:h-auto' : 'h-auto',
+						'lg:h-auto',
+					)}
+					content={description}
 				/>
 			) : null}
 		</div>

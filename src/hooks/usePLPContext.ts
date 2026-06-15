@@ -10,6 +10,7 @@ import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useProducts } from './useProducts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
+import { getFlattenSelectedFacets, parseSearchProps, type SearchProps } from '../sdk/vtex/search';
 
 // ClientProductGalleryQueryQuery
 export type Facet = Filter_FacetsFragment;
@@ -72,7 +73,47 @@ export const useAvailableFacets = () => {
 
 type FetchedPages = Record<number, Product[]>;
 
-export const usePLPContext = () => {
+const buildProductSearchProps = (
+	searchProps: SearchProps | undefined,
+	state: ReturnType<typeof useSearch>['state'],
+	itemsPerPage: number,
+): SearchProps => {
+	const { selectedFacets, page, sort, term } = state;
+	const after = String(page * itemsPerPage);
+
+	if (!searchProps) {
+		return {
+			type: 'advanced',
+			selectedFacets: [...selectedFacets, ...MANDATORY_SELECTED_FACETS],
+			first: itemsPerPage,
+			after,
+			sort,
+			term: term ?? '',
+		};
+	}
+
+	if (searchProps.type === 'advanced') {
+		const configuredQuery = parseSearchProps(searchProps);
+
+		return {
+			type: 'advanced',
+			term: term ?? configuredQuery.term ?? '',
+			selectedFacets: [...getFlattenSelectedFacets(configuredQuery.selectedFacets), ...selectedFacets],
+			sort,
+			first: itemsPerPage,
+			after,
+		};
+	}
+
+	return {
+		...searchProps,
+		sort,
+		first: itemsPerPage,
+		after,
+	};
+};
+
+export const usePLPContext = (searchProps?: SearchProps) => {
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
@@ -89,12 +130,13 @@ export const usePLPContext = () => {
 	const queryKey = useMemo(
 		() =>
 			JSON.stringify({
+				searchProps: searchProps ?? null,
 				sort,
 				term: term ?? '',
 				selectedFacets,
 				itemsPerPage,
 			}),
-		[sort, term, selectedFacets, itemsPerPage],
+		[searchProps, sort, term, selectedFacets, itemsPerPage],
 	);
 
 	const lastQueryKeyRef = useRef<string | null>(null);
@@ -108,14 +150,12 @@ export const usePLPContext = () => {
 		lastQueryKeyRef.current = queryKey;
 	}, [queryKey]);
 
-	const { isLoading, products, totalCount } = useProducts({
-		type: 'advanced',
-		selectedFacets: [...selectedFacets, ...MANDATORY_SELECTED_FACETS],
-		first: itemsPerPage,
-		after: String(page * itemsPerPage),
-		sort,
-		term: term ?? '',
-	});
+	const productSearchProps = useMemo(
+		() => buildProductSearchProps(searchProps, state, itemsPerPage),
+		[searchProps, state, itemsPerPage],
+	);
+
+	const { isLoading, products, totalCount } = useProducts(productSearchProps);
 
 	useEffect(() => {
 		if (isLoading || !products.length) return;

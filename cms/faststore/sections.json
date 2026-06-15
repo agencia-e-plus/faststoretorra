@@ -3275,141 +3275,6 @@
 		"schema": {
 			"title": "Search Result - Lojas Torra",
 			"type": "object",
-			"default": {
-				"sectionProps": {
-					"mobile": {
-						"marginTop": "0px",
-						"marginBottom": "0px"
-					},
-					"desktop": {
-						"marginTop": "0px",
-						"marginBottom": "0px"
-					}
-				},
-				"seals": [
-					{
-						"position": "top-left",
-						"label": "Exemplo",
-						"showInShelf": true,
-						"showInPDP": true,
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "date",
-									"start": "2026-04-01T03:00:00.000Z",
-									"end": "2026-08-10T03:00:00.000Z"
-								},
-								{
-									"matcherType": "cluster",
-									"id": "5608"
-								}
-							]
-						}
-					}
-				],
-				"timers": [
-					{
-						"start": "2226-05-14T16:00:00.000Z",
-						"end": "2027-07-15T03:00:00.000Z",
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "date",
-									"start": "2226-05-14T16:00:00.000Z",
-									"end": "2027-07-15T03:00:00.000Z"
-								},
-								{
-									"matcherType": "url",
-									"urlRegex": "/*"
-								}
-							]
-						},
-						"layout": {
-							"bgColor": "#b85656",
-							"textColor": "#39779d"
-						},
-						"showInShelf": true,
-						"showInPDP": true
-					}
-				],
-				"titlesSEOPLPs": [
-					{
-						"label": "/feminino",
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "url",
-									"urlRegex": "^/feminino$"
-								}
-							]
-						},
-						"title": "Roupas Femininas",
-						"description": "<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>"
-					}
-				],
-				"notFoundBanners": [
-					{
-						"label": "Feminino",
-						"image": {
-							"src": "https://assets.decocache.com/lojastorra-2/4bf9fca0-a996-420a-bbad-c04f54918795/1742417827010-563ab279-99e4-4273-ad68-c209d7e3233d",
-							"alt": "Mulher de conjunto de moletom verde",
-							"width": 140,
-							"height": 189
-						},
-						"link": {
-							"url": "/feminino"
-						}
-					},
-					{
-						"label": "Masculino",
-						"image": {
-							"src": "https://assets.decocache.com/lojastorra-2/2a063acc-53c5-459c-9daa-8fe513dc1095/1742417828413-44ada12a-a629-4e63-9ca6-51e276300096",
-							"alt": "Homem de camiseta preta do Batman ",
-							"width": 140,
-							"height": 189
-						},
-						"link": {
-							"url": "/masculino"
-						}
-					},
-					{
-						"label": "Infantil",
-						"image": {
-							"src": "https://assets.decocache.com/lojastorra-2/7d0c9db9-c546-4b03-af9b-f8807dd50265/1742417829675-0eca9ebf-c13d-4884-9ade-4a247b2140e7",
-							"alt": "Duas crianças felizes com jaqueta e vestido",
-							"width": 140,
-							"height": 189
-						},
-						"link": {
-							"url": "/infantil"
-						}
-					},
-					{
-						"label": "Plus Size",
-						"image": {
-							"src": "https://assets.decocache.com/lojastorra-2/c1e287c8-c44f-4e7e-90c9-77393ae37375/1742417831160-37751727-8eac-4619-b4bc-1a4425f9fe77",
-							"alt": "Homen e mulher plus size com roupas de tons terrosos",
-							"width": 140,
-							"height": 189
-						},
-						"link": {
-							"url": "/plus-size/feminino"
-						}
-					},
-					{
-						"label": "Moda Íntima",
-						"image": {
-							"src": "https://assets.decocache.com/lojastorra-2/fe834f1c-6552-4e28-8f12-0b6715969821/1742417832525-2bb94c82-2087-4d0c-b31f-d31123955d71",
-							"alt": "Homem e mulher com roupas íntimas sorrindo",
-							"width": 140,
-							"height": 189
-						},
-						"link": {
-							"url": "/moda-intima"
-						}
-					}
-				]
-			},
 			"properties": {
 				"sectionProps": {
 					"type": "object",
@@ -3450,6 +3315,152 @@
 							}
 						}
 					}
+				},
+				"searchProps": {
+					"anyOf": [
+						{
+							"type": "object",
+							"title": "ID de coleção",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["cluster"],
+									"default": "cluster"
+								},
+								"clusterId": {
+									"type": "string",
+									"title": "Cluster ID"
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 10
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "IDs de SKUs",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["skus"],
+									"default": "skus"
+								},
+								"skus": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "IDs de produtos",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["products"],
+									"default": "products"
+								},
+								"products": {
+									"type": "array",
+									"title": "Lista de IDs de produtos",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						{
+							"type": "object",
+							"title": "Busca avançada",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["advanced"],
+									"default": "advanced"
+								},
+								"term": {
+									"type": "string",
+									"title": "Termo de busca (opcional)"
+								},
+								"selectedFacets": {
+									"type": "array",
+									"title": "Filtros de busca (opcional)",
+									"items": {
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string"
+											},
+											"value": {
+												"type": "string"
+											}
+										}
+									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 10
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
+								}
+							}
+						}
+					],
+					"title": "Parâmetros de busca",
+					"description": "Define os produtos exibidos em landing pages (coleção, SKUs, IDs ou busca avançada). Em PLPs, deixe vazio para usar termo, filtros e paginação da URL."
 				},
 				"seals": {
 					"type": "array",
@@ -6032,6 +6043,415 @@
 				}
 			},
 			"required": ["section"]
+		}
+	},
+	{
+		"name": "CategoryList",
+		"schema": {
+			"title": "Category List - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {},
+				"interval": 0,
+				"groups": [
+					{
+						"title": " ",
+						"categories": [
+							{
+								"alt": "Quintess",
+								"src": "https://decoims.com/lojastorra-2/8de07b6b-f1be-4b75-b5be-f79917f68482/Quintess.png",
+								"href": "/quintess",
+								"gaEvent": {
+									"promotionName": "quintess_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Marguerite",
+								"src": "https://decoims.com/lojastorra-2/13ecae4d-95ed-48c3-8950-cf4bb5256fe1/Marguerite.png",
+								"href": "/marguerite",
+								"gaEvent": {
+									"promotionName": "marguerite_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Berry & Co",
+								"src": "https://decoims.com/lojastorra-2/c1bb23b8-0167-4ca4-8119-3266f05f7427/Berry-Co.png",
+								"href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=berry---co-",
+								"gaEvent": {
+									"promotionName": "berryeco_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Beira Rio",
+								"src": "https://decoims.com/lojastorra-2/7309da7f-cc66-4081-aa16-e17791a0bdfb/Beira-Rio.png",
+								"href": "/beira-rio",
+								"gaEvent": {
+									"promotionName": "beirario_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Moleca",
+								"src": "https://decoims.com/lojastorra-2/a8b15f22-ed0a-45b6-96bb-fd3048043fd1/Moleca.png",
+								"href": "/moleca",
+								"gaEvent": {
+									"promotionName": "moleca_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Kolosh",
+								"src": "https://decoims.com/lojastorra-2/87c83f73-3f9d-49e9-bf93-86077546619f/Kolosh.png",
+								"href": "/kolosh",
+								"gaEvent": {
+									"promotionName": "kolosh_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Biotipo",
+								"src": "https://decoims.com/lojastorra-2/f7380b1e-2232-46e6-b8c7-b945530991c3/Biotipo.png",
+								"href": "/biotipo",
+								"gaEvent": {
+									"promotionName": "Biotipo_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Sawary",
+								"src": "https://decoims.com/lojastorra-2/d6cbadad-6268-438d-8706-ca878245dd9f/Sawary.png",
+								"href": "/sawary",
+								"gaEvent": {
+									"promotionName": "sawary_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Olympikus",
+								"src": "https://decoims.com/lojastorra-2/0f4006fe-5833-4f61-b1bf-f86cb937158f/Olympikus.png",
+								"href": "/olympikus",
+								"gaEvent": {
+									"promotionName": "Olympikus_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Lacoste",
+								"src": "https://decoims.com/lojastorra-2/96e0170d-d04b-470c-b463-be591bc9ad0d/Lacoste.png",
+								"href": "/lacoste",
+								"gaEvent": {
+									"promotionName": "lacoste_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Torra",
+								"src": "https://decoims.com/lojastorra-2/eea45b4d-b50f-44e6-9082-1dc53e56a1a6/Torra.png",
+								"href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=torra",
+								"gaEvent": {
+									"promotionName": "Torra_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Nike",
+								"src": "https://decoims.com/lojastorra-2/ff093b82-a140-48ea-b10a-9ea10859fab1/Nike.png",
+								"href": "/nike",
+								"gaEvent": {
+									"promotionName": "nike_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Mooncity",
+								"src": "https://decoims.com/lojastorra-2/d92b4304-e297-4b41-a56d-b74ead7c2ff6/Mooncity.png",
+								"href": "/mooncity",
+								"gaEvent": {
+									"promotionName": "Mooncity_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Vizzano",
+								"src": "https://decoims.com/lojastorra-2/185c80d5-8103-4008-a5ac-a017467064d4/Vizzano.png",
+								"href": "/vizzano",
+								"gaEvent": {
+									"promotionName": "vizzano_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Modare",
+								"src": "https://decoims.com/lojastorra-2/d6ea8316-7ecc-47e9-874b-5672d2cef4f3/Modare.png",
+								"href": "/modare",
+								"gaEvent": {
+									"promotionName": "modare_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Vizzano",
+								"src": "https://decoims.com/lojastorra-2/185c80d5-8103-4008-a5ac-a017467064d4/Vizzano.png",
+								"href": "/vizzano",
+								"gaEvent": {
+									"promotionName": "vizzano_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Mormaii",
+								"src": "https://decoims.com/lojastorra-2/5847ad2d-3f14-4cdb-994c-477168557cfa/Mormaii.png",
+								"href": "/mormaii",
+								"gaEvent": {
+									"promotionName": "mormaii_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "NBA",
+								"src": "https://decoims.com/lojastorra-2/b7efe04a-4dae-4040-92f8-e5c6e433ed97/NBA.png",
+								"href": "/nba",
+								"gaEvent": {
+									"promotionName": "nba_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Ecko Unltd",
+								"src": "https://decoims.com/lojastorra-2/cf5384b6-c72d-4e68-b0c8-a01674da49f2/Ecko.png",
+								"href": "/ecko",
+								"gaEvent": {
+									"promotionName": "ecko_lp-grandes-marcas"
+								}
+							},
+							{
+								"alt": "Gangster",
+								"src": "https://decoims.com/lojastorra-2/6b32dd26-177a-4d65-a69a-bae054e449cc/Gangster.png",
+								"href": "/gangster",
+								"gaEvent": {
+									"promotionName": "gangster_lp-grandes-marcas"
+								}
+							}
+						]
+					}
+				]
+			},
+			"description": "Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro na URL (filter.).",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"groups": {
+					"type": "array",
+					"title": "Grupos",
+					"items": {
+						"type": "object",
+						"title": "Grupo de categorias",
+						"required": ["title", "categories"],
+						"properties": {
+							"matcherConfig": {
+								"type": "object",
+								"title": "Configuração de exibição (matcher)",
+								"description": "Defina as condições de visibilidade do elemento",
+								"properties": {
+									"matchers": {
+										"type": "array",
+										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+										"items": {
+											"anyOf": [
+												{
+													"type": "object",
+													"title": "Período",
+													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["date"],
+															"default": "date"
+														},
+														"start": {
+															"title": "Data de início (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														},
+														"end": {
+															"title": "Data de fim (opcional)",
+															"type": "string",
+															"widget": {
+																"ui:widget": "date-time"
+															}
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Padrão de URL (regex)",
+													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["url"],
+															"default": "url"
+														},
+														"urlRegex": {
+															"title": "Regex da URL",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Produto (grupo)",
+													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["product"],
+															"default": "product"
+														},
+														"id": {
+															"title": "ID do produto",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Cluster",
+													"description": "Defina o cluster onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["cluster"],
+															"default": "cluster"
+														},
+														"id": {
+															"title": "ID do cluster",
+															"type": "string"
+														}
+													}
+												},
+												{
+													"type": "object",
+													"title": "Categoria",
+													"description": "Defina a categoria onde o elemento deve ser exibido",
+													"properties": {
+														"matcherType": {
+															"type": "string",
+															"enum": ["category"],
+															"default": "category"
+														},
+														"id": {
+															"title": "ID da categoria",
+															"type": "string"
+														}
+													}
+												}
+											]
+										}
+									}
+								}
+							},
+							"title": {
+								"type": "string",
+								"title": "Texto da seção"
+							},
+							"categories": {
+								"type": "array",
+								"title": "Categorias",
+								"items": {
+									"type": "object",
+									"title": "Categoria",
+									"required": ["src", "href"],
+									"properties": {
+										"src": {
+											"type": "string",
+											"title": "Imagem",
+											"widget": {
+												"ui:widget": "media-gallery"
+											}
+										},
+										"alt": {
+											"type": "string",
+											"title": "Texto alternativo"
+										},
+										"href": {
+											"type": "string",
+											"title": "Link"
+										},
+										"label": {
+											"type": "string",
+											"title": "Texto",
+											"description": "Texto que aparece abaixo da imagem"
+										},
+										"openInNewTab": {
+											"type": "boolean",
+											"title": "Abrir em nova aba",
+											"default": false
+										},
+										"gaEvent": {
+											"type": "object",
+											"title": "Evento Analytics (opcional)",
+											"properties": {
+												"promotionID": {
+													"type": "string",
+													"title": "promotion-id"
+												},
+												"promotionName": {
+													"type": "string",
+													"title": "promotion-name"
+												},
+												"locationID": {
+													"type": "string",
+													"title": "location-id"
+												},
+												"creativeName": {
+													"type": "string",
+													"title": "creative-name"
+												},
+												"creativeSlot": {
+													"type": "string",
+													"title": "creative-slot"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"interval": {
+					"type": "number",
+					"title": "Intervalo do autoplay (segundos)",
+					"description": "0 desliga o avanço automático.",
+					"default": 0
+				}
+			}
 		}
 	}
 ]

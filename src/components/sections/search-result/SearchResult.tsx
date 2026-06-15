@@ -6,7 +6,7 @@ import { ProductCardTimerSchema, type ProductCardTimer } from '../../common/prod
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 import { SEARCH_RESULT_MOCK } from './search-result.mock';
 import { useSearchResultContext } from './SearchResultContext';
-import { Facet } from '../../../hooks/usePLPContext';
+import { SearchProps, SearchPropsSchema } from '../../../sdk/vtex/search';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
 import { Breadcrumb } from '../../common/breadcrumb';
@@ -16,9 +16,10 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 export interface SearchResultProps {
 	sectionProps: SectionProps;
+	/** Parâmetros de busca fixos para landing pages. Omitir em PLPs para usar a busca dinâmica da URL. */
+	searchProps?: SearchProps;
 	seals?: ProductCardSeal[];
 	timers?: ProductCardTimer[];
-	facets?: Facet[];
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];
 	floatingControls?: boolean;
@@ -78,9 +79,14 @@ export const SearchResult = (props: SearchResultProps) => {
 export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 	type: 'object',
 	title: 'Search Result - Lojas Torra',
-	default: SEARCH_RESULT_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
+		searchProps: {
+			...SearchPropsSchema,
+			title: 'Parâmetros de busca',
+			description:
+				'Define os produtos exibidos em landing pages (coleção, SKUs, IDs ou busca avançada). Em PLPs, deixe vazio para usar termo, filtros e paginação da URL.',
+		},
 		seals: {
 			type: 'array',
 			title: 'Selos',

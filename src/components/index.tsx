@@ -22,6 +22,7 @@ import { ContactUs } from './sections/institutional/contact-us';
 import { ExchangesAndReturns } from './sections/institutional/exchanges-and-returns';
 import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 import { Paragraph } from './sections/paragraph';
+import { CategoryList } from './sections/category-list';
 
 // Exports all sections
 
@@ -50,4 +51,5 @@ export default {
 	ExchangesAndReturns,
 	BannerCompreERetire,
 	Paragraph,
+	CategoryList,
 };

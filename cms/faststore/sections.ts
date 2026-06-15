@@ -29,6 +29,7 @@ import { ContactUsSchema } from '../../src/components/sections/institutional/con
 import { ExchangesAndReturnsSchema } from '../../src/components/sections/institutional/exchanges-and-returns';
 import { BannerCompreERetireSchema } from '../../src/components/sections/banner-compre-e-retire';
 import { ParagraphSchema } from '../../src/components/sections/paragraph';
+import { CategoryListSchema } from '../../src/components/sections/category-list';
 
 type Section = {
 	name: string;
@@ -131,6 +132,10 @@ const sections: Section[] = [
 	{
 		name: 'Paragraph',
 		schema: ParagraphSchema,
+	},
+	{
+		name: 'CategoryList',
+		schema: CategoryListSchema,
 	},
 ];
 

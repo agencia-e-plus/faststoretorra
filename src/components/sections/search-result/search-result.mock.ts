@@ -6,6 +6,13 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },
 	},
+	// Em landing pages, preencha `searchProps` (ex.: coleção, busca avançada). Em PLPs, omita para usar a URL.
+	searchProps: {
+		type: 'cluster',
+		clusterId: '5608',
+		first: 24,
+		sort: 'score_desc',
+	},
 	seals: [
 		{
 			position: 'top-left',
