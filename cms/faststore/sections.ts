@@ -20,6 +20,7 @@ import { ProductDetailsSchema } from '../../src/components/sections/product-deta
 import { BuyTogetherSchema } from '../../src/components/sections/buy-together';
 import { CodePlayerSchema } from '../../src/components/sections/code-player';
 import { KonfidencyReviewsSchema } from '../../src/components/sections/konfidency-reviews';
+import { KonfidencyStoreReviewCarouselSchema } from '../../src/components/sections/konfidency-store-review-carousel';
 import { InstitutionalMenuSchema } from '../../src/components/sections/institutional/menu';
 import { StaticBreadcrumbSchema } from '../../src/components/sections/breadcrumb';
 import { AboutUsSchema } from '../../src/components/sections/institutional/about-us';
@@ -94,6 +95,10 @@ const sections: Section[] = [
 	{
 		name: 'KonfidencyReviews',
 		schema: KonfidencyReviewsSchema,
+	},
+	{
+		name: 'KonfidencyStoreReviewCarousel',
+		schema: KonfidencyStoreReviewCarouselSchema,
 	},
 	{
 		name: 'InstitutionalMenu',

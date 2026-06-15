@@ -13,6 +13,7 @@ import { ProductDetails } from './sections/product-details';
 import { BuyTogether } from './sections/buy-together';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
+import { KonfidencyStoreReviewCarousel } from './sections/konfidency-store-review-carousel';
 import { InstitutionalMenu } from './sections/institutional/menu';
 import { StaticBreadcrumb } from './sections/breadcrumb';
 import { AboutUs } from './sections/institutional/about-us';
@@ -40,6 +41,7 @@ export default {
 	Footer,
 	CodePlayer,
 	KonfidencyReviews,
+	KonfidencyStoreReviewCarousel,
 	InstitutionalMenu,
 	StaticBreadcrumb,
 	AboutUs,
