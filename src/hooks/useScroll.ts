@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 
 const DEFAULT_SCROLL_THRESHOLD_PX = 120;
+/** Só desliga o micro header no topo; evita flicker quando o header encolhe e o scrollY cai. */
+const MICRO_HEADER_HIDE_SCROLL_Y_PX = 0;
 
 /** Micro header ativo quando scrollY >= threshold (paridade com Deco MicroHeaderSetup). */
 export function useScroll(scrollThresholdPx: number = DEFAULT_SCROLL_THRESHOLD_PX) {
@@ -10,8 +12,11 @@ export function useScroll(scrollThresholdPx: number = DEFAULT_SCROLL_THRESHOLD_P
 		let rafId = 0;
 
 		const syncMicroHeader = () => {
-			const showMicro = window.scrollY >= scrollThresholdPx;
-			setShowMicroHeader((prev) => (prev === showMicro ? prev : showMicro));
+			const scrollY = window.scrollY;
+			setShowMicroHeader((prev) => {
+				const showMicro = prev ? scrollY > MICRO_HEADER_HIDE_SCROLL_Y_PX : scrollY >= scrollThresholdPx;
+				return prev === showMicro ? prev : showMicro;
+			});
 		};
 
 		const onScroll = () => {
