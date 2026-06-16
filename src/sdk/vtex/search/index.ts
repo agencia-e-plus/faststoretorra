@@ -19,7 +19,34 @@ export interface AdvancedSearchProps extends Partial<ClientManyProductsQueryQuer
 	type: 'advanced';
 }
 
+/** Busca derivada da URL / contexto PLP (`usePLP` + `useSearch`). Aceita defaults opcionais (ex.: `sort`, `first`). */
+export interface AutoSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
+	type: 'auto';
+}
+
 export type SearchProps = ClusterSearchProps | SkusSearchProps | ProductsSearchProps | AdvancedSearchProps;
+
+export type SearchResultSearchProps = AutoSearchProps | SearchProps;
+
+export const isAutoSearchProps = (
+	searchProps?: SearchResultSearchProps,
+): searchProps is AutoSearchProps | undefined => {
+	return searchProps == null || searchProps.type === 'auto';
+};
+
+export const getAutoSearchDefaults = (
+	searchProps?: SearchResultSearchProps,
+): Partial<ClientManyProductsQueryQueryVariables> | undefined => {
+	if (!searchProps || searchProps.type !== 'auto') return undefined;
+
+	const { type: _, ...defaults } = searchProps;
+	return defaults;
+};
+
+export const resolveSearchResultSearchProps = (searchProps?: SearchResultSearchProps): SearchProps | undefined => {
+	if (isAutoSearchProps(searchProps)) return undefined;
+	return searchProps;
+};
 
 export const getFlattenSelectedFacets = (
 	selectedFacets: IStoreSelectedFacet[] | IStoreSelectedFacet | undefined,
@@ -91,6 +118,36 @@ export const parseSearchProps = (props?: SearchProps): ClientManyProductsQueryQu
 	}
 };
 
+const searchSortPropertySchema = {
+	type: 'string',
+	title: 'Ordenação dos produtos',
+	enum: [
+		'discount_desc',
+		'name_asc',
+		'name_desc',
+		'orders_desc',
+		'price_asc',
+		'price_desc',
+		'release_desc',
+		'score_desc',
+	],
+	enumNames: [
+		'Desconto (maior para menor)',
+		'Nome (A-Z)',
+		'Nome (Z-A)',
+		'Pedidos (maior para menor)',
+		'Preço (menor para maior)',
+		'Preço (maior para menor)',
+		'Data de lançamento (maior para menor)',
+		'Score (maior para menor)',
+	],
+} as const;
+
+const searchPageSizePropertySchema = {
+	type: 'number',
+	title: 'Quantidade de produtos',
+} as const;
+
 export const SearchPropsSchema: SchemaObject<SearchProps> = {
 	anyOf: [
 		{
@@ -99,32 +156,8 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 			properties: {
 				type: { type: 'string', enum: ['cluster'], default: 'cluster' },
 				clusterId: { type: 'string', title: 'Cluster ID' },
-				first: { type: 'number', title: 'Quantidade de produtos', default: 10 },
-				sort: {
-					type: 'string',
-					title: 'Ordenação dos produtos',
-					enum: [
-						'discount_desc',
-						'name_asc',
-						'name_desc',
-						'orders_desc',
-						'price_asc',
-						'price_desc',
-						'release_desc',
-						'score_desc',
-					],
-					enumNames: [
-						'Desconto (maior para menor)',
-						'Nome (A-Z)',
-						'Nome (Z-A)',
-						'Pedidos (maior para menor)',
-						'Preço (menor para maior)',
-						'Preço (maior para menor)',
-						'Data de lançamento (maior para menor)',
-						'Score (maior para menor)',
-					],
-					default: 'release_desc',
-				},
+				first: { ...searchPageSizePropertySchema, default: 10 },
+				sort: { ...searchSortPropertySchema, default: 'release_desc' },
 			},
 		},
 		{
@@ -154,33 +187,35 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 					title: 'Filtros de busca (opcional)',
 					items: { type: 'object', properties: { key: { type: 'string' }, value: { type: 'string' } } },
 				},
-				first: { type: 'number', title: 'Quantidade de produtos', default: 10 },
-				sort: {
-					type: 'string',
-					title: 'Ordenação dos produtos',
-					enum: [
-						'discount_desc',
-						'name_asc',
-						'name_desc',
-						'orders_desc',
-						'price_asc',
-						'price_desc',
-						'release_desc',
-						'score_desc',
-					],
-					enumNames: [
-						'Desconto (maior para menor)',
-						'Nome (A-Z)',
-						'Nome (Z-A)',
-						'Pedidos (maior para menor)',
-						'Preço (menor para maior)',
-						'Preço (maior para menor)',
-						'Data de lançamento (maior para menor)',
-						'Score (maior para menor)',
-					],
-					default: 'release_desc',
-				},
+				first: { ...searchPageSizePropertySchema, default: 10 },
+				sort: { ...searchSortPropertySchema, default: 'release_desc' },
 			},
 		},
+	],
+};
+
+export const SearchResultSearchPropsSchema: SchemaObject<SearchResultSearchProps> = {
+	title: 'Parâmetros de busca',
+	description:
+		'Automático usa termo, filtros e paginação da URL (PLP). Nas demais opções, define produtos fixos para landing pages.',
+	default: { type: 'auto' },
+	anyOf: [
+		{
+			type: 'object',
+			title: 'Automático (URL / PLP)',
+			properties: {
+				type: { type: 'string', enum: ['auto'], default: 'auto' },
+				term: { type: 'string', title: 'Termo de busca padrão (opcional)' },
+				selectedFacets: {
+					type: 'array',
+					title: 'Filtros base (opcional)',
+					description: 'Filtros sempre aplicados; termo, filtros e paginação da URL são somados por cima.',
+					items: { type: 'object', properties: { key: { type: 'string' }, value: { type: 'string' } } },
+				},
+				first: { ...searchPageSizePropertySchema, title: 'Produtos por página (padrão)', default: 24 },
+				sort: { ...searchSortPropertySchema, title: 'Ordenação padrão' },
+			},
+		},
+		...(SearchPropsSchema.anyOf ?? []),
 	],
 };

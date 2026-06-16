@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NextSeo } from 'next-seo';
 import slugify from 'slugify';
-import { ProductCardSealSchema, type ProductCardSeal } from '../../common/product-card/seal';
-import { ProductCardTimerSchema, type ProductCardTimer } from '../../common/product-card/timer';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { SEARCH_RESULT_MOCK } from './search-result.mock';
 import { useSearchResultContext } from './SearchResultContext';
-import { SearchProps, SearchPropsSchema } from '../../../sdk/vtex/search';
+import { SearchResultSearchProps, SearchResultSearchPropsSchema } from '../../../sdk/vtex/search';
 import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
 import { Breadcrumb } from '../../common/breadcrumb';
@@ -16,17 +13,15 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 export interface SearchResultProps {
 	sectionProps: SectionProps;
-	/** Parâmetros de busca fixos para landing pages. Omitir em PLPs para usar a busca dinâmica da URL. */
-	searchProps?: SearchProps;
-	seals?: ProductCardSeal[];
-	timers?: ProductCardTimer[];
+	/** Parâmetros de busca. Use `auto` (padrão) em PLPs; defina coleção/SKUs/busca avançada em landing pages. */
+	searchProps?: SearchResultSearchProps;
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];
 	floatingControls?: boolean;
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, seals, timers, titlesSEOPLPs, notFoundBanners = [], floatingControls = true } = props;
+	const { sectionProps, titlesSEOPLPs, notFoundBanners = [], floatingControls = true } = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
@@ -66,9 +61,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{(totalCount > 0 || products.length > 0) && (
-						<ProductGallery seals={seals} timers={timers} floatingControls={floatingControls} />
-					)}
+					{(totalCount > 0 || products.length > 0) && <ProductGallery floatingControls={floatingControls} />}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>
@@ -81,22 +74,7 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 	title: 'Search Result - Lojas Torra',
 	properties: {
 		sectionProps: SectionSchema,
-		searchProps: {
-			...SearchPropsSchema,
-			title: 'Parâmetros de busca',
-			description:
-				'Define os produtos exibidos em landing pages (coleção, SKUs, IDs ou busca avançada). Em PLPs, deixe vazio para usar termo, filtros e paginação da URL.',
-		},
-		seals: {
-			type: 'array',
-			title: 'Selos',
-			items: ProductCardSealSchema,
-		},
-		timers: {
-			type: 'array',
-			title: 'Cronômetros',
-			items: ProductCardTimerSchema,
-		},
+		searchProps: SearchResultSearchPropsSchema,
 		titlesSEOPLPs: {
 			type: 'array',
 			title: 'Títulos e textos SEO (PLP)',

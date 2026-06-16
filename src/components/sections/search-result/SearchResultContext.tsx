@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { ContextData, DEFAULT_CONTEXT_DATA, usePLPContext } from '../../../hooks/usePLPContext';
-import type { SearchProps } from '../../../sdk/vtex/search';
+import type { SearchResultSearchProps } from '../../../sdk/vtex/search';
 
 export const SearchResultContext = createContext<ContextData>(DEFAULT_CONTEXT_DATA);
 
@@ -9,10 +9,10 @@ export const useSearchResultContext = () => {
 };
 
 export interface SearchResultProviderProps extends React.PropsWithChildren {
-	searchProps?: SearchProps;
+	searchProps?: SearchResultSearchProps;
 }
 
-export const SearchResultProvider = ({ children, searchProps }: SearchResultProviderProps) => {
+export const SearchResultProvider = ({ children, searchProps = { type: 'auto' } }: SearchResultProviderProps) => {
 	const plpContext = usePLPContext(searchProps);
 
 	return <SearchResultContext.Provider value={plpContext}>{children}</SearchResultContext.Provider>;

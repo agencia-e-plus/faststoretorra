@@ -6,59 +6,7 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },
 	},
-	// Em landing pages, preencha `searchProps` (ex.: coleção, busca avançada). Em PLPs, omita para usar a URL.
-	searchProps: {
-		type: 'cluster',
-		clusterId: '5608',
-		first: 24,
-		sort: 'score_desc',
-	},
-	seals: [
-		{
-			position: 'top-left',
-			label: 'Exemplo',
-			showInShelf: true,
-			showInPDP: true,
-			matcherConfig: {
-				matchers: [
-					{
-						matcherType: 'date',
-						start: '2026-04-01T03:00:00.000Z',
-						end: '2026-08-10T03:00:00.000Z',
-					},
-					{
-						matcherType: 'cluster',
-						id: '5608',
-					},
-				],
-			},
-		},
-	],
-	timers: [
-		{
-			start: '2226-05-14T16:00:00.000Z',
-			end: '2027-07-15T03:00:00.000Z',
-			matcherConfig: {
-				matchers: [
-					{
-						matcherType: 'date',
-						start: '2226-05-14T16:00:00.000Z',
-						end: '2027-07-15T03:00:00.000Z',
-					},
-					{
-						matcherType: 'url',
-						urlRegex: '/*',
-					},
-				],
-			},
-			layout: {
-				bgColor: '#b85656',
-				textColor: '#39779d',
-			},
-			showInShelf: true,
-			showInPDP: true,
-		},
-	],
+	searchProps: { type: 'auto' },
 	titlesSEOPLPs: [
 		{
 			label: '/feminino',

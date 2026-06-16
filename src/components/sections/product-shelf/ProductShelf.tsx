@@ -9,8 +9,6 @@ import { Icon } from '../../ui/Icon';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
-import { type ProductCardSeal, ProductCardSealSchema } from '../../common/product-card/seal';
-import { type ProductCardTimer, ProductCardTimerSchema } from '../../common/product-card/timer';
 import { ProductCard } from '../../common/product-card';
 import { PRODUCT_SHELF_MOCK } from './product-shelf.mock';
 import { Loader } from '../../ui/Loader';
@@ -28,12 +26,10 @@ export interface ProductShelfProps {
 	searchProps: SearchProps;
 	itemListId?: string;
 	itemListName?: string;
-	seals?: ProductCardSeal[];
-	timers?: ProductCardTimer[];
 }
 
 export const ProductShelf = (props: ProductShelfProps) => {
-	const { sectionProps, title, seeMore, searchProps, seals, timers, itemListId, itemListName } = props;
+	const { sectionProps, title, seeMore, searchProps, itemListId, itemListName } = props;
 	const { products } = useProducts(searchProps);
 	const { isMobile } = useDevice();
 	const id = useId();
@@ -71,8 +67,6 @@ export const ProductShelf = (props: ProductShelfProps) => {
 									>
 										<ProductCard
 											product={product}
-											seals={seals}
-											timers={timers}
 											onWishlistAdd={() => {
 												const { price } = getProductPricing(product);
 												sendAnalyticsEvent({
@@ -187,16 +181,6 @@ export const ProductShelfSchema: SchemaObject<ProductShelfProps> = {
 		itemListName: {
 			type: 'string',
 			title: 'Nome da lista (analytics)',
-		},
-		seals: {
-			type: 'array',
-			title: 'Selos',
-			items: ProductCardSealSchema,
-		},
-		timers: {
-			type: 'array',
-			title: 'Cronômetros',
-			items: ProductCardTimerSchema,
 		},
 		searchProps: SearchPropsSchema,
 	},

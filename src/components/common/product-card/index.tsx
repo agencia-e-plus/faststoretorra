@@ -5,9 +5,9 @@ import { useMatching } from '../../../hooks/useMatching';
 import { type Product, getProductPricing } from '../../../sdk/vtex/product';
 import { ProductCardBody } from './ProductCardBody';
 import { ProductCardMedia } from './ProductCardMedia';
-import type { ProductCardSeal } from './seal';
-import { ProductCardTimerBar, type ProductCardTimer } from './timer';
+import { ProductCardTimerBar } from './timer';
 import { SimilarsDrawerTrigger } from './similars-drawer';
+import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 
 /**
  * Props do card de produto (prateleiras + PLP via override do ProductGallery).
@@ -15,8 +15,6 @@ import { SimilarsDrawerTrigger } from './similars-drawer';
  */
 export interface ProductCardProps {
 	product: Product;
-	seals?: ProductCardSeal[];
-	timers?: ProductCardTimer[];
 	/** Pré-carrega a imagem principal (ex.: primeiro item do grid). */
 	preload?: boolean;
 	index?: number;
@@ -42,8 +40,6 @@ export interface ProductCardProps {
 export const ProductCard = (props: ProductCardProps) => {
 	const {
 		product,
-		seals,
-		timers,
 		preload,
 		imgProps,
 		showDiscountBadge = true,
@@ -63,6 +59,8 @@ export const ProductCard = (props: ProductCardProps) => {
 		onWishlistAdd,
 		...rootHtmlProps
 	} = props;
+
+	const { seals, timers } = useGlobalConfig();
 
 	const matchedSeals = useMatching(seals, product);
 	const matchedTimers = useMatching(timers, product);

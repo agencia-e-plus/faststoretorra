@@ -10,7 +10,14 @@ import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useProducts } from './useProducts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
-import { getFlattenSelectedFacets, parseSearchProps, type SearchProps } from '../sdk/vtex/search';
+import {
+	getAutoSearchDefaults,
+	getFlattenSelectedFacets,
+	isAutoSearchProps,
+	parseSearchProps,
+	type SearchProps,
+	type SearchResultSearchProps,
+} from '../sdk/vtex/search';
 
 // ClientProductGalleryQueryQuery
 export type Facet = Filter_FacetsFragment;
@@ -74,21 +81,27 @@ export const useAvailableFacets = () => {
 type FetchedPages = Record<number, Product[]>;
 
 const buildProductSearchProps = (
-	searchProps: SearchProps | undefined,
+	searchProps: SearchResultSearchProps | undefined,
 	state: ReturnType<typeof useSearch>['state'],
 	itemsPerPage: number,
 ): SearchProps => {
 	const { selectedFacets, page, sort, term } = state;
 	const after = String(page * itemsPerPage);
 
-	if (!searchProps) {
+	if (isAutoSearchProps(searchProps)) {
+		const autoDefaults = getAutoSearchDefaults(searchProps) ?? {};
+
 		return {
 			type: 'advanced',
-			selectedFacets: [...selectedFacets, ...MANDATORY_SELECTED_FACETS],
+			term: term ?? autoDefaults.term ?? '',
+			selectedFacets: [
+				...getFlattenSelectedFacets(autoDefaults.selectedFacets),
+				...selectedFacets,
+				...MANDATORY_SELECTED_FACETS,
+			],
+			sort,
 			first: itemsPerPage,
 			after,
-			sort,
-			term: term ?? '',
 		};
 	}
 
@@ -113,7 +126,7 @@ const buildProductSearchProps = (
 	};
 };
 
-export const usePLPContext = (searchProps?: SearchProps) => {
+export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
@@ -123,9 +136,30 @@ export const usePLPContext = (searchProps?: SearchProps) => {
 
 	const availableFacets = useAvailableFacets();
 	const searchState = useSearch();
-	const { state, setState, itemsPerPage } = searchState;
+	const { state, setState, itemsPerPage, setItemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
 	const totalCountRef = useRef(0);
+	const autoDefaultsAppliedRef = useRef(false);
+
+	useEffect(() => {
+		if (autoDefaultsAppliedRef.current || !isAutoSearchProps(searchProps)) return;
+
+		const autoDefaults = getAutoSearchDefaults(searchProps);
+		if (!autoDefaults) return;
+
+		autoDefaultsAppliedRef.current = true;
+
+		const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+		const hasUrlSort = urlParams?.has('sort') ?? false;
+
+		if (autoDefaults.first) {
+			setItemsPerPage(autoDefaults.first);
+		}
+
+		if (autoDefaults.sort && !hasUrlSort) {
+			setState({ sort: autoDefaults.sort as SearchSort, page: 0 });
+		}
+	}, [searchProps, setItemsPerPage, setState]);
 
 	const queryKey = useMemo(
 		() =>

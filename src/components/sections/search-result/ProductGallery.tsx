@@ -1,7 +1,5 @@
 import { useSearchResultContext } from './SearchResultContext';
 import { ProductCard } from '../../common/product-card';
-import { ProductCardSeal } from '../../common/product-card/seal';
-import { ProductCardTimer } from '../../common/product-card/timer';
 import { DesktopFacets } from './facets';
 import { GallerySwitcher, useGalleryColsLayout } from './GallerySwitcher';
 import { SortSelectorDesktop } from './sort';
@@ -13,12 +11,10 @@ import { useDevice } from '../../../hooks/useDevice';
 // import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 
 export interface ProductGalleryProps {
-	seals?: ProductCardSeal[];
-	timers?: ProductCardTimer[];
 	floatingControls?: boolean;
 }
 
-const ProductGalleryContent = ({ seals, timers, floatingControls = true }: ProductGalleryProps) => {
+const ProductGalleryContent = ({ floatingControls = true }: ProductGalleryProps) => {
 	const { isLoading, products, totalCount } = useSearchResultContext();
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
@@ -56,13 +52,7 @@ const ProductGalleryContent = ({ seals, timers, floatingControls = true }: Produ
 								key={product.id}
 								className="desktop:col-auto flex h-full group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
 							>
-								<ProductCard
-									product={product}
-									seals={seals}
-									timers={timers}
-									preload={index === 0}
-									renderSimilars={true}
-								/>
+								<ProductCard product={product} preload={index === 0} renderSimilars={true} />
 							</div>
 						))}
 					</div>

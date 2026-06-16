@@ -13,46 +13,6 @@ export const PRODUCT_SHELF_MOCK: ProductShelfProps = {
 	},
 	itemListId: 'novidades-outono-inverno_home_bottom',
 	itemListName: 'Novidades Outono Inverno Home Button',
-	timers: [
-		{
-			start: '2026-04-01T03:00:00.000Z',
-			end: '2026-08-10T03:00:00.000Z',
-			showInShelf: true,
-			showInPDP: true,
-			layout: {
-				textColor: '#1A9C6D',
-				bgColor: '#ff0000',
-			},
-			matcherConfig: {
-				matchers: [
-					{
-						matcherType: 'date',
-						start: '2026-04-01T03:00:00.000Z',
-						end: '2026-08-10T03:00:00.000Z',
-					},
-				],
-			},
-		},
-	],
-	seals: [
-		{
-			position: 'top-left',
-			label: 'Teste',
-			matcherConfig: {
-				matchers: [
-					{
-						matcherType: 'date',
-						start: '2026-04-01T03:00:00.000Z',
-						end: '2026-08-10T03:00:00.000Z',
-					},
-					{
-						matcherType: 'cluster',
-						id: '5608',
-					},
-				],
-			},
-		},
-	],
 	searchProps: {
 		type: 'cluster',
 		clusterId: '5608',

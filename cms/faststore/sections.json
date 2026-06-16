@@ -2701,46 +2701,6 @@
 				},
 				"itemListId": "novidades-outono-inverno_home_bottom",
 				"itemListName": "Novidades Outono Inverno Home Button",
-				"timers": [
-					{
-						"start": "2026-04-01T03:00:00.000Z",
-						"end": "2026-08-10T03:00:00.000Z",
-						"showInShelf": true,
-						"showInPDP": true,
-						"layout": {
-							"textColor": "#1A9C6D",
-							"bgColor": "#ff0000"
-						},
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "date",
-									"start": "2026-04-01T03:00:00.000Z",
-									"end": "2026-08-10T03:00:00.000Z"
-								}
-							]
-						}
-					}
-				],
-				"seals": [
-					{
-						"position": "top-left",
-						"label": "Teste",
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "date",
-									"start": "2026-04-01T03:00:00.000Z",
-									"end": "2026-08-10T03:00:00.000Z"
-								},
-								{
-									"matcherType": "cluster",
-									"id": "5608"
-								}
-							]
-						}
-					}
-				],
 				"searchProps": {
 					"type": "cluster",
 					"clusterId": "5608",
@@ -2814,314 +2774,6 @@
 				"itemListName": {
 					"type": "string",
 					"title": "Nome da lista (analytics)"
-				},
-				"seals": {
-					"type": "array",
-					"title": "Selos",
-					"items": {
-						"type": "object",
-						"title": "Selo",
-						"properties": {
-							"label": {
-								"type": "string",
-								"title": "Texto do selo"
-							},
-							"image": {
-								"type": "string",
-								"title": "Imagem (URL)",
-								"widget": {
-									"ui:widget": "media-gallery"
-								}
-							},
-							"size": {
-								"type": "string",
-								"title": "Tamanho (ex.: 32x32)"
-							},
-							"bgColor": {
-								"type": "string",
-								"title": "Cor de fundo"
-							},
-							"bgTransparent": {
-								"type": "boolean",
-								"title": "Fundo transparente"
-							},
-							"color": {
-								"type": "string",
-								"title": "Cor do texto"
-							},
-							"position": {
-								"type": "string",
-								"title": "Posição",
-								"enum": ["top-left", "bottom-left", "bottom-right"],
-								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
-				},
-				"timers": {
-					"type": "array",
-					"title": "Cronômetros",
-					"items": {
-						"type": "object",
-						"title": "Cronômetro",
-						"required": ["end"],
-						"properties": {
-							"start": {
-								"type": "string",
-								"title": "Data inicial",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"end": {
-								"type": "string",
-								"title": "Data final",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"layout": {
-								"type": "object",
-								"title": "Layout do cronômetro",
-								"properties": {
-									"bgColor": {
-										"type": "string",
-										"title": "Cor de fundo"
-									},
-									"textColor": {
-										"type": "string",
-										"title": "Cor do texto"
-									}
-								}
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
 				},
 				"searchProps": {
 					"anyOf": [
@@ -3317,7 +2969,72 @@
 					}
 				},
 				"searchProps": {
+					"title": "Parâmetros de busca",
+					"description": "Automático usa termo, filtros e paginação da URL (PLP). Nas demais opções, define produtos fixos para landing pages.",
+					"default": {
+						"type": "auto"
+					},
 					"anyOf": [
+						{
+							"type": "object",
+							"title": "Automático (URL / PLP)",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["auto"],
+									"default": "auto"
+								},
+								"term": {
+									"type": "string",
+									"title": "Termo de busca padrão (opcional)"
+								},
+								"selectedFacets": {
+									"type": "array",
+									"title": "Filtros base (opcional)",
+									"description": "Filtros sempre aplicados; termo, filtros e paginação da URL são somados por cima.",
+									"items": {
+										"type": "object",
+										"properties": {
+											"key": {
+												"type": "string"
+											},
+											"value": {
+												"type": "string"
+											}
+										}
+									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Produtos por página (padrão)",
+									"default": 24
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação padrão",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									]
+								}
+							}
+						},
 						{
 							"type": "object",
 							"title": "ID de coleção",
@@ -3458,317 +3175,7 @@
 								}
 							}
 						}
-					],
-					"title": "Parâmetros de busca",
-					"description": "Define os produtos exibidos em landing pages (coleção, SKUs, IDs ou busca avançada). Em PLPs, deixe vazio para usar termo, filtros e paginação da URL."
-				},
-				"seals": {
-					"type": "array",
-					"title": "Selos",
-					"items": {
-						"type": "object",
-						"title": "Selo",
-						"properties": {
-							"label": {
-								"type": "string",
-								"title": "Texto do selo"
-							},
-							"image": {
-								"type": "string",
-								"title": "Imagem (URL)",
-								"widget": {
-									"ui:widget": "media-gallery"
-								}
-							},
-							"size": {
-								"type": "string",
-								"title": "Tamanho (ex.: 32x32)"
-							},
-							"bgColor": {
-								"type": "string",
-								"title": "Cor de fundo"
-							},
-							"bgTransparent": {
-								"type": "boolean",
-								"title": "Fundo transparente"
-							},
-							"color": {
-								"type": "string",
-								"title": "Cor do texto"
-							},
-							"position": {
-								"type": "string",
-								"title": "Posição",
-								"enum": ["top-left", "bottom-left", "bottom-right"],
-								"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"]
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
-				},
-				"timers": {
-					"type": "array",
-					"title": "Cronômetros",
-					"items": {
-						"type": "object",
-						"title": "Cronômetro",
-						"required": ["end"],
-						"properties": {
-							"start": {
-								"type": "string",
-								"title": "Data inicial",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"end": {
-								"type": "string",
-								"title": "Data final",
-								"widget": {
-									"ui:widget": "date-time"
-								}
-							},
-							"layout": {
-								"type": "object",
-								"title": "Layout do cronômetro",
-								"properties": {
-									"bgColor": {
-										"type": "string",
-										"title": "Cor de fundo"
-									},
-									"textColor": {
-										"type": "string",
-										"title": "Cor do texto"
-									}
-								}
-							},
-							"showInShelf": {
-								"type": "boolean",
-								"title": "Mostrar na prateleira"
-							},
-							"showInPDP": {
-								"type": "boolean",
-								"title": "Mostrar na PDP"
-							},
-							"matcherConfig": {
-								"type": "object",
-								"title": "Configuração de exibição (matcher)",
-								"description": "Defina as condições de visibilidade do elemento",
-								"properties": {
-									"matchers": {
-										"type": "array",
-										"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
-										"items": {
-											"anyOf": [
-												{
-													"type": "object",
-													"title": "Período",
-													"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["date"],
-															"default": "date"
-														},
-														"start": {
-															"title": "Data de início (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														},
-														"end": {
-															"title": "Data de fim (opcional)",
-															"type": "string",
-															"widget": {
-																"ui:widget": "date-time"
-															}
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Padrão de URL (regex)",
-													"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["url"],
-															"default": "url"
-														},
-														"urlRegex": {
-															"title": "Regex da URL",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Produto (grupo)",
-													"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["product"],
-															"default": "product"
-														},
-														"id": {
-															"title": "ID do produto",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Cluster",
-													"description": "Defina o cluster onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["cluster"],
-															"default": "cluster"
-														},
-														"id": {
-															"title": "ID do cluster",
-															"type": "string"
-														}
-													}
-												},
-												{
-													"type": "object",
-													"title": "Categoria",
-													"description": "Defina a categoria onde o elemento deve ser exibido",
-													"properties": {
-														"matcherType": {
-															"type": "string",
-															"enum": ["category"],
-															"default": "category"
-														},
-														"id": {
-															"title": "ID da categoria",
-															"type": "string"
-														}
-													}
-												}
-											]
-										}
-									}
-								}
-							}
-						}
-					}
+					]
 				},
 				"titlesSEOPLPs": {
 					"type": "array",
