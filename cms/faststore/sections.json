@@ -5860,5 +5860,85 @@
 				}
 			}
 		}
+	},
+	{
+		"name": "OurStores",
+		"schema": {
+			"title": "Our Stores - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {},
+				"alt": "Background",
+				"mobile": "/images/our-stores/hero-mobile.webp",
+				"desktop": "/images/our-stores/hero-desktop.webp",
+				"preload": true
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"preload": {
+					"type": "boolean",
+					"title": "Pré-carregar imagem",
+					"default": true
+				},
+				"mobile": {
+					"type": "string",
+					"title": "Imagem mobile",
+					"widget": {
+						"ui:widget": "media-gallery"
+					}
+				},
+				"desktop": {
+					"type": "string",
+					"title": "Imagem desktop",
+					"widget": {
+						"ui:widget": "media-gallery"
+					}
+				},
+				"alt": {
+					"type": "string",
+					"title": "Texto alternativo da imagem"
+				}
+			},
+			"required": ["mobile", "desktop", "alt"]
+		}
 	}
 ]

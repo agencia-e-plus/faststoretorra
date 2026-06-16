@@ -236,6 +236,33 @@ body {
 		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 	}
 
+	.shadow-complete {
+		box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+	}
+
+	@keyframes wave {
+		0%,
+		40%,
+		100% {
+			transform: scale(0.4);
+		}
+		20% {
+			transform: scale(1);
+		}
+	}
+
+	.animate-wave {
+		animation: wave 1.4s ease-in-out infinite;
+	}
+
+	.animate-wave-2 {
+		animation: wave 1.4s ease-in-out 0.2s infinite;
+	}
+
+	.animate-wave-3 {
+		animation: wave 1.4s ease-in-out 0.4s infinite;
+	}
+
 	@keyframes shimmer {
 		100% {
 			transform: translateX(100%);

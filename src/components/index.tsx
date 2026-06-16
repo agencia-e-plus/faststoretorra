@@ -23,6 +23,7 @@ import { ExchangesAndReturns } from './sections/institutional/exchanges-and-retu
 import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 import { Paragraph } from './sections/paragraph';
 import { CategoryList } from './sections/category-list';
+import { OurStores } from './sections/our-stores';
 
 // Exports all sections
 
@@ -52,4 +53,5 @@ export default {
 	BannerCompreERetire,
 	Paragraph,
 	CategoryList,
+	OurStores,
 };

@@ -1,0 +1,60 @@
+type OurStoreOpenHours {
+	monday: [String!]
+	tuesday: [String!]
+	wednesday: [String!]
+	thursday: [String!]
+	friday: [String!]
+	saturday: [String!]
+	sunday: [String!]
+}
+
+type OurStoreSpecificHourEntry {
+	startsAt: String!
+	openHours: [String!]!
+}
+
+type OurStoreSpecificHours {
+	open: [OurStoreSpecificHourEntry!]!
+	close: [OurStoreSpecificHourEntry!]!
+}
+
+type OurStoreContact {
+	email: String
+	phoneNumbers: [String!]!
+	name: String
+	fax: String
+	partooPhoneNumber: String
+}
+
+type OurStoreCustomField {
+	id: Int!
+	type: String!
+	order: Int!
+	name: String!
+	value: String
+}
+
+type OurStore {
+	name: String!
+	city: String!
+	address2: String
+	addressFull: String!
+	zipcode: String!
+	region: String
+	openHours: OurStoreOpenHours!
+	specificHours: OurStoreSpecificHours!
+	contacts: [OurStoreContact!]!
+	dist: Float!
+	lat: Float!
+	lon: Float!
+	neighborhood: String
+	customFields: [OurStoreCustomField!]!
+	status: String!
+}
+
+extend type Query {
+	"""
+	Lista lojas físicas Torra via Partoo. Com lat/lon, ordena por distância.
+	"""
+	ourStores(lat: Float, lon: Float): [OurStore!]!
+}
