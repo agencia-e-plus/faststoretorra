@@ -56,7 +56,7 @@ export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 
 	return (
 		<div className="w-full">
-			<div className="container-center px-4 xl:px-0">
+			<div className="container-center mx-auto px-4 xl:px-0">
 				<div className="flex justify-start">
 					<Breadcrumb breadcrumbList={notFoundBreadcrumbList} />
 				</div>

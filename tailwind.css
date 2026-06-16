@@ -463,6 +463,7 @@ body {
 		vertical-align: middle;
 		transition: background 0.1s ease;
 		cursor: pointer;
+		pointer-events: none;
 	}
 
 	._checkbox label:after {
