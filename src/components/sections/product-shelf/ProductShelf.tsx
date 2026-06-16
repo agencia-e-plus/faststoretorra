@@ -101,7 +101,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 							</Slider>
 
 							<>
-								<div className="absolute top-[265px] left-[10px] z-10 hidden lg:block">
+								<div className="absolute top-[215px] left-[10px] z-10 hidden lg:block">
 									<PrevButton className="z-10">
 										<Icon
 											className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"
@@ -112,7 +112,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 										/>
 									</PrevButton>
 								</div>
-								<div className="absolute top-[265px] right-[13px] z-10 hidden lg:block">
+								<div className="absolute top-[215px] right-[13px] z-10 hidden lg:block">
 									<NextButton className="z-10">
 										<Icon
 											className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"
