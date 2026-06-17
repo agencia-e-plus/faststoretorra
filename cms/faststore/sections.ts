@@ -31,6 +31,9 @@ import { BannerCompreERetireSchema } from '../../src/components/sections/banner-
 import { ParagraphSchema } from '../../src/components/sections/paragraph';
 import { CategoryListSchema } from '../../src/components/sections/category-list';
 import { OurStoresSchema } from '../../src/components/sections/our-stores';
+import { StepsSchema } from '../../src/components/sections/steps';
+import { InstitutionalBenefitsSchema } from '../../src/components/sections/institutional-benefits';
+import { FAQSchema } from '../../src/components/sections/faq';
 
 type Section = {
 	name: string;
@@ -141,6 +144,18 @@ const sections: Section[] = [
 	{
 		name: 'OurStores',
 		schema: OurStoresSchema,
+	},
+	{
+		name: 'Steps',
+		schema: StepsSchema,
+	},
+	{
+		name: 'InstitutionalBenefits',
+		schema: InstitutionalBenefitsSchema,
+	},
+	{
+		name: 'FAQ',
+		schema: FAQSchema,
 	},
 ];
 

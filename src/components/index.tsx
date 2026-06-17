@@ -24,6 +24,9 @@ import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 import { Paragraph } from './sections/paragraph';
 import { CategoryList } from './sections/category-list';
 import { OurStores } from './sections/our-stores';
+import { Steps } from './sections/steps';
+import { InstitutionalBenefits } from './sections/institutional-benefits';
+import { FAQ } from './sections/faq';
 
 // Exports all sections
 
@@ -54,4 +57,7 @@ export default {
 	Paragraph,
 	CategoryList,
 	OurStores,
+	Steps,
+	InstitutionalBenefits,
+	FAQ,
 };
