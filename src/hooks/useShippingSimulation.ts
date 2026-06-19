@@ -1,10 +1,13 @@
 import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
-import { ClientShippingSimulationQueryQuery, ClientShippingSimulationQueryQueryVariables } from '@faststore/core/api';
-import { SIMULATE_SHIPPING_QUERY } from '../queries/vtex/shipping';
+import {
+	ClientShippingSimulationQueryDocument,
+	ClientShippingSimulationQueryQuery,
+	ClientShippingSimulationQueryQueryVariables,
+} from '@faststore/core/api';
 
 export const useShippingSimulation = () => {
 	const [simulate] = useLazyQuery<ClientShippingSimulationQueryQuery, ClientShippingSimulationQueryQueryVariables>(
-		SIMULATE_SHIPPING_QUERY,
+		ClientShippingSimulationQueryDocument,
 		{
 			postalCode: '',
 			country: 'BRA',

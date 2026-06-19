@@ -1,4 +1,5 @@
 import type { ProductDetailsProps } from './product-details.types';
+import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
 
 /** Defaults espelhando `pages-productpage-ce4850591828.json` (bloco ProductDetails). */
 export const PRODUCT_DETAILS_MOCK: ProductDetailsProps = {
@@ -25,4 +26,7 @@ export const PRODUCT_DETAILS_MOCK: ProductDetailsProps = {
 			},
 		},
 	],
+	shippingTexts: DEFAULT_SHIPPING_TEXTS,
+	shippingVariant: 'open',
+	renderOnlyShipping: false,
 };

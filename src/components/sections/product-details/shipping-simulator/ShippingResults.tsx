@@ -1,13 +1,14 @@
 import { formatPrice, formatShippingEstimate } from '../../../../sdk/format';
-import { getDeliveryMethods } from './utils';
+import { getShippingMethods } from './utils';
 import type { ShippingSla } from '@faststore/core/api';
 
 interface ShippingResultsProps {
 	slas: ShippingSla[];
+	renderOnlyShipping?: boolean;
 }
 
-export const ShippingResults = ({ slas }: ShippingResultsProps) => {
-	const methods = getDeliveryMethods(slas);
+export const ShippingResults = ({ slas, renderOnlyShipping }: ShippingResultsProps) => {
+	const methods = getShippingMethods(slas, renderOnlyShipping);
 
 	if (methods.length === 0) {
 		return (
@@ -21,7 +22,7 @@ export const ShippingResults = ({ slas }: ShippingResultsProps) => {
 		<table className="text-neutral-1 mt-5 w-full border-separate border-spacing-y-4 text-sm">
 			<tbody>
 				{methods.map((method) => (
-					<tr key={method.carrier ?? method.displayName}>
+					<tr key={method.id ?? method.carrier ?? method.displayName}>
 						<td className="max-w-[100px] capitalize">
 							<span
 								className={

@@ -3423,7 +3423,15 @@
 							"alt": "Sua 1ª Compra mais barata no APP. Clique e descubra"
 						}
 					}
-				]
+				],
+				"shippingTexts": {
+					"label": "Calcule o frete",
+					"placeholder": "Digite seu CEP",
+					"button": "Simular",
+					"dontKnowCEP": "Não sei meu CEP"
+				},
+				"shippingVariant": "open",
+				"renderOnlyShipping": false
 			},
 			"properties": {
 				"sectionProps": {
@@ -3465,6 +3473,43 @@
 							}
 						}
 					}
+				},
+				"shippingTexts": {
+					"type": "object",
+					"title": "Textos do simulador de frete",
+					"properties": {
+						"label": {
+							"type": "string",
+							"title": "Label do calcular CEP",
+							"default": "Calcule o frete"
+						},
+						"placeholder": {
+							"type": "string",
+							"title": "Placeholder do CEP",
+							"default": "Digite seu CEP"
+						},
+						"button": {
+							"type": "string",
+							"title": "Texto do botão simular CEP",
+							"default": "Simular"
+						},
+						"dontKnowCEP": {
+							"type": "string",
+							"title": "Texto do não sei meu CEP",
+							"default": "Não sei meu CEP"
+						}
+					}
+				},
+				"shippingVariant": {
+					"type": "string",
+					"title": "Variante do simulador de frete",
+					"enum": ["open", "closed"],
+					"default": "open"
+				},
+				"renderOnlyShipping": {
+					"type": "boolean",
+					"title": "Exibir apenas opções de entrega",
+					"default": false
 				}
 			}
 		}

@@ -18,6 +18,7 @@ import { PDPAddToCartButton } from './add-to-cart';
 import { Description } from './description';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { ShippingSimulator } from './shipping-simulator';
+import type { ShippingTexts } from './shipping-simulator/types';
 import { KitLook, isKitLookProduct } from './kit-look';
 
 export interface PDPPriceBannerProps extends Matchable {
@@ -28,18 +29,21 @@ export interface PDPPriceBannerProps extends Matchable {
 
 export interface ProductDetailsInfoProps {
 	pdpPriceBanners: PDPPriceBannerProps[];
-
-	// similarsVariantions?: boolean;
-	// renderOnlyShipping?: boolean;
-	// shippingVariant?: 'open' | 'closed';
-	// descriptionVariant?: 'default' | 'alt';
+	shippingTexts?: ShippingTexts;
+	shippingVariant?: 'open' | 'closed';
+	renderOnlyShipping?: boolean;
 }
 
 /**
  * Coluna de informações da PDP (paridade com Deco `ProductInfo.tsx`).
  * Blocos abaixo estão comentados até migrar islands/componentes dependentes.
  */
-export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps) => {
+export const ProductDetailsInfo = ({
+	pdpPriceBanners,
+	shippingTexts,
+	shippingVariant,
+	renderOnlyShipping,
+}: ProductDetailsInfoProps) => {
 	const { product, isUnavailable } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
@@ -270,7 +274,13 @@ export const ProductDetailsInfo = ({ pdpPriceBanners }: ProductDetailsInfoProps)
 				</div>
 			)}
 
-			{!isUnavailable && <ShippingSimulator />}
+			{!isUnavailable && (
+				<ShippingSimulator
+					texts={shippingTexts}
+					variant={shippingVariant}
+					renderOnlyShipping={renderOnlyShipping}
+				/>
+			)}
 
 			{/* Description */}
 			<Description text={product.description} />

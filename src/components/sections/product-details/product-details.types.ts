@@ -1,5 +1,6 @@
 import type { SectionProps } from '../../ui/Section';
 import { PDPPriceBannerProps } from './ProductDetailsInfo';
+import type { ShippingTexts } from './shipping-simulator/types';
 
 export interface ProductDetailsPaymentMethodVisual {
 	title: string;
@@ -10,4 +11,7 @@ export interface ProductDetailsPaymentMethodVisual {
 export interface ProductDetailsProps {
 	sectionProps: SectionProps;
 	pdpPriceBanners: PDPPriceBannerProps[];
+	shippingTexts?: ShippingTexts;
+	shippingVariant?: 'open' | 'closed';
+	renderOnlyShipping?: boolean;
 }

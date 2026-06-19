@@ -1,7 +1,6 @@
-import { useState } from 'react';
-import { twMerge } from 'tailwind-merge';
 import { useCart } from '../../../../hooks/useCart';
 import { useUI } from '../../../../hooks/useUI';
+import { useShippingStore } from '../../../../hooks/useShippingStore';
 import { formatPrice } from '../../../../sdk/format';
 import { Button } from '../../../ui/Button';
 import { Drawer } from '../../../ui/Drawer';
@@ -11,6 +10,7 @@ import CartItem from './CartItem';
 import { Coupon } from './Coupon';
 import { FreeShippingBar } from './FreeShippingBar';
 import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
+import { twMerge } from 'tailwind-merge';
 
 export interface CartBodyProps {
 	loading?: boolean;
@@ -31,7 +31,7 @@ export const CartBody = ({
 }: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
 	const { items, total, discounts, subtotal, updateItemQuantity, removeItem } = useCart();
-	const [shippingPrice, setShippingPrice] = useState<number | null>(null);
+	const shippingPrice = useShippingStore((state) => state.shippingPrice);
 
 	const isEmpty = items.length === 0;
 	const shippingItems = items.map((item) => ({
@@ -99,8 +99,6 @@ export const CartBody = ({
 						<div className="w-full bg-[#37375B] px-4 pt-[10px] pb-[10px]">
 							<ShippingSimulationMinicart
 								items={shippingItems}
-								shippingPrice={shippingPrice}
-								onShippingChange={setShippingPrice}
 								texts={{
 									label: '',
 									placeholder: 'Insira o seu CEP',

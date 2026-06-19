@@ -82,7 +82,7 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 				<Button
 					type="button"
 					onClick={handleAddToCart}
-					className="bg-success-700 hover:bg-success-600 font-lato mx-auto h-[33px] max-w-[183px] border-transparent px-3 text-sm font-bold text-white transition-colors"
+					className="bg-success-700 hover:bg-success-600 font-lato mx-auto h-[33px] w-full max-w-[183px] border-transparent px-3 text-sm font-bold text-white transition-colors"
 				>
 					Comprar
 				</Button>

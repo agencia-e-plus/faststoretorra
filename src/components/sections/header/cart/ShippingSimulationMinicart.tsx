@@ -1,8 +1,15 @@
 import { FormEvent, useCallback, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { useShippingSimulation } from '../../../../hooks/useShippingSimulation';
-import { formatPostalCodeInput, validatePostalCode } from '../../product-details/shipping-simulator/utils';
+import { useShippingStore } from '../../../../hooks/useShippingStore';
+import {
+	formatPostalCodeInput,
+	getMinDeliveryPrice,
+	validatePostalCode,
+} from '../../product-details/shipping-simulator/utils';
+import type { ShippingTexts } from '../../product-details/shipping-simulator/types';
 import { Button } from '../../../ui/Button';
+import type { ShippingSla } from '@faststore/core/api';
 
 const COUNTRY = 'BRA';
 
@@ -12,27 +19,21 @@ export interface ShippingItem {
 	quantity: number;
 }
 
-export interface ShippingTexts {
-	label: string;
-	placeholder: string;
-	button: string;
-	dontKnowCEP: string;
-}
-
 interface Props {
 	items: ShippingItem[];
 	texts: ShippingTexts;
-	shippingPrice: number | null;
-	onShippingChange: (price: number | null) => void;
 	showMethods?: boolean;
 }
 
-export const ShippingSimulationMinicart = ({ items, texts, shippingPrice, onShippingChange }: Props) => {
+export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 	const [postalCode, setPostalCode] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [errorMessage, setErrorMessage] = useState('');
 
 	const { simulate } = useShippingSimulation();
+	const shippingPrice = useShippingStore((state) => state.shippingPrice);
+	const setSimulation = useShippingStore((state) => state.setSimulation);
+	const clearSimulation = useShippingStore((state) => state.clearSimulation);
 
 	const handleSimulation = useCallback(
 		async (event?: FormEvent) => {
@@ -58,32 +59,24 @@ export const ShippingSimulationMinicart = ({ items, texts, shippingPrice, onShip
 					})),
 				});
 
-				const deliveries =
+				const simulationSlas =
 					result?.shipping?.logisticsInfo
 						?.flatMap((info) => info?.slas ?? [])
-						.filter((sla) => sla?.deliveryChannel === 'delivery') ?? [];
+						.filter((sla): sla is ShippingSla => sla != null) ?? [];
 
-				if (deliveries.length > 0) {
-					const min = deliveries.reduce(
-						(acc, cur) => ((cur?.price ?? 0) < acc ? (cur?.price ?? 0) : acc),
-						deliveries[0]?.price ?? 0,
-					);
-					onShippingChange(min);
-				} else {
-					onShippingChange(null);
-				}
-
+				const minPrice = getMinDeliveryPrice(simulationSlas);
+				setSimulation(simulationSlas, minPrice);
 				setErrorMessage('');
 			} finally {
 				setLoading(false);
 			}
 		},
-		[items, onShippingChange, postalCode, simulate],
+		[items, postalCode, setSimulation, simulate],
 	);
 
 	const handleClear = () => {
 		setPostalCode('');
-		onShippingChange(null);
+		clearSimulation();
 		setErrorMessage('');
 	};
 

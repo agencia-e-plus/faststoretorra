@@ -1,27 +1,43 @@
 import { FormEvent, useCallback, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { useShippingSimulation } from '../../../../hooks/useShippingSimulation';
+import { useShippingStore } from '../../../../hooks/useShippingStore';
 import { Button } from '../../../ui/Button';
+import { Icon } from '../../../ui/Icon';
 import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { ShippingResults } from './ShippingResults';
-import { formatPostalCodeInput, validatePostalCode } from './utils';
+import { formatPostalCodeInput, getMinDeliveryPrice, validatePostalCode } from './utils';
+import { DEFAULT_SHIPPING_TEXTS, type ShippingSimulatorProps } from './types';
 import type { ShippingSla } from '@faststore/core/api';
 
 const COUNTRY = 'BRA';
 
-export const ShippingSimulator = () => {
+export type { ShippingTexts, ShippingSimulatorProps } from './types';
+
+export const ShippingSimulator = ({
+	texts,
+	variant = 'open',
+	renderOnlyShipping,
+	showMethods = true,
+}: ShippingSimulatorProps) => {
+	const resolvedTexts = { ...DEFAULT_SHIPPING_TEXTS, ...texts };
 	const { selectedSkuId, product } = usePDPContext();
 	const { sku: defaultSkuId } = product ?? {};
 	const { simulate } = useShippingSimulation();
+	const simulateResult = useShippingStore((state) => state.simulateResult);
+	const shippingPrice = useShippingStore((state) => state.shippingPrice);
+	const setSimulation = useShippingStore((state) => state.setSimulation);
+	const clearSimulation = useShippingStore((state) => state.clearSimulation);
 
 	const [postalCode, setPostalCode] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [errorMessage, setErrorMessage] = useState('');
-	const [slas, setSlas] = useState<ShippingSla[] | null>(null);
+	const [open, setOpen] = useState(false);
 
 	const skuId = selectedSkuId ?? defaultSkuId;
-	const hasResult = slas !== null;
-	const variantOpenAndClosed = true;
+	const variantOpenAndClosed = variant === 'open' || variant === 'closed';
+	const hasResult = simulateResult !== null;
+	const isFormVisible = variant !== 'closed' || open;
 
 	const handleSimulation = useCallback(
 		async (event?: FormEvent) => {
@@ -58,18 +74,19 @@ export const ShippingSimulator = () => {
 						?.flatMap((info) => info?.slas ?? [])
 						.filter((sla): sla is ShippingSla => sla != null) ?? [];
 
-				setSlas(simulationSlas);
+				const minPrice = getMinDeliveryPrice(simulationSlas);
+				setSimulation(simulationSlas, minPrice);
 				setErrorMessage('');
 			} finally {
 				setLoading(false);
 			}
 		},
-		[postalCode, selectedSkuId, simulate],
+		[postalCode, setSimulation, simulate, skuId],
 	);
 
 	const handleClear = () => {
 		setPostalCode('');
-		setSlas(null);
+		clearSimulation();
 		setErrorMessage('');
 	};
 
@@ -88,10 +105,30 @@ export const ShippingSimulator = () => {
 						variantOpenAndClosed && 'mb-3 w-full',
 					)}
 				>
-					<span>Calcule o frete</span>
+					<span>{resolvedTexts.label}</span>
+
+					{variant === 'closed' && (
+						<button
+							type="button"
+							className="text-primary-700 flex items-center gap-1 text-sm font-bold italic"
+							onClick={() => setOpen((current) => !current)}
+						>
+							{open ? (
+								<Icon id="Close-Shipping" width={10} height={10} />
+							) : (
+								<Icon id="Calculator" width={10.5} height={13} />
+							)}
+							<span className="underline">{open ? 'Fechar' : 'Calcular'}</span>
+						</button>
+					)}
 				</div>
 
-				<div className={twMerge(variantOpenAndClosed && 'flex w-full gap-x-2')}>
+				<div
+					className={twMerge(
+						variantOpenAndClosed && 'flex w-full gap-x-2',
+						variant === 'closed' && !isFormVisible && 'hidden',
+					)}
+				>
 					<div className="relative w-full">
 						<div
 							className={twMerge(
@@ -112,7 +149,7 @@ export const ShippingSimulator = () => {
 								'border outline-offset-2 focus-within:outline-2 focus-within:outline-[#707070]',
 								errorMessage ? 'border-red-500' : 'border-neutral-4',
 							)}
-							placeholder="Digite seu CEP"
+							placeholder={resolvedTexts.placeholder}
 							value={postalCode}
 							maxLength={9}
 							size={9}
@@ -124,7 +161,7 @@ export const ShippingSimulator = () => {
 						/>
 					</div>
 
-					{!hasResult ? (
+					{shippingPrice == null ? (
 						<Button
 							type="submit"
 							loading={loading}
@@ -133,7 +170,7 @@ export const ShippingSimulator = () => {
 								variantOpenAndClosed && 'h-10!',
 							)}
 						>
-							Simular
+							{resolvedTexts.button}
 						</Button>
 					) : (
 						<Button
@@ -151,17 +188,21 @@ export const ShippingSimulator = () => {
 				</div>
 			</form>
 
-			<div>
-				<a
-					href="https://buscacepinter.correios.com.br/app/endereco/index.php"
-					className="text-neutral-1 mt-1 ml-auto flex items-center gap-x-1.5 text-xs font-bold italic underline underline-offset-4"
-					target="_blank"
-					rel="noreferrer"
-				>
-					Não sei meu CEP
-				</a>
+			<div className={twMerge(variant === 'closed' && !isFormVisible && 'hidden')}>
+				{resolvedTexts.dontKnowCEP && (
+					<a
+						href="https://buscacepinter.correios.com.br/app/endereco/index.php"
+						className="text-neutral-1 mt-1 ml-auto flex items-center gap-x-1.5 text-xs font-bold italic underline underline-offset-4"
+						target="_blank"
+						rel="noreferrer"
+					>
+						{resolvedTexts.dontKnowCEP}
+					</a>
+				)}
 
-				{hasResult && <ShippingResults slas={slas} />}
+				{showMethods && hasResult && simulateResult && (
+					<ShippingResults slas={simulateResult} renderOnlyShipping={renderOnlyShipping} />
+				)}
 			</div>
 		</div>
 	);

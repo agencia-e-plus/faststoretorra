@@ -9,6 +9,7 @@ import { SectionSchema } from '../../ui/Section';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
 import { PRODUCT_DETAILS_MOCK } from './product-details.mock';
+import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
 
 export type { ProductDetailsProps } from './product-details.types';
 
@@ -24,7 +25,7 @@ const NotFound = () => (
 );
 
 export const ProductDetails = (props: ProductDetailsProps) => {
-	const { sectionProps, pdpPriceBanners } = props;
+	const { sectionProps, pdpPriceBanners, shippingTexts, shippingVariant, renderOnlyShipping } = props;
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
@@ -48,7 +49,12 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 								</div>
 
 								<div className="row-start-1 flex flex-col sm:col-span-1 sm:col-start-3">
-									<ProductDetailsInfo pdpPriceBanners={pdpPriceBanners} />
+									<ProductDetailsInfo
+										pdpPriceBanners={pdpPriceBanners}
+										shippingTexts={shippingTexts}
+										shippingVariant={shippingVariant}
+										renderOnlyShipping={renderOnlyShipping}
+									/>
 								</div>
 							</div>
 						</>
@@ -59,11 +65,34 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 	);
 };
 
+const ShippingTextsSchema: SchemaObject<NonNullable<ProductDetailsProps['shippingTexts']>> = {
+	type: 'object',
+	title: 'Textos do simulador de frete',
+	properties: {
+		label: { type: 'string', title: 'Label do calcular CEP', default: DEFAULT_SHIPPING_TEXTS.label },
+		placeholder: { type: 'string', title: 'Placeholder do CEP', default: DEFAULT_SHIPPING_TEXTS.placeholder },
+		button: { type: 'string', title: 'Texto do botão simular CEP', default: DEFAULT_SHIPPING_TEXTS.button },
+		dontKnowCEP: { type: 'string', title: 'Texto do não sei meu CEP', default: DEFAULT_SHIPPING_TEXTS.dontKnowCEP },
+	},
+};
+
 export const ProductDetailsSchema: SchemaObject<ProductDetailsProps> = {
 	type: 'object',
 	title: 'Product Details - Lojas Torra',
 	default: PRODUCT_DETAILS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
+		shippingTexts: ShippingTextsSchema,
+		shippingVariant: {
+			type: 'string',
+			title: 'Variante do simulador de frete',
+			enum: ['open', 'closed'],
+			default: 'open',
+		},
+		renderOnlyShipping: {
+			type: 'boolean',
+			title: 'Exibir apenas opções de entrega',
+			default: false,
+		},
 	},
 };
