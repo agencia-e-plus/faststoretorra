@@ -3031,7 +3031,8 @@
 										"Preço (maior para menor)",
 										"Data de lançamento (maior para menor)",
 										"Score (maior para menor)"
-									]
+									],
+									"default": "release_desc"
 								}
 							}
 						},

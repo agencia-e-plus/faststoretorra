@@ -28,6 +28,8 @@ export type SearchProps = ClusterSearchProps | SkusSearchProps | ProductsSearchP
 
 export type SearchResultSearchProps = AutoSearchProps | SearchProps;
 
+export const DEFAULT_PLP_SORT = 'release_desc' as const;
+
 export const isAutoSearchProps = (
 	searchProps?: SearchResultSearchProps,
 ): searchProps is AutoSearchProps | undefined => {
@@ -63,7 +65,7 @@ export const mergeDefaultVariables = (
 ): ClientManyProductsQueryQueryVariables => {
 	return {
 		first: 24,
-		sort: 'score_desc',
+		sort: DEFAULT_PLP_SORT,
 		term: '',
 		sponsoredCount: 0,
 		after: '0',
@@ -213,7 +215,7 @@ export const SearchResultSearchPropsSchema: SchemaObject<SearchResultSearchProps
 					items: { type: 'object', properties: { key: { type: 'string' }, value: { type: 'string' } } },
 				},
 				first: { ...searchPageSizePropertySchema, title: 'Produtos por página (padrão)', default: 24 },
-				sort: { ...searchSortPropertySchema, title: 'Ordenação padrão' },
+				sort: { ...searchSortPropertySchema, title: 'Ordenação padrão', default: DEFAULT_PLP_SORT },
 			},
 		},
 		...(SearchPropsSchema.anyOf ?? []),
