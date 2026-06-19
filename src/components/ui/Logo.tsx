@@ -7,6 +7,7 @@ import { useGlobalConfig } from '../../hooks/useGlobalConfig';
 export interface LogoProps {
 	image?: ImageProps;
 	goToHome?: boolean;
+	onClick?: () => void;
 }
 
 export const Logo = (props: LogoProps) => {
@@ -18,7 +19,12 @@ export const Logo = (props: LogoProps) => {
 	if (!image) return null;
 
 	return (
-		<Link href={goToHome ? '/' : '#'} title={image.alt} className="flex items-center justify-center">
+		<Link
+			href={goToHome ? '/' : '#'}
+			title={image.alt}
+			className="flex items-center justify-center"
+			onClick={props.onClick}
+		>
 			<Image {...image} />
 		</Link>
 	);

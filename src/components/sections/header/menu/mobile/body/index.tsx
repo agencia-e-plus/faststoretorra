@@ -33,7 +33,7 @@ export const MenuBody = ({ navItemsProps, links = [] }: Props) => {
 					<MenuButton />
 
 					{/* Logo */}
-					<Logo />
+					<Logo onClick={dismiss} />
 
 					{/* Buttons */}
 					<div className="flex items-center justify-end gap-4">
