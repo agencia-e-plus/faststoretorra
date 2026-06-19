@@ -31,6 +31,8 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 		installmentText = '**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros',
 	} = config;
 
+	const isPix = id.toLowerCase() === 'pix';
+
 	const { installments = [], bestInstallment } = getProductPricing(product);
 	const matchedInstallments = installments.filter(({ priceComponentType }) => {
 		if (id === 'Cartão de Crédito') {
@@ -60,9 +62,11 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 			{/* Installments */}
 			<ul className="mt-5 flex flex-col gap-y-4">
 				{matchedInstallments.slice(0, isOpen ? Infinity : max).map(({ billingDuration, billingIncrement }) => {
+					const price = isPix ? billingIncrement * 0.97 : billingIncrement;
+
 					const formattedInstallmentText = installmentText
 						.replaceAll('{{billingDuration}}', billingDuration.toString())
-						.replaceAll('{{billingIncrement}}', billingIncrement.toFixed(2));
+						.replaceAll('{{billingIncrement}}', price.toFixed(2));
 
 					return (
 						<li className="text-neutral-1 text-sm [&>*:empty]:h-5">
