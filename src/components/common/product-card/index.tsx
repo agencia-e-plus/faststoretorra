@@ -8,6 +8,7 @@ import { ProductCardMedia } from './ProductCardMedia';
 import { ProductCardTimerBar } from './timer';
 import { SimilarsDrawerTrigger } from './similars-drawer';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
+import Link from 'next/link';
 
 /**
  * Props do card de produto (prateleiras + PLP via override do ProductGallery).
@@ -124,7 +125,7 @@ export const ProductCard = (props: ProductCardProps) => {
 
 	return (
 		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
-			<a href={href} className="flex h-full flex-col overflow-hidden">
+			<Link scroll={false} href={href} className="flex h-full flex-col overflow-hidden">
 				<ProductCardMedia
 					product={product}
 					isAvailable={available}
@@ -153,7 +154,7 @@ export const ProductCard = (props: ProductCardProps) => {
 					installment={installment}
 				/>
 				{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
-			</a>
+			</Link>
 		</div>
 	);
 };

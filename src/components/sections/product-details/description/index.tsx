@@ -7,11 +7,13 @@ import { twMerge } from 'tailwind-merge';
 export const Description = ({ text }: { text: string }) => {
 	const [isExpanded, setIsExpanded] = useState(false);
 	const descriptionRef = useRef<HTMLDivElement>(null);
+	const wasExpandedRef = useRef(false);
 
 	useEffect(() => {
-		if (!isExpanded) {
+		if (wasExpandedRef.current && !isExpanded) {
 			descriptionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		}
+		wasExpandedRef.current = isExpanded;
 	}, [isExpanded]);
 
 	return (
