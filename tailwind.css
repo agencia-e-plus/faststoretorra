@@ -114,6 +114,8 @@
 
 	--color-blue-600: #181945;
 
+	--btn-bg: 0 0% 50%;
+
 	@keyframes move-left {
 		0% {
 			transform: translateX(0);
@@ -954,4 +956,28 @@ body {
 
 .section-breadcrumb {
 	display: none;
+}
+
+.btn-ghost {
+	border-width: 1px;
+	border-color: transparent;
+	background-color: transparent;
+	color: currentColor;
+	--tw-shadow: 0 0 #0000;
+	--tw-shadow-colored: 0 0 #0000;
+	box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+	outline-color: currentColor;
+	border-radius: 0.2rem;
+}
+
+.btn-ghost:hover {
+	--tw-border-opacity: 0;
+	background-color: hsl(0 0 84 / 1);
+	--tw-bg-opacity: 0.2;
+}
+
+.btn-ghost.btn-active {
+	--tw-border-opacity: 0;
+	background-color: hsl(0 0 84 / 1);
+	--tw-bg-opacity: 0.2;
 }

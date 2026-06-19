@@ -80,6 +80,7 @@
     --color-grey-500: #707173;
     --color-grey-700: #4c4c4c;
     --color-grey-800: #333333;
+    --btn-bg: 0 0% 50%;
     --z-index-base: 0;
     --z-index-header: 10;
     --z-index-drawer: 20;
@@ -820,12 +821,12 @@
       --btn-bg: var(--btn-color, var(--color-base-200));
       --btn-fg: var(--color-base-content);
       --btn-p: 1rem;
-      --btn-border: var(--btn-bg);
+      --btn-border: 0 0% 50%;
       @supports (color: color-mix(in lab, red, red)) {
         --btn-border: color-mix(in oklab, var(--btn-bg), #000 calc(var(--depth) * 5%));
       }
-      --btn-shadow: 0 3px 2px -2px var(--btn-bg),
-      0 4px 3px -2px var(--btn-bg);
+      --btn-shadow: 0 3px 2px -2px 0 0% 50%,
+      0 4px 3px -2px 0 0% 50%;
       @supports (color: color-mix(in lab, red, red)) {
         --btn-shadow: 0 3px 2px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000),
       0 4px 3px -2px color-mix(in oklab, var(--btn-bg) calc(var(--depth) * 30%), #0000);
@@ -8549,6 +8550,27 @@ html, body {
 }
 .section-breadcrumb {
   display: none;
+}
+.btn-ghost {
+  border-width: 1px;
+  border-color: transparent;
+  background-color: transparent;
+  color: currentColor;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  outline-color: currentColor;
+  border-radius: 0.2rem;
+}
+.btn-ghost:hover {
+  --tw-border-opacity: 0;
+  background-color: hsl(0 0 84 / 1);
+  --tw-bg-opacity: 0.2;
+}
+.btn-ghost.btn-active {
+  --tw-border-opacity: 0;
+  background-color: hsl(0 0 84 / 1);
+  --tw-bg-opacity: 0.2;
 }
 @layer base {
   :root:not(span) {

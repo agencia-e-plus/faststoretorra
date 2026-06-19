@@ -53,7 +53,7 @@ export const CartBody = ({
 						<span className="font-lato text-neutral-0 text-sm">Minha Sacola</span>
 						<CartButton />
 					</div>
-					<Button className="btn btn-ghost" onClick={dismiss}>
+					<Button className="btn btn-ghost h-[48px] w-[70px]" onClick={dismiss}>
 						<Icon id="ArrowLeftCircleCart" width={38} height={38} />
 						<span className="sr-only">Fechar carrinho</span>
 					</Button>
