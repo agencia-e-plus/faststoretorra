@@ -1,4 +1,4 @@
-import { HTMLAttributes } from 'react';
+import { ButtonHTMLAttributes, HTMLAttributes } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { Button } from '../Button';
 
@@ -15,7 +15,7 @@ export function Dot({ index, ...props }: DotProps) {
 	return <div data-dot={index} {...props} />;
 }
 
-export type ButtonProps = HTMLAttributes<HTMLButtonElement>;
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 export function NextButton(props: ButtonProps) {
 	return <Button data-slide="next" aria-label="Next item" rel="prev" {...props} />;
