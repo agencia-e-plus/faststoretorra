@@ -57,7 +57,7 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 	return (
 		<div
 			data-show-any-way={showAnyWay ? '' : undefined}
-			className="invisible absolute top-full left-0 flex max-h-[calc(100vh-176px-60px)] w-full justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
+			className="invisible absolute top-full left-0 flex max-h-[calc(100vh-176px-60px)] w-full -translate-y-px justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
 		>
 			<div className="flex w-full max-w-[1150px] flex-col gap-5">
 				<div className="scrollbar flex justify-between gap-5 overflow-auto pr-2">
