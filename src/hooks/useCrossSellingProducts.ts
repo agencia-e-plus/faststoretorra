@@ -32,5 +32,11 @@ export const useCrossSellingProducts = (crossSellingType: CrossSellingType, prod
 		first: 50,
 	});
 
-	return { products, isLoading };
+	const sortedProducts = products.sort((a, b) => {
+		const aIndex = ids.indexOf(a.isVariantOf.productGroupID);
+		const bIndex = ids.indexOf(b.isVariantOf.productGroupID);
+		return aIndex - bIndex;
+	});
+
+	return { products: sortedProducts, isLoading };
 };
