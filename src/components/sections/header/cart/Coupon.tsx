@@ -158,7 +158,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue
 							setError(null);
 						}}
 					>
-						<Icon id="SolarSaleLinear" height={20} width={20} />
+						<Icon id="SolarSaleLinear" height={20} width={20} strokeWidth={1} />
 						Cupom de desconto:
 					</button>
 				</div>
