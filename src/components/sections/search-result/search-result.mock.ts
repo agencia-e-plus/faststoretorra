@@ -70,191 +70,92 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 			link: { url: '/moda-intima' },
 		},
 	],
-	// filterSetup: [
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				isOpen: true,
-	// 			},
-	// 		],
-	// 		label: 'Subcategorias',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/calcados',
-	// 				notRender: false,
-	// 				isOpen: true,
-	// 			},
-	// 			{
-	// 				url: '/casa',
-	// 				notRender: false,
-	// 				isOpen: true,
-	// 			},
-	// 			{
-	// 				url: '/*',
-	// 				notRender: false,
-	// 			},
-	// 			{
-	// 				url: '/feminino',
-	// 				notRender: true,
-	// 			},
-	// 			{
-	// 				url: '/masculino',
-	// 			},
-	// 			{
-	// 				url: '/plus-size',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Categoria',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				notRender: true,
-	// 			},
-	// 			{
-	// 				url: '/calcados',
-	// 				isOpen: true,
-	// 			},
-	// 			{
-	// 				url: '/casa',
-	// 				isOpen: true,
-	// 			},
-	// 		],
-	// 		label: 'Departamento',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 			{
-	// 				url: '/casa/cortinas',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Tamanho',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Preço',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Cor',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 			{
-	// 				url: '/feminino',
-	// 				notRender: false,
-	// 			},
-	// 			{
-	// 				url: '/masculino',
-	// 				notRender: false,
-	// 			},
-	// 			{
-	// 				url: '/casa',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Gênero',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Personagem',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Mangas',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Gola/Decote',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				notRender: false,
-	// 			},
-	// 		],
-	// 		label: 'Modelo',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				notRender: true,
-	// 				url: '/*',
-	// 			},
-	// 		],
-	// 		label: 'Material',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Marcas',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Lavagem',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 				notRender: true,
-	// 			},
-	// 		],
-	// 		label: 'Cintura',
-	// 	},
-	// 	{
-	// 		config: [
-	// 			{
-	// 				url: '/*',
-	// 			},
-	// 			{
-	// 				url: '/casa/cortinas',
-	// 				notRender: false,
-	// 			},
-	// 		],
-	// 		label: 'Medida',
-	// 	},
-	// ],
+	/** Ordem e visibilidade dos filtros — espelhado de `deco-search-result-sample.json`. */
+	filterSetup: [
+		{
+			label: 'Subcategorias',
+			configs: [{ startOpen: true }],
+		},
+		{
+			label: 'Subcategoria',
+			configs: [{ hide: true }],
+		},
+		{
+			label: 'Categoria',
+			configs: [
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/calcados' }] },
+					startOpen: true,
+				},
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/casa' }] },
+					startOpen: true,
+				},
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/feminino' }] },
+					hide: true,
+				},
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/plus-size' }] },
+					hide: true,
+				},
+			],
+		},
+		{
+			label: 'Departamento',
+			configs: [
+				{ hide: true },
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/calcados' }] },
+					startOpen: true,
+				},
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/casa' }] },
+					startOpen: true,
+				},
+			],
+		},
+		{
+			label: 'Tamanho',
+			configs: [
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/casa/cortinas' }] },
+					hide: true,
+				},
+			],
+		},
+		{ label: 'Preço', configs: [] },
+		{ label: 'Cor', configs: [] },
+		{
+			label: 'Gênero',
+			configs: [
+				{
+					matcherConfig: { matchers: [{ matcherType: 'url', urlRegex: '/casa' }] },
+					hide: true,
+				},
+			],
+		},
+		{ label: 'Personagem', configs: [] },
+		{ label: 'Mangas', configs: [] },
+		{ label: 'Gola/Decote', configs: [] },
+		{ label: 'Modelo', configs: [] },
+		{
+			label: 'Material',
+			configs: [{ hide: true }],
+		},
+		{
+			label: 'Marcas',
+			configs: [{ hide: true }],
+		},
+		{
+			label: 'Lavagem',
+			configs: [{ hide: true }],
+		},
+		{
+			label: 'Cintura',
+			configs: [{ hide: true }],
+		},
+		{ label: 'Medida', configs: [] },
+		{ label: 'Category 4', configs: [{ hide: true }] },
+	],
 };

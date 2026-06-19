@@ -3368,6 +3368,345 @@
 						}
 					}
 				},
+				"filterSetup": {
+					"type": "array",
+					"title": "Filtros (ordem e visibilidade)",
+					"default": [
+						{
+							"label": "Subcategorias",
+							"configs": [
+								{
+									"startOpen": true
+								}
+							]
+						},
+						{
+							"label": "Subcategoria",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Categoria",
+							"configs": [
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/calcados"
+											}
+										]
+									},
+									"startOpen": true
+								},
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/casa"
+											}
+										]
+									},
+									"startOpen": true
+								},
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/feminino"
+											}
+										]
+									},
+									"hide": true
+								},
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/plus-size"
+											}
+										]
+									},
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Departamento",
+							"configs": [
+								{
+									"hide": true
+								},
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/calcados"
+											}
+										]
+									},
+									"startOpen": true
+								},
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/casa"
+											}
+										]
+									},
+									"startOpen": true
+								}
+							]
+						},
+						{
+							"label": "Tamanho",
+							"configs": [
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/casa/cortinas"
+											}
+										]
+									},
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Preço",
+							"configs": []
+						},
+						{
+							"label": "Cor",
+							"configs": []
+						},
+						{
+							"label": "Gênero",
+							"configs": [
+								{
+									"matcherConfig": {
+										"matchers": [
+											{
+												"matcherType": "url",
+												"urlRegex": "/casa"
+											}
+										]
+									},
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Personagem",
+							"configs": []
+						},
+						{
+							"label": "Mangas",
+							"configs": []
+						},
+						{
+							"label": "Gola/Decote",
+							"configs": []
+						},
+						{
+							"label": "Modelo",
+							"configs": []
+						},
+						{
+							"label": "Material",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Marcas",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Lavagem",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Cintura",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						},
+						{
+							"label": "Medida",
+							"configs": []
+						},
+						{
+							"label": "Category 4",
+							"configs": [
+								{
+									"hide": true
+								}
+							]
+						}
+					],
+					"description": "Lista ordenada de facets da PLP: posição na sidebar e regras para ocultar ou abrir expandido por URL (paridade filterSetup Deco).",
+					"items": {
+						"type": "object",
+						"title": "Filtro",
+						"properties": {
+							"label": {
+								"type": "string",
+								"title": "Label do facet",
+								"description": "Deve coincidir com o label retornado pela busca VTEX (ex.: Categoria, Subcategoria, Preço). Define também a ordem na vitrine."
+							},
+							"configs": {
+								"type": "array",
+								"title": "Regras de visibilidade",
+								"items": {
+									"type": "object",
+									"title": "Regra por URL",
+									"description": "Sem matcherConfig = regra padrão (equivalente a /* na Deco). Com matcherConfig = override para URLs que casarem.",
+									"properties": {
+										"matcherConfig": {
+											"type": "object",
+											"title": "Configuração de exibição (matcher)",
+											"description": "Defina as condições de visibilidade do elemento",
+											"properties": {
+												"matchers": {
+													"type": "array",
+													"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+													"items": {
+														"anyOf": [
+															{
+																"type": "object",
+																"title": "Período",
+																"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["date"],
+																		"default": "date"
+																	},
+																	"start": {
+																		"title": "Data de início (opcional)",
+																		"type": "string",
+																		"widget": {
+																			"ui:widget": "date-time"
+																		}
+																	},
+																	"end": {
+																		"title": "Data de fim (opcional)",
+																		"type": "string",
+																		"widget": {
+																			"ui:widget": "date-time"
+																		}
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Padrão de URL (regex)",
+																"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["url"],
+																		"default": "url"
+																	},
+																	"urlRegex": {
+																		"title": "Regex da URL",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Produto (grupo)",
+																"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["product"],
+																		"default": "product"
+																	},
+																	"id": {
+																		"title": "ID do produto",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Cluster",
+																"description": "Defina o cluster onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["cluster"],
+																		"default": "cluster"
+																	},
+																	"id": {
+																		"title": "ID do cluster",
+																		"type": "string"
+																	}
+																}
+															},
+															{
+																"type": "object",
+																"title": "Categoria",
+																"description": "Defina a categoria onde o elemento deve ser exibido",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"enum": ["category"],
+																		"default": "category"
+																	},
+																	"id": {
+																		"title": "ID da categoria",
+																		"type": "string"
+																	}
+																}
+															}
+														]
+													}
+												}
+											}
+										},
+										"startOpen": {
+											"type": "boolean",
+											"title": "Abrir expandido",
+											"description": "Facet aberto por padrão na sidebar/modal (paridade com isOpen na Deco)."
+										},
+										"hide": {
+											"type": "boolean",
+											"title": "Ocultar filtro",
+											"description": "Remove o facet da PLP (paridade com notRender na Deco)."
+										}
+									}
+								}
+							}
+						}
+					}
+				},
 				"floatingControls": {
 					"type": "boolean",
 					"title": "Controles flutuantes (mobile)",

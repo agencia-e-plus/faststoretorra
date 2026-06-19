@@ -5,6 +5,13 @@ import { Icon } from '../../../../ui/Icon';
 import { formatPrice } from '../../../../../sdk/format';
 import RangePicker from '../RangePicker';
 import { FacetFilterValues, type MatcherFilters } from './FacetFilterValues';
+import {
+	facetSectionTitle,
+	resolveFilterSetupState,
+	sortFacetsByFilterSetup,
+	useClientPathname,
+	type FilterSetup,
+} from '../../filterSetup';
 
 type BooleanFacet = Extract<Facet, { __typename: 'StoreFacetBoolean' }>;
 
@@ -15,18 +22,8 @@ type SelectedFacetChip = {
 	category: string;
 };
 
-const FACETS_SECTION_TITLE_MAP: Record<string, string> = {
-	Departments: 'Departamento',
-	Departamento: 'Departamento',
-	Brands: 'Marcas',
-	PriceRanges: 'Faixas de preço',
-};
-
-function facetSectionTitle(label: string): string {
-	return FACETS_SECTION_TITLE_MAP[label] ?? label;
-}
-
 export type DesktopFacetsProps = {
+	filterSetup?: FilterSetup[];
 	matchersFilters?: MatcherFilters[];
 	variant?: 'sidebar' | 'drawer';
 	onClose?: () => void;
@@ -59,9 +56,33 @@ function FacetRangeBlock({
 	);
 }
 
-export const DesktopFacets = ({ matchersFilters = [], variant = 'sidebar', onClose }: DesktopFacetsProps) => {
-	const { isLoading, availableFacets, selectedFacets, toggleFacet, removeFacet, removeAllFacets, setRangeFacet } =
+export const DesktopFacets = ({
+	filterSetup,
+	matchersFilters = [],
+	variant = 'sidebar',
+	onClose,
+}: DesktopFacetsProps) => {
+	const { availableFacets, selectedFacets, toggleFacet, removeFacet, removeAllFacets, setRangeFacet } =
 		useSearchResultContext();
+	const currentPath = useClientPathname();
+
+	const visibleFacets = useMemo(() => {
+		const sorted = sortFacetsByFilterSetup(availableFacets, filterSetup);
+
+		return sorted.filter((facet) => {
+			if (facet.__typename === 'StoreFacetBoolean' && facet.values.length === 0) return false;
+
+			const hasSelectedValues =
+				facet.__typename === 'StoreFacetRange'
+					? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
+					: selectedFacets.some((sf) => sf.key === facet.key) ||
+						(facet.__typename === 'StoreFacetBoolean' && facet.values.some((v) => v.selected));
+
+			const { hide } = resolveFilterSetupState(filterSetup, facet.label, currentPath, { hasSelectedValues });
+
+			return !hide;
+		});
+	}, [availableFacets, currentPath, filterSetup, selectedFacets]);
 
 	const selectedLabels = useMemo((): SelectedFacetChip[] => {
 		const booleanFacets = availableFacets.filter((f): f is BooleanFacet => f.__typename === 'StoreFacetBoolean');
@@ -96,7 +117,7 @@ export const DesktopFacets = ({ matchersFilters = [], variant = 'sidebar', onClo
 
 	const onClearAll = () => removeAllFacets();
 
-	if (availableFacets.length === 0 && selectedLabels.length === 0) {
+	if (visibleFacets.length === 0 && selectedLabels.length === 0) {
 		return null;
 	}
 
@@ -152,68 +173,69 @@ export const DesktopFacets = ({ matchersFilters = [], variant = 'sidebar', onClo
 					) : null}
 				</div>
 
-				{availableFacets
-					.filter((facet) => !(facet.__typename === 'StoreFacetBoolean' && facet.values.length === 0))
-					.map((facet, index) => {
-						const isFacetOpen =
-							index === 0 ||
-							(facet.__typename === 'StoreFacetRange'
-								? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
-								: selectedFacets.some((sf) => sf.key === facet.key) ||
-									facet.values.some((v) => v.selected));
+				{visibleFacets.map((facet, index) => {
+					const hasSelectedValues =
+						facet.__typename === 'StoreFacetRange'
+							? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
+							: selectedFacets.some((sf) => sf.key === facet.key) ||
+								(facet.__typename === 'StoreFacetBoolean' && facet.values.some((v) => v.selected));
 
-						const title = facetSectionTitle(facet.label);
+					const setupState = resolveFilterSetupState(filterSetup, facet.label, currentPath, {
+						hasSelectedValues,
+					});
 
-						return (
-							<li
-								key={`${facet.__typename}-${facet.key}`}
-								className="border-neutral-3 flex flex-col border-b last:border-none"
-							>
-								<details className="group" open={isFacetOpen}>
-									<summary className="flex cursor-pointer items-center justify-between px-1.5">
-										<span className="text-neutral-0 font-lato block py-4 font-semibold">
-											{title}
-										</span>
-										<Icon
-											id="Arrow"
-											width={17}
-											height={8}
-											strokeWidth={16}
-											className="text-primary-700 rotate-0 transition-all duration-400 ease-in-out group-open:rotate-180"
-										/>
-									</summary>
+					const isFacetOpen = filterSetup?.length ? setupState.startOpen : index === 0 || hasSelectedValues;
 
-									{facet.__typename === 'StoreFacetRange' ? (
-										<FacetRangeBlock
-											facet={facet}
-											onApply={(min, max) => setRangeFacet(facet.key, min, max)}
-										/>
-									) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											matchersFilters={matchersFilters}
-											placeholder={`Busque por ${facet.label.toLowerCase()}`}
-											onToggleValue={onToggleBoolean}
-										/>
-									) : facet.label === 'Tamanho' ? (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											placeholder="Busque por tamanho"
-											onToggleValue={onToggleBoolean}
-										/>
-									) : (
-										<FacetFilterValues
-											facet={facet}
-											selectedFacets={selectedFacets}
-											onToggleValue={onToggleBoolean}
-										/>
-									)}
-								</details>
-							</li>
-						);
-					})}
+					const title = facetSectionTitle(facet.label);
+
+					return (
+						<li
+							key={`${facet.__typename}-${facet.key}`}
+							className="border-neutral-3 flex flex-col border-b last:border-none"
+						>
+							<details className="group" open={isFacetOpen}>
+								<summary className="flex cursor-pointer items-center justify-between px-1.5">
+									<span className="text-neutral-0 font-lato block py-4 font-semibold">{title}</span>
+									<Icon
+										id="Arrow"
+										width={17}
+										height={8}
+										strokeWidth={16}
+										className="text-primary-700 rotate-0 transition-all duration-400 ease-in-out group-open:rotate-180"
+									/>
+								</summary>
+
+								{facet.__typename === 'StoreFacetRange' ? (
+									<FacetRangeBlock
+										facet={facet}
+										onApply={(min, max) => setRangeFacet(facet.key, min, max)}
+									/>
+								) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (
+									<FacetFilterValues
+										facet={facet}
+										selectedFacets={selectedFacets}
+										matchersFilters={matchersFilters}
+										placeholder={`Busque por ${facet.label.toLowerCase()}`}
+										onToggleValue={onToggleBoolean}
+									/>
+								) : facet.label === 'Tamanho' ? (
+									<FacetFilterValues
+										facet={facet}
+										selectedFacets={selectedFacets}
+										placeholder="Busque por tamanho"
+										onToggleValue={onToggleBoolean}
+									/>
+								) : (
+									<FacetFilterValues
+										facet={facet}
+										selectedFacets={selectedFacets}
+										onToggleValue={onToggleBoolean}
+									/>
+								)}
+							</details>
+						</li>
+					);
+				})}
 			</ul>
 		</div>
 	);

@@ -13,6 +13,10 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 import { ModalBuy } from '../../common/product-card/modal-buy';
 import { ModalSimilars } from '../../common/product-card/similars-drawer';
+import type { FilterSetup } from './filterSetup';
+import { filterSetupPropertySchema } from './search-result-schemas';
+
+export type { FilterSetup, FilterSetupConfig } from './filterSetup';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
@@ -23,6 +27,7 @@ export interface SearchResultProps {
 	floatingControls?: boolean;
 	renderModalBuy?: boolean;
 	renderModalSimilars?: boolean;
+	filterSetup?: FilterSetup[];
 }
 
 export const SearchResult = (props: SearchResultProps) => {
@@ -33,6 +38,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		floatingControls = true,
 		renderModalBuy = true,
 		renderModalSimilars = true,
+		filterSetup,
 	} = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
@@ -75,6 +81,7 @@ export const SearchResult = (props: SearchResultProps) => {
 					<TitleSEO items={titlesSEOPLPs} />
 					{(totalCount > 0 || products.length > 0) && (
 						<ProductGallery
+							filterSetup={filterSetup}
 							floatingControls={floatingControls}
 							renderModalBuy={renderModalBuy}
 							renderSimilars={renderModalSimilars}
@@ -101,6 +108,7 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			items: TextSEOPLPEntrySchema,
 		},
 		notFoundBanners: notFoundBannersPropertySchema,
+		filterSetup: filterSetupPropertySchema,
 		floatingControls: {
 			type: 'boolean',
 			title: 'Controles flutuantes (mobile)',
@@ -119,7 +127,7 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			description: 'Exibe o botão "Ver mais cores" nos cards e o drawer lateral de produtos similares.',
 			default: true,
 		},
-		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
+		// Migração CMS pendente: variant, CategoryFiltersMatcher,
 		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
 		// filterNotDepartament, preload, algolia.
 	},

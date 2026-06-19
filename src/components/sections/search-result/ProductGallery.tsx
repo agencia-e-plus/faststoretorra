@@ -8,15 +8,18 @@ import { InfiniteScrollNextButton } from './infinite-scroll/next';
 import { GalleryLayoutProvider, useGalleryLayout } from './GalleryLayoutContext';
 import { FloatingControls } from './FloatingControls';
 import { useDevice } from '../../../hooks/useDevice';
+import type { FilterSetup } from './filterSetup';
 // import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 
 export interface ProductGalleryProps {
+	filterSetup?: FilterSetup[];
 	floatingControls?: boolean;
 	renderModalBuy?: boolean;
 	renderSimilars?: boolean;
 }
 
 const ProductGalleryContent = ({
+	filterSetup,
 	floatingControls = true,
 	renderModalBuy = false,
 	renderSimilars = true,
@@ -32,7 +35,7 @@ const ProductGalleryContent = ({
 
 	return (
 		<div className="container-center flex w-full flex-row gap-8 max-lg:px-2" id="search-result-products">
-			<DesktopFacets />
+			<DesktopFacets filterSetup={filterSetup} />
 			<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 					<div className="flex w-full justify-between px-2 lg:px-0">
@@ -74,7 +77,7 @@ const ProductGalleryContent = ({
 				</div>
 			</div>
 
-			{floatingControls ? <FloatingControls /> : null}
+			{floatingControls ? <FloatingControls filterSetup={filterSetup} /> : null}
 		</div>
 	);
 };
