@@ -1,6 +1,7 @@
 import type { ImageProps } from 'next/image';
 import { useMemo } from 'react';
 
+import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
 import { type Product, getProductPricing } from '../../../sdk/vtex/product';
 import { ProductCardBody } from './ProductCardBody';
@@ -33,6 +34,7 @@ export interface ProductCardProps {
 	ratingValue?: number;
 	variant?: 'wide' | 'default';
 	renderSimilars?: boolean; // Not included in schema
+	renderModalBuy?: boolean;
 	onWishlistAdd?: () => void;
 	/** Atributos extras do grid (ex.: data-af-*). */
 	[key: string]: unknown;
@@ -57,9 +59,13 @@ export const ProductCard = (props: ProductCardProps) => {
 		variant: _variant,
 		className: passthroughClassName,
 		renderSimilars = false,
+		renderModalBuy = false,
 		onWishlistAdd,
 		...rootHtmlProps
 	} = props;
+
+	const { isMobile, isLoading: isDeviceLoading } = useDevice();
+	const isMobileViewport = !isDeviceLoading && isMobile;
 
 	const { seals, timers } = useGlobalConfig();
 
@@ -142,16 +148,22 @@ export const ProductCard = (props: ProductCardProps) => {
 					showOffBadge={showOffBadge}
 					discountPct={discountPct}
 					onWishlistAdd={onWishlistAdd}
+					renderModalBuy={renderModalBuy}
+					isMobile={isMobileViewport}
 				/>
 				<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
 
 				<ProductCardBody
+					product={product}
 					displayName={displayName}
 					available={available}
 					hasDiscount={hasDiscount}
 					listPrice={listPrice}
 					price={price}
 					installment={installment}
+					renderModalBuy={renderModalBuy}
+					isMobile={isMobileViewport}
+					onWishlistAdd={onWishlistAdd}
 				/>
 				{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
 			</Link>

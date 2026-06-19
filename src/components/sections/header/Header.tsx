@@ -64,7 +64,7 @@ export const Header = (props: HeaderProps) => {
 						</div>
 
 						<div className="flex items-center gap-4">
-							<div className="group-data-[micro-header=true]/header:hidden">
+							<div className="flex group-data-[micro-header=true]/header:hidden">
 								<WishlistLink />
 							</div>
 							<Cart />

@@ -5,10 +5,17 @@ export const WishlistLink = () => {
 		<div className="dropdown dropdown-center dropdown-hover group">
 			<a className="flex px-0 font-normal" href="/wishlist">
 				<span className="sr-only">ver produtos favoritos</span>
-				<Icon id="Wishlist" className="text-neutral-0 size-5 transition-opacity group-hover:hidden" />
 				<Icon
+					id="Wishlist"
+					width={25}
+					height={23}
+					className="text-neutral-0 transition-opacity group-hover:hidden"
+				/>
+				<Icon
+					width={25}
+					height={23}
 					id="WishlistFill"
-					className="text-primary-700 hidden size-5 transition-opacity group-hover:block"
+					className="text-primary-700 hidden transition-opacity group-hover:block"
 				/>
 			</a>
 			<ul className="dropdown-content bg-primary-700 font-lato top-7 right-1/2 hidden translate-x-1/2 rounded-lg px-[11px] py-1 text-center text-xs text-white shadow-lg group-hover:block">

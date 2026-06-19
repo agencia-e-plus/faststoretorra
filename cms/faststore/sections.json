@@ -3373,6 +3373,12 @@
 					"title": "Controles flutuantes (mobile)",
 					"description": "Barra fixa inferior no mobile com filtro, ordenação e layout da vitrine (paridade Deco).",
 					"default": true
+				},
+				"renderModalBuy": {
+					"type": "boolean",
+					"title": "Modal de compra (mobile)",
+					"description": "Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.",
+					"default": true
 				}
 			}
 		}

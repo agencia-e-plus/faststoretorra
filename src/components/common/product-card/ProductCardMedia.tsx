@@ -3,6 +3,7 @@ import type { ImageProps } from 'next/image';
 import type { Product } from '../../../sdk/vtex/product';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Image } from '../../ui/Image';
+import { ModalBuyTrigger } from './modal-buy';
 import { ProductCardSizeOverlay } from './ProductCardSizeOverlay';
 import { SealBadge, type ProductCardSeal } from './seal';
 
@@ -27,6 +28,8 @@ export interface ProductCardMediaProps {
 	showOffBadge: boolean;
 	discountPct: number;
 	onWishlistAdd?: () => void;
+	renderModalBuy?: boolean;
+	isMobile?: boolean;
 }
 
 export const ProductCardMedia = (props: ProductCardMediaProps) => {
@@ -46,6 +49,8 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		showOffBadge,
 		discountPct,
 		onWishlistAdd,
+		renderModalBuy = false,
+		isMobile = false,
 	} = props;
 
 	return (
@@ -81,12 +86,13 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				</div>
 			) : null}
 
-			<div className="absolute top-[10px] right-[15px] z-10 grid">
+			<div className="absolute top-[10px] right-[15px] z-10 grid group-data-[cols-layout=cols-1]/gallery:hidden">
 				<WishlistButton
 					productID={product.sku}
 					productGroupID={product.isVariantOf.productGroupID}
 					onProductAdded={onWishlistAdd}
 				/>
+				{renderModalBuy && isMobile ? <ModalBuyTrigger product={product} /> : null}
 			</div>
 
 			<Image

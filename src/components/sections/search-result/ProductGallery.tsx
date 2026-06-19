@@ -12,9 +12,10 @@ import { useDevice } from '../../../hooks/useDevice';
 
 export interface ProductGalleryProps {
 	floatingControls?: boolean;
+	renderModalBuy?: boolean;
 }
 
-const ProductGalleryContent = ({ floatingControls = true }: ProductGalleryProps) => {
+const ProductGalleryContent = ({ floatingControls = true, renderModalBuy = false }: ProductGalleryProps) => {
 	const { isLoading, products, totalCount } = useSearchResultContext();
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
@@ -52,7 +53,12 @@ const ProductGalleryContent = ({ floatingControls = true }: ProductGalleryProps)
 								key={product.id}
 								className="desktop:col-auto flex h-full group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
 							>
-								<ProductCard product={product} preload={index === 0} renderSimilars={true} />
+								<ProductCard
+									product={product}
+									preload={index === 0}
+									renderSimilars={true}
+									renderModalBuy={renderModalBuy}
+								/>
 							</div>
 						))}
 					</div>

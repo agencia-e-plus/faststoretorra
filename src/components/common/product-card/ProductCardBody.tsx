@@ -1,5 +1,8 @@
+import type { Product } from '../../../sdk/vtex/product';
 import { formatPrice } from '../../../sdk/format';
+import WishlistButton from '../wishlist/WishlistButton';
 import { Icon } from '../../ui/Icon';
+import { ModalBuyTrigger } from './modal-buy';
 
 export interface ProductCardInstallmentLine {
 	billingDuration: number;
@@ -7,16 +10,31 @@ export interface ProductCardInstallmentLine {
 }
 
 export interface ProductCardBodyProps {
+	product: Product;
 	displayName: string;
 	available: boolean;
 	hasDiscount: boolean;
 	listPrice: number;
 	price: number;
 	installment: ProductCardInstallmentLine | null;
+	renderModalBuy?: boolean;
+	isMobile?: boolean;
+	onWishlistAdd?: () => void;
 }
 
 export const ProductCardBody = (props: ProductCardBodyProps) => {
-	const { displayName, available, hasDiscount, listPrice, price, installment } = props;
+	const {
+		product,
+		displayName,
+		available,
+		hasDiscount,
+		listPrice,
+		price,
+		installment,
+		renderModalBuy = false,
+		isMobile = false,
+		onWishlistAdd,
+	} = props;
 
 	return (
 		<div className="relative flex flex-1 flex-col md:gap-0">
@@ -47,6 +65,15 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 							</div>
 						</div>
 					) : null}
+
+					<div className="hidden grid-cols-[auto_auto] items-center justify-start gap-x-3 group-data-[cols-layout=cols-1]/gallery:grid group-data-[similars=true]/similars:hidden">
+						{renderModalBuy && isMobile ? <ModalBuyTrigger product={product} /> : null}
+						<WishlistButton
+							productID={product.sku}
+							productGroupID={product.isVariantOf.productGroupID}
+							onProductAdded={onWishlistAdd}
+						/>
+					</div>
 				</>
 			) : (
 				<div className="text-neutral-1 font-lato flex flex-col gap-2">

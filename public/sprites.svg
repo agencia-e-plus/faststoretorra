@@ -288,12 +288,12 @@
                                                                           stroke=" currentColor">
                                                                           <path stroke-linecap=" round" stroke-linejoin=" round" d=" M19.5 8.25l-7.5 7.5-7.5-7.5" />
                                                                         </symbol>
-                                                                        <symbol id="ChevronLeft" xmlns="http://www.w3.org/2000/svg" width="16" height="25" viewBox="0 0 16 25" fill="none">
+                                                                        <symbol id="ChevronLeft" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 25" fill="none">
                                                                           <path
                                                                             d="M13.4428 0.625C13.8998 0.625 14.3588 0.748484 14.7417 1.00045C15.6249 1.58281 15.7545 2.63405 15.0361 3.34823L5.1839 13.1382L13.9245 22.3107C14.6203 23.0399 14.4556 24.0878 13.554 24.6518C12.6523 25.2175 11.3595 25.0773 10.6679 24.3515L0.928883 14.131C0.344255 13.517 0.35867 12.6576 0.963883 12.0552L11.8495 1.23906C12.253 0.835249 12.8458 0.625 13.4428 0.625Z"
                                                                             fill="currentColor" />
                                                                           </symbol>
-                                                                          <symbol id="ChevronRight" xmlns="http://www.w3.org/2000/svg" width="16" height="25" viewBox="0 0 16 25" fill="none">
+                                                                          <symbol id="ChevronRight" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 25" fill="none">
                                                                             <path
                                                                               d="M2.55721 24.375C2.10021 24.375 1.64115 24.2515 1.25826 23.9996C0.375146 23.4172 0.245462 22.3659 0.963895 21.6518L10.8161 11.8618L2.07551 2.68927C1.37972 1.96007 1.5444 0.912162 2.44604 0.348159C3.34769 -0.217512 4.64046 -0.077345 5.33213 0.648516L15.0711 10.869C15.6557 11.483 15.6413 12.3424 15.0361 12.9448L4.15053 23.7609C3.74705 24.1648 3.15418 24.375 2.55721 24.375Z"
                                                                               fill="currentColor" />

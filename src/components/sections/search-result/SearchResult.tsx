@@ -11,6 +11,8 @@ import { ProductGallery } from './ProductGallery';
 import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
+import { ModalBuy } from '../../common/product-card/modal-buy';
+
 export interface SearchResultProps {
 	sectionProps: SectionProps;
 	/** Parâmetros de busca. Use `auto` (padrão) em PLPs; defina coleção/SKUs/busca avançada em landing pages. */
@@ -18,10 +20,11 @@ export interface SearchResultProps {
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];
 	floatingControls?: boolean;
+	renderModalBuy?: boolean;
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, titlesSEOPLPs, notFoundBanners = [], floatingControls = true } = props;
+	const { sectionProps, titlesSEOPLPs, notFoundBanners = [], floatingControls = true, renderModalBuy = true } = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
@@ -38,11 +41,11 @@ export const SearchResult = (props: SearchResultProps) => {
 	return (
 		<>
 			{hasFilters ? <NextSeo noindex nofollow /> : null}
-			{/* <ModalBuy /> */}
+			{renderModalBuy ? <ModalBuy /> : null}
 			{/* {renderModalSimilars && <ModalSimilars />} */}
 			<Section
 				{...sectionProps}
-				className="flex w-full justify-center px-4"
+				className="flex w-full justify-center"
 				onLoad={() =>
 					sendViewItemListEvent({
 						products,
@@ -61,7 +64,9 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{(totalCount > 0 || products.length > 0) && <ProductGallery floatingControls={floatingControls} />}
+					{(totalCount > 0 || products.length > 0) && (
+						<ProductGallery floatingControls={floatingControls} renderModalBuy={renderModalBuy} />
+					)}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>
@@ -89,8 +94,14 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			description: 'Barra fixa inferior no mobile com filtro, ordenação e layout da vitrine (paridade Deco).',
 			default: true,
 		},
+		renderModalBuy: {
+			type: 'boolean',
+			title: 'Modal de compra (mobile)',
+			description: 'Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.',
+			default: true,
+		},
 		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
 		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
-		// renderModalBuy, renderModalSimilars, filterNotDepartament, preload, algolia.
+		// renderModalSimilars, filterNotDepartament, preload, algolia.
 	},
 };
