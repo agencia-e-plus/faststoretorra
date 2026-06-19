@@ -15,6 +15,10 @@ function isHtml(content: string): boolean {
 	return HTML_TAG_PATTERN.test(content);
 }
 
+function getDraftBlocksText(blocks: RawDraftContentState['blocks']): string {
+	return blocks.map((block) => block.text ?? '').join('');
+}
+
 function parseDraftContent(content: string): string | null {
 	try {
 		const parsedContent = JSON.parse(content.trim()) as RawDraftContentState;
@@ -22,6 +26,9 @@ function parseDraftContent(content: string): string | null {
 
 		const blocks = parsedContent.blocks;
 		if (!Array.isArray(blocks)) return null;
+
+		const blocksText = getDraftBlocksText(blocks);
+		if (blocksText && isHtml(blocksText)) return blocksText;
 
 		return draftToHtml(parsedContent);
 	} catch {
