@@ -119,9 +119,9 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 								return (
 									<Collapsable
 										key={url ?? text ?? `nav-collapsable-${index}`}
-										className="text-neutral-1 font-lato w-full bg-white"
+										className="font-lato w-full bg-white text-sm"
 										titleNode={
-											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5 font-bold">
+											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5">
 												{children.length > 0 ? (
 													<>
 														<span>{text}</span>

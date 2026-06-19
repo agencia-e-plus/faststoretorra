@@ -1,5 +1,6 @@
 import type { ImageProps } from 'next/image';
 import { useMemo } from 'react';
+import { twMerge } from 'tailwind-merge';
 
 import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
@@ -34,6 +35,7 @@ export interface ProductCardProps {
 	ratingValue?: number;
 	variant?: 'wide' | 'default';
 	renderSimilars?: boolean; // Not included in schema
+	modalSimilarsRenderHorizontally?: boolean;
 	renderModalBuy?: boolean;
 	onWishlistAdd?: () => void;
 	/** Atributos extras do grid (ex.: data-af-*). */
@@ -59,6 +61,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		variant: _variant,
 		className: passthroughClassName,
 		renderSimilars = false,
+		modalSimilarsRenderHorizontally = false,
 		renderModalBuy = false,
 		onWishlistAdd,
 		...rootHtmlProps
@@ -131,7 +134,14 @@ export const ProductCard = (props: ProductCardProps) => {
 
 	return (
 		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
-			<Link scroll={false} href={href} className="flex h-full flex-col overflow-hidden">
+			<Link
+				scroll={false}
+				href={href}
+				className={twMerge(
+					'flex h-full flex-col overflow-hidden',
+					modalSimilarsRenderHorizontally && 'flex-row!',
+				)}
+			>
 				<ProductCardMedia
 					product={product}
 					isAvailable={available}
@@ -150,8 +160,11 @@ export const ProductCard = (props: ProductCardProps) => {
 					onWishlistAdd={onWishlistAdd}
 					renderModalBuy={renderModalBuy}
 					isMobile={isMobileViewport}
+					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
 				/>
-				<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+				{!modalSimilarsRenderHorizontally ? (
+					<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+				) : null}
 
 				<ProductCardBody
 					product={product}
@@ -164,8 +177,13 @@ export const ProductCard = (props: ProductCardProps) => {
 					renderModalBuy={renderModalBuy}
 					isMobile={isMobileViewport}
 					onWishlistAdd={onWishlistAdd}
+					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
 				/>
-				{activeTimer ? <ProductCardTimerBar timer={activeTimer} /> : <div className="mt-auto" />}
+				{activeTimer && !modalSimilarsRenderHorizontally ? (
+					<ProductCardTimerBar timer={activeTimer} />
+				) : (
+					<div className="mt-auto" />
+				)}
 			</Link>
 		</div>
 	);

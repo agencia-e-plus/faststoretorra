@@ -12,6 +12,7 @@ import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } f
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 import { ModalBuy } from '../../common/product-card/modal-buy';
+import { ModalSimilars } from '../../common/product-card/similars-drawer';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
@@ -21,10 +22,18 @@ export interface SearchResultProps {
 	notFoundBanners?: NotFoundBannerItem[];
 	floatingControls?: boolean;
 	renderModalBuy?: boolean;
+	renderModalSimilars?: boolean;
 }
 
 export const SearchResult = (props: SearchResultProps) => {
-	const { sectionProps, titlesSEOPLPs, notFoundBanners = [], floatingControls = true, renderModalBuy = true } = props;
+	const {
+		sectionProps,
+		titlesSEOPLPs,
+		notFoundBanners = [],
+		floatingControls = true,
+		renderModalBuy = true,
+		renderModalSimilars = true,
+	} = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
@@ -42,7 +51,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		<>
 			{hasFilters ? <NextSeo noindex nofollow /> : null}
 			{renderModalBuy ? <ModalBuy /> : null}
-			{/* {renderModalSimilars && <ModalSimilars />} */}
+			{renderModalSimilars ? <ModalSimilars /> : null}
 			<Section
 				{...sectionProps}
 				className="flex w-full justify-center"
@@ -65,7 +74,11 @@ export const SearchResult = (props: SearchResultProps) => {
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
 					{(totalCount > 0 || products.length > 0) && (
-						<ProductGallery floatingControls={floatingControls} renderModalBuy={renderModalBuy} />
+						<ProductGallery
+							floatingControls={floatingControls}
+							renderModalBuy={renderModalBuy}
+							renderSimilars={renderModalSimilars}
+						/>
 					)}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
@@ -100,8 +113,14 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 			description: 'Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.',
 			default: true,
 		},
+		renderModalSimilars: {
+			type: 'boolean',
+			title: 'Modal de similares',
+			description: 'Exibe o botão "Ver mais cores" nos cards e o drawer lateral de produtos similares.',
+			default: true,
+		},
 		// Migração CMS pendente: filterSetup, variant, CategoryFiltersMatcher,
 		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
-		// renderModalSimilars, filterNotDepartament, preload, algolia.
+		// filterNotDepartament, preload, algolia.
 	},
 };

@@ -1,5 +1,6 @@
 import type { Product } from '../../../sdk/vtex/product';
 import { formatPrice } from '../../../sdk/format';
+import { twMerge } from 'tailwind-merge';
 import WishlistButton from '../wishlist/WishlistButton';
 import { Icon } from '../../ui/Icon';
 import { ModalBuyTrigger } from './modal-buy';
@@ -20,6 +21,7 @@ export interface ProductCardBodyProps {
 	renderModalBuy?: boolean;
 	isMobile?: boolean;
 	onWishlistAdd?: () => void;
+	modalSimilarsRenderHorizontally?: boolean;
 }
 
 export const ProductCardBody = (props: ProductCardBodyProps) => {
@@ -34,11 +36,17 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 		renderModalBuy = false,
 		isMobile = false,
 		onWishlistAdd,
+		modalSimilarsRenderHorizontally = false,
 	} = props;
 
 	return (
 		<div className="relative flex flex-1 flex-col md:gap-0">
-			<h3 className="text-neutral-0 font-lato mt-4 line-clamp-3 h-[50px] text-left leading-none font-bold text-ellipsis">
+			<h3
+				className={twMerge(
+					'text-neutral-0 font-lato mt-4 line-clamp-3 h-[50px] text-left leading-none font-bold text-ellipsis',
+					modalSimilarsRenderHorizontally && 'mt-0!',
+				)}
+			>
 				{displayName}
 			</h3>
 

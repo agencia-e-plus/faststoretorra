@@ -3379,6 +3379,12 @@
 					"title": "Modal de compra (mobile)",
 					"description": "Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.",
 					"default": true
+				},
+				"renderModalSimilars": {
+					"type": "boolean",
+					"title": "Modal de similares",
+					"description": "Exibe o botão \"Ver mais cores\" nos cards e o drawer lateral de produtos similares.",
+					"default": true
 				}
 			}
 		}

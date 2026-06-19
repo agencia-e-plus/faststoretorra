@@ -1,4 +1,5 @@
 import type { ImageProps } from 'next/image';
+import { twMerge } from 'tailwind-merge';
 
 import type { Product } from '../../../sdk/vtex/product';
 import WishlistButton from '../../common/wishlist/WishlistButton';
@@ -30,6 +31,7 @@ export interface ProductCardMediaProps {
 	onWishlistAdd?: () => void;
 	renderModalBuy?: boolean;
 	isMobile?: boolean;
+	modalSimilarsRenderHorizontally?: boolean;
 }
 
 export const ProductCardMedia = (props: ProductCardMediaProps) => {
@@ -51,10 +53,16 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		onWishlistAdd,
 		renderModalBuy = false,
 		isMobile = false,
+		modalSimilarsRenderHorizontally = false,
 	} = props;
 
 	return (
-		<div className="relative w-full overflow-hidden">
+		<div
+			className={twMerge(
+				'relative w-full overflow-hidden',
+				modalSimilarsRenderHorizontally && 'mr-3 max-w-[119px]',
+			)}
+		>
 			{bottomLeftSeals.length > 0 || showOffBadge ? (
 				<div className="absolute bottom-[10px] left-[10px] z-10 flex flex-col gap-2">
 					<div className="flex flex-col gap-1">
@@ -86,7 +94,12 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				</div>
 			) : null}
 
-			<div className="absolute top-[10px] right-[15px] z-10 grid group-data-[cols-layout=cols-1]/gallery:hidden">
+			<div
+				className={twMerge(
+					'absolute top-[10px] right-[15px] z-10 grid group-data-[cols-layout=cols-1]/gallery:hidden',
+					modalSimilarsRenderHorizontally && 'hidden',
+				)}
+			>
 				<WishlistButton
 					productID={product.sku}
 					productGroupID={product.isVariantOf.productGroupID}
