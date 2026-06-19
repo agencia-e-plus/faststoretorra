@@ -89,7 +89,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 						{/* Primeira seção de itens / Filhos dos filhos sem label */}
 						{children
 							.flatMap((child) => {
-								if (child.label) return [];
+								if (child.label?.text) return [];
 
 								return child.children;
 							})
@@ -111,7 +111,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 
 						{/* Segunda seção de itens / Itens com label */}
 						{children
-							.filter((child) => child.label)
+							.filter((child) => child.label?.text)
 							.map((child, index) => {
 								const { children = [], label } = child ?? {};
 								const { text, url } = label ?? {};
