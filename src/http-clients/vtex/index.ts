@@ -40,6 +40,6 @@ export class VtexHttpClient extends HttpClient {
 		const ids = [productId, ...products.map(({ productId }) => productId)];
 		const uniqueIds = new Set(ids);
 
-		return Array.from(uniqueIds).sort();
+		return Array.from(uniqueIds);
 	}
 }
