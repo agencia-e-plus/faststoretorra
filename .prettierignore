@@ -8,3 +8,4 @@ public/~partytown
 yarn.lock
 bun.lock
 src/styles.generated.css
+vtex.env
