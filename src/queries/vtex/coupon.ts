@@ -1,7 +1,7 @@
 import { gql } from '@faststore/core/api';
 
-export const GET_MASTERDATA_COUPONS_QUERY = gql(`
-  query MasterdataCoupons {
-    masterdataCoupons
+export const MASTERDATA_COUPON_EXISTS_QUERY = gql(`
+  query MasterdataCouponExists($name: String!) {
+    masterdataCouponExists(name: $name)
   }
 `);

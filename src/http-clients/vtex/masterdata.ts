@@ -6,6 +6,8 @@ export type MasterDataMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 export interface MasterDataFetchConfig {
 	method?: MasterDataMethod;
 	data?: unknown;
+	/** Paginação do endpoint search: header REST-Range `resources={from}-{to}`. */
+	restRange?: { from: number; to: number };
 }
 
 function getMasterDataHeaders(): Record<string, string> {
@@ -26,6 +28,7 @@ function getMasterDataHeaders(): Record<string, string> {
 
 export class VtexMasterDataHttpClient extends HttpClient {
 	constructor() {
+		console.log('BASE_URL', BASE_URL);
 		super(BASE_URL, getMasterDataHeaders());
 	}
 
@@ -34,11 +37,19 @@ export class VtexMasterDataHttpClient extends HttpClient {
 		const url = `/api/dataentities/${entity}${path}`;
 
 		try {
+			const headers = getMasterDataHeaders();
+
+			if (config?.restRange) {
+				const { from, to } = config.restRange;
+				headers['REST-Range'] = `resources=${from}-${to}`;
+			}
+
 			const response = await globalThis.fetch(`${BASE_URL}${url}`, {
 				method,
-				headers: getMasterDataHeaders(),
+				headers,
 				body: config?.data != null ? JSON.stringify(config.data) : undefined,
 			});
+			console.log('response', response.status);
 
 			if (response.status === 404 || response.status === 204) {
 				return null;
@@ -46,12 +57,15 @@ export class VtexMasterDataHttpClient extends HttpClient {
 
 			if (!response.ok) {
 				const body = await response.text();
+				console.log('body', body);
 				throw new Error(`Master Data request failed (${response.status}): ${body}`);
 			}
 
 			const text = await response.text();
+			console.log('text', text);
 			return text ? (JSON.parse(text) as T) : null;
 		} catch (error) {
+			console.log('error', error);
 			if (error instanceof Error && error.message.includes('404')) {
 				return null;
 			}

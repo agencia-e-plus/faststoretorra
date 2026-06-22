@@ -1,4 +1,5 @@
 import { VtexMasterDataHttpClient } from '../../../../http-clients/vtex/masterdata';
+import { mdWhereEquals } from '../utils';
 
 import type { CouponDocument } from './types';
 
@@ -6,17 +7,20 @@ export type { CouponDocument } from './types';
 
 const COUPON_ENTITY = 'CO';
 
-export async function findMasterdataCouponNames(): Promise<string[]> {
+export async function masterdataCouponExists(name: string): Promise<boolean> {
+	const trimmed = name.trim();
+
+	if (!trimmed) {
+		return false;
+	}
+
 	const masterData = new VtexMasterDataHttpClient();
 	const params = new URLSearchParams({
 		_fields: 'name',
+		_where: mdWhereEquals('name', trimmed),
 	});
 
 	const docs = await masterData.fetch<CouponDocument[]>(COUPON_ENTITY, `/search?${params.toString()}`);
 
-	if (!docs || !Array.isArray(docs)) {
-		return [];
-	}
-
-	return docs.map((coupon) => coupon.name).filter((name): name is string => Boolean(name));
+	return Array.isArray(docs) && docs.length > 0;
 }

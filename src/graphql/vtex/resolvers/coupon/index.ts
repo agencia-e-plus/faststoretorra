@@ -1,9 +1,9 @@
-import { findMasterdataCouponNames } from '../../../../sdk/vtex/masterdata/coupon';
+import { masterdataCouponExists } from '../../../../sdk/vtex/masterdata/coupon';
 
 export const couponResolver = {
 	Query: {
-		masterdataCoupons: async (): Promise<string[]> => {
-			return findMasterdataCouponNames();
+		masterdataCouponExists: async (_: unknown, args: { name: string }): Promise<boolean> => {
+			return masterdataCouponExists(args.name);
 		},
 	},
 };

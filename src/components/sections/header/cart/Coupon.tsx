@@ -1,8 +1,10 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
+
+import { useSession_unstable as useSession } from '@faststore/core/experimental';
+
 import { storeUrl } from '../../../../../discovery.config';
 import { useCart } from '../../../../hooks/useCart';
-import { useMasterdataCoupons } from '../../../../hooks/useMasterdataCoupons';
-import { useUser } from '../../../../hooks/useUser';
+import { useMasterdataCouponCheck } from '../../../../hooks/useMasterdataCoupons';
 import { formatPrice } from '../../../../sdk/format';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
@@ -32,9 +34,9 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const { id: cartId } = useCart();
-	const { coupons: masterdataCoupons } = useMasterdataCoupons();
-	const { user } = useUser();
-	const isLoggedIn = !!user.value?.email;
+	const { checkCouponExists } = useMasterdataCouponCheck();
+	const session = useSession();
+	const isLoggedIn = Boolean(session?.person?.id);
 
 	useEffect(() => {
 		if (display && inputRef.current) {
@@ -88,25 +90,26 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue
 			timeoutRef.current = null;
 		}
 
-		const couponExists = masterdataCoupons.includes(text);
-
-		if (couponExists && !isLoggedIn) {
-			setError('login_required');
-			setDisplay(true);
-
-			if (timeoutRef.current) {
-				clearTimeout(timeoutRef.current);
-			}
-
-			timeoutRef.current = setTimeout(() => {
-				setShowLoginModal(true);
-			}, 3000);
-
-			return;
-		}
-
 		try {
 			setLoading(true);
+
+			const couponExists = await checkCouponExists(text);
+
+			if (couponExists && !isLoggedIn) {
+				setError('login_required');
+				setDisplay(true);
+
+				if (timeoutRef.current) {
+					clearTimeout(timeoutRef.current);
+				}
+
+				timeoutRef.current = setTimeout(() => {
+					setShowLoginModal(true);
+				}, 3000);
+
+				return;
+			}
+
 			const orderForm = await applyCoupon(text);
 			const messages = orderForm?.messages ?? [];
 			const couponMessage = messages.find(({ code }) => COUPONS_ERRORS.has(code ?? ''));

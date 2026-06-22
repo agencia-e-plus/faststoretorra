@@ -1,16 +1,41 @@
-import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
+import { useCallback } from 'react';
 
-import { GET_MASTERDATA_COUPONS_QUERY } from '../queries/vtex/coupon';
+import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
 
-interface MasterdataCouponsQueryData {
-	masterdataCoupons: string[];
+import { MASTERDATA_COUPON_EXISTS_QUERY } from '../queries/vtex/coupon';
+
+interface MasterdataCouponExistsData {
+	masterdataCouponExists: boolean;
 }
 
-export function useMasterdataCoupons() {
-	const { data, isLoading, error } = useQuery<MasterdataCouponsQueryData>(GET_MASTERDATA_COUPONS_QUERY, {});
+interface MasterdataCouponExistsVariables {
+	name: string;
+}
+
+export function useMasterdataCouponCheck() {
+	const [runCheck, { isLoading, error }] = useLazyQuery<MasterdataCouponExistsData, MasterdataCouponExistsVariables>(
+		MASTERDATA_COUPON_EXISTS_QUERY,
+		{ name: '' },
+		{ fetchOptions: { method: 'POST' } },
+	);
+
+	const checkCouponExists = useCallback(
+		async (name: string): Promise<boolean> => {
+			const trimmed = name.trim();
+
+			if (!trimmed) {
+				return false;
+			}
+
+			const result = await runCheck({ name: trimmed });
+
+			return Boolean(result?.masterdataCouponExists);
+		},
+		[runCheck],
+	);
 
 	return {
-		coupons: data?.masterdataCoupons ?? [],
+		checkCouponExists,
 		loading: isLoading,
 		error: (error as Error) ?? null,
 	};
