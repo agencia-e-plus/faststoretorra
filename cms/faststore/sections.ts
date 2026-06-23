@@ -34,6 +34,7 @@ import { OurStoresSchema } from '../../src/components/sections/our-stores';
 import { StepsSchema } from '../../src/components/sections/steps';
 import { InstitutionalBenefitsSchema } from '../../src/components/sections/institutional-benefits';
 import { FAQSchema } from '../../src/components/sections/faq';
+import { FAQV2Schema } from '../../src/components/sections/faq-v2';
 
 type Section = {
 	name: string;
@@ -156,6 +157,10 @@ const sections: Section[] = [
 	{
 		name: 'FAQ',
 		schema: FAQSchema,
+	},
+	{
+		name: 'FAQV2',
+		schema: FAQV2Schema,
 	},
 ];
 

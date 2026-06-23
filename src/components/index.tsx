@@ -27,6 +27,7 @@ import { OurStores } from './sections/our-stores';
 import { Steps } from './sections/steps';
 import { InstitutionalBenefits } from './sections/institutional-benefits';
 import { FAQ } from './sections/faq';
+import { FAQV2 } from './sections/faq-v2';
 
 // Exports all sections
 
@@ -60,4 +61,5 @@ export default {
 	Steps,
 	InstitutionalBenefits,
 	FAQ,
+	FAQV2,
 };
