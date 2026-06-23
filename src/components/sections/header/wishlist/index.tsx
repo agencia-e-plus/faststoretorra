@@ -7,13 +7,13 @@ export const WishlistLink = () => {
 				<span className="sr-only">ver produtos favoritos</span>
 				<Icon
 					id="Wishlist"
-					width={25}
-					height={23}
+					width={18}
+					height={18}
 					className="text-neutral-0 transition-opacity group-hover:hidden"
 				/>
 				<Icon
-					width={25}
-					height={23}
+					width={18}
+					height={18}
 					id="WishlistFill"
 					className="text-primary-700 hidden transition-opacity group-hover:block"
 				/>

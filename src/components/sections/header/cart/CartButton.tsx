@@ -26,9 +26,9 @@ export const CartButton = ({ countSameItems = false }: Props) => {
 			className="relative flex h-fit cursor-pointer gap-2 px-0 py-0 text-start font-normal md:items-center md:justify-center md:gap-3"
 			onClick={onClick}
 		>
-			<Icon id="Bag" strokeWidth={2} width={27} height={27} className="text-neutral-0 hover:text-primary-700" />
+			<Icon id="Bag" strokeWidth={1} width={20} height={20} className="text-neutral-0 hover:text-primary-700" />
 
-			<span className="bg-primary-700 absolute top-1/2 left-full flex aspect-square size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-xs text-white">
+			<span className="bg-primary-700 absolute top-1/2 left-full flex aspect-square size-5 translate-x-[-4px] -translate-y-1/2 items-center justify-center rounded-full text-xs text-white">
 				<span>{quantity}</span>
 			</span>
 		</Button>
