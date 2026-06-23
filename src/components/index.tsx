@@ -28,6 +28,9 @@ import { Steps } from './sections/steps';
 import { InstitutionalBenefits } from './sections/institutional-benefits';
 import { FAQ } from './sections/faq';
 import { FAQV2 } from './sections/faq-v2';
+import { BannerFullWidth } from './sections/banner-full-width';
+import { ThreeBannerGrid } from './sections/three-banner-grid';
+import { CallToActionApp } from './sections/call-to-action-app';
 
 // Exports all sections
 
@@ -62,4 +65,7 @@ export default {
 	InstitutionalBenefits,
 	FAQ,
 	FAQV2,
+	BannerFullWidth,
+	ThreeBannerGrid,
+	CallToActionApp,
 };

@@ -8071,5 +8071,412 @@
 				}
 			}
 		}
+	},
+	{
+		"name": "BannerFullWidth",
+		"schema": {
+			"title": "Banner Full Width - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"desktop": {
+					"src": "https://assets.decocache.com/lojastorra-2/21ab78d8-bf8c-466b-8af7-308e816ae84b/Banner_Topo_Desktop.png",
+					"width": 469
+				},
+				"mobile": {
+					"src": "https://assets.decocache.com/lojastorra-2/7005f2b3-1871-4189-ba1a-a7bc9d9d47c8/Banner_Topo_Mobile.png",
+					"width": 578
+				},
+				"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+				"alt": "Baixe o APP Torra. Vem conhecer os benefícios! Ganhe 10% de desconto na primeira compra."
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"desktop": {
+					"type": "object",
+					"title": "Imagem desktop",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						}
+					},
+					"required": ["src", "width"]
+				},
+				"mobile": {
+					"type": "object",
+					"title": "Imagem mobile",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						}
+					},
+					"required": ["src", "width"]
+				},
+				"alt": {
+					"type": "string",
+					"title": "Texto alternativo"
+				},
+				"href": {
+					"type": "string",
+					"title": "Link de destino"
+				}
+			},
+			"required": ["desktop", "mobile"]
+		}
+	},
+	{
+		"name": "ThreeBannerGrid",
+		"schema": {
+			"title": "Three Banner Grid - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"OneImage": {
+					"src": "https://assets.decocache.com/lojastorra-2/4809370b-9b69-4b9d-9972-176a461d6a20/10X-sem-juros.png",
+					"height": 133,
+					"width": 210
+				},
+				"TwoImage": {
+					"src": "https://assets.decocache.com/lojastorra-2/b55fea05-6e62-4daa-860f-a51f36161758/Clique-e-Retire.png",
+					"height": 133,
+					"width": 311
+				},
+				"ThreeImage": {
+					"src": "https://assets.decocache.com/lojastorra-2/0924b7d2-e960-489f-bbb3-4eff87381254/diferenciais.png",
+					"height": 263,
+					"width": 720
+				},
+				"mainImageOnLeft": false
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"OneImage": {
+					"type": "object",
+					"title": "Primeira imagem",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						},
+						"height": {
+							"type": "number",
+							"title": "Altura (px)"
+						},
+						"href": {
+							"type": "string",
+							"title": "Link"
+						},
+						"external": {
+							"type": "boolean",
+							"title": "Abrir em nova aba"
+						}
+					},
+					"required": ["src", "width", "height"]
+				},
+				"TwoImage": {
+					"type": "object",
+					"title": "Segunda imagem",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						},
+						"height": {
+							"type": "number",
+							"title": "Altura (px)"
+						},
+						"href": {
+							"type": "string",
+							"title": "Link"
+						},
+						"external": {
+							"type": "boolean",
+							"title": "Abrir em nova aba"
+						}
+					},
+					"required": ["src", "width", "height"]
+				},
+				"ThreeImage": {
+					"type": "object",
+					"title": "Terceira imagem",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						},
+						"height": {
+							"type": "number",
+							"title": "Altura (px)"
+						},
+						"href": {
+							"type": "string",
+							"title": "Link"
+						},
+						"external": {
+							"type": "boolean",
+							"title": "Abrir em nova aba"
+						}
+					},
+					"required": ["src", "width", "height"]
+				},
+				"mainImageOnLeft": {
+					"type": "boolean",
+					"title": "Imagem principal na esquerda"
+				}
+			},
+			"required": ["OneImage", "TwoImage", "ThreeImage"]
+		}
+	},
+	{
+		"name": "CallToActionApp",
+		"schema": {
+			"title": "Call To Action App - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"mainImage": {
+					"src": "https://assets.decocache.com/lojastorra-2/acdb4dc8-93d0-4fd5-9a15-820534c92be7/modelo-aplicativo-celular.png",
+					"height": 600,
+					"width": 543,
+					"external": false
+				},
+				"mainImageOnLeft": true,
+				"title": "<p>Lojas Torra na <br>palma da sua mão</p>",
+				"description": "<p>Aproveite a <strong>moda do preço baixo </strong>na palma da sua mão! Baixe o APP Torra e garanta mais facilidade, rapidez e segurança.<br><span class=\"text-secondary-700\" style=\"font-size: 16pt;\" data-mce-style=\"font-size: 16pt;\"><strong>Leve a Torra com você!</strong></span></p><p><br data-mce-bogus=\"1\"></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://assets.decocache.com/lojastorra-2/b67ed719-8ea2-4187-865e-351584938c03/hugeicons_dress-03.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://assets.decocache.com/lojastorra-2/b67ed719-8ea2-4187-865e-351584938c03/hugeicons_dress-03.png\">Compra facilitada</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Tudo que você precisa em moda feminina, masculina, infantil e calçados. E também o nosso departamento de Casa: cama, mesa e banho. </span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://assets.decocache.com/lojastorra-2/1b3f374f-d3bf-432c-b41f-c6aa26a1de2c/mynaui_mobile.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://assets.decocache.com/lojastorra-2/1b3f374f-d3bf-432c-b41f-c6aa26a1de2c/mynaui_mobile.png\">Acesso ao Cartão Torra&nbsp;</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Acesse o Cartão Torra diretamente da sua casa: veja o seu limite, o resumo das faturas, pague a sua fatura com PIX ou boleto e muito mais!</span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://assets.decocache.com/lojastorra-2/91720ecf-3bf2-4ea4-942a-2eb02aeb28bd/ri_heart-line.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://assets.decocache.com/lojastorra-2/91720ecf-3bf2-4ea4-942a-2eb02aeb28bd/ri_heart-line.png\">Salvar os Favoritos</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Clique no coração e encontre os seus produtos favoritos com facilidade. Só não vai deixar esgotar, tá bom?</span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://assets.decocache.com/lojastorra-2/c712e621-606a-42b7-90ae-b1e2f9cf1c4c/carbon_notification.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://assets.decocache.com/lojastorra-2/c712e621-606a-42b7-90ae-b1e2f9cf1c4c/carbon_notification.png\">Ative as Notificações</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Receba as notificações e não perca as promoções e novidades que chegam todos os dias no APP Torra para você.</span></p>"
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"mainImage": {
+					"type": "object",
+					"title": "Imagem principal",
+					"properties": {
+						"src": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery"
+							}
+						},
+						"width": {
+							"type": "number",
+							"title": "Largura (px)"
+						},
+						"height": {
+							"type": "number",
+							"title": "Altura (px)"
+						},
+						"href": {
+							"type": "string",
+							"title": "Link"
+						},
+						"external": {
+							"type": "boolean",
+							"title": "Abrir em nova aba"
+						}
+					},
+					"required": ["src", "width", "height"]
+				},
+				"title": {
+					"type": "string",
+					"title": "Título",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				},
+				"description": {
+					"type": "string",
+					"title": "Descrição",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				},
+				"mainImageOnLeft": {
+					"type": "boolean",
+					"title": "Imagem principal na esquerda"
+				}
+			},
+			"required": ["mainImage"]
+		}
 	}
 ]

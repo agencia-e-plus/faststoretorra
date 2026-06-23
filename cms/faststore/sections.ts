@@ -35,6 +35,9 @@ import { StepsSchema } from '../../src/components/sections/steps';
 import { InstitutionalBenefitsSchema } from '../../src/components/sections/institutional-benefits';
 import { FAQSchema } from '../../src/components/sections/faq';
 import { FAQV2Schema } from '../../src/components/sections/faq-v2';
+import { BannerFullWidthSchema } from '../../src/components/sections/banner-full-width';
+import { ThreeBannerGridSchema } from '../../src/components/sections/three-banner-grid';
+import { CallToActionAppSchema } from '../../src/components/sections/call-to-action-app';
 
 type Section = {
 	name: string;
@@ -161,6 +164,18 @@ const sections: Section[] = [
 	{
 		name: 'FAQV2',
 		schema: FAQV2Schema,
+	},
+	{
+		name: 'BannerFullWidth',
+		schema: BannerFullWidthSchema,
+	},
+	{
+		name: 'ThreeBannerGrid',
+		schema: ThreeBannerGridSchema,
+	},
+	{
+		name: 'CallToActionApp',
+		schema: CallToActionAppSchema,
 	},
 ];
 
