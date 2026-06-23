@@ -2140,6 +2140,9 @@
   .right-5 {
     right: calc(var(--spacing) * 5);
   }
+  .right-\[-8px\] {
+    right: -8px;
+  }
   .right-\[-18px\] {
     right: -18px;
   }
