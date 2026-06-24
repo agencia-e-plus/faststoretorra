@@ -2121,6 +2121,9 @@
   .my-8 {
     margin-block: calc(var(--spacing) * 8);
   }
+  .my-14 {
+    margin-block: calc(var(--spacing) * 14);
+  }
   .my-16 {
     margin-block: calc(var(--spacing) * 16);
   }
@@ -2657,6 +2660,9 @@
   .h-\[38px\] {
     height: 38px;
   }
+  .h-\[40px\] {
+    height: 40px;
+  }
   .h-\[41px\] {
     height: 41px;
   }
@@ -2878,6 +2884,9 @@
   .w-\[70px\] {
     width: 70px;
   }
+  .w-\[76px\] {
+    width: 76px;
+  }
   .w-\[95\%\] {
     width: 95%;
   }
@@ -2898,6 +2907,9 @@
   }
   .w-\[216px\] {
     width: 216px;
+  }
+  .w-\[232px\] {
+    width: 232px;
   }
   .w-\[250px\] {
     width: 250px;
@@ -3130,6 +3142,9 @@
   .min-w-\[253px\] {
     min-width: 253px;
   }
+  .min-w-\[265px\] {
+    min-width: 265px;
+  }
   .min-w-screen {
     min-width: 100vw;
   }
@@ -3144,6 +3159,9 @@
   }
   .shrink-0 {
     flex-shrink: 0;
+  }
+  .flex-grow {
+    flex-grow: 1;
   }
   .grow {
     flex-grow: 1;
@@ -3436,6 +3454,9 @@
   .gap-x-12 {
     column-gap: calc(var(--spacing) * 12);
   }
+  .gap-x-\[7px\] {
+    column-gap: 7px;
+  }
   .gap-x-\[9px\] {
     column-gap: 9px;
   }
@@ -3466,6 +3487,9 @@
   .gap-y-8 {
     row-gap: calc(var(--spacing) * 8);
   }
+  .gap-y-\[7px\] {
+    row-gap: 7px;
+  }
   .divide-x-2 {
     :where(& > :not(:last-child)) {
       --tw-divide-x-reverse: 0;
@@ -3492,6 +3516,9 @@
     :where(& > :not(:last-child)) {
       border-color: var(--color-white);
     }
+  }
+  .self-center {
+    align-self: center;
   }
   .self-start {
     align-self: flex-start;
@@ -3669,6 +3696,9 @@
   }
   .border-red-500 {
     border-color: var(--color-red-500);
+  }
+  .border-success-700 {
+    border-color: var(--color-success-700);
   }
   .border-transparent {
     border-color: transparent;
@@ -4023,6 +4053,9 @@
   .py-\[10px\] {
     padding-block: 10px;
   }
+  .py-\[12px\] {
+    padding-block: 12px;
+  }
   .py-\[15px\] {
     padding-block: 15px;
   }
@@ -4076,6 +4109,9 @@
   }
   .pt-\[21px\] {
     padding-top: 21px;
+  }
+  .pt-\[25px\] {
+    padding-top: 25px;
   }
   .pt-\[30px\] {
     padding-top: 30px;
@@ -4175,6 +4211,9 @@
   }
   .pl-\[11px\] {
     padding-left: 11px;
+  }
+  .pl-\[15px\] {
+    padding-left: 15px;
   }
   .pl-\[18px\] {
     padding-left: 18px;
@@ -5675,6 +5714,11 @@
       color: var(--color-secondary-700);
     }
   }
+  .data-\[copied\=\'true\'\]\:bg-success-700 {
+    &[data-copied='true'] {
+      background-color: var(--color-success-700);
+    }
+  }
   .data-\[highlight-type\=new\]\:font-bold {
     &[data-highlight-type="new"] {
       --tw-font-weight: var(--font-weight-bold);
@@ -6012,6 +6056,11 @@
       width: 480px;
     }
   }
+  .sm\:max-w-\[300px\] {
+    @media (width >= 40rem) {
+      max-width: 300px;
+    }
+  }
   .sm\:min-w-\[100px\] {
     @media (width >= 40rem) {
       min-width: 100px;
@@ -6032,6 +6081,11 @@
       flex-direction: row;
     }
   }
+  .sm\:flex-wrap {
+    @media (width >= 40rem) {
+      flex-wrap: wrap;
+    }
+  }
   .sm\:items-center {
     @media (width >= 40rem) {
       align-items: center;
@@ -6040,6 +6094,11 @@
   .sm\:justify-between {
     @media (width >= 40rem) {
       justify-content: space-between;
+    }
+  }
+  .sm\:justify-center {
+    @media (width >= 40rem) {
+      justify-content: center;
     }
   }
   .sm\:px-0 {
@@ -6716,6 +6775,11 @@
       row-gap: calc(var(--spacing) * 5);
     }
   }
+  .lg\:gap-y-\[22px\] {
+    @media (width >= 64rem) {
+      row-gap: 22px;
+    }
+  }
   .lg\:self-start {
     @media (width >= 64rem) {
       align-self: flex-start;
@@ -6961,6 +7025,11 @@
   .xl\:grid-cols-4 {
     @media (width >= 80rem) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .xl\:justify-around {
+    @media (width >= 80rem) {
+      justify-content: space-around;
     }
   }
   .xl\:gap-y-7 {

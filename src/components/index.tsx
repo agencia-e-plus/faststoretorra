@@ -31,6 +31,7 @@ import { FAQV2 } from './sections/faq-v2';
 import { BannerFullWidth } from './sections/banner-full-width';
 import { ThreeBannerGrid } from './sections/three-banner-grid';
 import { CallToActionApp } from './sections/call-to-action-app';
+import { CouponsGallery } from './sections/coupons-gallery';
 
 // Exports all sections
 
@@ -68,4 +69,5 @@ export default {
 	BannerFullWidth,
 	ThreeBannerGrid,
 	CallToActionApp,
+	CouponsGallery,
 };

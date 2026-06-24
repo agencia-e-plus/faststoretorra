@@ -8522,5 +8522,226 @@
 			},
 			"required": ["mainImage"]
 		}
+	},
+	{
+		"name": "CouponsGallery",
+		"schema": {
+			"title": "Coupons Gallery - Lojas Torra",
+			"type": "object",
+			"default": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"content": "<p>“Informamos que a Lojas Torra disponibiliza aos seus clientes cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que possam utilizar em suas compras exclusivamente no site. Ressaltamos que os cupons não são cumulativos com outras eventuais promoções disponíveis de acordo com o período de campanhas específicas já divulgadas. Alertamos que os cupons de descontos para serem usados no nosso site são apenas os divulgados pela Lojas Torra, não possuímos parceria com terceiros”.</p>",
+				"coupons": [
+					{
+						"title": "<p><strong>10%OFF na primeira compra</strong></p>",
+						"coupon": "APP10",
+						"images": {
+							"mobile": "/images/coupons-gallery/01_mobile.png",
+							"desktop": "/images/coupons-gallery/01_desktop.png"
+						},
+						"description": "Limitado à uma compra por CPF.",
+						"restrictions": [
+							"Oferta não cumulativa.",
+							"Oferta válida apenas para 1ª compra.",
+							"Válido apenas para produtos não remarcados.",
+							"Válido até 31/01/2027"
+						],
+						"selectLink": "Opção de Copiar"
+					},
+					{
+						"title": "<p><strong>5%OFF na primeira compra</strong></p>",
+						"coupon": "BEMVINDO5",
+						"images": {
+							"mobile": "/images/coupons-gallery/02_mobile.png",
+							"desktop": "/images/coupons-gallery/02_desktop.png"
+						},
+						"description": "Limitado à uma compra por CPF.",
+						"restrictions": [
+							"Oferta não cumulativa.",
+							"Oferta válida apenas para 1ª compra.",
+							"Válido apenas para produtos não remarcados.",
+							"Válido até 31/01/2027"
+						],
+						"selectLink": "Opção de Copiar"
+					},
+					{
+						"title": "<p><strong>10%OFF na primeira compra</strong></p><p>compra para pedidos acima de R$99,00</p>",
+						"coupon": "BEMVINDO10",
+						"images": {
+							"mobile": "/images/coupons-gallery/03_mobile.png",
+							"desktop": "/images/coupons-gallery/03_desktop.png"
+						},
+						"description": "Limitado à uma compra por CPF.",
+						"restrictions": [
+							"Oferta não cumulativa.",
+							"Oferta válida apenas para 1ª compra.",
+							"Válido apenas para produtos não remarcados.",
+							"Válido até 31/01/2027"
+						],
+						"selectLink": "Opção de Copiar"
+					},
+					{
+						"title": "<p><strong>15%OFF em compras </strong></p><p>acima de R$350,00</p>",
+						"coupon": "TORRA15",
+						"images": {
+							"mobile": "/images/coupons-gallery/04_mobile.png",
+							"desktop": "/images/coupons-gallery/04_desktop.png"
+						},
+						"description": "Limitado à uma compra por CPF.",
+						"restrictions": [
+							"Oferta não cumulativa.",
+							"Oferta válida apenas para 1ª compra.",
+							"Válido apenas para produtos não remarcados.",
+							"Válido até 31/01/2027"
+						],
+						"selectLink": "Opção de Copiar"
+					},
+					{
+						"title": "<p><strong>20%OFF em compras </strong></p><p>acima de R$450,00</p>",
+						"coupon": "20DESCONTO",
+						"images": {
+							"mobile": "/images/coupons-gallery/05_mobile.png",
+							"desktop": "/images/coupons-gallery/05_desktop.png"
+						},
+						"description": "Limitado à uma compra por CPF.",
+						"restrictions": [
+							"Oferta não cumulativa.",
+							"Oferta válida apenas para 1ª compra.",
+							"Válido apenas para produtos não remarcados",
+							"Válido até 31/01/2027"
+						],
+						"selectLink": "Opção de Copiar"
+					}
+				]
+			},
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"title": {
+					"type": "string",
+					"title": "Título"
+				},
+				"coupons": {
+					"type": "array",
+					"title": "Lista de cupons",
+					"items": {
+						"type": "object",
+						"title": "Cupom",
+						"properties": {
+							"images": {
+								"type": "object",
+								"title": "Imagens",
+								"properties": {
+									"mobile": {
+										"type": "string",
+										"title": "Imagem mobile",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									},
+									"desktop": {
+										"type": "string",
+										"title": "Imagem desktop",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									}
+								},
+								"required": ["mobile", "desktop"]
+							},
+							"title": {
+								"type": "string",
+								"title": "Título",
+								"widget": {
+									"ui:widget": "draftjs-rich-text"
+								}
+							},
+							"description": {
+								"type": "string",
+								"title": "Descrição"
+							},
+							"selectLink": {
+								"type": "string",
+								"title": "Ação do botão",
+								"enum": ["Opção de Link", "Opção de Copiar"],
+								"default": "Opção de Copiar"
+							},
+							"link": {
+								"type": "string",
+								"title": "Link do botão"
+							},
+							"coupon": {
+								"type": "string",
+								"title": "Código do cupom"
+							},
+							"restrictions": {
+								"type": "array",
+								"title": "Restrições",
+								"items": {
+									"type": "string",
+									"title": "Restrição"
+								}
+							}
+						},
+						"required": ["images", "title", "description", "coupon", "restrictions"]
+					}
+				},
+				"content": {
+					"type": "string",
+					"title": "Informações adicionais",
+					"widget": {
+						"ui:widget": "draftjs-rich-text"
+					}
+				}
+			},
+			"required": ["coupons"]
+		}
 	}
 ]

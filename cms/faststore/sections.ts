@@ -38,6 +38,7 @@ import { FAQV2Schema } from '../../src/components/sections/faq-v2';
 import { BannerFullWidthSchema } from '../../src/components/sections/banner-full-width';
 import { ThreeBannerGridSchema } from '../../src/components/sections/three-banner-grid';
 import { CallToActionAppSchema } from '../../src/components/sections/call-to-action-app';
+import { CouponsGallerySchema } from '../../src/components/sections/coupons-gallery';
 
 type Section = {
 	name: string;
@@ -176,6 +177,10 @@ const sections: Section[] = [
 	{
 		name: 'CallToActionApp',
 		schema: CallToActionAppSchema,
+	},
+	{
+		name: 'CouponsGallery',
+		schema: CouponsGallerySchema,
 	},
 ];
 
