@@ -69,7 +69,6 @@ export const ThreeBannerGrid = ({
 									width={OneImage.width}
 									height={OneImage.height}
 									alt=""
-									className="h-auto w-full"
 									loading="lazy"
 									decoding="async"
 								/>
@@ -78,7 +77,6 @@ export const ThreeBannerGrid = ({
 									width={TwoImage.width}
 									height={TwoImage.height}
 									alt=""
-									className="h-auto w-full"
 									loading="lazy"
 									decoding="async"
 								/>
@@ -90,7 +88,7 @@ export const ThreeBannerGrid = ({
 						width={ThreeImage.width}
 						height={ThreeImage.height}
 						alt=""
-						className={`relative ${styles.imageZoom}`}
+						className={`relative shrink-0 ${styles.imageZoom}`}
 						loading="lazy"
 						decoding="async"
 					/>
