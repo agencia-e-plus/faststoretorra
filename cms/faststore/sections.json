@@ -6987,37 +6987,81 @@
 						"marginBottom": "0px"
 					}
 				},
-				"icon": "WhatsApp",
+				"icon": "Questions",
 				"title": "Perguntas Frequentes",
-				"description": "Dúvidas sobre o Aplicativo da Torra? A gente te ajuda :D",
+				"description": " ",
 				"questions": [
 					{
-						"question": "Qual o prazo para retirada da minha compra?",
-						"answer": "<p>O Prazo estipulado de retirada do produto depende de alguns fatores:</p><p>1. Cep do cliente<br>2. Se a opção de retirada é em \"loja\" ou \"retirada em locker\"&nbsp;<br>3. À depender da loja escolhida&nbsp;<br>4. Estoque do item em loja *(O estoque das nossas lojas virtuais (site ou app), não é o mesmo estoque das lojas físicas, dependendo do item é necessário aguardar a chegada do produto no estoque da loja escolhida)*&nbsp;</p><p>Ao escolher sua opção de retirada, exibimos a informação de \"Pronto em até x dias úteis\".&nbsp;</p><p>Exemplos nas imagens:&nbsp;</p><p><img src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\" data-mce-src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\"></p><p><img src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\" data-mce-src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\"></p>"
+						"question": "O que é um afiliado?",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Um afiliado é uma pessoa ou empresa que promove produtos por meio de links rastreáveis e recebe comissão por cada venda gerada para o anunciante.</span><br><br></p>"
 					},
 					{
-						"question": "Todas as lojas físicas da Torra tem a opção de retirada em loja",
-						"answer": "<p>Algumas cidades ainda não trabalham com a opção de Clique e Retire em loja física. Você pode consultar a disponibilidade diretamente no seu carrinho ao informar o seu CEP na aba “Retirar” na hora do fechamento da compra.</p><p><img src=\"https://decoims.com/lojastorra-2/995ef5cc-92b2-4da6-beb4-be7e4fefcf85/5551b731_5551b731ba2ea43866d9440c84214018.jpg\" width=\"280\" height=\"164\" data-mce-src=\"https://decoims.com/lojastorra-2/995ef5cc-92b2-4da6-beb4-be7e4fefcf85/5551b731_5551b731ba2ea43866d9440c84214018.jpg\"></p>"
+						"question": "O que eu preciso para ser um afiliado? ",
+						"answer": "<p><span>Para participar, você precisa ter um canal de divulgação ativo, como redes sociais, blog, site, canal de conteúdo ou até WhatsApp. Não aceitamos perfis que se passem pela Torra.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span><br></p>"
 					},
 					{
-						"question": "Como fico sabendo que minha compra está disponível para retirada?",
-						"answer": "<p>A data de retirada é informada durante o fechamento da compra, na aba em que você seleciona o local em que deseja retirar a sua compra.<br><br></p><p><img src=\"https://decoims.com/lojastorra-2/7718374d-53a9-423f-9eb7-6332cdef1d8e/74fa6375_74fa63756017f339327a81239e42866c.jpg\" width=\"380\" height=\"200\" data-mce-src=\"https://decoims.com/lojastorra-2/7718374d-53a9-423f-9eb7-6332cdef1d8e/74fa6375_74fa63756017f339327a81239e42866c.jpg\"></p><p><img src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\" width=\"400\" height=\"140\" data-mce-src=\"https://decoims.com/lojastorra-2/b45c38c2-aee4-4069-be1d-9d9cf5398484/1e7fcc61_1e7fcc614108736f903a4423e9c5e8dd.jpg\"></p>"
+						"question": "O que é a Awin?",
+						"answer": "<p><span>A Awin é a plataforma parceira da Torra especializada em marketing de afiliados. É por meio dela que você pode se cadastrar no programa, gerar links personalizados, acompanhar seu desempenho em cliques e vendas, além de gerenciar o recebimento das suas comissões.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
 					},
 					{
-						"question": "Preciso pagar alguma taxa para retirar minha compra ?",
-						"answer": "<p>A opção de Clique e Retire em uma loja física é completamente gratuita, esse é um carinho da Lojas Torra consegue oferecer para os clientes. A opção de retirada em Locker, em outras localidades, cobra uma taxa que varia de acordo com o CEP informado.&nbsp;</p>"
+						"question": "Quanto custa participar? ",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 14.6667px\">Nada. O cadastro no Clube de Afiliados Torra é totalmente gratuito. Você não precisa pagar nenhuma taxa de adesão, mensalidade ou valor mínimo para começar. Basta criar sua conta na plataforma Awin, solicitar entrada no programa da Torra e, assim que aprovado, já pode gerar seus links e começar a divulgar. Sem risco, sem investimento, só ganhos</span></p>"
 					},
 					{
-						"question": "Posso enviar outra pessoa para retirar minha compra?",
-						"answer": "<p>Você pode enviar outra pessoa para retirar a sua compra, ela precisa estar com o seu documento e ter mais de 18 anos.</p><p><br data-mce-bogus=\"1\"></p>"
+						"question": "Quanto tempo leva para começar a ganhar dinheiro?",
+						"answer": "<p><span>Após sua aprovação no programa e a configuração dos seus links de afiliado na plataforma Awin, você já pode começar a divulgar produtos imediatamente. A partir disso, será possível acompanhar cliques, vendas geradas e o valor das comissões em tempo real pela plataforma. O valor mínimo para recebimento das comissões é de R$ 100,00, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
 					},
 					{
-						"question": "Preciso apresentar algum documento para retirar meu produto?",
-						"answer": "<p>Sim, solicitamos o seu documento com foto. No caso de outra pessoa retirar a sua encomenda, solicitamos o documento da pessoa que está retirando a compra e também o seu.&nbsp;</p>"
+						"question": "Quando recebo minha comissão?  ",
+						"answer": "<p><span>As comissões são processadas automaticamente pela plataforma Awin, que é a responsável pelo gerenciamento financeiro do programa. Cada venda gerada pelo seu link é registrada em tempo real no seu painel, onde você consegue acompanhar cliques, conversões e o valor acumulado. O pagamento segue o calendário oficial da Awin, que trabalha com ciclos de pagamento regulares. Para garantir o recebimento, é importante manter seus dados bancários sempre atualizados dentro da plataforma. O valor mínimo para recebimento das comissões é de R$ 100,00, caso esse valor não seja atingido em determinado período, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.</span></p>"
 					},
 					{
-						"question": "Consigo retirar minha compra em qualquer dia e horário?",
-						"answer": "<p>As possibilidades de dia e horário de retirada são informadas no momento em que você escolhe a loja ou Locker no fechamento do pedido.</p><p>Consulte horários de atendimento das nossas lojas físicas:&nbsp;<br><span style=\"color: rgb(255, 81, 1);\" data-mce-style=\"color: rgb(255, 81, 1);\"><strong><a style=\"color: rgb(255, 81, 1);\" href=\"https://www.lojastorra.com.br/encontre-uma-loja\" target=\"_blank\" rel=\"noopener\" data-mce-style=\"color: rgb(255, 81, 1);\" data-mce-href=\"https://www.lojastorra.com.br/encontre-uma-loja\">https://www.lojastorra.com.br/encontre-uma-loja</a></strong></span></p>"
+						"question": "O valor da comissão pode ser convertido em voucher na Torra? ",
+						"answer": "<p><span>Não. O pagamento das comissões é depositado diretamente na sua conta bancária, sem exceções.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "Como divulgar um produto específico com os links da Awin? ",
+						"answer": "<p><span>Você pode utilizar a ferramenta de Deeplink da Awin para criar links personalizados para produtos específicos. Basta copiar a URL do produto desejado, colar no gerador de Deeplink dentro da plataforma, e seu link de afiliado será criado automaticamente.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "Posso ter um cupom nominal?",
+						"answer": "<p><span>O cupom nominal, aquele com o seu próprio nome, é um benefício exclusivo para afiliados que se destacam no programa. Ele é oferecido para quem demonstra consistência nas indicações, bom volume de vendas e engajamento com o programa ao longo do tempo. Além de ser um reconhecimento pelo seu desempenho, o cupom nominal tem um peso extra na conversão: as pessoas tendem a confiar mais em uma indicação quando veem o nome de alguém que conhecem associado a ela.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "Preciso ter muitos seguidores?",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Não, de jeito nenhum. O Clube de Afiliados Torra é aberto para qualquer pessoa, independente do tamanho da audiência. Você não precisa ter perfil no Instagram, canal no YouTube ou milhares de seguidores no TikTok. Basta ter vontade de indicar. Muitos afiliados começam compartilhando o link no WhatsApp com amigos, familiares e colegas de trabalho&nbsp; e já geram comissão com isso. O que importa é a qualidade da sua indicação, não o número de pessoas que te seguem.</span></p>"
+					},
+					{
+						"question": "Quando recebo minha comissão?",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">As comissões são processadas automaticamente pela plataforma Awin, que é a responsável pelo gerenciamento financeiro do programa. Cada venda gerada pelo seu link é registrada em tempo real no seu painel, onde você consegue acompanhar cliques, conversões e o valor acumulado. O pagamento segue o calendário oficial da Awin, que trabalha com ciclos de pagamento regulares. Para garantir o recebimento, é importante manter seus dados bancários sempre atualizados dentro da plataforma.&nbsp;</span></p>"
+					},
+					{
+						"question": "Posso fazer mais de um cadastro? ",
+						"answer": "<p><span>Não. É permitido somente um cadastro por CPF ou CNPJ.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "As vendas são válidas para todas as lojas da Torra?",
+						"answer": "<p><span>Não, as vendas dos afiliados são válidas somente para a loja digital da Torra: site e aplicativo.</span></p>"
+					},
+					{
+						"question": "Posso impulsionar a divulgação nas minhas redes sociais?",
+						"answer": "<p><span>Sim, você tem a liberdade de fazer a divulgação dos seus links como achar melhor. O único ponto é que não está autorizada a compra de palavras-chave do Google referentes à Torra ou termos relacionados.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "Sou funcionário da Torra, posso participar?",
+						"answer": "<p><span>Sim, é possível participar, desde que fique claro que o cadastro como afiliado é totalmente independente do seu vínculo empregatício com a Torra. A atuação como afiliado não possui relação com o contrato de trabalho firmado com a empresa, sendo toda a operação, gestão de pagamentos, suporte e acompanhamento realizados exclusivamente pela plataforma Awin. Qualquer atividade relacionada ao programa de afiliados deve ser realizada fora do horário de expediente e não pode interferir nas suas responsabilidades profissionais dentro da Torra. Em caso de dúvidas operacionais, financeiras ou técnicas sobre o programa, a Awin é a responsável oficial pelo suporte.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+					},
+					{
+						"question": "Existe diferença na comissão para Pessoa Física e Pessoa Jurídica (CNPJ)?",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">As comissões variam de acordo com o perfil do parceiro:</span></p><p></p><ul><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Influenciadores e perfis de achadinhos: </span></strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">10% de comissão e até 12% para parceiros selecionados.</span></p></li><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Sites de cupom, cashback e fidelidade:</span></strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\"> 5% de comissão.</span></p></li></ul>"
+					},
+					{
+						"question": "Existe limite de vendas ou de ganhos? ",
+						"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Não. Você pode realizar quantas vendas conseguir e receberá comissão sobre todas as vendas válidas geradas pelos seus links. As comissões são válidas somente para vendas aprovadas através dos links do site Lojas Torra parametrizados dentro da plataforma Awin.</span></p>"
+					},
+					{
+						"question": "Existe valor mínimo para receber a comissão?",
+						"answer": "<p>Sim. O valor mínimo para recebimento das comissões é de R$ 100,00. Caso esse valor não seja atingido em determinado período, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.<span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p><p>As comissões são consideradas válidas somente para pedidos com status <strong>“Aprovado”</strong>, conforme registro na plataforma.<span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p><p>A Torra reserva-se o direito de alterar, suspender ou encerrar o programa de afiliados, bem como revisar regras, benefícios, percentuais de comissão e demais condições do programa a qualquer momento, sem necessidade de aviso prévio.<span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p><p><span style=\"font-size: 12pt\">&nbsp;</span></p><p><strong>Não encontrou o que procurava? Descubra mais no </strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.awin.com/br/faq\"><strong><span style=\"color: #ff5900\">FAQ da Awin</span></strong></a><strong>.</strong></p>"
 					}
 				]
 			},
