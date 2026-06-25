@@ -1,7 +1,8 @@
 import { BLACK_FRIDAY_ASSETS } from './page-black-friday.assets';
-import type { PageBlackFridayData } from './page-black-friday.types';
+import type { PageBlackFridayProps } from './page-black-friday.types';
 
-export const PAGE_BLACK_FRIDAY_DATA: PageBlackFridayData = {
+export const PAGE_BLACK_FRIDAY_MOCK: PageBlackFridayProps = {
+	sectionProps: {},
 	categoriesTitle:
 		'<h2>As melhores categorias para a <br><strong class="text-primary-700 font-black">BLACK FRIDAY LOJAS TORRA</strong></h2>',
 	categoriesDescription:

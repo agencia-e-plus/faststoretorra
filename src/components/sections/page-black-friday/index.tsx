@@ -1,7 +1,8 @@
 import { PageBlackFriday as PageBlackFridayComponent } from './PageBlackFriday';
+import type { PageBlackFridayProps } from './page-black-friday.types';
 
-export const PageBlackFriday = () => {
-	return <PageBlackFridayComponent />;
+export const PageBlackFriday = (props: PageBlackFridayProps) => {
+	return <PageBlackFridayComponent {...props} />;
 };
 
-export { PageBlackFridaySchema } from './PageBlackFriday';
+export { PageBlackFridaySchema } from './page-black-friday-schemas';

@@ -1,3 +1,5 @@
+import type { SectionProps } from '../../ui/Section';
+
 export interface PageBlackFridayCategorySlide {
 	href: string;
 	imageSrc: string;
@@ -18,11 +20,12 @@ export interface PageBlackFridayAppImage {
 	alt: string;
 }
 
-export interface PageBlackFridayData {
+export interface PageBlackFridayProps {
+	sectionProps: SectionProps;
 	categoriesTitle: string;
 	categoriesDescription: string;
 	categorySlides: PageBlackFridayCategorySlide[];
-	sliderInterval: number;
+	sliderInterval?: number;
 	appTitle: string;
 	appImage: PageBlackFridayAppImage;
 	appStoreUrl: string;

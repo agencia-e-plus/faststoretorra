@@ -4,8 +4,7 @@ import { Image } from '../../ui/Image';
 import { RichText } from '../../ui/RichText';
 import { Section } from '../../ui/Section';
 import { BlackFridayCategorySlider } from './BlackFridayCategorySlider';
-import { PAGE_BLACK_FRIDAY_DATA } from './page-black-friday.mock';
-import type { PageBlackFridayFaqItem } from './page-black-friday.types';
+import type { PageBlackFridayFaqItem, PageBlackFridayProps } from './page-black-friday.types';
 
 const PlayStoreIcon = () => (
 	<svg
@@ -53,26 +52,25 @@ const BlackFridayFaqItem = ({ question, answer }: PageBlackFridayFaqItem) => (
 	</Collapsable>
 );
 
-export const PageBlackFriday = () => {
-	const {
-		categoriesTitle,
-		categoriesDescription,
-		categorySlides,
-		sliderInterval,
-		appTitle,
-		appImage,
-		appStoreUrl,
-		faqTitle,
-		faqItems,
-		contactTitle,
-		contactContent,
-		contactBackgroundImage,
-		companyInfo,
-		socialLinks,
-	} = PAGE_BLACK_FRIDAY_DATA;
-
+export const PageBlackFriday = ({
+	sectionProps,
+	categoriesTitle,
+	categoriesDescription,
+	categorySlides,
+	sliderInterval,
+	appTitle,
+	appImage,
+	appStoreUrl,
+	faqTitle,
+	faqItems,
+	contactTitle,
+	contactContent,
+	contactBackgroundImage,
+	companyInfo,
+	socialLinks,
+}: PageBlackFridayProps) => {
 	return (
-		<Section>
+		<Section {...sectionProps}>
 			<BlackFridayCategorySlider
 				introTitle={categoriesTitle}
 				introDescription={categoriesDescription}
@@ -174,10 +172,4 @@ export const PageBlackFriday = () => {
 			</div>
 		</Section>
 	);
-};
-
-export const PageBlackFridaySchema: SchemaObject<Record<string, never>> = {
-	type: 'object',
-	title: 'Page Black Friday - Lojas Torra',
-	properties: {},
 };
