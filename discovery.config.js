@@ -47,7 +47,7 @@ module.exports = {
 	// Production URLs
 	storeUrl: 'https://torrafaststore.vtex.app',
 	secureSubdomain: 'https://secure.vtexfaststore.com/',
-	checkoutUrl: 'https://secure.vtexfaststore.com/checkout',
+	checkoutUrl: 'https://www.lojastorra.com.br/checkout',
 	loginUrl: 'https://secure.vtexfaststore.com/api/io/login',
 	accountUrl: 'https://secure.vtexfaststore.com/api/io/account',
 
