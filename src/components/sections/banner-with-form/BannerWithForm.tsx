@@ -65,7 +65,7 @@ const FormInput = ({ id, type, placeholder, inputRef, error }: FormInputProps) =
 			name={id.toUpperCase()}
 			type={type}
 			ref={inputRef}
-			className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border px-5 py-3 text-sm placeholder:text-sm ${
+			className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border bg-white px-5 py-3 text-sm placeholder:text-sm ${
 				error ? 'border-danger-700' : 'border-neutral-3'
 			}`}
 			placeholder={placeholder}
@@ -319,7 +319,7 @@ export const BannerWithForm = ({
 													name="PHONE"
 													type="tel"
 													ref={phoneInputRef}
-													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border px-5 py-3 text-sm placeholder:text-sm ${
+													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border bg-white px-5 py-3 text-sm placeholder:text-sm ${
 														errors.phone ? 'border-danger-700' : 'border-neutral-3'
 													}`}
 													placeholder="+55 (11) 99999-9999"
@@ -351,7 +351,7 @@ export const BannerWithForm = ({
 													name="CPF"
 													type="text"
 													ref={cpfInputRef}
-													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border px-5 py-3 text-sm placeholder:text-sm ${
+													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border bg-white px-5 py-3 text-sm placeholder:text-sm ${
 														errors.cpf ? 'border-danger-700' : 'border-neutral-3'
 													}`}
 													placeholder="CPF: 000.000.000-00"
@@ -381,7 +381,7 @@ export const BannerWithForm = ({
 													id="pergunta"
 													name="PERGUNTA_1"
 													ref={perguntaInputRef}
-													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border px-5 py-3 text-sm placeholder:text-sm ${
+													className={`font-lato placeholder:text-neutral-3 w-full rounded-xl border bg-white px-5 py-3 text-sm placeholder:text-sm ${
 														errors.pergunta ? 'border-danger-700' : 'border-neutral-3'
 													}`}
 													defaultValue="0"
