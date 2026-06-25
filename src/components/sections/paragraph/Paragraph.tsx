@@ -22,14 +22,6 @@ export const Paragraph = ({ sectionProps, title, section }: ParagraphProps) => {
 export const ParagraphSchema: SchemaObject<ParagraphProps> = {
 	type: 'object',
 	title: 'Paragraph - Lojas Torra',
-	default: {
-		sectionProps: {
-			className: 'bg-neutral-0',
-		},
-		title: 'Lorem ipsum dolor sit amet',
-		section:
-			'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-	},
 	properties: {
 		sectionProps: SectionSchema,
 		title: {
