@@ -32,6 +32,8 @@ import { BannerFullWidth } from './sections/banner-full-width';
 import { ThreeBannerGrid } from './sections/three-banner-grid';
 import { CallToActionApp } from './sections/call-to-action-app';
 import { CouponsGallery } from './sections/coupons-gallery';
+import { BannerWithForm } from './sections/banner-with-form';
+import { PageBlackFriday } from './sections/page-black-friday';
 
 // Exports all sections
 
@@ -70,4 +72,6 @@ export default {
 	ThreeBannerGrid,
 	CallToActionApp,
 	CouponsGallery,
+	BannerWithForm,
+	PageBlackFriday,
 };

@@ -39,6 +39,8 @@ import { BannerFullWidthSchema } from '../../src/components/sections/banner-full
 import { ThreeBannerGridSchema } from '../../src/components/sections/three-banner-grid';
 import { CallToActionAppSchema } from '../../src/components/sections/call-to-action-app';
 import { CouponsGallerySchema } from '../../src/components/sections/coupons-gallery';
+import { BannerWithFormSchema } from '../../src/components/sections/banner-with-form';
+import { PageBlackFridaySchema } from '../../src/components/sections/page-black-friday';
 
 type Section = {
 	name: string;
@@ -181,6 +183,14 @@ const sections: Section[] = [
 	{
 		name: 'CouponsGallery',
 		schema: CouponsGallerySchema,
+	},
+	{
+		name: 'BannerWithForm',
+		schema: BannerWithFormSchema,
+	},
+	{
+		name: 'PageBlackFriday',
+		schema: PageBlackFridaySchema,
 	},
 ];
 
