@@ -6,7 +6,7 @@ export const SEARCH_RESULT_MOCK: SearchResultProps = {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },
 	},
-	searchProps: { type: 'auto', sort: 'release_desc' },
+	searchProps: { type: 'advanced', sort: 'release_desc' },
 	titlesSEOPLPs: [
 		{
 			label: '/feminino',

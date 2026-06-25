@@ -2779,7 +2779,73 @@
 					"anyOf": [
 						{
 							"type": "object",
+							"title": "Busca avançada",
+							"description": "Padrão. Usa a configuração da PLP/VTEX; campos preenchidos aqui têm prioridade sobre a API.",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": ["advanced"],
+									"default": "advanced"
+								},
+								"term": {
+									"type": "string",
+									"title": "Termo de busca (opcional)"
+								},
+								"selectedFacets": {
+									"type": "array",
+									"title": "Filtros base (opcional)",
+									"description": "Filtros sempre aplicados; filtros da URL são somados por cima.",
+									"items": {
+										"type": "object",
+										"title": "Facet",
+										"properties": {
+											"key": {
+												"type": "string",
+												"title": "Chave do facet"
+											},
+											"value": {
+												"type": "string",
+												"title": "Valor do facet"
+											}
+										}
+									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Produtos por página",
+									"default": 24
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação padrão",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
+								}
+							}
+						},
+						{
+							"type": "object",
 							"title": "ID de coleção",
+							"description": "Catálogo fixo por cluster. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -2793,7 +2859,7 @@
 								"first": {
 									"type": "number",
 									"title": "Quantidade de produtos",
-									"default": 10
+									"default": 24
 								},
 								"sort": {
 									"type": "string",
@@ -2825,6 +2891,7 @@
 						{
 							"type": "object",
 							"title": "IDs de SKUs",
+							"description": "Catálogo fixo por SKU. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -2836,12 +2903,43 @@
 									"items": {
 										"type": "string"
 									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 24
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
 								}
 							}
 						},
 						{
 							"type": "object",
 							"title": "IDs de produtos",
+							"description": "Catálogo fixo por produto. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -2854,41 +2952,11 @@
 									"items": {
 										"type": "string"
 									}
-								}
-							}
-						},
-						{
-							"type": "object",
-							"title": "Busca avançada",
-							"properties": {
-								"type": {
-									"type": "string",
-									"enum": ["advanced"],
-									"default": "advanced"
-								},
-								"term": {
-									"type": "string",
-									"title": "Termo de busca (opcional)"
-								},
-								"selectedFacets": {
-									"type": "array",
-									"title": "Filtros de busca (opcional)",
-									"items": {
-										"type": "object",
-										"properties": {
-											"key": {
-												"type": "string"
-											},
-											"value": {
-												"type": "string"
-											}
-										}
-									}
 								},
 								"first": {
 									"type": "number",
 									"title": "Quantidade de produtos",
-									"default": 10
+									"default": 24
 								},
 								"sort": {
 									"type": "string",
@@ -2969,44 +3037,43 @@
 					}
 				},
 				"searchProps": {
-					"title": "Parâmetros de busca",
-					"description": "Automático usa termo, filtros e paginação da URL (PLP). Nas demais opções, define produtos fixos para landing pages.",
-					"default": {
-						"type": "auto"
-					},
 					"anyOf": [
 						{
 							"type": "object",
-							"title": "Automático (URL / PLP)",
+							"title": "Busca avançada",
+							"description": "Padrão. Usa a configuração da PLP/VTEX; campos preenchidos aqui têm prioridade sobre a API.",
 							"properties": {
 								"type": {
 									"type": "string",
-									"enum": ["auto"],
-									"default": "auto"
+									"enum": ["advanced"],
+									"default": "advanced"
 								},
 								"term": {
 									"type": "string",
-									"title": "Termo de busca padrão (opcional)"
+									"title": "Termo de busca (opcional)"
 								},
 								"selectedFacets": {
 									"type": "array",
 									"title": "Filtros base (opcional)",
-									"description": "Filtros sempre aplicados; termo, filtros e paginação da URL são somados por cima.",
+									"description": "Filtros sempre aplicados; filtros da URL são somados por cima.",
 									"items": {
 										"type": "object",
+										"title": "Facet",
 										"properties": {
 											"key": {
-												"type": "string"
+												"type": "string",
+												"title": "Chave do facet"
 											},
 											"value": {
-												"type": "string"
+												"type": "string",
+												"title": "Valor do facet"
 											}
 										}
 									}
 								},
 								"first": {
 									"type": "number",
-									"title": "Produtos por página (padrão)",
+									"title": "Produtos por página",
 									"default": 24
 								},
 								"sort": {
@@ -3039,6 +3106,7 @@
 						{
 							"type": "object",
 							"title": "ID de coleção",
+							"description": "Catálogo fixo por cluster. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -3052,7 +3120,7 @@
 								"first": {
 									"type": "number",
 									"title": "Quantidade de produtos",
-									"default": 10
+									"default": 24
 								},
 								"sort": {
 									"type": "string",
@@ -3084,6 +3152,7 @@
 						{
 							"type": "object",
 							"title": "IDs de SKUs",
+							"description": "Catálogo fixo por SKU. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -3095,12 +3164,43 @@
 									"items": {
 										"type": "string"
 									}
+								},
+								"first": {
+									"type": "number",
+									"title": "Quantidade de produtos",
+									"default": 24
+								},
+								"sort": {
+									"type": "string",
+									"title": "Ordenação dos produtos",
+									"enum": [
+										"discount_desc",
+										"name_asc",
+										"name_desc",
+										"orders_desc",
+										"price_asc",
+										"price_desc",
+										"release_desc",
+										"score_desc"
+									],
+									"enumNames": [
+										"Desconto (maior para menor)",
+										"Nome (A-Z)",
+										"Nome (Z-A)",
+										"Pedidos (maior para menor)",
+										"Preço (menor para maior)",
+										"Preço (maior para menor)",
+										"Data de lançamento (maior para menor)",
+										"Score (maior para menor)"
+									],
+									"default": "release_desc"
 								}
 							}
 						},
 						{
 							"type": "object",
 							"title": "IDs de produtos",
+							"description": "Catálogo fixo por produto. Sort e paginação do CMS têm prioridade sobre a VTEX.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -3113,41 +3213,11 @@
 									"items": {
 										"type": "string"
 									}
-								}
-							}
-						},
-						{
-							"type": "object",
-							"title": "Busca avançada",
-							"properties": {
-								"type": {
-									"type": "string",
-									"enum": ["advanced"],
-									"default": "advanced"
-								},
-								"term": {
-									"type": "string",
-									"title": "Termo de busca (opcional)"
-								},
-								"selectedFacets": {
-									"type": "array",
-									"title": "Filtros de busca (opcional)",
-									"items": {
-										"type": "object",
-										"properties": {
-											"key": {
-												"type": "string"
-											},
-											"value": {
-												"type": "string"
-											}
-										}
-									}
 								},
 								"first": {
 									"type": "number",
 									"title": "Quantidade de produtos",
-									"default": 10
+									"default": 24
 								},
 								"sort": {
 									"type": "string",
@@ -3176,7 +3246,12 @@
 								}
 							}
 						}
-					]
+					],
+					"title": "Parâmetros de busca",
+					"description": "Busca avançada (padrão) usa a PLP/VTEX automaticamente; campos do CMS têm prioridade. Demais opções definem catálogo fixo para landing pages.",
+					"default": {
+						"type": "advanced"
+					}
 				},
 				"titlesSEOPLPs": {
 					"type": "array",

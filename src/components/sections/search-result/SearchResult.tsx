@@ -20,7 +20,7 @@ export type { FilterSetup, FilterSetupConfig } from './filterSetup';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
-	/** Parâmetros de busca. Use `auto` (padrão) em PLPs; defina coleção/SKUs/busca avançada em landing pages. */
+	/** Parâmetros de busca. Padrão: busca avançada (PLP/VTEX). Demais tipos para catálogo fixo em LPs. */
 	searchProps?: SearchResultSearchProps;
 	titlesSEOPLPs?: TextSEO[];
 	notFoundBanners?: NotFoundBannerItem[];

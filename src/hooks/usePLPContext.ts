@@ -1,6 +1,6 @@
 import { usePLP } from '@faststore/core';
 import { useSearch, type SearchState } from '@faststore/sdk';
-import { IStoreSelectedFacet, StoreBreadcrumbList } from '@faststore/core/api';
+import { IStoreSelectedFacet } from '@faststore/core/api';
 import {
 	toggleFacet as coreToggleFacet,
 	removeFacet as coreRemoveFacet,
@@ -12,10 +12,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 import {
 	DEFAULT_PLP_SORT,
-	getAutoSearchDefaults,
+	getAutoSearchInitialState,
 	getFlattenSelectedFacets,
-	isAutoSearchProps,
-	parseSearchProps,
+	normalizeSearchProps,
+	resolveAutoSearchConfig,
 	type SearchProps,
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
@@ -67,6 +67,7 @@ export type ContextData = {
 
 export const useAvailableFacets = () => {
 	const { data } = usePLP();
+
 	const { search } = data ?? {};
 	const { facets } = search ?? {};
 	const [availableFacets, setAvailableFacets] = useState<Facet[]>([]);
@@ -81,68 +82,38 @@ export const useAvailableFacets = () => {
 
 type FetchedPages = Record<number, Product[]>;
 
-const hasUrlSortParam = (): boolean => {
-	if (typeof window === 'undefined') return false;
-
-	return new URLSearchParams(window.location.search).has('sort');
-};
-
-const resolveAutoSort = (searchProps: SearchResultSearchProps | undefined, stateSort: SearchSort): SearchSort => {
-	if (!isAutoSearchProps(searchProps) || hasUrlSortParam()) return stateSort;
-
-	const autoDefaults = getAutoSearchDefaults(searchProps) ?? {};
-
-	return (autoDefaults.sort ?? DEFAULT_PLP_SORT) as SearchSort;
-};
-
 const buildProductSearchProps = (
 	searchProps: SearchResultSearchProps | undefined,
 	state: ReturnType<typeof useSearch>['state'],
 	itemsPerPage: number,
+	resolvedConfig: ReturnType<typeof resolveAutoSearchConfig>,
 ): SearchProps => {
-	const { selectedFacets, page, sort, term } = state;
-	const effectiveSort = resolveAutoSort(searchProps, sort);
+	const props = normalizeSearchProps(searchProps);
+	const { page } = state;
 	const after = String(page * itemsPerPage);
+	const first = itemsPerPage || resolvedConfig.itemsPerPage || DEFAULT_ITEMS_PER_PAGE;
 
-	if (isAutoSearchProps(searchProps)) {
-		const autoDefaults = getAutoSearchDefaults(searchProps) ?? {};
-
+	if (props.type === 'advanced') {
 		return {
 			type: 'advanced',
-			term: term ?? autoDefaults.term ?? '',
-			selectedFacets: [
-				...getFlattenSelectedFacets(autoDefaults.selectedFacets),
-				...selectedFacets,
-				...MANDATORY_SELECTED_FACETS,
-			],
-			sort: effectiveSort,
-			first: itemsPerPage,
-			after,
-		};
-	}
-
-	if (searchProps.type === 'advanced') {
-		const configuredQuery = parseSearchProps(searchProps);
-
-		return {
-			type: 'advanced',
-			term: term ?? configuredQuery.term ?? '',
-			selectedFacets: [...getFlattenSelectedFacets(configuredQuery.selectedFacets), ...selectedFacets],
-			sort,
-			first: itemsPerPage,
+			term: resolvedConfig.term,
+			selectedFacets: [...getFlattenSelectedFacets(resolvedConfig.selectedFacets), ...MANDATORY_SELECTED_FACETS],
+			sort: resolvedConfig.sort,
+			first,
 			after,
 		};
 	}
 
 	return {
-		...searchProps,
-		sort,
-		first: itemsPerPage,
+		...props,
+		sort: resolvedConfig.sort,
+		first,
 		after,
 	};
 };
 
 export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
+	const plpContext = usePLP();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
@@ -151,40 +122,63 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	}, [fetchedPages]);
 
 	const availableFacets = useAvailableFacets();
+	console.log('[DEBUG] -------------------------');
+	console.log('[DEBUG] availableFacets', availableFacets);
+	console.log('[DEBUG] -------------------------');
+
 	const searchState = useSearch();
+
 	const { state, setState, itemsPerPage, setItemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
-	const effectiveSort = resolveAutoSort(searchProps, sort);
+	const resolvedConfig = useMemo(
+		() =>
+			resolveAutoSearchConfig({
+				searchProps: normalizeSearchProps(searchProps),
+				plpContext,
+				state,
+				itemsPerPage,
+			}),
+		[searchProps, plpContext, state, itemsPerPage],
+	);
 	const totalCountRef = useRef(0);
-	const autoDefaultsAppliedRef = useRef(false);
+	const defaultsAppliedRef = useRef(false);
 
 	useEffect(() => {
-		if (autoDefaultsAppliedRef.current || !isAutoSearchProps(searchProps)) return;
+		if (defaultsAppliedRef.current) return;
 
-		autoDefaultsAppliedRef.current = true;
+		defaultsAppliedRef.current = true;
 
-		const autoDefaults = getAutoSearchDefaults(searchProps) ?? {};
-		const hasUrlSort = hasUrlSortParam();
+		const initialState = getAutoSearchInitialState(
+			normalizeSearchProps(searchProps),
+			plpContext,
+			sort,
+			itemsPerPage,
+		);
 
-		if (autoDefaults.first) {
-			setItemsPerPage(autoDefaults.first);
+		if (initialState.itemsPerPage) {
+			setItemsPerPage(initialState.itemsPerPage);
 		}
 
-		if (!hasUrlSort) {
-			setState({ sort: (autoDefaults.sort ?? DEFAULT_PLP_SORT) as SearchSort, page: 0 });
+		if (initialState.sort || initialState.selectedFacets) {
+			setState({
+				...(initialState.sort ? { sort: initialState.sort } : {}),
+				...(initialState.selectedFacets ? { selectedFacets: initialState.selectedFacets } : {}),
+				page: 0,
+			});
 		}
-	}, [searchProps, setItemsPerPage, setState]);
+	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage]);
 
 	const queryKey = useMemo(
 		() =>
 			JSON.stringify({
-				searchProps: searchProps ?? null,
-				sort: effectiveSort,
+				searchProps: normalizeSearchProps(searchProps),
+				hasVtexDefaults: resolvedConfig.hasVtexDefaults,
+				sort: resolvedConfig.sort,
 				term: term ?? '',
 				selectedFacets,
 				itemsPerPage,
 			}),
-		[searchProps, effectiveSort, term, selectedFacets, itemsPerPage],
+		[searchProps, resolvedConfig.hasVtexDefaults, resolvedConfig.sort, term, selectedFacets, itemsPerPage],
 	);
 
 	const lastQueryKeyRef = useRef<string | null>(null);
@@ -199,9 +193,16 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	}, [queryKey]);
 
 	const productSearchProps = useMemo(
-		() => buildProductSearchProps(searchProps, state, itemsPerPage),
-		[searchProps, state, itemsPerPage],
+		() => buildProductSearchProps(searchProps, state, itemsPerPage, resolvedConfig),
+		[searchProps, state, itemsPerPage, resolvedConfig],
 	);
+
+	console.log('[DEBUG] -------------------------');
+	console.log('[DEBUG] searchState', searchState);
+	console.log('[DEBUG] searchProps', searchProps);
+	console.log('[DEBUG] plpContext', plpContext);
+	console.log('[DEBUG] productSearchProps', productSearchProps);
+	console.log('[DEBUG] -------------------------');
 
 	const { isLoading, products, totalCount } = useProducts(productSearchProps);
 
@@ -293,7 +294,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		currentPage: page,
 		products: allProducts,
 		totalCount: stableTotalCount,
-		sort: effectiveSort,
+		sort: resolvedConfig.sort,
 		setSort,
 		toggleFacet,
 		removeFacet,
