@@ -115,6 +115,26 @@ export function sortFacetsByFilterSetup(facets: Facet[], filterSetup: FilterSetu
 	});
 }
 
+type FacetBooleanValue = {
+	value: string;
+	selected?: boolean;
+};
+
+/** Mantém a ordem relativa original, mas coloca valores selecionados no topo. */
+export function sortFacetValuesBySelected<T extends FacetBooleanValue>(
+	values: readonly T[],
+	selectedValues: ReadonlySet<string>,
+): T[] {
+	return [...values].sort((a, b) => {
+		const aSelected = selectedValues.has(a.value) || a.selected;
+		const bSelected = selectedValues.has(b.value) || b.selected;
+
+		if (aSelected === bSelected) return 0;
+
+		return aSelected ? -1 : 1;
+	});
+}
+
 export function useClientPathname(): string | null {
 	const [pathname, setPathname] = useState<string | null>(() =>
 		typeof window === 'undefined' ? null : window.location.pathname,

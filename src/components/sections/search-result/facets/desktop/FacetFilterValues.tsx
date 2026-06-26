@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Facet, SelectedFacet } from '../../../../../hooks/usePLPContext';
+import { sortFacetValuesBySelected } from '../../filterSetup';
 import { Icon } from '../../../../ui/Icon';
 import { formatPrice } from '../../../../../sdk/format';
 
@@ -99,13 +100,18 @@ export function FacetFilterValues({
 	);
 
 	const baseList = useMemo(() => {
-		if (filterLabel !== 'Preço') return values;
-		return [...values].sort((a, b) => {
-			const [deA] = a.label.split(':');
-			const [deB] = b.label.split(':');
-			return Number(deA) - Number(deB);
-		});
-	}, [filterLabel, values]);
+		let list = [...values];
+
+		if (filterLabel === 'Preço') {
+			list.sort((a, b) => {
+				const [deA] = a.label.split(':');
+				const [deB] = b.label.split(':');
+				return Number(deA) - Number(deB);
+			});
+		}
+
+		return sortFacetValuesBySelected(list, selectedValuesForKey);
+	}, [filterLabel, values, selectedValuesForKey]);
 
 	const filteredValues = useMemo(() => baseList.filter((item) => fuzzyMatch(search, item.label)), [baseList, search]);
 
@@ -119,7 +125,7 @@ export function FacetFilterValues({
 			<div className="pb-7">
 				{placeholder ? <SearchField placeholder={placeholder} value={search} onChange={setSearch} /> : null}
 				<ul className="flex flex-wrap gap-2">
-					{values.map(({ label, value }, index) => {
+					{baseList.map(({ label, value }, index) => {
 						if (VALUES_TO_HIDE.includes(value as (typeof VALUES_TO_HIDE)[number])) return null;
 
 						const domKey = `${facetKey}-${value}-${index}`;

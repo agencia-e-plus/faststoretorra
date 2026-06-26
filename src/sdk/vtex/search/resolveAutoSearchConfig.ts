@@ -46,6 +46,42 @@ const mergeSelectedFacets = (
 	return result;
 };
 
+/**
+ * Mescla facets por `key`: o primeiro grupo tem prioridade; grupos seguintes
+ * só preenchem chaves ainda ausentes. Permite multi-seleção dentro do mesmo grupo.
+ */
+export const mergeSelectedFacetsByKeyPriority = (
+	...groups: (ClientManyProductsQueryQueryVariables['selectedFacets'] | undefined)[]
+): IStoreSelectedFacet[] => {
+	const byKey = new Map<string, IStoreSelectedFacet[]>();
+
+	for (const group of groups) {
+		for (const facet of getFlattenSelectedFacets(group)) {
+			if (byKey.has(facet.key)) continue;
+
+			byKey.set(
+				facet.key,
+				getFlattenSelectedFacets(group).filter((item) => item.key === facet.key),
+			);
+		}
+	}
+
+	return Array.from(byKey.values()).flat();
+};
+
+const getCollectionSelectedFacets = (plpContext?: PLPContext): IStoreSelectedFacet[] => {
+	if (!plpContext || !isPLP(plpContext)) return [];
+
+	return getFlattenSelectedFacets(plpContext.data?.collection?.meta?.selectedFacets);
+};
+
+/** Facets base da página: contexto PLP/URL primeiro; CMS só preenche chaves ausentes. */
+export const getDefaultSelectedFacets = (searchProps?: SearchProps, plpContext?: PLPContext): IStoreSelectedFacet[] => {
+	const cmsDefaults = getCmsSearchOverrides(searchProps) ?? {};
+
+	return mergeSelectedFacetsByKeyPriority(getCollectionSelectedFacets(plpContext), cmsDefaults.selectedFacets);
+};
+
 /** Extrai facets e metadados de busca do contexto PLP (API VTEX / FastStore). */
 export const getVtexSearchDefaults = (plpContext?: PLPContext): VtexSearchDefaults | undefined => {
 	if (!plpContext || !isPLP(plpContext)) return undefined;
@@ -83,9 +119,9 @@ type ResolveAutoSearchConfigInput = {
 
 /**
  * Resolve configurações de busca no modo `auto`:
- * 1. Interações do usuário (URL / `useSearch`) quando aplicável
- * 2. CMS (prioridade sobre VTEX)
- * 3. VTEX (PLP) como fallback quando o CMS não define o campo
+ * 1. Interações do usuário (URL / `useSearch`) — somadas por cima
+ * 2. Contexto PLP/URL (coleção VTEX) — prioridade sobre CMS
+ * 3. CMS (props) — fallback para chaves não definidas pelo contexto
  */
 export const resolveAutoSearchConfig = ({
 	searchProps,
@@ -98,20 +134,19 @@ export const resolveAutoSearchConfig = ({
 	const hasVtexDefaults = vtexDefaults !== undefined;
 	const { selectedFacets: stateFacets, sort: stateSort, term: stateTerm } = state;
 
-	const sort = hasUrlSortParam()
-		? stateSort
-		: ((cmsDefaults.sort ?? (hasVtexDefaults ? stateSort : undefined) ?? DEFAULT_PLP_SORT) as SearchState['sort']);
+	const sort = (stateSort ?? cmsDefaults.sort ?? DEFAULT_PLP_SORT) as SearchState['sort'];
 
 	const resolvedItemsPerPage =
 		cmsDefaults.first ?? (hasVtexDefaults ? itemsPerPage || undefined : DEFAULT_ITEMS_PER_PAGE);
 
 	const term = stateTerm ?? cmsDefaults.term ?? vtexDefaults?.term ?? '';
 
-	const selectedFacets = mergeSelectedFacets(
-		cmsDefaults.selectedFacets,
+	const contextualDefaults = mergeSelectedFacetsByKeyPriority(
 		hasVtexDefaults ? vtexDefaults?.selectedFacets : undefined,
-		stateFacets,
+		cmsDefaults.selectedFacets,
 	);
+
+	const selectedFacets = mergeSelectedFacets(contextualDefaults, stateFacets);
 
 	return {
 		hasVtexDefaults,
@@ -150,8 +185,10 @@ export const getAutoSearchInitialState = (
 			DEFAULT_PLP_SORT) as SearchState['sort'];
 	}
 
-	if (getFlattenSelectedFacets(cmsDefaults.selectedFacets).length) {
-		next.selectedFacets = getFlattenSelectedFacets(cmsDefaults.selectedFacets);
+	const defaultSelectedFacets = getDefaultSelectedFacets(searchProps, plpContext);
+
+	if (defaultSelectedFacets.length) {
+		next.selectedFacets = defaultSelectedFacets;
 	}
 
 	return next;

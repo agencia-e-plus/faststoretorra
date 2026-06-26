@@ -1,0 +1,12 @@
+extend type Query {
+	"""
+	Retorna os facets disponíveis via VTEX Intelligent Search API (`GET /facets/{facets}`).
+	"""
+	intelligentSearchFacets(
+		term: String
+		selectedFacets: [IStoreSelectedFacet!]
+		sort: StoreSort
+		first: Int = 24
+		after: String = "0"
+	): [StoreFacet!]!
+}

@@ -73,12 +73,29 @@ export const getAutoSearchDefaults = getCmsSearchOverrides;
 
 export {
 	getAutoSearchInitialState,
+	getDefaultSelectedFacets,
 	getVtexSearchDefaults,
 	hasUrlSortParam,
+	mergeSelectedFacetsByKeyPriority,
 	resolveAutoSearchConfig,
 	type ResolvedAutoSearchConfig,
 	type VtexSearchDefaults,
 } from './resolveAutoSearchConfig';
+
+export {
+	fetchIntelligentSearchFacets,
+	filterIntelligentSearchFacets,
+	toIntelligentSearchFacetsRequest,
+	type FetchIntelligentSearchFacetsArgs,
+	type IntelligentSearchFacetsSearchArgs,
+} from './fetchIntelligentSearchFacets';
+
+export type {
+	IntelligentSearchFacet,
+	IntelligentSearchFacetsResult,
+	IntelligentSearchFacetValueBoolean,
+	IntelligentSearchFacetValueRange,
+} from './types';
 
 export const getFlattenSelectedFacets = (
 	selectedFacets: IStoreSelectedFacet[] | IStoreSelectedFacet | undefined,
@@ -105,9 +122,14 @@ export const mergeDefaultVariables = (
 };
 
 export const fromClusterProps = (props: ClusterSearchProps): ClientManyProductsQueryQueryVariables => {
+	const { clusterId, selectedFacets, ...rest } = props;
+	const interactiveFacets = getFlattenSelectedFacets(selectedFacets).filter(
+		(facet) => facet.key !== 'productClusterIds',
+	);
+
 	return mergeDefaultVariables({
-		...props,
-		selectedFacets: [{ key: 'productClusterIds', value: props.clusterId }],
+		...rest,
+		selectedFacets: [{ key: 'productClusterIds', value: clusterId }, ...interactiveFacets],
 	});
 };
 
@@ -182,14 +204,16 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 		{
 			type: 'object',
 			title: 'Busca avançada',
-			description: 'Padrão. Usa a configuração da PLP/VTEX; campos preenchidos aqui têm prioridade sobre a API.',
+			description:
+				'Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.',
 			properties: {
 				type: { type: 'string', enum: ['advanced'], default: 'advanced' },
 				term: { type: 'string', title: 'Termo de busca (opcional)' },
 				selectedFacets: {
 					type: 'array',
 					title: 'Filtros base (opcional)',
-					description: 'Filtros sempre aplicados; filtros da URL são somados por cima.',
+					description:
+						'Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima.',
 					items: {
 						type: 'object',
 						title: 'Facet',
@@ -249,6 +273,6 @@ export const SearchResultSearchPropsSchema = {
 	...SearchPropsSchema,
 	title: 'Parâmetros de busca',
 	description:
-		'Busca avançada (padrão) usa a PLP/VTEX automaticamente; campos do CMS têm prioridade. Demais opções definem catálogo fixo para landing pages.',
+		'Busca avançada (padrão) usa a PLP/VTEX da URL; filtros do CMS complementam o contexto. Demais opções definem catálogo fixo para landing pages.',
 	default: { type: 'advanced' },
 } as SchemaObject<SearchResultSearchProps>;

@@ -7,14 +7,18 @@ import {
 	setFacet as coreSetFacet,
 } from '@faststore/sdk';
 import type { Filter_FacetsFragment } from '@faststore/core/api';
+import { useFacets } from './useFacets';
 import { useProducts } from './useProducts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 import {
 	DEFAULT_PLP_SORT,
 	getAutoSearchInitialState,
+	getDefaultSelectedFacets,
 	getFlattenSelectedFacets,
+	mergeSelectedFacetsByKeyPriority,
 	normalizeSearchProps,
+	parseSearchProps,
 	resolveAutoSearchConfig,
 	type SearchProps,
 	type SearchResultSearchProps,
@@ -65,21 +69,6 @@ export type ContextData = {
 	loadNextProducts: () => void;
 };
 
-export const useAvailableFacets = () => {
-	const { data } = usePLP();
-
-	const { search } = data ?? {};
-	const { facets } = search ?? {};
-	const [availableFacets, setAvailableFacets] = useState<Facet[]>([]);
-
-	useEffect(() => {
-		if (facets === undefined) return;
-		setAvailableFacets(facets);
-	}, [facets]);
-
-	return availableFacets;
-};
-
 type FetchedPages = Record<number, Product[]>;
 
 const buildProductSearchProps = (
@@ -92,12 +81,13 @@ const buildProductSearchProps = (
 	const { page } = state;
 	const after = String(page * itemsPerPage);
 	const first = itemsPerPage || resolvedConfig.itemsPerPage || DEFAULT_ITEMS_PER_PAGE;
+	const selectedFacets = [...getFlattenSelectedFacets(resolvedConfig.selectedFacets), ...MANDATORY_SELECTED_FACETS];
 
 	if (props.type === 'advanced') {
 		return {
 			type: 'advanced',
 			term: resolvedConfig.term,
-			selectedFacets: [...getFlattenSelectedFacets(resolvedConfig.selectedFacets), ...MANDATORY_SELECTED_FACETS],
+			selectedFacets,
 			sort: resolvedConfig.sort,
 			first,
 			after,
@@ -106,6 +96,7 @@ const buildProductSearchProps = (
 
 	return {
 		...props,
+		selectedFacets,
 		sort: resolvedConfig.sort,
 		first,
 		after,
@@ -121,13 +112,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 			.flatMap((pageKey) => fetchedPages[Number(pageKey)]);
 	}, [fetchedPages]);
 
-	const availableFacets = useAvailableFacets();
-	console.log('[DEBUG] -------------------------');
-	console.log('[DEBUG] availableFacets', availableFacets);
-	console.log('[DEBUG] -------------------------');
-
 	const searchState = useSearch();
-
 	const { state, setState, itemsPerPage, setItemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
 	const resolvedConfig = useMemo(
@@ -142,6 +127,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	);
 	const totalCountRef = useRef(0);
 	const defaultsAppliedRef = useRef(false);
+
+	const defaultSelectedFacets = useMemo(
+		() => getDefaultSelectedFacets(normalizeSearchProps(searchProps), plpContext),
+		[searchProps, plpContext],
+	);
 
 	useEffect(() => {
 		if (defaultsAppliedRef.current) return;
@@ -162,7 +152,14 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		if (initialState.sort || initialState.selectedFacets) {
 			setState({
 				...(initialState.sort ? { sort: initialState.sort } : {}),
-				...(initialState.selectedFacets ? { selectedFacets: initialState.selectedFacets } : {}),
+				...(initialState.selectedFacets
+					? {
+							selectedFacets: mergeSelectedFacetsByKeyPriority(
+								selectedFacets,
+								initialState.selectedFacets,
+							),
+						}
+					: {}),
 				page: 0,
 			});
 		}
@@ -197,12 +194,26 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		[searchProps, state, itemsPerPage, resolvedConfig],
 	);
 
-	console.log('[DEBUG] -------------------------');
-	console.log('[DEBUG] searchState', searchState);
-	console.log('[DEBUG] searchProps', searchProps);
-	console.log('[DEBUG] plpContext', plpContext);
-	console.log('[DEBUG] productSearchProps', productSearchProps);
-	console.log('[DEBUG] -------------------------');
+	const facetsVariables = useMemo(() => {
+		const merged = parseSearchProps(
+			buildProductSearchProps(
+				searchProps,
+				{ page: 0 } as ReturnType<typeof useSearch>['state'],
+				itemsPerPage,
+				resolvedConfig,
+			),
+		);
+
+		return {
+			term: merged.term,
+			selectedFacets: merged.selectedFacets,
+			sort: merged.sort,
+			first: merged.first,
+			after: '0',
+		};
+	}, [searchProps, itemsPerPage, resolvedConfig]);
+
+	const { facets: availableFacets } = useFacets(facetsVariables);
 
 	const { isLoading, products, totalCount } = useProducts(productSearchProps);
 
@@ -250,15 +261,12 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	);
 
 	const removeAllFacets = useCallback(() => {
-		const facetsToKeep = selectedFacets.filter((facet) => {
-			return facet.key.startsWith('category-');
-		});
 		setState({
 			...state,
-			selectedFacets: facetsToKeep,
+			selectedFacets: defaultSelectedFacets,
 			page: 0,
 		});
-	}, [setState, state]);
+	}, [defaultSelectedFacets, setState, state]);
 
 	const setRangeFacet = useCallback(
 		(facetKey: string, min: number, max: number) => {
