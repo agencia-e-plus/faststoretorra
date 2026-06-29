@@ -85,9 +85,10 @@ export function TitleSEO({ items }: TitleSEOProps) {
 
 	return (
 		<div className="container-center relative mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
-			<div>
-				<h1 className="text-primary-700 text-xl font-bold uppercase lg:text-3xl">{title}</h1>
-			</div>
+			<h1 className="text-primary-700 desktop:whitespace-nowrap text-xl font-bold uppercase lg:text-3xl">
+				{title}
+			</h1>
+
 			<div className="block" />
 			{showMoreToggle ? (
 				<details className="group peer absolute right-4 bottom-0 open:-bottom-4">
