@@ -1,12 +1,12 @@
-import { access, cp, readdir } from 'fs/promises';
-import { constants } from 'fs';
-import path from 'path';
+const { access, cp, readdir } = require('fs/promises');
+const { constants } = require('fs');
+const path = require('path');
 
-const root = new URL('..', import.meta.url).pathname;
+const root = path.join(__dirname, '..');
 const source = path.join(root, 'custom-public');
 const target = path.join(root, '.faststore/public');
 
-async function exists(filePath: string) {
+async function exists(filePath) {
 	try {
 		await access(filePath, constants.F_OK);
 		return true;
@@ -22,7 +22,9 @@ async function main() {
 	}
 
 	if (!(await exists(target))) {
-		console.error('copy-custom-public: .faststore/public not found — run faststore build first');
+		console.error(
+			'copy-custom-public: .faststore/public not found — run faststore build first',
+		);
 		process.exit(1);
 	}
 
