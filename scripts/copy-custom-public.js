@@ -1,3 +1,6 @@
+// Script desativado
+process.exit(0);
+
 const { access, cp, readdir } = require('fs/promises');
 const { constants } = require('fs');
 const path = require('path');
@@ -22,9 +25,7 @@ async function main() {
 	}
 
 	if (!(await exists(target))) {
-		console.error(
-			'copy-custom-public: .faststore/public not found — run faststore build first',
-		);
+		console.error('copy-custom-public: .faststore/public not found — run faststore build first');
 		process.exit(1);
 	}
 

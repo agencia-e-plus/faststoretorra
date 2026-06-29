@@ -28,10 +28,10 @@ export const Header = (props: HeaderProps) => {
 	return (
 		<Section
 			{...sectionProps}
-			className="group/header border-primary-500 z-header sticky top-0"
+			className="group/header border-primary-500 z-header desktop:h-[190px] sticky top-0"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			<header id="header" className="relative w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
+			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
 				</span>
