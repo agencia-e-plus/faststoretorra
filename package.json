@@ -11,6 +11,7 @@
 		"start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch",
 		"start": "faststore start",
 		"build": "faststore build",
+		"postbuild": "bun scripts/copy-custom-public.ts",
 		"test": "faststore test",
 		"gens": "bun scripts/gens.ts && bun fmt",
 		"sync": "bun scripts/gens.ts && faststore cms-sync && bun fmt",
