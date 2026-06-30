@@ -2780,7 +2780,7 @@
 						{
 							"type": "object",
 							"title": "Busca avançada",
-							"description": "Padrão. Usa a configuração da PLP/VTEX; campos preenchidos aqui têm prioridade sobre a API.",
+							"description": "Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -2794,7 +2794,7 @@
 								"selectedFacets": {
 									"type": "array",
 									"title": "Filtros base (opcional)",
-									"description": "Filtros sempre aplicados; filtros da URL são somados por cima.",
+									"description": "Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima.",
 									"items": {
 										"type": "object",
 										"title": "Facet",
@@ -3041,7 +3041,7 @@
 						{
 							"type": "object",
 							"title": "Busca avançada",
-							"description": "Padrão. Usa a configuração da PLP/VTEX; campos preenchidos aqui têm prioridade sobre a API.",
+							"description": "Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.",
 							"properties": {
 								"type": {
 									"type": "string",
@@ -3055,7 +3055,7 @@
 								"selectedFacets": {
 									"type": "array",
 									"title": "Filtros base (opcional)",
-									"description": "Filtros sempre aplicados; filtros da URL são somados por cima.",
+									"description": "Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima.",
 									"items": {
 										"type": "object",
 										"title": "Facet",
@@ -3248,7 +3248,7 @@
 						}
 					],
 					"title": "Parâmetros de busca",
-					"description": "Busca avançada (padrão) usa a PLP/VTEX automaticamente; campos do CMS têm prioridade. Demais opções definem catálogo fixo para landing pages.",
+					"description": "Busca avançada (padrão) usa a PLP/VTEX da URL; filtros do CMS complementam o contexto. Demais opções definem catálogo fixo para landing pages.",
 					"default": {
 						"type": "advanced"
 					}
