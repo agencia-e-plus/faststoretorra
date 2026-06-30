@@ -101,6 +101,14 @@ module.exports = {
 				destination: '/v0/sitemap',
 				locale: false,
 			},
+			{
+				source: '/.well-known/assetlinks.json',
+				destination: '/assetlinks.json',
+			},
+			{
+				source: '/.well-known/apple-app-site-association',
+				destination: '/apple-app-site-association.txt',
+			},
 		],
 	}),
 };
