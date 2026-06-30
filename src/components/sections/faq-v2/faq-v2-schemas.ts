@@ -1,6 +1,5 @@
 import { MatcherConfigSchema } from '../../../sdk/matcher';
 import { SectionSchema } from '../../ui/Section';
-import { FAQ_V2_MOCK } from './faq-v2.mock';
 import type { FAQV2Entry, FAQV2Props, FAQV2Question } from './faq-v2.types';
 
 const FAQV2QuestionSchema: SchemaObject<FAQV2Question> = {
@@ -45,7 +44,6 @@ const FAQV2EntrySchema: SchemaObject<FAQV2Entry> = {
 export const FAQV2Schema: SchemaObject<FAQV2Props> = {
 	type: 'object',
 	title: 'FAQ V2 - Lojas Torra',
-	default: FAQ_V2_MOCK,
 	description:
 		'Lista de FAQs condicionais por matchers (URL, data etc.). Exibe todos os grupos que casam com a página atual.',
 	properties: {

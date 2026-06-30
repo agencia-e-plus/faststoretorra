@@ -1,6 +1,5 @@
 import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
 import { ContactUsItem, ContactUsItemSchema, type ContactUsItemData } from './ContactUsItem';
-import { CONTACT_US_MOCK } from './contact-us.mock';
 
 export interface ContactUsCard {
 	label: string;
@@ -55,7 +54,6 @@ export const ContactUs = ({ sectionProps, cards, title }: ContactUsProps) => {
 export const ContactUsSchema: SchemaObject<ContactUsProps> = {
 	type: 'object',
 	title: 'Contact Us - Lojas Torra',
-	default: CONTACT_US_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		title: { type: 'string', title: 'Título' },

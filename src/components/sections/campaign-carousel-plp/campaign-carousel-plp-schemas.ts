@@ -2,7 +2,6 @@ import { SectionSchema } from '../../ui/Section';
 import { bannerDimensionModes } from '../banner-slider/banner-slider-dimension-presets';
 import { BannerSliderSlideSchema } from '../banner-slider/banner-slider-schemas';
 import { MatcherConfigSchema } from '../../../sdk/matcher';
-import { CAMPAIGN_CAROUSEL_PLP_MOCK } from './campaign-carousel-plp.mock';
 import type { CampaignCarouselPLPGroup, CampaignCarouselPLPProps } from './campaign-carousel-plp.types';
 
 const CampaignCarouselPLPGroupSchema: SchemaObject<CampaignCarouselPLPGroup> = {
@@ -37,7 +36,6 @@ const CampaignCarouselPLPGroupSchema: SchemaObject<CampaignCarouselPLPGroup> = {
 export const CampaignCarouselPLPSchema: SchemaObject<CampaignCarouselPLPProps> = {
 	type: 'object',
 	title: 'Campaign Carousel PLP - Lojas Torra',
-	default: CAMPAIGN_CAROUSEL_PLP_MOCK,
 	description:
 		'Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).',
 	properties: {

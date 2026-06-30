@@ -10,7 +10,6 @@ import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
 import { ProductCard } from '../../common/product-card';
-import { PRODUCT_SHELF_MOCK } from './product-shelf.mock';
 import { Loader } from '../../ui/Loader';
 import { useDevice } from '../../../hooks/useDevice';
 
@@ -153,7 +152,6 @@ export const ProductShelf = (props: ProductShelfProps) => {
 export const ProductShelfSchema: SchemaObject<ProductShelfProps> = {
 	type: 'object',
 	title: 'Product Shelf - Lojas Torra',
-	default: PRODUCT_SHELF_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		title: {

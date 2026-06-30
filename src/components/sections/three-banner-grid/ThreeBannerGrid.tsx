@@ -1,6 +1,5 @@
 import styles from '../app-torra-images.module.css';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { THREE_BANNER_GRID_MOCK } from './three-banner-grid.mock';
 
 export interface ThreeBannerGridImage {
 	src: string;
@@ -101,7 +100,6 @@ export const ThreeBannerGrid = ({
 export const ThreeBannerGridSchema: SchemaObject<ThreeBannerGridProps> = {
 	type: 'object',
 	title: 'Three Banner Grid - Lojas Torra',
-	default: THREE_BANNER_GRID_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		OneImage: {

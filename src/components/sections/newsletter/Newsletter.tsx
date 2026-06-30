@@ -4,7 +4,6 @@ import { Button } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
 import { Image } from '../../ui/Image';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { NEWSLETTER_MOCK } from './newsletter.mock';
 
 export interface NewsletterContent {
 	title: string;
@@ -293,7 +292,6 @@ export const Newsletter = (props: NewsletterProps) => {
 export const NewsletterSchema: SchemaObject<NewsletterProps> = {
 	type: 'object',
 	title: 'Newsletter - Lojas Torra',
-	default: NEWSLETTER_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		newsletter: NewsletterContentSchema,

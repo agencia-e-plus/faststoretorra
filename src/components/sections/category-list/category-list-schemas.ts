@@ -1,7 +1,6 @@
 import { MatcherConfigSchema } from '../../../sdk/matcher';
 import { SectionSchema } from '../../ui/Section';
 import { BannerSliderSlideGaSchema } from '../banner-slider/banner-slider-schemas';
-import { CATEGORY_LIST_MOCK } from './category-list.mock';
 import type { CategoryListCategory, CategoryListGroup, CategoryListProps } from './category-list.types';
 
 const CategoryListCategorySchema: SchemaObject<CategoryListCategory> = {
@@ -57,7 +56,6 @@ const CategoryListGroupSchema: SchemaObject<CategoryListGroup> = {
 export const CategoryListSchema: SchemaObject<CategoryListProps> = {
 	type: 'object',
 	title: 'Category List - Lojas Torra',
-	default: CATEGORY_LIST_MOCK,
 	description:
 		'Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro na URL (filter.).',
 	properties: {

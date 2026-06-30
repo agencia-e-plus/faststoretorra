@@ -8,7 +8,6 @@ import { usePDPContext } from '../../../hooks/usePDPContext';
 import { SectionSchema } from '../../ui/Section';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
-import { PRODUCT_DETAILS_MOCK } from './product-details.mock';
 import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
 
 export type { ProductDetailsProps } from './product-details.types';
@@ -79,7 +78,6 @@ const ShippingTextsSchema: SchemaObject<NonNullable<ProductDetailsProps['shippin
 export const ProductDetailsSchema: SchemaObject<ProductDetailsProps> = {
 	type: 'object',
 	title: 'Product Details - Lojas Torra',
-	default: PRODUCT_DETAILS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		shippingTexts: ShippingTextsSchema,

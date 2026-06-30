@@ -4,7 +4,6 @@ import { Button } from '../../ui/Button';
 import { Image } from '../../ui/Image';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { BANNER_WITH_FORM_MOCK } from './banner-with-form.mock';
 
 export interface BannerWithFormBanner {
 	src: string;
@@ -485,7 +484,6 @@ const BannerWithFormBannerSchema: SchemaObject<BannerWithFormBanner> = {
 export const BannerWithFormSchema: SchemaObject<BannerWithFormProps> = {
 	type: 'object',
 	title: 'Banner With Form - Lojas Torra',
-	default: BANNER_WITH_FORM_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		backgroundSrc: {

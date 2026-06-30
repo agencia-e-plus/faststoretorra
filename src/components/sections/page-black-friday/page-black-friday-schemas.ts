@@ -1,5 +1,4 @@
 import { SectionSchema } from '../../ui/Section';
-import { PAGE_BLACK_FRIDAY_MOCK } from './page-black-friday.mock';
 import type {
 	PageBlackFridayAppImage,
 	PageBlackFridayCategorySlide,
@@ -84,7 +83,6 @@ const PageBlackFridayAppImageSchema: SchemaObject<PageBlackFridayAppImage> = {
 export const PageBlackFridaySchema: SchemaObject<PageBlackFridayProps> = {
 	type: 'object',
 	title: 'Page Black Friday - Lojas Torra',
-	default: PAGE_BLACK_FRIDAY_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		categoriesTitle: {

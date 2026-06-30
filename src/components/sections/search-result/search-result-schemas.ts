@@ -1,6 +1,5 @@
 import { MatcherConfigSchema } from '../../../sdk/matcher';
 import type { FilterSetup, FilterSetupConfig } from './filterSetup';
-import { SEARCH_RESULT_MOCK } from './search-result.mock';
 
 export const FilterSetupConfigSchema: SchemaObject<FilterSetupConfig> = {
 	type: 'object',
@@ -43,7 +42,6 @@ export const FilterSetupEntrySchema: SchemaObject<FilterSetup> = {
 export const filterSetupPropertySchema: SchemaObject<FilterSetup[]> = {
 	type: 'array',
 	title: 'Filtros (ordem e visibilidade)',
-	default: SEARCH_RESULT_MOCK.filterSetup,
 	description:
 		'Lista ordenada de facets da PLP: posição na sidebar e regras para ocultar ou abrir expandido por URL (paridade filterSetup Deco).',
 	items: FilterSetupEntrySchema,

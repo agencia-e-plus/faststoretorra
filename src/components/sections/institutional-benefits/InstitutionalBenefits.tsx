@@ -2,7 +2,6 @@ import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { INSTITUTIONAL_BENEFITS_MOCK } from './institutional-benefits.mock';
 
 export interface InstitutionalBenefitItem {
 	text: string;
@@ -100,7 +99,6 @@ export const InstitutionalBenefits = ({
 export const InstitutionalBenefitsSchema: SchemaObject<InstitutionalBenefitsProps> = {
 	type: 'object',
 	title: 'Institutional Benefits - Lojas Torra',
-	default: INSTITUTIONAL_BENEFITS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		upperText: {

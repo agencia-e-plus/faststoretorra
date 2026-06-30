@@ -1,5 +1,4 @@
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { BANNER_FULL_WIDTH_MOCK } from './banner-full-width.mock';
 
 export interface ResponsiveBannerImage {
 	src: string;
@@ -65,7 +64,6 @@ export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: Ba
 export const BannerFullWidthSchema: SchemaObject<BannerFullWidthProps> = {
 	type: 'object',
 	title: 'Banner Full Width - Lojas Torra',
-	default: BANNER_FULL_WIDTH_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		desktop: {

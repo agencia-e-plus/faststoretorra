@@ -1,7 +1,6 @@
 import { Image } from '../../../ui/Image';
 import { RichText } from '../../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
-import { ABOUT_US_MOCK } from './about-us.mock';
 
 export interface AboutUsSectionItem {
 	title?: string;
@@ -114,7 +113,6 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 export const AboutUsSchema: SchemaObject<AboutUsProps> = {
 	type: 'object',
 	title: 'About Us - Lojas Torra',
-	default: ABOUT_US_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		sections: {

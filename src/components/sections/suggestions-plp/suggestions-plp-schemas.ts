@@ -1,6 +1,5 @@
 import { MatcherConfigSchema } from '../../../sdk/matcher';
 import { SectionSchema } from '../../ui/Section';
-import { SUGGESTIONS_PLP_MOCK } from './suggestions-plp.mock';
 import type { SuggestionsPLPGroup, SuggestionsPLPItem, SuggestionsPLPProps } from './suggestions-plp.types';
 
 const SuggestionsPLPItemSchema: SchemaObject<SuggestionsPLPItem> = {
@@ -39,7 +38,6 @@ const SuggestionsPLPGroupSchema: SchemaObject<SuggestionsPLPGroup> = {
 export const SuggestionsPLPSchema: SchemaObject<SuggestionsPLPProps> = {
 	type: 'object',
 	title: 'Suggestions PLP - Lojas Torra',
-	default: SUGGESTIONS_PLP_MOCK,
 	description:
 		'Sugestões de busca no fim da PLP: exibe links do primeiro grupo cujos matchers (URL, data etc.) casam com a página atual.',
 	properties: {

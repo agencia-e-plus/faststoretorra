@@ -1,7 +1,6 @@
 import styles from '../app-torra-images.module.css';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { CALL_TO_ACTION_APP_MOCK } from './call-to-action-app.mock';
 
 export interface CallToActionAppImage {
 	src: string;
@@ -101,7 +100,6 @@ export const CallToActionApp = ({
 export const CallToActionAppSchema: SchemaObject<CallToActionAppProps> = {
 	type: 'object',
 	title: 'Call To Action App - Lojas Torra',
-	default: CALL_TO_ACTION_APP_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		mainImage: {

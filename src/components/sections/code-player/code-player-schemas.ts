@@ -1,5 +1,4 @@
 import { MatcherConfigSchema } from '../../../sdk/matcher';
-import { CODE_PLAYER_MOCK } from './code-player.mock';
 import type { CodePlayerItem, CodePlayerProps } from './code-player.types';
 
 const CodePlayerItemSchema: SchemaObject<CodePlayerItem> = {
@@ -52,7 +51,6 @@ const CodePlayerItemSchema: SchemaObject<CodePlayerItem> = {
 export const CodePlayerSchema: SchemaObject<CodePlayerProps> = {
 	type: 'object',
 	title: 'Code Player - Lojas Torra',
-	default: CODE_PLAYER_MOCK,
 	description:
 		'Injeta CSS e JavaScript condicionais por matchers (URL, data, produto, etc.). Snippets inativos ou sem match não são aplicados.',
 	properties: {

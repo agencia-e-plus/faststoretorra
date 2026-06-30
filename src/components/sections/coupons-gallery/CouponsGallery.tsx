@@ -1,7 +1,6 @@
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 import { CouponCard, CouponCardProps, CouponCardSchema } from './CouponCard';
-import { COUPONS_GALLERY_MOCK } from './coupons-gallery.mock';
 
 export interface CouponsGalleryProps {
 	sectionProps: SectionProps;
@@ -38,7 +37,6 @@ export const CouponsGallery = ({ sectionProps, coupons, title, content }: Coupon
 export const CouponsGallerySchema: SchemaObject<CouponsGalleryProps> = {
 	type: 'object',
 	title: 'Coupons Gallery - Lojas Torra',
-	default: COUPONS_GALLERY_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		title: {

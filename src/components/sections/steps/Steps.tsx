@@ -2,7 +2,6 @@ import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { STEPS_MOCK } from './steps.mock';
 
 export interface StepItem {
 	icon: AvailableIcons;
@@ -102,7 +101,6 @@ export const Steps = ({ sectionProps, steps, title, upperText, description }: St
 export const StepsSchema: SchemaObject<StepsProps> = {
 	type: 'object',
 	title: 'Steps - Lojas Torra',
-	default: STEPS_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		upperText: {

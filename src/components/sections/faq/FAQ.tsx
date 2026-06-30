@@ -3,7 +3,6 @@ import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { FAQ_MOCK } from './faq.mock';
 
 export interface FAQQuestion {
 	question: string;
@@ -83,7 +82,6 @@ export const FAQ = ({ sectionProps, title, description, icon, questions = [] }: 
 export const FAQSchema: SchemaObject<FAQProps> = {
 	type: 'object',
 	title: 'FAQ - Lojas Torra',
-	default: FAQ_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		title: {

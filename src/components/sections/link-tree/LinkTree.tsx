@@ -1,5 +1,4 @@
 import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { LINK_TREE_MOCK } from './link-tree.mock';
 
 const PONTOS_WHITE_SRC = 'https://decoims.com/lojastorra-2/3e866920-f9ee-43a6-abc9-0f58d5870a58/pontos.svg';
 const PONTOS_ORANGE_SRC = 'https://decoims.com/lojastorra-2/afb5bc53-3527-47fb-b8c8-34d80c160000/pontos-laranja.svg';
@@ -223,7 +222,6 @@ export const LinkTree = ({
 export const LinkTreeSchema: SchemaObject<LinkTreeProps> = {
 	type: 'object',
 	title: 'Link Tree - Lojas Torra',
-	default: LINK_TREE_MOCK,
 	properties: {
 		sectionProps: SectionSchema,
 		title: {
