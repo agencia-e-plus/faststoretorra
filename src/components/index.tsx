@@ -22,6 +22,7 @@ import { ContactUs } from './sections/institutional/contact-us';
 import { ExchangesAndReturns } from './sections/institutional/exchanges-and-returns';
 import { BannerCompreERetire } from './sections/banner-compre-e-retire';
 import { Paragraph } from './sections/paragraph';
+import { Container } from './sections/container';
 import { CategoryList } from './sections/category-list';
 import { OurStores } from './sections/our-stores';
 import { Steps } from './sections/steps';
@@ -63,6 +64,7 @@ export default {
 	ExchangesAndReturns,
 	BannerCompreERetire,
 	Paragraph,
+	Container,
 	CategoryList,
 	OurStores,
 	Steps,

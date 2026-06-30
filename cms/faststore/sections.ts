@@ -29,6 +29,7 @@ import { ContactUsSchema } from '../../src/components/sections/institutional/con
 import { ExchangesAndReturnsSchema } from '../../src/components/sections/institutional/exchanges-and-returns';
 import { BannerCompreERetireSchema } from '../../src/components/sections/banner-compre-e-retire';
 import { ParagraphSchema } from '../../src/components/sections/paragraph';
+import { ContainerSchema } from '../../src/components/sections/container';
 import { CategoryListSchema } from '../../src/components/sections/category-list';
 import { OurStoresSchema } from '../../src/components/sections/our-stores';
 import { StepsSchema } from '../../src/components/sections/steps';
@@ -144,6 +145,10 @@ const sections: Section[] = [
 	{
 		name: 'Paragraph',
 		schema: ParagraphSchema,
+	},
+	{
+		name: 'Container',
+		schema: ContainerSchema,
 	},
 	{
 		name: 'CategoryList',
