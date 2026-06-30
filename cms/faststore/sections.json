@@ -5963,10 +5963,6 @@
 						}
 					}
 				},
-				"title": {
-					"type": "string",
-					"title": "Título"
-				},
 				"section": {
 					"type": "string",
 					"title": "Texto",

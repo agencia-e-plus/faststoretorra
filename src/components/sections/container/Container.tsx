@@ -3,11 +3,10 @@ import { Section, SectionProps, SectionSchema } from '../../ui/Section';
 
 export interface ContainerProps {
 	sectionProps: SectionProps;
-	title?: string;
 	section: string;
 }
 
-export const Container = ({ sectionProps, title, section }: ContainerProps) => {
+export const Container = ({ sectionProps, section }: ContainerProps) => {
 	return (
 		<Section {...sectionProps}>
 			<RichText content={section} className="w-full" />
@@ -20,10 +19,6 @@ export const ContainerSchema: SchemaObject<ContainerProps> = {
 	title: 'Container - Lojas Torra',
 	properties: {
 		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
 		section: {
 			type: 'string',
 			title: 'Texto',
