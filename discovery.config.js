@@ -4,6 +4,14 @@ module.exports = {
 		description: 'Lojas Torra',
 		titleTemplate: '%s | Lojas Torra',
 		author: 'Lojas Torra',
+		plp: {
+			titleTemplate: '%s',
+			descriptionTemplate: '%s',
+		},
+		pdp: {
+			titleTemplate: '%s',
+			descriptionTemplate: '%s',
+		},
 	},
 
 	// Theming
