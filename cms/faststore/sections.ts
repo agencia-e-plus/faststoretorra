@@ -41,6 +41,7 @@ import { CallToActionAppSchema } from '../../src/components/sections/call-to-act
 import { CouponsGallerySchema } from '../../src/components/sections/coupons-gallery';
 import { BannerWithFormSchema } from '../../src/components/sections/banner-with-form';
 import { PageBlackFridaySchema } from '../../src/components/sections/page-black-friday';
+import { LinkTreeSchema } from '../../src/components/sections/link-tree';
 
 type Section = {
 	name: string;
@@ -191,6 +192,10 @@ const sections: Section[] = [
 	{
 		name: 'PageBlackFriday',
 		schema: PageBlackFridaySchema,
+	},
+	{
+		name: 'LinkTree',
+		schema: LinkTreeSchema,
 	},
 ];
 

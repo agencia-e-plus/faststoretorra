@@ -34,6 +34,7 @@ import { CallToActionApp } from './sections/call-to-action-app';
 import { CouponsGallery } from './sections/coupons-gallery';
 import { BannerWithForm } from './sections/banner-with-form';
 import { PageBlackFriday } from './sections/page-black-friday';
+import { LinkTree } from './sections/link-tree';
 
 // Exports all sections
 
@@ -74,4 +75,5 @@ export default {
 	CouponsGallery,
 	BannerWithForm,
 	PageBlackFriday,
+	LinkTree,
 };
