@@ -36,6 +36,8 @@ import { CouponsGallery } from './sections/coupons-gallery';
 import { BannerWithForm } from './sections/banner-with-form';
 import { PageBlackFriday } from './sections/page-black-friday';
 import { LinkTree } from './sections/link-tree';
+import { TextRow } from './sections/text-row';
+import { AppBenefits } from './sections/app-benefits';
 
 // Exports all sections
 
@@ -78,4 +80,6 @@ export default {
 	BannerWithForm,
 	PageBlackFriday,
 	LinkTree,
+	TextRow,
+	AppBenefits,
 };

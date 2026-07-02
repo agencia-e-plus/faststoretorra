@@ -43,6 +43,8 @@ import { CouponsGallerySchema } from '../../src/components/sections/coupons-gall
 import { BannerWithFormSchema } from '../../src/components/sections/banner-with-form';
 import { PageBlackFridaySchema } from '../../src/components/sections/page-black-friday';
 import { LinkTreeSchema } from '../../src/components/sections/link-tree';
+import { TextRowSchema } from '../../src/components/sections/text-row';
+import { AppBenefitsSchema } from '../../src/components/sections/app-benefits';
 
 type Section = {
 	name: string;
@@ -201,6 +203,14 @@ const sections: Section[] = [
 	{
 		name: 'LinkTree',
 		schema: LinkTreeSchema,
+	},
+	{
+		name: 'TextRow',
+		schema: TextRowSchema,
+	},
+	{
+		name: 'AppBenefits',
+		schema: AppBenefitsSchema,
 	},
 ];
 
