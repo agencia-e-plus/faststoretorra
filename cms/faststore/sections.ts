@@ -45,6 +45,7 @@ import { PageBlackFridaySchema } from '../../src/components/sections/page-black-
 import { LinkTreeSchema } from '../../src/components/sections/link-tree';
 import { TextRowSchema } from '../../src/components/sections/text-row';
 import { AppBenefitsSchema } from '../../src/components/sections/app-benefits';
+import { AdminLinksSchema } from '../../src/components/sections/admin-links';
 
 type Section = {
 	name: string;
@@ -211,6 +212,10 @@ const sections: Section[] = [
 	{
 		name: 'AppBenefits',
 		schema: AppBenefitsSchema,
+	},
+	{
+		name: 'AdminLinks',
+		schema: AdminLinksSchema,
 	},
 ];
 

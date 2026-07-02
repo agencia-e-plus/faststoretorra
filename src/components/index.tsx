@@ -38,6 +38,7 @@ import { PageBlackFriday } from './sections/page-black-friday';
 import { LinkTree } from './sections/link-tree';
 import { TextRow } from './sections/text-row';
 import { AppBenefits } from './sections/app-benefits';
+import { AdminLinks } from './sections/admin-links';
 
 // Exports all sections
 
@@ -82,4 +83,5 @@ export default {
 	LinkTree,
 	TextRow,
 	AppBenefits,
+	AdminLinks,
 };
