@@ -39,6 +39,7 @@ import { LinkTree } from './sections/link-tree';
 import { TextRow } from './sections/text-row';
 import { AppBenefits } from './sections/app-benefits';
 import { AdminLinks } from './sections/admin-links';
+import { SealsDashboard } from './sections/seals-dashboard';
 
 // Exports all sections
 
@@ -84,4 +85,5 @@ export default {
 	TextRow,
 	AppBenefits,
 	AdminLinks,
+	SealsDashboard,
 };
