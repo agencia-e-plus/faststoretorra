@@ -1,0 +1,42 @@
+type ProductAnalysisCategory {
+	id: Int!
+	name: String!
+	url: String!
+	children: [ProductAnalysisCategory!]
+}
+
+type ProductAnalysisPropertyValue {
+	name: String!
+	value: String
+	propertyID: String
+}
+
+type ProductAnalysisBreadcrumbItem {
+	name: String!
+	item: String!
+	position: Int!
+}
+
+type ProductAnalysisBreadcrumbList {
+	itemListElement: [ProductAnalysisBreadcrumbItem!]!
+	numberOfItems: Int!
+}
+
+type ProductAnalysisCategoryIds {
+	ids: [String!]!
+}
+
+type ProductAnalysisSearchResult {
+	productGroupId: ID!
+	similarProductGroupIds: [ID!]!
+	listingProductGroupIds: [ID!]!
+	categoriesIds: [ProductAnalysisCategoryIds!]!
+	categoryProperties: [ProductAnalysisPropertyValue!]!
+	categoryPath: String!
+	breadcrumbList: ProductAnalysisBreadcrumbList!
+}
+
+extend type Query {
+	productAnalysisCategoryTree(categoryLevels: Int = 3): [ProductAnalysisCategory!]!
+	productAnalysisSearch(productId: ID!): ProductAnalysisSearchResult
+}

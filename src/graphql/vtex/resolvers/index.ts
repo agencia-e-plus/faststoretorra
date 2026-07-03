@@ -5,6 +5,7 @@ import { couponResolver } from './coupon';
 import { wishlistResolver } from './wishlist';
 import { ourStoresResolver } from './our-stores';
 import { facetsResolver } from './facets';
+import { productAnalysisResolver } from './product-analysis';
 
 export type Resolver = Record<string, any>;
 
@@ -15,6 +16,7 @@ export const resolvers = merge(
 	wishlistResolver,
 	ourStoresResolver,
 	facetsResolver,
+	productAnalysisResolver,
 );
 
 export default resolvers;

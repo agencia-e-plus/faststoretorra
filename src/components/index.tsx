@@ -42,6 +42,7 @@ import { AdminLinks } from './sections/admin-links';
 import { SealsDashboard } from './sections/seals-dashboard';
 import { DashboardHeader } from './sections/dashboard-header';
 import { DashboardFooter } from './sections/dashboard-footer';
+import { ProductAnalysis } from './sections/product-analysis';
 
 // Exports all sections
 
@@ -90,4 +91,5 @@ export default {
 	SealsDashboard,
 	DashboardHeader,
 	DashboardFooter,
+	ProductAnalysis,
 };

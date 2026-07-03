@@ -49,6 +49,7 @@ import { AdminLinksSchema } from '../../src/components/sections/admin-links';
 import { SealsDashboardSchema } from '../../src/components/sections/seals-dashboard';
 import { DashboardHeaderSchema } from '../../src/components/sections/dashboard-header';
 import { DashboardFooterSchema } from '../../src/components/sections/dashboard-footer';
+import { ProductAnalysisSchema } from '../../src/components/sections/product-analysis';
 
 type Section = {
 	name: string;
@@ -231,6 +232,10 @@ const sections: Section[] = [
 	{
 		name: 'DashboardFooter',
 		schema: DashboardFooterSchema,
+	},
+	{
+		name: 'ProductAnalysis',
+		schema: ProductAnalysisSchema,
 	},
 ];
 
