@@ -40,6 +40,8 @@ import { TextRow } from './sections/text-row';
 import { AppBenefits } from './sections/app-benefits';
 import { AdminLinks } from './sections/admin-links';
 import { SealsDashboard } from './sections/seals-dashboard';
+import { DashboardHeader } from './sections/dashboard-header';
+import { DashboardFooter } from './sections/dashboard-footer';
 
 // Exports all sections
 
@@ -86,4 +88,6 @@ export default {
 	AppBenefits,
 	AdminLinks,
 	SealsDashboard,
+	DashboardHeader,
+	DashboardFooter,
 };

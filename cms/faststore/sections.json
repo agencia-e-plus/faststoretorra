@@ -8092,5 +8092,149 @@
 				}
 			}
 		}
+	},
+	{
+		"name": "DashboardHeader",
+		"schema": {
+			"title": "Dashboard Header - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	{
+		"name": "DashboardFooter",
+		"schema": {
+			"title": "Dashboard Footer - Lojas Torra",
+			"type": "object",
+			"properties": {
+				"sectionProps": {
+					"type": "object",
+					"title": "Propriedades da seção",
+					"properties": {
+						"mobile": {
+							"type": "object",
+							"title": "Margens mobile",
+							"description": "Margens da seção para dispositivos móveis",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						},
+						"desktop": {
+							"type": "object",
+							"title": "Margens desktop",
+							"description": "Margens da seção para dispositivos desktop",
+							"properties": {
+								"marginTop": {
+									"type": "string",
+									"title": "Margem superior",
+									"default": "0px"
+								},
+								"marginBottom": {
+									"type": "string",
+									"title": "Margem inferior",
+									"default": "0px"
+								}
+							}
+						}
+					}
+				},
+				"text": {
+					"type": "string",
+					"title": "Texto de copyright"
+				},
+				"socialNetworkImages": {
+					"type": "array",
+					"title": "Redes sociais",
+					"items": {
+						"type": "object",
+						"title": "Rede social",
+						"required": ["image", "url"],
+						"properties": {
+							"image": {
+								"type": "object",
+								"title": "Imagem",
+								"required": ["src", "alt"],
+								"properties": {
+									"src": {
+										"type": "string",
+										"title": "Imagem",
+										"widget": {
+											"ui:widget": "media-gallery"
+										}
+									},
+									"alt": {
+										"type": "string",
+										"title": "Texto alternativo"
+									},
+									"width": {
+										"type": "number",
+										"title": "Largura"
+									},
+									"height": {
+										"type": "number",
+										"title": "Altura"
+									}
+								}
+							},
+							"url": {
+								"type": "string",
+								"title": "URL"
+							}
+						}
+					}
+				}
+			},
+			"required": ["text", "socialNetworkImages"]
+		}
 	}
 ]

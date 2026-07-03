@@ -47,6 +47,8 @@ import { TextRowSchema } from '../../src/components/sections/text-row';
 import { AppBenefitsSchema } from '../../src/components/sections/app-benefits';
 import { AdminLinksSchema } from '../../src/components/sections/admin-links';
 import { SealsDashboardSchema } from '../../src/components/sections/seals-dashboard';
+import { DashboardHeaderSchema } from '../../src/components/sections/dashboard-header';
+import { DashboardFooterSchema } from '../../src/components/sections/dashboard-footer';
 
 type Section = {
 	name: string;
@@ -221,6 +223,14 @@ const sections: Section[] = [
 	{
 		name: 'SealsDashboard',
 		schema: SealsDashboardSchema,
+	},
+	{
+		name: 'DashboardHeader',
+		schema: DashboardHeaderSchema,
+	},
+	{
+		name: 'DashboardFooter',
+		schema: DashboardFooterSchema,
 	},
 ];
 
