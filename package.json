@@ -20,20 +20,27 @@
 		"fmt": "prettier --write ."
 	},
 	"dependencies": {
-		"@faststore/cli": "3.99.4",
+		"@faststore/cli": "4.4.0",
 		"autoprefixer": "^10.5.0",
 		"baseline-browser-mapping": "^2.10.19",
 		"caniuse-lite": "^1.0.30001788",
 		"draftjs-to-html": "^0.9.1",
+		"graphql": "^16.11.0",
 		"marked": "^18.0.4",
-		"next": "^13.5.9",
-		"react": "18.2.0",
-		"react-dom": "18.2.0",
+		"react": "^18.2.0",
+		"react-dom": "^18.2.0",
+		"react-router-dom": "^6.24.1",
 		"slugify": "^1.6.9",
 		"tailwind-merge": "^3.5.0",
 		"ts-deepmerge": "^8.0.0",
 		"ua-parser-js": "^2.0.9",
-		"zustand": "^5.0.12"
+		"zustand": "^5.0.12",
+		"@opentelemetry/instrumentation-koa": "file:./stubs/otel-koa",
+		"@opentelemetry/instrumentation-nestjs-core": "file:./stubs/otel-nestjs",
+		"@opentelemetry/instrumentation-fastify": "file:./stubs/otel-fastify",
+		"@opentelemetry/instrumentation-express": "file:./stubs/otel-express",
+		"@nestjs/core": "file:./stubs/nestjs-core",
+		"fastify-plugin": "file:./stubs/fastify-plugin"
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
@@ -56,11 +63,19 @@
 		"prettier": "^3.8.3",
 		"prettier-plugin-tailwindcss": "^0.7.2",
 		"tailwindcss": "^4.2.2",
-		"typescript": "5.3.2"
+		"typescript": "5.9.3"
 	},
 	"volta": {
-		"node": "18.19.0",
-		"yarn": "1.19.1"
+		"node": "24.0.2",
+		"yarn": "1.22.22"
 	},
-	"author": "VTEX"
+	"author": "VTEX",
+	"resolutions": {
+		"@opentelemetry/instrumentation-koa": "file:./stubs/otel-koa",
+		"@opentelemetry/instrumentation-nestjs-core": "file:./stubs/otel-nestjs",
+		"@opentelemetry/instrumentation-fastify": "file:./stubs/otel-fastify",
+		"@opentelemetry/instrumentation-express": "file:./stubs/otel-express",
+		"@nestjs/core": "file:./stubs/nestjs-core",
+		"fastify-plugin": "file:./stubs/fastify-plugin"
+	}
 }

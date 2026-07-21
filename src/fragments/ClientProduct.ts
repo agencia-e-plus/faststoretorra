@@ -1,6 +1,6 @@
-import { gql } from '@faststore/graphql-utils';
+import { gql } from '@faststore/core/api';
 
-export const fragment = gql`
+export const fragment = gql(`
 	fragment ClientProduct on Query {
 		product(locator: $locator) {
 			offers {
@@ -32,4 +32,4 @@ export const fragment = gql`
 			description
 		}
 	}
-`;
+`);
