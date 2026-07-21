@@ -1,11 +1,12 @@
 /**
- * Push local FastStore CMS content (cms/content/*.json) to the VTEX Headless CMS.
+ * Push / pull FastStore CMS content (cms/content/*.json) ↔ VTEX Headless CMS (v3 legacy).
  *
  * Auth: VTEX app key/token (VTEX_APP_KEY / VTEX_APP_TOKEN) — never the toolbelt session.
  * Run from a FastStore project root:
  *   node --import tsx <skill>/scripts/cms-push-content.ts [flags]
  *
  * Flags:
+ *   --pull                Export live CMS documents → cms/content/*.json (read-only; no publish).
  *   --diff-only           Show what would change; apply nothing.
  *   --force               JSON is source of truth — overwrite props of ALL sections
  *                         (needed to update existing sections; default only adds new ones).
@@ -21,6 +22,7 @@ const CWD = process.cwd();
 
 // ── Arg parsing ─────────────────────────────────────────────
 const argv = process.argv.slice(2);
+const isPull = argv.includes('--pull');
 const isDiffOnly = argv.includes('--diff-only');
 const isForce = argv.includes('--force');
 
@@ -97,6 +99,9 @@ interface ContentDefinition {
 	contentType: string;
 	name: string;
 	sections: CMSSection[];
+	slug?: string;
+	seo?: Record<string, unknown>;
+	cmsDocumentId?: string;
 }
 
 interface VersionSection {
@@ -234,8 +239,18 @@ function loadContentDefinitions(): ContentDefinition[] {
 		throw new Error(`Content directory not found: ${CONTENT_DIR}`);
 	}
 
-	const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.json'));
-	return files.map((f) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf-8')) as ContentDefinition);
+	const out: ContentDefinition[] = [];
+	const walk = (dir: string) => {
+		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+			const full = path.join(dir, entry.name);
+			if (entry.isDirectory()) walk(full);
+			else if (entry.name.endsWith('.json')) {
+				out.push(JSON.parse(fs.readFileSync(full, 'utf-8')) as ContentDefinition);
+			}
+		}
+	};
+	walk(CONTENT_DIR);
+	return out;
 }
 
 /** Unique section id (timestamp + index) to avoid collapsing same-named sections. */
@@ -243,16 +258,145 @@ function uniqueId(idx: number): string {
 	return `${Date.now()}-${idx}`;
 }
 
+function slugifyFilename(input: string): string {
+	return (
+		input
+			.trim()
+			.replace(/^\//, '')
+			.replace(/[^a-zA-Z0-9._/-]+/g, '-')
+			.replace(/\//g, '__')
+			.replace(/-+/g, '-')
+			.replace(/^-|-$/g, '')
+			.toLowerCase() || 'untitled'
+	);
+}
+
+interface CmsListDoc {
+	id: string;
+	name?: string;
+}
+
+interface CmsFullDoc {
+	id: string;
+	name: string;
+	type: string;
+	status?: string;
+	sections?: Array<{ id?: string; name: string; data: Record<string, unknown> }>;
+	settings?: { seo?: { slug?: string; title?: string; description?: string; [k: string]: unknown } };
+}
+
+async function listContentTypeIds(token: string): Promise<string[]> {
+	const resp = await fetch(CMS_READ_URL, { headers: { VtexIdclientAutCookie: token } });
+	const data = await resp.json();
+	const types = (data?.contentTypes ?? []) as Array<{ id: string }>;
+	return types.map((t) => t.id);
+}
+
+async function listDocuments(token: string, contentType: string): Promise<CmsListDoc[]> {
+	const resp = await fetch(`${CMS_READ_URL}/${contentType}`, {
+		headers: { VtexIdclientAutCookie: token },
+	});
+	const data = await resp.json();
+	return (data?.data ?? []) as CmsListDoc[];
+}
+
+async function fetchDocument(token: string, contentType: string, id: string): Promise<CmsFullDoc> {
+	const resp = await fetch(`${CMS_READ_URL}/${contentType}/${id}`, {
+		headers: { VtexIdclientAutCookie: token },
+	});
+	if (!resp.ok) {
+		throw new Error(`Failed to fetch ${contentType}/${id}: HTTP ${resp.status}`);
+	}
+	return (await resp.json()) as CmsFullDoc;
+}
+
+async function pullContent(token: string) {
+	console.log('⬇️  Pull mode: exporting live CMS → local files (no publish)\n');
+	fs.mkdirSync(CONTENT_DIR, { recursive: true });
+
+	const typeIds = await listContentTypeIds(token);
+	console.log(`📚 Content types in builder: ${typeIds.join(', ')}\n`);
+
+	let written = 0;
+	let skippedEmpty = 0;
+
+	for (const contentType of typeIds) {
+		if (onlyArg && !onlyArg.includes(contentType)) {
+			console.log(`⏭️  ${contentType}: skipped (--only filter)`);
+			continue;
+		}
+
+		const docs = await listDocuments(token, contentType);
+		if (docs.length === 0) {
+			console.log(`—  ${contentType}: no documents`);
+			skippedEmpty++;
+			continue;
+		}
+
+		const multi = docs.length > 1;
+		if (multi) {
+			fs.mkdirSync(path.join(CONTENT_DIR, contentType), { recursive: true });
+		}
+
+		console.log(`\n━━━ ${contentType} (${docs.length} document(s)) ━━━`);
+
+		const usedNames = new Set<string>();
+
+		for (const listDoc of docs) {
+			const full = await fetchDocument(token, contentType, listDoc.id);
+			const sections: CMSSection[] = (full.sections ?? []).map((s) => ({
+				name: s.name,
+				data: s.data ?? {},
+			}));
+			const seo = full.settings?.seo;
+			const slug = seo?.slug;
+
+			const definition: ContentDefinition = {
+				contentType,
+				name: full.name || listDoc.name || contentType,
+				sections,
+				...(slug ? { slug } : {}),
+				...(seo ? { seo } : {}),
+				cmsDocumentId: full.id,
+			};
+
+			let baseName = slugifyFilename(slug || full.name || full.id);
+			if (usedNames.has(baseName)) {
+				baseName = `${baseName}__${full.id.slice(0, 8)}`;
+			}
+			usedNames.add(baseName);
+
+			const filePath = multi
+				? path.join(CONTENT_DIR, contentType, `${baseName}.json`)
+				: path.join(CONTENT_DIR, `${contentType}.json`);
+
+			fs.writeFileSync(filePath, `${JSON.stringify(definition, null, 2)}\n`, 'utf-8');
+			written++;
+			console.log(
+				`  ✅ ${path.relative(CWD, filePath)}  (${sections.length} sections${slug ? `, slug=${slug}` : ''})`,
+			);
+		}
+	}
+
+	console.log(`\n🎉 Pull done — wrote ${written} file(s); ${skippedEmpty} empty content type(s).`);
+}
+
 // ── Main ────────────────────────────────────────────────────
 async function main() {
 	console.log(`🏬 Account: ${ACCOUNT}  |  Builder: ${BUILDER_ID}`);
 	console.log(`📁 Content dir: ${CONTENT_DIR}`);
+	if (isPull) console.log('⬇️  Pull mode: export only');
 	if (isForce) console.log('⚡ Force mode: JSON overwrites all section props');
 	if (isDiffOnly) console.log('🔍 Diff-only mode: no changes will be applied');
 
 	console.log('\n🔐 Authenticating with VTEX...');
 	const token = await getAuthToken();
 	console.log('✅ Authenticated\n');
+
+	if (isPull) {
+		await pullContent(token);
+		return;
+	}
 
 	const definitions = loadContentDefinitions();
 	console.log(`📂 Found ${definitions.length} content definition(s)\n`);

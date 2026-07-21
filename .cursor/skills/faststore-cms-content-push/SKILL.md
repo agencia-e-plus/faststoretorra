@@ -60,6 +60,9 @@ CMS **editor** (e.g. you added a prop to a `cms/faststore/components/*.jsonc`), 
 From the project root:
 
 ```bash
+# Export live Headless CMS → cms/content/*.json (read-only; Phase 0 / backup)
+node --import tsx <skill-dir>/scripts/cms-push-content.ts --pull
+
 # Preview only — shows current vs desired sections, applies nothing
 node --import tsx <skill-dir>/scripts/cms-push-content.ts --diff-only
 
@@ -75,14 +78,15 @@ Replace `<skill-dir>` with this skill's directory. If the project still has a
 
 ### Flags
 
-| Flag                   | Effect                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| `--diff-only`          | Show what would change (section names: current vs desired). Apply nothing.                        |
-| `--force`              | Overwrite props of **all** sections from JSON (see the gotcha below).                             |
-| `--only a,b`           | Only process these `contentType`s, e.g. `--only home,globalSections`.                             |
-| `--account <name>`     | VTEX account. Else `VTEX_ACCOUNT` → `NEXT_PUBLIC_STORE_ID` → `discovery.config.js` `api.storeId`. |
-| `--builder <id>`       | CMS builder id (default `faststore`).                                                             |
-| `--content-dir <path>` | Content dir (default `<cwd>/cms/content`).                                                        |
+| Flag                   | Effect                                                                                                   |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| `--pull`               | Export live CMS documents into `cms/content/` (and `landingPage/` subfolder when multi-doc). No publish. |
+| `--diff-only`          | Show what would change (section names: current vs desired). Apply nothing.                               |
+| `--force`              | Overwrite props of **all** sections from JSON (see the gotcha below).                                    |
+| `--only a,b`           | Only process these `contentType`s, e.g. `--only home,globalSections`.                                    |
+| `--account <name>`     | VTEX account. Else `VTEX_ACCOUNT` → `NEXT_PUBLIC_STORE_ID` → `discovery.config.js` `api.storeId`.        |
+| `--builder <id>`       | CMS builder id (default `faststore`).                                                                    |
+| `--content-dir <path>` | Content dir (default `<cwd>/cms/content`).                                                               |
 
 ## The most important thing: default vs `--force`
 

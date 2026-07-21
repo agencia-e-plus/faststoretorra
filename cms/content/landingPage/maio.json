@@ -1,0 +1,120 @@
+{
+	"contentType": "landingPage",
+	"name": "Maiô",
+	"sections": [
+		{
+			"name": "StaticBreadcrumb",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "16px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "32px"
+					}
+				},
+				"items": [
+					{
+						"url": "/feminino/moda-praia",
+						"label": " Moda Praia Feminino"
+					},
+					{
+						"label": "Maiô",
+						"url": "/maio"
+					}
+				],
+				"hideHome": false
+			}
+		},
+		{
+			"name": "SearchResult",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "16px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "32px",
+						"marginBottom": "0px"
+					}
+				},
+				"searchProps": {
+					"type": "cluster",
+					"first": 36,
+					"sort": "release_desc",
+					"clusterId": "5270"
+				},
+				"titlesSEOPLPs": [
+					{
+						"matcherConfig": {},
+						"title": "Maiôs Femininos: Moda Praia com Conforto e Estilo",
+						"description": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+					}
+				],
+				"filterSetup": [
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "productClusterNames"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"hide": false,
+								"startOpen": true
+							}
+						],
+						"label": "Subcategorias"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "Subcategoria"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"hide": false,
+								"startOpen": false
+							}
+						],
+						"label": "Categoria"
+					}
+				],
+				"floatingControls": true,
+				"renderModalBuy": true,
+				"renderModalSimilars": true
+			}
+		}
+	],
+	"slug": "/maio",
+	"seo": {
+		"slug": "/maio",
+		"title": "Maiô | Lojas Torra",
+		"description": "Maiôs femininos elegantes e confortáveis. Modelos que valorizam o corpo e garantem estilo e segurança em dias de praia ou piscina."
+	},
+	"cmsDocumentId": "6dba50ec-61d9-454f-b6a1-7ef9b0054840"
+}

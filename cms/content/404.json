@@ -1,0 +1,25 @@
+{
+	"contentType": "404",
+	"name": "404 Error",
+	"sections": [
+		{
+			"name": "EmptyState",
+			"data": {
+				"titleIcon": {
+					"icon": "CircleWavyWarning",
+					"alt": "Circle Wavy Warning"
+				},
+				"showLoader": false,
+				"errorState": {
+					"errorId": {},
+					"fromUrl": {
+						"show": true,
+						"description": "This app could not find url"
+					}
+				},
+				"title": "Not Found: 404!"
+			}
+		}
+	],
+	"cmsDocumentId": "c2151714-677a-4ae8-a0b5-6c3d8702f57c"
+}

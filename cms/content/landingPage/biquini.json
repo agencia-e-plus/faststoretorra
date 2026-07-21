@@ -1,0 +1,148 @@
+{
+	"contentType": "landingPage",
+	"name": "Biquini",
+	"sections": [
+		{
+			"name": "StaticBreadcrumb",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "16px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "32px"
+					}
+				},
+				"items": [
+					{
+						"url": "/feminino/moda-praia",
+						"label": " Moda Praia Feminino"
+					},
+					{
+						"label": "Biquini",
+						"url": "/biquini"
+					}
+				],
+				"hideHome": false
+			}
+		},
+		{
+			"name": "SearchResult",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "16px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "32px",
+						"marginBottom": "0px"
+					}
+				},
+				"searchProps": {
+					"type": "cluster",
+					"first": 36,
+					"sort": "release_desc",
+					"clusterId": "5288"
+				},
+				"titlesSEOPLPs": [
+					{
+						"matcherConfig": {},
+						"title": "Biquínis Estilosos e Confortáveis",
+						"description": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+					}
+				],
+				"filterSetup": [
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "productClusterNames"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"hide": false,
+								"startOpen": true
+							}
+						],
+						"label": "Subcategorias"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "Subcategoria"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"hide": false,
+								"startOpen": false
+							}
+						],
+						"label": "Categoria"
+					}
+				],
+				"floatingControls": true,
+				"renderModalBuy": true,
+				"renderModalSimilars": true
+			}
+		},
+		{
+			"name": "DescriptionSEOPLP",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "16px",
+						"marginBottom": "16px"
+					},
+					"desktop": {
+						"marginTop": "32px",
+						"marginBottom": "32px"
+					}
+				},
+				"descriptionsSEOPLPs": [
+					{
+						"matcherConfig": {
+							"matchers": [
+								{
+									"matcherType": "url",
+									"urlRegex": "/biquini"
+								}
+							]
+						},
+						"description": "{\"blocks\":[{\"key\":\"bcf7v\",\"text\":\"Biquínis de todas as cores e modelos: cortininha, meia-taça e mais!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"11ulj\",\"text\":\"Você piscou e o verão está de volta! Agora, é o momento ideal para comprar peças que fazem parte da moda praia. Dentre a sua lista de compras, o biquíni é uma das principais roupas que não pode ficar de fora.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":67,\"length\":43,\"key\":0}],\"data\":{}},{\"key\":\"9ngg8\",\"text\":\"E não é à toa, né? Ele é a melhor saída para curtir um dia na praia ou piscina e, ainda por cima, é perfeito para fazer uma marquinha dos sonhos.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"bo4v0\",\"text\":\"Aqui na Lojas Torra, separamos vários modelinhos que estão em alta. Temos biquínis cortininha, meia-taça, tomara que caia e outras opções que variam entre cores neutras e vibrantes. Olha só:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":74,\"length\":47,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"dapgg\",\"text\":\"Biquíni cortininha\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"577h5\",\"text\":\"O biquíni cortininha é uma das alternativas mais clássicas para usar durante o verão. Fresquinho, prático de usar e muito versátil, ele possui uma modelagem que permite ajustar o tecido no corpo. Com esse modelo, você deixa a peça de um jeito confortável para se divertir sem medos.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"aaui5\",\"text\":\"Aliás, essa é uma ótima escolha para quem deseja tomar um bronze, porque possui tiras bem fininhas que garantem uma marca delicada e sutil. Está esperando o quê? Escolha o seu biquíni cortininha, garanta uma saída de praia estilosa e vá para areia pegar a sua marquinha de sol.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3vq1\",\"text\":\"Biquíni meia-taça\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8el1c\",\"text\":\"Os modelos meia-taça são super confortáveis e oferecem uma excelente sustentação para os seios (assim como os maiôs). Eles são fabricados com tecidos firmes, de ótima qualidade e que não laceiam com o tempo. Além disso, possuem um design favorável para quem tem bastante busto — perfeito, não acha?\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":182,\"length\":24,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"9i2ck\",\"text\":\"Sem dúvidas, essa é uma opção que combina com todos os tipos de corpos e estilos. Garanta o seu! 😉\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"34hlp\",\"text\":\"Biquínis avulsos: tops e calcinhas\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"e528n\",\"text\":\"Todos os nossos modelos de biquínis estão disponíveis de forma avulsa. Aqui, você escolhe o que deseja levar conforme a sua necessidade. Temos tops como parte de cima e calcinhas próprias para piscina como parte de baixo — vale destacar que elas variam entre modelos de amarração e hot pants.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":259,\"length\":32,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"5qpvq\",\"text\":\"Escolha a sua favorita e compre online!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"5qf2f\",\"text\":\"Biquínis de todas as cores: preto, branco, vermelho e mais!\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"92s4o\",\"text\":\"Quando se trata de roupas de banho, ter várias opções nunca é demais. Justamente por esse motivo, escolhemos biquínis com cores e estampas cheias de personalidade. Por aqui, você encontra opções de biquínis:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3lnn2\",\"text\":\"Pretos;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"17pjj\",\"text\":\"Azuis;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"39b3m\",\"text\":\"Rosas;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"cl0pr\",\"text\":\"Com estampas florais;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"c4rf7\",\"text\":\"Verdes;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"4aoq5\",\"text\":\"De bolinha.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"d4o3k\",\"text\":\"E por aí vai… A nossa lista é bem grande e merece ser vista de forma aprofundada. Navegue em toda a nossa seleção e encontre o biquíni perfeito!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"96d6l\",\"text\":\"Biquínis em tamanhos plus sizes\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dqpur\",\"text\":\"A Lojas Torra é apaixonada pela moda feminina e masculina. A nossa principal missão é oferecer roupas de qualidade, com preços acessíveis e para todas as pessoas. E é claro que a nossa seção de biquínis não poderia ficar de fora dessa.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":32,\"length\":14,\"key\":1}],\"data\":{}},{\"key\":\"6r8a8\",\"text\":\"Por conta disso, separamos várias alternativas de biquínis com tamanhos plus sizes. Os nossos produtos vão do P ao G4 e do 44 ao 52. Sinta-se à vontade e escolha o biquíni que te faça sentir bem.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":103,\"length\":28,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"di2fa\",\"text\":\"Boas compras!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/feminino/moda-praia\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/feminino/moda-praia\"}},\"1\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/feminino\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/feminino\"}}}}"
+					}
+				]
+			}
+		}
+	],
+	"slug": "/biquini",
+	"seo": {
+		"slug": "/biquini",
+		"title": "Biquíni Bom e Barato a partir de R$29,99 | Torra",
+		"description": "Biquínis femininos estilosos e confortáveis. Modelos para todos os corpos, perfeitos para praia, piscina e verão com estilo."
+	},
+	"cmsDocumentId": "241198dd-383b-4e1d-876b-c915a9c9e60f"
+}

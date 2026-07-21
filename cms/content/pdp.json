@@ -1,0 +1,55 @@
+{
+	"contentType": "pdp",
+	"name": "Product Details Page ",
+	"sections": [
+		{
+			"name": "ProductDetails",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"imagesOneToFour": false,
+				"imagesFiveToEightRender": false
+			}
+		},
+		{
+			"name": "BuyTogether",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				}
+			}
+		},
+		{
+			"name": "KonfidencyReviews",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "16px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "32px",
+						"marginBottom": "0px"
+					}
+				}
+			}
+		}
+	],
+	"seo": {},
+	"cmsDocumentId": "3bda799a-82a9-4243-823b-b3f918f32547"
+}
