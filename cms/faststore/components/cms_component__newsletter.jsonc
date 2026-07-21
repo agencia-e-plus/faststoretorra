@@ -1,0 +1,125 @@
+{
+	"name": "Newsletter",
+	"$componentKey": "Newsletter",
+	"$componentTitle": "Newsletter - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Newsletter - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"newsletter": {
+				"type": "object",
+				"title": "Newsletter",
+				"required": ["title", "subtitle"],
+				"properties": {
+					"title": {
+						"type": "string",
+						"title": "Título",
+					},
+					"subtitle": {
+						"type": "string",
+						"title": "Subtítulo",
+					},
+				},
+			},
+			"app": {
+				"type": "object",
+				"title": "App Torra",
+				"required": ["qrCode", "ios", "android"],
+				"properties": {
+					"qrCode": {
+						"type": "string",
+						"title": "QR Code",
+						"widget": {
+							"ui:widget": "media-gallery",
+						},
+					},
+					"ios": {
+						"type": "object",
+						"title": "Badge da loja de apps",
+						"required": ["src", "href", "alt"],
+						"properties": {
+							"src": {
+								"type": "string",
+								"title": "Imagem",
+								"widget": {
+									"ui:widget": "media-gallery",
+								},
+							},
+							"href": {
+								"type": "string",
+								"title": "URL",
+							},
+							"alt": {
+								"type": "string",
+								"title": "Texto alternativo",
+							},
+						},
+					},
+					"android": {
+						"type": "object",
+						"title": "Badge da loja de apps",
+						"required": ["src", "href", "alt"],
+						"properties": {
+							"src": {
+								"type": "string",
+								"title": "Imagem",
+								"widget": {
+									"ui:widget": "media-gallery",
+								},
+							},
+							"href": {
+								"type": "string",
+								"title": "URL",
+							},
+							"alt": {
+								"type": "string",
+								"title": "Texto alternativo",
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}

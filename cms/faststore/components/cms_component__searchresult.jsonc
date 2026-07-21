@@ -1,0 +1,619 @@
+{
+	"name": "SearchResult",
+	"$componentKey": "SearchResult",
+	"$componentTitle": "Search Result - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Search Result - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"searchProps": {
+				"anyOf": [
+					{
+						"type": "object",
+						"title": "Busca avançada",
+						"description": "Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["advanced"],
+								"default": "advanced",
+							},
+							"term": {
+								"type": "string",
+								"title": "Termo de busca (opcional)",
+							},
+							"selectedFacets": {
+								"type": "array",
+								"title": "Filtros base (opcional)",
+								"description": "Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima.",
+								"items": {
+									"type": "object",
+									"title": "Facet",
+									"properties": {
+										"key": {
+											"type": "string",
+											"title": "Chave do facet",
+										},
+										"value": {
+											"type": "string",
+											"title": "Valor do facet",
+										},
+									},
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Produtos por página",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação padrão",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "ID de coleção",
+						"description": "Catálogo fixo por cluster. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["cluster"],
+								"default": "cluster",
+							},
+							"clusterId": {
+								"type": "string",
+								"title": "Cluster ID",
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "IDs de SKUs",
+						"description": "Catálogo fixo por SKU. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["skus"],
+								"default": "skus",
+							},
+							"skus": {
+								"type": "array",
+								"items": {
+									"type": "string",
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "IDs de produtos",
+						"description": "Catálogo fixo por produto. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["products"],
+								"default": "products",
+							},
+							"products": {
+								"type": "array",
+								"title": "Lista de IDs de produtos",
+								"items": {
+									"type": "string",
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+				],
+				"title": "Parâmetros de busca",
+				"description": "Busca avançada (padrão) usa a PLP/VTEX da URL; filtros do CMS complementam o contexto. Demais opções definem catálogo fixo para landing pages.",
+				"default": {
+					"type": "advanced",
+				},
+			},
+			"titlesSEOPLPs": {
+				"type": "array",
+				"title": "Títulos e textos SEO (PLP)",
+				"description": "Bloco de H1 + descrição HTML por página, com matchers (URL, data etc.). Prioriza a entrada cujo label coincide com o pathname.",
+				"items": {
+					"type": "object",
+					"title": "Título SEO (PLP)",
+					"properties": {
+						"label": {
+							"type": "string",
+							"title": "Identificador",
+							"description": "Opcional. Se coincidir com o pathname atual (ex.: /nike), esta entrada é escolhida entre as que passaram nos matchers.",
+						},
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"id": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"id": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+						"title": {
+							"type": "string",
+							"title": "Título (H1)",
+						},
+						"description": {
+							"type": "string",
+							"title": "Descrição",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+						"showMore": {
+							"type": "boolean",
+							"title": "Esconder botão ver mais?",
+							"description": "Campo herdado da Deco; o “Ver mais” no mobile continua automático quando o HTML tem mais de 200 caracteres.",
+						},
+					},
+				},
+			},
+			"notFoundBanners": {
+				"type": "array",
+				"title": "Categorias (busca sem resultado)",
+				"items": {
+					"type": "object",
+					"title": "Categoria (busca vazia)",
+					"properties": {
+						"image": {
+							"type": "object",
+							"title": "Imagem",
+							"required": ["src", "alt"],
+							"properties": {
+								"src": {
+									"type": "string",
+									"title": "Imagem",
+									"widget": {
+										"ui:widget": "media-gallery",
+									},
+								},
+								"alt": {
+									"type": "string",
+									"title": "Texto alternativo",
+									"description": "Texto alternativo da imagem",
+								},
+							},
+						},
+						"link": {
+							"type": "object",
+							"title": "Link",
+							"properties": {
+								"url": {
+									"type": "string",
+									"title": "URL",
+									"description": "URL de redirecionamento do banner",
+								},
+								"openInNewTab": {
+									"type": "boolean",
+									"title": "Abrir em nova aba?",
+									"description": "Se marcado, o banner redireciona para a URL em uma nova aba",
+									"widget": {
+										"ui:widget": "checkboxes",
+									},
+								},
+							},
+						},
+						"label": {
+							"type": "string",
+							"title": "Rótulo",
+							"description": "Texto da categoria abaixo da imagem",
+						},
+					},
+				},
+			},
+			"filterSetup": {
+				"type": "array",
+				"title": "Filtros (ordem e visibilidade)",
+				"description": "Lista ordenada de facets da PLP: posição na sidebar e regras para ocultar ou abrir expandido por URL (paridade filterSetup Deco).",
+				"items": {
+					"type": "object",
+					"title": "Filtro",
+					"properties": {
+						"label": {
+							"type": "string",
+							"title": "Label do facet",
+							"description": "Deve coincidir com o label retornado pela busca VTEX (ex.: Categoria, Subcategoria, Preço). Define também a ordem na vitrine.",
+						},
+						"configs": {
+							"type": "array",
+							"title": "Regras de visibilidade",
+							"items": {
+								"type": "object",
+								"title": "Regra por URL",
+								"description": "Sem matcherConfig = regra padrão (equivalente a /* na Deco). Com matcherConfig = override para URLs que casarem.",
+								"properties": {
+									"matcherConfig": {
+										"type": "object",
+										"title": "Configuração de exibição (matcher)",
+										"description": "Defina as condições de visibilidade do elemento",
+										"properties": {
+											"matchers": {
+												"type": "array",
+												"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+												"items": {
+													"anyOf": [
+														{
+															"type": "object",
+															"title": "Período",
+															"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["date"],
+																	"default": "date",
+																},
+																"start": {
+																	"title": "Data de início (opcional)",
+																	"type": "string",
+																	"widget": {
+																		"ui:widget": "date-time",
+																	},
+																},
+																"end": {
+																	"title": "Data de fim (opcional)",
+																	"type": "string",
+																	"widget": {
+																		"ui:widget": "date-time",
+																	},
+																},
+															},
+														},
+														{
+															"type": "object",
+															"title": "Padrão de URL (regex)",
+															"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["url"],
+																	"default": "url",
+																},
+																"urlRegex": {
+																	"title": "Regex da URL",
+																	"type": "string",
+																},
+															},
+														},
+														{
+															"type": "object",
+															"title": "Produto (grupo)",
+															"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["product"],
+																	"default": "product",
+																},
+																"id": {
+																	"title": "ID do produto",
+																	"type": "string",
+																},
+															},
+														},
+														{
+															"type": "object",
+															"title": "Cluster",
+															"description": "Defina o cluster onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["cluster"],
+																	"default": "cluster",
+																},
+																"id": {
+																	"title": "ID do cluster",
+																	"type": "string",
+																},
+															},
+														},
+														{
+															"type": "object",
+															"title": "Categoria",
+															"description": "Defina a categoria onde o elemento deve ser exibido",
+															"properties": {
+																"matcherType": {
+																	"type": "string",
+																	"enum": ["category"],
+																	"default": "category",
+																},
+																"id": {
+																	"title": "ID da categoria",
+																	"type": "string",
+																},
+															},
+														},
+													],
+												},
+											},
+										},
+									},
+									"startOpen": {
+										"type": "boolean",
+										"title": "Abrir expandido",
+										"description": "Facet aberto por padrão na sidebar/modal (paridade com isOpen na Deco).",
+									},
+									"hide": {
+										"type": "boolean",
+										"title": "Ocultar filtro",
+										"description": "Remove o facet da PLP (paridade com notRender na Deco).",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"floatingControls": {
+				"type": "boolean",
+				"title": "Controles flutuantes (mobile)",
+				"description": "Barra fixa inferior no mobile com filtro, ordenação e layout da vitrine (paridade Deco).",
+				"default": true,
+			},
+			"renderModalBuy": {
+				"type": "boolean",
+				"title": "Modal de compra (mobile)",
+				"description": "Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.",
+				"default": true,
+			},
+			"renderModalSimilars": {
+				"type": "boolean",
+				"title": "Modal de similares",
+				"description": "Exibe o botão \"Ver mais cores\" nos cards e o drawer lateral de produtos similares.",
+				"default": true,
+			},
+		},
+	},
+}

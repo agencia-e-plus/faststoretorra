@@ -1,0 +1,147 @@
+{
+	"name": "ThreeBannerGrid",
+	"$componentKey": "ThreeBannerGrid",
+	"$componentTitle": "Three Banner Grid - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Three Banner Grid - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"OneImage": {
+				"type": "object",
+				"title": "Primeira imagem",
+				"properties": {
+					"src": {
+						"type": "string",
+						"title": "Imagem",
+						"widget": {
+							"ui:widget": "media-gallery",
+						},
+					},
+					"width": {
+						"type": "number",
+						"title": "Largura (px)",
+					},
+					"height": {
+						"type": "number",
+						"title": "Altura (px)",
+					},
+					"href": {
+						"type": "string",
+						"title": "Link",
+					},
+					"external": {
+						"type": "boolean",
+						"title": "Abrir em nova aba",
+					},
+				},
+				"required": ["src", "width", "height"],
+			},
+			"TwoImage": {
+				"type": "object",
+				"title": "Segunda imagem",
+				"properties": {
+					"src": {
+						"type": "string",
+						"title": "Imagem",
+						"widget": {
+							"ui:widget": "media-gallery",
+						},
+					},
+					"width": {
+						"type": "number",
+						"title": "Largura (px)",
+					},
+					"height": {
+						"type": "number",
+						"title": "Altura (px)",
+					},
+					"href": {
+						"type": "string",
+						"title": "Link",
+					},
+					"external": {
+						"type": "boolean",
+						"title": "Abrir em nova aba",
+					},
+				},
+				"required": ["src", "width", "height"],
+			},
+			"ThreeImage": {
+				"type": "object",
+				"title": "Terceira imagem",
+				"properties": {
+					"src": {
+						"type": "string",
+						"title": "Imagem",
+						"widget": {
+							"ui:widget": "media-gallery",
+						},
+					},
+					"width": {
+						"type": "number",
+						"title": "Largura (px)",
+					},
+					"height": {
+						"type": "number",
+						"title": "Altura (px)",
+					},
+					"href": {
+						"type": "string",
+						"title": "Link",
+					},
+					"external": {
+						"type": "boolean",
+						"title": "Abrir em nova aba",
+					},
+				},
+				"required": ["src", "width", "height"],
+			},
+			"mainImageOnLeft": {
+				"type": "boolean",
+				"title": "Imagem principal na esquerda",
+			},
+		},
+		"required": ["OneImage", "TwoImage", "ThreeImage"],
+	},
+}

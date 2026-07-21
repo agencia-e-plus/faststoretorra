@@ -1,0 +1,200 @@
+{
+	"name": "FAQV2",
+	"$componentKey": "FAQV2",
+	"$componentTitle": "FAQ V2 - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "FAQ V2 - Lojas Torra",
+		"type": "object",
+		"description": "Lista de FAQs condicionais por matchers (URL, data etc.). Exibe todos os grupos que casam com a página atual.",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"faqList": {
+				"type": "array",
+				"title": "Lista de FAQs",
+				"description": "Cadastre diferentes FAQs para serem exibidas em diferentes páginas. Use matcherConfig para definir em quais URLs cada FAQ será exibida.",
+				"items": {
+					"type": "object",
+					"title": "FAQ por URL",
+					"required": ["questions"],
+					"properties": {
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"id": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"id": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+						"title": {
+							"type": "string",
+							"title": "Título",
+						},
+						"description": {
+							"type": "string",
+							"title": "Descrição",
+						},
+						"questions": {
+							"type": "array",
+							"title": "Perguntas",
+							"items": {
+								"type": "object",
+								"title": "Pergunta",
+								"required": ["question", "answer"],
+								"properties": {
+									"question": {
+										"type": "string",
+										"title": "Pergunta",
+									},
+									"answer": {
+										"type": "string",
+										"title": "Resposta",
+										"widget": {
+											"ui:widget": "draftjs-rich-text",
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+}

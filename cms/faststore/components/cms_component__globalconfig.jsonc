@@ -1,0 +1,440 @@
+{
+	"name": "GlobalConfig",
+	"$componentKey": "GlobalConfig",
+	"$componentTitle": "Global Config - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Global Config - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"freeShippingTarget": {
+				"type": "number",
+				"title": "Frete grátis",
+				"description": "Valor mínimo para ativar o frete grátis",
+			},
+			"timers": {
+				"type": "array",
+				"title": "Cronômetros",
+				"items": {
+					"type": "object",
+					"title": "Cronômetro",
+					"required": ["end"],
+					"properties": {
+						"start": {
+							"type": "string",
+							"title": "Data inicial",
+							"widget": {
+								"ui:widget": "date-time",
+							},
+						},
+						"end": {
+							"type": "string",
+							"title": "Data final",
+							"widget": {
+								"ui:widget": "date-time",
+							},
+						},
+						"layout": {
+							"type": "object",
+							"title": "Layout do cronômetro",
+							"properties": {
+								"bgColor": {
+									"type": "string",
+									"title": "Cor de fundo",
+								},
+								"textColor": {
+									"type": "string",
+									"title": "Cor do texto",
+								},
+							},
+						},
+						"showInShelf": {
+							"type": "boolean",
+							"title": "Mostrar na prateleira",
+						},
+						"showInPDP": {
+							"type": "boolean",
+							"title": "Mostrar na PDP",
+						},
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"id": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"id": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"seals": {
+				"type": "array",
+				"title": "Selos",
+				"items": {
+					"type": "object",
+					"title": "Selo",
+					"properties": {
+						"label": {
+							"type": "string",
+							"title": "Texto do selo",
+						},
+						"image": {
+							"type": "string",
+							"title": "Imagem (URL)",
+							"widget": {
+								"ui:widget": "media-gallery",
+							},
+						},
+						"size": {
+							"type": "string",
+							"title": "Tamanho (ex.: 32x32)",
+						},
+						"bgColor": {
+							"type": "string",
+							"title": "Cor de fundo",
+						},
+						"bgTransparent": {
+							"type": "boolean",
+							"title": "Fundo transparente",
+						},
+						"color": {
+							"type": "string",
+							"title": "Cor do texto",
+						},
+						"position": {
+							"type": "string",
+							"title": "Posição",
+							"enum": ["top-left", "bottom-left", "bottom-right"],
+							"enumNames": ["Superior esquerdo", "Inferior esquerdo", "Inferior direito"],
+						},
+						"showInShelf": {
+							"type": "boolean",
+							"title": "Mostrar na prateleira",
+						},
+						"showInPDP": {
+							"type": "boolean",
+							"title": "Mostrar na PDP",
+						},
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"id": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"id": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"paymentMethodsConfigs": {
+				"type": "array",
+				"title": "Configurações de métodos de pagamento",
+				"items": {
+					"type": "object",
+					"title": "Configuração de método de pagamento",
+					"required": ["id", "image"],
+					"properties": {
+						"id": {
+							"type": "string",
+							"title": "ID",
+							"description": "ID do método de pagamento",
+							"enum": ["Cartão Torra", "Pix", "Boleto", "Ame", "Pic Pay", "Cartão de Crédito"],
+						},
+						"image": {
+							"type": "object",
+							"title": "Imagem",
+							"required": ["src", "alt"],
+							"properties": {
+								"src": {
+									"type": "string",
+									"title": "Imagem",
+									"widget": {
+										"ui:widget": "media-gallery",
+									},
+								},
+								"alt": {
+									"type": "string",
+									"title": "Texto alternativo",
+									"description": "Texto alternativo da imagem",
+								},
+								"width": {
+									"type": "number",
+									"title": "Largura (opcional)",
+									"description": "Largura da imagem",
+								},
+								"height": {
+									"type": "number",
+									"title": "Altura (opcional)",
+									"description": "Altura da imagem",
+								},
+							},
+						},
+						"label": {
+							"type": "string",
+							"title": "Label",
+							"description": "Nome a ser exibido no método de pagamento",
+						},
+						"active": {
+							"type": "boolean",
+							"title": "Ativo",
+							"default": true,
+						},
+						"installmentText": {
+							"type": "string",
+							"title": "Texto de parcelamento",
+							"description": "{{billingDuration}} -> Quantidade de parcelas, {{billingIncrement}} -> Valor da parcela",
+							"default": "**{{billingDuration}}x** de **{{billingIncrement}}** sem juros",
+						},
+						"max": {
+							"type": "number",
+							"title": "Máximo de parcelas",
+							"default": 10,
+						},
+					},
+				},
+			},
+			"logo": {
+				"type": "object",
+				"title": "Logo",
+				"properties": {
+					"image": {
+						"type": "object",
+						"title": "Imagem",
+						"required": ["src", "alt"],
+						"properties": {
+							"src": {
+								"type": "string",
+								"title": "Imagem",
+								"widget": {
+									"ui:widget": "media-gallery",
+								},
+							},
+							"alt": {
+								"type": "string",
+								"title": "Texto alternativo",
+								"description": "Texto alternativo da imagem",
+							},
+							"width": {
+								"type": "number",
+								"title": "Largura (opcional)",
+								"description": "Largura da imagem",
+							},
+							"height": {
+								"type": "number",
+								"title": "Altura (opcional)",
+								"description": "Altura da imagem",
+							},
+						},
+					},
+					"goToHome": {
+						"type": "boolean",
+						"title": "Ir para home ao clicar",
+						"description": "Se marcado, o logo redireciona para a home ao ser clicado",
+						"widget": {
+							"ui:widget": "checkboxes",
+						},
+					},
+				},
+			},
+			"pixDiscount": {
+				"type": "number",
+				"title": "Desconto no Pix",
+				"description": "Deixe vazio para desativar o desconto no Pix",
+			},
+		},
+	},
+}
