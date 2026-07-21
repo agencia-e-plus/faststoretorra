@@ -118,7 +118,7 @@
 														"enum": ["product"],
 														"default": "product",
 													},
-													"id": {
+													"value": {
 														"title": "ID do produto",
 														"type": "string",
 													},
@@ -134,7 +134,7 @@
 														"enum": ["cluster"],
 														"default": "cluster",
 													},
-													"id": {
+													"value": {
 														"title": "ID do cluster",
 														"type": "string",
 													},
@@ -306,7 +306,7 @@
 																			"enum": ["product"],
 																			"default": "product",
 																		},
-																		"id": {
+																		"value": {
 																			"title": "ID do produto",
 																			"type": "string",
 																		},
@@ -322,7 +322,7 @@
 																			"enum": ["cluster"],
 																			"default": "cluster",
 																		},
-																		"id": {
+																		"value": {
 																			"title": "ID do cluster",
 																			"type": "string",
 																		},

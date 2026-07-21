@@ -116,7 +116,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -132,7 +132,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -272,7 +272,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -288,7 +288,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -324,14 +324,8 @@
 					"items": {
 						"type": "object",
 						"title": "Configuração de método de pagamento",
-						"required": ["id", "image"],
+						"required": ["methodId", "image"],
 						"properties": {
-							"id": {
-								"type": "string",
-								"title": "ID",
-								"description": "ID do método de pagamento",
-								"enum": ["Cartão Torra", "Pix", "Boleto", "Ame", "Pic Pay", "Cartão de Crédito"]
-							},
 							"image": {
 								"type": "object",
 								"title": "Imagem",
@@ -381,6 +375,12 @@
 								"type": "number",
 								"title": "Máximo de parcelas",
 								"default": 10
+							},
+							"methodId": {
+								"type": "string",
+								"title": "ID do método",
+								"description": "Identificador do método de pagamento (não usar a prop id — reservada pelo Content Platform em arrays)",
+								"enum": ["Cartão Torra", "Pix", "Boleto", "Ame", "Pic Pay", "Cartão de Crédito"]
 							}
 						}
 					}
@@ -1110,7 +1110,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -1126,7 +1126,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -1292,7 +1292,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -1308,7 +1308,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -1480,7 +1480,7 @@
 																				"enum": ["product"],
 																				"default": "product"
 																			},
-																			"id": {
+																			"value": {
 																				"title": "ID do produto",
 																				"type": "string"
 																			}
@@ -1496,7 +1496,7 @@
 																				"enum": ["cluster"],
 																				"default": "cluster"
 																			},
-																			"id": {
+																			"value": {
 																				"title": "ID do cluster",
 																				"type": "string"
 																			}
@@ -1818,7 +1818,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -1834,7 +1834,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -1984,7 +1984,7 @@
 																		"enum": ["product"],
 																		"default": "product"
 																	},
-																	"id": {
+																	"value": {
 																		"title": "ID do produto",
 																		"type": "string"
 																	}
@@ -2000,7 +2000,7 @@
 																		"enum": ["cluster"],
 																		"default": "cluster"
 																	},
-																	"id": {
+																	"value": {
 																		"title": "ID do cluster",
 																		"type": "string"
 																	}
@@ -2164,7 +2164,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -2180,7 +2180,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -2340,7 +2340,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -2356,7 +2356,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -3128,7 +3128,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -3144,7 +3144,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -3326,7 +3326,7 @@
 																		"enum": ["product"],
 																		"default": "product"
 																	},
-																	"id": {
+																	"value": {
 																		"title": "ID do produto",
 																		"type": "string"
 																	}
@@ -3342,7 +3342,7 @@
 																		"enum": ["cluster"],
 																		"default": "cluster"
 																	},
-																	"id": {
+																	"value": {
 																		"title": "ID do cluster",
 																		"type": "string"
 																	}
@@ -4223,7 +4223,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -4239,7 +4239,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -5394,7 +5394,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -5410,7 +5410,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}
@@ -6514,7 +6514,7 @@
 															"enum": ["product"],
 															"default": "product"
 														},
-														"id": {
+														"value": {
 															"title": "ID do produto",
 															"type": "string"
 														}
@@ -6530,7 +6530,7 @@
 															"enum": ["cluster"],
 															"default": "cluster"
 														},
-														"id": {
+														"value": {
 															"title": "ID do cluster",
 															"type": "string"
 														}

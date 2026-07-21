@@ -21,7 +21,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5349',
+						value: '5349',
 					},
 				],
 			},
@@ -43,7 +43,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '165',
+						value: '165',
 					},
 				],
 			},
@@ -64,7 +64,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5413',
+						value: '5413',
 					},
 				],
 			},
@@ -80,7 +80,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3284',
+						value: '3284',
 					},
 				],
 			},
@@ -96,7 +96,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5267',
+						value: '5267',
 					},
 				],
 			},
@@ -113,7 +113,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3418',
+						value: '3418',
 					},
 				],
 			},
@@ -129,7 +129,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3418',
+						value: '3418',
 					},
 				],
 			},
@@ -145,7 +145,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3413',
+						value: '3413',
 					},
 				],
 			},
@@ -161,7 +161,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3413',
+						value: '3413',
 					},
 				],
 			},
@@ -177,7 +177,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3412',
+						value: '3412',
 					},
 				],
 			},
@@ -193,7 +193,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3417',
+						value: '3417',
 					},
 				],
 			},
@@ -209,7 +209,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3417',
+						value: '3417',
 					},
 				],
 			},
@@ -225,7 +225,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3985',
+						value: '3985',
 					},
 				],
 			},
@@ -241,7 +241,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3985',
+						value: '3985',
 					},
 				],
 			},
@@ -257,7 +257,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3419',
+						value: '3419',
 					},
 				],
 			},
@@ -273,7 +273,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3419',
+						value: '3419',
 					},
 				],
 			},
@@ -289,7 +289,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3466',
+						value: '3466',
 					},
 				],
 			},
@@ -305,7 +305,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3466',
+						value: '3466',
 					},
 				],
 			},
@@ -321,7 +321,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3469',
+						value: '3469',
 					},
 				],
 			},
@@ -337,7 +337,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3469',
+						value: '3469',
 					},
 				],
 			},
@@ -353,7 +353,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '4470',
+						value: '4470',
 					},
 				],
 			},
@@ -369,7 +369,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '4470',
+						value: '4470',
 					},
 				],
 			},
@@ -385,7 +385,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3415',
+						value: '3415',
 					},
 				],
 			},
@@ -401,7 +401,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3415',
+						value: '3415',
 					},
 				],
 			},
@@ -417,7 +417,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '165',
+						value: '165',
 					},
 				],
 			},
@@ -433,7 +433,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5034',
+						value: '5034',
 					},
 				],
 			},
@@ -449,7 +449,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3346',
+						value: '3346',
 					},
 				],
 			},
@@ -465,7 +465,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5273',
+						value: '5273',
 					},
 				],
 			},
@@ -481,7 +481,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5026',
+						value: '5026',
 					},
 				],
 			},
@@ -498,7 +498,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5159',
+						value: '5159',
 					},
 				],
 			},
@@ -519,7 +519,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '3224',
+						value: '3224',
 					},
 				],
 			},
@@ -540,7 +540,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '1666',
+						value: '1666',
 					},
 				],
 			},
@@ -555,7 +555,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3722',
+						value: '3722',
 					},
 				],
 			},
@@ -571,7 +571,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '3727',
+						value: '3727',
 					},
 				],
 			},
@@ -588,7 +588,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5015',
+						value: '5015',
 					},
 				],
 			},
@@ -605,7 +605,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5546',
+						value: '5546',
 					},
 				],
 			},
@@ -622,7 +622,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5234',
+						value: '5234',
 					},
 				],
 			},
@@ -644,7 +644,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5687',
+						value: '5687',
 					},
 				],
 			},
@@ -661,7 +661,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5061',
+						value: '5061',
 					},
 				],
 			},
@@ -701,7 +701,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5635',
+						value: '5635',
 					},
 				],
 			},
@@ -723,7 +723,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5651',
+						value: '5651',
 					},
 				],
 			},
@@ -745,7 +745,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5584',
+						value: '5584',
 					},
 				],
 			},
@@ -767,7 +767,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5579',
+						value: '5579',
 					},
 				],
 			},
@@ -789,7 +789,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5580',
+						value: '5580',
 					},
 				],
 			},
@@ -806,7 +806,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5432',
+						value: '5432',
 					},
 				],
 			},
@@ -823,7 +823,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5631',
+						value: '5631',
 					},
 				],
 			},
@@ -840,7 +840,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5632',
+						value: '5632',
 					},
 				],
 			},
@@ -862,7 +862,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5728',
+						value: '5728',
 					},
 				],
 			},
@@ -879,7 +879,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5683',
+						value: '5683',
 					},
 				],
 			},
@@ -901,7 +901,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5688',
+						value: '5688',
 					},
 				],
 			},
@@ -918,7 +918,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5714',
+						value: '5714',
 					},
 				],
 			},
@@ -935,7 +935,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 				matchers: [
 					{
 						matcherType: 'cluster',
-						id: '5715',
+						value: '5715',
 					},
 				],
 			},
@@ -957,7 +957,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5736',
+						value: '5736',
 					},
 				],
 			},
@@ -979,11 +979,11 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5735',
+						value: '5735',
 					},
 					{
 						matcherType: 'cluster',
-						id: '5737',
+						value: '5737',
 					},
 				],
 			},
@@ -1005,7 +1005,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5738',
+						value: '5738',
 					},
 				],
 			},
@@ -1027,7 +1027,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5739',
+						value: '5739',
 					},
 				],
 			},
@@ -1049,7 +1049,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5772',
+						value: '5772',
 					},
 				],
 			},
@@ -1071,7 +1071,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '5781',
+						value: '5781',
 					},
 				],
 			},
@@ -1093,7 +1093,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 					},
 					{
 						matcherType: 'cluster',
-						id: '165',
+						value: '165',
 					},
 				],
 			},
@@ -1101,7 +1101,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 	],
 	paymentMethodsConfigs: [
 		{
-			id: 'Pix',
+			methodId: 'Pix',
 			label: 'PIX',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/bbeb2ea4-cb1b-48c4-be40-16a5975cf487/1742417580860-805e6e89-05d2-4a6d-ad29-e7a4a16a1fe8',
@@ -1112,7 +1112,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 			installmentText: '(3% OFF) **R$ {{billingIncrement}}**',
 		},
 		{
-			id: 'Boleto',
+			methodId: 'Boleto',
 			label: 'Boleto',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/889fda7e-65d1-4b5b-9a9c-b314d1239f2b/1742417582354-4cc5756f-2ef4-44fa-91d7-9963a367a7fd',
@@ -1123,7 +1123,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 			installmentText: '**R$ {{billingIncrement}}**',
 		},
 		{
-			id: 'Ame',
+			methodId: 'Ame',
 			label: 'Ame',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/3f6a308b-e733-446b-903f-3b86f31dcbeb/1742417583734-a0495c69-0b22-4706-933b-5c7b635bc2fa',
@@ -1134,7 +1134,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 			installmentText: '**5% Cashback**',
 		},
 		{
-			id: 'Pic Pay',
+			methodId: 'Pic Pay',
 			label: 'Pic Pay',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/e1693c77-471b-4e31-b878-8fb0184efeec/1742417584815-46c8b4b2-d8b9-48d4-8485-bc3d201b066b',
@@ -1145,7 +1145,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 			installmentText: '**R$ {{billingIncrement}}**',
 		},
 		{
-			id: 'Cartão Torra',
+			methodId: 'Cartão Torra',
 			label: 'Cartão Torra',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/cdd4a528-7a20-4b2b-b5e4-f7603f32e568/1742417585779-b2d89748-f647-4e36-8380-3a913ad93172',
@@ -1156,7 +1156,7 @@ export const GLOBAL_CONFIG_MOCK: GlobalConfigProps = {
 			installmentText: '**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros',
 		},
 		{
-			id: 'Cartão de Crédito',
+			methodId: 'Cartão de Crédito',
 			label: 'Cartão de Crédito',
 			image: {
 				src: 'https://assets.decocache.com/lojastorra-2/21910379-d234-4f4c-9c32-28da5fb94322/1742417586739-20d1c9f2-1508-423a-964c-5408a62faf5c',

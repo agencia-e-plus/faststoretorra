@@ -46,7 +46,9 @@ const convertMatchersToConditions = (matchers?: Matcher[]) => {
 			if (!conditionsMap[matcher.matcherType]) {
 				conditionsMap[matcher.matcherType] = [];
 			}
-			conditionsMap[matcher.matcherType].push(matcher.id);
+			conditionsMap[matcher.matcherType].push(
+				('value' in matcher && matcher.value) || ('id' in matcher && matcher.id) || '',
+			);
 		}
 	});
 
@@ -132,10 +134,9 @@ export const filterSeals = (seals: ProductCardSeal[], searchTerm: string): Produ
 		const colorMatch = seal.color?.toLowerCase().includes(searchTerm);
 		const backgroundMatch = seal.bgColor?.toLowerCase().includes(searchTerm);
 		const conditionsMatch = matchers.some((matcher) => {
-			if ('id' in matcher && matcher.id) {
-				return matcher.id.toString().toLowerCase().includes(searchTerm);
-			}
-			return false;
+			const ref =
+				('value' in matcher && matcher.value) || ('id' in matcher && (matcher as { id?: string }).id) || '';
+			return ref.toString().toLowerCase().includes(searchTerm);
 		});
 		const schedulingMatch =
 			formatDate(dateMatcher && 'start' in dateMatcher ? dateMatcher.start : undefined)?.includes(searchTerm) ||

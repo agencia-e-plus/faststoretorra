@@ -129,7 +129,17 @@ function readEnvToken() {
 }
 
 async function authenticate() {
+	// Prefer an interactive VTEX CLI user session when present — app keys often have
+	// read-only CP access (GET entries 200, POST commits 403). Session tokens inherit
+	// the logged-in user's write roles.
+	const sessionToken = readCliSessionToken();
+	if (sessionToken) {
+		console.log('  Using VTEX CLI session token (user login)');
+		return sessionToken;
+	}
+
 	const { appKey, appToken } = readEnvToken();
+	console.log('  Using appKey/appToken authentication');
 	const resp = await fetch(`https://vtexid.vtex.com.br/api/vtexid/apptoken/login?an=${account}`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -138,6 +148,23 @@ async function authenticate() {
 	const data = await resp.json();
 	if (data.authStatus !== 'Success' || !data.token) throw new Error(`Auth failed: ${data.authStatus || 'unknown'}`);
 	return data.token;
+}
+
+function readCliSessionToken() {
+	try {
+		const home = process.env.HOME || '';
+		const tokensPath = path.join(home, '.vtex', 'session', 'tokens.json');
+		if (fs.existsSync(tokensPath)) {
+			const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
+			if (tokens[account]) return tokens[account];
+		}
+		const cfgPath = path.join(home, '.config', 'configstore', 'vtex.json');
+		if (fs.existsSync(cfgPath)) {
+			const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8'));
+			if (cfg.account === account && cfg.token) return cfg.token;
+		}
+	} catch {}
+	return null;
 }
 
 const authHeaders = (token) => ({
@@ -566,9 +593,24 @@ async function main() {
 	console.log(`🏬 Account: ${account} | Store: ${store} | Branch: ${BRANCH}`);
 	console.log(`📁 Content dir: ${CONTENT_DIR}${DRY ? '  (dry-run)' : ''}\n`);
 
-	const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith('.json'));
+	// Walk one level of subdirs too (e.g. cms/content/landingPage/*.json from --pull exports).
+	const walkJson = (dir) => {
+		const out = [];
+		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+			const full = path.join(dir, entry.name);
+			if (entry.isDirectory()) {
+				for (const f of fs.readdirSync(full).filter((n) => n.endsWith('.json'))) {
+					out.push(path.join(full, f));
+				}
+			} else if (entry.name.endsWith('.json')) {
+				out.push(full);
+			}
+		}
+		return out;
+	};
+	const files = walkJson(CONTENT_DIR);
 	const docs = files
-		.map((f) => JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf-8')))
+		.map((f) => JSON.parse(fs.readFileSync(f, 'utf-8')))
 		.filter((d) => d.contentType && (ONLY.length === 0 || ONLY.includes(d.contentType)));
 
 	if (docs.length === 0) {
