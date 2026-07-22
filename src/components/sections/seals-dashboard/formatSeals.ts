@@ -46,9 +46,8 @@ const convertMatchersToConditions = (matchers?: Matcher[]) => {
 			if (!conditionsMap[matcher.matcherType]) {
 				conditionsMap[matcher.matcherType] = [];
 			}
-			conditionsMap[matcher.matcherType].push(
-				('value' in matcher && matcher.value) || ('id' in matcher && matcher.id) || '',
-			);
+			const value = (matcher as { value?: string; id?: string }).value ?? (matcher as { id?: string }).id ?? '';
+			conditionsMap[matcher.matcherType].push(String(value));
 		}
 	});
 
