@@ -1,4 +1,10 @@
 module.exports = {
+	// Content Platform (FastStore v4). Schema/content push comes after build passes.
+	contentSource: {
+		type: 'cp',
+		project: 'torrafaststore',
+	},
+
 	seo: {
 		title: 'Lojas Torra',
 		description: 'Lojas Torra',
@@ -94,7 +100,7 @@ module.exports = {
 	},
 
 	experimental: {
-		nodeVersion: 18,
+		nodeVersion: 24,
 		cypressVersion: 12,
 	},
 

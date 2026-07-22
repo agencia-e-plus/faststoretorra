@@ -1,0 +1,214 @@
+{
+	"name": "PageBlackFriday",
+	"$componentKey": "PageBlackFriday",
+	"$componentTitle": "Page Black Friday - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Page Black Friday - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"categoriesTitle": {
+				"type": "string",
+				"title": "Título das categorias",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"categoriesDescription": {
+				"type": "string",
+				"title": "Descrição das categorias",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"categorySlides": {
+				"type": "array",
+				"title": "Slides de categorias",
+				"items": {
+					"type": "object",
+					"title": "Categoria",
+					"required": ["href", "imageSrc", "imageAlt", "title", "description"],
+					"properties": {
+						"href": {
+							"type": "string",
+							"title": "Link",
+						},
+						"imageSrc": {
+							"type": "string",
+							"title": "Imagem",
+							"widget": {
+								"ui:widget": "media-gallery",
+							},
+						},
+						"imageAlt": {
+							"type": "string",
+							"title": "Texto alternativo",
+						},
+						"title": {
+							"type": "string",
+							"title": "Título",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+						"description": {
+							"type": "string",
+							"title": "Descrição",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+					},
+				},
+			},
+			"sliderInterval": {
+				"type": "number",
+				"title": "Intervalo do carrossel (ms)",
+			},
+			"appTitle": {
+				"type": "string",
+				"title": "Título da seção do app",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"appImage": {
+				"type": "object",
+				"title": "Imagem do app",
+				"required": ["src", "width", "height", "alt"],
+				"properties": {
+					"src": {
+						"type": "string",
+						"title": "Imagem",
+						"widget": {
+							"ui:widget": "media-gallery",
+						},
+					},
+					"width": {
+						"type": "number",
+						"title": "Largura (px)",
+					},
+					"height": {
+						"type": "number",
+						"title": "Altura (px)",
+					},
+					"alt": {
+						"type": "string",
+						"title": "Texto alternativo",
+					},
+				},
+			},
+			"appStoreUrl": {
+				"type": "string",
+				"title": "URL das lojas de apps",
+			},
+			"faqTitle": {
+				"type": "string",
+				"title": "Título do FAQ",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"faqItems": {
+				"type": "array",
+				"title": "Perguntas frequentes",
+				"items": {
+					"type": "object",
+					"title": "Pergunta",
+					"required": ["question", "answer"],
+					"properties": {
+						"question": {
+							"type": "string",
+							"title": "Pergunta",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+						"answer": {
+							"type": "string",
+							"title": "Resposta",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+					},
+				},
+			},
+			"contactTitle": {
+				"type": "string",
+				"title": "Título do contato",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"contactContent": {
+				"type": "string",
+				"title": "Conteúdo do contato",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"contactBackgroundImage": {
+				"type": "string",
+				"title": "Imagem de fundo do rodapé",
+				"widget": {
+					"ui:widget": "media-gallery",
+				},
+			},
+			"companyInfo": {
+				"type": "string",
+				"title": "Informações da empresa",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+			"socialLinks": {
+				"type": "string",
+				"title": "Links de redes sociais",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+		},
+	},
+}

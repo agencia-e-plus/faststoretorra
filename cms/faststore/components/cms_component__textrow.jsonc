@@ -1,0 +1,84 @@
+{
+	"name": "TextRow",
+	"$componentKey": "TextRow",
+	"$componentTitle": "Text Row - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Text Row - Lojas Torra",
+		"type": "object",
+		"default": {
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px",
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px",
+				},
+			},
+			"texts": [
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+			],
+		},
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"texts": {
+				"type": "array",
+				"title": "Textos",
+				"items": {
+					"type": "string",
+					"title": "Texto",
+				},
+			},
+		},
+		"required": ["texts"],
+	},
+}

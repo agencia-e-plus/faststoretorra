@@ -1,0 +1,241 @@
+{
+	"name": "CategoryList",
+	"$componentKey": "CategoryList",
+	"$componentTitle": "Category List - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Category List - Lojas Torra",
+		"type": "object",
+		"description": "Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro na URL (filter.).",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"groups": {
+				"type": "array",
+				"title": "Grupos",
+				"items": {
+					"type": "object",
+					"title": "Grupo de categorias",
+					"required": ["title", "categories"],
+					"properties": {
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"value": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"value": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+						"title": {
+							"type": "string",
+							"title": "Texto da seção",
+						},
+						"categories": {
+							"type": "array",
+							"title": "Categorias",
+							"items": {
+								"type": "object",
+								"title": "Categoria",
+								"required": ["src", "href"],
+								"properties": {
+									"src": {
+										"type": "string",
+										"title": "Imagem",
+										"widget": {
+											"ui:widget": "media-gallery",
+										},
+									},
+									"alt": {
+										"type": "string",
+										"title": "Texto alternativo",
+									},
+									"href": {
+										"type": "string",
+										"title": "Link",
+									},
+									"label": {
+										"type": "string",
+										"title": "Texto",
+										"description": "Texto que aparece abaixo da imagem",
+									},
+									"openInNewTab": {
+										"type": "boolean",
+										"title": "Abrir em nova aba",
+										"default": false,
+									},
+									"gaEvent": {
+										"type": "object",
+										"title": "Evento Analytics (opcional)",
+										"properties": {
+											"promotionID": {
+												"type": "string",
+												"title": "promotion-id",
+											},
+											"promotionName": {
+												"type": "string",
+												"title": "promotion-name",
+											},
+											"locationID": {
+												"type": "string",
+												"title": "location-id",
+											},
+											"creativeName": {
+												"type": "string",
+												"title": "creative-name",
+											},
+											"creativeSlot": {
+												"type": "string",
+												"title": "creative-slot",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			"interval": {
+				"type": "number",
+				"title": "Intervalo do autoplay (segundos)",
+				"description": "0 desliga o avanço automático.",
+				"default": 0,
+			},
+		},
+	},
+}

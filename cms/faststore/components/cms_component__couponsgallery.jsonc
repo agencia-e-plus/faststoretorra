@@ -1,0 +1,129 @@
+{
+	"name": "CouponsGallery",
+	"$componentKey": "CouponsGallery",
+	"$componentTitle": "Coupons Gallery - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Coupons Gallery - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"title": {
+				"type": "string",
+				"title": "Título",
+			},
+			"coupons": {
+				"type": "array",
+				"title": "Lista de cupons",
+				"items": {
+					"type": "object",
+					"title": "Cupom",
+					"properties": {
+						"images": {
+							"type": "object",
+							"title": "Imagens",
+							"properties": {
+								"mobile": {
+									"type": "string",
+									"title": "Imagem mobile",
+									"widget": {
+										"ui:widget": "media-gallery",
+									},
+								},
+								"desktop": {
+									"type": "string",
+									"title": "Imagem desktop",
+									"widget": {
+										"ui:widget": "media-gallery",
+									},
+								},
+							},
+							"required": ["mobile", "desktop"],
+						},
+						"title": {
+							"type": "string",
+							"title": "Título",
+							"widget": {
+								"ui:widget": "draftjs-rich-text",
+							},
+						},
+						"description": {
+							"type": "string",
+							"title": "Descrição",
+						},
+						"selectLink": {
+							"type": "string",
+							"title": "Ação do botão",
+							"enum": ["Opção de Link", "Opção de Copiar"],
+							"default": "Opção de Copiar",
+						},
+						"link": {
+							"type": "string",
+							"title": "Link do botão",
+						},
+						"coupon": {
+							"type": "string",
+							"title": "Código do cupom",
+						},
+						"restrictions": {
+							"type": "array",
+							"title": "Restrições",
+							"items": {
+								"type": "string",
+								"title": "Restrição",
+							},
+						},
+					},
+					"required": ["images", "title", "description", "coupon", "restrictions"],
+				},
+			},
+			"content": {
+				"type": "string",
+				"title": "Informações adicionais",
+				"widget": {
+					"ui:widget": "draftjs-rich-text",
+				},
+			},
+		},
+		"required": ["coupons"],
+	},
+}

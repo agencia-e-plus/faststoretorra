@@ -2,11 +2,13 @@ import { Matcher } from '.';
 
 export interface ProductMatcherProps {
 	matcherType: 'product';
-	id: string;
+	/** Product group id. Named `value` (not `id`) — CP reserves `id` on array items as a numeric structural field. */
+	value: string;
 }
 
-export const productMatcher: Matcher<ProductMatcherProps> = ({ id }, context) => {
-	return String(id) === String(context.product?.isVariantOf.productGroupID ?? '');
+export const productMatcher: Matcher<ProductMatcherProps> = (matcher, context) => {
+	const value = (matcher as ProductMatcherProps & { id?: string }).value ?? (matcher as { id?: string }).id;
+	return String(value) === String(context.product?.isVariantOf.productGroupID ?? '');
 };
 
 export const ProductSchema: SchemaObject<ProductMatcherProps> = {
@@ -19,7 +21,7 @@ export const ProductSchema: SchemaObject<ProductMatcherProps> = {
 			enum: ['product'],
 			default: 'product',
 		},
-		id: {
+		value: {
 			title: 'ID do produto',
 			type: 'string',
 		},

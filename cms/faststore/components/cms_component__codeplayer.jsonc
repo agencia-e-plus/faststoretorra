@@ -1,0 +1,165 @@
+{
+	"name": "CodePlayer",
+	"$componentKey": "CodePlayer",
+	"$componentTitle": "Code Player - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Code Player - Lojas Torra",
+		"type": "object",
+		"description": "Injeta CSS e JavaScript condicionais por matchers (URL, data, produto, etc.). Snippets inativos ou sem match não são aplicados.",
+		"properties": {
+			"items": {
+				"type": "array",
+				"title": "Snippets",
+				"items": {
+					"type": "object",
+					"title": "Snippet de código",
+					"properties": {
+						"name": {
+							"type": "string",
+							"title": "Nome (identificação)",
+							"description": "Rótulo interno no CMS.",
+						},
+						"htmlId": {
+							"type": "string",
+							"title": "ID HTML",
+							"description": "Atributo id do elemento injetado (<style> ou <script>). Se vazio, deriva do nome.",
+						},
+						"matcherConfig": {
+							"type": "object",
+							"title": "Configuração de exibição (matcher)",
+							"description": "Defina as condições de visibilidade do elemento",
+							"properties": {
+								"matchers": {
+									"type": "array",
+									"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+									"items": {
+										"anyOf": [
+											{
+												"type": "object",
+												"title": "Período",
+												"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["date"],
+														"default": "date",
+													},
+													"start": {
+														"title": "Data de início (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+													"end": {
+														"title": "Data de fim (opcional)",
+														"type": "string",
+														"widget": {
+															"ui:widget": "date-time",
+														},
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Padrão de URL (regex)",
+												"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["url"],
+														"default": "url",
+													},
+													"urlRegex": {
+														"title": "Regex da URL",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Produto (grupo)",
+												"description": "Exibe quando o produto for o grupo (productGroupID) informado.",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["product"],
+														"default": "product",
+													},
+													"value": {
+														"title": "ID do produto",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Cluster",
+												"description": "Defina o cluster onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["cluster"],
+														"default": "cluster",
+													},
+													"value": {
+														"title": "ID do cluster",
+														"type": "string",
+													},
+												},
+											},
+											{
+												"type": "object",
+												"title": "Categoria",
+												"description": "Defina a categoria onde o elemento deve ser exibido",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"enum": ["category"],
+														"default": "category",
+													},
+													"id": {
+														"title": "ID da categoria",
+														"type": "string",
+													},
+												},
+											},
+										],
+									},
+								},
+							},
+						},
+						"type": {
+							"type": "string",
+							"title": "Tipo",
+							"enum": ["css", "js"],
+							"default": "js",
+						},
+						"src": {
+							"type": "string",
+							"title": "URL (src)",
+							"description": "Link do arquivo .css ou .js (caminho relativo, absoluto ou protocol-relative). Quando preenchido, substitui o conteúdo inline.",
+						},
+						"content": {
+							"type": "string",
+							"title": "Conteúdo",
+							"description": "CSS ou JavaScript inline. Usado apenas se URL estiver vazia. TypeScript e SASS/SCSS devem ser colados já compilados.",
+						},
+						"active": {
+							"type": "boolean",
+							"title": "Ativo",
+							"default": true,
+						},
+						"delay": {
+							"type": "number",
+							"title": "Atraso de execução (ms)",
+							"description": "Apenas para JavaScript. Tempo até o script ser injetado após o match.",
+							"default": 0,
+						},
+					},
+				},
+			},
+		},
+	},
+}

@@ -1,0 +1,290 @@
+{
+	"name": "ProductShelf",
+	"$componentKey": "ProductShelf",
+	"$componentTitle": "Product Shelf - Lojas Torra",
+	"requiredScopes": [],
+	"schema": {
+		"title": "Product Shelf - Lojas Torra",
+		"type": "object",
+		"properties": {
+			"sectionProps": {
+				"type": "object",
+				"title": "Propriedades da seção",
+				"properties": {
+					"mobile": {
+						"type": "object",
+						"title": "Margens mobile",
+						"description": "Margens da seção para dispositivos móveis",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+					"desktop": {
+						"type": "object",
+						"title": "Margens desktop",
+						"description": "Margens da seção para dispositivos desktop",
+						"properties": {
+							"marginTop": {
+								"type": "string",
+								"title": "Margem superior",
+								"default": "0px",
+							},
+							"marginBottom": {
+								"type": "string",
+								"title": "Margem inferior",
+								"default": "0px",
+							},
+						},
+					},
+				},
+			},
+			"title": {
+				"type": "string",
+				"title": "Título da prateleira",
+			},
+			"seeMore": {
+				"type": "object",
+				"title": "Link \"Ver tudo\"",
+				"properties": {
+					"description": {
+						"type": "string",
+						"title": "Texto",
+					},
+					"href": {
+						"type": "string",
+						"title": "URL",
+					},
+				},
+			},
+			"itemListId": {
+				"type": "string",
+				"title": "ID da lista (analytics)",
+			},
+			"itemListName": {
+				"type": "string",
+				"title": "Nome da lista (analytics)",
+			},
+			"searchProps": {
+				"anyOf": [
+					{
+						"type": "object",
+						"title": "Busca avançada",
+						"description": "Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["advanced"],
+								"default": "advanced",
+							},
+							"term": {
+								"type": "string",
+								"title": "Termo de busca (opcional)",
+							},
+							"selectedFacets": {
+								"type": "array",
+								"title": "Filtros base (opcional)",
+								"description": "Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima.",
+								"items": {
+									"type": "object",
+									"title": "Facet",
+									"properties": {
+										"key": {
+											"type": "string",
+											"title": "Chave do facet",
+										},
+										"value": {
+											"type": "string",
+											"title": "Valor do facet",
+										},
+									},
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Produtos por página",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação padrão",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "ID de coleção",
+						"description": "Catálogo fixo por cluster. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["cluster"],
+								"default": "cluster",
+							},
+							"clusterId": {
+								"type": "string",
+								"title": "Cluster ID",
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "IDs de SKUs",
+						"description": "Catálogo fixo por SKU. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["skus"],
+								"default": "skus",
+							},
+							"skus": {
+								"type": "array",
+								"items": {
+									"type": "string",
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+					{
+						"type": "object",
+						"title": "IDs de produtos",
+						"description": "Catálogo fixo por produto. Sort e paginação do CMS têm prioridade sobre a VTEX.",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": ["products"],
+								"default": "products",
+							},
+							"products": {
+								"type": "array",
+								"title": "Lista de IDs de produtos",
+								"items": {
+									"type": "string",
+								},
+							},
+							"first": {
+								"type": "number",
+								"title": "Quantidade de produtos",
+								"default": 24,
+							},
+							"sort": {
+								"type": "string",
+								"title": "Ordenação dos produtos",
+								"enum": [
+									"discount_desc",
+									"name_asc",
+									"name_desc",
+									"orders_desc",
+									"price_asc",
+									"price_desc",
+									"release_desc",
+									"score_desc",
+								],
+								"enumNames": [
+									"Desconto (maior para menor)",
+									"Nome (A-Z)",
+									"Nome (Z-A)",
+									"Pedidos (maior para menor)",
+									"Preço (menor para maior)",
+									"Preço (maior para menor)",
+									"Data de lançamento (maior para menor)",
+									"Score (maior para menor)",
+								],
+								"default": "release_desc",
+							},
+						},
+					},
+				],
+			},
+		},
+	},
+}

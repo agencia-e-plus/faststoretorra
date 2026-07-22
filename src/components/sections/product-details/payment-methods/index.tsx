@@ -7,7 +7,8 @@ import { RichText } from '../../../ui/RichText';
 import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
 
 export interface PaymentMethodConfig {
-	id: 'Cartão Torra' | 'Pix' | 'Boleto' | 'Ame' | 'Pic Pay' | 'Cartão de Crédito';
+	/** Payment-method key. Named `methodId` (not `id`) because CP array items reserve `id` as a numeric structural field. */
+	methodId: 'Cartão Torra' | 'Pix' | 'Boleto' | 'Ame' | 'Pic Pay' | 'Cartão de Crédito';
 	image: ImageProps;
 	label?: string;
 	active?: boolean;
@@ -23,7 +24,7 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 	const [isOpen, setIsOpen] = useState(false);
 
 	const {
-		id,
+		methodId,
 		label,
 		image,
 		active = true,
@@ -31,16 +32,16 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 		installmentText = '**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros',
 	} = config;
 
-	const isPix = id.toLowerCase() === 'pix';
+	const isPix = methodId.toLowerCase() === 'pix';
 
 	const { installments = [], bestInstallment } = getProductPricing(product);
 	const matchedInstallments = installments.filter(({ priceComponentType }) => {
-		if (id === 'Cartão de Crédito') {
+		if (methodId === 'Cartão de Crédito') {
 			// filtra as parcelas da melhor opção de cartão de crédito
 			return bestInstallment.priceComponentType.toLowerCase() === priceComponentType.toLowerCase();
 		}
 
-		return priceComponentType.toLowerCase() === id.toLowerCase();
+		return priceComponentType.toLowerCase() === methodId.toLowerCase();
 	});
 
 	const disabled = !active || matchedInstallments.length === 0;
@@ -52,7 +53,7 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 				<Image
 					unoptimized // TODO: Remove
 					src={image.src}
-					alt={label ?? id}
+					alt={label ?? methodId}
 					width={image.width}
 					height={image.height}
 				/>
@@ -154,12 +155,13 @@ export const PaymentMethods = ({ product }: PaymentMethodsProps) => {
 export const PaymentMethodConfigSchema: SchemaObject<PaymentMethodConfig> = {
 	type: 'object',
 	title: 'Configuração de método de pagamento',
-	required: ['id', 'image'],
+	required: ['methodId', 'image'],
 	properties: {
-		id: {
+		methodId: {
 			type: 'string',
-			title: 'ID',
-			description: 'ID do método de pagamento',
+			title: 'ID do método',
+			description:
+				'Identificador do método de pagamento (não usar a prop `id` — reservada pelo Content Platform em arrays)',
 			enum: ['Cartão Torra', 'Pix', 'Boleto', 'Ame', 'Pic Pay', 'Cartão de Crédito'],
 		},
 		image: ImageSchema,

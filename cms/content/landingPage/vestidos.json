@@ -1,0 +1,129 @@
+{
+	"contentType": "landingPage",
+	"name": "Vestidos",
+	"sections": [
+		{
+			"name": "StaticBreadcrumb",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "16px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "32px"
+					}
+				},
+				"items": [
+					{
+						"label": "Feminino",
+						"url": "/feminino"
+					},
+					{
+						"label": " Vestidos",
+						"url": "/vestidos"
+					}
+				],
+				"hideHome": false
+			}
+		},
+		{
+			"name": "SearchResult",
+			"data": {
+				"sectionProps": {
+					"mobile": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					},
+					"desktop": {
+						"marginTop": "0px",
+						"marginBottom": "0px"
+					}
+				},
+				"searchProps": {
+					"type": "advanced",
+					"first": 36,
+					"sort": "release_desc",
+					"selectedFacets": [
+						{
+							"key": "category-1",
+							"value": "Feminino"
+						},
+						{
+							"key": "Subcategorias",
+							"value": "vestidos"
+						}
+					]
+				},
+				"titlesSEOPLPs": [
+					{
+						"matcherConfig": {},
+						"description": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Vestidos femininos para festa, trabalho ou dia a dia. Modelos que valorizam o corpo com conforto, estilo e tendências atuais.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}",
+						"title": "Vestidos"
+					}
+				],
+				"filterSetup": [
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "productClusterNames"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": false,
+								"hide": true
+							}
+						],
+						"label": "Subcategoria"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": true,
+								"hide": false
+							}
+						],
+						"label": "Subcategorias"
+					},
+					{
+						"configs": [
+							{
+								"matcherConfig": {
+									"matchers": []
+								},
+								"startOpen": true,
+								"hide": false
+							}
+						],
+						"label": "Categoria"
+					}
+				],
+				"floatingControls": true,
+				"renderModalBuy": true,
+				"renderModalSimilars": true
+			}
+		}
+	],
+	"slug": "/vestidos",
+	"seo": {
+		"slug": "/vestidos",
+		"title": "Vestidos | Lojas Torra",
+		"description": "Vestidos femininos para festa, trabalho ou dia a dia. Modelos que valorizam o corpo com conforto, estilo e tendências atuais."
+	},
+	"cmsDocumentId": "1218e1f8-65ea-4db0-a497-88e34a3a5451"
+}
