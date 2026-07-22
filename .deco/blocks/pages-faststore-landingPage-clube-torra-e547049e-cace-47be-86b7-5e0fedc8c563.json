@@ -1,0 +1,300 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Clube Torra",
+	"path": "/clube-torra",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/5126f554-f055-442c-be4e-af3a487b9bcb___9bd267e9435be38a80318440ebd432db.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9fc639ef-4134-4805-a15d-51d8266b0609___e71a0c481d11947592cf627a76d3079a.png",
+				"width": 420
+			},
+			"alt": "Compartilhe seus achadinhos Torra com seu link exclusivo e transforme indicações em renda extra todo mês.",
+			"href": "https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9298ba04-0429-4026-bb02-43ff7d775573___daf25df96e92af787d5cfc77ecf09b54.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/78d57ed5-43b0-40f2-bea0-fe4deccb978f___3aacde8530e1272ff90f76598bd35b0a.png",
+				"width": 420
+			},
+			"alt": "10% Comissão por venda | 10% Desconto no link | 0 Custo para participar | ∞ Vendas sem limite",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bc135d91-5706-4abc-a834-68ac2e9f48da___461b2699982c56b8132b26312b5d5bf5.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/7488283b-b1db-4b83-b84a-e9904eb33768___282b80f9f88de88df6dd6aaf2073b6ed.png",
+				"width": 420
+			},
+			"alt": " PASSO A PASSO  Em menos de 5 minutos você já pode compartilhar e começar a ganhar. Cadastre-se na Awin Crie sua conta gratuita na plataforma Awin. Leva só alguns minutos. Acesse o programa Torra Encontre o programa Clube de Afiliados Torra e solicite sua aprovação. Gere seu link Escolha os produtos que você ama e gere seu link personalizado com rastreamento e compartilhe onde quiser.. Compartilhe Divulgue no Instagram, WhatsApp, TikTok, blog — onde quiser e para quem  Receba sua comissão A cada compra feita pelo seu link, 10% entram direto na sua conta.",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Lorem ipsum dolor sit amet",
+			"section": "<p><code>&lt;div class=\"flex items-center justify-center\"&gt; &lt;div class=\"max-w-[1220px] mx-auto px-5 xl:px-0 pb-0 lg:pb-9 w-full flex flex-col items-center\"&gt; &lt;div class=\"flex flex-col lg:flex-row justify-center items-center lg:items-center relative w-full\"&gt; &lt;div class=\"gap-6 bg-white/90 rounded-[12px] left-0 z-20 w-full bottom-[49px] px-0 py-2 lg:px-6 lg:py-4 flex justify-center flex-col md:flex-row\"&gt; &lt;a class=\"font-lato min-h-[90px] text-center items-center leading-[1.5] rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\" data-mce-style=\"color: #fff!important; text-decoration: none;\"&gt;INSCREVA-SE AGORA&lt;/a&gt;&lt;a class=\"font-lato min-h-[90px] text-center leading-[1.5] items-center rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\" data-mce-style=\"color: #fff!important; text-decoration: none;\"&gt;JÁ FAZ PARTE?&lt;br&gt;ACESSE SUA CONTA&lt;/a&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</code></p>\n",
+			"__resolveType": "site/sections/Paragraph.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0079cf98-9241-483a-9bbf-a096736e606b___b85a0bdec26fbf45e1002127d1cfe338.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/59dcf1a7-e53d-4525-8155-2af8f0c262fe___8e8552bb5d32fb6197544c8d239622b0.png",
+				"width": 420
+			},
+			"alt": " BENEFÍCIOS PARA VOCÊ  Mais do que comissão, você oferece vantagem real pra quem compra pelo seu link. Renda extra todo mês Ganhe comissão em cada venda gerada pelo seu link, sem limite de quanto você pode ganhar. Destaque: 10% de comissão Desconto exclusivo no link Quem comprar pelo seu link ganha desconto na hora — um diferencial que facilita muito a indicação. Destaque: 10% de desconto Cupom nominal para destaques Afiliados com bom desempenho recebem cupom com o próprio nome Painel completo de resultados Acompanhe cliques, conversões e comissões em tempo real pela plataforma Awin. Destaque: Via plataforma Awin Trabalhe no seu tempo Sem meta, sem horário. Compartilhe quando quiser e aproveite seu tempo da forma que faz mais sentido pra você. Produtos que todo mundo quer Torra tem moda feminina, masculina, infantil, calçados e muito mais. Sempre tem algo certo para o seu público.",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/a3df9112-28d8-4207-b8e8-a8f89caa3070___747c53c2b61d9ba1903509799b671d13.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/260a3b4d-d7bc-4b4c-8f4d-46f169f9709e___3d9004cc4ef94884435871bf1ac6770e.png",
+				"width": 420
+			},
+			"alt": " TODO MUNDO PODE SER UM AFILIADO Não importa o tamanho da sua audiência ou quantos seguidores você tem. Se você curte moda e quer uma renda extra, é pra você. Criadores de conteúdo ·  Profissionais liberais ·  Quem fica em casa ·  Estudantes ·  Influenciadores de moda ·  Quem ama comprar",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Perguntas Frequentes",
+			"description": " ",
+			"icon": "Questions",
+			"questions": [
+				{
+					"question": "O que é um afiliado?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Um afiliado é uma pessoa ou empresa que promove produtos por meio de links rastreáveis e recebe comissão por cada venda gerada para o anunciante.</span><br><br></p>"
+				},
+				{
+					"question": "O que eu preciso para ser um afiliado? ",
+					"answer": "<p><span>Para participar, você precisa ter um canal de divulgação ativo, como redes sociais, blog, site, canal de conteúdo ou até WhatsApp. Não aceitamos perfis que se passem pela Torra.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span><br></p>"
+				},
+				{
+					"question": "O que é a Awin?",
+					"answer": "<p><span>A Awin é a plataforma parceira da Torra especializada em marketing de afiliados. É por meio dela que você pode se cadastrar no programa, gerar links personalizados, acompanhar seu desempenho em cliques e vendas, além de gerenciar o recebimento das suas comissões.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Quanto custa participar? ",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 14.6667px\">Nada. O cadastro no Clube de Afiliados Torra é totalmente gratuito. Você não precisa pagar nenhuma taxa de adesão, mensalidade ou valor mínimo para começar. Basta criar sua conta na plataforma Awin, solicitar entrada no programa da Torra e, assim que aprovado, já pode gerar seus links e começar a divulgar. Sem risco, sem investimento, só ganhos</span></p>"
+				},
+				{
+					"question": "Quanto tempo leva para começar a ganhar dinheiro?",
+					"answer": "<p><span>Após sua aprovação no programa e a configuração dos seus links de afiliado na plataforma Awin, você já pode começar a divulgar produtos imediatamente. A partir disso, será possível acompanhar cliques, vendas geradas e o valor das comissões em tempo real pela plataforma. O valor mínimo para recebimento das comissões é de R$ 100,00, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Quando recebo minha comissão?  ",
+					"answer": "<p><span>As comissões são processadas automaticamente pela plataforma Awin, que é a responsável pelo gerenciamento financeiro do programa. Cada venda gerada pelo seu link é registrada em tempo real no seu painel, onde você consegue acompanhar cliques, conversões e o valor acumulado. O pagamento segue o calendário oficial da Awin, que trabalha com ciclos de pagamento regulares. Para garantir o recebimento, é importante manter seus dados bancários sempre atualizados dentro da plataforma. O valor mínimo para recebimento das comissões é de R$ 100,00, caso esse valor não seja atingido em determinado período, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.</span></p>"
+				},
+				{
+					"question": "O valor da comissão pode ser convertido em voucher na Torra? ",
+					"answer": "<p><span>Não. O pagamento das comissões é depositado diretamente na sua conta bancária, sem exceções.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Como divulgar um produto específico com os links da Awin? ",
+					"answer": "<p><span>Você pode utilizar a ferramenta de Deeplink da Awin para criar links personalizados para produtos específicos. Basta copiar a URL do produto desejado, colar no gerador de Deeplink dentro da plataforma, e seu link de afiliado será criado automaticamente.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Posso ter um cupom nominal?",
+					"answer": "<p><span>O cupom nominal, aquele com o seu próprio nome, é um benefício exclusivo para afiliados que se destacam no programa. Ele é oferecido para quem demonstra consistência nas indicações, bom volume de vendas e engajamento com o programa ao longo do tempo. Além de ser um reconhecimento pelo seu desempenho, o cupom nominal tem um peso extra na conversão: as pessoas tendem a confiar mais em uma indicação quando veem o nome de alguém que conhecem associado a ela.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Preciso ter muitos seguidores?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Não, de jeito nenhum. O Clube de Afiliados Torra é aberto para qualquer pessoa, independente do tamanho da audiência. Você não precisa ter perfil no Instagram, canal no YouTube ou milhares de seguidores no TikTok. Basta ter vontade de indicar. Muitos afiliados começam compartilhando o link no WhatsApp com amigos, familiares e colegas de trabalho&nbsp; e já geram comissão com isso. O que importa é a qualidade da sua indicação, não o número de pessoas que te seguem.</span></p>"
+				},
+				{
+					"question": "Quando recebo minha comissão?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">As comissões são processadas automaticamente pela plataforma Awin, que é a responsável pelo gerenciamento financeiro do programa. Cada venda gerada pelo seu link é registrada em tempo real no seu painel, onde você consegue acompanhar cliques, conversões e o valor acumulado. O pagamento segue o calendário oficial da Awin, que trabalha com ciclos de pagamento regulares. Para garantir o recebimento, é importante manter seus dados bancários sempre atualizados dentro da plataforma.&nbsp;</span></p>"
+				},
+				{
+					"question": "Posso fazer mais de um cadastro? ",
+					"answer": "<p><span>Não. É permitido somente um cadastro por CPF ou CNPJ.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "As vendas são válidas para todas as lojas da Torra?",
+					"answer": "<p><span>Não, as vendas dos afiliados são válidas somente para a loja digital da Torra: site e aplicativo.</span></p>"
+				},
+				{
+					"question": "Posso impulsionar a divulgação nas minhas redes sociais?",
+					"answer": "<p><span>Sim, você tem a liberdade de fazer a divulgação dos seus links como achar melhor. O único ponto é que não está autorizada a compra de palavras-chave do Google referentes à Torra ou termos relacionados.</span><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Sou funcionário da Torra, posso participar?",
+					"answer": "<p><span>Sim, é possível participar, desde que fique claro que o cadastro como afiliado é totalmente independente do seu vínculo empregatício com a Torra. A atuação como afiliado não possui relação com o contrato de trabalho firmado com a empresa, sendo toda a operação, gestão de pagamentos, suporte e acompanhamento realizados exclusivamente pela plataforma Awin. Qualquer atividade relacionada ao programa de afiliados deve ser realizada fora do horário de expediente e não pode interferir nas suas responsabilidades profissionais dentro da Torra. Em caso de dúvidas operacionais, financeiras ou técnicas sobre o programa, a Awin é a responsável oficial pelo suporte.</span><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p>"
+				},
+				{
+					"question": "Existe diferença na comissão para Pessoa Física e Pessoa Jurídica (CNPJ)?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">As comissões variam de acordo com o perfil do parceiro:</span></p><p></p><ul><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Influenciadores e perfis de achadinhos: </span></strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">10% de comissão e até 12% para parceiros selecionados.</span></p></li><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Sites de cupom, cashback e fidelidade:</span></strong><span style=\"color: rgb(0, 0, 0); font-size: 16px\"> 5% de comissão.</span></p></li></ul>"
+				},
+				{
+					"question": "Existe limite de vendas ou de ganhos? ",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 16px\">Não. Você pode realizar quantas vendas conseguir e receberá comissão sobre todas as vendas válidas geradas pelos seus links. As comissões são válidas somente para vendas aprovadas através dos links do site Lojas Torra parametrizados dentro da plataforma Awin.</span></p>"
+				},
+				{
+					"question": "Existe valor mínimo para receber a comissão?",
+					"answer": "<p>Sim. O valor mínimo para recebimento das comissões é de R$ 100,00. Caso esse valor não seja atingido em determinado período, o saldo permanecerá acumulado e será somado às comissões futuras até alcançar o mínimo necessário para pagamento.<span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p><p>As comissões são consideradas válidas somente para pedidos com status <strong>“Aprovado”</strong>, conforme registro na plataforma.<span style=\"color: rgb(0, 0, 0); font-size: 12pt\">&nbsp;</span></p><p>A Torra reserva-se o direito de alterar, suspender ou encerrar o programa de afiliados, bem como revisar regras, benefícios, percentuais de comissão e demais condições do programa a qualquer momento, sem necessidade de aviso prévio.<span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p><p><span style=\"font-size: 12pt\">&nbsp;</span></p><p><strong>Não encontrou o que procurava? Descubra mais no </strong><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.awin.com/br/faq\"><strong><span style=\"color: #ff5900\">FAQ da Awin</span></strong></a><strong>.</strong></p>"
+				}
+			],
+			"__resolveType": "site/sections/FAQ.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/89e86fb6-eea6-4c27-a0b2-e4347c4f4167___4bbfd3d75a70119e77fd93ff7c849ed2.png",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/176356e5-e474-4273-b5c4-b1c86625da16___8f5755d1a791cdb4aad3ad0e31865727.png",
+				"width": 420
+			},
+			"alt": "Comece hoje. Ganhe agora. Cadastre-se na Awin e entre no Clube de Afiliados Torra em poucos minutos. Botão: Quero ser afiliado Torra →",
+			"href": "https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin",
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/clube-torra",
+		"title": "Clube Torra: programa de afiliados",
+		"description": "Faça parte do programa de afiliados da Torra e ganhe comissão nas vendas com o seu link. No Clube Torra todo mundo ganha. Cadastre-se!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/clube-torra",
+			"title": "Clube Torra: programa de afiliados",
+			"description": "Faça parte do programa de afiliados da Torra e ganhe comissão nas vendas com o seu link. No Clube Torra todo mundo ganha. Cadastre-se!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "e547049e-cace-47be-86b7-5e0fedc8c563",
+		"id": "e547049e-cace-47be-86b7-5e0fedc8c563",
+		"versionId": "8eb057e1-f5ad-4e57-9c78-0020866a78c9",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 128,
+		"routePrimary": true,
+		"originalSlug": "/clube-torra",
+		"sectionIds": [
+			null,
+			"1782323634183",
+			"1782337077518",
+			"1782337309210",
+			"1782337447776",
+			"1782337516422",
+			"1782337584732",
+			"1782338339751",
+			"1782337714774",
+			null
+		],
+		"draftjs": [
+			{
+				"path": "sections[4].data.section",
+				"value": "{\"blocks\":[{\"key\":\"c978k\",\"text\":\"<div class=\\\"flex items-center justify-center\\\"> <div class=\\\"max-w-[1220px] mx-auto px-5 xl:px-0 pb-0 lg:pb-9 w-full flex flex-col items-center\\\"> <div class=\\\"flex flex-col lg:flex-row justify-center items-center lg:items-center relative w-full\\\"> <div class=\\\"gap-6 bg-white/90 rounded-[12px] left-0 z-20 w-full bottom-[49px] px-0 py-2 lg:px-6 lg:py-4 flex justify-center flex-col md:flex-row\\\"> <a class=\\\"font-lato min-h-[90px] text-center items-center leading-[1.5] rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\\\" style=\\\"color: #fff!important; text-decoration: none;\\\" href=\\\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\" data-mce-href=\\\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\\\" data-mce-style=\\\"color: #fff!important; text-decoration: none;\\\">INSCREVA-SE AGORA</a><a class=\\\"font-lato min-h-[90px] text-center leading-[1.5] items-center rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\\\" style=\\\"color: #fff!important; text-decoration: none;\\\" href=\\\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\" data-mce-href=\\\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\\\" data-mce-style=\\\"color: #fff!important; text-decoration: none;\\\">JÁ FAZ PARTE?<br>ACESSE SUA CONTA</a></div> </div> </div> </div>\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":1734,\"style\":\"CODE\"}],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

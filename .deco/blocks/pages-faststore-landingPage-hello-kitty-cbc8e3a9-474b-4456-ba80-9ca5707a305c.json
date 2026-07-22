@@ -1,0 +1,146 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Hello Kitty",
+	"path": "/hello-kitty",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Feminino",
+					"url": "/feminino"
+				},
+				{
+					"url": "/hello-kitty",
+					"label": "Hello Kitty"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "personagens"
+					},
+					{
+						"key": "personagem",
+						"value": "Hello Kitty"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Hello Kitty",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": true
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Personagem"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/hello-kitty",
+		"title": "Personagens Hello Kitty",
+		"description": "Quem não ama a Hello Kitty? Encontre roupa e decoração original da personagem mais fofinha de todas. Navegue pela coleção e escolha as suas peças."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/hello-kitty",
+			"title": "Personagens Hello Kitty",
+			"description": "Quem não ama a Hello Kitty? Encontre roupa e decoração original da personagem mais fofinha de todas. Navegue pela coleção e escolha as suas peças."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "cbc8e3a9-474b-4456-ba80-9ca5707a305c",
+		"id": "cbc8e3a9-474b-4456-ba80-9ca5707a305c",
+		"versionId": "28039595-8313-451d-82ae-03c8134c7180",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 92,
+		"routePrimary": true,
+		"originalSlug": "/hello-kitty",
+		"sectionIds": [null, "1782323561953", "1782418577405", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ce03\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

@@ -1,0 +1,165 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Sacolinha Solidária",
+	"path": "/sacolinha-solidaria",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "5317"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Sacolinha Solidária",
+					"description": "<p>Vai fazer doações neste Natal? A Torra te ajuda! Selecionamos roupinhas, calçados e moda íntima infantil com precinhos especiais para facilitar a sua compra e te ajudar a fazer a alegria da criançada que vai receber a Sacolinha Solidária da sua doação! Aproveite o espírito de solidariedade do Natal e faça uma criancinha feliz.</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "32px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": []
+					},
+					"description": "<p>Vai fazer doações neste Natal? A Torra te ajuda! Selecionamos roupinhas, calçados e moda íntima infantil com precinhos especiais para facilitar a sua compra e te ajudar a fazer a alegria da criançada que vai receber a Sacolinha Solidária da sua doação!</p>\n<p>Aproveite o espírito de solidariedade do Natal e faça uma criancinha feliz.</p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/sacolinha-solidaria",
+		"title": "Sacolinha Solidária: Roupa Infantil com Preço Baixo",
+		"description": "Vai adotar uma Sacolinha Solidária? Selecionamos roupas, calçados e moda íntima infantil com precinhos especiais para você surpreender. Acesse!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/sacolinha-solidaria",
+			"title": "Sacolinha Solidária: Roupa Infantil com Preço Baixo",
+			"description": "Vai adotar uma Sacolinha Solidária? Selecionamos roupas, calçados e moda íntima infantil com precinhos especiais para você surpreender. Acesse!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "915fa307-361d-4982-981b-88385d6af601",
+		"id": "915fa307-361d-4982-981b-88385d6af601",
+		"versionId": "348cf062-f875-47c6-b933-fb2d205ef223",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 29,
+		"routePrimary": true,
+		"originalSlug": "/sacolinha-solidaria",
+		"sectionIds": [null, "1782489150881", "1782489208231", "1783361642353", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Vai fazer doações neste Natal? A Torra te ajuda! Selecionamos roupinhas, calçados e moda íntima infantil com precinhos especiais para facilitar a sua compra e te ajudar a fazer a alegria da criançada que vai receber a Sacolinha Solidária da sua doação! Aproveite o espírito de solidariedade do Natal e faça uma criancinha feliz.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"47d42\",\"text\":\"Vai fazer doações neste Natal? A Torra te ajuda! Selecionamos roupinhas, calçados e moda íntima infantil com precinhos especiais para facilitar a sua compra e te ajudar a fazer a alegria da criançada que vai receber a Sacolinha Solidária da sua doação!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"152m7\",\"text\":\"Aproveite o espírito de solidariedade do Natal e faça uma criancinha feliz.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

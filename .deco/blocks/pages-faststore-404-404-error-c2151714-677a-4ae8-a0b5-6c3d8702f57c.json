@@ -1,0 +1,45 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "404 Error",
+	"path": "/__faststore-cms/404/c2151714-677a-4ae8-a0b5-6c3d8702f57c",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"titleIcon": {
+				"icon": "CircleWavyWarning",
+				"alt": "Circle Wavy Warning"
+			},
+			"showLoader": false,
+			"errorState": {
+				"errorId": {},
+				"fromUrl": {
+					"show": true,
+					"description": "This app could not find url"
+				}
+			},
+			"title": "Not Found: 404!",
+			"__resolveType": "site/sections/EmptyState.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"__settings": {},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "404",
+		"documentId": "c2151714-677a-4ae8-a0b5-6c3d8702f57c",
+		"id": "c2151714-677a-4ae8-a0b5-6c3d8702f57c",
+		"versionId": "85e6adc9-2339-43df-b669-33c29dac5aff",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 6,
+		"routePrimary": true,
+		"originalSlug": null,
+		"sectionIds": [null, "cf772656-d1c5-4940-881b-ff1394b4a764", null]
+	}
+}

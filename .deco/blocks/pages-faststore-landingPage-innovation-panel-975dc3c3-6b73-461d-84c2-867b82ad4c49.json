@@ -1,0 +1,76 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Innovation panel",
+	"path": "/innovation-panel",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"links": [
+				{
+					"image": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/1d71abd8-b876-4f3e-97f3-9cb2503a0f11___9a002e4c9f7ce969860effe7148f6e05.png",
+					"category": "Administrar",
+					"action": "Busca de produtos",
+					"href": "https://www.lojastorra.com.br/product-view-analysis",
+					"newTab": true
+				},
+				{
+					"image": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/1f374238-4c7c-4f8d-82a4-bc8c0c92c019___177b92b647972c8c486050ff7e2ec9f5.png",
+					"category": "Administrar",
+					"action": "Busca de Selos",
+					"href": "https://www.lojastorra.com.br/dashboard/seals",
+					"newTab": true
+				},
+				{
+					"image": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/01463be5-03d0-49d9-9b9d-bc38672f514e___f636a7879be55ea8ec25bff57e6b7775.png",
+					"category": "Administrar",
+					"action": "Painel BI",
+					"href": "https://app.powerbi.com/links/l7Q2Js0NvH?ctid=c163f877-4db7-4659-b2af-684ee2705f31&pbi_source=linkShare",
+					"newTab": true
+				}
+			],
+			"__resolveType": "site/sections/AdminLinks.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/innovation-panel",
+		"title": "Live shop",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/innovation-panel",
+			"title": "Live shop",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "975dc3c3-6b73-461d-84c2-867b82ad4c49",
+		"id": "975dc3c3-6b73-461d-84c2-867b82ad4c49",
+		"versionId": "61205ef7-3539-41f2-a69e-bc481c982fee",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 72,
+		"routePrimary": true,
+		"originalSlug": "/innovation-panel",
+		"sectionIds": [null, "1783018948196", null]
+	}
+}

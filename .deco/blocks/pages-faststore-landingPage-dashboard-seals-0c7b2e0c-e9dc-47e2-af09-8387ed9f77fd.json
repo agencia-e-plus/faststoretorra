@@ -1,0 +1,118 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Selos - Painel amin",
+	"path": "/dashboard/seals",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"__resolveType": "site/sections/DashboardHeader.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"__resolveType": "site/sections/SealsDashboard.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"text": "Copyright © 2024, Lojas Torra. Todos os direitos reservados.",
+			"socialNetworkImages": [
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a6782f2-39a5-4e66-8df7-80191c6dd0ba___9cc1f37ce468707b0dcc1108bcbe4038.svg",
+						"alt": "Icone instagram",
+						"width": 26,
+						"height": 26
+					},
+					"url": "https://www.instagram.com/lojastorra"
+				},
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/61feb893-9b0c-46b6-850a-6d543f0bcc1a___c0de8b40d53d8e65bced4959f6f3e20e.svg",
+						"alt": "Facebook",
+						"width": 35,
+						"height": 21
+					},
+					"url": "https://www.facebook.com/LojasTorra"
+				},
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/cf5ca08b-71ac-4ea8-a0a0-f66a49bfb6b2___3a9b107aa95dd4c9a4ba9ee98daad682.svg",
+						"alt": "Youtube icone",
+						"width": 26,
+						"height": 26
+					},
+					"url": "https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg"
+				},
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/03e700a8-a68f-4398-ab8d-e8a0f6a6b801___2912f0691842bb076f87c6477a21e761.svg",
+						"alt": "Icone Linkedin",
+						"width": 35,
+						"height": 21
+					},
+					"url": "https://www.linkedin.com/company/lojastorra?originalSubdomain=br"
+				}
+			],
+			"__resolveType": "site/sections/DashboardFooter.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/dashboard/seals",
+		"title": "Seals Dashboard",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/dashboard/seals",
+			"title": "Seals Dashboard",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "0c7b2e0c-e9dc-47e2-af09-8387ed9f77fd",
+		"id": "0c7b2e0c-e9dc-47e2-af09-8387ed9f77fd",
+		"versionId": "300da693-2746-41c0-b464-f39426d8c06b",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 68,
+		"routePrimary": true,
+		"originalSlug": "/dashboard/seals",
+		"sectionIds": [null, "1783036847402", "1783026336126", "1783036860756", null]
+	}
+}

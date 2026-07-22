@@ -1,0 +1,166 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Calças Jeans Masculina Plus Size",
+	"path": "/calca-jeans-masculina-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Masculino Plus Size",
+					"url": "/plus-size/masculino-plus-size"
+				},
+				{
+					"label": "Calças Jeans Masculina Plus Size",
+					"url": "/calca-jeans-masculina-plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Jeans"
+					},
+					{
+						"key": "category-2",
+						"value": "Masculino Plus Size"
+					},
+					{
+						"key": "Subcategorias",
+						"value": "Calças"
+					},
+					{
+						"key": "gênero",
+						"value": "Masculino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Calças jeans masculinas plus size, confortáveis e estilosas. Perfeitas para o dia a dia ou ocasiões casuais.</p>\n",
+					"title": "Calças Jeans Masculina Plus Size"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/calca-jeans-masculina-plus-size",
+		"title": "Calça Jeans Masculina Plus Size | Lojas Torra",
+		"description": "Calças jeans masculinas plus size, confortáveis e estilosas. Perfeitas para o dia a dia ou ocasiões casuais."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/calca-jeans-masculina-plus-size",
+			"title": "Calça Jeans Masculina Plus Size | Lojas Torra",
+			"description": "Calças jeans masculinas plus size, confortáveis e estilosas. Perfeitas para o dia a dia ou ocasiões casuais."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "a746fd35-f6ab-4801-a7d3-dbe8b1063b34",
+		"id": "a746fd35-f6ab-4801-a7d3-dbe8b1063b34",
+		"versionId": "9e4b4fd9-66bb-4b83-a7c4-a8e808f709b6",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 51,
+		"routePrimary": true,
+		"originalSlug": "/calca-jeans-masculina-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Calças jeans masculinas plus size, confortáveis e estilosas. Perfeitas para o dia a dia ou ocasiões casuais.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

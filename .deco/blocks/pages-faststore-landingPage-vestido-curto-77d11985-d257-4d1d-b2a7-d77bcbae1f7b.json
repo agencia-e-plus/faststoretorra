@@ -1,0 +1,192 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Vestido Curto",
+	"path": "/vestido-curto",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Feminino",
+					"url": "/feminino"
+				},
+				{
+					"label": " Vestido Curto",
+					"url": "/vestido-curto"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Feminino"
+					},
+					{
+						"key": "Subcategorias",
+						"value": "vestidos"
+					},
+					{
+						"key": "comprimento",
+						"value": "curto"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p></p>\n",
+					"title": "Vestidos Curtos Femininos"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "32px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/vestido-curto"
+							}
+						]
+					},
+					"description": "<h2>Vestidos curtos femininos para todos os estilos é na Torra</h2>\n<p>Os vestidos curtos femininos são puro charme, frescor e versatilidade para o dia a dia. Na Torra, você encontra desde modelos em tricô até opções soltinhas e estampadas, perfeitas para curtir o verão com leveza.</p>\n<p>Aqui, você pode escolher looks que refletem a sua personalidade, com variedade de tamanhos, indo do PP ao plus size, e preços que cabem no seu bolso. Prepare-se para descobrir as melhores tendências da <a href=\"https://www.lojastorra.com.br/feminino\" target=\"_self\">moda feminina</a>!</p>\n<h3>Vestidos curtos em tricô: elegância confortável para qualquer ocasião</h3>\n<p>Quem ama peças diferentes vai se encantar com o vestido curto de tricô. O <strong>toque artesanal, ao mesmo tempo sofisticado e personalizado</strong>, valoriza todo tipo de silhueta com muito conforto.</p>\n<p>Aposte nas versões coloridas, tendência forte da estação, ou em tons neutros para multiplicar as combinações. Complete com acessórios naturais para um look urbano ou adicione uma <a href=\"https://www.lojastorra.com.br/calcados/feminino-calcados/sandalias\" target=\"_self\">sandália feminina</a> de salto bloco para eventos mais especiais. Vai se surpreender com a praticidade desses modelos!</p>\n<h3>Modelos soltinhos e estampados: frescor garantido para o verão</h3>\n<p>O vestido curto soltinho é aquela peça que não falha nos dias quentes. Ele veste sem marcar o corpo e permite brincar com diferentes estilos de acessórios e calçados femininos.</p>\n<p>Para aquelas que preferem estampas, vale investir nos modelos florais românticos, listras clássicas e até geométricos, todos perfeitos para criar looks alegres, descontraídos ou mais sofisticados, dependendo dos complementos. Se quiser variar, experimente <a href=\"https://www.lojastorra.com.br/vestido-midi\" target=\"_self\">nossas opções de vestidos midi</a> para um toque mais elegante, mas ainda assim muito confortável.</p>\n<h3>Vestido curto com amarração: cintura marcada na medida certa</h3>\n<p>Os vestidos curtos com amarração são pura praticidade para quem busca realçar as curvas de forma natural e moderna. Esses modelos têm ajuste fácil e valorizam todos os tipos de corpos. <strong>Brinque com tecidos leves para o uso no dia a dia ou invista em texturas diferentes</strong> para ocasiões especiais. Dê seu toque pessoal e use essa tendência a seu favor!</p>\n<h3>Vestido curto plus size: moda acessível e cheia de autoestima</h3>\n<p>Na Torra, o vestido curto plus size é pensado para valorizar a diversidade de corpos brasileiros. As modelagens trazem conforto, caimento e aquele toque fashionista que a gente adora. Você merece sentir-se linda, por isso criamos uma seleção para você escolher aquele que mais combina com sua personalidade!</p>\n<h3>Clássicos do dia a dia: listras e as cores coringas</h3>\n<p>Ter um vestido curto preto, branco ou bege é sinônimo de praticidade no guarda-roupa. Essas cores vão bem em qualquer estação e são ideais para montar looks lindos de forma rápida. Aposte também em vestidos curtos listrados para aquele toque moderno, fácil de variar entre um tênis ou uma sandália mais delicada.</p>\n<p>Agora que você já conhece os diferentes vestidos curtos femininos da Torra, aproveite para explorar as ofertas especiais e as novidades da estação. Aqui, temos <strong>opções para todos os gostos, todos os corpos e a preços que só quem é cliente Torra conhece</strong>. Escolha a sua favorita e adapte as dicas para o seu estilo pessoal.</p>\n<p>Para aquelas que preferem as opções mais longas e elegantes, confira também <a href=\"https://www.lojastorra.com.br/vestido-longo\" target=\"_self\">nossos vestidos longos</a> e amplie seu mix de possibilidades!</p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/vestido-curto",
+		"title": "Vestidos Curtos Femininos Baratos | Torra",
+		"description": "Explore nossa seção de vestidos curtos femininos com diversas estampas, tecidos e tamanhos. Encontre o modelo ideal para seu estilo e arrase!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/vestido-curto",
+			"title": "Vestidos Curtos Femininos Baratos | Torra",
+			"description": "Explore nossa seção de vestidos curtos femininos com diversas estampas, tecidos e tamanhos. Encontre o modelo ideal para seu estilo e arrase!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "77d11985-d257-4d1d-b2a7-d77bcbae1f7b",
+		"id": "77d11985-d257-4d1d-b2a7-d77bcbae1f7b",
+		"versionId": "b1ad3957-7e92-4ac5-b642-b7d8e94dd813",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 13,
+		"routePrimary": true,
+		"originalSlug": "/vestido-curto",
+		"sectionIds": [null, "1782489150881", "1782489208231", "1783945239369", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"303nc\",\"text\":\"Vestidos curtos femininos para todos os estilos é na Torra\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"856dc\",\"text\":\"Os vestidos curtos femininos são puro charme, frescor e versatilidade para o dia a dia. Na Torra, você encontra desde modelos em tricô até opções soltinhas e estampadas, perfeitas para curtir o verão com leveza.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"4vd7q\",\"text\":\"Aqui, você pode escolher looks que refletem a sua personalidade, com variedade de tamanhos, indo do PP ao plus size, e preços que cabem no seu bolso. Prepare-se para descobrir as melhores tendências da moda feminina!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":202,\"length\":13,\"key\":0}],\"data\":{}},{\"key\":\"befdc\",\"text\":\"Vestidos curtos em tricô: elegância confortável para qualquer ocasião\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"b5gii\",\"text\":\"Quem ama peças diferentes vai se encantar com o vestido curto de tricô. O toque artesanal, ao mesmo tempo sofisticado e personalizado, valoriza todo tipo de silhueta com muito conforto.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":74,\"length\":59,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"1vteg\",\"text\":\"Aposte nas versões coloridas, tendência forte da estação, ou em tons neutros para multiplicar as combinações. Complete com acessórios naturais para um look urbano ou adicione uma sandália feminina de salto bloco para eventos mais especiais. Vai se surpreender com a praticidade desses modelos!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":179,\"length\":17,\"key\":1}],\"data\":{}},{\"key\":\"baic7\",\"text\":\"Modelos soltinhos e estampados: frescor garantido para o verão\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"d6eus\",\"text\":\"O vestido curto soltinho é aquela peça que não falha nos dias quentes. Ele veste sem marcar o corpo e permite brincar com diferentes estilos de acessórios e calçados femininos.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dm6g5\",\"text\":\"Para aquelas que preferem estampas, vale investir nos modelos florais românticos, listras clássicas e até geométricos, todos perfeitos para criar looks alegres, descontraídos ou mais sofisticados, dependendo dos complementos. Se quiser variar, experimente nossas opções de vestidos midi para um toque mais elegante, mas ainda assim muito confortável.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":256,\"length\":30,\"key\":2}],\"data\":{}},{\"key\":\"fuq8f\",\"text\":\"Vestido curto com amarração: cintura marcada na medida certa\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"458mh\",\"text\":\"Os vestidos curtos com amarração são pura praticidade para quem busca realçar as curvas de forma natural e moderna. Esses modelos têm ajuste fácil e valorizam todos os tipos de corpos. Brinque com tecidos leves para o uso no dia a dia ou invista em texturas diferentes para ocasiões especiais. Dê seu toque pessoal e use essa tendência a seu favor!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":185,\"length\":83,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"1davo\",\"text\":\"Vestido curto plus size: moda acessível e cheia de autoestima\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"ac7vk\",\"text\":\"Na Torra, o vestido curto plus size é pensado para valorizar a diversidade de corpos brasileiros. As modelagens trazem conforto, caimento e aquele toque fashionista que a gente adora. Você merece sentir-se linda, por isso criamos uma seleção para você escolher aquele que mais combina com sua personalidade!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"fp1n9\",\"text\":\"Clássicos do dia a dia: listras e as cores coringas\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3n5l0\",\"text\":\"Ter um vestido curto preto, branco ou bege é sinônimo de praticidade no guarda-roupa. Essas cores vão bem em qualquer estação e são ideais para montar looks lindos de forma rápida. Aposte também em vestidos curtos listrados para aquele toque moderno, fácil de variar entre um tênis ou uma sandália mais delicada.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dal2r\",\"text\":\"Agora que você já conhece os diferentes vestidos curtos femininos da Torra, aproveite para explorar as ofertas especiais e as novidades da estação. Aqui, temos opções para todos os gostos, todos os corpos e a preços que só quem é cliente Torra conhece. Escolha a sua favorita e adapte as dicas para o seu estilo pessoal.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":160,\"length\":91,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"5htqt\",\"text\":\"Para aquelas que preferem as opções mais longas e elegantes, confira também nossos vestidos longos e amplie seu mix de possibilidades!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":76,\"length\":22,\"key\":3}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/feminino\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/feminino\"}},\"1\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/calcados/feminino-calcados/sandalias\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/calcados/feminino-calcados/sandalias\"}},\"2\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/vestido-midi\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/vestido-midi\"}},\"3\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/vestido-longo\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/vestido-longo\"}}}}"
+			}
+		]
+	}
+}

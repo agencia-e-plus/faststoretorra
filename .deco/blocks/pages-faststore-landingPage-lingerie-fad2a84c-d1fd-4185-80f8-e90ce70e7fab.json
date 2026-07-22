@@ -1,0 +1,158 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Lingerie",
+	"path": "/lingerie",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"url": "/moda-intima/feminino",
+					"label": "Moda Íntima Feminino"
+				},
+				{
+					"url": "/lingerie",
+					"label": "Lingerie"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Moda Íntima"
+					},
+					{
+						"key": "category-2",
+						"value": "Feminino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Lingerie",
+					"description": "<p>A lingerie é o poder secreto de toda mulher, o conjunto certo para cada ocasião é garantia de segurança e autoestima. Na Torra, você encontra lingerie e lingerie plus size para completar a sua gaveta com tudo que você precisa: sutiã básico, sutiã de renda, calcinha de algodão, calcinha modeladora, calicinha fio e de renda e mais. Confira!</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/lingerie",
+		"title": "Lingerie",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/lingerie",
+			"title": "Lingerie",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "fad2a84c-d1fd-4185-80f8-e90ce70e7fab",
+		"id": "fad2a84c-d1fd-4185-80f8-e90ce70e7fab",
+		"versionId": "38546e4c-c3d2-4789-a047-43dbb28e0034",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 27,
+		"routePrimary": true,
+		"originalSlug": "/lingerie",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"A lingerie é o poder secreto de toda mulher, o conjunto certo para cada ocasião é garantia de segurança e autoestima. Na Torra, você encontra lingerie e lingerie plus size para completar a sua gaveta com tudo que você precisa: sutiã básico, sutiã de renda, calcinha de algodão, calcinha modeladora, calicinha fio e de renda e mais. Confira!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

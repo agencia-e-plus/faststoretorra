@@ -1,0 +1,146 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Homem Aranha",
+	"path": "/homem-aranha",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				},
+				{
+					"url": "/homem-aranha",
+					"label": "Homem Aranha"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "personagens"
+					},
+					{
+						"key": "personagem",
+						"value": "Homem Aranha"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Homem Aranha",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": true
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Personagem"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/homem-aranha",
+		"title": "Homem Aranha | Lojas Torra",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/homem-aranha",
+			"title": "Homem Aranha | Lojas Torra",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "7dec69de-6b53-46e4-aa56-7bf01cdc8d45",
+		"id": "7dec69de-6b53-46e4-aa56-7bf01cdc8d45",
+		"versionId": "7900ae56-8bd2-4174-96e7-acd32ef66be9",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 99,
+		"routePrimary": true,
+		"originalSlug": "/homem-aranha",
+		"sectionIds": [null, "1782323561953", "1782418577405", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ce03\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

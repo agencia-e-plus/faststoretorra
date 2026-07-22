@@ -1,0 +1,158 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Roupa Plus Size",
+	"path": "/roupa-plus-size-de-mulher",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": " Feminino Plus Size",
+					"url": "/plus-size/feminino-plus-size"
+				},
+				{
+					"label": " Roupa Plus Size de Mulher",
+					"url": "/roupa-plus-size-de-mulher"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Plus Size"
+					},
+					{
+						"key": "category-2",
+						"value": "Feminino Plus Size"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas Plus Size de Mulher",
+					"description": "<p>Roupas femininas plus size elegantes e confortáveis. Modelos que valorizam o corpo e acompanham as últimas tendências de moda.</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/roupa-plus-size-de-mulher",
+		"title": "Roupas Plus Size de Mulher | Lojas Torra",
+		"description": "Roupas femininas plus size elegantes e confortáveis. Modelos que valorizam o corpo e acompanham as últimas tendências de moda."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/roupa-plus-size-de-mulher",
+			"title": "Roupas Plus Size de Mulher | Lojas Torra",
+			"description": "Roupas femininas plus size elegantes e confortáveis. Modelos que valorizam o corpo e acompanham as últimas tendências de moda."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "05c71975-e37d-4cb8-9486-7438a4d62dfe",
+		"id": "05c71975-e37d-4cb8-9486-7438a4d62dfe",
+		"versionId": "74fe2d63-9d1a-4e39-bf44-531ffa0fd114",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 65,
+		"routePrimary": true,
+		"originalSlug": "/roupa-plus-size-de-mulher",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Roupas femininas plus size elegantes e confortáveis. Modelos que valorizam o corpo e acompanham as últimas tendências de moda.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

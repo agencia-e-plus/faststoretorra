@@ -1,0 +1,281 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Fale Conosco",
+	"path": "/institucional/fale-conosco",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"label": "Fale Conosco",
+					"url": "/institucional/fale-conosco"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"__resolveType": "site/sections/InstitutionalMenu.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Fale Conosco",
+			"cards": [
+				{
+					"label": "Cartão Torra",
+					"items": [
+						{
+							"srcIcon": "Faq",
+							"iconHeight": 16,
+							"iconWidth": 19,
+							"text": "<p><a href=\"https://cartaotorra.com.br/\" target=\"_self\">FAQ</a></p>\n",
+							"hrefLink": "https://cartaotorra.com.br/",
+							"featured": true,
+							"emailType": "Loja Física",
+							"labelChat": false
+						},
+						{
+							"srcIcon": "WhatsAppPrimary",
+							"iconHeight": 16,
+							"iconWidth": 19,
+							"text": "<p><a href=\"https://api.whatsapp.com/send?phone=551140209766\" target=\"_self\">Whatsapp<br>11 4020-9766</a></p>\n",
+							"hrefLink": "https://api.whatsapp.com/send?phone=551140209766",
+							"external": true,
+							"featured": false,
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "PhoneCall",
+							"iconHeight": 15,
+							"iconWidth": 16,
+							"text": "<p>Capitais e regiões metropolitanas</p>\n<p>4020-9766 - Opção 1</p>\n",
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "App",
+							"iconHeight": 15,
+							"iconWidth": 16,
+							"text": "<p>Demais localidades</p>\n<p>0800-60-86772</p>\n",
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "Chat",
+							"iconHeight": 12,
+							"iconWidth": 16,
+							"text": "<p><ins>Chat</ins></p>\n",
+							"isSendEmail": false,
+							"emailType": "Loja Virtual",
+							"labelChat": true
+						}
+					]
+				},
+				{
+					"label": "Loja Virtual",
+					"items": [
+						{
+							"srcIcon": "Horizontal3Bars",
+							"iconHeight": 17,
+							"iconWidth": 17,
+							"text": "<p><a href=\"https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/\" target=\"_self\">Acompanhar meu pedidos</a></p>\n",
+							"hrefLink": "https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/",
+							"featured": true,
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "Return",
+							"iconHeight": 18,
+							"iconWidth": 18,
+							"text": "<p><a href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\" target=\"_self\">Solicitar troca e devolução</a></p>\n",
+							"hrefLink": "https://www.lojastorra.com.br/institucional/trocas-e-devolucoes",
+							"featured": true,
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "Chat",
+							"iconHeight": 12,
+							"iconWidth": 16,
+							"text": "<p><ins>Chat</ins></p>\n",
+							"isSendEmail": false,
+							"emailType": "Loja Virtual",
+							"labelChat": true
+						},
+						{
+							"srcIcon": "WhatsAppPrimary",
+							"iconHeight": 18,
+							"iconWidth": 17,
+							"text": "<p><a href=\"https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.\" target=\"_self\">Whatsapp<br>11 4020-9766 - opção 2</a></p>\n",
+							"hrefLink": "https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.",
+							"external": true,
+							"featured": false,
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "PhoneCall",
+							"iconHeight": 15,
+							"iconWidth": 16,
+							"text": "<p>(11) 4020-9766 - Opção 2</p>\n<p>Seg a Sexta das 8h às 17h.</p>\n<p>Exceto feriados.</p>\n",
+							"emailType": "Loja Física"
+						}
+					]
+				},
+				{
+					"label": "Loja Física",
+					"items": [
+						{
+							"srcIcon": "LocationPin",
+							"iconHeight": 17,
+							"iconWidth": 15,
+							"text": "<p><a href=\"https://www.lojastorra.com.br/encontre-uma-loja\" target=\"_self\">Loja mais próxima</a></p>\n",
+							"hrefLink": "https://www.lojastorra.com.br/encontre-uma-loja",
+							"featured": true,
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "Chat",
+							"iconHeight": 12,
+							"iconWidth": 16,
+							"text": "<p>Chat</p>\n",
+							"isSendEmail": false,
+							"emailType": "Loja Virtual",
+							"labelChat": true
+						},
+						{
+							"srcIcon": "PhoneCall",
+							"iconHeight": 15,
+							"iconWidth": 16,
+							"text": "<p>Capitais e regiões metropolitanas</p>\n<p>4020-9766 - Opção 3</p>\n",
+							"emailType": "Loja Física"
+						},
+						{
+							"srcIcon": "App",
+							"iconHeight": 15,
+							"iconWidth": 16,
+							"text": "<p>Demais localidades</p>\n<p>0800-60-86772</p>\n",
+							"emailType": "Loja Física"
+						}
+					]
+				}
+			],
+			"__resolveType": "site/sections/ContactUs.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/institucional/fale-conosco",
+		"title": "Fale Conosco",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/institucional/fale-conosco",
+			"title": "Fale Conosco",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "78e75a7c-9ce5-4098-a2a0-925ee74096a1",
+		"id": "78e75a7c-9ce5-4098-a2a0-925ee74096a1",
+		"versionId": "90ea2bf7-c652-448a-8189-157eb8667bc6",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 144,
+		"routePrimary": true,
+		"originalSlug": "/institucional/fale-conosco",
+		"sectionIds": [null, "1780926474949", "1780425961327", "1780949350110", null],
+		"draftjs": [
+			{
+				"path": "sections[3].data.cards[0].items[0].text",
+				"value": "{\"blocks\":[{\"key\":\"5733v\",\"text\":\"FAQ\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":3,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://cartaotorra.com.br/\",\"target\":\"_self\",\"url\":\"https://cartaotorra.com.br/\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[0].items[1].text",
+				"value": "{\"blocks\":[{\"key\":\"89gn\",\"text\":\"Whatsapp\\n11 4020-9766\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":21,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://api.whatsapp.com/send?phone=551140209766\",\"target\":\"_blank\",\"url\":\"https://api.whatsapp.com/send?phone=551140209766\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[0].items[2].text",
+				"value": "{\"blocks\":[{\"key\":\"avu45\",\"text\":\"Capitais e regiões metropolitanas\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dqhun\",\"text\":\"4020-9766 - Opção 1\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[0].items[3].text",
+				"value": "{\"blocks\":[{\"key\":\"3k0o9\",\"text\":\"Demais localidades\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"44cfq\",\"text\":\"0800-60-86772\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[0].items[4].text",
+				"value": "{\"blocks\":[{\"key\":\"6r0od\",\"text\":\"Chat\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":4,\"style\":\"UNDERLINE\"}],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[1].items[0].text",
+				"value": "{\"blocks\":[{\"key\":\"4m2a9\",\"text\":\"Acompanhar meu pedidos\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":22,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/\",\"target\":\"_self\",\"url\":\"https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[1].items[1].text",
+				"value": "{\"blocks\":[{\"key\":\"6retn\",\"text\":\"Solicitar troca e devolução\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":27,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\",\"target\":\"_self\",\"url\":\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[1].items[2].text",
+				"value": "{\"blocks\":[{\"key\":\"bpdrq\",\"text\":\"Chat\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":4,\"style\":\"UNDERLINE\"}],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[1].items[3].text",
+				"value": "{\"blocks\":[{\"key\":\"aa8c9\",\"text\":\"Whatsapp\\n11 4020-9766 - opção 2\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":31,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.\",\"target\":\"_blank\",\"url\":\"https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[1].items[4].text",
+				"value": "{\"blocks\":[{\"key\":\"3cuc7\",\"text\":\"(11) 4020-9766 - Opção 2\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"friva\",\"text\":\"Seg a Sexta das 8h às 17h.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"197kj\",\"text\":\"Exceto feriados.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[2].items[0].text",
+				"value": "{\"blocks\":[{\"key\":\"fiuqu\",\"text\":\"Loja mais próxima\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":0,\"length\":17,\"key\":0}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/encontre-uma-loja\",\"target\":\"_self\",\"url\":\"https://www.lojastorra.com.br/encontre-uma-loja\"}}}}"
+			},
+			{
+				"path": "sections[3].data.cards[2].items[1].text",
+				"value": "{\"blocks\":[{\"key\":\"achhh\",\"text\":\"Chat\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[2].items[2].text",
+				"value": "{\"blocks\":[{\"key\":\"63d0b\",\"text\":\"Capitais e regiões metropolitanas\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"egn32\",\"text\":\"4020-9766 - Opção 3\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.cards[2].items[3].text",
+				"value": "{\"blocks\":[{\"key\":\"ajhbe\",\"text\":\"Demais localidades\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"eado9\",\"text\":\"0800-60-86772\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

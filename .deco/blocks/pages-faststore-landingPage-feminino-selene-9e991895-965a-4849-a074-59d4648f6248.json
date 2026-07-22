@@ -1,0 +1,162 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Selene Feminino",
+	"path": "/feminino/selene",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Feminino",
+					"url": "/feminino"
+				},
+				{
+					"label": "Selene",
+					"url": "/feminino/selene"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Moda Íntima"
+					},
+					{
+						"key": "marca",
+						"value": "Selene"
+					},
+					{
+						"key": "gênero",
+						"value": "Feminino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Selene Feminino",
+					"description": "<p>A Selene é a marca das mulheres que buscam por roupa íntima confortável para o dia-a-dia. Conheça a coleção e aproveite os preços. Confira!</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/feminino/selene",
+		"title": "Coleção Selene Feminino | Lojas Torra",
+		"description": "A Selene é a marca das mulheres que buscam por roupa íntima confortável para o dia-a-dia. Conheça a coleção e aproveite os preços. Confira!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/feminino/selene",
+			"title": "Coleção Selene Feminino | Lojas Torra",
+			"description": "A Selene é a marca das mulheres que buscam por roupa íntima confortável para o dia-a-dia. Conheça a coleção e aproveite os preços. Confira!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "9e991895-965a-4849-a074-59d4648f6248",
+		"id": "9e991895-965a-4849-a074-59d4648f6248",
+		"versionId": "b396cb7d-064b-4e69-87e2-c2d697ebcbaf",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 105,
+		"routePrimary": true,
+		"originalSlug": "/feminino/selene",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"A Selene é a marca das mulheres que buscam por roupa íntima confortável para o dia-a-dia. Conheça a coleção e aproveite os preços. Confira!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

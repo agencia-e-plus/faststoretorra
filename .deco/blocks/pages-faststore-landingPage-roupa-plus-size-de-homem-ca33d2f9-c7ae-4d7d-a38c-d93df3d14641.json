@@ -1,0 +1,158 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Roupa Plus Size de Homem",
+	"path": "/roupa-plus-size-de-homem",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Masculino Plus Size",
+					"url": "/plus-size/masculino-plus-size"
+				},
+				{
+					"label": "Roupa Plus Size de Homem",
+					"url": "/roupa-plus-size-de-homem"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Plus Size"
+					},
+					{
+						"key": "gênero",
+						"value": "Masculino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Moda masculina plus size com camisetas, camisas e calças confortáveis. Estilo e caimento perfeito para todos os tipos de corpo.</p>\n",
+					"title": "Roupas Plus Size de Homem"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/roupa-plus-size-de-homem",
+		"title": "Roupas Plus Size de Homem | Lojas Torra",
+		"description": "Moda masculina plus size com camisetas, camisas e calças confortáveis. Estilo e caimento perfeito para todos os tipos de corpo."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/roupa-plus-size-de-homem",
+			"title": "Roupas Plus Size de Homem | Lojas Torra",
+			"description": "Moda masculina plus size com camisetas, camisas e calças confortáveis. Estilo e caimento perfeito para todos os tipos de corpo."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "ca33d2f9-c7ae-4d7d-a38c-d93df3d14641",
+		"id": "ca33d2f9-c7ae-4d7d-a38c-d93df3d14641",
+		"versionId": "0f2604fc-75d0-4a99-8a3d-9fb82597b072",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 52,
+		"routePrimary": true,
+		"originalSlug": "/roupa-plus-size-de-homem",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Moda masculina plus size com camisetas, camisas e calças confortáveis. Estilo e caimento perfeito para todos os tipos de corpo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

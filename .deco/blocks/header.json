@@ -1,0 +1,3509 @@
+{
+	"sectionProps": {
+		"mobile": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		},
+		"desktop": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		}
+	},
+	"alertCarousel": {
+		"mobile": {
+			"items": [
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/016d4e4d-93e5-4658-9a51-93f4c39dc893___9aab88b8c18bce002cf701c47ff701dc.webp",
+						"alt": "Cupom APP10"
+					},
+					"link": {
+						"url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+						"openInNewTab": true
+					}
+				},
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0e3d86db-f01d-493e-9bec-239d6b76e670___9a98bf232c911f12d89de4dd148dac5d.webp",
+						"alt": "Entrega turbo"
+					},
+					"link": {
+						"url": "/institucional/politica-de-entrega"
+					}
+				}
+			],
+			"width": 324,
+			"height": 33
+		},
+		"desktop": {
+			"items": [
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/da38f9d7-e542-4eb8-b7e6-003a64ea8a4a___b375620f05d9ae631e6c597ca8b76ec1.webp",
+						"alt": "Cupom APP10"
+					},
+					"link": {
+						"url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+						"openInNewTab": true
+					}
+				},
+				{
+					"image": {
+						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b4eb3b98-5960-44b2-a0f3-1c50e483afc6___01843d8be2d745c3dcad9c8007ea890b.webp",
+						"alt": "Entrega turbo"
+					},
+					"link": {
+						"url": "/institucional/politica-de-entrega"
+					}
+				}
+			],
+			"width": 689,
+			"height": 39
+		},
+		"carouselInterval": 5,
+		"mobileBanners": [
+			{
+				"image": {
+					"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/016d4e4d-93e5-4658-9a51-93f4c39dc893___9aab88b8c18bce002cf701c47ff701dc.webp",
+					"alt": "Ganhe 10%off / frete grátis"
+				},
+				"link": {
+					"url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+					"openInNewTab": true
+				}
+			},
+			{
+				"image": {
+					"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0e3d86db-f01d-493e-9bec-239d6b76e670___9a98bf232c911f12d89de4dd148dac5d.webp",
+					"alt": "Receba seu pedido no mesmo dia"
+				},
+				"link": {
+					"url": "/institucional/politica-de-entrega"
+				}
+			}
+		]
+	},
+	"links": [
+		{
+			"showInDesktop": true,
+			"url": "https://blog.lojastorra.com.br",
+			"text": "Blog",
+			"icon": "BlogWithB",
+			"width": 12.5,
+			"height": 13,
+			"openInNewTab": true
+		},
+		{
+			"showInDesktop": true,
+			"url": "/encontre-uma-loja",
+			"text": "Encontre uma loja",
+			"icon": "FindStoreWhite",
+			"width": 8.6,
+			"height": 12,
+			"openInNewTab": false
+		},
+		{
+			"showInDesktop": true,
+			"url": "https://fideliza.cartaotorra.com.br",
+			"text": "Cartão Torra",
+			"icon": "TwoCards",
+			"width": 12.4,
+			"height": 13.4,
+			"openInNewTab": true,
+			"highlightInMobile": true
+		},
+		{
+			"showInDesktop": true,
+			"url": "https://www.lojastorra.com.br/institucional/fale-conosco",
+			"text": "Fale Conosco",
+			"icon": "FaleConosco",
+			"width": 11,
+			"height": 11,
+			"openInNewTab": true
+		},
+		{
+			"showInDesktop": false,
+			"url": "https://www.whatsapp.com/channel/0029VaGerW1CBtxKndbTk10d",
+			"text": "Canal WhatsApp",
+			"icon": "WhatsApp",
+			"width": 24,
+			"height": 24,
+			"highlightInMobile": true,
+			"openInNewTab": true
+		},
+		{
+			"showInDesktop": false,
+			"text": "Baixe o APP",
+			"url": "https://app.lojastorra.com.br/Jsk9/v5jrja93",
+			"icon": "DiscountTag",
+			"width": 25,
+			"height": 14,
+			"highlightInMobile": true,
+			"openInNewTab": true
+		},
+		{
+			"showInDesktop": false,
+			"url": "https://www.lojastorra.com.br/clube-torra",
+			"text": "Clube de Afiliados",
+			"icon": "Sale",
+			"width": 30,
+			"height": 20,
+			"highlightInMobile": true
+		}
+	],
+	"menu": {
+		"items": [
+			{
+				"label": {
+					"highlightType": "new",
+					"text": "Novidades",
+					"url": "/novidades"
+				}
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Inverno",
+					"url": "/inverno"
+				}
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Feminino",
+					"url": "/feminino"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/feminino/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e jaquetas",
+									"url": "/feminino/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cardigans e suéteres",
+									"url": "/feminino/cardigans-e-sueteres"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas",
+									"url": "/feminino/blusas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e macacões",
+									"url": "/feminino/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/feminino/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e bermudas",
+									"url": "/feminino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Saias",
+									"url": "/feminino/saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/feminino-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/feminino/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cintos, Bolsas e Chapéus",
+									"url": "/acessorios/feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Relógios",
+									"url": "/relogios/femininos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Coleções Especiais",
+							"url": "/basicos/feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Básicos",
+									"url": "/basicos/feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/feminino-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/personagens/feminino-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e Fitness",
+									"url": "/esporte/esporte-feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda praia",
+									"url": "/feminino/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Moda Íntima",
+							"url": "/moda-intima/feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/feminino/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisolas",
+									"url": "/moda-intima/feminino/camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sutiãs",
+									"url": "/moda-intima/feminino/sutias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calcinhas",
+									"url": "/moda-intima/feminino/calcinhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Body sensual",
+									"url": "/moda-intima/feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lingerie",
+									"url": "/lingerie"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/feminino/meias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meia calça",
+									"url": "/moda-intima/feminino/meia-calca"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cintas e modeladores",
+									"url": "/moda-intima/feminino/cintas-e-modeladores"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size",
+							"url": "/plus-size/feminino-plus-size"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/plus-size/feminino-plus-size/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e jaquetas",
+									"url": "/plus-size/feminino-plus-size/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cardigans e suéteres",
+									"url": "/plus-size/feminino-plus-size/cardigans-e-sueteres"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e macacões 💫",
+									"url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/plus-size/feminino-plus-size/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas",
+									"url": "/plus-size/feminino-plus-size/blusas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/feminino-plus-size-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Saias",
+									"url": "/plus-size/feminino-plus-size/saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e bermudas",
+									"url": "/plus-size/feminino-plus-size/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/plus-size/feminino-plus-size/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e fitness",
+									"url": "/esporte/esporte-plus-feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda praia",
+									"url": "/plus-size/feminino-plus-size/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Marcas",
+							"url": "/feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Demillus",
+									"url": "/demillus"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Delcotton",
+									"url": "/delcotton"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "DelRio",
+									"url": "/feminino/delrio"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Dilady",
+									"url": "/dilady"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Disney",
+									"url": "/feminino/disney"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Trifil",
+									"url": "/trifil"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Warner",
+									"url": "/feminino/warner"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Zee Rucci",
+									"url": "/feminino/zee-rucci"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Masculino",
+					"url": "/masculino"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/masculino/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e jaquetas",
+									"url": "/masculino/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Suéteres e tricôs",
+									"url": "/masculino/sueteres-e-tricos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas",
+									"url": "/masculino/camisetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/masculino/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Polos",
+									"url": "/masculino/polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e bermudas",
+									"url": "/masculino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Regatas",
+									"url": "/masculino/regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/masculino/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/masculino-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cintos, Bolsas e Chapéus",
+									"url": "/acessorios/masculino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Relógios",
+									"url": "/relogios/masculinos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Coleções Especiais",
+							"url": "/jeans/masculino-jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/masculino-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Básicos",
+									"url": "/basicos/masculino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/personagens/masculino-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e Fitness",
+									"url": "/esporte/esporte-masculino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Surf e Praia",
+									"url": "/masculino/surf-e-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Moda Íntima",
+							"url": "/moda-intima/masculino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/masculino/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cuecas e Samba Canção",
+									"url": "/moda-intima/masculino/cuecas-e-samba-cancao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/masculino/meias"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size",
+							"url": "/plus-size/masculino-plus-size"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/plus-size/masculino-plus-size/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Suéteres e Tricôs",
+									"url": "/plus-size/masculino-plus-size/sueteres-e-tricos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas",
+									"url": "/plus-size/masculino-plus-size/camisetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/masculino-plus-size-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Regatas",
+									"url": "/plus-size/masculino-plus-size/regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e bermudas",
+									"url": "/plus-size/masculino-plus-size/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/plus-size/masculino-plus-size/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/plus-size/masculino-plus-size/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/plus-size/masculino-plus-size/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e fitness",
+									"url": "/esporte/esporte-plus-masculino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/plus-size/masculino-plus-size/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Polos",
+									"url": "/plus-size/masculino-plus-size/polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Surf e Praia",
+									"url": "/plus-size/masculino-plus-size/surf-e-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Marcas",
+							"url": "/masculino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Gangster",
+									"url": "/gangster"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Fatal",
+									"url": "/fatal"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Ecko",
+									"url": "/ecko"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Analogy",
+									"url": "/analogy"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Unique",
+									"url": "/masculino/unique"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mash",
+									"url": "/mash"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lupo",
+									"url": "/masculino/lupo"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Infantil",
+					"url": "/infantil"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Bebê Menina (0 - 3 anos)",
+							"url": "/infantil/bebe-menina--0---3-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/bebe-menina--0---3-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Regatas",
+									"url": "/infantil/bebe-menina--0---3-anos-/blusas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Saias",
+									"url": "/infantil/bebe-menina--0---3-anos-/shorts-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bodies",
+									"url": "/infantil/bebe-menina--0---3-anos-/bodies"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Conjuntos",
+									"url": "/infantil/bebe-menina--0---3-anos-/conjuntos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e Macacões",
+									"url": "/infantil/bebe-menina--0---3-anos-/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças e Leggings",
+									"url": "/infantil/bebe-menina--0---3-anos-/calcas-e-leggings"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/bebes--0---3-anos--jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/bebe-menina--0---3-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/infantil/bebe-menina--0---3-anos-/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/bebes-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas e Camisolas",
+									"url": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menina-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=infantil-menina-moda-intima&filter.idade=0-a-12-meses&page=1"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Bebê Menino (0 - 3 anos)",
+							"url": "/infantil/bebe-menino--0---3-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/bebe-menino--0---3-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/bebe-menino--0---3-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas e Regatas",
+									"url": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas",
+									"url": "/infantil/bebe-menino--0---3-anos-/bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "https://www.lojastorra.com.br/infantil/bebe-menino--0---3-anos-/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Conjuntos",
+									"url": "/infantil/bebe-menino--0---3-anos-/conjuntos?page=1"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas e Polos",
+									"url": "/infantil/bebe-menino--0---3-anos-/camisas-e-polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/bebes--0---3-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=bebes--0---3-anos--jeans&filter.genero=menino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/bebe-menino--0---3-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bodies",
+									"url": "https://www.lojastorra.com.br/infantil/bebe-menino--0---3-anos-/bodies"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Macacões",
+									"url": "https://www.lojastorra.com.br/infantil/bebe-menino--0---3-anos-/macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=bebe-menino--0---3-anos-"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/bebes-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/infantil-menino-moda-intima/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima ",
+									"url": "/moda-intima/infantil-menino-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=infantil-menino-moda-intima&filter.idade=1-a-3-anos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Meninas (4 - 8 anos)",
+							"url": "/infantil/meninas--4---8-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/meninas--4---8-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Regatas",
+									"url": "/infantil/meninas--4---8-anos-/blusas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas e Shorts",
+									"url": "/infantil/meninas--4---8-anos-/bermudas-e-shorts"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Saias e Shorts Saias",
+									"url": "/infantil/meninas--4---8-anos-/saias-e-shortsaias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças e Leggings",
+									"url": "/infantil/meninas--4---8-anos-/calcas-e-leggings"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Conjuntos",
+									"url": "/infantil/meninas--4---8-anos-/conjuntos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e Macacões",
+									"url": "/infantil/meninas--4---8-anos-/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/infantil--4--8-anos--jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/meninas--4---8-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/infantil/meninas--4---8-anos-/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/meninas-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas e Camisolas",
+									"url": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menina-moda-intima?category-1=moda-intima&category-2=infantil-menina-moda-intima&fuzzy=0&operator=and&idade=4-a-8-anos&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cidade&sort=release_desc&page=0"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Acessórios",
+									"url": "/acessorios/meninas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Meninos (4 - 8 anos)",
+							"url": "/infantil/meninos--4---8-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/meninos--4---8-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas e Regatas",
+									"url": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas e Shorts",
+									"url": "/infantil/meninos--4---8-anos-/bermudas-e-shorts"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/infantil/meninos--4---8-anos-/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Conjuntos",
+									"url": "/infantil/meninos--4---8-anos-/conjuntos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas e Polos",
+									"url": "/infantil/meninos--4---8-anos-/camisas-e-polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/infantil--4--8-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/meninos--4---8-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/infantil/meninos--4---8-anos-/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/calcados/meninos-calcados"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menino-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=infantil-menino-moda-intima&filter.idade=4-a-8-anos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/infantil-menino-moda-intima/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Acessórios",
+									"url": "/acessorios/meninos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Juvenil Feminino (10 - 16 anos)",
+							"url": "/infantil/juvenil-feminino--10---16-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Regatas",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/blusas-e-regatas?"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas, Shorts e Saias",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/bermudas-shorts-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças e Leggings",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/calcas-e-leggings"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e Macacões",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menina"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/infantil/juvenil-feminino--10---16-anos-/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas e Camisolas",
+									"url": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menina-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=infantil-menina-moda-intima&filter.idade=10-a-16-anos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Juvenil Masculino (10 - 16 anos)",
+							"url": "/infantil/juvenil-masculino--10---16-anos-"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas e Regatas",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas e Shorts",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/bermudas-e-shorts"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas e Polos",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/camisas-e-polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/moda-praia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/infantil/juvenil-masculino--10---16-anos-/personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/infantil-menino-moda-intima/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menino-moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.category-2=infantil-menino-moda-intima&filter.idade=10-a-16-anos"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Plus Size",
+					"url": "/plus-size"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Feminino ",
+							"url": "/plus-size/feminino-plus-size"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/plus-size/feminino-plus-size/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/plus-size/feminino-plus-size/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cardigans e Suéteres",
+									"url": "/plus-size/feminino-plus-size/cardigans-e-sueteres"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas",
+									"url": "/plus-size/feminino-plus-size/blusas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos e Macacões 💫",
+									"url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/plus-size/feminino-plus-size/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/plus-size/feminino-plus-size/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Saias",
+									"url": "/plus-size/feminino-plus-size/saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/plus-size/feminino-plus-size/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/feminino-plus-size-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e Fitness",
+									"url": "/esporte/esporte-plus-feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/plus-size/feminino-plus-size/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Moda Íntima Feminina",
+							"url": "/moda-intima/feminino-plus-size-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sutiãs",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/sutias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calcinhas",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/calcinhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/pijamas-feminino"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Masculino ",
+							"url": "/plus-size/masculino-plus-size"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moletons",
+									"url": "/plus-size/masculino-plus-size/moletons"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/plus-size/masculino-plus-size/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Suéteres e Tricôs",
+									"url": "/plus-size/masculino-plus-size/sueteres-e-tricos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas",
+									"url": "/plus-size/masculino-plus-size/camisetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/plus-size/masculino-plus-size/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Polos",
+									"url": "/plus-size/masculino-plus-size/polos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/plus-size/masculino-plus-size/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Regatas",
+									"url": "/plus-size/masculino-plus-size/regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisas",
+									"url": "/plus-size/masculino-plus-size/camisas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jeans",
+									"url": "/jeans/masculino-plus-size-jeans"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Esporte e Fitness",
+									"url": "/esporte/esporte-plus-masculino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Personagens",
+									"url": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=masculino-plus-size"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/plus-size/masculino-plus-size/surf-e-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Moda Íntima Masculino",
+							"url": "/moda-intima/masculino-plus-size-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cuecas e Samba Canção",
+									"url": "/moda-intima/masculino-plus-size-moda-intima/cuecas-e-samba-cancao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/masculino-plus-size-moda-intima/pijamas"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Calçados",
+					"url": "/calcados"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Feminino",
+							"url": "/calcados/feminino-calcados"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tênis",
+									"url": "/calcados/feminino-calcados/tenis"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chinelos feminino",
+									"url": "/calcados/feminino-calcados/chinelos-feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sandálias",
+									"url": "/calcados/feminino-calcados/sandalias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mocassim",
+									"url": "/calcados/feminino-calcados/mocassim"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Rasteirinhas",
+									"url": "/calcados/feminino-calcados/rasteirinhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sapatilhas",
+									"url": "/calcados/feminino-calcados/sapatilhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Scarpin",
+									"url": "/calcados/feminino-calcados/scarpin"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mule",
+									"url": "/calcados/feminino-calcados/mule"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tamancos",
+									"url": "/calcados/feminino-calcados/tamancos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Botas",
+									"url": "/calcados/feminino-calcados/botas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculino",
+							"url": "/calcados/masculino-calcados"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tênis",
+									"url": "/calcados/masculino-calcados/tenis"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sapatênis",
+									"url": "/calcados/masculino-calcados/sapatenis"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sapato social",
+									"url": "/calcados/masculino-calcados/sapato-social"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chinelos e sandálias",
+									"url": "/calcados/masculino-calcados/chinelos-e-sandalias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mocassim",
+									"url": "/calcados/masculino-calcados/mocassim"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chuteira",
+									"url": "/calcados/masculino-calcados/chuteira"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Botas",
+									"url": "/calcados/masculino-calcados/botas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Meninas",
+							"url": "/calcados/meninas-calcados"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chinelos",
+									"url": "/calcados/meninas-calcados/chinelos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sandálias",
+									"url": "/calcados/meninas-calcados/sandalias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tênis",
+									"url": "/calcados/meninas-calcados/tenis"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Botas",
+									"url": "/calcados/meninas-calcados/botas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Meninos",
+							"url": "/calcados/meninos"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chinelos",
+									"url": "/calcados/meninos-calcados/chinelos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chuteira",
+									"url": "/calcados/meninos-calcados/chuteira"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tênis",
+									"url": "/calcados/meninos-calcados/tenis-meninos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sandálias e papetes",
+									"url": "/calcados/meninos-calcados/sandalias-e-papetes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Botas",
+									"url": "/calcados/meninos-calcados/botas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Bebês",
+							"url": "/calcados/bebes-calcados"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Chinelos",
+									"url": "/calcados/bebes-calcados/chinelos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sandálias",
+									"url": "/calcados/bebes-calcados/sandalias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tênis",
+									"url": "/calcados/bebes-calcados/tenis"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Botas",
+									"url": "/calcados/bebes-calcados/botas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Marcas",
+							"url": "/calcados"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Beira Rio",
+									"url": "/beira-rio"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Dakota",
+									"url": "/dakota"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Donatta",
+									"url": "/donatta"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Havaianas",
+									"url": "/havaianas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Ipanema",
+									"url": "/ipanema"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lacoste",
+									"url": "/lacoste"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moleca",
+									"url": "/moleca"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Nike",
+									"url": "/nike"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Olympikus",
+									"url": "/olympikus"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Piccadilly",
+									"url": "/piccadilly"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Ramarim",
+									"url": "/ramarim"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Rider",
+									"url": "/rider"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Usaflex",
+									"url": "/usaflex"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vizzano",
+									"url": "/vizzano"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Zaxy",
+									"url": "/zaxy"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Topper",
+									"url": "/topper"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Casa",
+					"url": "/casa"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Cama",
+							"url": "/casa/cama?sort=release%3Adesc"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Colchas",
+									"url": "/casa/cama/colchas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jogos de Cama",
+									"url": "/casa/cama/jogos-de-cama"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lençol",
+									"url": "/casa/cama/lencol"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Travesseiros",
+									"url": "/casa/cama/travesseiros"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Fronhas",
+									"url": "/casa/cama/fronhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Porta Travesseiro",
+									"url": "/casa/cama/porta-travesseiro"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Protetores e Capas",
+									"url": "/casa/cama/protetores-e-capas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cobertores e Mantas",
+									"url": "/casa/cama/cobertores-e-mantas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Mesa",
+							"url": "/casa/mesa"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Toalhas de Mesa",
+									"url": "/casa/mesa/toalhas-de-mesa"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pano de Copa",
+									"url": "/casa/mesa/pano-de-copa"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lugar Americano",
+									"url": "/casa/mesa/acessorios"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Decoração",
+							"url": "/casa/decoracao"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mantas para Sofás",
+									"url": "/casa/decoracao/mantas-para-sofas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Almofadas",
+									"url": "/casa/decoracao/almofadas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Capas para Almofadas",
+									"url": "/casa/decoracao/capas-para-almofadas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Capas para Sofás",
+									"url": "/casa/decoracao/capas-para-sofas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Banho",
+							"url": "/casa/banho"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Roupão",
+									"url": "/casa/banho/roupao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Toalhas",
+									"url": "/casa/banho/toalhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tapetes",
+									"url": "/casa/banho/tapetes"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Tapetes",
+							"url": "/casa/tapetes"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sala e Quarto",
+									"url": "/casa/tapetes/sala-e-quarto"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Capachos",
+									"url": "/casa/tapetes/capachos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cozinha",
+									"url": "/casa/tapetes/cozinha"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Passadeira",
+									"url": "/casa/tapetes/passadeira"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tapetinhos",
+									"url": "/casa/tapetes/tapetinhos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Cortinas",
+							"url": "/casa/cortinas"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sala e Quarto",
+									"url": "/casa/cortinas/sala-e-quarto"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Black-Out",
+									"url": "/casa/cortinas/black-out"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cozinha",
+									"url": "/casa/cortinas/cozinha"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Varão",
+									"url": "/casa/cortinas/varao"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Infantil",
+							"url": "/casa/infantil"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cama",
+									"url": "/casa/infantil/cama"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Banho",
+									"url": "/casa/infantil/banho"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Decoração",
+									"url": "/casa/infantil/decoracao"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Jeans",
+					"url": "/jeans"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Feminino",
+							"url": "/jeans/feminino-jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Jaquetas e Parkas",
+									"url": "/jeans/feminino-jeans/jaquetas-e-parkas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/feminino-jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/jeans/feminino-jeans/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestido e Macacões",
+									"url": "/jeans/feminino-jeans/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Saias",
+									"url": "/jeans/feminino-jeans/saia"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Camisas",
+									"url": "/jeans/feminino-jeans/blusas-e-camisas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Feminino ",
+							"url": "/jeans/feminino-plus-size-jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/feminino-plus-size-jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas, Shorts e Saias",
+									"url": "/jeans/feminino-plus-size-jeans/bermudas-shorts-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos, Macacões e Tops",
+									"url": "/jeans/feminino-plus-size-jeans/vestidos-macacoes-e-tops"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculino",
+							"url": "/jeans/masculino-jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/masculino-jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas",
+									"url": "/jeans/masculino-jeans/bermudas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Masculino ",
+							"url": "/jeans/masculino-plus-size-jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/masculino-plus-size-jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Bermudas",
+									"url": "/jeans/masculino-plus-size-jeans/bermuda"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Bebês (0-3 anos)",
+							"url": "/jeans/bebes--0---3-anos--jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/bebes--0---3-anos--jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts, Bermudas e Saias",
+									"url": "/jeans/bebes--0---3-anos--jeans/shorts-bermudas-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestidos, Macacões e Tops",
+									"url": "/jeans/bebes--0---3-anos--jeans/vestidos-macacoes-e-tops"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Infantil (4 - 8 anos)",
+							"url": "/jeans/infantil--4--8-anos--jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/infantil--4--8-anos--jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts, Bermudas e Saias",
+									"url": "/jeans/infantil--4--8-anos--jeans/shorts-bermudas-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestido e Macacões",
+									"url": "/jeans/infantil--4--8-anos--jeans/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tops e Jaquetas",
+									"url": "/jeans/infantil--4--8-anos--jeans/tops-e-jaquetas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Juvenil (10 - 16 anos)",
+							"url": "/jeans/juvenil---10---16-anos--jeans"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/jeans/juvenil---10---16-anos--jeans/calcas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts, Bermudas e Saias",
+									"url": "/jeans/juvenil---10---16-anos--jeans/shorts-bermudas-e-saias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Vestido e Macacões",
+									"url": "/jeans/juvenil---10---16-anos--jeans/vestidos-e-macacoes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tops e Jaquetas",
+									"url": "/jeans/juvenil---10---16-anos--jeans/tops-e-jaqueta"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Básicos",
+					"url": "/basicos"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Feminino",
+							"url": "/basicos/feminino"
+						}
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculino",
+							"url": "/basicos/masculino"
+						}
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Infantil",
+							"url": "/basicos/infantil"
+						}
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size",
+							"url": "/basicos/plus-size"
+						}
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Esporte",
+					"url": "/esporte"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Feminino",
+							"url": "/esporte/esporte-feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/esporte/esporte-feminino/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Regatas",
+									"url": "/esporte/esporte-feminino/blusas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/esporte/esporte-feminino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tops",
+									"url": "/esporte/esporte-feminino/tops"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças e Leggings",
+									"url": "/esporte/esporte-feminino/calcas-e-leggings"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Macacões",
+									"url": "/esporte/esporte-feminino/macacoes"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculino",
+							"url": "/esporte/esporte-masculino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/esporte/esporte-masculino/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas, Polos e Regatas",
+									"url": "/esporte/esporte-masculino/camisetas-polos-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/esporte/esporte-masculino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/esporte/esporte-masculino/calcas"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Feminino",
+							"url": "/esporte/esporte-plus-feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Blusas e Regatas",
+									"url": "/esporte/esporte-plus-feminino/blusas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/esporte/esporte-plus-feminino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Tops",
+									"url": "/esporte/esporte-plus-feminino/tops"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças e Leggings",
+									"url": "/esporte/esporte-plus-feminino/calcas-e-leggings"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Masculino ",
+							"url": "/esporte/esporte-plus-masculino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casacos e Jaquetas",
+									"url": "/esporte/esporte-plus-masculino/casacos-e-jaquetas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisetas e Regatas",
+									"url": "/esporte/esporte-plus-masculino/camisetas-e-regatas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Shorts e Bermudas",
+									"url": "/esporte/esporte-plus-masculino/shorts-e-bermudas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calças",
+									"url": "/esporte/esporte-masculino/calcas"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Relógios",
+					"url": "/relogios"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Femininos",
+							"url": "/relogios/femininos"
+						}
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculinos",
+							"url": "/relogios/masculinos"
+						}
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Marcas",
+							"url": "/condor"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Condor",
+									"url": "/condor"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lince",
+									"url": "/lince"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Orient",
+									"url": "/orient"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "X Watch",
+									"url": "/x-watch"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Beleza",
+					"url": "/perfumes"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Perfumes",
+							"url": "/perfumes"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Feminino",
+									"url": "/perfumes/femininos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Masculino",
+									"url": "/perfumes/masculinos"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Marcas",
+							"url": "/fiorucci"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Fiorucci",
+									"url": "/fiorucci"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "La Rive",
+									"url": "/la-rive"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Phytoderm",
+									"url": "/phytoderm"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Moda Íntima",
+					"url": "/moda-intima"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Feminino",
+							"url": "https://www.lojastorra.com.br/moda-intima/feminino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calcinhas",
+									"url": "/moda-intima/feminino/calcinhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sutiãs",
+									"url": "/moda-intima/feminino/sutias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisolas",
+									"url": "/moda-intima/feminino/camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "https://www.lojastorra.com.br/moda-intima/feminino/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cintas e Modeladores",
+									"url": "/moda-intima/feminino/cintas-e-modeladores"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/feminino/meias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meia Calça",
+									"url": "/moda-intima/feminino/meia-calca"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/feminino/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Feminino",
+							"url": "/moda-intima/feminino-plus-size-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calcinhas",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/calcinhas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sutiãs",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/sutias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Camisolas",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/feminino-plus-size-moda-intima/pijamas-feminino"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/plus-size/feminino-plus-size/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Masculino",
+							"url": "/moda-intima/masculino"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cuecas e Samba Canção",
+									"url": "/moda-intima/masculino/cuecas-e-samba-cancao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/masculino/meias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/masculino/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/masculino/surf-e-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Plus Size Masculino",
+							"url": "/moda-intima/masculino-plus-size-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cuecas e Samba Canção",
+									"url": "/moda-intima/masculino-plus-size-moda-intima/cuecas-e-samba-cancao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/masculino-plus-size-moda-intima/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/plus-size/masculino-plus-size/surf-e-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Infantil Menina",
+							"url": "/moda-intima/infantil-menina-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/moda-intima/infantil-menina-moda-intima/moda-intima"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas e Camisolas",
+									"url": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Conjuntos",
+									"url": "/moda-intima/infantil-menina-moda-intima/conjuntos"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/infantil-menina-moda-intima/meias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/meninas--4---8-anos-/moda-praia"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Infantil Menino",
+							"url": "/moda-intima/infantil-menino-moda-intima"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cuecas",
+									"url": "/moda-intima/infantil-menino-moda-intima/cuecas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Meias",
+									"url": "/moda-intima/infantil-menino-moda-intima/meias"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pijamas",
+									"url": "/moda-intima/infantil-menino-moda-intima/pijamas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Praia",
+									"url": "/infantil/meninas--4---8-anos-/moda-praia"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "regular",
+					"text": "Personagens",
+					"url": "/personagens"
+				},
+				"children": [
+					{
+						"label": {
+							"highlightType": "regular"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Infantil",
+									"url": "/personagens/infantil-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Feminino",
+									"url": "/personagens/feminino-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Masculino",
+									"url": "/personagens/masculino-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Plus Size",
+									"url": "/personagens/plus-size"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Casa",
+									"url": "/personagens/casa-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Calçados",
+									"url": "/personagens/calcados-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Moda Íntima",
+									"url": "/personagens/moda-intima-personagens"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Acessórios",
+									"url": "/personagens/acessorios-personagens"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Mundos",
+							"url": "/disney"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Disney",
+									"url": "/disney"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Marvel",
+									"url": "/marvel"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "DC",
+									"url": "/dc"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lol Surprise",
+									"url": "/lol-surprise"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Hello Kitty",
+									"url": "/hello-kitty"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Looney Tunes",
+									"url": "/looney-tunes"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Cartoon Network",
+									"url": "/cartoon-network"
+								}
+							}
+						]
+					},
+					{
+						"label": {
+							"highlightType": "regular",
+							"text": "Personagens Favoritos",
+							"url": "/mickey"
+						},
+						"children": [
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Mickey",
+									"url": "/mickey"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Minnie",
+									"url": "/minnie"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Batman",
+									"url": "/batman"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Capitão América",
+									"url": "/capitao-america"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Homem Aranha",
+									"url": "/homem-aranha"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Hulk",
+									"url": "/hulk"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Sonic",
+									"url": "/sonic"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Lilo Stitch",
+									"url": "/lilo-stitch"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Pernalonga",
+									"url": "/pernalonga"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "As Meninas Superpoderosas",
+									"url": "/meninas-superpoderosas"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Marie",
+									"url": "/marie"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Rei Leão",
+									"url": "/rei-leao"
+								}
+							},
+							{
+								"label": {
+									"highlightType": "regular",
+									"text": "Rick e Morty ",
+									"url": "/rick-and-morty"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"label": {
+					"highlightType": "outlet",
+					"text": "Outlet",
+					"url": "/outlet"
+				}
+			}
+		]
+	},
+	"useAlgoliaAutocomplete": true,
+	"logo": {
+		"image": {
+			"alt": "Logo - Lojas Torra",
+			"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png",
+			"width": 100,
+			"height": 100
+		},
+		"alt": "Logo - Lojas Torra",
+		"goToHome": true,
+		"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png"
+	},
+	"__resolveType": "site/sections/Header.tsx"
+}

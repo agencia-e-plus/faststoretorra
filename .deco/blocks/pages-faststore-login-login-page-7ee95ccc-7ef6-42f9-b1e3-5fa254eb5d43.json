@@ -1,0 +1,39 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Login Page",
+	"path": "/__faststore-cms/login/7ee95ccc-7ef6-42f9-b1e3-5fa254eb5d43",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"titleIcon": {},
+			"showLoader": true,
+			"errorState": {
+				"errorId": {},
+				"fromUrl": {}
+			},
+			"title": "Loading",
+			"__resolveType": "site/sections/EmptyState.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"__settings": {},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "login",
+		"documentId": "7ee95ccc-7ef6-42f9-b1e3-5fa254eb5d43",
+		"id": "7ee95ccc-7ef6-42f9-b1e3-5fa254eb5d43",
+		"versionId": "5a418de9-38a6-40eb-b905-351e9e2a245d",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 8,
+		"routePrimary": true,
+		"originalSlug": null,
+		"sectionIds": [null, "c4329db7-32e0-4296-a5a3-89685ce3235d", null]
+	}
+}

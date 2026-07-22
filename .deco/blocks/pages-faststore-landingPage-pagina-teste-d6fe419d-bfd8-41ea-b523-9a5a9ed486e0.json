@@ -1,0 +1,40 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Pagina Teste",
+	"path": "/__faststore-cms/landingPage/d6fe419d-bfd8-41ea-b523-9a5a9ed486e0",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/",
+		"title": "FastStore Starter",
+		"description": "A beautifully designed store"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/",
+			"title": "FastStore Starter",
+			"description": "A beautifully designed store"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "d6fe419d-bfd8-41ea-b523-9a5a9ed486e0",
+		"id": "d6fe419d-bfd8-41ea-b523-9a5a9ed486e0",
+		"versionId": "2156377d-9dd8-4c86-a470-96039e6534bb",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 146,
+		"routePrimary": false,
+		"originalSlug": "/",
+		"sectionIds": [null, null]
+	}
+}

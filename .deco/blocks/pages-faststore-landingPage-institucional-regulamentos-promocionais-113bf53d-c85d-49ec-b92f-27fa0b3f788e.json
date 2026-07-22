@@ -1,0 +1,94 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Regulamentos Promocionais",
+	"path": "/institucional/regulamentos-promocionais",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"label": "Regulamentos Promocionais",
+					"url": "/institucional/regulamentos-promocionais"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"__resolveType": "site/sections/InstitutionalMenu.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Regulamentos Promocionais",
+			"section": "<p><strong>Campanhas e Promoções</strong><br>As campanhas e promoções são válidas em itens selecionados e enquanto durarem os estoques. E atenção porque muitas das promoções não se aplicam à produtos que já estão com outros descontos. Para saber mais sobre os regulamentos de alguma campanha ou ação promocional, leia o banner específico da promoção. Todas as comunicações da loja virtual Torra podem possuir imagens meramente ilustrativas e podem ser encerradas a qualquer momento, sem aviso prévio. O valor da oferta é garantido somente após a finalização do pedido.<br><br>Caso uma campanha ou promoção seja desativada, os preços dos itens que já estão no carrinho podem sofrer variação, sem aviso prévio. Os valores dos produtos não levam em conta o valor do frete, que é calculado de acordo com a localização e a modalidade de entrega escolhida na finalização do pedido. As condições de frete podem variar conforme as promoções. Atente-se às comunicações dos banners e do site.</p>\n<p></p>\n<p><strong>Campanha Quinzena Renove a sua casa</strong></p>\n<p>*Parcelamento no Cartão Torra em 10x com juros de 8,90% ao mês, durante o período 26/02/2025 até 11/03/2025. Exceto para produtos da categoria: beleza e utilidades domésticas. O Cartão Torra é gerido por Torra Torra Administradora, a adesão do cartão está sujeita à análise de crédito. Haverá incidência de Tarifa Administrativa ou Bonificada nos casos elegíveis para cada fatura emitida, de acordo com a contratação do cliente. Verifique o seu limite disponível e as condições gerais em uma de nossas lojas ou no site cartaotorra.com.br</p>\n<p></p>\n<p><strong>Cupom</strong><br>Os cupons de desconto ou para uma ação promocional de frete, não são cumulativos entre si, portanto não é possível utilizar dois ou mais cupons em uma mesma compra. As promoções de cupons são limitadas por data de validade e enquanto durarem os estoques.<br>A Lojas Torra disponibiliza cupons de desconto através da página (<a href=\"https://www.lojastorra.com.br/cupons-torra\" target=\"_self\">https://www.lojastorra.com.br/cupons-torra</a>) para que os clientes possam utilizar em suas compras realizadas, exclusivamente, nos canais digitais da Torra: site, APP e Whatsapp. Ressaltamos que os cupons não são cumulativos com outras promoções disponíveis, são válidos por tempo determinado nos regulamentos e não se aplicam se tiver peças remarcadas.</p>\n<p>Em caso de <strong>cupons exclusivos para clientes selecionados</strong>, como por exemplo: (i) pesquisa, (ii) ações específicas, (iii) promoções personalizadas, etc, é vetado o compartilhamento dos cupons informados com terceiros, uma vez que está vinculado ao CPF e e-mail do cliente selecionado para finalidade específica. Os pedidos gerados com os cupons exclusivos devem sempre conter valor mínimo na compra, uma vez que a Lojas Torra não gera pedidos com valor zerado. A Lojas Torra reserva-se o direito de proceder com o cancelamento de qualquer pedido de compra identificado que não atenda às condições aqui descritas, quando da utilização de tais cupons.</p>\n<p></p>\n<p><strong>Combo</strong><br>Promoção Leve 3 Pague 2 - condicionada à compra efetiva de 3 (três) produtos que estejam participando da promoção. Na compra das 3 peças, obrigatoriamente, o produto de menor valor não é cobrado! A promoção é válida somente para os produtos da respectiva coleção.<br>Vale destacar sobre o Leve 3 pague 2:<br>1) O Desconto é cumulativo, exemplo: na compra de 6 produtos, pague 4.<br>2) Ao combinar com outra promoção ou cupom de desconto, será válido somente um desconto, de acordo com as regras das campanhas.<br>3) Caso haja necessidade de troca ou devolução de um ou mais produtos comprados na promoção, o valor do Vale Troca ou Ressarcimento será o valor que consta em sua nota fiscal, que já considera o desconto aplicado. Promoção válida somente para produtos vendidos e entregues pela Lojas Torra, enquanto durarem os estoques, podendo ser suspensa sem necessidade de aviso prévio.</p>\n<p></p>\n<p><strong>Desconto Progressivo</strong><br>Em ações identificadas como Desconto Progressivo, os descontos dos produtos serão concedidos na finalização de cada pedido.<br>Para obter a vantagem, é necessário adquirir o valor mínimo em produtos indicado na comunicação da loja virtual. O Desconto Progressivo pode ter duas ou mais faixas de valores e para cada delas você terá direito a um desconto diferente<br>As promoções de Desconto Progressivo são sempre válidas exclusivamente para uma lista de produtos selecionados. Observe se os itens que você escolheu fazem parte da seleção.<br><br>As ações de Desconto Progressivo são limitadas por data de validade e enquanto durarem os estoques.</p>\n<p><br>Promoções por Meio de pagamento</p>\n<p><br>Cartão Torra: Ganhe 10% de desconto em sua primeira compra no site com o Cartão Torra.</p>\n<p><br>As promoções vinculadas aos meios de pagamento podem não ser compatíveis para acumulo de promoções. Leia as regras de cada promoção. A Lojas Torra se reserva o direito de desabilitar as campanhas a qualquer momento, sem a necessidade de aviso prévio, mesmo com comunicações ativas no site ou APP.</p>\n<p></p>\n<p>Dúvidas sobre as Promoções na loja virtual Torra</p>\n<p><br>Em caso de dúvidas, entre em contato com a Central de Atendimento da Loja Virtual Torra no link: <a href=\"https://www.lojastorra.com.br/fale-conosco\" target=\"_self\">\"Fale Conosco\"</a></p>\n<p><br>Aproveite os descontos da Lojas Torra e conte com a gente!</p>\n<p></p>\n<p>Parcelamento no Cartão Torra em 8x com juros de 8,90% ao mês e até 60 dias para começar a pagar (durante o período de compras compreendido entre 01/09/2025 a 30/09/2025). O Cartão Torra é gerido por Torra Torra Administradora, a adesão do cartão está sujeita à análise de crédito. Haverá incidência de Tarifa Administrativa ou Bonificada nos casos elegíveis para cada fatura emitida, de acordo com a contratação do cliente. Verifique o seu limite disponível e as condições gerais em uma de nossas lojas ou no site <a href=\"http://cartaotorra.com.br/\" target=\"_self\">cartaotorra.com.br</a>. Condição válida nas lojas participantes: Piracicaba, Campinas, Jundiaí e Belém.</p>\n<p></p>\n<p><a href=\"https://www.lojastorra.com.br/institucional/cupons-pesquisa\" target=\"_self\"><strong>ACESSE O REGULAMENTO DA PESQUISA AGOSTO 2024</strong></a></p>\n",
+			"__resolveType": "site/sections/Paragraph.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/institucional/regulamentos-promocionais",
+		"title": "Regulamentos Promocionais",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/institucional/regulamentos-promocionais",
+			"title": "Regulamentos Promocionais",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "113bf53d-c85d-49ec-b92f-27fa0b3f788e",
+		"id": "113bf53d-c85d-49ec-b92f-27fa0b3f788e",
+		"versionId": "75a05c15-f7af-4b9e-b69a-70500c38118e",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 140,
+		"routePrimary": true,
+		"originalSlug": "/institucional/regulamentos-promocionais",
+		"sectionIds": [null, "1780926474949", "1780425961327", "1781027392888", null],
+		"draftjs": [
+			{
+				"path": "sections[3].data.section",
+				"value": "{\"blocks\":[{\"key\":\"ekla0\",\"text\":\"Campanhas e Promoções\\nAs campanhas e promoções são válidas em itens selecionados e enquanto durarem os estoques. E atenção porque muitas das promoções não se aplicam à produtos que já estão com outros descontos. Para saber mais sobre os regulamentos de alguma campanha ou ação promocional, leia o banner específico da promoção. Todas as comunicações da loja virtual Torra podem possuir imagens meramente ilustrativas e podem ser encerradas a qualquer momento, sem aviso prévio. O valor da oferta é garantido somente após a finalização do pedido.\\n\\nCaso uma campanha ou promoção seja desativada, os preços dos itens que já estão no carrinho podem sofrer variação, sem aviso prévio. Os valores dos produtos não levam em conta o valor do frete, que é calculado de acordo com a localização e a modalidade de entrega escolhida na finalização do pedido. As condições de frete podem variar conforme as promoções. Atente-se às comunicações dos banners e do site.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":21,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"3d8r1\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8ecdu\",\"text\":\"Campanha Quinzena Renove a sua casa\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":35,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"mjku\",\"text\":\"*Parcelamento no Cartão Torra em 10x com juros de 8,90% ao mês, durante o período 26/02/2025 até 11/03/2025. Exceto para produtos da categoria: beleza e utilidades domésticas. O Cartão Torra é gerido por Torra Torra Administradora, a adesão do cartão está sujeita à análise de crédito. Haverá incidência de Tarifa Administrativa ou Bonificada nos casos elegíveis para cada fatura emitida, de acordo com a contratação do cliente. Verifique o seu limite disponível e as condições gerais em uma de nossas lojas ou no site cartaotorra.com.br\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"au346\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"ckutm\",\"text\":\"Cupom\\nOs cupons de desconto ou para uma ação promocional de frete, não são cumulativos entre si, portanto não é possível utilizar dois ou mais cupons em uma mesma compra. As promoções de cupons são limitadas por data de validade e enquanto durarem os estoques.\\nA Lojas Torra disponibiliza cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que os clientes possam utilizar em suas compras realizadas, exclusivamente, nos canais digitais da Torra: site, APP e Whatsapp. Ressaltamos que os cupons não são cumulativos com outras promoções disponíveis, são válidos por tempo determinado nos regulamentos e não se aplicam se tiver peças remarcadas.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":5,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":327,\"length\":42,\"key\":0}],\"data\":{}},{\"key\":\"9lbo3\",\"text\":\"Em caso de cupons exclusivos para clientes selecionados, como por exemplo: (i) pesquisa, (ii) ações específicas, (iii) promoções personalizadas, etc, é vetado o compartilhamento dos cupons informados com terceiros, uma vez que está vinculado ao CPF e e-mail do cliente selecionado para finalidade específica. Os pedidos gerados com os cupons exclusivos devem sempre conter valor mínimo na compra, uma vez que a Lojas Torra não gera pedidos com valor zerado. A Lojas Torra reserva-se o direito de proceder com o cancelamento de qualquer pedido de compra identificado que não atenda às condições aqui descritas, quando da utilização de tais cupons.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":11,\"length\":44,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"d7ib6\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"e4pto\",\"text\":\"Combo\\nPromoção Leve 3 Pague 2 - condicionada à compra efetiva de 3 (três) produtos que estejam participando da promoção. Na compra das 3 peças, obrigatoriamente, o produto de menor valor não é cobrado! A promoção é válida somente para os produtos da respectiva coleção.\\nVale destacar sobre o Leve 3 pague 2:\\n1) O Desconto é cumulativo, exemplo: na compra de 6 produtos, pague 4.\\n2) Ao combinar com outra promoção ou cupom de desconto, será válido somente um desconto, de acordo com as regras das campanhas.\\n3) Caso haja necessidade de troca ou devolução de um ou mais produtos comprados na promoção, o valor do Vale Troca ou Ressarcimento será o valor que consta em sua nota fiscal, que já considera o desconto aplicado. Promoção válida somente para produtos vendidos e entregues pela Lojas Torra, enquanto durarem os estoques, podendo ser suspensa sem necessidade de aviso prévio.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":5,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"edi7l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8upmc\",\"text\":\"Desconto Progressivo\\nEm ações identificadas como Desconto Progressivo, os descontos dos produtos serão concedidos na finalização de cada pedido.\\nPara obter a vantagem, é necessário adquirir o valor mínimo em produtos indicado na comunicação da loja virtual. O Desconto Progressivo pode ter duas ou mais faixas de valores e para cada delas você terá direito a um desconto diferente\\nAs promoções de Desconto Progressivo são sempre válidas exclusivamente para uma lista de produtos selecionados. Observe se os itens que você escolheu fazem parte da seleção.\\n\\nAs ações de Desconto Progressivo são limitadas por data de validade e enquanto durarem os estoques.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":20,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"9v39t\",\"text\":\"\\nPromoções por Meio de pagamento\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9dpdu\",\"text\":\"\\nCartão Torra: Ganhe 10% de desconto em sua primeira compra no site com o Cartão Torra.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8ud10\",\"text\":\"\\nAs promoções vinculadas aos meios de pagamento podem não ser compatíveis para acumulo de promoções. Leia as regras de cada promoção. A Lojas Torra se reserva o direito de desabilitar as campanhas a qualquer momento, sem a necessidade de aviso prévio, mesmo com comunicações ativas no site ou APP.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9q1eg\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"2djc\",\"text\":\"Dúvidas sobre as Promoções na loja virtual Torra\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"v92g\",\"text\":\"\\nEm caso de dúvidas, entre em contato com a Central de Atendimento da Loja Virtual Torra no link: \\\"Fale Conosco\\\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":98,\"length\":14,\"key\":1}],\"data\":{}},{\"key\":\"5k3e6\",\"text\":\"\\nAproveite os descontos da Lojas Torra e conte com a gente!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8bni7\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9sjt7\",\"text\":\"Parcelamento no Cartão Torra em 8x com juros de 8,90% ao mês e até 60 dias para começar a pagar (durante o período de compras compreendido entre 01/09/2025 a 30/09/2025). O Cartão Torra é gerido por Torra Torra Administradora, a adesão do cartão está sujeita à análise de crédito. Haverá incidência de Tarifa Administrativa ou Bonificada nos casos elegíveis para cada fatura emitida, de acordo com a contratação do cliente. Verifique o seu limite disponível e as condições gerais em uma de nossas lojas ou no site cartaotorra.com.br. Condição válida nas lojas participantes: Piracicaba, Campinas, Jundiaí e Belém.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":514,\"length\":18,\"key\":2}],\"data\":{}},{\"key\":\"451ge\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"cl5qd\",\"text\":\"ACESSE O REGULAMENTO DA PESQUISA AGOSTO 2024\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":44,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":0,\"length\":44,\"key\":3}],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/cupons-torra\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/cupons-torra\"}},\"1\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/fale-conosco\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/fale-conosco\"}},\"2\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"http://cartaotorra.com.br/\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"http://cartaotorra.com.br/\"}},\"3\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/institucional/cupons-pesquisa\",\"rel\":\"noopener\",\"target\":\"_self\",\"url\":\"https://www.lojastorra.com.br/institucional/cupons-pesquisa\"}}}}"
+			}
+		]
+	}
+}

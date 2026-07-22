@@ -11,3 +11,4 @@ src/styles.generated.css
 vtex.env
 *.py
 *.sh
+.gitignore

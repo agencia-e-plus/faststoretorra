@@ -1,0 +1,162 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Vestidos e Macacões Plus Size",
+	"path": "/macacao-feminino-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Feminino Plus Size",
+					"url": "/plus-size/feminino-plus-size"
+				},
+				{
+					"label": "Vestidos e Macacões Plus Size",
+					"url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Plus Size"
+					},
+					{
+						"key": "category-2",
+						"value": "Vestidos e Macacões"
+					},
+					{
+						"key": "gênero",
+						"value": "Feminino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p></p>\n",
+					"title": "Vestidos e Macacões Plus Size"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/macacao-feminino-plus-size",
+		"title": "Vestidos e Macacão Plus Size | Compre na Lojas Torra",
+		"description": "Vestido longo, vestido midi, canelado ou outros. Seja qual for seu estilo, a Lojas Torra é a melhor escolha para vestidos plus size. Confira!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/macacao-feminino-plus-size",
+			"title": "Vestidos e Macacão Plus Size | Compre na Lojas Torra",
+			"description": "Vestido longo, vestido midi, canelado ou outros. Seja qual for seu estilo, a Lojas Torra é a melhor escolha para vestidos plus size. Confira!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "d711f57d-078d-4a1b-9885-9a77537c0403",
+		"id": "d711f57d-078d-4a1b-9885-9a77537c0403",
+		"versionId": "3bbad53f-d9fd-4efc-ba5e-7fda8adc5de9",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 53,
+		"routePrimary": true,
+		"originalSlug": "/macacao-feminino-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

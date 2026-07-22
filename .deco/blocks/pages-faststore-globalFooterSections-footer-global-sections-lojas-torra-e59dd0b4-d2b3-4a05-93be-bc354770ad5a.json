@@ -1,0 +1,49 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Footer Global Sections - Lojas Torra",
+	"path": "/__faststore-cms/globalFooterSections/e59dd0b4-d2b3-4a05-93be-bc354770ad5a",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<p>.</p>\n",
+			"__resolveType": "site/sections/Paragraph.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"__settings": {},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "globalFooterSections",
+		"documentId": "e59dd0b4-d2b3-4a05-93be-bc354770ad5a",
+		"id": "e59dd0b4-d2b3-4a05-93be-bc354770ad5a",
+		"versionId": "0f1025dc-26a7-4d00-bd81-bc0fcef7df55",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 5,
+		"routePrimary": true,
+		"originalSlug": null,
+		"sectionIds": [null, "1782826442578", null],
+		"draftjs": [
+			{
+				"path": "sections[1].data.section",
+				"value": "{\"blocks\":[{\"key\":\"dsho6\",\"text\":\".\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

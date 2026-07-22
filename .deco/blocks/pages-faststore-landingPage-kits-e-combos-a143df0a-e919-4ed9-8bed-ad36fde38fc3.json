@@ -1,0 +1,145 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Kits e Combos",
+	"path": "/kits-e-combos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"url": "/kits-e-combos",
+					"label": " Kit's e Combos"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "5231"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Kits e Combos de moda para toda a família",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/kits-e-combos",
+		"title": "Kits e Combos: Meias, Cuecas, Calcinhas e Muito Mais",
+		"description": "Encontre kits e combos de meias, calcinhas, cuecas e sutiãs para toda a família com conforto, qualidade e ótimo custo-benefício. Aproveite!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/kits-e-combos",
+			"title": "Kits e Combos: Meias, Cuecas, Calcinhas e Muito Mais",
+			"description": "Encontre kits e combos de meias, calcinhas, cuecas e sutiãs para toda a família com conforto, qualidade e ótimo custo-benefício. Aproveite!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "a143df0a-e919-4ed9-8bed-ad36fde38fc3",
+		"id": "a143df0a-e919-4ed9-8bed-ad36fde38fc3",
+		"versionId": "13fd2fc2-5a83-4028-b67b-2fdfdc20772f",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 20,
+		"routePrimary": true,
+		"originalSlug": "/kits-e-combos",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

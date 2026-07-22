@@ -6,17 +6,23 @@
 	"scripts": {
 		"clear": "rm -rf node_modules .next .faststore",
 		"setup": "bun run clear && bun install && bun prepub",
-		"dev": "concurrently 'bun run start:faststore' 'bun run start:tailwind'",
+		"dev": "bun run deco:runtime && concurrently 'bun run start:faststore' 'bun run start:tailwind'",
 		"start:faststore": "faststore dev",
 		"start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch",
 		"start": "faststore start",
-		"build": "faststore build",
+		"build": "bun run deco:runtime && faststore build",
 		"test": "faststore test",
+		"test:deco-codegen": "bun test scripts/generate-deco-sections.test.ts",
+		"test:deco-cms": "bun run deco:runtime && bun test scripts/deco/*.test.ts",
 		"gens": "bun scripts/gens.ts && bun fmt",
 		"sync": "bun scripts/gens.ts && faststore cms-sync && bun fmt",
+		"deco:adapters": "bun scripts/generate-deco-sections.ts",
+		"deco:import": "bun scripts/deco/import-faststore-cms.ts",
+		"deco:runtime": "bun scripts/deco/build-runtime.ts",
+		"deco:generate": "bun scripts/deco/generate.ts",
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css",
 		"icons": "bun scripts/generate-icons.ts",
-		"prepub": "bun run tailwind && bun run icons && bun run gens && bun fmt",
+		"prepub": "bun run tailwind && bun run icons && bun run gens && bun run deco:runtime && bun fmt",
 		"fmt": "prettier --write ."
 	},
 	"dependencies": {
@@ -38,6 +44,8 @@
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
+		"@decocms/blocks": "7.20.7",
+		"@decocms/blocks-cli": "7.20.7",
 		"@lhci/cli": "^0.9.0",
 		"@tailwindcss/cli": "^4.2.2",
 		"@testing-library/cypress": "^10.0.1",
@@ -52,12 +60,15 @@
 		"cypress-axe": "^1.5.0",
 		"cypress-wait-until": "^2.0.1",
 		"daisyui": "^5.5.19",
+		"esbuild": "0.28.0",
 		"immer": "^11.1.4",
+		"json-schema-to-typescript": "15.0.4",
 		"lefthook": "^2.1.9",
 		"prettier": "^3.8.3",
 		"prettier-plugin-tailwindcss": "^0.7.2",
 		"tailwindcss": "^4.2.2",
-		"typescript": "5.9.3"
+		"typescript": "5.9.3",
+		"urlpattern-polyfill": "^10.1.0"
 	},
 	"volta": {
 		"node": "24.0.2",

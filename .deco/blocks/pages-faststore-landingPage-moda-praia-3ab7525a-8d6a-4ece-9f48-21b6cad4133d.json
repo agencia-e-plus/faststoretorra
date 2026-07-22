@@ -1,0 +1,130 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Moda Praia",
+	"path": "/moda-praia",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Moda Praia",
+					"url": "/moda-praia"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "discount_desc",
+				"clusterId": "4199"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "MODA PRAIA",
+					"description": "<p>Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.</p>\n<p>As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.</p>\n<p>Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!</p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/moda-praia",
+		"title": "Moda Praia",
+		"description": "Veja os nossos modelos de Moda Praia para o verão. Acesse nosso site e encontre o melhor preço! Confira as condições especiais!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/moda-praia",
+			"title": "Moda Praia",
+			"description": "Veja os nossos modelos de Moda Praia para o verão. Acesse nosso site e encontre o melhor preço! Confira as condições especiais!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "3ab7525a-8d6a-4ece-9f48-21b6cad4133d",
+		"id": "3ab7525a-8d6a-4ece-9f48-21b6cad4133d",
+		"versionId": "0633cc54-7ac8-4609-b3b9-ab0cd9d984d3",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 90,
+		"routePrimary": true,
+		"originalSlug": "/moda-praia",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"vhrd\",\"text\":\"As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"2egjc\",\"text\":\"Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

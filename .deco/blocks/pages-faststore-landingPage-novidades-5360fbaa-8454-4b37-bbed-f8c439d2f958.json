@@ -1,0 +1,126 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Novidades",
+	"path": "/novidades",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"label": "Novidades",
+					"url": "/novidades"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "4868"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Confira todas as novidades que a Lojas Torra oferece para você. Navegue pela nossa página de Novidades e encontre tudo que precisa em roupas, lingeries, calçados e itens para casa. Faça como os clientes que já amam a Lojas Torra e compre agora!</p>\n",
+					"title": "Novidades"
+				}
+			],
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "32px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/novidades"
+							}
+						]
+					},
+					"description": "<h2>Novidade Lojas Torra — Conheça todos os nossos produtos!</h2>\n<p>A Lojas Torra está presente no mercado há mais de 30 anos, sempre oferecendo moda com preços baixos e roupas acessíveis, com produtos de qualidade.</p>\n<p>Para quem já conhece a nossa loja online e quer sempre estar atenta às <strong>novidades do momento</strong>, esse é o lugar certo! Aqui nesta seção você pode encontrar um pouquinho de tudo, desde roupas e <a href=\"https://www.lojastorra.com.br/calcados\" target=\"_self\">calçados </a>até toalhas e outras peças de enxoval.</p>\n<p>Mantenha-se sempre antenada nas novidades do varejo e conheça todas as opções disponíveis aqui em nossa loja!</p>\n<h2>Roupas e calçados para toda a família você encontra aqui!</h2>\n<p>Não existe lugar melhor para comprar roupas e calçados para uma família inteira do que na Lojas Torra. Você pode encontrar em um só lugar <a href=\"https://www.lojastorra.com.br/feminino\" target=\"_self\">roupas femininas</a>, masculinas e infantis, para todo mundo se vestir com a última tendencia da moda</p>\n<p>Sabe o que é mais legal de tudo? É que você confere todos os novos lançamentos de nossa loja em um só lugar— ou seja, as peças mais atuais sempre estarão por aqui, nesta categoria. Para as mulheres, por exemplo, temos as tendências em roupas, acessórios, calçados e até lingeries.</p>\n<p>Mas os homens não ficam para trás, não! Entre as nossas novidades, você sempre vai ver peças como camisetas polo, calças e shorts jeans. Quer conhecer mais? Continue rolando esta página e veja todas as nossas opções!</p>\n<p>Outras novidades da moda que você pode encontrar em nosso site, são:</p>\n<ul>\n<li>Plus Size;</li>\n<li>Feminino;</li>\n<li>Masculino;</li>\n<li>Acessórios;</li>\n<li>Infantil;</li>\n<li>Moda íntima;</li>\n<li>Moda masculina.</li>\n</ul>\n<p>Confira toda a nossa seleção e faça o seu pedido!</p>\n<h2>Moda infantil e juvenil: aproveite todas as nossas novidades!</h2>\n<p>As mamães e papais não são os únicos que podem aproveitar as nossas novidades! Na Lojas Torra você pode encontrar uma vasta variedade de <a href=\"https://www.lojastorra.com.br/infantil/138\" target=\"_self\">peças infantis</a> tiradas diretamente da fábrica.</p>\n<p>Vale ressaltar que as peças de nossa loja são de qualidade — perfeitas para garantir mais conforto para qualquer criança na hora de uma boa brincadeira.</p>\n<p>Você vai encontrar peças fresquinhas para a garotada de toda idade: desde o bebê até o adolescente que está quase virando um adulto. A moda infantil e juvenil está sempre inovando em estampas e cores!</p>\n<p>Definitivamente a Lojas Torra é o lugar para comprar roupas para a família completa! Aproveite todas as nossas novidades e faça o seu pedido agora mesmo!</p>\n<h2>Casa: produtos de alta qualidade e preço baixo é na Lojas Torra!</h2>\n<p>Além das peças de roupas para toda a família, vocêencontra <a href=\"https://www.lojastorra.com.br/casa?O=OrderByReleaseDateDESC\" target=\"_self\">tudo o que precisa para a sua casa.</a> Algumas novidade de Casa que você encontra por aqui:</p>\n<ul>\n<li>Toalhas;</li>\n<li>Lençóis;</li>\n<li>Porta travesseiros;</li>\n<li>Fronhas;</li>\n<li>Jogos de cama completo;</li>\n<li>E muito mais.</li>\n</ul>\n<p>Assim como todas as nossas peças de roupas, os produtos de decoração que você encontra aqui são <strong>confeccionados em materiais de qualidade </strong>— prontos para serem usados por muito tempo. E o melhor: com aquele precinho que a gente ama.</p>\n<p>Com as nossas novidades você pode montar todo o seu enxoval com um único pedido.</p>\n<h2>Novidades Torra: Compre Online!</h2>\n<p>Essas são apenas algumas das novidades que você pode encontrar por aqui, mas não são as únicas!</p>\n<p>Fique de olho em nosso site e confira toda a nossa variedade, tanto de peças de roupas da moda quanto em <a href=\"https://www.lojastorra.com.br/acessorios/138\" target=\"_self\">acessórios</a> e outros produtos para casa. Aproveite bem os nossos produtos e tenha uma boa compra!</p>\n<p>Consulte nossos regulamentos*</p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/novidades",
+		"title": "Novidades de Inverno na Torra | Aqui tem moda do preço baixo",
+		"description": "Confira a nossa página de Novidades e encontre tudo que você precisa em roupas, lingeries, calçados e itens para casa. "
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/novidades",
+			"title": "Novidades de Inverno na Torra | Aqui tem moda do preço baixo",
+			"description": "Confira a nossa página de Novidades e encontre tudo que você precisa em roupas, lingeries, calçados e itens para casa. "
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "5360fbaa-8454-4b37-bbed-f8c439d2f958",
+		"id": "5360fbaa-8454-4b37-bbed-f8c439d2f958",
+		"versionId": "467ac0f5-2494-4510-9001-6f0815919ea7",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 129,
+		"routePrimary": true,
+		"originalSlug": "/novidades",
+		"sectionIds": [null, "1782323561953", "1782418577405", "1782739746719", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ab1f5\",\"text\":\"Confira todas as novidades que a Lojas Torra oferece para você. Navegue pela nossa página de Novidades e encontre tudo que precisa em roupas, lingeries, calçados e itens para casa. Faça como os clientes que já amam a Lojas Torra e compre agora!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ch5d3\",\"text\":\"Novidade Lojas Torra — Conheça todos os nossos produtos!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"5v24o\",\"text\":\"A Lojas Torra está presente no mercado há mais de 30 anos, sempre oferecendo moda com preços baixos e roupas acessíveis, com produtos de qualidade.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"bgajk\",\"text\":\"Para quem já conhece a nossa loja online e quer sempre estar atenta às novidades do momento, esse é o lugar certo! Aqui nesta seção você pode encontrar um pouquinho de tudo, desde roupas e calçados até toalhas e outras peças de enxoval.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":71,\"length\":20,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":189,\"length\":9,\"key\":0}],\"data\":{}},{\"key\":\"e7o9r\",\"text\":\"Mantenha-se sempre antenada nas novidades do varejo e conheça todas as opções disponíveis aqui em nossa loja!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"80lsr\",\"text\":\"Roupas e calçados para toda a família você encontra aqui!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9hf7s\",\"text\":\"Não existe lugar melhor para comprar roupas e calçados para uma família inteira do que na Lojas Torra. Você pode encontrar em um só lugar roupas femininas, masculinas e infantis, para todo mundo se vestir com a última tendencia da moda\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":138,\"length\":16,\"key\":1}],\"data\":{}},{\"key\":\"7vskm\",\"text\":\"Sabe o que é mais legal de tudo? É que você confere todos os novos lançamentos de nossa loja em um só lugar— ou seja, as peças mais atuais sempre estarão por aqui, nesta categoria. Para as mulheres, por exemplo, temos as tendências em roupas, acessórios, calçados e até lingeries.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"etfhl\",\"text\":\"Mas os homens não ficam para trás, não! Entre as nossas novidades, você sempre vai ver peças como camisetas polo, calças e shorts jeans. Quer conhecer mais? Continue rolando esta página e veja todas as nossas opções!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"2mm8c\",\"text\":\"Outras novidades da moda que você pode encontrar em nosso site, são:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"6s7t6\",\"text\":\"Plus Size;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"32nt3\",\"text\":\"Feminino;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"1a6ns\",\"text\":\"Masculino;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8lvp4\",\"text\":\"Acessórios;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"6183i\",\"text\":\"Infantil;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"debof\",\"text\":\"Moda íntima;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"cqfrr\",\"text\":\"Moda masculina.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"6pdbr\",\"text\":\"Confira toda a nossa seleção e faça o seu pedido!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"207ok\",\"text\":\"Moda infantil e juvenil: aproveite todas as nossas novidades!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"454ji\",\"text\":\"As mamães e papais não são os únicos que podem aproveitar as nossas novidades! Na Lojas Torra você pode encontrar uma vasta variedade de peças infantis tiradas diretamente da fábrica.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":137,\"length\":14,\"key\":2}],\"data\":{}},{\"key\":\"5eh20\",\"text\":\"Vale ressaltar que as peças de nossa loja são de qualidade — perfeitas para garantir mais conforto para qualquer criança na hora de uma boa brincadeira.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"4ap9p\",\"text\":\"Você vai encontrar peças fresquinhas para a garotada de toda idade: desde o bebê até o adolescente que está quase virando um adulto. A moda infantil e juvenil está sempre inovando em estampas e cores!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"74etr\",\"text\":\"Definitivamente a Lojas Torra é o lugar para comprar roupas para a família completa! Aproveite todas as nossas novidades e faça o seu pedido agora mesmo!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"2dv58\",\"text\":\"Casa: produtos de alta qualidade e preço baixo é na Lojas Torra!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"av81t\",\"text\":\"Além das peças de roupas para toda a família, vocêencontra tudo o que precisa para a sua casa. Algumas novidade de Casa que você encontra por aqui:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":59,\"length\":35,\"key\":3}],\"data\":{}},{\"key\":\"ntva\",\"text\":\"Toalhas;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"5a41e\",\"text\":\"Lençóis;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"ehii1\",\"text\":\"Porta travesseiros;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"14dlp\",\"text\":\"Fronhas;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"23ife\",\"text\":\"Jogos de cama completo;\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8oiov\",\"text\":\"E muito mais.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"1kga8\",\"text\":\"Assim como todas as nossas peças de roupas, os produtos de decoração que você encontra aqui são confeccionados em materiais de qualidade — prontos para serem usados por muito tempo. E o melhor: com aquele precinho que a gente ama.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":96,\"length\":41,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"3a2od\",\"text\":\"Com as nossas novidades você pode montar todo o seu enxoval com um único pedido.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"1d7fv\",\"text\":\"Novidades Torra: Compre Online!\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3m9uo\",\"text\":\"Essas são apenas algumas das novidades que você pode encontrar por aqui, mas não são as únicas!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"76a1o\",\"text\":\"Fique de olho em nosso site e confira toda a nossa variedade, tanto de peças de roupas da moda quanto em acessórios e outros produtos para casa. Aproveite bem os nossos produtos e tenha uma boa compra!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[{\"offset\":105,\"length\":10,\"key\":4}],\"data\":{}},{\"key\":\"fjuu0\",\"text\":\"Consulte nossos regulamentos*\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/calcados\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/calcados\"}},\"1\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/feminino\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/feminino\"}},\"2\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/infantil/138\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/infantil/138\"}},\"3\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/casa?O=OrderByReleaseDateDESC\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/casa?O=OrderByReleaseDateDESC\"}},\"4\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/acessorios/138\",\"rel\":\"noopener\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/acessorios/138\"}}}}"
+			}
+		]
+	}
+}

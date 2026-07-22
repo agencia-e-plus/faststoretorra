@@ -1,0 +1,130 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Personagens Bebê Menino",
+	"path": "/infantil/bebe-menino--0---3-anos-/personagens",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "2887"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "COLEÇÃO PERSONAGENS BEBÊ MENINO",
+					"description": "<p></p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/infantil/bebe-menino--0---3-anos-/personagens",
+		"title": "Personagens Bebê Menino",
+		"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/infantil/bebe-menino--0---3-anos-/personagens",
+			"title": "Personagens Bebê Menino",
+			"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "36396afd-f72b-4d7f-8e94-5f83064bea94",
+		"id": "36396afd-f72b-4d7f-8e94-5f83064bea94",
+		"versionId": "63667b1b-e8a8-4f8d-b079-c5268dbd671c",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 81,
+		"routePrimary": true,
+		"originalSlug": "/infantil/bebe-menino--0---3-anos-/personagens",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

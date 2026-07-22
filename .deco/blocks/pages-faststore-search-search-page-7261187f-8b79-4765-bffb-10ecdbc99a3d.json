@@ -1,0 +1,55 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Search Page",
+	"path": "/__faststore-cms/search/7261187f-8b79-4765-bffb-10ecdbc99a3d",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"icon": "House",
+			"alt": "All Products result!!",
+			"__resolveType": "site/sections/Breadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"seals": [],
+			"timers": [],
+			"titlesSEOPLPs": [],
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"__settings": {
+		"productGallery": {
+			"itemsPerPage": 12,
+			"sortBySelection": "score_desc"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "search",
+		"documentId": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
+		"id": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
+		"versionId": "48c7384f-a952-40b4-a727-7280c846227b",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 3,
+		"routePrimary": true,
+		"originalSlug": null,
+		"sectionIds": [null, "7a899875-89d5-4772-b68d-4203b90cc333", "1778868282681", null]
+	}
+}

@@ -1,0 +1,166 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Pijama Feminino Plus Size",
+	"path": "/pijama-feminino-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Moda Intima Feminino Plus Size",
+					"url": "/moda-intima/feminino-plus-size-moda-intima"
+				},
+				{
+					"label": "Pijama Feminino Plus Size",
+					"url": "/pijama-feminino-plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Moda Íntima"
+					},
+					{
+						"key": "category-2",
+						"value": "feminino-plus-size-moda-intima"
+					},
+					{
+						"key": "category-3",
+						"value": "Pijamas"
+					},
+					{
+						"key": "gênero",
+						"value": "feminino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Pijamas femininos plus size confortáveis e estilosos. Ideais para noites de sono tranquilas e aconchegantes.</p>\n",
+					"title": "Pijama Feminino Plus Size"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/pijama-feminino-plus-size",
+		"title": "Pijama Feminino Plus Size",
+		"description": "Pijamas femininos plus size confortáveis e estilosos. Ideais para noites de sono tranquilas e aconchegantes."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/pijama-feminino-plus-size",
+			"title": "Pijama Feminino Plus Size",
+			"description": "Pijamas femininos plus size confortáveis e estilosos. Ideais para noites de sono tranquilas e aconchegantes."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "6d6649e0-e731-4952-a7b9-6974742eb292",
+		"id": "6d6649e0-e731-4952-a7b9-6974742eb292",
+		"versionId": "65a47d75-48c6-4afc-899e-6734238f1071",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 58,
+		"routePrimary": true,
+		"originalSlug": "/pijama-feminino-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Pijamas femininos plus size confortáveis e estilosos. Ideais para noites de sono tranquilas e aconchegantes.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

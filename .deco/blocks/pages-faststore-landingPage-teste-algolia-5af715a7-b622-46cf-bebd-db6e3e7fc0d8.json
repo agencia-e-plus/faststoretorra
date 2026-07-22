@@ -1,0 +1,85 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Algolia Teste",
+	"path": "/teste-algolia",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"url": "/teste-algolia",
+					"label": "Teste Algolia"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"engine": "algolia",
+				"algoliaStartingPage": 1,
+				"first": 24,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [],
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/teste-algolia",
+		"title": "Teste Algolia",
+		"description": "As melhores tendências para uma das festas mais tradicionais do Brasil. Parcele em Até 6X Sem Juros ou em 10X no Cartão Torra."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/teste-algolia",
+			"title": "Teste Algolia",
+			"description": "As melhores tendências para uma das festas mais tradicionais do Brasil. Parcele em Até 6X Sem Juros ou em 10X no Cartão Torra."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "5af715a7-b622-46cf-bebd-db6e3e7fc0d8",
+		"id": "5af715a7-b622-46cf-bebd-db6e3e7fc0d8",
+		"versionId": "f22eaa90-801c-4508-8d4e-be5ef0bffdb4",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 19,
+		"routePrimary": true,
+		"originalSlug": "/teste-algolia",
+		"sectionIds": [null, "1782489150881", "1782489208231", null]
+	}
+}

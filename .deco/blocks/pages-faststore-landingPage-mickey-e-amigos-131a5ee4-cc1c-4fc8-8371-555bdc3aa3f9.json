@@ -1,0 +1,134 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Mickey e Amigos",
+	"path": "/mickey-e-amigos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				},
+				{
+					"label": "Mickey e Amigos",
+					"url": "/mickey-e-amigos"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "2978"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Mickey e Amigos",
+					"description": "<p>Encontre roupas, acessórios e produtos exclusivos do Mickey e seus amigos na Lojas Torra! Itens infantis e adultos com estampas divertidas e preços incríveis. Confira agora!</p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/mickey-e-amigos",
+		"title": "Mickey e Amigos | Lojas Torra",
+		"description": "Encontre roupas, acessórios e produtos exclusivos do Mickey e seus amigos na Lojas Torra! Itens infantis e adultos com estampas divertidas e preços incríveis. Confira agora!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/mickey-e-amigos",
+			"title": "Mickey e Amigos | Lojas Torra",
+			"description": "Encontre roupas, acessórios e produtos exclusivos do Mickey e seus amigos na Lojas Torra! Itens infantis e adultos com estampas divertidas e preços incríveis. Confira agora!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "131a5ee4-cc1c-4fc8-8371-555bdc3aa3f9",
+		"id": "131a5ee4-cc1c-4fc8-8371-555bdc3aa3f9",
+		"versionId": "af677a11-5c06-4ecd-a055-6fb3753d8bad",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 85,
+		"routePrimary": true,
+		"originalSlug": "/mickey-e-amigos",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"Encontre roupas, acessórios e produtos exclusivos do Mickey e seus amigos na Lojas Torra! Itens infantis e adultos com estampas divertidas e preços incríveis. Confira agora!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

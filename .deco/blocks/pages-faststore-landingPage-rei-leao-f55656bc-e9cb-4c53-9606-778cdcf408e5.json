@@ -1,0 +1,139 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Rei Leão",
+	"path": "/rei-leao",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				},
+				{
+					"url": "/rei-leao",
+					"label": "Rei Leão"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "personagens"
+					},
+					{
+						"key": "personagem",
+						"value": "o rei leão"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Rei Leão"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": true
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Personagem"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/rei-leao",
+		"title": "Personagens Rei Leão | Lojas Torra",
+		"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/rei-leao",
+			"title": "Personagens Rei Leão | Lojas Torra",
+			"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "f55656bc-e9cb-4c53-9606-778cdcf408e5",
+		"id": "f55656bc-e9cb-4c53-9606-778cdcf408e5",
+		"versionId": "02e3dad3-032e-476d-b8d2-9983e12a9385",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 114,
+		"routePrimary": true,
+		"originalSlug": "/rei-leao",
+		"sectionIds": [null, "1782323561953", "1782418577405", null]
+	}
+}
