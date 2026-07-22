@@ -34,13 +34,7 @@
 		"tailwind-merge": "^3.5.0",
 		"ts-deepmerge": "^8.0.0",
 		"ua-parser-js": "^2.0.9",
-		"zustand": "^5.0.12",
-		"@opentelemetry/instrumentation-koa": "file:./stubs/otel-koa",
-		"@opentelemetry/instrumentation-nestjs-core": "file:./stubs/otel-nestjs",
-		"@opentelemetry/instrumentation-fastify": "file:./stubs/otel-fastify",
-		"@opentelemetry/instrumentation-express": "file:./stubs/otel-express",
-		"@nestjs/core": "file:./stubs/nestjs-core",
-		"fastify-plugin": "file:./stubs/fastify-plugin"
+		"zustand": "^5.0.12"
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
@@ -69,13 +63,5 @@
 		"node": "24.0.2",
 		"yarn": "1.22.22"
 	},
-	"author": "VTEX",
-	"resolutions": {
-		"@opentelemetry/instrumentation-koa": "file:./stubs/otel-koa",
-		"@opentelemetry/instrumentation-nestjs-core": "file:./stubs/otel-nestjs",
-		"@opentelemetry/instrumentation-fastify": "file:./stubs/otel-fastify",
-		"@opentelemetry/instrumentation-express": "file:./stubs/otel-express",
-		"@nestjs/core": "file:./stubs/nestjs-core",
-		"fastify-plugin": "file:./stubs/fastify-plugin"
-	}
+	"author": "VTEX"
 }

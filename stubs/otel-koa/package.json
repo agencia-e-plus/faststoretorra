@@ -1,6 +1,0 @@
-{
-	"name": "@opentelemetry/instrumentation-koa",
-	"version": "0.0.0",
-	"main": "index.js",
-	"license": "UNLICENSED"
-}
