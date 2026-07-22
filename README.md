@@ -160,9 +160,7 @@ export const AlertCarouselSchema: SchemaObject<AlertCarouselProps> = {
 				},
 			},
 		},
-		desktop: {
-			/* espelhar mobile (largura, altura, items) — ver `alert-carousel/index.tsx` */
-		},
+		desktop: {/* espelhar mobile (largura, altura, items) — ver `alert-carousel/index.tsx` */},
 	},
 };
 ```

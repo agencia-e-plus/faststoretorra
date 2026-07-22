@@ -121,9 +121,7 @@ Each `cms/content/<contentType>.json`:
 	"sections": [
 		{
 			"name": "HeroBanner",
-			"data": {
-				/* section props */
-			}
+			"data": {/* section props */}
 		},
 		{ "name": "ProductShelf", "data": { "searchProps": { "type": "cluster", "clusterId": "157" } } }
 	]
