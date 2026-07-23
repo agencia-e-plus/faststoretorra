@@ -12,3 +12,5 @@ vtex.env
 *.py
 *.sh
 .gitignore
+# committed Deco runtime bundle (byte-identical to `deco:runtime` output)
+src/server/vendor
