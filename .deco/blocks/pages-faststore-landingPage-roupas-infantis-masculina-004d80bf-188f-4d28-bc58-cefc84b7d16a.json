@@ -1,0 +1,158 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Roupas Infantis Masculina",
+	"path": "/roupas-infantis-masculina",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Infantil",
+					"url": "/infantil"
+				},
+				{
+					"label": "Roupa Infantil Menino",
+					"url": "/roupas-infantis-masculina"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Infantil"
+					},
+					{
+						"key": "Gênero",
+						"value": "menino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupa Infantil Menino",
+					"description": "<p>Roupas infantis masculinas confortáveis e modernas. Modelos ideais para brincar, estudar e se divertir.</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/roupas-infantis-masculina",
+		"title": "Roupa Infantil Menino | Lojas Torra",
+		"description": "Roupas infantis masculinas confortáveis e modernas. Modelos ideais para brincar, estudar e se divertir."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/roupas-infantis-masculina",
+			"title": "Roupa Infantil Menino | Lojas Torra",
+			"description": "Roupas infantis masculinas confortáveis e modernas. Modelos ideais para brincar, estudar e se divertir."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "004d80bf-188f-4d28-bc58-cefc84b7d16a",
+		"id": "004d80bf-188f-4d28-bc58-cefc84b7d16a",
+		"versionId": "31d07a0c-25a9-4ef2-9e8c-3295dd66e038",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 104,
+		"routePrimary": true,
+		"originalSlug": "/roupas-infantis-masculina",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Roupas infantis masculinas confortáveis e modernas. Modelos ideais para brincar, estudar e se divertir.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

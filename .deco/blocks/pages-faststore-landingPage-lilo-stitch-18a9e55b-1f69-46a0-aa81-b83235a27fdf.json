@@ -1,0 +1,146 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Lilo Stich",
+	"path": "/lilo-stitch",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				},
+				{
+					"url": "/lilo-stitch",
+					"label": "Lilo Stitch"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "personagens"
+					},
+					{
+						"key": "personagem",
+						"value": "Stitch"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Lilo Stitch",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": true
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Personagem"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/lilo-stitch",
+		"title": "Lilo Stitch",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/lilo-stitch",
+			"title": "Lilo Stitch",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "18a9e55b-1f69-46a0-aa81-b83235a27fdf",
+		"id": "18a9e55b-1f69-46a0-aa81-b83235a27fdf",
+		"versionId": "c84e02c8-148f-4ce1-a13d-ed84e608ea4a",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 97,
+		"routePrimary": true,
+		"originalSlug": "/lilo-stitch",
+		"sectionIds": [null, "1782323561953", "1782418577405", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ce03\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

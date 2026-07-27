@@ -1,0 +1,158 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Zee Rucci",
+	"path": "/feminino/zee-rucci",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Feminino",
+					"url": "/feminino"
+				},
+				{
+					"label": "Zee Rucci",
+					"url": "/feminino/zee-rucci"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Moda Íntima"
+					},
+					{
+						"key": "marca",
+						"value": "Zee Rucci"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Zee Rucci Feminino",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/feminino/zee-rucci",
+		"title": "Coleção Zee Rucci Feminino | Lojas Torra",
+		"description": "Procurando roupa íntima feminina? Encontre as melhores lingeries e lingerie plus size da Zee Rucci na Lojas Torra. Aproveite os preços!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/feminino/zee-rucci",
+			"title": "Coleção Zee Rucci Feminino | Lojas Torra",
+			"description": "Procurando roupa íntima feminina? Encontre as melhores lingeries e lingerie plus size da Zee Rucci na Lojas Torra. Aproveite os preços!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "705d1fbe-e14a-4608-b024-bbe339af1a20",
+		"id": "705d1fbe-e14a-4608-b024-bbe339af1a20",
+		"versionId": "a328de03-e121-470b-9fc3-4f8f4e68aa7a",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 103,
+		"routePrimary": true,
+		"originalSlug": "/feminino/zee-rucci",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

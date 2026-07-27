@@ -1,0 +1,166 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Cuecas e Samba Canção",
+	"path": "/cueca-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Moda Intima Masculino Plus Size",
+					"url": "/moda-intima/masculino-plus-size-moda-intima"
+				},
+				{
+					"label": "Cueca Plus Size",
+					"url": "/cueca-plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Moda Íntima"
+					},
+					{
+						"key": "category-2",
+						"value": "masculino-plus-size-moda-intima"
+					},
+					{
+						"key": "category-3",
+						"value": "Cuecas e Samba Canção"
+					},
+					{
+						"key": "gênero",
+						"value": "masculino"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p></p>\n",
+					"title": "Cuecas e Samba Canção Plus Size"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/cueca-plus-size",
+		"title": "Cuecas Masculinas Baratas: Boxer, Slip e Samba Canção | Torra",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/cueca-plus-size",
+			"title": "Cuecas Masculinas Baratas: Boxer, Slip e Samba Canção | Torra",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "45735f1e-023b-40c1-88b8-2e92d282c96d",
+		"id": "45735f1e-023b-40c1-88b8-2e92d282c96d",
+		"versionId": "b246b62b-6e94-448f-b4c2-20e35730b367",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 57,
+		"routePrimary": true,
+		"originalSlug": "/cueca-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

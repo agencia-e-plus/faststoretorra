@@ -1,0 +1,162 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Moda Praia Plus Size Feminino",
+	"path": "/moda-praia-feminino-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Plus Size Feminino",
+					"url": "/plus-size/feminino-plus-size"
+				},
+				{
+					"label": "Moda Praia Plus Size Feminino",
+					"url": "/moda-praia-feminino-plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Plus Size"
+					},
+					{
+						"key": "category-2",
+						"value": "Feminino Plus Size"
+					},
+					{
+						"key": "category-3",
+						"value": "Moda Praia"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Moda praia feminina plus size confortável e estilosa. Biquínis, maiôs e acessórios para todos os corpos.</p>\n",
+					"title": "Moda Praia Plus Size Feminino"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/moda-praia-feminino-plus-size",
+		"title": "Moda Praia Plus Size Feminino | Lojas Torra",
+		"description": "Moda praia feminina plus size confortável e estilosa. Biquínis, maiôs e acessórios para todos os corpos."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/moda-praia-feminino-plus-size",
+			"title": "Moda Praia Plus Size Feminino | Lojas Torra",
+			"description": "Moda praia feminina plus size confortável e estilosa. Biquínis, maiôs e acessórios para todos os corpos."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "1b3d7816-d368-45d4-adf2-70c30d64eebd",
+		"id": "1b3d7816-d368-45d4-adf2-70c30d64eebd",
+		"versionId": "ba527d98-6b9a-4410-9a90-3db31979ee14",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 56,
+		"routePrimary": true,
+		"originalSlug": "/moda-praia-feminino-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Moda praia feminina plus size confortável e estilosa. Biquínis, maiôs e acessórios para todos os corpos.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

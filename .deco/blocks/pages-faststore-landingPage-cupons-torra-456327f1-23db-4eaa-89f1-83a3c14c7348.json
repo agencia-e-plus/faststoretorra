@@ -1,0 +1,181 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Cupons Torra",
+	"path": "/cupons-torra",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"url": "/cupons-torra",
+					"label": "Cupom Torra"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<p></p>\n",
+			"title": "Cupons e Promoções Lojas Torra",
+			"__resolveType": "site/sections/Paragraph.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"coupons": [
+				{
+					"images": {
+						"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/e3382c2c-017d-42bb-b700-4e237647512b___c4d34a0d0aaca9ba2201af83a74b632f.png",
+						"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/48e1634b-94c8-4cee-b70c-bbf5cdee21a1___c4d34a0d0aaca9ba2201af83a74b632f.png"
+					},
+					"title": "<p><strong>10%OFF na primeira compra</strong></p>",
+					"description": "Limitado à uma compra por CPF.",
+					"selectLink": "Opção de Copiar",
+					"coupon": "APP10",
+					"restrictions": [
+						"Oferta não cumulativa.",
+						"Oferta válida apenas para 1ª compra.",
+						"Válido apenas para produtos não remarcados.",
+						"Válido até 31/01/2027"
+					]
+				},
+				{
+					"images": {
+						"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/14ad0ea0-1a7e-400b-8f85-b1bf70eceb9c___8286bed9da60b185a4b3a58ea23001ee.png",
+						"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/dffe8882-aed3-457d-9e4f-912d86460303___8286bed9da60b185a4b3a58ea23001ee.png"
+					},
+					"title": "<p><strong>5%OFF na primeira compra</strong></p>",
+					"description": "Limitado à uma compra por CPF.",
+					"selectLink": "Opção de Copiar",
+					"coupon": "BEMVINDO5",
+					"restrictions": [
+						"Oferta não cumulativa.",
+						"Oferta válida apenas para 1ª compra.",
+						"Válido apenas para produtos não remarcados.",
+						"Válido até 31/01/2027"
+					]
+				},
+				{
+					"images": {
+						"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6f98e066-cc97-4c16-b096-967a2f7b8b9f___54c167618d24a3fabfc05ff84d36b41e.png",
+						"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/2650891a-6a36-41fc-95da-c721b09bd9d8___54c167618d24a3fabfc05ff84d36b41e.png"
+					},
+					"title": "<p><strong>10%OFF na primeira compra</strong></p><p>compra para pedidos acima de R$99,00</p>",
+					"description": "Limitado à uma compra por CPF.",
+					"selectLink": "Opção de Copiar",
+					"coupon": "BEMVINDO10",
+					"restrictions": [
+						"Oferta não cumulativa.",
+						"Oferta válida apenas para 1ª compra.",
+						"Válido apenas para produtos não remarcados.",
+						"Válido até 31/01/2027"
+					]
+				},
+				{
+					"images": {
+						"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/81c8aa65-00a5-43ef-a009-c9fb3cc5da14___d836a874d10d0ccc6b92ab7aff307fc3.png",
+						"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/57887fe9-9d07-4bee-a02f-25e8851e101f___d836a874d10d0ccc6b92ab7aff307fc3.png"
+					},
+					"title": "<p><strong>15%OFF em compras </strong></p><p>acima de R$350,00</p>",
+					"description": "Limitado à uma compra por CPF.",
+					"selectLink": "Opção de Copiar",
+					"coupon": "TORRA15",
+					"restrictions": [
+						"Oferta não cumulativa.",
+						"Oferta válida apenas para 1ª compra.",
+						"Válido apenas para produtos não remarcados.",
+						"Válido até 31/01/2027"
+					]
+				},
+				{
+					"images": {
+						"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bafed964-2e98-4a2d-9d07-11dcd71d39ed___3ae883942d583a3f7f711a341ee5159a.png",
+						"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6e4ef543-69c4-4eb9-ba27-17eb9d5c15a3___3ae883942d583a3f7f711a341ee5159a.png"
+					},
+					"title": "<p><strong>20%OFF em compras </strong></p><p>acima de R$450,00</p>",
+					"description": "Limitado à uma compra por CPF.",
+					"selectLink": "Opção de Copiar",
+					"coupon": "20DESCONTO",
+					"restrictions": [
+						"Oferta não cumulativa.",
+						"Oferta válida apenas para 1ª compra.",
+						"Válido apenas para produtos não remarcados",
+						"Válido até 31/01/2027"
+					]
+				}
+			],
+			"content": "<p>&lt;p&gt;“Informamos que a Lojas Torra disponibiliza aos seus clientes cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que possam utilizar em suas compras exclusivamente no site. Ressaltamos que os cupons não são cumulativos com outras eventuais promoções disponíveis de acordo com o período de campanhas específicas já divulgadas. Alertamos que os cupons de descontos para serem usados no nosso site são apenas os divulgados pela Lojas Torra, não possuímos parceria com terceiros”.&lt;/p&gt;</p>\n",
+			"__resolveType": "site/sections/CouponsGallery.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/cupons-torra",
+		"title": "Lojas Torra: moda casual, preço baixo e muita versatilidade!",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/cupons-torra",
+			"title": "Lojas Torra: moda casual, preço baixo e muita versatilidade!",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "456327f1-23db-4eaa-89f1-83a3c14c7348",
+		"id": "456327f1-23db-4eaa-89f1-83a3c14c7348",
+		"versionId": "f50f5c94-5883-4130-bb93-aaa05017a580",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 132,
+		"routePrimary": true,
+		"originalSlug": "/cupons-torra",
+		"sectionIds": [null, "1782323561953", "1782344226494", "1782344366662", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.section",
+				"value": "{\"blocks\":[{\"key\":\"7nkep\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.content",
+				"value": "{\"blocks\":[{\"key\":\"5h1sr\",\"text\":\"<p>“Informamos que a Lojas Torra disponibiliza aos seus clientes cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que possam utilizar em suas compras exclusivamente no site. Ressaltamos que os cupons não são cumulativos com outras eventuais promoções disponíveis de acordo com o período de campanhas específicas já divulgadas. Alertamos que os cupons de descontos para serem usados no nosso site são apenas os divulgados pela Lojas Torra, não possuímos parceria com terceiros”.</p>\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

@@ -1,0 +1,130 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Personagens Infantil Juvenil Masculino",
+	"path": "/infantil/juvenil-masculino--10---16-anos-/personagens",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "2891"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "COLEÇÃO PERSONAGENS JUVENIL MASCULINO",
+					"description": "<p></p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/infantil/juvenil-masculino--10---16-anos-/personagens",
+		"title": "Personagens Infantil Juvenil Masculino",
+		"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/infantil/juvenil-masculino--10---16-anos-/personagens",
+			"title": "Personagens Infantil Juvenil Masculino",
+			"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "6ce609bc-884a-444c-983e-36446e3471cb",
+		"id": "6ce609bc-884a-444c-983e-36446e3471cb",
+		"versionId": "74bdbe08-e103-4b4d-90e6-a651fd2c5673",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 88,
+		"routePrimary": true,
+		"originalSlug": "/infantil/juvenil-masculino--10---16-anos-/personagens",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

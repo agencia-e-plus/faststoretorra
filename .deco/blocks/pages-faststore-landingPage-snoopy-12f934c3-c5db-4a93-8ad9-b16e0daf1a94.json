@@ -1,0 +1,146 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Snoopy",
+	"path": "/snoopy",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				},
+				{
+					"url": "/snoopy",
+					"label": "Snoopy"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "personagens"
+					},
+					{
+						"key": "personagem",
+						"value": "Snoopy"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Snoopy",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": true
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false
+						}
+					],
+					"label": "Personagem"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/snoopy",
+		"title": "Snoopy",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/snoopy",
+			"title": "Snoopy",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "12f934c3-c5db-4a93-8ad9-b16e0daf1a94",
+		"id": "12f934c3-c5db-4a93-8ad9-b16e0daf1a94",
+		"versionId": "51297346-c07c-40d8-984f-60ff9d88626b",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 95,
+		"routePrimary": true,
+		"originalSlug": "/snoopy",
+		"sectionIds": [null, "1782323561953", "1782418577405", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"ce03\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

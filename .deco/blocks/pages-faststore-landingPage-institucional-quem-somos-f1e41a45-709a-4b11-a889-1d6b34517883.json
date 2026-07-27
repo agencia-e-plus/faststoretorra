@@ -1,0 +1,115 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Quem Somos",
+	"path": "/institucional/quem-somos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"label": "Quem Somos",
+					"url": "/institucional/quem-somos"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"__resolveType": "site/sections/InstitutionalMenu.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"sections": [
+				{
+					"title": "Lojas Torra",
+					"content": "<h3><strong>Poder é ser quem você é!</strong></h3>\n<p>A Torra foi fundada no coração do Brás por quatro irmãos que tinham o sonho de transformar o varejo popular por meio da inovação e do empreendedorismo.</p>\n<p></p>\n<p>Em 33 anos, a Torra expandiu sua presença para 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo. A empresa evoluiu sem perder suas raízes de simplicidade, honestidade e qualidade.</p>\n<p></p>\n<p>Hoje, a rede varejista conta com um mix completo de produtos e ambientes pensados para o conforto do consumidor, a marca se orgulha de ser uma rede que alia modernidade, acolhimento e conexão com seu público.</p>\n<p></p>\n<p>A Torra segue inovando e expandindo, reafirmando sua posição como 'A Moda do Preço Baixo'.</p>\n",
+					"bannerSrc": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6d78da2f-9077-4001-b5d2-74172e4de9a3___62e50c50e702b20081c286285d56043f.png",
+					"bannerAlt": "vitrina das lojas torra"
+				},
+				{
+					"title": "Nossa Cultura",
+					"content": "<p><strong>MISSÃO</strong><br>Vender produtos de moda com preço baixo e proporcionar bem-estar aos clientes por meio de uma experiência de compra agradável.</p>\n<p></p>\n<p><strong>VISÃO</strong><br>Ser a maior referência do país no varejo de moda com preços baixos, sendo sustentável e desejada por fornecedores, clientes, colaboradores e sociedade.</p>\n<p></p>\n<p><strong>VALORES</strong></p>\n<ul>\n<li>Transparência</li>\n<li>Organização</li>\n<li>Respeito</li>\n<li>Resiliência</li>\n<li>Agilidade</li>\n</ul>\n",
+					"bannerSrc": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/d90c3105-5a60-4cc4-8866-4a8aa751a8b2___c2593ced92f03769093076f5bc3ae721.png",
+					"bannerAlt": "caminhão das lojas torra"
+				}
+			],
+			"contact": "<p></p>\n",
+			"__resolveType": "site/sections/AboutUs.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/institucional/quem-somos",
+		"title": "Quem somos",
+		"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/institucional/quem-somos",
+			"title": "Quem somos",
+			"description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "f1e41a45-709a-4b11-a889-1d6b34517883",
+		"id": "f1e41a45-709a-4b11-a889-1d6b34517883",
+		"versionId": "9f1f58ab-bd81-490c-8be6-c578d6aca151",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 145,
+		"routePrimary": true,
+		"originalSlug": "/institucional/quem-somos",
+		"sectionIds": [null, "1780926474949", "1780425961327", "1780926485414", null],
+		"draftjs": [
+			{
+				"path": "sections[3].data.sections[0].content",
+				"value": "{\"blocks\":[{\"key\":\"4i9nl\",\"text\":\"Poder é ser quem você é!\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":24,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"ct6rn\",\"text\":\"A Torra foi fundada no coração do Brás por quatro irmãos que tinham o sonho de transformar o varejo popular por meio da inovação e do empreendedorismo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3km73\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"e1445\",\"text\":\"Em 33 anos, a Torra expandiu sua presença para 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo. A empresa evoluiu sem perder suas raízes de simplicidade, honestidade e qualidade.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"fq535\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"ckj15\",\"text\":\"Hoje, a rede varejista conta com um mix completo de produtos e ambientes pensados para o conforto do consumidor, a marca se orgulha de ser uma rede que alia modernidade, acolhimento e conexão com seu público.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"768g4\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"faicb\",\"text\":\"A Torra segue inovando e expandindo, reafirmando sua posição como 'A Moda do Preço Baixo'.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.sections[1].content",
+				"value": "{\"blocks\":[{\"key\":\"1pj4o\",\"text\":\"MISSÃO\\nVender produtos de moda com preço baixo e proporcionar bem-estar aos clientes por meio de uma experiência de compra agradável.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":6,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"erbeg\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"56cp5\",\"text\":\"VISÃO\\nSer a maior referência do país no varejo de moda com preços baixos, sendo sustentável e desejada por fornecedores, clientes, colaboradores e sociedade.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":5,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"4vpvf\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3476h\",\"text\":\"VALORES\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":7,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"elkbh\",\"text\":\"Transparência\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"7qj58\",\"text\":\"Organização\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dg3lh\",\"text\":\"Respeito\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"70nd1\",\"text\":\"Resiliência\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3v6md\",\"text\":\"Agilidade\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.contact",
+				"value": "{\"blocks\":[{\"key\":\"4h734\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

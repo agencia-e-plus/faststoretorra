@@ -1,0 +1,143 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Roupa Infantil Menina",
+	"path": "/roupas-infantis-femininas",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Infantil",
+					"url": "/infantil"
+				},
+				{
+					"label": "Roupa Infantil Menina",
+					"url": "/roupas-infantis-femininas"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Infantil"
+					},
+					{
+						"key": "gênero",
+						"value": "menina"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupa Infantil Menina",
+					"description": "<p>Roupas infantis femininas confortáveis e modernas. Modelos para brincar, estudar e se divertir com estilo.</p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/roupas-infantis-femininas",
+		"title": "Roupa Infantil Menina | Lojas Torra",
+		"description": "Roupas infantis femininas confortáveis e modernas. Modelos para brincar, estudar e se divertir com estilo."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/roupas-infantis-femininas",
+			"title": "Roupa Infantil Menina | Lojas Torra",
+			"description": "Roupas infantis femininas confortáveis e modernas. Modelos para brincar, estudar e se divertir com estilo."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "39e8c6b4-4b03-4626-b482-f2527599b203",
+		"id": "39e8c6b4-4b03-4626-b482-f2527599b203",
+		"versionId": "f32f3e57-7fa7-4a68-b150-db8b6b7cb0c0",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 54,
+		"routePrimary": true,
+		"originalSlug": "/roupas-infantis-femininas",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"Roupas infantis femininas confortáveis e modernas. Modelos para brincar, estudar e se divertir com estilo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

@@ -1,0 +1,49 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "500 Error",
+	"path": "/__faststore-cms/500/d6662b85-c111-428f-a8c9-b1d28f38ed24",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"titleIcon": {
+				"icon": "CircleWavyWarning",
+				"alt": "Circle Wavy Warning"
+			},
+			"showLoader": false,
+			"errorState": {
+				"errorId": {
+					"show": true,
+					"description": "The server errored with id"
+				},
+				"fromUrl": {
+					"show": true,
+					"description": "when visiting page"
+				}
+			},
+			"title": "500",
+			"subtitle": "Internal Server Error!!!!",
+			"__resolveType": "site/sections/EmptyState.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"__settings": {},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "500",
+		"documentId": "d6662b85-c111-428f-a8c9-b1d28f38ed24",
+		"id": "d6662b85-c111-428f-a8c9-b1d28f38ed24",
+		"versionId": "84e24be3-9e6c-4c82-8a27-06d1052d7589",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 7,
+		"routePrimary": true,
+		"originalSlug": null,
+		"sectionIds": [null, "1775855474594", null]
+	}
+}

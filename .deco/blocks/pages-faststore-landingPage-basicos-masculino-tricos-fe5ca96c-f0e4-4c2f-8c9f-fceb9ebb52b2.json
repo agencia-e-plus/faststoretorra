@@ -1,0 +1,142 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Básico Masculino Tricôs",
+	"path": "/basicos/masculino/tricos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"label": "Básicos",
+					"url": "/basicos"
+				},
+				{
+					"label": "Masculino",
+					"url": "/basicos/masculino"
+				},
+				{
+					"label": "Tricôs",
+					"url": "/basicos/masculino/tricos"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "3771"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Básicos Masculino",
+					"description": "<p>Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados.</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"label": "productClusterNames",
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					]
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": []
+					},
+					"description": "<p></p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/basicos/masculino/tricos",
+		"title": "Roupas Básicas Masculino | Lojas Torra",
+		"description": "Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/basicos/masculino/tricos",
+			"title": "Roupas Básicas Masculino | Lojas Torra",
+			"description": "Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "fe5ca96c-f0e4-4c2f-8c9f-fceb9ebb52b2",
+		"id": "fe5ca96c-f0e4-4c2f-8c9f-fceb9ebb52b2",
+		"versionId": "86b9635d-ea55-4509-9619-a00addb4db64",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 127,
+		"routePrimary": true,
+		"originalSlug": "/basicos/masculino/tricos",
+		"sectionIds": [null, "1782489150881", "1782489208231", "1782742656228", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"95q3h\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

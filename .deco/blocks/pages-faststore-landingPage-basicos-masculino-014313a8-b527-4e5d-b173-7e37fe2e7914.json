@@ -1,0 +1,164 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Básicos Masculino",
+	"path": "/basicos/masculino",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Básicos",
+					"url": "/basicos"
+				},
+				{
+					"label": "Masculino",
+					"url": "/basicos/masculino"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "5469"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas Básicas Masculinas",
+					"description": "<p>Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados</p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "32px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/basicos/masculino"
+							}
+						]
+					},
+					"description": "<p><strong>Se você quer montar um guarda-roupa versátil, econômico e fácil de combinar,</strong> investir em roupas básicas masculinas é a melhor escolha para você. Aqui você encontra mais de 400 peças com excelente custo-benefício, valores a partir de R$29,99 e grade completa do P ao G5, incluindo opções plus size. São itens pensados para acompanhar sua rotina com <strong>conforto, durabilidade e combinações fáceis</strong>.</p>\n<h2>Quais tipos de roupa básica masculina você encontra na Torra?</h2>\n<p>O guarda-roupa básico dos homens possui diversas peças-chave para variar o look e completar o estilo, dá só uma olhada:</p>\n<h3>Camiseta básica masculina</h3>\n<p>A <a href=\"https://www.lojastorra.com.br/masculino/camisetas\" target=\"_self\"><ins>camiseta</ins></a>  é o item mais versátil do guarda-roupa masculino. Na Torra, você encontra modelos:</p>\n<ul>\n<li>Modelos lisos e com bolso</li>\n<li>Cores neutras e atemporais</li>\n<li>Opções em 100% algodão e Algodão Peruano</li>\n<li>Manga curta e manga longa</li>\n<li>Preços a partir de até R$29,99</li>\n</ul>\n<p><strong>Dica de estilo:</strong> a camiseta básica é perfeita para usar sozinha ou em sobreposição com uma blusa de frio - versatilidade ao máximo.</p>\n<h3>Camisa polo masculina</h3>\n<p>A clássica <a href=\"https://www.lojastorra.com.br/masculino/polos?page=1\" target=\"_self\"><ins>camisa polo</ins></a> é o equilíbrio entre casual e arrumado.<strong> Ideal para ambientes de trabalho ou ocasiões</strong> que pedem um toque mais alinhado, sem formalidade excessiva.</p>\n<p><strong>A camisa polo possui uma gola inspirada nas camisas </strong>e pode ter diferentes texturas, cores e caimentos. Dá para escolher a polo certa para o seu estilo sem abrir mão de um visual básico moderno.</p>\n<h3>Calça básica masculina</h3>\n<p>A <a href=\"https://www.lojastorra.com.br/masculino/calcas?page=1\" target=\"_self\"><ins>calça masculina</ins></a> é essencial para montar looks versáteis. Variar o modelo é uma boa pedida para sempre parecer que está de look novo. Entre as calças básicas da Torra, você pode escolher os <strong>modelos de calça jogger, cargo, oversized e reta,</strong> em tecidos como moletom e helanca, que garantem conforto e mobilidade.</p>\n<h3>Bermuda básica masculina</h3>\n<p>A <a href=\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas?page=1\" target=\"_self\"><ins>bermuda básica</ins></a> é uma peça-chave indispensável da moda básica masculina, <strong>principalmente para quem busca conforto e praticidade nos dias mais quentes</strong>. Versátil, ela funciona perfeitamente em diferentes situações de lazer com a família ou amigos.</p>\n<h3>Moletom básico masculino</h3>\n<p>O <a href=\"https://www.lojastorra.com.br/masculino/moletons?page=1\" target=\"_self\"><ins>moletom masculino</ins></a> é a escolha certa para conforto térmico. Ideal como blusa de frio, ele completa o visual com estilo nos dias mais frios.</p>\n<p><strong>Outro ponto forte é o custo-benefício: </strong>além de acessível, o moletom é uma peça durável e atemporal, que pode ser usada por várias temporadas. Apostar em cores neutras garante ainda mais versatilidade, permitindo diversas combinações com outras roupas do seu guarda-roupa.</p>\n<p><strong>Se a ideia é investir em peças que entregam conforto, estilo e uso frequente</strong>, o moletom básico masculino é, sem dúvida, uma escolha certeira.</p>\n<h2>Roupas essenciais para homens com bom custo-benefício</h2>\n<p><strong>Investir em roupa básica masculina é uma escolha inteligente para quem quer se vestir bem sem gastar muito.</strong> Com os preços acessíveis da Torra, inclusive com diversas opções abaixo de R$100,  você monta um guarda-roupa funcional com peças que realmente valem a pena.</p>\n<p>Isso porque <strong>os itens do guarda-roupa básico masculino são atemporais</strong> e nunca saem de moda, podendo ser usados em diferentes ocasiões ao longo do ano, sem parecer ultrapassado ou desatualizado.</p>\n<p><strong>Além do preço baixo, o grande diferencial está na versatilidade:</strong> com poucas peças, é possível criar várias combinações. Uma única camiseta pode ser usada com diferentes calças, ou até com moletom masculino nos dias mais frios, multiplicando suas opções de looks sem precisar ficar comprando muita roupa.</p>\n<p><strong>É um tipo de investimento pequeno que rende muito no dia a dia</strong>!</p>\n<h2>Roupas masculinas estilosas: o poder do minimalismo</h2>\n<p><strong>O segredo do estilo de roupa masculina básica está no minimalismo planejado</strong>: aqui, menos é mais.</p>\n<p>Combinar camisetas e polos em cores neutras com calças bem ajustadas cria um visual moderno e funcional. <strong>Aposte em:</strong></p>\n<ul>\n<li>Tons como branco, preto, cinza, bege e azul-marinho</li>\n<li>Caimento adequado ao corpo</li>\n<li>Mistura equilibrada entre peças ajustadas e confortáveis</li>\n</ul>\n<p>Uma calça bege masculina, por exemplo, combinada com uma camiseta básica masculina branca, já entrega um look diferenciado e sofisticado sem esforço.</p>\n<p>Essas dicas são úteis para garantir um visual bem arrumado usando somente peças básicas.</p>\n<h2>Como combinar roupa básica com calça jeans?</h2>\n<p><strong>A melhor forma de combinar roupa básica masculina com calça jeans </strong>é apostar em peças neutras, como camisetas lisas ou polos, criando um visual equilibrado e versátil para o dia a dia.</p>\n<p>A calça masculina jeans é uma das peças mais versáteis dentro da <a href=\"https://www.lojastorra.com.br/masculino\" target=\"_self\"><ins>moda masculina</ins></a>. <strong>Prática, atemporal e fácil de combinar</strong>, ela é a base perfeita para criar diferentes looks básicos para o dia a dia.</p>\n<p>Para um visual casual e funcional, a combinação clássica é a<strong> camiseta básica masculina de manga curta com jeans</strong>. Simples, confortável e eficiente, esse look funciona para praticamente qualquer ocasião informal. Aposte em cores neutras para facilitar ainda mais as combinações e variar sem esforço.</p>\n<p><strong>Se a ideia é elevar um pouco o nível do visual,</strong> a camisa polo masculina é a escolha certa. Ela traz um ar mais arrumado sem perder o conforto, sendo perfeita para ambientes que pedem um toque extra de estilo. Com uma boa <a href=\"https://www.lojastorra.com.br/jeans/masculino-jeans\" target=\"_self\"><ins>calça masculina jeans</ins></a> com lavagem escura,  o resultado é um look equilibrado e moderno.</p>\n<p><strong>Já nos dias mais frios, o moletom masculino entra como uma excelente blusa de frio para complementar o look.</strong> Usado sobre uma camiseta, ele adiciona camadas ao visual e mantém o conforto térmico, criando uma produção casual e estilosa ao mesmo tempo.</p>\n<p><strong>O segredo está na simplicidade:</strong> com poucas peças, você consegue montar várias combinações diferentes com a mesma calça jeans, multiplicando seus looks de forma prática e inteligente.</p>\n<h2>Quais são os tecidos mais confortáveis para roupa básica masculina?</h2>\n<p><strong>Quando o assunto é conforto, o tecido faz toda a diferença. </strong>Os melhores materiais para <a href=\"https://www.lojastorra.com.br/basicos\" target=\"_self\"><ins>roupa básica</ins></a> incluem:</p>\n<ul>\n<li><strong>100% algodão</strong>: respirável, macio e ideal para o dia a dia.</li>\n<li><strong>Algodão Peruano:</strong> mais durável, com toque premium e melhor caimento.</li>\n<li><strong>Tecidos com elastano:</strong> proporcionam elasticidade ao tecido, perfeito para ganhar liberdade de movimento</li>\n</ul>\n<p>Essas opções garantem que suas camisetas, polos e blusas de frio mantenham conforto e qualidade por mais tempo.</p>\n<h2>Quais são as melhores lojas online para comprar roupa básica masculina?</h2>\n<p><strong>Se você procura variedade, preço baixo e qualidade,</strong> a Torra se destaca como uma das melhores opções. A loja oferece:</p>\n<ul>\n<li>Grande variedade de roupas básicas, com uma coleção que conta com mais de 400 peças.</li>\n<li>Opções para diversos tamanhos de corpos,com a grade que vai do P ao G5.</li>\n<li>Preços acessíveis a partir de R$29,99.</li>\n<li>Facilidade de compra online com diversos benefícios como entrega garantida para todo o Brasil e facilidade na troca.</li>\n</ul>\n<h3>Quais são as vantagens de investir em roupa básica masculina?</h3>\n<ul>\n<li>Versatilidade para diferentes ocasiões</li>\n<li>Facilidade na hora de montar o visual</li>\n<li>Melhor custo-benefício</li>\n<li>Peças atemporais que não saem de moda</li>\n<li>Combinações práticas e rápidas</li>\n</ul>\n<p><strong>Se a ideia é montar um guarda-roupa funcional, estiloso e econômico</strong>, investir em roupa básica masculina é o caminho mais inteligente. Aqui, você encontra tudo o que precisa para o dia a dia com qualidade e preço baixo.<br>Agora que você já sabe como escolher e combinar roupa básica masculina, v<strong>ale a pena explorar as opções disponíveis</strong> e investir ainda mais na sua imagem!</p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/basicos/masculino",
+		"title": "Roupas Básicas Masculinas para o Dia a Dia | Lojas Torra",
+		"description": "Encontre variedade de roupas básicas masculinas com qualidade, estilo e preço baixo. Confira camisetas, polos, calças e bermudas na Torra!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/basicos/masculino",
+			"title": "Roupas Básicas Masculinas para o Dia a Dia | Lojas Torra",
+			"description": "Encontre variedade de roupas básicas masculinas com qualidade, estilo e preço baixo. Confira camisetas, polos, calças e bermudas na Torra!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "014313a8-b527-4e5d-b173-7e37fe2e7914",
+		"id": "014313a8-b527-4e5d-b173-7e37fe2e7914",
+		"versionId": "e191d549-57b7-475b-bd6a-f8991b2fb5ae",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 9,
+		"routePrimary": true,
+		"originalSlug": "/basicos/masculino",
+		"sectionIds": [null, "1782489150881", "1782489208231", "1784052178893", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"e0brv\",\"text\":\"Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"cct0c\",\"text\":\"Se você quer montar um guarda-roupa versátil, econômico e fácil de combinar, investir em roupas básicas masculinas é a melhor escolha para você. Aqui você encontra mais de 400 peças com excelente custo-benefício, valores a partir de R$29,99 e grade completa do P ao G5, incluindo opções plus size. São itens pensados para acompanhar sua rotina com conforto, durabilidade e combinações fáceis.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":76,\"style\":\"BOLD\"},{\"offset\":348,\"length\":43,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"e692v\",\"text\":\"Quais tipos de roupa básica masculina você encontra na Torra?\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8og2v\",\"text\":\"O guarda-roupa básico dos homens possui diversas peças-chave para variar o look e completar o estilo, dá só uma olhada:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"bjo5l\",\"text\":\"Camiseta básica masculina\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"194fv\",\"text\":\"A camiseta  é o item mais versátil do guarda-roupa masculino. Na Torra, você encontra modelos:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":2,\"length\":8,\"style\":\"UNDERLINE\"}],\"entityRanges\":[{\"offset\":2,\"length\":8,\"key\":0}],\"data\":{}},{\"key\":\"dggum\",\"text\":\"Modelos lisos e com bolso\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"36o90\",\"text\":\"Cores neutras e atemporais\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"6jtaa\",\"text\":\"Opções em 100% algodão e Algodão Peruano\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"f5l9i\",\"text\":\"Manga curta e manga longa\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"330q9\",\"text\":\"Preços a partir de até R$29,99\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"bo64u\",\"text\":\"Dica de estilo: a camiseta básica é perfeita para usar sozinha ou em sobreposição com uma blusa de frio - versatilidade ao máximo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":15,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"ecv9m\",\"text\":\"Camisa polo masculina\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"17g9t\",\"text\":\"A clássica camisa polo é o equilíbrio entre casual e arrumado. Ideal para ambientes de trabalho ou ocasiões que pedem um toque mais alinhado, sem formalidade excessiva.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":11,\"length\":11,\"style\":\"UNDERLINE\"},{\"offset\":62,\"length\":45,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":11,\"length\":11,\"key\":1}],\"data\":{}},{\"key\":\"8vma2\",\"text\":\"A camisa polo possui uma gola inspirada nas camisas e pode ter diferentes texturas, cores e caimentos. Dá para escolher a polo certa para o seu estilo sem abrir mão de um visual básico moderno.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":52,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"91mj3\",\"text\":\"Calça básica masculina\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9f3og\",\"text\":\"A calça masculina é essencial para montar looks versáteis. Variar o modelo é uma boa pedida para sempre parecer que está de look novo. Entre as calças básicas da Torra, você pode escolher os modelos de calça jogger, cargo, oversized e reta, em tecidos como moletom e helanca, que garantem conforto e mobilidade.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":2,\"length\":15,\"style\":\"UNDERLINE\"},{\"offset\":191,\"length\":49,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":2,\"length\":15,\"key\":2}],\"data\":{}},{\"key\":\"auf7c\",\"text\":\"Bermuda básica masculina\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"6hlpv\",\"text\":\"A bermuda básica é uma peça-chave indispensável da moda básica masculina, principalmente para quem busca conforto e praticidade nos dias mais quentes. Versátil, ela funciona perfeitamente em diferentes situações de lazer com a família ou amigos.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":2,\"length\":14,\"style\":\"UNDERLINE\"},{\"offset\":74,\"length\":75,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":2,\"length\":14,\"key\":3}],\"data\":{}},{\"key\":\"cvaeo\",\"text\":\"Moletom básico masculino\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"3mtt1\",\"text\":\"O moletom masculino é a escolha certa para conforto térmico. Ideal como blusa de frio, ele completa o visual com estilo nos dias mais frios.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":2,\"length\":17,\"style\":\"UNDERLINE\"}],\"entityRanges\":[{\"offset\":2,\"length\":17,\"key\":4}],\"data\":{}},{\"key\":\"cibun\",\"text\":\"Outro ponto forte é o custo-benefício: além de acessível, o moletom é uma peça durável e atemporal, que pode ser usada por várias temporadas. Apostar em cores neutras garante ainda mais versatilidade, permitindo diversas combinações com outras roupas do seu guarda-roupa.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":39,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"ecib0\",\"text\":\"Se a ideia é investir em peças que entregam conforto, estilo e uso frequente, o moletom básico masculino é, sem dúvida, uma escolha certeira.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":76,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"bol34\",\"text\":\"Roupas essenciais para homens com bom custo-benefício\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"17aco\",\"text\":\"Investir em roupa básica masculina é uma escolha inteligente para quem quer se vestir bem sem gastar muito. Com os preços acessíveis da Torra, inclusive com diversas opções abaixo de R$100,  você monta um guarda-roupa funcional com peças que realmente valem a pena.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":107,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"ei61r\",\"text\":\"Isso porque os itens do guarda-roupa básico masculino são atemporais e nunca saem de moda, podendo ser usados em diferentes ocasiões ao longo do ano, sem parecer ultrapassado ou desatualizado.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":12,\"length\":56,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"bsikp\",\"text\":\"Além do preço baixo, o grande diferencial está na versatilidade: com poucas peças, é possível criar várias combinações. Uma única camiseta pode ser usada com diferentes calças, ou até com moletom masculino nos dias mais frios, multiplicando suas opções de looks sem precisar ficar comprando muita roupa.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":64,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"7h1dg\",\"text\":\"É um tipo de investimento pequeno que rende muito no dia a dia!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":62,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"3dlqd\",\"text\":\"Roupas masculinas estilosas: o poder do minimalismo\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"18j28\",\"text\":\"O segredo do estilo de roupa masculina básica está no minimalismo planejado: aqui, menos é mais.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":75,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"di90b\",\"text\":\"Combinar camisetas e polos em cores neutras com calças bem ajustadas cria um visual moderno e funcional. Aposte em:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":105,\"length\":10,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"3c6gr\",\"text\":\"Tons como branco, preto, cinza, bege e azul-marinho\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"59g0k\",\"text\":\"Caimento adequado ao corpo\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"eed42\",\"text\":\"Mistura equilibrada entre peças ajustadas e confortáveis\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"16ma2\",\"text\":\"Uma calça bege masculina, por exemplo, combinada com uma camiseta básica masculina branca, já entrega um look diferenciado e sofisticado sem esforço.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"779si\",\"text\":\"Essas dicas são úteis para garantir um visual bem arrumado usando somente peças básicas.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"23meo\",\"text\":\"Como combinar roupa básica com calça jeans?\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"fi8a3\",\"text\":\"A melhor forma de combinar roupa básica masculina com calça jeans é apostar em peças neutras, como camisetas lisas ou polos, criando um visual equilibrado e versátil para o dia a dia.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":66,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"8fa8m\",\"text\":\"A calça masculina jeans é uma das peças mais versáteis dentro da moda masculina. Prática, atemporal e fácil de combinar, ela é a base perfeita para criar diferentes looks básicos para o dia a dia.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":65,\"length\":14,\"style\":\"UNDERLINE\"},{\"offset\":81,\"length\":38,\"style\":\"BOLD\"}],\"entityRanges\":[{\"offset\":65,\"length\":14,\"key\":5}],\"data\":{}},{\"key\":\"85l4g\",\"text\":\"Para um visual casual e funcional, a combinação clássica é a camiseta básica masculina de manga curta com jeans. Simples, confortável e eficiente, esse look funciona para praticamente qualquer ocasião informal. Aposte em cores neutras para facilitar ainda mais as combinações e variar sem esforço.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":60,\"length\":51,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"55enm\",\"text\":\"Se a ideia é elevar um pouco o nível do visual, a camisa polo masculina é a escolha certa. Ela traz um ar mais arrumado sem perder o conforto, sendo perfeita para ambientes que pedem um toque extra de estilo. Com uma boa calça masculina jeans com lavagem escura,  o resultado é um look equilibrado e moderno.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":47,\"style\":\"BOLD\"},{\"offset\":221,\"length\":21,\"style\":\"UNDERLINE\"}],\"entityRanges\":[{\"offset\":221,\"length\":21,\"key\":6}],\"data\":{}},{\"key\":\"1i96u\",\"text\":\"Já nos dias mais frios, o moletom masculino entra como uma excelente blusa de frio para complementar o look. Usado sobre uma camiseta, ele adiciona camadas ao visual e mantém o conforto térmico, criando uma produção casual e estilosa ao mesmo tempo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":108,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"373f5\",\"text\":\"O segredo está na simplicidade: com poucas peças, você consegue montar várias combinações diferentes com a mesma calça jeans, multiplicando seus looks de forma prática e inteligente.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":31,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"4l2g4\",\"text\":\"Quais são os tecidos mais confortáveis para roupa básica masculina?\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"fv2qp\",\"text\":\"Quando o assunto é conforto, o tecido faz toda a diferença. Os melhores materiais para roupa básica incluem:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":60,\"style\":\"BOLD\"},{\"offset\":87,\"length\":12,\"style\":\"UNDERLINE\"}],\"entityRanges\":[{\"offset\":87,\"length\":12,\"key\":7}],\"data\":{}},{\"key\":\"41cne\",\"text\":\"100% algodão: respirável, macio e ideal para o dia a dia.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":12,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"1gn2d\",\"text\":\"Algodão Peruano: mais durável, com toque premium e melhor caimento.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":16,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"9l5hn\",\"text\":\"Tecidos com elastano: proporcionam elasticidade ao tecido, perfeito para ganhar liberdade de movimento\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":21,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"egk0u\",\"text\":\"Essas opções garantem que suas camisetas, polos e blusas de frio mantenham conforto e qualidade por mais tempo.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"7v60v\",\"text\":\"Quais são as melhores lojas online para comprar roupa básica masculina?\",\"type\":\"header-two\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"48p3u\",\"text\":\"Se você procura variedade, preço baixo e qualidade, a Torra se destaca como uma das melhores opções. A loja oferece:\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":51,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}},{\"key\":\"bqe7o\",\"text\":\"Grande variedade de roupas básicas, com uma coleção que conta com mais de 400 peças.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"qpk0\",\"text\":\"Opções para diversos tamanhos de corpos,com a grade que vai do P ao G5.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"cl301\",\"text\":\"Preços acessíveis a partir de R$29,99.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"1q83f\",\"text\":\"Facilidade de compra online com diversos benefícios como entrega garantida para todo o Brasil e facilidade na troca.\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"9mvml\",\"text\":\"Quais são as vantagens de investir em roupa básica masculina?\",\"type\":\"header-three\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"egd3j\",\"text\":\"Versatilidade para diferentes ocasiões\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"2dcub\",\"text\":\"Facilidade na hora de montar o visual\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"e1ngh\",\"text\":\"Melhor custo-benefício\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"8imsb\",\"text\":\"Peças atemporais que não saem de moda\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"dpfkt\",\"text\":\"Combinações práticas e rápidas\",\"type\":\"unordered-list-item\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"60i6f\",\"text\":\"Se a ideia é montar um guarda-roupa funcional, estiloso e econômico, investir em roupa básica masculina é o caminho mais inteligente. Aqui, você encontra tudo o que precisa para o dia a dia com qualidade e preço baixo.\\nAgora que você já sabe como escolher e combinar roupa básica masculina, vale a pena explorar as opções disponíveis e investir ainda mais na sua imagem!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[{\"offset\":0,\"length\":67,\"style\":\"BOLD\"},{\"offset\":292,\"length\":41,\"style\":\"BOLD\"}],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{\"0\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino/camisetas\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino/camisetas\"}},\"1\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino/polos?page=1\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino/polos?page=1\"}},\"2\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino/calcas?page=1\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino/calcas?page=1\"}},\"3\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas?page=1\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas?page=1\"}},\"4\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino/moletons?page=1\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino/moletons?page=1\"}},\"5\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/masculino\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/masculino\"}},\"6\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/jeans/masculino-jeans\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/jeans/masculino-jeans\"}},\"7\":{\"type\":\"LINK\",\"mutability\":\"MUTABLE\",\"data\":{\"href\":\"https://www.lojastorra.com.br/basicos\",\"rel\":\"noopener noreferrer nofollow\",\"target\":\"_blank\",\"url\":\"https://www.lojastorra.com.br/basicos\"}}}}"
+			}
+		]
+	}
+}

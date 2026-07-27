@@ -1,0 +1,230 @@
+{
+	"sectionProps": {
+		"mobile": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		},
+		"desktop": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		}
+	},
+	"aboutUs": [
+		{
+			"label": "Quem Somos",
+			"url": "/institucional/quem-somos"
+		},
+		{
+			"label": "Nossas Lojas",
+			"url": "/encontre-uma-loja"
+		},
+		{
+			"label": "Trabalhe Conosco",
+			"url": "https://lojastorra.gupy.io/"
+		},
+		{
+			"label": "Política de Privacidade",
+			"url": "/institucional/politica-de-privacidade"
+		},
+		{
+			"label": "Código de Ética & Conduta",
+			"url": "https://torratorra.vteximg.com.br/arquivos/codigo-de-etica-e-conduta-torra.pdf"
+		},
+		{
+			"label": "Novos Fornecedores",
+			"url": "https://l.lojastorra.com.br/novos-fornecedores/"
+		},
+		{
+			"label": "Agendamento de Fornecedores",
+			"url": "https://fornecedor.torratorra.com.br:4100/"
+		},
+		{
+			"label": "Relatório de Transparência",
+			"url": "/relatorio-de-transparencia"
+		},
+		{
+			"label": "Termo de Uso",
+			"url": "/termo-de-uso"
+		}
+	],
+	"help": [
+		{
+			"label": "Minha Conta",
+			"url": "/_secure/account#/"
+		},
+		{
+			"label": "Meus Pedidos",
+			"url": "/_secure/account#/orders"
+		},
+		{
+			"label": "Política de Pagamento",
+			"url": "/institucional/politica-de-pagamento"
+		},
+		{
+			"label": "Política de Entrega",
+			"url": "/institucional/politica-de-entrega"
+		},
+		{
+			"label": "Regulamentos Promocionais",
+			"url": "/institucional/regulamentos-promocionais"
+		},
+		{
+			"label": "Trocas e Devoluções",
+			"url": "/institucional/trocas-e-devolucoes"
+		},
+		{
+			"label": "Fale Conosco",
+			"url": "/institucional/fale-conosco"
+		},
+		{
+			"label": "Clique e Retire",
+			"url": "/clique-e-retire"
+		}
+	],
+	"card": {
+		"links": [
+			{
+				"label": "APP Cartão Torra",
+				"url": "https://cartaotorra.com.br/"
+			},
+			{
+				"label": "2ª via de fatura",
+				"url": "https://fideliza.cartaotorra.com.br/"
+			},
+			{
+				"label": "Faça seu cartão",
+				"url": "https://www.cartaotorra.com.br/cartao-torra/faca-seu-cartao/"
+			}
+		],
+		"benefits": "<h3><strong>Benefícios:</strong></h3>\n<p></p>\n<p>- <strong>Até 10x sem juros</strong> em toda Loja Virtual</p>\n<p>- <strong>10% de desconto</strong> na primeira compra</p>\n<p>- <strong>Até 40 dias</strong> para começar a pagar</p>\n"
+	},
+	"specialCollections": [
+		{
+			"label": "Baixe o app",
+			"url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+		},
+		{
+			"label": "Clube de Afiliados",
+			"url": "/clube-torra"
+		},
+		{
+			"label": "Black Friday",
+			"url": "/black-friday-lojas-torra"
+		},
+		{
+			"label": "Cupons Torra",
+			"url": "/cupons-torra"
+		},
+		{
+			"label": "Promoção de Natal",
+			"url": "https://l.lojastorra.com.br/promocao-natal/"
+		}
+	],
+	"certificates": [
+		{
+			"icon": "VtexCertified",
+			"width": 58,
+			"height": 35
+		},
+		{
+			"icon": "LetsEncrypt",
+			"width": 49,
+			"height": 37
+		}
+	],
+	"socialLinks": [
+		{
+			"text": "Facebook",
+			"icon": "Facebook",
+			"iconWidth": 8,
+			"iconHeight": 17,
+			"bgColor": "#206ae5",
+			"href": "https://pt-br.facebook.com/LojasTorra",
+			"external": true
+		},
+		{
+			"text": "Instagram",
+			"icon": "Instagram",
+			"iconWidth": 18,
+			"iconHeight": 18,
+			"bgColor": "#fc4d7c",
+			"href": "https://www.instagram.com/lojastorra",
+			"external": true
+		},
+		{
+			"text": "Tiktok",
+			"icon": "Tiktok",
+			"iconWidth": 18,
+			"iconHeight": 18,
+			"bgColor": "#09001e",
+			"href": "https://www.tiktok.com/@lojastorra",
+			"external": true
+		},
+		{
+			"text": "Youtube",
+			"icon": "Youtube",
+			"iconWidth": 18,
+			"iconHeight": 18,
+			"bgColor": "#e50002",
+			"href": "https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg",
+			"external": true
+		},
+		{
+			"text": "Linkedin",
+			"icon": "Linkedin",
+			"iconWidth": 18,
+			"iconHeight": 18,
+			"bgColor": "#016ec4",
+			"href": "https://br.linkedin.com/company/lojastorra",
+			"external": true
+		},
+		{
+			"text": "Blog",
+			"icon": "Blog",
+			"iconWidth": 30,
+			"iconHeight": 28,
+			"bgColor": "#ff5722",
+			"href": "https://blog.lojastorra.com.br",
+			"external": true
+		}
+	],
+	"paymentMethods": [
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/71e70e4c-2164-4620-8b79-5a990f5ec73e/1742417207868-00f83088-8e4d-462f-8c1e-2e57431f313c",
+			"alt": "Dinners Club"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/88c90611-a3f3-4322-be03-87f0b8c27491/1742417208999-e0be1e04-0812-486e-ae02-838c67336574",
+			"alt": "Hipercard"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/4b79c3d2-cc97-4e2b-af32-db2453782186/1742417210170-c0600c87-4a8f-4ed2-959a-b9cbddfb43a0",
+			"alt": "American Express"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/26cee2b5-3bdd-4b91-b2f2-63cfed91d0da/1742417211091-96dc0dd0-c210-4116-b0f7-b17424587dbd",
+			"alt": "Elo"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/7ab913d8-7abf-42d6-a1eb-df4f08aa9526/1742417212240-9bd5154c-fe7b-401c-a91a-b666bd746273",
+			"alt": "MasterCard"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/b5200a2c-6da6-4b57-ae95-c59d7875aeee/1742417213237-e8f8f8a1-4353-455e-96b7-0a3f3986f511",
+			"alt": "Visa"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/15951fd1-c995-4edc-9489-c66ac017129e/1742417214174-ab9f6476-29ef-47e4-a8ee-4ad5ed69531d",
+			"alt": "Torra"
+		},
+		{
+			"image": "https://assets.decocache.com/lojastorra-2/7160a842-2d73-4d5f-88f4-40223b40a8e6/1742417215174-8514adf9-2ad7-430d-a7bb-f8b875191173",
+			"alt": "Pix"
+		}
+	],
+	"seo": "<p><strong>Lojas Torra: a moda do preço baixo</strong></p>\n<p></p>\n<p>A Torra é uma rede varejista que conta com 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo.</p>\n<p>Fundada há 33 anos no coração do Brás, a empresa foi criada com o sonho de transformar&nbsp;</p>\n<p>o varejo popular, tornando-se a verdadeira moda do preço baixo.</p>\n",
+	"findShopLink": "https://www.lojastorra.com.br/encontre-uma-loja",
+	"sac": "<p><strong>Contato</strong></p>\n<p>(11) 4020-9766</p>\n<p>lojavirtual@lojastorra.com.br</p>\n<p></p>\n<p><strong>Whatsapp</strong></p>\n<p>(11) 4020-9766 <a href=\"https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.\" target=\"_self\">(Opção 2)</a></p>\n<p></p>\n<p>Seg. à Sex. das 8h às 17h</p>\n<p>Exceto Feriados</p>\n",
+	"logo": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png",
+	"__resolveType": "site/sections/Footer.tsx"
+}

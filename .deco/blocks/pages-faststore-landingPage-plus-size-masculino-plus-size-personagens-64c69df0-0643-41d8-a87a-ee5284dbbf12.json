@@ -1,0 +1,130 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Personagens Plus Size Masculino",
+	"path": "/plus-size/masculino-plus-size/personagens",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Personagens",
+					"url": "/personagens"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "1999"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Personagens Plus Size Masculino",
+					"description": "<p></p>\n"
+				}
+			],
+			"notFoundBanners": [],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/plus-size/masculino-plus-size/personagens",
+		"title": "Personagens Plus Size Masculino",
+		"description": "Moda plus size masculina é aqui na Torra! Temos diversas opções de camisetas, calças, bermudas, jaquetas e camisas com os melhores preços. Compre já!"
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/plus-size/masculino-plus-size/personagens",
+			"title": "Personagens Plus Size Masculino",
+			"description": "Moda plus size masculina é aqui na Torra! Temos diversas opções de camisetas, calças, bermudas, jaquetas e camisas com os melhores preços. Compre já!"
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "64c69df0-0643-41d8-a87a-ee5284dbbf12",
+		"id": "64c69df0-0643-41d8-a87a-ee5284dbbf12",
+		"versionId": "d938cc66-3c90-41e3-97e7-ce482039a6c6",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 80,
+		"routePrimary": true,
+		"originalSlug": "/plus-size/masculino-plus-size/personagens",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3cio2\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

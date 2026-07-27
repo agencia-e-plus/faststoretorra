@@ -1,0 +1,162 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Camiseta Masculina Plus Size",
+	"path": "/camiseta-masculina-plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Masculino Plus Size",
+					"url": "/plus-size/masculino-plus-size"
+				},
+				{
+					"label": "Camiseta Mascuilna Plus Size",
+					"url": "/camiseta-masculina-plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 36,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Plus Size"
+					},
+					{
+						"key": "category-2",
+						"value": "Masculino Plus Size"
+					},
+					{
+						"key": "Subcategorias",
+						"value": "Camisetas"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p></p>\n",
+					"title": "Camiseta Masculina Plus Size"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": true,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Subcategorias"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/camiseta-masculina-plus-size",
+		"title": "Camiseta Masculina Plus Size | Lojas Torra",
+		"description": "Camisetas masculinas plus size confortáveis e modernas. Ideal para o dia a dia com estilo e praticidade."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/camiseta-masculina-plus-size",
+			"title": "Camiseta Masculina Plus Size | Lojas Torra",
+			"description": "Camisetas masculinas plus size confortáveis e modernas. Ideal para o dia a dia com estilo e praticidade."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "0e604395-1b22-463d-b6e6-e1d4ef6b4e01",
+		"id": "0e604395-1b22-463d-b6e6-e1d4ef6b4e01",
+		"versionId": "acb1a2fe-859c-45dd-9294-e83794e5a676",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 63,
+		"routePrimary": true,
+		"originalSlug": "/camiseta-masculina-plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

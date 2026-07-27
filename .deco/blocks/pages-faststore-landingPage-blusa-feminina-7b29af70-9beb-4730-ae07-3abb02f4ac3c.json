@@ -1,0 +1,183 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Blusa Feminina",
+	"path": "/blusa-feminina",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Básicos",
+					"url": "/feminino"
+				},
+				{
+					"label": "Blusas",
+					"url": "/blusa-feminina"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "advanced",
+				"first": 24,
+				"sort": "release_desc",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "Feminino"
+					},
+					{
+						"key": "category-1",
+						"value": "blusas"
+					}
+				]
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Blusa Feminina",
+					"description": "<p>Blusas femininas modernas e versáteis. Ideal para trabalhar, estudar ou sair, garantindo conforto e estilo em qualquer look.</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"label": "productClusterNames",
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Subcategorias",
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					]
+				},
+				{
+					"label": "Subcategoria",
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Categoria",
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					]
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {
+						"matchers": []
+					},
+					"description": "<p></p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/blusa-feminina",
+		"title": "Blusa Feminina | Lojas Torra",
+		"description": "Blusas femininas modernas e versáteis. Ideal para trabalhar, estudar ou sair, garantindo conforto e estilo em qualquer look."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/blusa-feminina",
+			"title": "Blusa Feminina | Lojas Torra",
+			"description": "Blusas femininas modernas e versáteis. Ideal para trabalhar, estudar ou sair, garantindo conforto e estilo em qualquer look."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "7b29af70-9beb-4730-ae07-3abb02f4ac3c",
+		"id": "7b29af70-9beb-4730-ae07-3abb02f4ac3c",
+		"versionId": "07fdcc74-07fe-470d-b550-715965b119c6",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 121,
+		"routePrimary": true,
+		"originalSlug": "/blusa-feminina",
+		"sectionIds": [null, "1782489150881", "1782489208231", "1782742656228", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Blusas femininas modernas e versáteis. Ideal para trabalhar, estudar ou sair, garantindo conforto e estilo em qualquer look.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[3].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"95q3h\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

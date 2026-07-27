@@ -1,0 +1,149 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Básicos Plus Size",
+	"path": "/basicos/plus-size",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [
+				{
+					"label": "Básicos",
+					"url": "/basicos"
+				},
+				{
+					"label": "Plus Size",
+					"url": "/basicos/plus-size"
+				}
+			],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "2720"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas Básicas Plus Size",
+					"description": "<p>Procurando por roupas Plus Size com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais clássicos</p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": false
+						}
+					],
+					"label": "Categoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": true,
+							"startOpen": false
+						}
+					],
+					"label": "Subcategoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/basicos/plus-size",
+		"title": "Roupas Básicas Plus Size para o Dia a Dia | Lojas Torra",
+		"description": "Encontre roupas básicas plus size femininas e masculinas do G1 ao G5. Aproveite a variedade e preço de camisetas, polos, blusas e calças."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/basicos/plus-size",
+			"title": "Roupas Básicas Plus Size para o Dia a Dia | Lojas Torra",
+			"description": "Encontre roupas básicas plus size femininas e masculinas do G1 ao G5. Aproveite a variedade e preço de camisetas, polos, blusas e calças."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "9449a479-7f2c-4eb9-9e97-cabc5fb21a2d",
+		"id": "9449a479-7f2c-4eb9-9e97-cabc5fb21a2d",
+		"versionId": "92dfb8ff-d136-497a-a533-f703e0f04b67",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 118,
+		"routePrimary": true,
+		"originalSlug": "/basicos/plus-size",
+		"sectionIds": [null, "1782489150881", "1782489208231", null],
+		"draftjs": [
+			{
+				"path": "sections[2].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"Procurando por roupas Plus Size com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais clássicos\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}

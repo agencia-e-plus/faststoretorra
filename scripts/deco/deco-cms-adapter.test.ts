@@ -1,0 +1,119 @@
+import { beforeAll, describe, expect, test } from 'bun:test';
+import ClientCP from '@vtex/client-cp';
+
+import blocksGen from '../../.deco/blocks.gen.json';
+import { getDecoCmsAdapterStats, installDecoCmsAdapter, reloadDecoCmsBlocks } from '../../src/server/deco-cms-adapter';
+
+const ACCOUNT = 'torrafaststore';
+
+// Created BEFORE installDecoCmsAdapter patches ClientCP.prototype, to prove the
+// patch applies retroactively to instances @faststore/core built at import time.
+const clientCreatedBeforePatch = new ClientCP({ tenant: ACCOUNT });
+
+const params = (contentType: string, extra: Record<string, string> = {}) => ({
+	accountName: ACCOUNT,
+	storeId: ACCOUNT,
+	contentType,
+	...extra,
+});
+
+// Mirror @faststore/core's ContentService flow for a singleton content type:
+// list entries, then fetch the first entry's data by id.
+async function firstEntry(contentType: string) {
+	const { entries } = await clientCreatedBeforePatch.listEntries(params(contentType));
+	return clientCreatedBeforePatch.getEntry(params(contentType, { entryId: entries[0].id }));
+}
+
+beforeAll(() => installDecoCmsAdapter());
+
+describe('Deco-backed FastStore Content Platform adapter', () => {
+	test('keeps shared header and footer references out of page content but present in the global entry', async () => {
+		const blocks = blocksGen as Record<
+			string,
+			{ path?: string; sections?: Array<{ __resolveType?: string; __faststoreSkipRender?: boolean }> }
+		>;
+		const home = Object.values(blocks).find((block) => block.path === '/');
+		const pages = Object.entries(blocks).filter(([key]) => key.startsWith('pages-'));
+
+		expect(pages).toHaveLength(148);
+		for (const [, page] of pages) {
+			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'header')).toBe(true);
+			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'footer')).toBe(true);
+		}
+
+		expect(home?.sections?.[0]).toEqual({
+			__resolveType: 'header',
+			__faststoreSkipRender: true,
+		});
+		expect(home?.sections?.at(-1)).toEqual({
+			__resolveType: 'footer',
+			__faststoreSkipRender: true,
+		});
+
+		// The Data Plane entry for `home` must not carry the shared header/footer as page
+		// content — FastStore renders those from the global shell.
+		const homePage = await firstEntry('home');
+		expect(homePage.sections.map(({ name }) => name)).not.toContain('Header');
+		expect(homePage.sections.map(({ name }) => name)).not.toContain('Footer');
+
+		// ...while the global entry is exactly where they live.
+		const globalPage = await firstEntry('globalSections');
+		expect(globalPage.sections.map(({ name }) => name)).toContain('Header');
+		expect(globalPage.sections.map(({ name }) => name)).toContain('Footer');
+	});
+
+	test('patches ClientCP instances created before installation and resolves the home entry', async () => {
+		const home = await clientCreatedBeforePatch.listEntries(params('home'));
+		expect(home.totalItems).toBe(1);
+
+		const homePage = await firstEntry('home');
+		expect(homePage.sections.map(({ name }) => name)).toEqual([
+			'BannerSlider',
+			'Benefits',
+			'BannerMosaic',
+			'BannerSlider',
+			'BannerMosaic',
+			'ProductShelf',
+			'BannerSlider',
+			'BannerMosaic',
+			'KonfidencyReviews',
+		]);
+		// Every rendered section carries `$componentKey` so RenderSections can resolve it.
+		expect(homePage.sections.every(({ $componentKey, name }) => $componentKey === name)).toBe(true);
+		expect(getDecoCmsAdapterStats().clientCalls).toBeGreaterThan(0);
+	});
+
+	test('lists every imported landing page and resolves a specific one by slug', async () => {
+		const all = await clientCreatedBeforePatch.listEntries(params('landingPage'));
+		expect(all.totalItems).toBe(139);
+
+		const page = await clientCreatedBeforePatch.getEntryBySlug(
+			params('landingPage', { slug: '/tendencia-acessorios' }),
+		);
+		expect(page.name).toBe('Tendência Acessórios');
+	});
+
+	test('reflects block edits in place without reinstalling (hot reload)', async () => {
+		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
+		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
+		expect(homeKey).toBeDefined();
+
+		const before = await firstEntry('home');
+		const originalName = before.name;
+
+		const edited = structuredClone(blocks);
+		edited[homeKey!].name = 'Hot Reloaded Home';
+		reloadDecoCmsBlocks(edited);
+		try {
+			const after = await firstEntry('home');
+			expect(after.name).toBe('Hot Reloaded Home');
+			expect(after.name).not.toBe(originalName);
+		} finally {
+			// Restore the original decofile so ordering-sensitive tests are unaffected.
+			reloadDecoCmsBlocks(blocks);
+		}
+
+		const restored = await firstEntry('home');
+		expect(restored.name).toBe(originalName);
+	});
+});

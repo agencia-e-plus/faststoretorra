@@ -1,0 +1,297 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Coleção Verão",
+	"path": "/preview-verao",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/967ac70f-4606-4728-83a9-363bdc13ca1c___85d8f3b64ea4971c35b9d79256fbacd1.jpg",
+				"width": "32px"
+			},
+			"mobile": {
+				"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/3840796c-ecee-43b8-b4bf-705c3829bc4d___0eb9a0e93bd33e6921301e811ed0cb06.jpg",
+				"width": "16px"
+			},
+			"__resolveType": "site/sections/BannerFullWidth.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"items": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/preview-verao"
+							}
+						]
+					},
+					"sliderOptions": {
+						"banners": [
+							{
+								"gaEvent": {},
+								"matcherConfig": {},
+								"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/d4a8736f-2209-4cd9-9967-3bc493cdfe2f___9a502aba3dc8db03333b4080a7f66100.png",
+								"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ff171b1a-04cc-4fa2-a12c-45310bb16bee___6b8a494f83e528a69bc12d2dcd2c4357.jpg"
+							},
+							{
+								"gaEvent": {},
+								"matcherConfig": {},
+								"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/d4a8736f-2209-4cd9-9967-3bc493cdfe2f___9a502aba3dc8db03333b4080a7f66100.png",
+								"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ff171b1a-04cc-4fa2-a12c-45310bb16bee___6b8a494f83e528a69bc12d2dcd2c4357.jpg"
+							},
+							{
+								"gaEvent": {},
+								"matcherConfig": {},
+								"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/d4a8736f-2209-4cd9-9967-3bc493cdfe2f___9a502aba3dc8db03333b4080a7f66100.png",
+								"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ff171b1a-04cc-4fa2-a12c-45310bb16bee___6b8a494f83e528a69bc12d2dcd2c4357.jpg"
+							},
+							{
+								"gaEvent": {},
+								"matcherConfig": {},
+								"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/d4a8736f-2209-4cd9-9967-3bc493cdfe2f___9a502aba3dc8db03333b4080a7f66100.png",
+								"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ff171b1a-04cc-4fa2-a12c-45310bb16bee___6b8a494f83e528a69bc12d2dcd2c4357.jpg"
+							}
+						],
+						"itemsPerDevice": {
+							"mobile": 4,
+							"tablet": 4,
+							"desktop": 4
+						},
+						"arrowControl": {
+							"hideControls": {
+								"mobile": true,
+								"desktop": true
+							},
+							"type": "v1"
+						},
+						"dotsControl": {
+							"hideControls": {
+								"mobile": true,
+								"desktop": true
+							},
+							"type": "v1"
+						},
+						"mode": "293x394 | 367x493"
+					},
+					"titleOptions": {
+						"mobile": {},
+						"desktop": {}
+					}
+				}
+			],
+			"__resolveType": "site/sections/BannerMosaic.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "32px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"target": false,
+					"gaEvent": {},
+					"matcherConfig": {},
+					"desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bc187a90-0837-4b4f-8782-aa0bef379237___6e07a5a24b4b4c5550b47d0f8f62cd65.jpg",
+					"mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/85c1d04b-55b0-483d-82db-52a11fbd071f___907f99e41cb6c095d7a0d595570f0949.gif",
+					"alt": "Para Brincar"
+				}
+			],
+			"interval": 0,
+			"infinite": false,
+			"preload": false,
+			"__resolveType": "site/sections/BannerSlider.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				},
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				}
+			},
+			"items": [],
+			"hideHome": false,
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "0px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				}
+			},
+			"searchProps": {
+				"type": "cluster",
+				"first": 36,
+				"sort": "release_desc",
+				"clusterId": "5260"
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Coleção Verão",
+					"description": "<p></p>\n"
+				}
+			],
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "productClusterNames"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"startOpen": false,
+							"hide": true
+						}
+					],
+					"label": "Subcategoria"
+				},
+				{
+					"configs": [
+						{
+							"matcherConfig": {
+								"matchers": []
+							},
+							"hide": false,
+							"startOpen": false
+						}
+					],
+					"label": "Categoria"
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"__resolveType": "site/sections/SearchResult.tsx"
+		},
+		{
+			"sectionProps": {
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "6px"
+				},
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "16px"
+				}
+			},
+			"descriptionsSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"description": "<p>Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.</p>\n<p>As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.</p>\n<p>Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!</p>\n"
+				}
+			],
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/preview-verao",
+		"title": "Verão",
+		"description": "Encontre roupas femininas e masculinas para aproveitar o seu verão da melhor forma. Escolha modelos de moda praia para toda a família."
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/preview-verao",
+			"title": "Verão",
+			"description": "Encontre roupas femininas e masculinas para aproveitar o seu verão da melhor forma. Escolha modelos de moda praia para toda a família."
+		}
+	},
+	"__cms": {
+		"source": "faststore",
+		"contentType": "landingPage",
+		"documentId": "991a6ba1-c8ff-4f93-ac62-c50f64ddf920",
+		"id": "991a6ba1-c8ff-4f93-ac62-c50f64ddf920",
+		"versionId": "b91d884b-dc2b-4d10-9038-ec72b5541a93",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 26,
+		"routePrimary": true,
+		"originalSlug": "/preview-verao",
+		"sectionIds": [
+			null,
+			"1783346336945",
+			"1783346584031",
+			"1783346983610",
+			"1782489150881",
+			"1782489208231",
+			"1783346300676",
+			null
+		],
+		"draftjs": [
+			{
+				"path": "sections[5].data.titlesSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"3o10l\",\"text\":\"\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			},
+			{
+				"path": "sections[6].data.descriptionsSEOPLPs[0].description",
+				"value": "{\"blocks\":[{\"key\":\"a2368\",\"text\":\"Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"7r48n\",\"text\":\"As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}},{\"key\":\"fq975\",\"text\":\"Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
+			}
+		]
+	}
+}
