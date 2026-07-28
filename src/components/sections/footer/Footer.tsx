@@ -53,7 +53,6 @@ export const Footer = (props: FooterProps) => {
 		<Section {...sectionProps} className="flex flex-col">
 			<footer className="flex w-full flex-col">
 				<FooterBrandStrip seo={seo} />
-
 				<div className="bg-neutral-5 w-full">
 					{isMobile ? (
 						<FooterMobileNav
