@@ -47,9 +47,12 @@
       "titlesSEOPLPs": [
         {
           "matcherConfig": {},
-          "title": "Presente de Dia dos Namorados",
-          "description": "<p></p>"
+          "title": "Presentes de Dia dos Pais",
+          "description": "<p>Encontre o melhor presente para o seu pai. Aproveite as promoções especiais e presenteie com carinho e economia. Confira a coleção!</p>"
         }
+      ],
+      "notFoundBanners": [
+        {}
       ]
     },
     {
