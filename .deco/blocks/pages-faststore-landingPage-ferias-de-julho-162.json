@@ -1,0 +1,68 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Férias de Julho",
+	"path": "/ferias-de-julho",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "5073",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": " Férias de Julho",
+					"description": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">As férias de julho chegaram! E na Torra você encontra tudo para curtir com muito estilo e zero estresse. Desde look de viagem para o frio ou para o calor - até você que vai descansar em casa. E o melhor?! Preparamos uma área especial para você dar Play nas Férias das crianças e garantir os lookinhos certos para momentos inesquecíveis. Curta a nossa coleção e dê play nas férias!</span></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/ferias-de-julho",
+		"title": "Férias de Julho",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/ferias-de-julho",
+			"title": "Férias de Julho",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "162",
+		"id": "162",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 162,
+		"routePrimary": true,
+		"originalSlug": "/ferias-de-julho"
+	}
+}

@@ -1,0 +1,197 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Novidades",
+	"path": "/novidades",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Novidades",
+					"url": "/novidades?sort=release%3Adesc"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "4868",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Novidades",
+					"description": "<p>Confira todas as novidades que a Lojas Torra oferece para você. Navegue pela nossa página de Novidades e encontre tudo que precisa em roupas, lingeries, calçados e itens para casa. Faça como os clientes que já amam a Lojas Torra e compre agora!</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<h2 data-pm-slice=\"1 1 []\">Novidade Lojas Torra — Conheça todos os nossos produtos!</h2><p>A Lojas Torra está presente no mercado há mais de 30 anos, sempre oferecendo moda com preços baixos e roupas acessíveis, com produtos de qualidade.</p><p>Para quem já conhece a nossa loja online e quer sempre estar atenta às <strong>novidades do momento</strong>, esse é o lugar certo! Aqui nesta seção você pode encontrar um pouquinho de tudo, desde roupas e <a href=\"https://www.lojastorra.com.br/calcados\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/calcados\">calçados </a>até toalhas e outras peças de enxoval.</p><p>Mantenha-se sempre antenada nas novidades do varejo e conheça todas as opções disponíveis aqui em nossa loja!</p><h2>Roupas e calçados para toda a família você encontra aqui!</h2><p>Não existe lugar melhor para comprar roupas e calçados para uma família inteira do que na Lojas Torra. Você pode encontrar em um só lugar <a href=\"https://www.lojastorra.com.br/feminino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino\">roupas femininas</a>, masculinas e infantis, para todo mundo se vestir com a última tendencia da moda</p><p>Sabe o que é mais legal de tudo? É que você confere todos os novos lançamentos de nossa loja em um só lugar— ou seja, as peças mais atuais sempre estarão por aqui, nesta categoria. Para as mulheres, por exemplo, temos as tendências em roupas, acessórios, calçados e até lingeries.</p><p>Mas os homens não ficam para trás, não! Entre as nossas novidades, você sempre vai ver peças como camisetas polo, calças e shorts jeans. Quer conhecer mais? Continue rolando esta página e veja todas as nossas opções!</p><p>Outras novidades da moda que você pode encontrar em nosso site, são:</p><ul><li><p>Plus Size;</p></li><li><p>Feminino;</p></li><li><p>Masculino;</p></li><li><p>Acessórios;</p></li><li><p>Infantil;</p></li><li><p>Moda íntima;</p></li><li><p>Moda masculina.</p></li></ul><p>Confira toda a nossa seleção e faça o seu pedido!</p><p><br data-mce-bogus=\"1\"></p><h2>Moda infantil e juvenil: aproveite todas as nossas novidades!</h2><p>As mamães e papais não são os únicos que podem aproveitar as nossas novidades! Na Lojas Torra você pode encontrar uma vasta variedade de <a href=\"https://www.lojastorra.com.br/infantil/138\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/infantil/138\">peças infantis</a> tiradas diretamente da fábrica.</p><p>Vale ressaltar que as peças de nossa loja são de qualidade — perfeitas para garantir mais conforto para qualquer criança na hora de uma boa brincadeira.</p><p>Você vai encontrar peças fresquinhas para a garotada de toda idade: desde o bebê até o adolescente que está quase virando um adulto. A moda infantil e juvenil está sempre inovando em estampas e cores!</p><p>Definitivamente a Lojas Torra é o lugar para comprar roupas para a família completa! Aproveite todas as nossas novidades e faça o seu pedido agora mesmo!</p><h2>Casa: produtos de alta qualidade e preço baixo é na Lojas Torra!</h2><p>Além das peças de roupas para toda a família, vocêencontra <a href=\"https://www.lojastorra.com.br/casa?O=OrderByReleaseDateDESC\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/casa?O=OrderByReleaseDateDESC\">tudo o que precisa para a sua casa.</a> Algumas novidade de Casa que você encontra por aqui:</p><ul><li><p>Toalhas;</p></li><li><p>Lençóis;</p></li><li><p>Porta travesseiros;</p></li><li><p>Fronhas;</p></li><li><p>Jogos de cama completo;</p></li><li><p>E muito mais.</p></li></ul><p>Assim como todas as nossas peças de roupas, os produtos de decoração que você encontra aqui são <strong>confeccionados em materiais de qualidade </strong>— prontos para serem usados por muito tempo. E o melhor: com aquele precinho que a gente ama.</p><p>Com as nossas novidades você pode montar todo o seu enxoval com um único pedido.</p><h2>Novidades Torra: Compre Online!</h2><p>Essas são apenas algumas das novidades que você pode encontrar por aqui, mas não são as únicas!</p><p>Fique de olho em nosso site e confira toda a nossa variedade, tanto de peças de roupas da moda quanto em <a href=\"https://www.lojastorra.com.br/acessorios/138\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/acessorios/138\">acessórios</a> e outros produtos para casa. Aproveite bem os nossos produtos e tenha uma boa compra!</p><p>Consulte nossos regulamentos*</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/novidades"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/novidades",
+		"title": "Novidades",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/novidades",
+			"title": "Novidades",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "203",
+		"id": "203",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 203,
+		"routePrimary": true,
+		"originalSlug": "/novidades"
+	}
+}
