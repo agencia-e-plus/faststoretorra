@@ -5,6 +5,11 @@ export interface LabelProps {
 }
 
 export interface ItemProps {
+	/**
+	 * Usado apenas pelo editor do CMS para nomear este item na lista lateral
+	 * (ex.: "Feminino"). Não é exibido no site.
+	 */
+	__editorItemTitle?: string;
 	label?: LabelProps;
 	children?: ItemProps[];
 }
@@ -42,6 +47,12 @@ const buildSchema = (depth: number, currentLevel: number = 0): SchemaObject<Item
 		type: 'object',
 		title: `Nível ${currentLevel} / Item`,
 		properties: {
+			__editorItemTitle: {
+				type: 'string',
+				title: 'Nome do item (nesta lista)',
+				description:
+					'Use o mesmo texto do campo "Nome/Título" abaixo. Só serve para identificar o item aqui no editor.',
+			},
 			label: LabelSchema,
 			children:
 				currentLevel === depth ? undefined : { type: 'array', items: buildSchema(depth, currentLevel + 1) },
