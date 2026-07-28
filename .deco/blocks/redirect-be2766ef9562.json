@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/saias",
+		"from": "/plus-size/feminino/saias",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

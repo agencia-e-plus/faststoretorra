@@ -17,6 +17,8 @@
 
 /.deco/blocks.gen.json
 /src/server/vendor/deco-blocks.json
+# Next redirect table generated from .deco/redirects.json by scripts/deco/build-runtime.ts
+/src/server/redirects.generated.json
 
 # misc
 .DS_Store

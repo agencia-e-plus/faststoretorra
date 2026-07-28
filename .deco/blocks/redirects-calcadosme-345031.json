@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/calcados/meninos-calcados/sapatos",
+		"to": "/calcados/meninos-calcados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

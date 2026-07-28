@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/calcados/feminino-calcados/espadrille",
+		"to": "/calcados/feminino-calcados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

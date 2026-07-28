@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/renove-sua-casa",
+		"to": "/casa",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

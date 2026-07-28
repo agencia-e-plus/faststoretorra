@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/infantil/bebe-e-mamae",
+		"to": "/infantil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

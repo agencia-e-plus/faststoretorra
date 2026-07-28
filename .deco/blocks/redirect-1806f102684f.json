@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size",
+		"from": "/plus-size/feminino/casacos-e-jaquetas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

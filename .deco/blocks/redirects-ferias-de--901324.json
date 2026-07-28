@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/ferias-de-julho",
+		"to": "/infantil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

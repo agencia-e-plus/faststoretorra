@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/masculino-basicos/calcas",
+		"to": "/basicos/masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

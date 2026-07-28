@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/jeans/infantil-menina-4-10-anos",
+		"to": "/jeans/infantil--4--8-anos--jeans",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

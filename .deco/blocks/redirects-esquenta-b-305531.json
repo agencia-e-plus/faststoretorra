@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/esquenta-black-friday",
+		"to": "/black-friday-lojas-torra",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

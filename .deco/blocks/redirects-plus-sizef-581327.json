@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/plus-size/feminino-plus-size/moletons/calcas",
+		"to": "/plus-size/feminino-plus-size/moletons",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

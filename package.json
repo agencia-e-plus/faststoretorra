@@ -18,6 +18,7 @@
 		"sync": "bun scripts/gens.ts && faststore cms-sync && bun fmt",
 		"deco:adapters": "bun scripts/generate-deco-sections.ts",
 		"deco:import": "bun scripts/deco/import-faststore-cms.ts",
+		"deco:import-redirects": "bun scripts/deco/import-lojastorra2-redirects.ts",
 		"deco:runtime": "bun scripts/deco/build-runtime.ts",
 		"deco:generate": "bun scripts/deco/generate.ts",
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css",

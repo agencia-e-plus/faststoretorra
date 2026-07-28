@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/moda-intima/masculino-plus-size-moda-intima/samba-cancao",
+		"to": "/moda-intima/masculino-plus-size-moda-intima/cuecas-e-samba-cancao",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

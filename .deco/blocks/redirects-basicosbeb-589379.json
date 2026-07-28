@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/bebes--0-3-anos--basicos/shorts-bermudas-e-saias",
+		"to": "/basicos/infantil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/duloren",
+		"to": "/moda-intima/feminino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

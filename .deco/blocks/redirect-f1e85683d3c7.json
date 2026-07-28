@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/moda-intima/moda-intima-feminino-plus-size/sutias",
+		"from": "/moda-intima/plus-size-feminino/sutias",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

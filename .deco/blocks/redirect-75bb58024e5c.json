@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/moda-intima/moda-intima-feminino-plus-size/body-sensual",
+		"from": "/moda-intima/plus-size-feminino/body-sensual",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

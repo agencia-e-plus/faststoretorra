@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/masculino-basicos/polos",
+		"to": "/basicos/masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

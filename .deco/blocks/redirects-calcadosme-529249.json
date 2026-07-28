@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/calcados/meninas-calcados/sapatilhas",
+		"to": "/calcados/meninas-calcados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

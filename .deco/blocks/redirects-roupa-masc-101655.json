@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/roupa-masculina",
+		"to": "/masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/3-palavrinhas",
+		"to": "/personagens/infantil-personagens",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

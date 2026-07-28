@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/remarcacoes",
+		"to": "/outlet",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

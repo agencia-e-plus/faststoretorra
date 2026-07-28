@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/feminino-plus-size-basicos/saias",
+		"to": "/basicos/plus-size",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

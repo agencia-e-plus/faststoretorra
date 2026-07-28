@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/infantil/bebe-menina--0---3-anos-/saias-e-shortsaias",
+		"to": "/infantil/bebe-menina--0---3-anos-/shorts-e-saias",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

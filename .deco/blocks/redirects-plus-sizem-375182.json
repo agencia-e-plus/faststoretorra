@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/plus-size/masculino-plus-size/esporte-e-fitness",
+		"to": "/esporte/esporte-plus-masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

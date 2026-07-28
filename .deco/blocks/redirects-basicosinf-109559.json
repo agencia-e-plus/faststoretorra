@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/infantil--4-8-anos--basicos/tops",
+		"to": "/basicos/infantil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/moda-intima/moda-intima-masculino-plus-size",
+		"from": "/moda-intima/plus-size-masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

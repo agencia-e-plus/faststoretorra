@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/moda-intima/infantil-menino-moda-intima/pantufas",
+		"to": "/moda-intima/infantil-menino-moda-intima",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

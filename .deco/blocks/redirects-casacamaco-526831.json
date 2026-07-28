@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/casa/cama/colcha/banho",
+		"to": "/casa/cama/colchas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

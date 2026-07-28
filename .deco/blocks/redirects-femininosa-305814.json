@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/feminino/saias/Midi",
+		"to": "/feminino/saias",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

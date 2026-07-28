@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/sao-paulo",
+		"to": "/masculino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

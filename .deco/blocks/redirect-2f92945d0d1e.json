@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/moletons",
+		"from": "/plus-size/feminino/moletons",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

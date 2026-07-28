@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/azaleia",
+		"to": "/calcados/feminino-calcados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/plus-size/masculino-plus-size/jeans/calcas",
+		"to": "/jeans/masculino-plus-size-jeans/calcas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

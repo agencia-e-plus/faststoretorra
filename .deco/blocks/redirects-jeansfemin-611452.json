@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/jeans/feminino-jeans/colete",
+		"to": "/jeans/feminino-jeans",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

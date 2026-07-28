@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/esporte/esporte-plus-masculino/polos",
+		"to": "/esporte/esporte-plus-masculino/camisetas-e-regatas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

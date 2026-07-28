@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/masculino/camisetas/torra/manga-longa",
+		"to": "/masculino/camisetas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}
