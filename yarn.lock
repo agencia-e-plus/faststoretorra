@@ -1117,10 +1117,10 @@
     debug "^3.1.0"
     lodash.once "^4.1.1"
 
-"@decocms/blocks@7.20.7":
-  version "7.20.7"
-  resolved "https://registry.npmjs.org/@decocms/blocks/-/blocks-7.20.7.tgz"
-  integrity sha512-4JjTRB5JnpQBiMGCm6Ac48ZAqX+vgbdmiqah2t4R/dCSU7wFv9v0IruVTEXKsfYVDkJInrtPjHXWtgVSGLKg/Q==
+"@decocms/blocks@7.26.1":
+  version "7.26.1"
+  resolved "https://registry.npmjs.org/@decocms/blocks/-/blocks-7.26.1.tgz"
+  integrity sha512-8XwlCSn8Vt+90PYyIted2iMejOi/ZMmjNGCRxHnDkYOH4FEkiaACHRUtkCfpXlWivW+g6CTJ+1Q5pG/CsHWefQ==
   dependencies:
     "@opentelemetry/api" "^1.9.1"
     "@opentelemetry/semantic-conventions" "^1.41.1"
@@ -1129,12 +1129,12 @@
     fast-json-patch "^3.1.0"
     tailwind-merge "^3.3.1"
 
-"@decocms/blocks-cli@7.20.7":
-  version "7.20.7"
-  resolved "https://registry.npmjs.org/@decocms/blocks-cli/-/blocks-cli-7.20.7.tgz"
-  integrity sha512-A4FduZhOEV+W/Q9dxBfMEGjAmrHwJYpymoIxu+0Wz4RdYsSsnytaqYqjvZThEpRsFgNdIZvofWgfmkCXtu5mWQ==
+"@decocms/blocks-cli@7.26.1":
+  version "7.26.1"
+  resolved "https://registry.npmjs.org/@decocms/blocks-cli/-/blocks-cli-7.26.1.tgz"
+  integrity sha512-vMbzW8NhtGPSeDtP81FbdlVQKfuBBY8xdsKAPz6u/CuisGVTyQa6EdfRZ7i54MMRoUA8EtoODbyBXJ94icFGWA==
   dependencies:
-    "@decocms/blocks" "7.20.7"
+    "@decocms/blocks" "7.26.1"
     ts-morph "^27.0.0"
     tsx "^4.22.5"
 

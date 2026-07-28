@@ -23,8 +23,8 @@
       },
       "devDependencies": {
         "@cypress/code-coverage": "^3.12.1",
-        "@decocms/blocks": "7.20.7",
-        "@decocms/blocks-cli": "7.20.7",
+        "@decocms/blocks": "7.26.1",
+        "@decocms/blocks-cli": "7.26.1",
         "@lhci/cli": "^0.9.0",
         "@tailwindcss/cli": "^4.2.2",
         "@testing-library/cypress": "^10.0.1",
@@ -288,9 +288,9 @@
 
     "@cypress/xvfb": ["@cypress/xvfb@1.2.4", "", { "dependencies": { "debug": "^3.1.0", "lodash.once": "^4.1.1" } }, "sha512-skbBzPggOVYCbnGgV+0dmBdW/s77ZkAOXIC1knS8NagwDjBrNC1LuXtQJeiN6l+m7lzmHtaoUw/ctJKdqkG57Q=="],
 
-    "@decocms/blocks": ["@decocms/blocks@7.20.7", "", { "dependencies": { "@opentelemetry/api": "^1.9.1", "@opentelemetry/semantic-conventions": "^1.41.1", "@tanstack/store": "^0.9.1", "clsx": "^2.1.1", "fast-json-patch": "^3.1.0", "tailwind-merge": "^3.3.1" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-4JjTRB5JnpQBiMGCm6Ac48ZAqX+vgbdmiqah2t4R/dCSU7wFv9v0IruVTEXKsfYVDkJInrtPjHXWtgVSGLKg/Q=="],
+    "@decocms/blocks": ["@decocms/blocks@7.26.1", "", { "dependencies": { "@opentelemetry/api": "^1.9.1", "@opentelemetry/semantic-conventions": "^1.41.1", "@tanstack/store": "^0.9.1", "clsx": "^2.1.1", "fast-json-patch": "^3.1.0", "tailwind-merge": "^3.3.1" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-8XwlCSn8Vt+90PYyIted2iMejOi/ZMmjNGCRxHnDkYOH4FEkiaACHRUtkCfpXlWivW+g6CTJ+1Q5pG/CsHWefQ=="],
 
-    "@decocms/blocks-cli": ["@decocms/blocks-cli@7.20.7", "", { "dependencies": { "@decocms/blocks": "7.20.7", "ts-morph": "^27.0.0", "tsx": "^4.22.5" }, "bin": { "deco-migrate": "scripts/migrate.ts", "deco-htmx-analyze": "scripts/htmx-analyze.ts", "deco-post-cleanup": "scripts/migrate-post-cleanup.ts", "deco-cf-observability": "scripts/migrate-to-cf-observability.ts", "deco-sync-blocks-to-kv": "scripts/sync-blocks-to-kv.ts", "deco-audit-observability": "scripts/audit-observability-config.ts", "deco-migrate-blocks-to-kv": "scripts/migrate-blocks-to-kv.ts" } }, "sha512-A4FduZhOEV+W/Q9dxBfMEGjAmrHwJYpymoIxu+0Wz4RdYsSsnytaqYqjvZThEpRsFgNdIZvofWgfmkCXtu5mWQ=="],
+    "@decocms/blocks-cli": ["@decocms/blocks-cli@7.26.1", "", { "dependencies": { "@decocms/blocks": "7.26.1", "ts-morph": "^27.0.0", "tsx": "^4.22.5" }, "bin": { "deco-migrate": "scripts/migrate.ts", "deco-post-cleanup": "scripts/migrate-post-cleanup.ts", "deco-htmx-analyze": "scripts/htmx-analyze.ts", "deco-cf-observability": "scripts/migrate-to-cf-observability.ts", "deco-audit-observability": "scripts/audit-observability-config.ts", "deco-migrate-blocks-to-kv": "scripts/migrate-blocks-to-kv.ts", "deco-sync-blocks-to-kv": "scripts/sync-blocks-to-kv.ts", "deco-upgrade-6-to-7": "scripts/upgrade-6-to-7.ts" } }, "sha512-vMbzW8NhtGPSeDtP81FbdlVQKfuBBY8xdsKAPz6u/CuisGVTyQa6EdfRZ7i54MMRoUA8EtoODbyBXJ94icFGWA=="],
 
     "@emnapi/runtime": ["@emnapi/runtime@1.11.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-55coeOFKHv1ywEcUXJtWU5f+Jr/W5tZDvZig8DLKSwUN1JpROQ4rk/SNOQiFWmaR/VKF4zuFyW1B8JduOSv6Pg=="],
 
