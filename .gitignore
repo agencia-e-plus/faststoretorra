@@ -16,6 +16,7 @@
 /build
 
 /.deco/blocks.gen.json
+/src/server/vendor/deco-blocks.json
 
 # misc
 .DS_Store
