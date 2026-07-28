@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/body-bebe-manga-curta-estampa-sortida-rosa-31364000084/p",
+		"from": "/body-bebe-manga-curta-estampa-rosa-37004449/p",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

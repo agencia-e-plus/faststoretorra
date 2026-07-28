@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/body-bebe-manga-curta-liso-basico-marinho-31364000010/p",
+		"from": "/body-bebe-manga-curta-estampa-marinho-37004449/p",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

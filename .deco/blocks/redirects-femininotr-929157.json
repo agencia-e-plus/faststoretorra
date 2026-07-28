@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/feminino/trifil",
+		"to": "/trifil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

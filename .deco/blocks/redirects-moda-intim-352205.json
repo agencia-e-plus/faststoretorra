@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/moda-intima/feminino/body-sensual/torra",
+		"to": "/moda-intima/feminino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

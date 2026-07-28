@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/plus-size/masculino-plus-size/jeans/shorts-e-bermudas",
+		"to": "/jeans/masculino-plus-size-jeans/bermuda",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

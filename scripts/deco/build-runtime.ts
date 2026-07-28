@@ -24,6 +24,95 @@ function blockId(filename: string): string {
 	}
 }
 
+// Committed source of truth (migrated by import-lojastorra2-redirects.ts).
+const redirectsSource = path.join(projectRoot, '.deco/redirects.json');
+// Git-ignored lookup table the FastStore matcher (src/redirects/index.ts) imports. Keyed by
+// pathname → { d: destination, p: permanent } for O(1) request-time lookups.
+const redirectsOutfile = path.join(projectRoot, 'src/server/redirects.generated.json');
+
+type RawRedirect = { from: string; to: string; type?: string };
+type RedirectEntry = { d: string; p: boolean };
+
+// Compile `.deco/redirects.json` into the pathname → entry table.
+// - The FastStore matcher only sees the pathname (getRedirect runs in getStaticProps, where no
+//   query string exists), so a `from` query is stripped and variants collapse onto the pathname.
+// - Sorted input means the bare `/x` sorts before `/x?…`, so the canonical (query-less)
+//   destination wins a collapse; later disagreements are counted as conflicts and dropped.
+// - `#`/whitespace `from`s are legacy junk that can never match real traffic — skipped.
+function compileRedirects(redirects: RawRedirect[]): {
+	conflicts: number;
+	skipped: number;
+	table: Record<string, RedirectEntry>;
+} {
+	const table: Record<string, RedirectEntry> = {};
+	let conflicts = 0;
+	let skipped = 0;
+	for (const { from, to, type } of redirects) {
+		if (typeof from !== 'string' || typeof to !== 'string') continue;
+		const pathname = from.split('?', 1)[0];
+		// A `#` fragment or whitespace in the path is dead legacy data (old accented category
+		// names, `/undefined#`, …) that can never match a decoded request pathname — skip it.
+		if (!pathname.startsWith('/') || /[#\s]/.test(pathname)) {
+			skipped++;
+			continue;
+		}
+		const existing = table[pathname];
+		if (existing) {
+			if (existing.d !== to) conflicts++;
+			continue; // first (canonical) destination wins
+		}
+		table[pathname] = { d: to, p: type !== 'temporary' };
+	}
+	return { conflicts, skipped, table };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+// Pull `{from,to,type}` out of a block value: an individual `.redirect` object or a
+// legacy `.redirects` array. Anything else (pages, header, …) contributes nothing.
+function redirectsFromBlock(value: unknown): RawRedirect[] {
+	if (!isRecord(value)) return [];
+	const out: RawRedirect[] = [];
+	const pairs: unknown[] = [];
+	if (isRecord(value.redirect)) pairs.push(value.redirect);
+	if (Array.isArray(value.redirects)) pairs.push(...value.redirects);
+	for (const p of pairs) {
+		if (isRecord(p) && typeof p.from === 'string' && typeof p.to === 'string') {
+			out.push({ from: p.from, to: p.to, type: typeof p.type === 'string' ? p.type : undefined });
+		}
+	}
+	return out;
+}
+
+// Compile the redirect table from BOTH sources, individual blocks first so a hand-curated
+// block wins the pathname collapse over a spreadsheet row for the same path.
+async function buildRedirects(blocks: Record<string, unknown>): Promise<void> {
+	const redirects: RawRedirect[] = [];
+	for (const value of Object.values(blocks)) redirects.push(...redirectsFromBlock(value));
+	const fromBlocks = redirects.length;
+	try {
+		const parsed = JSON.parse(await readFile(redirectsSource, 'utf8')) as { redirects?: RawRedirect[] };
+		if (Array.isArray(parsed.redirects)) redirects.push(...parsed.redirects);
+	} catch {
+		console.warn(
+			`deco runtime: no ${path.relative(projectRoot, redirectsSource)} found; using block redirects only.`,
+		);
+	}
+	const { conflicts, skipped, table } = compileRedirects(redirects);
+	const formatted = await prettier.format(JSON.stringify(table), {
+		...(await prettier.resolveConfig(redirectsOutfile)),
+		parser: 'json',
+	});
+	await writeFile(redirectsOutfile, formatted);
+	console.log(
+		`deco runtime: compiled ${Object.keys(table).length} redirect(s) into ${path.relative(projectRoot, redirectsOutfile)} ` +
+			`(${fromBlocks} from blocks + ${redirects.length - fromBlocks} from ${path.basename(redirectsSource)}, ` +
+			`${conflicts} query-variant conflict(s) dropped, ${skipped} junk path(s) skipped).`,
+	);
+}
+
 async function main(): Promise<void> {
 	await mkdir(path.dirname(outfile), { recursive: true });
 	const blocksDir = path.join(projectRoot, '.deco/blocks');
@@ -71,6 +160,8 @@ async function main(): Promise<void> {
 	console.log(
 		`deco runtime: bundled ${path.relative(projectRoot, outfile)} and ${blockFiles.length} block(s) into ${path.relative(projectRoot, blocksOutfile)}`,
 	);
+
+	await buildRedirects(blocks);
 }
 
 void main();

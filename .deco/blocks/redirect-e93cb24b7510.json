@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/camisas",
+		"from": "/plus-size/feminino/camisas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

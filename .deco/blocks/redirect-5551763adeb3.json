@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/vestidos-e-macacoes",
+		"from": "/plus-size/feminino/vestidos-e-macacoes",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

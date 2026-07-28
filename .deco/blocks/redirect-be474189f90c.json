@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/moda-intima/moda-intima-feminino-plus-size/cintas-e-modeladores",
+		"from": "/moda-intima/plus-size-feminino/cintas-e-modeladores",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

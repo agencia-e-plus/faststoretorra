@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/perfumes/femininos",
+		"to": "/beleza/perfumes/perfumes-femininos",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

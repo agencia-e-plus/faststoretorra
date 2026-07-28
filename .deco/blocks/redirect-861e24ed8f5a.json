@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/calcas",
+		"from": "/plus-size/feminino/calcas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

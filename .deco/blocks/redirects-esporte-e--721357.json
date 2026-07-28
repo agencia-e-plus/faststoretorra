@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/esporte-e-fitness/plus-size",
+		"to": "/esporte/esporte-plus-feminino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/jeans/bebes--0---3-anos--jeans/tops-e-jaquetas",
+		"to": "/jeans/bebes--0---3-anos--jeans/vestidos-macacoes-e-tops",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

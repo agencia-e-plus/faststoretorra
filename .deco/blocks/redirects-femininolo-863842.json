@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/feminino/looks-torra",
+		"to": "/feminino",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

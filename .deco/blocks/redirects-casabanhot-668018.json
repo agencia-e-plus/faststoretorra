@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/casa/banho/toalhas/torra",
+		"to": "/casa/banho/toalhas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

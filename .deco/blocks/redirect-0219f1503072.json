@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/feminino-plus-size/cardigans-e-sueteres",
+		"from": "/plus-size/feminino/cardigans-e-sueteres",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

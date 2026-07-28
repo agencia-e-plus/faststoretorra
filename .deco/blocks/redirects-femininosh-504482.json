@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/feminino/shorts---bermudas",
+		"to": "/feminino/shorts-e-bermudas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

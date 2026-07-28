@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/jeans/masculino-jeans/jardineiras",
+		"to": "/jeans/masculino-jeans",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

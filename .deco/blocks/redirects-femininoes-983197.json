@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/feminino/estilo-urbano",
+		"to": "/novidades",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

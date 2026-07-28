@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/dia-das-maes",
+		"to": "/presente-dia-das-maes",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

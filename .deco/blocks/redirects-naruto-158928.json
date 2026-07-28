@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/naruto",
+		"to": "/personagens",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

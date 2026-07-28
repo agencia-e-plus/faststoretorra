@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/pgs/edredom",
+		"to": "/casa/cama/cobertores-e-mantas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

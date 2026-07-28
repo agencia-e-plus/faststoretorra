@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/plus-size/masculino-plus-size/polos",
+		"from": "/plus-size/masculino/polos",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

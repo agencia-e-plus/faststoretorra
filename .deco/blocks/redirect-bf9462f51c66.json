@@ -1,0 +1,4 @@
+{
+	"redirect": { "to": "/institucional/quem-somos", "from": "/bio", "type": "permanent" },
+	"__resolveType": "website/loaders/redirect.ts"
+}

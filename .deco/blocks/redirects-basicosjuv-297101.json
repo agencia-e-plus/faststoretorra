@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/basicos/juvenil--10-16-anos--basicos/casacos-e-jaquetas",
+		"to": "/basicos/infantil",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

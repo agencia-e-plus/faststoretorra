@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/namorados",
+		"to": "/dia-dos-namorados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

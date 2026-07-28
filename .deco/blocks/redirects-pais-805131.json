@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/pais",
+		"to": "/presente-dia-dos-pais",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

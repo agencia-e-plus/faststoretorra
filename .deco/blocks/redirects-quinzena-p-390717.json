@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/quinzena-personagens",
+		"to": "/personagens",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

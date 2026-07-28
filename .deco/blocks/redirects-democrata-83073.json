@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/democrata",
+		"to": "/calcados",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

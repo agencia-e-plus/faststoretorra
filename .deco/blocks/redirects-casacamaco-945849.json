@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/casa/cama/cobertores---manta",
+		"to": "/casa/cama/cobertores-e-mantas",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

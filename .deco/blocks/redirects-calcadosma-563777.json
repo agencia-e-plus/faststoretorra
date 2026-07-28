@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"from": "/calcados/masculino/chinelos---sandalias",
+		"to": "/calcados/masculino-calcados/chinelos-e-sandalias",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}

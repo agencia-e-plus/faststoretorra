@@ -1,0 +1,8 @@
+{
+	"redirect": {
+		"to": "/kit-3-pares-de-meia-soquete-preta-15111000025/p",
+		"from": "/kit-3-pares-de-meia-soquete-preta-15111000025/%20https://www.lojastorra.com.br/lingerie/meias/cano-curto",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
+}
