@@ -269,23 +269,5 @@
 		"slug": "/usaflex",
 		"title": "Usaflex",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/usaflex",
-			"title": "Usaflex",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "236",
-		"id": "236",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 236,
-		"routePrimary": true,
-		"originalSlug": "/usaflex"
 	}
 }

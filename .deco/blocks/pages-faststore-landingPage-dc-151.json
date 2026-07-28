@@ -269,23 +269,5 @@
 		"slug": "/dc",
 		"title": "DC",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/dc",
-			"title": "DC",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "151",
-		"id": "151",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 151,
-		"routePrimary": true,
-		"originalSlug": "/dc"
 	}
 }

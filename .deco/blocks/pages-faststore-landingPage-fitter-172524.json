@@ -195,23 +195,5 @@
 		"slug": "/fitter",
 		"title": "Fitter",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/fitter",
-			"title": "Fitter",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "172524",
-		"id": "172524",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 48,
-		"routePrimary": true,
-		"originalSlug": "/fitter"
 	}
 }

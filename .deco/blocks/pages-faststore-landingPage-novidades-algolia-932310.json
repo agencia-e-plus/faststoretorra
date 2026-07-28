@@ -249,23 +249,5 @@
 		"slug": "/novidades-algolia",
 		"title": "Novidades Algolia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/novidades-algolia",
-			"title": "Novidades Algolia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "932310",
-		"id": "932310",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 75,
-		"routePrimary": true,
-		"originalSlug": "/novidades-algolia"
 	}
 }

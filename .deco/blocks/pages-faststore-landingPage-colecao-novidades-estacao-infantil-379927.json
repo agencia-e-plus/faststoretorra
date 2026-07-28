@@ -260,23 +260,5 @@
 		"slug": "/colecao-novidades-estacao-infantil",
 		"title": "Novidades da Estação Infantil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/colecao-novidades-estacao-infantil",
-			"title": "Novidades da Estação Infantil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "379927",
-		"id": "379927",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 76,
-		"routePrimary": true,
-		"originalSlug": "/colecao-novidades-estacao-infantil"
 	}
 }

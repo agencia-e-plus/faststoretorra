@@ -149,23 +149,5 @@
 		"slug": "/livelo",
 		"title": "Livelo",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/livelo",
-			"title": "Livelo",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "506149",
-		"id": "506149",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 60,
-		"routePrimary": true,
-		"originalSlug": "/livelo"
 	}
 }

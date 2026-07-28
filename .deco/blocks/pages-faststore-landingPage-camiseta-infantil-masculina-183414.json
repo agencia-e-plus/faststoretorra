@@ -158,23 +158,5 @@
 		"slug": "/camiseta-infantil-masculina",
 		"title": "Camiseta Infantil Menino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camiseta-infantil-masculina",
-			"title": "Camiseta Infantil Menino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "183414",
-		"id": "183414",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 31,
-		"routePrimary": true,
-		"originalSlug": "/camiseta-infantil-masculina"
 	}
 }

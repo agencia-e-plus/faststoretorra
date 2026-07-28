@@ -269,23 +269,5 @@
 		"slug": "/hello-kitty",
 		"title": "Hello Kitty",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/hello-kitty",
-			"title": "Hello Kitty",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "169",
-		"id": "169",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 169,
-		"routePrimary": true,
-		"originalSlug": "/hello-kitty"
 	}
 }

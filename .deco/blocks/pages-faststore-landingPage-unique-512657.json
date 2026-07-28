@@ -199,23 +199,5 @@
 		"slug": "/unique",
 		"title": "Unique",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/unique",
-			"title": "Unique",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "512657",
-		"id": "512657",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 113,
-		"routePrimary": true,
-		"originalSlug": "/unique"
 	}
 }

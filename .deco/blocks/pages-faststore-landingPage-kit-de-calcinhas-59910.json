@@ -269,23 +269,5 @@
 		"slug": "/kit-de-calcinhas",
 		"title": "Kit de Calcinhas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/kit-de-calcinhas",
-			"title": "Kit de Calcinhas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "59910",
-		"id": "59910",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 54,
-		"routePrimary": true,
-		"originalSlug": "/kit-de-calcinhas"
 	}
 }

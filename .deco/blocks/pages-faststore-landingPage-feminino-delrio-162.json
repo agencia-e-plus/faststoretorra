@@ -277,23 +277,5 @@
 		"slug": "/feminino/delrio",
 		"title": "Feminino Delrio",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/delrio",
-			"title": "Feminino Delrio",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "162",
-		"id": "162",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 162,
-		"routePrimary": true,
-		"originalSlug": "/feminino/delrio"
 	}
 }

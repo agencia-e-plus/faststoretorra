@@ -162,23 +162,5 @@
 		"slug": "/roupas-infantis-femininas",
 		"title": "Roupas Infantil Menina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupas-infantis-femininas",
-			"title": "Roupas Infantil Menina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "539944",
-		"id": "539944",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 97,
-		"routePrimary": true,
-		"originalSlug": "/roupas-infantis-femininas"
 	}
 }

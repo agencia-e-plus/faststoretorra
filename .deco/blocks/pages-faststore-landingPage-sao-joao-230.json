@@ -197,23 +197,5 @@
 		"slug": "/sao-joao",
 		"title": "São João",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/sao-joao",
-			"title": "São João",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "230",
-		"id": "230",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 230,
-		"routePrimary": true,
-		"originalSlug": "/sao-joao"
 	}
 }

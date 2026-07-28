@@ -273,23 +273,5 @@
 		"slug": "/masculino/vizzy",
 		"title": "Masculino Vizzy",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/vizzy",
-			"title": "Masculino Vizzy",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "189",
-		"id": "189",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 189,
-		"routePrimary": true,
-		"originalSlug": "/masculino/vizzy"
 	}
 }

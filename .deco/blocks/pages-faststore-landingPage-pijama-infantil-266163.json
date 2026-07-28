@@ -166,23 +166,5 @@
 		"slug": "/pijama-infantil",
 		"title": "Pijama Infantil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/pijama-infantil",
-			"title": "Pijama Infantil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "266163",
-		"id": "266163",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 84,
-		"routePrimary": true,
-		"originalSlug": "/pijama-infantil"
 	}
 }

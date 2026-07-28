@@ -273,23 +273,5 @@
 		"slug": "/patrulha-canina",
 		"title": "Patrulha Canina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/patrulha-canina",
-			"title": "Patrulha Canina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "929453",
-		"id": "929453",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 80,
-		"routePrimary": true,
-		"originalSlug": "/patrulha-canina"
 	}
 }

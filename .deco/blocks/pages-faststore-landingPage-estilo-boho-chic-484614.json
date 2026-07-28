@@ -197,23 +197,5 @@
 		"slug": "/estilo-boho-chic",
 		"title": "Estilo Boho Chic",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/estilo-boho-chic",
-			"title": "Estilo Boho Chic",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "484614",
-		"id": "484614",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 43,
-		"routePrimary": true,
-		"originalSlug": "/estilo-boho-chic"
 	}
 }

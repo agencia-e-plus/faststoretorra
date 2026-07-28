@@ -273,23 +273,5 @@
 		"slug": "/meninas-superpoderosas",
 		"title": "As Meninas Superpoderosas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/meninas-superpoderosas",
-			"title": "As Meninas Superpoderosas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "125",
-		"id": "125",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 125,
-		"routePrimary": true,
-		"originalSlug": "/meninas-superpoderosas"
 	}
 }

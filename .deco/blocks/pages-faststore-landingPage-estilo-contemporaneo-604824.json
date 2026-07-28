@@ -197,23 +197,5 @@
 		"slug": "/estilo-contemporaneo",
 		"title": "Natural e Tropical",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/estilo-contemporaneo",
-			"title": "Natural e Tropical",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "604824",
-		"id": "604824",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 73,
-		"routePrimary": true,
-		"originalSlug": "/estilo-contemporaneo"
 	}
 }

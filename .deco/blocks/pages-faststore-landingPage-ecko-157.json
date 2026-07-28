@@ -273,23 +273,5 @@
 		"slug": "/ecko",
 		"title": "Ecko",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/ecko",
-			"title": "Ecko",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "157",
-		"id": "157",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 157,
-		"routePrimary": true,
-		"originalSlug": "/ecko"
 	}
 }

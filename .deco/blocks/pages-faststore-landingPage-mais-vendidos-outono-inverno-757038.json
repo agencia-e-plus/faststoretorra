@@ -96,23 +96,5 @@
 		"slug": "/mais-vendidos-outono-inverno",
 		"title": "Outono Inverno",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/mais-vendidos-outono-inverno",
-			"title": "Outono Inverno",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "757038",
-		"id": "757038",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 79,
-		"routePrimary": true,
-		"originalSlug": "/mais-vendidos-outono-inverno"
 	}
 }

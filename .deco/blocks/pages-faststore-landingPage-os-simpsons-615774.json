@@ -269,23 +269,5 @@
 		"slug": "/os-simpsons",
 		"title": "Os Simpsons",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/os-simpsons",
-			"title": "Os Simpsons",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "615774",
-		"id": "615774",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 78,
-		"routePrimary": true,
-		"originalSlug": "/os-simpsons"
 	}
 }

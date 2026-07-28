@@ -149,23 +149,5 @@
 		"slug": "/maio-plus-size-feminino",
 		"title": "Maiô Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/maio-plus-size-feminino",
-			"title": "Maiô Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "187695",
-		"id": "187695",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 63,
-		"routePrimary": true,
-		"originalSlug": "/maio-plus-size-feminino"
 	}
 }

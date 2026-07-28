@@ -273,23 +273,5 @@
 		"slug": "/delcotton",
 		"title": "Delcotton",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/delcotton",
-			"title": "Delcotton",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "152",
-		"id": "152",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 152,
-		"routePrimary": true,
-		"originalSlug": "/delcotton"
 	}
 }

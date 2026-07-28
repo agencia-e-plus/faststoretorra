@@ -269,23 +269,5 @@
 		"slug": "/beira-rio",
 		"title": "Beira Rio",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/beira-rio",
-			"title": "Beira Rio",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "144",
-		"id": "144",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 144,
-		"routePrimary": true,
-		"originalSlug": "/beira-rio"
 	}
 }

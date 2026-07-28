@@ -273,23 +273,5 @@
 		"slug": "/molekinha",
 		"title": "Molekinha",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/molekinha",
-			"title": "Molekinha",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "695475",
-		"id": "695475",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 72,
-		"routePrimary": true,
-		"originalSlug": "/molekinha"
 	}
 }

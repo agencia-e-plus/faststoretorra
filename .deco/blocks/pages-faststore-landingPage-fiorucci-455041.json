@@ -195,23 +195,5 @@
 		"slug": "/fiorucci",
 		"title": "Fiorucci",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/fiorucci",
-			"title": "Fiorucci",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "455041",
-		"id": "455041",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 47,
-		"routePrimary": true,
-		"originalSlug": "/fiorucci"
 	}
 }

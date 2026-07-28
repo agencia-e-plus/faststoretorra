@@ -197,23 +197,5 @@
 		"slug": "/estilo-rocker",
 		"title": "Estilo Rocker",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/estilo-rocker",
-			"title": "Estilo Rocker",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "757836",
-		"id": "757836",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 44,
-		"routePrimary": true,
-		"originalSlug": "/estilo-rocker"
 	}
 }

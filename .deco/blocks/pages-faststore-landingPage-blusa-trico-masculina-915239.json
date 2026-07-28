@@ -232,23 +232,5 @@
 		"slug": "/blusa-trico-masculina",
 		"title": "Tricô Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/blusa-trico-masculina",
-			"title": "Tricô Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "915239",
-		"id": "915239",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 112,
-		"routePrimary": true,
-		"originalSlug": "/blusa-trico-masculina"
 	}
 }

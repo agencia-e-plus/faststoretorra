@@ -269,23 +269,5 @@
 		"slug": "/adidas",
 		"title": "Adidas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/adidas",
-			"title": "Adidas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "921715",
-		"id": "921715",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 2,
-		"routePrimary": true,
-		"originalSlug": "/adidas"
 	}
 }

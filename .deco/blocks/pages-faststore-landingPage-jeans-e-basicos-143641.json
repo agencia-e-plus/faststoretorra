@@ -155,23 +155,5 @@
 		"slug": "/jeans-e-basicos",
 		"title": "Jeans e Básicos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/jeans-e-basicos",
-			"title": "Jeans e Básicos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "143641",
-		"id": "143641",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 53,
-		"routePrimary": true,
-		"originalSlug": "/jeans-e-basicos"
 	}
 }

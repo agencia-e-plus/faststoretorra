@@ -265,23 +265,5 @@
 		"slug": "/algodao-peruano",
 		"title": "Algodão Peruano",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/algodao-peruano",
-			"title": "Algodão Peruano",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "596252",
-		"id": "596252",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 3,
-		"routePrimary": true,
-		"originalSlug": "/algodao-peruano"
 	}
 }

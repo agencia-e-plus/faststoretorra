@@ -199,23 +199,5 @@
 		"slug": "/quintess",
 		"title": "Quintess",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/quintess",
-			"title": "Quintess",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "874335",
-		"id": "874335",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 89,
-		"routePrimary": true,
-		"originalSlug": "/quintess"
 	}
 }

@@ -157,23 +157,5 @@
 		"slug": "/basicos/feminino/tricos",
 		"title": "Básicos Feminino Tricôs",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/feminino/tricos",
-			"title": "Básicos Feminino Tricôs",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "126",
-		"id": "126",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 126,
-		"routePrimary": true,
-		"originalSlug": "/basicos/feminino/tricos"
 	}
 }

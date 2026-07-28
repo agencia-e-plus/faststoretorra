@@ -269,23 +269,5 @@
 		"slug": "/kit-de-cuecas",
 		"title": "Kit de Cuecas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/kit-de-cuecas",
-			"title": "Kit de Cuecas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "645585",
-		"id": "645585",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 55,
-		"routePrimary": true,
-		"originalSlug": "/kit-de-cuecas"
 	}
 }

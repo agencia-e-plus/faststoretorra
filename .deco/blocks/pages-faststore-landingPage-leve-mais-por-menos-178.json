@@ -103,23 +103,5 @@
 		"slug": "/leve-mais-por-menos",
 		"title": "Leve mais por menos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/leve-mais-por-menos",
-			"title": "Leve mais por menos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "178",
-		"id": "178",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 178,
-		"routePrimary": true,
-		"originalSlug": "/leve-mais-por-menos"
 	}
 }

@@ -273,23 +273,5 @@
 		"slug": "/harry-potter",
 		"title": "Harry Potter",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/harry-potter",
-			"title": "Harry Potter",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "203076",
-		"id": "203076",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 50,
-		"routePrimary": true,
-		"originalSlug": "/harry-potter"
 	}
 }

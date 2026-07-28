@@ -197,23 +197,5 @@
 		"slug": "/rosa",
 		"title": "Rosa",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/rosa",
-			"title": "Rosa",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "153010",
-		"id": "153010",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 91,
-		"routePrimary": true,
-		"originalSlug": "/rosa"
 	}
 }

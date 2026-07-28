@@ -203,23 +203,5 @@
 		"slug": "/basicos/masculino/moletom",
 		"title": "Básicos Masculino Moletom",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/masculino/moletom",
-			"title": "Básicos Masculino Moletom",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "139",
-		"id": "139",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 139,
-		"routePrimary": true,
-		"originalSlug": "/basicos/masculino/moletom"
 	}
 }

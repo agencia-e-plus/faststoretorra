@@ -269,23 +269,5 @@
 		"slug": "/vizzano",
 		"title": "Vizzano",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vizzano",
-			"title": "Vizzano",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "237",
-		"id": "237",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 237,
-		"routePrimary": true,
-		"originalSlug": "/vizzano"
 	}
 }

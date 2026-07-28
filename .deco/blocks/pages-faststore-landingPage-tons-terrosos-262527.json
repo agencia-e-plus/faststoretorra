@@ -197,23 +197,5 @@
 		"slug": "/tons-terrosos",
 		"title": "Tons Terrosos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tons-terrosos",
-			"title": "Tons Terrosos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "262527",
-		"id": "262527",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 109,
-		"routePrimary": true,
-		"originalSlug": "/tons-terrosos"
 	}
 }

@@ -273,23 +273,5 @@
 		"slug": "/via-marte",
 		"title": "Via Marte",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/via-marte",
-			"title": "Via Marte",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "145998",
-		"id": "145998",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 124,
-		"routePrimary": true,
-		"originalSlug": "/via-marte"
 	}
 }

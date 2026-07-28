@@ -199,23 +199,5 @@
 		"slug": "/berry---co-",
 		"title": "Berry & Co.",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/berry---co-",
-			"title": "Berry & Co.",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "722893",
-		"id": "722893",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 10,
-		"routePrimary": true,
-		"originalSlug": "/berry---co-"
 	}
 }

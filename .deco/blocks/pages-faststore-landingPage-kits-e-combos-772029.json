@@ -260,23 +260,5 @@
 		"slug": "/kits-e-combos",
 		"title": "Kits e Combos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/kits-e-combos",
-			"title": "Kits e Combos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "772029",
-		"id": "772029",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 57,
-		"routePrimary": true,
-		"originalSlug": "/kits-e-combos"
 	}
 }

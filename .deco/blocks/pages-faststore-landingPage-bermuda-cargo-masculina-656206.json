@@ -269,23 +269,5 @@
 		"slug": "/bermuda-cargo-masculina",
 		"title": "Bermuda Cargo",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/bermuda-cargo-masculina",
-			"title": "Bermuda Cargo",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "656206",
-		"id": "656206",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 9,
-		"routePrimary": true,
-		"originalSlug": "/bermuda-cargo-masculina"
 	}
 }

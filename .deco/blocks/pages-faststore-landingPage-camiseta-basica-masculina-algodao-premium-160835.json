@@ -264,23 +264,5 @@
 		"slug": "/camiseta-basica-masculina-algodao-premium",
 		"title": "Camiseta Básica Algodão ",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camiseta-basica-masculina-algodao-premium",
-			"title": "Camiseta Básica Algodão ",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "160835",
-		"id": "160835",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 29,
-		"routePrimary": true,
-		"originalSlug": "/camiseta-basica-masculina-algodao-premium"
 	}
 }

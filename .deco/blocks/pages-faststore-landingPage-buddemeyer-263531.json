@@ -269,23 +269,5 @@
 		"slug": "/buddemeyer",
 		"title": "Buddemeyer",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/buddemeyer",
-			"title": "Buddemeyer",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "263531",
-		"id": "263531",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 14,
-		"routePrimary": true,
-		"originalSlug": "/buddemeyer"
 	}
 }

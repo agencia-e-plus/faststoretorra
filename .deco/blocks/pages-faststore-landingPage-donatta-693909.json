@@ -269,23 +269,5 @@
 		"slug": "/donatta",
 		"title": "Donatta",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/donatta",
-			"title": "Donatta",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "693909",
-		"id": "693909",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 39,
-		"routePrimary": true,
-		"originalSlug": "/donatta"
 	}
 }

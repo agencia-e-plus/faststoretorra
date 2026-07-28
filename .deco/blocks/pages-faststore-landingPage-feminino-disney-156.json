@@ -273,23 +273,5 @@
 		"slug": "/feminino/disney",
 		"title": "Disney - Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/disney",
-			"title": "Disney - Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "156",
-		"id": "156",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 156,
-		"routePrimary": true,
-		"originalSlug": "/feminino/disney"
 	}
 }

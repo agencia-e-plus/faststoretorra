@@ -277,23 +277,5 @@
 		"slug": "/short-jeans-feminino-plus-size",
 		"title": "Shorts Femininos Plus Size  ",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/short-jeans-feminino-plus-size",
-			"title": "Shorts Femininos Plus Size  ",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "811499",
-		"id": "811499",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 102,
-		"routePrimary": true,
-		"originalSlug": "/short-jeans-feminino-plus-size"
 	}
 }

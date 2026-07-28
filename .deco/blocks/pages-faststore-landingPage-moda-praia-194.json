@@ -216,23 +216,5 @@
 		"slug": "/moda-praia",
 		"title": "Moda Praia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/moda-praia",
-			"title": "Moda Praia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "194",
-		"id": "194",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 194,
-		"routePrimary": true,
-		"originalSlug": "/moda-praia"
 	}
 }

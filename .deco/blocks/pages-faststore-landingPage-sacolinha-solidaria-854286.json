@@ -185,23 +185,5 @@
 		"slug": "/sacolinha-solidaria",
 		"title": "Sacolinha Solidária",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/sacolinha-solidaria",
-			"title": "Sacolinha Solidária",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "854286",
-		"id": "854286",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 99,
-		"routePrimary": true,
-		"originalSlug": "/sacolinha-solidaria"
 	}
 }

@@ -273,23 +273,5 @@
 		"slug": "/blusa-feminina",
 		"title": "Blusa Feminina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/blusa-feminina",
-			"title": "Blusa Feminina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "517306",
-		"id": "517306",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 13,
-		"routePrimary": true,
-		"originalSlug": "/blusa-feminina"
 	}
 }

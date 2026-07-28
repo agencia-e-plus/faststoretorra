@@ -293,23 +293,5 @@
 		"slug": "/mickey-e-amigos",
 		"title": "Mickey e Amigos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/mickey-e-amigos",
-			"title": "Mickey e Amigos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "209378",
-		"id": "209378",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 68,
-		"routePrimary": true,
-		"originalSlug": "/mickey-e-amigos"
 	}
 }

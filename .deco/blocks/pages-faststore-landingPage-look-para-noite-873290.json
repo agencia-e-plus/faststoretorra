@@ -197,23 +197,5 @@
 		"slug": "/look-para-noite",
 		"title": "Noites da Estação",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/look-para-noite",
-			"title": "Noites da Estação",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "873290",
-		"id": "873290",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 74,
-		"routePrimary": true,
-		"originalSlug": "/look-para-noite"
 	}
 }

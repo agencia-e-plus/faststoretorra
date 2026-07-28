@@ -195,23 +195,5 @@
 		"slug": "/phytoderm",
 		"title": "Phytoderm",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/phytoderm",
-			"title": "Phytoderm",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "466368",
-		"id": "466368",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 81,
-		"routePrimary": true,
-		"originalSlug": "/phytoderm"
 	}
 }

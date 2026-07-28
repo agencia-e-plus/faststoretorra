@@ -189,23 +189,5 @@
     "slug": "/model-page",
     "title": "Model Page",
     "description": ""
-  },
-  "__settings": {
-    "seo": {
-      "slug": "/model-page",
-      "title": "Model Page",
-      "description": ""
-    }
-  },
-  "__cms": {
-    "source": "lojastorra-2",
-    "contentType": "landingPage",
-    "documentId": "195",
-    "id": "195",
-    "status": "published",
-    "versionStatus": "published",
-    "sourceOrder": 195,
-    "routePrimary": true,
-    "originalSlug": "/model-page"
   }
 }

@@ -197,23 +197,5 @@
 		"slug": "/estilo-romantico",
 		"title": "Estilo Romântico",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/estilo-romantico",
-			"title": "Estilo Romântico",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "112635",
-		"id": "112635",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 45,
-		"routePrimary": true,
-		"originalSlug": "/estilo-romantico"
 	}
 }

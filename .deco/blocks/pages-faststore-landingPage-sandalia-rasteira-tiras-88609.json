@@ -149,23 +149,5 @@
 		"slug": "/sandalia-rasteira-tiras",
 		"title": "Sandália Rasteira",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/sandalia-rasteira-tiras",
-			"title": "Sandália Rasteira",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "88609",
-		"id": "88609",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 101,
-		"routePrimary": true,
-		"originalSlug": "/sandalia-rasteira-tiras"
 	}
 }

@@ -269,23 +269,5 @@
 		"slug": "/marvel",
 		"title": "Marvel",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/marvel",
-			"title": "Marvel",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "186",
-		"id": "186",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 186,
-		"routePrimary": true,
-		"originalSlug": "/marvel"
 	}
 }

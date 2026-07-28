@@ -273,23 +273,5 @@
 		"slug": "/feminino/zee-rucci",
 		"title": "Feminino Zee Rucci",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/zee-rucci",
-			"title": "Feminino Zee Rucci",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "166",
-		"id": "166",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 166,
-		"routePrimary": true,
-		"originalSlug": "/feminino/zee-rucci"
 	}
 }

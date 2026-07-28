@@ -269,23 +269,5 @@
 		"slug": "/ipanema",
 		"title": "Ipanema",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/ipanema",
-			"title": "Ipanema",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "174",
-		"id": "174",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 174,
-		"routePrimary": true,
-		"originalSlug": "/ipanema"
 	}
 }

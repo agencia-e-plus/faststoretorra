@@ -179,23 +179,5 @@
 		"slug": "/moda-intima/moda-intima-feminino-plus-size",
 		"title": "Moda Íntima Plus Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/moda-intima/moda-intima-feminino-plus-size",
-			"title": "Moda Íntima Plus Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "193",
-		"id": "193",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 193,
-		"routePrimary": true,
-		"originalSlug": "/moda-intima/moda-intima-feminino-plus-size"
 	}
 }

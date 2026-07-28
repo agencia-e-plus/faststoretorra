@@ -157,23 +157,5 @@
 		"slug": "/calca-jeans-feminina-plus-size",
 		"title": "Calças Jeans Feminina Plus ",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-jeans-feminina-plus-size",
-			"title": "Calças Jeans Feminina Plus ",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "749511",
-		"id": "749511",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 20,
-		"routePrimary": true,
-		"originalSlug": "/calca-jeans-feminina-plus-size"
 	}
 }

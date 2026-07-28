@@ -236,23 +236,5 @@
 		"slug": "/camisa-masculina",
 		"title": "Camisas Masculinas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camisa-masculina",
-			"title": "Camisas Masculinas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "88437",
-		"id": "88437",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 28,
-		"routePrimary": true,
-		"originalSlug": "/camisa-masculina"
 	}
 }

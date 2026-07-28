@@ -201,23 +201,5 @@
 		"slug": "/dia-das-criancas",
 		"title": "Dia das Crianças",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/dia-das-criancas",
-			"title": "Dia das Crianças",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "233",
-		"id": "233",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 233,
-		"routePrimary": true,
-		"originalSlug": "/dia-das-criancas"
 	}
 }

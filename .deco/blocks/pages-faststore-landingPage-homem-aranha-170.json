@@ -199,23 +199,5 @@
 		"slug": "/homem-aranha",
 		"title": "Homem Aranha",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/homem-aranha",
-			"title": "Homem Aranha",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "170",
-		"id": "170",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 170,
-		"routePrimary": true,
-		"originalSlug": "/homem-aranha"
 	}
 }

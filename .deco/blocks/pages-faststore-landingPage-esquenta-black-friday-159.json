@@ -102,23 +102,5 @@
 		"slug": "/esquenta-black-friday",
 		"title": "Esquenta Black Friday",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/esquenta-black-friday",
-			"title": "Esquenta Black Friday",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "159",
-		"id": "159",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 159,
-		"routePrimary": true,
-		"originalSlug": "/esquenta-black-friday"
 	}
 }

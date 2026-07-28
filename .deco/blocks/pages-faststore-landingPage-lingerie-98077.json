@@ -162,23 +162,5 @@
 		"slug": "/lingerie",
 		"title": "Lingerie",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/lingerie",
-			"title": "Lingerie",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "98077",
-		"id": "98077",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 59,
-		"routePrimary": true,
-		"originalSlug": "/lingerie"
 	}
 }

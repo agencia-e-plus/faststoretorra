@@ -199,23 +199,5 @@
 		"slug": "/grendene-kids",
 		"title": "Grendene Kids",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/grendene-kids",
-			"title": "Grendene Kids",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "246466",
-		"id": "246466",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 49,
-		"routePrimary": true,
-		"originalSlug": "/grendene-kids"
 	}
 }

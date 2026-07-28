@@ -273,23 +273,5 @@
 		"slug": "/fatal",
 		"title": "Fatal",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/fatal",
-			"title": "Fatal",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "161",
-		"id": "161",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 161,
-		"routePrimary": true,
-		"originalSlug": "/fatal"
 	}
 }

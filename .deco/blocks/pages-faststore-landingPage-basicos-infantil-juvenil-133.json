@@ -203,23 +203,5 @@
 		"slug": "/basicos/infantil/juvenil",
 		"title": "Básicos Infantil Juvenil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/infantil/juvenil",
-			"title": "Básicos Infantil Juvenil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "133",
-		"id": "133",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 133,
-		"routePrimary": true,
-		"originalSlug": "/basicos/infantil/juvenil"
 	}
 }

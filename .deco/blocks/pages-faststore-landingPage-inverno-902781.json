@@ -88,23 +88,5 @@
     "slug": "/inverno",
     "title": "Inverno",
     "description": ""
-  },
-  "__settings": {
-    "seo": {
-      "slug": "/inverno",
-      "title": "Inverno",
-      "description": ""
-    }
-  },
-  "__cms": {
-    "source": "lojastorra-2",
-    "contentType": "landingPage",
-    "documentId": "902781",
-    "id": "902781",
-    "status": "published",
-    "versionStatus": "published",
-    "sourceOrder": 51,
-    "routePrimary": true,
-    "originalSlug": "/inverno"
   }
 }

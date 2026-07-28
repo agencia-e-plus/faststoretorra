@@ -166,23 +166,5 @@
 		"slug": "/masculino/social",
 		"title": "Masculino Social",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/social",
-			"title": "Masculino Social",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "231",
-		"id": "231",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 231,
-		"routePrimary": true,
-		"originalSlug": "/masculino/social"
 	}
 }

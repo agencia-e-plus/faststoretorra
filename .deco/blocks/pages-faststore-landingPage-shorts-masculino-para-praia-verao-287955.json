@@ -232,23 +232,5 @@
 		"slug": "/shorts-masculino-para-praia-verao",
 		"title": "Shorts Masculino para Praia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/shorts-masculino-para-praia-verao",
-			"title": "Shorts Masculino para Praia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "287955",
-		"id": "287955",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 103,
-		"routePrimary": true,
-		"originalSlug": "/shorts-masculino-para-praia-verao"
 	}
 }

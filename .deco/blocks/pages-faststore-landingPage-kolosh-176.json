@@ -269,23 +269,5 @@
 		"slug": "/kolosh",
 		"title": "Kolosh",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/kolosh",
-			"title": "Kolosh",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "176",
-		"id": "176",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 176,
-		"routePrimary": true,
-		"originalSlug": "/kolosh"
 	}
 }

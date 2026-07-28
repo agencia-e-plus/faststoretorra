@@ -157,23 +157,5 @@
 		"slug": "/basicos/feminino/vestidos",
 		"title": "Básicos Feminino Vestidos ",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/feminino/vestidos",
-			"title": "Básicos Feminino Vestidos ",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "130",
-		"id": "130",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 130,
-		"routePrimary": true,
-		"originalSlug": "/basicos/feminino/vestidos"
 	}
 }

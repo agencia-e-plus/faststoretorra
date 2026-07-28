@@ -273,23 +273,5 @@
 		"slug": "/marie",
 		"title": "Marie",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/marie",
-			"title": "Marie",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "185",
-		"id": "185",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 185,
-		"routePrimary": true,
-		"originalSlug": "/marie"
 	}
 }

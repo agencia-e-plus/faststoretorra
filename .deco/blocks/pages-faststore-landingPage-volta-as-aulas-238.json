@@ -186,23 +186,5 @@
 		"slug": "/volta-as-aulas",
 		"title": "Volta as Aulas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/volta-as-aulas",
-			"title": "Volta as Aulas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "238",
-		"id": "238",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 238,
-		"routePrimary": true,
-		"originalSlug": "/volta-as-aulas"
 	}
 }

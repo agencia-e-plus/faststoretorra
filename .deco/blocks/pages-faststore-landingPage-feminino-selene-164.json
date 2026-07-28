@@ -277,23 +277,5 @@
 		"slug": "/feminino/selene",
 		"title": "Feminino Selene",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/selene",
-			"title": "Feminino Selene",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "164",
-		"id": "164",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 164,
-		"routePrimary": true,
-		"originalSlug": "/feminino/selene"
 	}
 }

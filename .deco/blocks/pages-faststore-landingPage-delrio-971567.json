@@ -269,23 +269,5 @@
 		"slug": "/delrio",
 		"title": "DelRio",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/delrio",
-			"title": "DelRio",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "971567",
-		"id": "971567",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 36,
-		"routePrimary": true,
-		"originalSlug": "/delrio"
 	}
 }

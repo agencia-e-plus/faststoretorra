@@ -273,23 +273,5 @@
 		"slug": "/vestidos",
 		"title": "Vestidos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestidos",
-			"title": "Vestidos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "81421",
-		"id": "81421",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 123,
-		"routePrimary": true,
-		"originalSlug": "/vestidos"
 	}
 }

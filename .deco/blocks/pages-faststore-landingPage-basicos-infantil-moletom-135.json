@@ -231,23 +231,5 @@
 		"slug": "/basicos/infantil/moletom",
 		"title": "Básicos Infantil Moletom",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/infantil/moletom",
-			"title": "Básicos Infantil Moletom",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "135",
-		"id": "135",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 135,
-		"routePrimary": true,
-		"originalSlug": "/basicos/infantil/moletom"
 	}
 }

@@ -240,23 +240,5 @@
 		"slug": "/barbie",
 		"title": "Barbie",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/barbie",
-			"title": "Barbie",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "142",
-		"id": "142",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 142,
-		"routePrimary": true,
-		"originalSlug": "/barbie"
 	}
 }

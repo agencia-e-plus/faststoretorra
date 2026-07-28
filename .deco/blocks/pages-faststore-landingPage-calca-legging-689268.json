@@ -269,23 +269,5 @@
 		"slug": "/calca-legging",
 		"title": "Calça Legging",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-legging",
-			"title": "Calça Legging",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "689268",
-		"id": "689268",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 18,
-		"routePrimary": true,
-		"originalSlug": "/calca-legging"
 	}
 }

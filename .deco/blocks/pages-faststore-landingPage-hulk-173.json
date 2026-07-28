@@ -273,23 +273,5 @@
 		"slug": "/hulk",
 		"title": "Hulk",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/hulk",
-			"title": "Hulk",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "173",
-		"id": "173",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 173,
-		"routePrimary": true,
-		"originalSlug": "/hulk"
 	}
 }

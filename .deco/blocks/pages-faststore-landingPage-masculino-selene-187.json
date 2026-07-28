@@ -277,23 +277,5 @@
 		"slug": "/masculino/selene",
 		"title": "Masculino Selene",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/selene",
-			"title": "Masculino Selene",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "187",
-		"id": "187",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 187,
-		"routePrimary": true,
-		"originalSlug": "/masculino/selene"
 	}
 }

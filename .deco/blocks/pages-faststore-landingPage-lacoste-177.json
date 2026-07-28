@@ -269,23 +269,5 @@
 		"slug": "/lacoste",
 		"title": "Lacoste",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/lacoste",
-			"title": "Lacoste",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "177",
-		"id": "177",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 177,
-		"routePrimary": true,
-		"originalSlug": "/lacoste"
 	}
 }

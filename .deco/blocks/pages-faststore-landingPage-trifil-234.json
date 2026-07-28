@@ -277,23 +277,5 @@
 		"slug": "/trifil",
 		"title": "Trifil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/trifil",
-			"title": "Trifil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "234",
-		"id": "234",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 234,
-		"routePrimary": true,
-		"originalSlug": "/trifil"
 	}
 }

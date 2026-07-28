@@ -240,23 +240,5 @@
 		"slug": "/infantil/meninas--4---8-anos-/personagens",
 		"title": "Personagens - Infantil Menina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/infantil/meninas--4---8-anos-/personagens",
-			"title": "Personagens - Infantil Menina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "217",
-		"id": "217",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 217,
-		"routePrimary": true,
-		"originalSlug": "/infantil/meninas--4---8-anos-/personagens"
 	}
 }

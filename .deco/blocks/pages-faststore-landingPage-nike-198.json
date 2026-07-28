@@ -206,23 +206,5 @@
 		"slug": "/nike",
 		"title": "Nike",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/nike",
-			"title": "Nike",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "198",
-		"id": "198",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 198,
-		"routePrimary": true,
-		"originalSlug": "/nike"
 	}
 }

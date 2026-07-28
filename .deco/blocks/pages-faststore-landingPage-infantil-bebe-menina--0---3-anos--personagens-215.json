@@ -240,23 +240,5 @@
 		"slug": "/infantil/bebe-menina--0---3-anos-/personagens",
 		"title": "Personagens - Bebê Menina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/infantil/bebe-menina--0---3-anos-/personagens",
-			"title": "Personagens - Bebê Menina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "215",
-		"id": "215",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 215,
-		"routePrimary": true,
-		"originalSlug": "/infantil/bebe-menina--0---3-anos-/personagens"
 	}
 }

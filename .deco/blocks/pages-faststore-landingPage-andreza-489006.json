@@ -199,23 +199,5 @@
 		"slug": "/andreza",
 		"title": "Andreza",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/andreza",
-			"title": "Andreza",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "489006",
-		"id": "489006",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 6,
-		"routePrimary": true,
-		"originalSlug": "/andreza"
 	}
 }

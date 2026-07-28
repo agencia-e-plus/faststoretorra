@@ -153,23 +153,5 @@
 		"slug": "/roupas-fitness-femininas-plus-size-academia",
 		"title": "Roupa Fitness Feminina Plus",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupas-fitness-femininas-plus-size-academia",
-			"title": "Roupa Fitness Feminina Plus",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "710029",
-		"id": "710029",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 100,
-		"routePrimary": true,
-		"originalSlug": "/roupas-fitness-femininas-plus-size-academia"
 	}
 }

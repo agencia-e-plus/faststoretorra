@@ -269,23 +269,5 @@
 		"slug": "/dakota",
 		"title": "Dakota",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/dakota",
-			"title": "Dakota",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "150",
-		"id": "150",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 150,
-		"routePrimary": true,
-		"originalSlug": "/dakota"
 	}
 }

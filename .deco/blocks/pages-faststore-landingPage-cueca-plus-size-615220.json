@@ -277,23 +277,5 @@
 		"slug": "/cueca-plus-size",
 		"title": "Cueca Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/cueca-plus-size",
-			"title": "Cueca Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "615220",
-		"id": "615220",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 35,
-		"routePrimary": true,
-		"originalSlug": "/cueca-plus-size"
 	}
 }

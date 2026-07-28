@@ -269,23 +269,5 @@
 		"slug": "/cartoon-network",
 		"title": "Cartoon Network",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/cartoon-network",
-			"title": "Cartoon Network",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "147",
-		"id": "147",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 147,
-		"routePrimary": true,
-		"originalSlug": "/cartoon-network"
 	}
 }

@@ -75,23 +75,5 @@
 		"slug": "/vestido-infantil-de-festa",
 		"title": "Vestido Infantil de Festa",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestido-infantil-de-festa",
-			"title": "Vestido Infantil de Festa",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "746399",
-		"id": "746399",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 115,
-		"routePrimary": true,
-		"originalSlug": "/vestido-infantil-de-festa"
 	}
 }

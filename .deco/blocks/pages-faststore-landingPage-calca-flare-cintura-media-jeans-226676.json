@@ -149,23 +149,5 @@
 		"slug": "/calca-flare-cintura-media-jeans",
 		"title": "Calça Flare",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-flare-cintura-media-jeans",
-			"title": "Calça Flare",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "226676",
-		"id": "226676",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 16,
-		"routePrimary": true,
-		"originalSlug": "/calca-flare-cintura-media-jeans"
 	}
 }
