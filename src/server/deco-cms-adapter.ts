@@ -160,12 +160,6 @@ function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
 		});
 }
 
-function nestedValue(value: unknown, fieldPath: string): unknown {
-	return fieldPath
-		.split('.')
-		.reduce<unknown>((current, key) => (isRecord(current) ? current[key] : undefined), value);
-}
-
 function contentTypeFor(page: PageBlock): string | null {
 	if (page.__cms?.contentType) return page.__cms.contentType;
 	if (page.path && !page.path.startsWith(SYNTHETIC_PATH_PREFIX)) return page.path === '/' ? 'home' : 'landingPage';
@@ -173,7 +167,16 @@ function contentTypeFor(page: PageBlock): string | null {
 }
 
 function settingsFor(block: PageBlock): Record<string, unknown> {
-	return block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	const settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	// `path` is the source of truth for the route, so the SEO slug handed to
+	// FastStore (canonical, og:url, ...) must mirror it — never a `seo.slug`
+	// that drifted from the real route (e.g. a page duplicated in the CMS).
+	// Synthetic system pages (pdp/plp/search templates, ...) are skipped: their
+	// path is an internal placeholder, not a canonical URL.
+	if (isRecord(settings.seo) && typeof block.path === 'string' && !block.path.startsWith(SYNTHETIC_PATH_PREFIX)) {
+		return { ...settings, seo: { ...settings.seo, slug: block.path } };
+	}
+	return settings;
 }
 
 function docIdFor(key: string, block: PageBlock): string {
@@ -181,8 +184,9 @@ function docIdFor(key: string, block: PageBlock): string {
 }
 
 function slugFor(block: PageBlock): string | null {
-	const seoSlug = nestedValue(settingsFor(block), 'seo.slug');
-	if (typeof seoSlug === 'string') return seoSlug;
+	// `path` is the single source of truth for the route. `seo.slug` is a
+	// content field that can drift from `path` (e.g. a page duplicated in the
+	// CMS keeps the source page's slug), so it must not drive routing.
 	return typeof block.path === 'string' ? block.path : null;
 }
 
