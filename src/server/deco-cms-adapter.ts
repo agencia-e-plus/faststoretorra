@@ -4,6 +4,10 @@ type ResolvedSection = {
 	props: Record<string, unknown>;
 };
 
+// The shape FastStore's RenderSections consumes (resolves the component by
+// `$componentKey ?? name`).
+type FastStoreSection = { $componentKey: string; data: Record<string, unknown>; name: string };
+
 type DecoPageResult = {
 	blockKey?: string;
 	resolvedSections: ResolvedSection[];
@@ -43,7 +47,7 @@ type PageBlock = {
 type ResolvedDoc = {
 	id: string;
 	name: string;
-	sections: Array<{ $componentKey: string; data: Record<string, unknown>; name: string }>;
+	sections: FastStoreSection[];
 	settings: Record<string, unknown>;
 	slug: string | null;
 	sourceOrder: number;
@@ -105,6 +109,17 @@ const STATIC_TIMESTAMP = '1970-01-01T00:00:00.000Z';
  */
 const FASTSTORE_SKIP_RENDER = '__faststoreSkipRender';
 
+// The `site` app block (site/apps/site.ts) may carry `globalSections` — sections
+// the editor wants on every page. We render them by resolving them through the
+// runtime as a synthetic page (so loaders/layout/multivariate resolve exactly
+// like real page sections) and prepending the result to every served page. The
+// synthetic path lives under SYNTHETIC_PATH_PREFIX so it can never match a real
+// request, and its `pages-` key is excluded from the CMS page index below.
+const SITE_APP_RESOLVE_TYPE = 'site/apps/site.ts';
+const SITE_BLOCK_ID = 'site';
+const GLOBAL_SECTIONS_PAGE_KEY = 'pages-__faststore-global-sections';
+const GLOBAL_SECTIONS_PATH = `${SYNTHETIC_PATH_PREFIX}__global-sections`;
+
 const state = {
 	clientCalls: 0,
 	resolvedDocuments: 0,
@@ -131,6 +146,18 @@ function collectSectionKeys(value: unknown, keys = new Set<string>()): Set<strin
 function sectionName(component: string): string {
 	const match = /^site\/sections\/(.+)\.tsx$/.exec(component);
 	return match?.[1] ?? component;
+}
+
+// Map runtime-resolved sections to the shape FastStore renders, dropping the
+// ones flagged for skip-render (global sections referenced inside a page tree).
+function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
+	return resolved
+		.filter(({ props }) => props[FASTSTORE_SKIP_RENDER] !== true)
+		.map((section) => {
+			const { [FASTSTORE_SKIP_RENDER]: _skipRender, ...data } = section.props;
+			const name = sectionName(section.component);
+			return { $componentKey: name, data, name };
+		});
 }
 
 function nestedValue(value: unknown, fieldPath: string): unknown {
@@ -184,18 +211,48 @@ export type DecoCmsHandler = {
 
 export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, runtime: DecoRuntime): DecoCmsHandler {
 	// `index` is reassigned on every reload; the read paths below capture it fresh
-	// so a swap takes effect on the next call.
+	// so a swap takes effect on the next call. `globalSections` is memoised per
+	// reload (null while the site block carries none) and prepended to every page.
 	let index: BlocksIndex;
+	let globalSectionsPath: string | null = null;
+	let globalSectionsCache: Promise<FastStoreSection[]> | null = null;
 
 	const applyBlocks = (blocks: Record<string, unknown>): void => {
-		runtime.setBlocks(blocks);
-		const sectionKeys = collectSectionKeys(blocks);
+		// Pull `globalSections` off the site app block and expose them to the
+		// runtime as a synthetic page so they resolve like any other page tree.
+		// The block is located by its `__resolveType` (robust against the CMS
+		// naming the file something other than `site.json`), falling back to the
+		// conventional `site` key.
+		const siteEntry = Object.values(blocks).find(
+			(value) => isRecord(value) && value.__resolveType === SITE_APP_RESOLVE_TYPE,
+		);
+		const siteBlock = isRecord(siteEntry)
+			? (siteEntry as Record<string, unknown>)
+			: isRecord(blocks[SITE_BLOCK_ID])
+				? (blocks[SITE_BLOCK_ID] as Record<string, unknown>)
+				: undefined;
+		const rawGlobalSections = Array.isArray(siteBlock?.globalSections) ? siteBlock!.globalSections : [];
+		const hasGlobalSections = rawGlobalSections.length > 0;
+		const runtimeBlocks = hasGlobalSections
+			? {
+					...blocks,
+					[GLOBAL_SECTIONS_PAGE_KEY]: {
+						name: 'Global Sections',
+						path: GLOBAL_SECTIONS_PATH,
+						sections: rawGlobalSections,
+					},
+				}
+			: blocks;
+
+		runtime.setBlocks(runtimeBlocks);
+		const sectionKeys = collectSectionKeys(runtimeBlocks);
 		runtime.registerSections(
 			Object.fromEntries(Array.from(sectionKeys).map((key) => [key, async () => ({ default: () => null })])),
 		);
 
 		const pages: IndexedPage[] = Object.entries(blocks)
-			.filter(([key, value]) => key.startsWith('pages-') && isRecord(value))
+			// The synthetic global-sections page is a runtime-only block — never a CMS entry.
+			.filter(([key, value]) => key.startsWith('pages-') && key !== GLOBAL_SECTIONS_PAGE_KEY && isRecord(value))
 			.map(([key, value]) => ({ key, block: value as PageBlock }))
 			.filter(({ block }) => contentTypeFor(block) !== null && typeof block.path === 'string')
 			.map(({ key, block }) => ({
@@ -208,9 +265,23 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		// A fresh cache drops every memoised resolution so edited blocks are
 		// re-resolved against the just-swapped decofile.
 		index = { byId: new Map(pages.map((page) => [page.docId, page])), cache: new Map(), pages };
+		globalSectionsPath = hasGlobalSections ? GLOBAL_SECTIONS_PATH : null;
+		globalSectionsCache = null;
 	};
 
 	applyBlocks(initialBlocks);
+
+	// Resolve the site block's global sections once per reload; every page prepends them.
+	const resolveGlobalSections = (): Promise<FastStoreSection[]> => {
+		if (!globalSectionsPath) return Promise.resolve([]);
+		if (globalSectionsCache) return globalSectionsCache;
+		const resolving = (async () => {
+			const result = await runtime.resolveDecoPage(globalSectionsPath!);
+			return result ? toFastStoreSections(result.resolvedSections) : [];
+		})();
+		globalSectionsCache = resolving;
+		return resolving;
+	};
 
 	const resolveDoc = (page: IndexedPage): Promise<ResolvedDoc> => {
 		const cached = index.cache.get(page.key);
@@ -218,7 +289,10 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 
 		const resolving = (async () => {
 			const { block, docId, key, slug, type } = page;
-			const result = await runtime.resolveDecoPage(block.path!);
+			const [result, globalSections] = await Promise.all([
+				runtime.resolveDecoPage(block.path!),
+				resolveGlobalSections(),
+			]);
 			if (!result || result.blockKey !== key) {
 				throw new Error(
 					`Deco page resolution mismatch for ${JSON.stringify(key)} at ${JSON.stringify(block.path)}: ${JSON.stringify(result?.blockKey ?? null)}`,
@@ -226,13 +300,8 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 			}
 
 			state.resolvedDocuments++;
-			const sections = result.resolvedSections
-				.filter(({ props }) => props[FASTSTORE_SKIP_RENDER] !== true)
-				.map((section) => {
-					const { [FASTSTORE_SKIP_RENDER]: _skipRender, ...data } = section.props;
-					const name = sectionName(section.component);
-					return { $componentKey: name, data, name };
-				});
+			// Global sections render on top of every page.
+			const sections = [...globalSections, ...toFastStoreSections(result.resolvedSections)];
 
 			return {
 				id: docId,

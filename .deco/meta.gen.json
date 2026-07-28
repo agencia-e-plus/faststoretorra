@@ -11978,250 +11978,229 @@
       },
       "c3JjL2FwcHMvc2l0ZS50cw==@Props": {
         "type": "object",
+        "title": "Site",
         "properties": {
-          "commerce": {
-            "type": "object",
-            "properties": {
-              "platform": {
-                "type": "string",
-                "title": "Plataforma de e-commerce",
-                "description": "Plataforma usada pela loja (ex: vtex). Preenchido na configuração inicial — não altere."
-              }
-            },
-            "title": "Integração de e-commerce",
-            "description": "Plataforma de e-commerce conectada à loja. Preenchido na configuração inicial — não altere."
-          },
-          "platform": {
-            "type": "string",
-            "title": "Plataforma de e-commerce",
-            "description": "Plataforma usada pela loja (ex: vtex). Preenchido na configuração inicial — não altere."
-          },
-          "hiddenTerms": {
+          "globalSections": {
             "type": "array",
+            "title": "Seções globais",
+            "description": "Seções renderizadas no topo de todas as páginas da loja.",
             "items": {
-              "type": "string"
-            },
-            "title": "Termos de busca ocultos",
-            "description": "Palavras que não devem aparecer nas sugestões da busca. Use uma linha por termo."
-          },
-          "routes": {
-            "type": "array",
-            "items": {},
-            "title": "Routes Map"
-          },
-          "global": {
-            "type": "array",
-            "items": {},
-            "title": "Global Sections"
-          },
-          "errorPage": {
-            "title": "Error Page"
-          },
-          "caching": {
-            "type": "object",
-            "properties": {
-              "enabled": {
-                "type": "boolean",
-                "title": "Enabled"
-              },
-              "directives": {
-                "type": "array",
-                "items": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "name": {
-                          "type": "string",
-                          "const": "stale-while-revalidate",
-                          "title": "Name"
-                        },
-                        "value": {
-                          "type": "number",
-                          "title": "Value"
-                        }
-                      },
-                      "required": [
-                        "name",
-                        "value"
-                      ],
-                      "title": "StaleWhileRevalidate"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "name": {
-                          "type": "string",
-                          "const": "max-age",
-                          "title": "Name"
-                        },
-                        "value": {
-                          "type": "number",
-                          "title": "Value"
-                        }
-                      },
-                      "required": [
-                        "name",
-                        "value"
-                      ],
-                      "title": "MaxAge"
-                    }
-                  ]
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Resolvable"
                 },
-                "title": "Directives"
-              }
-            },
-            "title": "Caching configuration of pages"
-          },
-          "firstByteThresholdMS": {
-            "type": "boolean",
-            "title": "Global Async Rendering (Deprecated)",
-            "deprecated": true,
-            "default": false
-          },
-          "avoidRedirectingToEditor": {
-            "type": "boolean",
-            "title": "Avoid redirecting to editor"
-          },
-          "abTesting": {
-            "type": "object",
-            "properties": {
-              "enabled": {
-                "type": "boolean",
-                "title": "Enabled"
-              },
-              "name": {
-                "type": "string",
-                "description": "The name of the A/B test — appears in cookies",
-                "title": "Name"
-              },
-              "matcher": {
-                "title": "Matcher"
-              },
-              "urlToRunAgainst": {
-                "type": "string",
-                "description": "URL to run the A/B test against",
-                "title": "UrlToRunAgainst"
-              },
-              "replaces": {
-                "type": "array",
-                "items": {},
-                "title": "Replaces"
-              },
-              "includeScriptsToHead": {
-                "type": "object",
-                "properties": {
-                  "includes": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "src": {
-                          "type": "string",
-                          "title": "Src"
-                        }
-                      },
-                      "required": [
-                        "src"
-                      ]
-                    },
-                    "title": "Includes"
-                  }
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9OZXdzbGV0dGVyLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL05ld3NsZXR0ZXIudHN4@Props"
                 },
-                "title": "IncludeScriptsToHead"
-              },
-              "includeScriptsToBody": {
-                "type": "object",
-                "properties": {
-                  "includes": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "src": {
-                          "type": "string",
-                          "title": "Src"
-                        }
-                      },
-                      "required": [
-                        "src"
-                      ]
-                    },
-                    "title": "Includes"
-                  }
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TdGVwcy50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1N0ZXBzLnRzeA==@Props"
                 },
-                "title": "IncludeScriptsToBody"
-              }
-            },
-            "title": "AB Testing"
-          },
-          "flavor": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "framework": {
-                    "type": "string",
-                    "const": "fresh",
-                    "default": "fresh",
-                    "title": "Framework"
-                  }
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0QW5hbHlzaXMudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3RBbmFseXNpcy50c3g=@Props"
                 },
-                "required": [
-                  "framework"
-                ],
-                "titleBy": "framework",
-                "title": "FreshFlavor"
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "framework": {
-                    "type": "string",
-                    "const": "htmx",
-                    "default": "htmx",
-                    "title": "Framework"
-                  }
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYXRlZ29yeUxpc3QudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NhdGVnb3J5TGlzdC50c3g=@Props"
                 },
-                "required": [
-                  "framework"
-                ],
-                "titleBy": "framework",
-                "title": "HtmxFlavor"
-              }
-            ],
-            "title": "Flavor"
-          },
-          "seo": {
-            "type": "object",
-            "additionalProperties": {},
-            "title": "Seo"
-          },
-          "theme": {
-            "title": "Theme"
-          },
-          "sendToClickHouse": {
-            "type": "boolean",
-            "hide": "true",
-            "title": "SendToClickHouse"
-          },
-          "defaultImageQuality": {
-            "type": "string",
-            "title": "Default Image Quality"
-          },
-          "disableProxy": {
-            "type": "boolean",
-            "title": "Disable image/asset proxy for this site"
-          },
-          "whilelistURLs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "title": "Whilelist URL Patterns"
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9MaW5rVHJlZS50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0xpbmtUcmVlLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9UaHJlZUJhbm5lckdyaWQudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1RocmVlQmFubmVyR3JpZC50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Db3Vwb25zR2FsbGVyeS50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NvdXBvbnNHYWxsZXJ5LnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Lb25maWRlbmN5UmV2aWV3cy50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9QYXJhZ3JhcGgudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhcmFncmFwaC50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TdWdnZXN0aW9uc1BMUC50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1N1Z2dlc3Rpb25zUExQLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJNb3NhaWMudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lck1vc2FpYy50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Db250YWluZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NvbnRhaW5lci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NhbXBhaWduQ2Fyb3VzZWxQTFAudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTbGlkZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNsaWRlci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DaGlsZHJlbi50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NoaWxkcmVuLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoRm9ybS50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhGb3JtLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9UZXh0Um93LnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1RleHRSb3cudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYWxsVG9BY3Rpb25BcHAudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NhbGxUb0FjdGlvbkFwcC50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BcHBCZW5lZml0cy50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0FwcEJlbmVmaXRzLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbnN0aXR1dGlvbmFsTWVudS50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0luc3RpdHV0aW9uYWxNZW51LnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TZWFyY2hSZXN1bHQudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NlYXJjaFJlc3VsdC50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Db2RlUGxheWVyLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NvZGVQbGF5ZXIudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TZWFsc0Rhc2hib2FyZC50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NlYWxzRGFzaGJvYXJkLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbnN0aXR1dGlvbmFsQmVuZWZpdHMudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0luc3RpdHV0aW9uYWxCZW5lZml0cy50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVFWMi50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUVYyLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0U2hlbGYudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3RTaGVsZi50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Gb290ZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Zvb3Rlci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TdGF0aWNCcmVhZGNydW1iLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1N0YXRpY0JyZWFkY3J1bWIudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRGb290ZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEZvb3Rlci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CcmVhZGNydW1iLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0JyZWFkY3J1bWIudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJDb21wcmVFUmV0aXJlLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckNvbXByZUVSZXRpcmUudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Db250YWN0VXMudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0NvbnRhY3RVcy50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EZXNjcmlwdGlvblNFT1BMUC50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rlc2NyaXB0aW9uU0VPUExQLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Lb25maWRlbmN5U3RvcmVSZXZpZXdDYXJvdXNlbC50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lTdG9yZVJldmlld0Nhcm91c2VsLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9QYWdlQmxhY2tGcmlkYXkudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9IZWFkZXIudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0hlYWRlci50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CdXlUb2dldGhlci50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0J1eVRvZ2V0aGVyLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3REZXRhaWxzLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FbXB0eVN0YXRlLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0VtcHR5U3RhdGUudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJUZXh0LnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclRleHQudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CZW5lZml0cy50c3g=",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0JlbmVmaXRzLnRzeA==@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BZG1pbkxpbmtzLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0FkbWluTGlua3MudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9SZW5kZXJpbmcvTGF6eS50c3g="
+                },
+                {
+                  "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvLnRzeA=="
+                },
+                {
+                  "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4"
+                },
+                {
+                  "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+                }
+              ]
+            }
           }
-        },
-        "title": "Site"
+        }
       },
       "c2l0ZS9hcHBzL3NpdGUudHM=": {
         "title": "site/apps/site.ts",

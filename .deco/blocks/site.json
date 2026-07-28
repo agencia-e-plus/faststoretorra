@@ -1,7 +1,4 @@
 {
-  "commerce": {
-    "platform": "vtex"
-  },
-  "platform": "vtex",
+  "globalSections": [],
   "__resolveType": "site/apps/site.ts"
 }
