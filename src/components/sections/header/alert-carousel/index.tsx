@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import { Banner, BannerProps, BannerSchema } from '../../../ui/Banner';
+import { Banner, BannerSchema } from '../../../ui/Banner';
+import type { ImageCmsProps } from '../../../ui/Image';
 import { Slider, PrevButton, NextButton, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 
@@ -7,15 +8,44 @@ import { produce } from 'immer';
 import { Icon } from '../../../ui/Icon';
 import { useDevice } from '../../../../hooks/useDevice';
 
-interface BannersConfig {
-	width: number;
-	height: number;
-	items?: BannerProps[];
+// Banner item as configured through the CMS — `width`/`height` are forced
+// from the parent `BannersConfig`, so they're intentionally left out here
+// even though `Banner`'s own runtime `image` prop accepts them.
+/** @title Banner */
+interface AlertCarouselBannerItem {
+	/** @title Imagem */
+	image: Omit<ImageCmsProps, 'width' | 'height'>;
+	link: {
+		/**
+		 * @title URL
+		 * @description URL de redirecionamento do banner
+		 */
+		url: string;
+		/**
+		 * @title Abrir em nova aba?
+		 * @description Se marcado, o banner redireciona para a URL em uma nova aba
+		 * @widget checkboxes
+		 */
+		openInNewTab?: boolean;
+	};
 }
 
+interface BannersConfig {
+	/** @title Largura */
+	width: number;
+	/** @title Altura */
+	height: number;
+	/** @title Banners */
+	items?: AlertCarouselBannerItem[];
+}
+
+/** @title Alertas */
 export interface AlertCarouselProps {
+	/** @ignore not CMS-configurable — kept out of the schema, same as before */
 	carouselInterval?: number;
+	/** @title Configuração de banners - Mobile */
 	mobile: BannersConfig;
+	/** @title Configuração de banners - Desktop */
 	desktop: BannersConfig;
 }
 
@@ -64,13 +94,15 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 	);
 };
 
-// Reconstrói o schema do Banner para remover as propriedades de width e height
+// Unused by the CMS generation pipeline — AlertCarousel's schema now comes
+// straight from AlertCarouselProps' own JSDoc. Kept for reference only; not
+// type-checked against the narrower CMS-facing prop types used above.
 const alertCarouselBannerItemSchema = produce(BannerSchema, (draft) => {
 	delete draft.properties.image?.properties?.width;
 	delete draft.properties.image?.properties?.height;
 });
 
-export const AlertCarouselSchema: SchemaObject<AlertCarouselProps> = {
+export const AlertCarouselSchema: SchemaObject = {
 	title: 'Alertas',
 	type: 'object',
 	properties: {

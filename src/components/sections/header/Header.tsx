@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Logo } from '../../ui/Logo';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionCmsProps, SectionSchema } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
 import { AlertCarousel, AlertCarouselProps, AlertCarouselSchema } from './alert-carousel';
 import { CustomLinkProps, CustomLinkSchema, DesktopCustomLinks } from './custom-link';
@@ -13,9 +13,11 @@ import { WishlistLink } from './wishlist';
 import { Cart } from './cart';
 import { MobileMenu } from './menu/mobile';
 
+/** @title Header - Lojas Torra */
 export interface HeaderProps {
-	sectionProps: SectionProps;
+	sectionProps: SectionCmsProps;
 	alertCarousel: AlertCarouselProps;
+	/** @title Links do header */
 	links: CustomLinkProps[];
 	menu: MenuProps;
 }
@@ -106,7 +108,11 @@ export const Header = (props: HeaderProps) => {
 	);
 };
 
-export const HeaderSchema: SchemaObject<HeaderProps> = {
+// Unused by the CMS generation pipeline — Header's schema now comes straight
+// from HeaderProps' own JSDoc (see src/sections/Header.tsx). Kept for
+// reference only; not type-checked against the narrower CMS-facing prop
+// types (SectionCmsProps) used above.
+export const HeaderSchema: SchemaObject = {
 	type: 'object',
 	title: 'Header - Lojas Torra',
 	properties: {
