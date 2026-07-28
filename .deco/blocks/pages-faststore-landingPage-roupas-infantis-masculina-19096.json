@@ -1,0 +1,184 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Roupas Infantil Menino",
+	"path": "/roupas-infantis-masculina",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Infantil",
+					"url": "/infantil"
+				},
+				{
+					"label": "Roupa Infantil Menino",
+					"url": "/roupas-infantis-masculina"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "c",
+						"value": "6"
+					},
+					{
+						"key": "genero",
+						"value": "menino"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupa Infantil Menino",
+					"description": "<p>Roupas infantis masculinas confortáveis e modernas. Modelos ideais para brincar, estudar e se divertir.</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/roupas-infantis-masculina",
+		"title": "Roupas Infantil Menino",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/roupas-infantis-masculina",
+			"title": "Roupas Infantil Menino",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "19096",
+		"id": "19096",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 98,
+		"routePrimary": true,
+		"originalSlug": "/roupas-infantis-masculina"
+	}
+}

@@ -1,0 +1,124 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Esquenta Black Friday",
+	"path": "/esquenta-black-friday",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "165",
+				"first": 36,
+				"sort": "discount_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Esquenta Black Friday",
+					"description": "<p dir=\"ltr\">Essa é a sua chance de aproveitar nosso super esquenta Black Friday e encontrar peças incríveis com preços imperdíveis. A Lojas Torra pensou em tudo e preparou uma seleção exclusiva de peças para você montar seus looks com muito estilo, design moderno e o melhor: peças superconfortáveis!</p><p dir=\"ltr\">Encontre blusas, saias, croppeds, moletons, shorts, bermudas, camisas e jeans em todos os tamanhos, inclusive o plus size!</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<h2><strong id=\"docs-internal-guid-8690f6bc-7fff-59bb-f655-9eba9aaed432\">Esquenta Black Friday na Lojas Torra: seleção especial com até 70% de desconto!</strong></h2><p>Na Torra, você encontra muita variedade de peças que combinam com todos os estilos. Desde um look mais clássico até o mais despojado, todas as roupas que você procura estão aqui. Com o nosso esquenta Black Friday, ficou ainda mais fácil fazer suas comprinhas para o fim de ano e garantir looks incríveis para você e para toda a família!</p><h3 dir=\"ltr\">Blusas femininas com preços imbatíveis</h3><p dir=\"ltr\">Encontre regatas básicas que casam perfeitamente com todas as suas peças e arrase em qualquer ocasião. Também temos<a href=\"https://www.lojastorra.com.br/feminino/blusas\" data-mce-href=\"https://www.lojastorra.com.br/feminino/blusas\"> blusinhas</a> sem alças perfeitas para o verão que vão transformar um visual simples em um look deslumbrante e cheio de estilo.</p><p dir=\"ltr\">Os croppeds manga longa da Torra são o equilíbrio perfeito entre elegância e conforto, ideais para looks versáteis em qualquer estação. Combine com um short para o calor ou com uma calça<a href=\"https://www.lojastorra.com.br/jeans\" data-mce-href=\"https://www.lojastorra.com.br/jeans\"> jeans</a> no inverno e tenha um visual incrível para o ano todo.</p><p dir=\"ltr\">Já para o inverno, as blusas caneladas de manga longa e gola alta são sinônimo de sofisticação, perfeitas para um visual chique e moderno. Falando nisso, você já viu as nossas camisas? Um show!</p><h3 dir=\"ltr\">Roupas infantis com personagens e superdescontos</h3><p dir=\"ltr\">O Esquenta Black Friday da Lojas Torra chegou para transformar o guarda-roupa<a href=\"https://www.lojastorra.com.br/infantil\" data-mce-href=\"https://www.lojastorra.com.br/infantil\"> infantil</a> sem fugir do seu orçamento! Imagine seu filho esbanjando estilo com roupas incríveis e cheias de personalidade, tudo isso com descontos de cair o queixo. De conjuntinhos fofos a peças com os personagens favoritos da criançada, temos TUDO com preços que você nunca viu!</p><p dir=\"ltr\">O Esquenta Black Friday da Lojas Torra trouxe uma explosão de magia e aventura para o seu guarda-roupa! Que tal sua pequena desfilando com a fofura da Minnie ou o charme da Hello Kitty, cheia de delicadeza?</p><p dir=\"ltr\">Que tal transformar seu filho no ninja mais poderoso com roupas do Naruto, ou dar superpoderes instantâneos com peças do Homem-Aranha e The Flash? Temos uma coleção INCRÍVEL de roupas e acessórios com os personagens mais amados para deixar as crianças felizes e na moda. O esquenta Black Friday é o momento de adquirir roupas infantis com valores acessíveis para o ano todo!</p><h3 dir=\"ltr\">Looks plus size em todos os tamanhos no esquenta Black da Torra</h3><p dir=\"ltr\">Prepare-se para arrasar com nossa coleção exclusiva que abraça e celebra cada centímetro da sua beleza. De blusas deslumbrantes a vestidos que gritam \"uau\", temos várias peças<a href=\"https://www.lojastorra.com.br/plus-size\" data-mce-href=\"https://www.lojastorra.com.br/plus-size\"> plus size</a> para você brilhar em grande estilo. Imagine-se desfilando confiança com peças que combinam conforto, tendência e caimento perfeito — tudo isso com descontos de até 70% OFF!</p><h3 dir=\"ltr\">Peças masculinas imperdíveis no esquenta Black da Torra</h3><p dir=\"ltr\">Chegou a sua chance de elevar o estilo e garantir descontos arrasadores! No esquenta Black Friday da Lojas Torra, você encontra as peças masculinas que fazem a diferença no look sem pesar no bolso.</p><p dir=\"ltr\">Que tal uma camiseta oversized texturizada para aquele visual moderno e autêntico? Ou uma camiseta plus size em algodão peruano, que une conforto premium e um toque de sofisticação? Você merece o melhor, e aqui você encontra tudo isso com até 70% de desconto!</p><p dir=\"ltr\">As regatas masculinas, como a estampa Califórnia, são a escolha perfeita para quem quer se destacar nos dias quentes. Se a ideia é praticidade e conforto, as bermudas esportivas em dry fit garantem liberdade de movimento sem abrir mão do estilo.</p><p dir=\"ltr\">E tem mais: as calças jeans slim e de sarja reta, com seus cortes impecáveis, elevam qualquer produção, do casual ao social, com versatilidade e atitude. Essa é sua oportunidade de transformar o guarda-roupa com peças que valorizam o seu estilo, e o melhor de tudo, com descontos que você só encontra na Torra!</p><p dir=\"ltr\">Não perca tempo! Baixe o APP Torra agora mesmo e fique por dentro de todas as novidades e ofertas exclusivas. Visite também o Blog Torra para dicas de moda e tendências.</p><p dir=\"ltr\"><strong>Esquenta Black Friday Lojas Torra: sua porta de entrada para o estilo com economia. Compre já e renove seu guarda-roupa sem pesar no bolso!</strong></p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/esquenta-black-friday"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/esquenta-black-friday",
+		"title": "Esquenta Black Friday",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/esquenta-black-friday",
+			"title": "Esquenta Black Friday",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "159",
+		"id": "159",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 159,
+		"routePrimary": true,
+		"originalSlug": "/esquenta-black-friday"
+	}
+}

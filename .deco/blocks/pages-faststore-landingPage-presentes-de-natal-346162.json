@@ -1,0 +1,151 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Presentes de Natal",
+	"path": "/presentes-de-natal",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "5436",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Presentes de Natal",
+					"description": "<p>O melhor presente de Natal está na Torra!</p><p>Este é o momento de presentear a família, amigos, as crianças e também o seu amigo secreto. Pensando nisso, a Torra oferece opções de presentes de Natal com preço baixo para você fazer a alegria de todos que ama e se importa.</p><p>A corrida do Natal começou, aproveite agora os melhores presentes.</p><p><br></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/presentes-de-natal",
+		"title": "Presentes de Natal",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/presentes-de-natal",
+			"title": "Presentes de Natal",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "346162",
+		"id": "346162",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 86,
+		"routePrimary": true,
+		"originalSlug": "/presentes-de-natal"
+	}
+}

@@ -1,0 +1,188 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Pijama Infantil",
+	"path": "/pijama-infantil",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Pijama Infantil",
+					"url": "/pijama-infantil"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "moda-intima"
+					},
+					{
+						"key": "subcategorias",
+						"value": "pijamas"
+					},
+					{
+						"key": "genero",
+						"value": "menina"
+					},
+					{
+						"key": "genero",
+						"value": "menino"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Pijama Infantil",
+					"description": "<p>Pijamas infantis confortáveis e divertidos para todas as estações. Peças a partir de R$29,99 com até 50% de desconto. Modelos para meninos e meninas com estampas alegres e tecidos macios.</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/pijama-infantil",
+		"title": "Pijama Infantil",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/pijama-infantil",
+			"title": "Pijama Infantil",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "266163",
+		"id": "266163",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 84,
+		"routePrimary": true,
+		"originalSlug": "/pijama-infantil"
+	}
+}

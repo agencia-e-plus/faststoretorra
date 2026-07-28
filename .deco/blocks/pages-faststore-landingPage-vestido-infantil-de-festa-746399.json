@@ -1,0 +1,97 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Vestido Infantil de Festa",
+	"path": "/vestido-infantil-de-festa",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Moda Infantil",
+					"url": "/infantil"
+				},
+				{
+					"label": "Vestido Infantil de Festa",
+					"url": "/vestido-infantil-de-festa"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "s?q=",
+						"value": "vestido+infantil+festa"
+					}
+				],
+				"first": 24,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Vestido Infantil de Festa",
+					"description": "<p>Vestidos infantis de festa elegantes e confortáveis. Modelos para meninas que querem brilhar em qualquer ocasião.</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/vestido-infantil-de-festa",
+		"title": "Vestido Infantil de Festa",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/vestido-infantil-de-festa",
+			"title": "Vestido Infantil de Festa",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "746399",
+		"id": "746399",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 115,
+		"routePrimary": true,
+		"originalSlug": "/vestido-infantil-de-festa"
+	}
+}

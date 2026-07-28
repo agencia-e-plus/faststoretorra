@@ -1,0 +1,109 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Vestido Longo",
+	"path": "/vestido-longo",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Feminino",
+					"url": "/feminino"
+				},
+				{
+					"label": "Vestido Longo",
+					"url": "/vestido-longo"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "category-1",
+						"value": "feminino"
+					},
+					{
+						"key": "category-2",
+						"value": "vestidos-e-macacoes"
+					},
+					{
+						"key": "comprimento",
+						"value": "longo"
+					},
+					{
+						"key": "subcategorias",
+						"value": "vestidos"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Vestido Longo Feminino e Plus Size",
+					"description": "<p></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/vestido-longo",
+		"title": "Vestido Longo",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/vestido-longo",
+			"title": "Vestido Longo",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "411370",
+		"id": "411370",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 117,
+		"routePrimary": true,
+		"originalSlug": "/vestido-longo"
+	}
+}
