@@ -1,8 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import siteAppPropsSchema from './deco/site-app.schema.json';
 import type { SectionEntry } from './generate-deco-sections';
+
+type SectionsUnion = { anyOf?: unknown[] };
 
 type DecoMeta = {
 	manifest: {
@@ -15,6 +16,7 @@ type DecoMeta = {
 		definitions: Record<string, unknown>;
 		root: {
 			apps: { anyOf: unknown[] };
+			sections?: SectionsUnion;
 			[blockType: string]: unknown;
 		};
 	};
@@ -23,13 +25,32 @@ type DecoMeta = {
 // The blocks CLI runs with `--skip-apps` (scripts/deco/generate.ts), so the
 // `site/apps/site.ts` app is never discovered. Inject it here — after every
 // regenerate — so the Site settings form stays editable in the Deco CMS.
-// Mirrors deco-sites/faststore-fila. The Props schema lives in
-// scripts/deco/site-app.schema.json (keep it in sync with src/apps/site.ts).
+// Keep the `Props` shape in sync with src/apps/site.ts.
 const SITE_APP_KEY = 'site/apps/site.ts';
 const SITE_APP_SOURCE = 'src/apps/site.ts';
 
 function base64(value: string): string {
 	return Buffer.from(value).toString('base64');
+}
+
+/**
+ * The `site/apps/site.ts` Props schema. `globalSections` is a section list — its
+ * `items` is filled at inject time from the live `schema.root.sections` union so
+ * the CMS offers the same section picker as a page editor.
+ */
+function siteAppPropsSchema(sectionsUnion: SectionsUnion): Record<string, unknown> {
+	return {
+		type: 'object',
+		title: 'Site',
+		properties: {
+			globalSections: {
+				type: 'array',
+				title: 'Seções globais',
+				description: 'Seções renderizadas no topo de todas as páginas da loja.',
+				items: { anyOf: structuredClone(sectionsUnion.anyOf ?? []) },
+			},
+		},
+	};
 }
 
 /** Register the `site/apps/site.ts` app in the manifest, root schema and definitions. */
@@ -39,7 +60,7 @@ export function injectSiteApp(meta: DecoMeta): void {
 	const refRef = `#/definitions/${refKey}`;
 	const propsRef = `#/definitions/${propsKey}`;
 
-	meta.schema.definitions[propsKey] = siteAppPropsSchema;
+	meta.schema.definitions[propsKey] = siteAppPropsSchema(meta.schema.root.sections ?? {});
 	meta.schema.definitions[refKey] = {
 		title: SITE_APP_KEY,
 		type: 'object',
