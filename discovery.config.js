@@ -102,6 +102,9 @@ module.exports = {
 	experimental: {
 		nodeVersion: 24,
 		cypressVersion: 12,
+		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
+		// without it the catch-all pages never consult our redirect table.
+		enableRedirects: true,
 	},
 
 	vtexHeadlessCms: {
