@@ -1,193 +1,211 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Model Page",
-	"path": "/model-page",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-			"groups": [
-				{
-					"images": [
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
-							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						},
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
-							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						}
-					],
-					"label": "/feminino/*",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					}
-				},
-				{
-					"images": [
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
-							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						},
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
-							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						}
-					],
-					"label": "/masculino/*",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					}
-				}
-			],
-			"mode": "1920x350 | 570x650",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/model-page$"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "cluster",
-				"clusterId": "5432",
-				"first": 20,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": " ",
-					"description": "<p><br></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"slug": "/model-page",
-		"title": "Model Page",
-		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/model-page",
-			"title": "Model Page",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "195",
-		"id": "195",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 195,
-		"routePrimary": true,
-		"originalSlug": "/model-page"
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Model Page",
+  "path": "/model-page",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "groups": [
+        {
+          "images": [
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+              "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            },
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+              "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            }
+          ],
+          "label": "/feminino/*",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          }
+        },
+        {
+          "images": [
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+              "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            },
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+              "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            }
+          ],
+          "label": "/masculino/*",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          }
+        }
+      ],
+      "mode": "1920x350 | 570x650",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/model-page$"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "5432",
+        "first": 20,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": " ",
+          "description": "<p><br></p>"
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+      "descriptionsSEOPLPs": [
+        {
+          "description": "<p><strong>Roupas Azuis: Descubra o Charme e a Versatilidade dessa Cor</strong></p><p>Encontrar o look perfeito exige peças que unam estilo, conforto e versatilidade. As <strong>roupas azuis</strong> são a escolha ideal para quem busca um visual sofisticado e, ao mesmo tempo, fácil de combinar. Seja para um evento formal ou para o dia a dia, o azul transmite confiança, serenidade e elegância natural.</p><p>Explore a nossa coleção exclusiva de moda feminina e masculina e descubra como essa cor pode transformar o seu guarda-roupa!</p><p><strong>Por que Apostar em Peças de Cor Azul?</strong></p><p>O azul é uma das cores mais democráticas do mundo da moda. Ele se adapta a todos os tons de pele e se encaixa em qualquer estação do ano. Veja os principais motivos para investir:</p><ul><li><p><strong>Variedade de tons</strong>: Do azul-turquesa vibrante ao azul-marinho clássico.</p></li><li><p><strong>Fácil de combinar</strong>: Fica perfeito com branco, tons terrosos, cinza e jeans.</p></li><li><p><strong>Psicologia da cor</strong>: Transmite profissionalismo, calma e segurança.</p></li><li><p><strong>Atemporalidade</strong>: Peças que nunca saem de moda.</p></li></ul><p></p>"
+        }
+      ],
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "16px"
+        },
+        "desktop": {
+          "marginTop": "32px",
+          "marginBottom": "32px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "slug": "/model-page",
+    "title": "Model Page",
+    "description": ""
+  },
+  "__settings": {
+    "seo": {
+      "slug": "/model-page",
+      "title": "Model Page",
+      "description": ""
+    }
+  },
+  "__cms": {
+    "source": "lojastorra-2",
+    "contentType": "landingPage",
+    "documentId": "195",
+    "id": "195",
+    "status": "published",
+    "versionStatus": "published",
+    "sourceOrder": 195,
+    "routePrimary": true,
+    "originalSlug": "/model-page"
+  }
 }
