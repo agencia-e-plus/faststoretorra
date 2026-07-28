@@ -24464,6 +24464,18 @@
 				},
 				"titlesSEOPLPs": [{ "matcherConfig": {}, "title": " ", "description": "<p><br></p>" }]
 			},
+			{
+				"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+				"descriptionsSEOPLPs": [
+					{
+						"description": "<p><strong>Roupas Azuis: Descubra o Charme e a Versatilidade dessa Cor</strong></p><p>Encontrar o look perfeito exige peças que unam estilo, conforto e versatilidade. As <strong>roupas azuis</strong> são a escolha ideal para quem busca um visual sofisticado e, ao mesmo tempo, fácil de combinar. Seja para um evento formal ou para o dia a dia, o azul transmite confiança, serenidade e elegância natural.</p><p>Explore a nossa coleção exclusiva de moda feminina e masculina e descubra como essa cor pode transformar o seu guarda-roupa!</p><p><strong>Por que Apostar em Peças de Cor Azul?</strong></p><p>O azul é uma das cores mais democráticas do mundo da moda. Ele se adapta a todos os tons de pele e se encaixa em qualquer estação do ano. Veja os principais motivos para investir:</p><ul><li><p><strong>Variedade de tons</strong>: Do azul-turquesa vibrante ao azul-marinho clássico.</p></li><li><p><strong>Fácil de combinar</strong>: Fica perfeito com branco, tons terrosos, cinza e jeans.</p></li><li><p><strong>Psicologia da cor</strong>: Transmite profissionalismo, calma e segurança.</p></li><li><p><strong>Atemporalidade</strong>: Peças que nunca saem de moda.</p></li></ul><p></p>"
+					}
+				],
+				"sectionProps": {
+					"mobile": { "marginTop": "16px", "marginBottom": "16px" },
+					"desktop": { "marginTop": "32px", "marginBottom": "32px" }
+				}
+			},
 			{ "__resolveType": "footer", "__faststoreSkipRender": true }
 		],
 		"seo": { "slug": "/model-page", "title": "Model Page", "description": "" },
