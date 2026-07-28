@@ -14,6 +14,6 @@ vtex.env
 .gitignore
 # committed Deco runtime bundle (byte-identical to `deco:runtime` output)
 src/server/vendor
-# redirect source (import-lojastorra2-redirects.ts) + generated table (build-runtime.ts)
-.deco/redirects.json
+# redirect spreadsheet source + generated table (build-runtime.ts)
+.deco/redirects.csv
 src/server/redirects.generated.json

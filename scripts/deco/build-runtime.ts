@@ -24,8 +24,9 @@ function blockId(filename: string): string {
 	}
 }
 
-// Committed source of truth (migrated by import-lojastorra2-redirects.ts).
-const redirectsSource = path.join(projectRoot, '.deco/redirects.json');
+// Committed spreadsheet source of truth (`from,to,type` CSV; a plain `from,to` VTEX export
+// also parses, missing type = permanent). Editable by hand; migrated by import-lojastorra2-redirects.ts.
+const redirectsSource = path.join(projectRoot, '.deco/redirects.csv');
 // Git-ignored lookup table the FastStore matcher (src/redirects/index.ts) imports. Keyed by
 // pathname → { d: destination, p: permanent } for O(1) request-time lookups.
 const redirectsOutfile = path.join(projectRoot, 'src/server/redirects.generated.json');
@@ -33,7 +34,59 @@ const redirectsOutfile = path.join(projectRoot, 'src/server/redirects.generated.
 type RawRedirect = { from: string; to: string; type?: string };
 type RedirectEntry = { d: string; p: boolean };
 
-// Compile `.deco/redirects.json` into the pathname → entry table.
+// RFC4180 CSV tokenizer — the VTEX export quotes fields containing commas.
+function parseCsvRows(text: string): string[][] {
+	const rows: string[][] = [];
+	let field = '';
+	let row: string[] = [];
+	let inQuotes = false;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (inQuotes) {
+			if (c === '"') {
+				if (text[i + 1] === '"') {
+					field += '"';
+					i++;
+				} else inQuotes = false;
+			} else field += c;
+		} else if (c === '"') {
+			inQuotes = true;
+		} else if (c === ',') {
+			row.push(field);
+			field = '';
+		} else if (c === '\r') {
+			// swallow; the paired \n ends the record
+		} else if (c === '\n') {
+			row.push(field);
+			rows.push(row);
+			row = [];
+			field = '';
+		} else field += c;
+	}
+	if (field.length || row.length) {
+		row.push(field);
+		rows.push(row);
+	}
+	return rows;
+}
+
+// Parse `.deco/redirects.csv` (`from,to[,type]`) into raw redirects. Skips the header, blank
+// rows, and VTEX template rows (`{…}`) that have no static equivalent.
+function redirectsFromCsv(text: string): RawRedirect[] {
+	const out: RawRedirect[] = [];
+	const rows = parseCsvRows(text);
+	for (let i = 0; i < rows.length; i++) {
+		const from = (rows[i][0] ?? '').trim();
+		const to = (rows[i][1] ?? '').trim();
+		const type = (rows[i][2] ?? '').trim();
+		if (i === 0 && from.toLowerCase() === 'from') continue;
+		if (!from.startsWith('/') || !to || from.includes('{') || to.includes('{')) continue;
+		out.push({ from, to, type: type === 'temporary' ? 'temporary' : 'permanent' });
+	}
+	return out;
+}
+
+// Compile raw redirects into the pathname → entry table.
 // - The FastStore matcher only sees the pathname (getRedirect runs in getStaticProps, where no
 //   query string exists), so a `from` query is stripped and variants collapse onto the pathname.
 // - Sorted input means the bare `/x` sorts before `/x?…`, so the canonical (query-less)
@@ -93,8 +146,7 @@ async function buildRedirects(blocks: Record<string, unknown>): Promise<void> {
 	for (const value of Object.values(blocks)) redirects.push(...redirectsFromBlock(value));
 	const fromBlocks = redirects.length;
 	try {
-		const parsed = JSON.parse(await readFile(redirectsSource, 'utf8')) as { redirects?: RawRedirect[] };
-		if (Array.isArray(parsed.redirects)) redirects.push(...parsed.redirects);
+		redirects.push(...redirectsFromCsv(await readFile(redirectsSource, 'utf8')));
 	} catch {
 		console.warn(
 			`deco runtime: no ${path.relative(projectRoot, redirectsSource)} found; using block redirects only.`,
