@@ -29,10 +29,16 @@
       "renderModalBuy": true,
       "renderModalSimilars": true,
       "searchProps": {
-        "type": "cluster",
-        "clusterId": "5769",
+        "type": "advanced",
+        "term": "",
         "first": 36,
-        "sort": "release_desc"
+        "sort": "release_desc",
+        "selectedFacets": [
+          {
+            "key": "c",
+            "value": "4"
+          }
+        ]
       },
       "sectionProps": {
         "desktop": {
