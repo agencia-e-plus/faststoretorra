@@ -4,6 +4,9 @@ export interface LabelProps {
 	highlightType?: 'regular' | 'new' | 'outlet';
 }
 
+/**
+ * @title {{{label.text}}}
+ */
 export interface ItemProps {
 	label?: LabelProps;
 	children?: ItemProps[];
