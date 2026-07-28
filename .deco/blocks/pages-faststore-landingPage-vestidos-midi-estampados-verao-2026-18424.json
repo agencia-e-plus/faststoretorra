@@ -269,23 +269,5 @@
 		"slug": "/vestidos-midi-estampados-verao-2026",
 		"title": "Vestido Midi",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestidos-midi-estampados-verao-2026",
-			"title": "Vestido Midi",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "18424",
-		"id": "18424",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 118,
-		"routePrimary": true,
-		"originalSlug": "/vestidos-midi-estampados-verao-2026"
 	}
 }

@@ -269,23 +269,5 @@
 		"slug": "/camesa",
 		"title": "Camesa",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camesa",
-			"title": "Camesa",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "978135",
-		"id": "978135",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 23,
-		"routePrimary": true,
-		"originalSlug": "/camesa"
 	}
 }

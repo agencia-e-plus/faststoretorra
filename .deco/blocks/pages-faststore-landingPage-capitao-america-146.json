@@ -273,23 +273,5 @@
 		"slug": "/capitao-america",
 		"title": "Capitão América",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/capitao-america",
-			"title": "Capitão América",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "146",
-		"id": "146",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 146,
-		"routePrimary": true,
-		"originalSlug": "/capitao-america"
 	}
 }

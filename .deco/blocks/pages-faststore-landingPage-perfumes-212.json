@@ -175,23 +175,5 @@
 		"slug": "/perfumes",
 		"title": "Perfumaria",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/perfumes",
-			"title": "Perfumaria",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "212",
-		"id": "212",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 212,
-		"routePrimary": true,
-		"originalSlug": "/perfumes"
 	}
 }

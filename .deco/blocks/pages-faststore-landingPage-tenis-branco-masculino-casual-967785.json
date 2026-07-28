@@ -269,23 +269,5 @@
 		"slug": "/tenis-branco-masculino-casual",
 		"title": "Tênis Branco Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tenis-branco-masculino-casual",
-			"title": "Tênis Branco Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "967785",
-		"id": "967785",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 106,
-		"routePrimary": true,
-		"originalSlug": "/tenis-branco-masculino-casual"
 	}
 }

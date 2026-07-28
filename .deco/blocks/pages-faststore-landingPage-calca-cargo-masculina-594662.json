@@ -162,23 +162,5 @@
 		"slug": "/calca-cargo-masculina",
 		"title": "Calça Cargo Masculina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-cargo-masculina",
-			"title": "Calça Cargo Masculina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "594662",
-		"id": "594662",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 15,
-		"routePrimary": true,
-		"originalSlug": "/calca-cargo-masculina"
 	}
 }

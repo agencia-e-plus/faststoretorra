@@ -232,23 +232,5 @@
 		"slug": "/vestido-longo-plus-size",
 		"title": "Vestido Longo Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestido-longo-plus-size",
-			"title": "Vestido Longo Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "621373",
-		"id": "621373",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 116,
-		"routePrimary": true,
-		"originalSlug": "/vestido-longo-plus-size"
 	}
 }

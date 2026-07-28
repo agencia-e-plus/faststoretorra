@@ -269,23 +269,5 @@
 		"slug": "/vestido-midi-plus-size",
 		"title": "Vestidos Midi Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestido-midi-plus-size",
-			"title": "Vestidos Midi Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "289362",
-		"id": "289362",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 121,
-		"routePrimary": true,
-		"originalSlug": "/vestido-midi-plus-size"
 	}
 }

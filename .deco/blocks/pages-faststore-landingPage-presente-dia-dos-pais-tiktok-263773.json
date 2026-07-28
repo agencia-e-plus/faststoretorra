@@ -40,23 +40,5 @@
 		"slug": "/presente-dia-dos-pais-tiktok",
 		"title": "Dia dos Pais - Tiktok",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/presente-dia-dos-pais-tiktok",
-			"title": "Dia dos Pais - Tiktok",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "263773",
-		"id": "263773",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 37,
-		"routePrimary": true,
-		"originalSlug": "/presente-dia-dos-pais-tiktok"
 	}
 }

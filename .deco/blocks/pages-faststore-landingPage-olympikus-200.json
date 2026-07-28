@@ -269,23 +269,5 @@
 		"slug": "/olympikus",
 		"title": "Olympikus",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/olympikus",
-			"title": "Olympikus",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "200",
-		"id": "200",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 200,
-		"routePrimary": true,
-		"originalSlug": "/olympikus"
 	}
 }

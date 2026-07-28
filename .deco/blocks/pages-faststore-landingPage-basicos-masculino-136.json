@@ -227,23 +227,5 @@
 		"slug": "/basicos/masculino",
 		"title": "Básicos Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/masculino",
-			"title": "Básicos Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "136",
-		"id": "136",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 136,
-		"routePrimary": true,
-		"originalSlug": "/basicos/masculino"
 	}
 }

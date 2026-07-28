@@ -249,23 +249,5 @@
 		"slug": "/feminino/estilo-casual",
 		"title": "Feminino Casual",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/estilo-casual",
-			"title": "Feminino Casual",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "148",
-		"id": "148",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 148,
-		"routePrimary": true,
-		"originalSlug": "/feminino/estilo-casual"
 	}
 }

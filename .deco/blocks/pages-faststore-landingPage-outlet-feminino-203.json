@@ -190,23 +190,5 @@
 		"slug": "/outlet/feminino",
 		"title": "Outlet Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/feminino",
-			"title": "Outlet Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "203",
-		"id": "203",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 203,
-		"routePrimary": true,
-		"originalSlug": "/outlet/feminino"
 	}
 }

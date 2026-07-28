@@ -273,23 +273,5 @@
 		"slug": "/mash",
 		"title": "Mash",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/mash",
-			"title": "Mash",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "450143",
-		"id": "450143",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 67,
-		"routePrimary": true,
-		"originalSlug": "/mash"
 	}
 }

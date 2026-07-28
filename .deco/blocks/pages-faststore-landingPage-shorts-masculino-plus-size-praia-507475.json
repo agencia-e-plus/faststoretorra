@@ -149,23 +149,5 @@
 		"slug": "/shorts-masculino-plus-size-praia",
 		"title": " Shorts Plus Size Praia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/shorts-masculino-plus-size-praia",
-			"title": " Shorts Plus Size Praia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "507475",
-		"id": "507475",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 1,
-		"routePrimary": true,
-		"originalSlug": "/shorts-masculino-plus-size-praia"
 	}
 }

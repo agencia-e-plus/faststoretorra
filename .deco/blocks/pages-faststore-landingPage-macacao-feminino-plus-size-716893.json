@@ -269,23 +269,5 @@
 		"slug": "/macacao-feminino-plus-size",
 		"title": "Macacão Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/macacao-feminino-plus-size",
-			"title": "Macacão Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "716893",
-		"id": "716893",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 62,
-		"routePrimary": true,
-		"originalSlug": "/macacao-feminino-plus-size"
 	}
 }

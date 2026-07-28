@@ -153,23 +153,5 @@
 		"slug": "/moda-praia-feminino-plus-size",
 		"title": "Moda Praia Plus Size Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/moda-praia-feminino-plus-size",
-			"title": "Moda Praia Plus Size Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "257671",
-		"id": "257671",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 71,
-		"routePrimary": true,
-		"originalSlug": "/moda-praia-feminino-plus-size"
 	}
 }

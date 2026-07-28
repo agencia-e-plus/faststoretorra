@@ -149,23 +149,5 @@
 		"slug": "/top-cropped-feminino",
 		"title": "Top Cropped",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/top-cropped-feminino",
-			"title": "Top Cropped",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "224826",
-		"id": "224826",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 110,
-		"routePrimary": true,
-		"originalSlug": "/top-cropped-feminino"
 	}
 }

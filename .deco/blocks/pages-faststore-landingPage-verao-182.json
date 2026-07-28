@@ -155,23 +155,5 @@
 		"slug": "/verao",
 		"title": "Verão/Praia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/verao",
-			"title": "Verão/Praia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "182",
-		"id": "182",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 182,
-		"routePrimary": true,
-		"originalSlug": "/verao"
 	}
 }

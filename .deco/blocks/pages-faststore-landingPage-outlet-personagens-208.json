@@ -240,23 +240,5 @@
 		"slug": "/outlet/personagens",
 		"title": "Outlet Personagens",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/personagens",
-			"title": "Outlet Personagens",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "208",
-		"id": "208",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 208,
-		"routePrimary": true,
-		"originalSlug": "/outlet/personagens"
 	}
 }

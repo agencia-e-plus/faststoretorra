@@ -199,23 +199,5 @@
 		"slug": "/batman",
 		"title": "Batman",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/batman",
-			"title": "Batman",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "143",
-		"id": "143",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 143,
-		"routePrimary": true,
-		"originalSlug": "/batman"
 	}
 }

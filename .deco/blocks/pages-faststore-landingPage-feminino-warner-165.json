@@ -273,23 +273,5 @@
 		"slug": "/feminino/warner",
 		"title": "Feminino Warner",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/warner",
-			"title": "Feminino Warner",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "165",
-		"id": "165",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 165,
-		"routePrimary": true,
-		"originalSlug": "/feminino/warner"
 	}
 }

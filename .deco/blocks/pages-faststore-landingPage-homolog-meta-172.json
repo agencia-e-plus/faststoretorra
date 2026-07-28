@@ -40,23 +40,5 @@
 		"slug": "/homolog-meta",
 		"title": "homolog-meta",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/homolog-meta",
-			"title": "homolog-meta",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "172",
-		"id": "172",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 172,
-		"routePrimary": true,
-		"originalSlug": "/homolog-meta"
 	}
 }

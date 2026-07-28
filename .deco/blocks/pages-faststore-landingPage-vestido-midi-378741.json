@@ -87,23 +87,5 @@
 		"slug": "/vestido-midi",
 		"title": "Vestido Midi",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestido-midi",
-			"title": "Vestido Midi",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "378741",
-		"id": "378741",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 119,
-		"routePrimary": true,
-		"originalSlug": "/vestido-midi"
 	}
 }

@@ -264,23 +264,5 @@
 		"slug": "/outlet/masculino",
 		"title": "Outlet Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/masculino",
-			"title": "Outlet Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "205",
-		"id": "205",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 205,
-		"routePrimary": true,
-		"originalSlug": "/outlet/masculino"
 	}
 }

@@ -277,23 +277,5 @@
 		"slug": "/masculino/lupo",
 		"title": "Lupo Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/lupo",
-			"title": "Lupo Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "183",
-		"id": "183",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 183,
-		"routePrimary": true,
-		"originalSlug": "/masculino/lupo"
 	}
 }

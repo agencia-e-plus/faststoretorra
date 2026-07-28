@@ -157,23 +157,5 @@
 		"slug": "/bermuda-masculina-plus-size",
 		"title": " Bermuda Masculina Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/bermuda-masculina-plus-size",
-			"title": " Bermuda Masculina Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "452752",
-		"id": "452752",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 0,
-		"routePrimary": true,
-		"originalSlug": "/bermuda-masculina-plus-size"
 	}
 }

@@ -83,23 +83,5 @@
 		"slug": "/pijama-feminino-plus-size",
 		"title": "Pijama Feminino Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/pijama-feminino-plus-size",
-			"title": "Pijama Feminino Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "547407",
-		"id": "547407",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 82,
-		"routePrimary": true,
-		"originalSlug": "/pijama-feminino-plus-size"
 	}
 }

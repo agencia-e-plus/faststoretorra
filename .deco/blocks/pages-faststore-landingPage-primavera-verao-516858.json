@@ -197,23 +197,5 @@
 		"slug": "/primavera-verao",
 		"title": "Primavera Verão",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/primavera-verao",
-			"title": "Primavera Verão",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "516858",
-		"id": "516858",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 88,
-		"routePrimary": true,
-		"originalSlug": "/primavera-verao"
 	}
 }

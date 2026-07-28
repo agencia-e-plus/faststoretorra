@@ -273,23 +273,5 @@
 		"slug": "/roupa-plus-size-de-mulher",
 		"title": "Roupa Plus Size de Mulher",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupa-plus-size-de-mulher",
-			"title": "Roupa Plus Size de Mulher",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "237325",
-		"id": "237325",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 94,
-		"routePrimary": true,
-		"originalSlug": "/roupa-plus-size-de-mulher"
 	}
 }

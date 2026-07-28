@@ -264,23 +264,5 @@
 		"slug": "/outlet/moda-praia",
 		"title": "Outlet Moda Praia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/moda-praia",
-			"title": "Outlet Moda Praia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "207",
-		"id": "207",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 207,
-		"routePrimary": true,
-		"originalSlug": "/outlet/moda-praia"
 	}
 }

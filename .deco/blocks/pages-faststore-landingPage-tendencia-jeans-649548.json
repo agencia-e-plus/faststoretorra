@@ -197,23 +197,5 @@
 		"slug": "/tendencia-jeans",
 		"title": "Tendências Jeans",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tendencia-jeans",
-			"title": "Tendências Jeans",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "649548",
-		"id": "649548",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 108,
-		"routePrimary": true,
-		"originalSlug": "/tendencia-jeans"
 	}
 }

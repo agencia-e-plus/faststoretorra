@@ -277,23 +277,5 @@
 		"slug": "/vestido-plus-size",
 		"title": "Vestidos Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/vestido-plus-size",
-			"title": "Vestidos Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "751927",
-		"id": "751927",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 122,
-		"routePrimary": true,
-		"originalSlug": "/vestido-plus-size"
 	}
 }

@@ -199,23 +199,5 @@
 		"slug": "/marguerite",
 		"title": "Marguerite",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/marguerite",
-			"title": "Marguerite",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "98678",
-		"id": "98678",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 65,
-		"routePrimary": true,
-		"originalSlug": "/marguerite"
 	}
 }

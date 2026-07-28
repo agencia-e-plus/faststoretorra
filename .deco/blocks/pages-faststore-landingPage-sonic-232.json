@@ -273,23 +273,5 @@
 		"slug": "/sonic",
 		"title": "Sonic",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/sonic",
-			"title": "Sonic",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "232",
-		"id": "232",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 232,
-		"routePrimary": true,
-		"originalSlug": "/sonic"
 	}
 }

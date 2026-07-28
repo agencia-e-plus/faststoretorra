@@ -269,23 +269,5 @@
 		"slug": "/dohler",
 		"title": "Dohler",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/dohler",
-			"title": "Dohler",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "370189",
-		"id": "370189",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 38,
-		"routePrimary": true,
-		"originalSlug": "/dohler"
 	}
 }

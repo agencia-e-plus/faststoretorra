@@ -273,23 +273,5 @@
 		"slug": "/minnie",
 		"title": "Minnie",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/minnie",
-			"title": "Minnie",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "191",
-		"id": "191",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 191,
-		"routePrimary": true,
-		"originalSlug": "/minnie"
 	}
 }

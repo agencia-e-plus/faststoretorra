@@ -273,23 +273,5 @@
 		"slug": "/mickey",
 		"title": "Mickey",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/mickey",
-			"title": "Mickey",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "190",
-		"id": "190",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 190,
-		"routePrimary": true,
-		"originalSlug": "/mickey"
 	}
 }

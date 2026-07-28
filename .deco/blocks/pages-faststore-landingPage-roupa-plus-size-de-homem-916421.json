@@ -273,23 +273,5 @@
 		"slug": "/roupa-plus-size-de-homem",
 		"title": "Roupa Plus Size de Homem",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupa-plus-size-de-homem",
-			"title": "Roupa Plus Size de Homem",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "916421",
-		"id": "916421",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 93,
-		"routePrimary": true,
-		"originalSlug": "/roupa-plus-size-de-homem"
 	}
 }

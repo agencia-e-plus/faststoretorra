@@ -199,23 +199,5 @@
 		"slug": "/rick-e-morty",
 		"title": "Rick e Morty",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/rick-e-morty",
-			"title": "Rick e Morty",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "228",
-		"id": "228",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 228,
-		"routePrimary": true,
-		"originalSlug": "/rick-e-morty"
 	}
 }

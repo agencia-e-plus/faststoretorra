@@ -227,23 +227,5 @@
 		"slug": "/basicos/plus-size",
 		"title": "Básico Plus SIze",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/plus-size",
-			"title": "Básico Plus SIze",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "127",
-		"id": "127",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 127,
-		"routePrimary": true,
-		"originalSlug": "/basicos/plus-size"
 	}
 }

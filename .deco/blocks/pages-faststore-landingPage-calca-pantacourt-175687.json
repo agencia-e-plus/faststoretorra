@@ -149,23 +149,5 @@
 		"slug": "/calca-pantacourt",
 		"title": "Calça Pantacourt",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-pantacourt",
-			"title": "Calça Pantacourt",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "175687",
-		"id": "175687",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 19,
-		"routePrimary": true,
-		"originalSlug": "/calca-pantacourt"
 	}
 }

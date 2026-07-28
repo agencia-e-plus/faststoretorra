@@ -249,23 +249,5 @@
 		"slug": "/feminino/estilo-urbano",
 		"title": "Feminino Urbano",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/estilo-urbano",
-			"title": "Feminino Urbano",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "235",
-		"id": "235",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 235,
-		"routePrimary": true,
-		"originalSlug": "/feminino/estilo-urbano"
 	}
 }

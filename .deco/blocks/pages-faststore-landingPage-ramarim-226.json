@@ -269,23 +269,5 @@
 		"slug": "/ramarim",
 		"title": "Ramarim",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/ramarim",
-			"title": "Ramarim",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "226",
-		"id": "226",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 226,
-		"routePrimary": true,
-		"originalSlug": "/ramarim"
 	}
 }

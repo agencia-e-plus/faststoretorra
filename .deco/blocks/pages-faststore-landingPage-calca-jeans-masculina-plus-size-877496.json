@@ -157,23 +157,5 @@
 		"slug": "/calca-jeans-masculina-plus-size",
 		"title": "Calças Jeans Masculina Plus",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-jeans-masculina-plus-size",
-			"title": "Calças Jeans Masculina Plus",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "877496",
-		"id": "877496",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 21,
-		"routePrimary": true,
-		"originalSlug": "/calca-jeans-masculina-plus-size"
 	}
 }

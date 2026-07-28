@@ -168,23 +168,5 @@
 		"slug": "/basicos/feminino",
 		"title": "Básicos Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/feminino",
-			"title": "Básicos Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "129",
-		"id": "129",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 129,
-		"routePrimary": true,
-		"originalSlug": "/basicos/feminino"
 	}
 }

@@ -199,23 +199,5 @@
 		"slug": "/rei-leao",
 		"title": "Rei Leão",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/rei-leao",
-			"title": "Rei Leão",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "227",
-		"id": "227",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 227,
-		"routePrimary": true,
-		"originalSlug": "/rei-leao"
 	}
 }

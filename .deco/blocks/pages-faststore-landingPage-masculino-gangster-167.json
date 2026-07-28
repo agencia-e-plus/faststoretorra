@@ -284,23 +284,5 @@
 		"slug": "/masculino/gangster",
 		"title": "Gangster",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/gangster",
-			"title": "Gangster",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "167",
-		"id": "167",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 167,
-		"routePrimary": true,
-		"originalSlug": "/masculino/gangster"
 	}
 }

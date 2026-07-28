@@ -129,23 +129,5 @@
 		"slug": "/presentes-de-natal",
 		"title": "Presentes de Natal",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/presentes-de-natal",
-			"title": "Presentes de Natal",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "346162",
-		"id": "346162",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 86,
-		"routePrimary": true,
-		"originalSlug": "/presentes-de-natal"
 	}
 }

@@ -175,23 +175,5 @@
 		"slug": "/moda-intima/moda-intima-masculino-plus-size",
 		"title": "Moda Íntima Plus Masculino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/moda-intima/moda-intima-masculino-plus-size",
-			"title": "Moda Íntima Plus Masculino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "192",
-		"id": "192",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 192,
-		"routePrimary": true,
-		"originalSlug": "/moda-intima/moda-intima-masculino-plus-size"
 	}
 }

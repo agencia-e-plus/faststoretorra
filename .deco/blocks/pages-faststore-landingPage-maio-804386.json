@@ -264,23 +264,5 @@
 		"slug": "/maio",
 		"title": "Maiô",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/maio",
-			"title": "Maiô",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "804386",
-		"id": "804386",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 64,
-		"routePrimary": true,
-		"originalSlug": "/maio"
 	}
 }

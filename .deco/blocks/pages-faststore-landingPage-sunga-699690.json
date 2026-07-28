@@ -264,23 +264,5 @@
 		"slug": "/sunga",
 		"title": "Sunga",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/sunga",
-			"title": "Sunga",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "699690",
-		"id": "699690",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 105,
-		"routePrimary": true,
-		"originalSlug": "/sunga"
 	}
 }

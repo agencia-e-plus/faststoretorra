@@ -149,23 +149,5 @@
 		"slug": "/basicos",
 		"title": "Básicos",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos",
-			"title": "Básicos",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "128",
-		"id": "128",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 128,
-		"routePrimary": true,
-		"originalSlug": "/basicos"
 	}
 }

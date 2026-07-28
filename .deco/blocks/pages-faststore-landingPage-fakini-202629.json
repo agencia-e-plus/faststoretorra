@@ -199,23 +199,5 @@
 		"slug": "/fakini",
 		"title": "Fakini",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/fakini",
-			"title": "Fakini",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "202629",
-		"id": "202629",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 46,
-		"routePrimary": true,
-		"originalSlug": "/fakini"
 	}
 }

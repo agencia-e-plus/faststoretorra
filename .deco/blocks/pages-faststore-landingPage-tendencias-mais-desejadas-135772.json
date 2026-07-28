@@ -197,23 +197,5 @@
 		"slug": "/tendencias-mais-desejadas",
 		"title": "It Girl",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tendencias-mais-desejadas",
-			"title": "It Girl",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "135772",
-		"id": "135772",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 52,
-		"routePrimary": true,
-		"originalSlug": "/tendencias-mais-desejadas"
 	}
 }

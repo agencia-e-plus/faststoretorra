@@ -273,23 +273,5 @@
 		"slug": "/feminino/sawary",
 		"title": "Feminino Sawary",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/feminino/sawary",
-			"title": "Feminino Sawary",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "163",
-		"id": "163",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 163,
-		"routePrimary": true,
-		"originalSlug": "/feminino/sawary"
 	}
 }

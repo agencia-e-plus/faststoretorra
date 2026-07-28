@@ -264,23 +264,5 @@
 		"slug": "/bandas-musicais",
 		"title": "Bandas Musicais",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/bandas-musicais",
-			"title": "Bandas Musicais",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "141",
-		"id": "141",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 141,
-		"routePrimary": true,
-		"originalSlug": "/bandas-musicais"
 	}
 }

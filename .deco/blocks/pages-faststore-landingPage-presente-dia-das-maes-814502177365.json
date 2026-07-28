@@ -228,23 +228,5 @@
 		"slug": "/presente-dia-das-maes",
 		"title": "Dias das Mães",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/presente-dia-das-maes",
-			"title": "Dias das Mães",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "814502177365",
-		"id": "814502177365",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 184,
-		"routePrimary": true,
-		"originalSlug": "/presente-dia-das-maes"
 	}
 }

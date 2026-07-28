@@ -158,23 +158,5 @@
 		"slug": "/calca-jeans",
 		"title": "Calça Jeans",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/calca-jeans",
-			"title": "Calça Jeans",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "779683",
-		"id": "779683",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 17,
-		"routePrimary": true,
-		"originalSlug": "/calca-jeans"
 	}
 }

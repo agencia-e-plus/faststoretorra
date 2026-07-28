@@ -160,23 +160,5 @@
 		"slug": "/jeans",
 		"title": "Jeans",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/jeans",
-			"title": "Jeans",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "175",
-		"id": "175",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 175,
-		"routePrimary": true,
-		"originalSlug": "/jeans"
 	}
 }

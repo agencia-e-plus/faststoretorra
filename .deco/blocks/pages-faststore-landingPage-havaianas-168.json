@@ -280,23 +280,5 @@
 		"slug": "/havaianas",
 		"title": "Havaianas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/havaianas",
-			"title": "Havaianas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "168",
-		"id": "168",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 168,
-		"routePrimary": true,
-		"originalSlug": "/havaianas"
 	}
 }

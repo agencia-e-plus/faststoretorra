@@ -264,23 +264,5 @@
 		"slug": "/outlet/moda-intima",
 		"title": "Outlet Moda Íntima",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/moda-intima",
-			"title": "Outlet Moda Íntima",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "206",
-		"id": "206",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 206,
-		"routePrimary": true,
-		"originalSlug": "/outlet/moda-intima"
 	}
 }

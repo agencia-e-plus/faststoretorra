@@ -264,23 +264,5 @@
 		"slug": "/biquini",
 		"title": "Biquini",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/biquini",
-			"title": "Biquini",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "915092",
-		"id": "915092",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 11,
-		"routePrimary": true,
-		"originalSlug": "/biquini"
 	}
 }

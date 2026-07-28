@@ -269,23 +269,5 @@
 		"slug": "/analogy",
 		"title": "Analogy",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/analogy",
-			"title": "Analogy",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "676527",
-		"id": "676527",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 5,
-		"routePrimary": true,
-		"originalSlug": "/analogy"
 	}
 }

@@ -197,23 +197,5 @@
 		"slug": "/azul",
 		"title": "Azul",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/azul",
-			"title": "Azul",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "861515",
-		"id": "861515",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 8,
-		"routePrimary": true,
-		"originalSlug": "/azul"
 	}
 }

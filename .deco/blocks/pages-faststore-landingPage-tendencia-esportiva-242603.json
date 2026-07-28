@@ -197,23 +197,5 @@
 		"slug": "/tendencia-esportiva",
 		"title": "Esporte Casual",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tendencia-esportiva",
-			"title": "Esporte Casual",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "242603",
-		"id": "242603",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 42,
-		"routePrimary": true,
-		"originalSlug": "/tendencia-esportiva"
 	}
 }

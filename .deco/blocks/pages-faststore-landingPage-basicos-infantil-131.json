@@ -227,23 +227,5 @@
 		"slug": "/basicos/infantil",
 		"title": "Básicos Infantil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/infantil",
-			"title": "Básicos Infantil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "131",
-		"id": "131",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 131,
-		"routePrimary": true,
-		"originalSlug": "/basicos/infantil"
 	}
 }

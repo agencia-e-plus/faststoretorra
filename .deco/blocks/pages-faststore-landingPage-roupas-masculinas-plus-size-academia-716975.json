@@ -153,23 +153,5 @@
 		"slug": "/roupas-masculinas-plus-size-academia",
 		"title": "Masculino Plus Size Academia",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupas-masculinas-plus-size-academia",
-			"title": "Masculino Plus Size Academia",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "716975",
-		"id": "716975",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 66,
-		"routePrimary": true,
-		"originalSlug": "/roupas-masculinas-plus-size-academia"
 	}
 }

@@ -232,23 +232,5 @@
 		"slug": "/roupa-de-homem",
 		"title": "Roupa de Homem",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupa-de-homem",
-			"title": "Roupa de Homem",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "83948",
-		"id": "83948",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 95,
-		"routePrimary": true,
-		"originalSlug": "/roupa-de-homem"
 	}
 }

@@ -273,23 +273,5 @@
 		"slug": "/one-piece",
 		"title": "One Piece",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/one-piece",
-			"title": "One Piece",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "778198",
-		"id": "778198",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 77,
-		"routePrimary": true,
-		"originalSlug": "/one-piece"
 	}
 }

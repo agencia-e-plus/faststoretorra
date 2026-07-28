@@ -273,23 +273,5 @@
 		"slug": "/looney-tunes",
 		"title": "Looney Tunes",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/looney-tunes",
-			"title": "Looney Tunes",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "181",
-		"id": "181",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 181,
-		"routePrimary": true,
-		"originalSlug": "/looney-tunes"
 	}
 }

@@ -162,23 +162,5 @@
 		"slug": "/roupas-infantis-masculina",
 		"title": "Roupas Infantil Menino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/roupas-infantis-masculina",
-			"title": "Roupas Infantil Menino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "19096",
-		"id": "19096",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 98,
-		"routePrimary": true,
-		"originalSlug": "/roupas-infantis-masculina"
 	}
 }

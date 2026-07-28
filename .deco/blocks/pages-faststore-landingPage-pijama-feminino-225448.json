@@ -149,23 +149,5 @@
 		"slug": "/pijama-feminino",
 		"title": "Pijama Feminino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/pijama-feminino",
-			"title": "Pijama Feminino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "225448",
-		"id": "225448",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 83,
-		"routePrimary": true,
-		"originalSlug": "/pijama-feminino"
 	}
 }

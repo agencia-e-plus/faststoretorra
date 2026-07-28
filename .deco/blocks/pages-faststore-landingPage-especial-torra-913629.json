@@ -164,23 +164,5 @@
 		"slug": "/especial-torra",
 		"title": "Especial Torra ",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/especial-torra",
-			"title": "Especial Torra ",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "913629",
-		"id": "913629",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 41,
-		"routePrimary": true,
-		"originalSlug": "/especial-torra"
 	}
 }

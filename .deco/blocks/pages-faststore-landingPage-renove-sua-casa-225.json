@@ -66,23 +66,5 @@
 		"slug": "/renove-sua-casa",
 		"title": "Renove Sua Casa",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/renove-sua-casa",
-			"title": "Renove Sua Casa",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "225",
-		"id": "225",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 225,
-		"routePrimary": true,
-		"originalSlug": "/renove-sua-casa"
 	}
 }

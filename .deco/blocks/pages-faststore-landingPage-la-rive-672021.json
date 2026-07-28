@@ -195,23 +195,5 @@
 		"slug": "/la-rive",
 		"title": "La Rive",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/la-rive",
-			"title": "La Rive",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "672021",
-		"id": "672021",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 58,
-		"routePrimary": true,
-		"originalSlug": "/la-rive"
 	}
 }

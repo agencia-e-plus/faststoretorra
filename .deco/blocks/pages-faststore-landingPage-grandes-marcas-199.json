@@ -166,23 +166,5 @@
 		"slug": "/grandes-marcas",
 		"title": "Grandes Marcas",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/grandes-marcas",
-			"title": "Grandes Marcas",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "199",
-		"id": "199",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 199,
-		"routePrimary": true,
-		"originalSlug": "/grandes-marcas"
 	}
 }

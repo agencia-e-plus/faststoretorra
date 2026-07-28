@@ -231,23 +231,5 @@
 		"slug": "/basicos/masculino/tricos",
 		"title": "Básicos Masculino Tricôs",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/basicos/masculino/tricos",
-			"title": "Básicos Masculino Tricôs",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "140",
-		"id": "140",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 140,
-		"routePrimary": true,
-		"originalSlug": "/basicos/masculino/tricos"
 	}
 }

@@ -206,23 +206,5 @@
 		"slug": "/esporte-e-fitness",
 		"title": "Esporte e Fitness",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/esporte-e-fitness",
-			"title": "Esporte e Fitness",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "158",
-		"id": "158",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 158,
-		"routePrimary": true,
-		"originalSlug": "/esporte-e-fitness"
 	}
 }

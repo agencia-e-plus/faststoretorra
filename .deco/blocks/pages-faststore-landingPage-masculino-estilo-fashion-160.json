@@ -249,23 +249,5 @@
 		"slug": "/masculino/estilo-fashion",
 		"title": "Masculino Fashion",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/estilo-fashion",
-			"title": "Masculino Fashion",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "160",
-		"id": "160",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 160,
-		"routePrimary": true,
-		"originalSlug": "/masculino/estilo-fashion"
 	}
 }

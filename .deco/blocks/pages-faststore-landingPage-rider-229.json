@@ -269,23 +269,5 @@
 		"slug": "/rider",
 		"title": "Rider",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/rider",
-			"title": "Rider",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "229",
-		"id": "229",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 229,
-		"routePrimary": true,
-		"originalSlug": "/rider"
 	}
 }

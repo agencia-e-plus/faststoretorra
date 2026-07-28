@@ -269,23 +269,5 @@
 		"slug": "/topper",
 		"title": "Topper",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/topper",
-			"title": "Topper",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "495367",
-		"id": "495367",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 111,
-		"routePrimary": true,
-		"originalSlug": "/topper"
 	}
 }

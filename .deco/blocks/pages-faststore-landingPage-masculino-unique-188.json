@@ -273,23 +273,5 @@
 		"slug": "/masculino/unique",
 		"title": "Masculino Unique",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/unique",
-			"title": "Masculino Unique",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "188",
-		"id": "188",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 188,
-		"routePrimary": true,
-		"originalSlug": "/masculino/unique"
 	}
 }

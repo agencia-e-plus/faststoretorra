@@ -249,23 +249,5 @@
 		"slug": "/masculino/estilo-casual",
 		"title": "Masculino Casual",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/masculino/estilo-casual",
-			"title": "Masculino Casual",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "149",
-		"id": "149",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 149,
-		"routePrimary": true,
-		"originalSlug": "/masculino/estilo-casual"
 	}
 }

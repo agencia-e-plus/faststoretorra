@@ -269,23 +269,5 @@
 		"slug": "/lol-surprise",
 		"title": "LOL Surprise",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/lol-surprise",
-			"title": "LOL Surprise",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "180",
-		"id": "180",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 180,
-		"routePrimary": true,
-		"originalSlug": "/lol-surprise"
 	}
 }

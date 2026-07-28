@@ -195,23 +195,5 @@
 		"slug": "/playstation",
 		"title": "Playstation",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/playstation",
-			"title": "Playstation",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "224",
-		"id": "224",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 224,
-		"routePrimary": true,
-		"originalSlug": "/playstation"
 	}
 }

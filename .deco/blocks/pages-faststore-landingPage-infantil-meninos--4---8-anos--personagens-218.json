@@ -240,23 +240,5 @@
 		"slug": "/infantil/meninos--4---8-anos-/personagens",
 		"title": "Personagens - Infantil Menino",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/infantil/meninos--4---8-anos-/personagens",
-			"title": "Personagens - Infantil Menino",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "218",
-		"id": "218",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 218,
-		"routePrimary": true,
-		"originalSlug": "/infantil/meninos--4---8-anos-/personagens"
 	}
 }

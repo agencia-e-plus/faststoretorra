@@ -269,23 +269,5 @@
 		"slug": "/disney",
 		"title": "Disney",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/disney",
-			"title": "Disney",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "155",
-		"id": "155",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 155,
-		"routePrimary": true,
-		"originalSlug": "/disney"
 	}
 }

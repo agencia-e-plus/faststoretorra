@@ -197,23 +197,5 @@
 		"slug": "/tendencia-acessorios",
 		"title": "Tendência Acessórios",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/tendencia-acessorios",
-			"title": "Tendência Acessórios",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "642789",
-		"id": "642789",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 107,
-		"routePrimary": true,
-		"originalSlug": "/tendencia-acessorios"
 	}
 }

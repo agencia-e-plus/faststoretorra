@@ -269,23 +269,5 @@
 		"slug": "/luv",
 		"title": "Luv",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/luv",
-			"title": "Luv",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "233212",
-		"id": "233212",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 61,
-		"routePrimary": true,
-		"originalSlug": "/luv"
 	}
 }

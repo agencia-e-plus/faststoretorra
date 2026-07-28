@@ -273,23 +273,5 @@
 		"slug": "/lilo-stitch",
 		"title": "Lilo Stich",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/lilo-stitch",
-			"title": "Lilo Stich",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "179",
-		"id": "179",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 179,
-		"routePrimary": true,
-		"originalSlug": "/lilo-stitch"
 	}
 }

@@ -157,23 +157,5 @@
 		"slug": "/camiseta-masculina-plus-size",
 		"title": "Camiseta Masculina Plus Size",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camiseta-masculina-plus-size",
-			"title": "Camiseta Masculina Plus Size",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "875654",
-		"id": "875654",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 32,
-		"routePrimary": true,
-		"originalSlug": "/camiseta-masculina-plus-size"
 	}
 }

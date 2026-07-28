@@ -264,23 +264,5 @@
 		"slug": "/outlet/infantil",
 		"title": "Outlet Infantil",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet/infantil",
-			"title": "Outlet Infantil",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "204",
-		"id": "204",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 204,
-		"routePrimary": true,
-		"originalSlug": "/outlet/infantil"
 	}
 }

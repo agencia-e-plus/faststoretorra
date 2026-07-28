@@ -273,23 +273,5 @@
 		"slug": "/dilady",
 		"title": "DiLady",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/dilady",
-			"title": "DiLady",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "154",
-		"id": "154",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 154,
-		"routePrimary": true,
-		"originalSlug": "/dilady"
 	}
 }

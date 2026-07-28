@@ -269,23 +269,5 @@
 		"slug": "/zaxy",
 		"title": "Zaxy",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/zaxy",
-			"title": "Zaxy",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "239",
-		"id": "239",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 239,
-		"routePrimary": true,
-		"originalSlug": "/zaxy"
 	}
 }

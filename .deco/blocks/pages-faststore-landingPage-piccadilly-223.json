@@ -269,23 +269,5 @@
 		"slug": "/piccadilly",
 		"title": "Piccadilly",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/piccadilly",
-			"title": "Piccadilly",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "223",
-		"id": "223",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 223,
-		"routePrimary": true,
-		"originalSlug": "/piccadilly"
 	}
 }

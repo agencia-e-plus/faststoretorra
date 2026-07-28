@@ -70,23 +70,5 @@
     "slug": "/dia-dos-namorados",
     "title": "Dia dos Namorados",
     "description": ""
-  },
-  "__settings": {
-    "seo": {
-      "slug": "/dia-dos-namorados",
-      "title": "Dia dos Namorados",
-      "description": ""
-    }
-  },
-  "__cms": {
-    "source": "lojastorra-2",
-    "contentType": "landingPage",
-    "documentId": "197",
-    "id": "197",
-    "status": "published",
-    "versionStatus": "published",
-    "sourceOrder": 197,
-    "routePrimary": true,
-    "originalSlug": "/dia-dos-namorados"
   }
 }

@@ -269,23 +269,5 @@
 		"slug": "/camiseta-oversized-basica-masculina-verao",
 		"title": "Camiseta Oversized Masculina",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/camiseta-oversized-basica-masculina-verao",
-			"title": "Camiseta Oversized Masculina",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "509294",
-		"id": "509294",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 33,
-		"routePrimary": true,
-		"originalSlug": "/camiseta-oversized-basica-masculina-verao"
 	}
 }

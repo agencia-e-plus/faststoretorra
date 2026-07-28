@@ -197,23 +197,5 @@
 		"slug": "/look-preto-e-branco",
 		"title": "Minimalismo Chique",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/look-preto-e-branco",
-			"title": "Minimalismo Chique",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "625810",
-		"id": "625810",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 69,
-		"routePrimary": true,
-		"originalSlug": "/look-preto-e-branco"
 	}
 }

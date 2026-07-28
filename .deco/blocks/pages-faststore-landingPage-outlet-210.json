@@ -149,23 +149,5 @@
 		"slug": "/outlet",
 		"title": "Outlet",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/outlet",
-			"title": "Outlet",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "210",
-		"id": "210",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 210,
-		"routePrimary": true,
-		"originalSlug": "/outlet"
 	}
 }

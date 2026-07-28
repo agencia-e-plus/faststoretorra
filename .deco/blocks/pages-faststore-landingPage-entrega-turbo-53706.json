@@ -249,23 +249,5 @@
 		"slug": "/entrega-turbo",
 		"title": "Entrega Turbo",
 		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/entrega-turbo",
-			"title": "Entrega Turbo",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "53706",
-		"id": "53706",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 40,
-		"routePrimary": true,
-		"originalSlug": "/entrega-turbo"
 	}
 }
