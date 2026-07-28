@@ -167,7 +167,16 @@ function contentTypeFor(page: PageBlock): string | null {
 }
 
 function settingsFor(block: PageBlock): Record<string, unknown> {
-	return block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	const settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	// `path` is the source of truth for the route, so the SEO slug handed to
+	// FastStore (canonical, og:url, ...) must mirror it — never a `seo.slug`
+	// that drifted from the real route (e.g. a page duplicated in the CMS).
+	// Synthetic system pages (pdp/plp/search templates, ...) are skipped: their
+	// path is an internal placeholder, not a canonical URL.
+	if (isRecord(settings.seo) && typeof block.path === 'string' && !block.path.startsWith(SYNTHETIC_PATH_PREFIX)) {
+		return { ...settings, seo: { ...settings.seo, slug: block.path } };
+	}
+	return settings;
 }
 
 function docIdFor(key: string, block: PageBlock): string {
