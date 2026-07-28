@@ -42,7 +42,16 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "productClusterNames",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
