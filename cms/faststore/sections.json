@@ -842,7 +842,7 @@
 							"type": "array",
 							"items": {
 								"type": "object",
-								"title": "Nível 0 / Item",
+								"title": "{{{label.text}}}",
 								"properties": {
 									"label": {
 										"type": "object",
@@ -869,7 +869,7 @@
 										"type": "array",
 										"items": {
 											"type": "object",
-											"title": "Nível 1 / Item",
+											"title": "{{{label.text}}}",
 											"properties": {
 												"label": {
 													"type": "object",
@@ -896,7 +896,7 @@
 													"type": "array",
 													"items": {
 														"type": "object",
-														"title": "Nível 2 / Item",
+														"title": "{{{label.text}}}",
 														"properties": {
 															"label": {
 																"type": "object",
