@@ -1,0 +1,7 @@
+{
+  "commerce": {
+    "platform": "vtex"
+  },
+  "platform": "vtex",
+  "__resolveType": "site/apps/site.ts"
+}
