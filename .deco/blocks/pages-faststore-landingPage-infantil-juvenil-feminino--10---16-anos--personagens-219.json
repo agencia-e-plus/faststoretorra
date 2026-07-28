@@ -1,0 +1,262 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Personagens - Juvenil Feminino",
+	"path": "/infantil/juvenil-feminino--10---16-anos-/personagens",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [
+				{
+					"images": [
+						{
+							"alt": "liquidação",
+							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+							"gaEvent": {
+								"eventType": "both"
+							}
+						},
+						{
+							"alt": "liquidação",
+							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+							"gaEvent": {
+								"eventType": "both"
+							}
+						}
+					],
+					"label": "/feminino/*",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					}
+				},
+				{
+					"images": [
+						{
+							"alt": "liquidação",
+							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+							"gaEvent": {
+								"eventType": "both"
+							}
+						},
+						{
+							"alt": "liquidação",
+							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+							"gaEvent": {
+								"eventType": "both"
+							}
+						}
+					],
+					"label": "/masculino/*",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					}
+				}
+			],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "2890",
+				"first": 40,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "COLEÇÃO PERSONAGENS JUVENIL FEMININO",
+					"description": "<p><br data-mce-bogus=\"1\"></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<h2>Roupas femininas: blusas, moletons, calças e mais!</h2><p>As roupas femininas disponíveis em nossa página acompanham as principais tendências do momento. Por aqui, você encontra calças, blusas, casacos, shorts e vestidos que estão sempre em alta, seja <strong>durante o verão ou o inverno</strong>.</p><p>A nossa principal missão é fazer você se sentir bem com o seu próprio estilo e personalidade. Para que isso seja possível, selecionamos peças com modelagens que se ajustam ao corpo e não marcam a silhueta.</p><p>Gostou da ideia? Então, continue rolando esta página e conheça a nossa seleção de moda feminina!</p><h3>Blusas femininas de manga longa, regata e mais</h3><p>É fato: toda mulher precisa de uma<a href=\"https://www.lojastorra.com.br/feminino/blusas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/blusas\"> blusinha feminina</a> para montar os seus looks. Não importa se a peça tenha um estilo básico, minimalista, sofisticado ou qualquer outro — ela é indispensável no seu dia a dia!</p><p><strong>Camisetas, cropped tops, blusas de alcinha, ciganinhas, batas</strong>… Enfim, qualquer um desses modelos são muito bem-vindos em seu guarda-roupa e com certeza dão um charme a mais para ele.</p><h3>Calças femininas: pantalona, wide leg e outras</h3><p>Nada melhor do que<a href=\"https://www.lojastorra.com.br/feminino/calcas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/calcas\"> comprar uma boa calça feminina</a>, concorda? Confortável, versátil e atemporal, a peça é encontrada em diferentes modelos: wide leg, skinny, flare, cargo e assim segue.</p><p>Mas não para por aí, viu? Nesta página, você escolhe entre opções fabricadas em algodão, jeans, malha ou moletom, que se adaptam em qualquer corpo e vestem <strong>do 36 ao 54 e do P ao G3</strong> —perfeito! 😍</p><h3>Moletom liso, estampado e de personagem</h3><p>O moletom é uma roupa-chave na seção de moda feminina. E a gente sabe muito bem o motivo, não é? Quentinho, cheio de estilo e personalidade, ele é perfeito para usar durante o inverno e em dias com a temperatura amena.</p><p>Para se enquadrar em seus looks, as nossas alternativas contam com<strong> cores, estampas e desenhos de personagens super estilosos</strong>. Sem dúvidas, o<a href=\"https://www.lojastorra.com.br/feminino/moletons\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/moletons\"> moletom perfeito para você investir</a> está aqui!</p><h3>Saias curtas, midis e longas</h3><p>Super fresquinhas e confortáveis, as<a href=\"https://www.lojastorra.com.br/feminino/saias\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/saias\"> saias</a> são companheiras fiéis para todas as ocasiões, desde eventos sociais até os momentos casuais com a família. Em outras palavras: o seu guarda-roupa precisa de, ao menos, uma peça com essa modelagem para ficar completo.</p><p>Não vai deixar de agarrar essa oportunidade, né? Aproveite que está em nossa página e escolha a sua saia — tem versões com <strong>comprimento longo, midi ou curto</strong>.</p><h3>Vestidos e macacões femininos</h3><p>Uma só peça e o visual está pronto: os<a href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\"> vestidos</a> e macaquinhos são as roupas favoritas de mulheres que gostam de praticidade na hora de montar os looks. Esse é o seu caso? Então, escolha entre as nossas opções com cores atemporais e estampas clássicas, como as de xadrez e florais.</p><h3>Shorts feminino: jeans, moletinho, poliéster</h3><p>Em nossa seleção de roupas femininas, você encontra um <a href=\"https://www.lojastorra.com.br/feminino/shorts-e-bermudas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/shorts-e-bermudas\">setor repleto de shorts </a>para aproveitar o seu verão. Tem modelos justos, soltinhos, com bolsos, desfiados e muito mais. Todos eles <strong>fabricados em tecidos respiráveis</strong> e que não incomodam o corpo, como o moletinho, o jeans, o algodão e o poliéster.</p><h2>Roupas da moda fitness e moda praia feminina</h2><p>Além de todas as nossas roupas básicas para o dia a dia, a nossa seleção oferece peças para os seus momentos de atividade física e lazer. Os nossos tecidos tecnológicos e modelagens inovadoras oferecem o conforto que você precisa para mexer o corpo e<strong> curtir a praia </strong>despreocupada.</p><p>E ainda não acabou: temos diversas outras categorias repletas de peças lindas esperando por você. Encha o carrinho e viva todas essas possibilidades!</p><p>Boas compras! 😉</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					}
+				},
+				{
+					"description": "<h2>Camisetas, camisas e polos masculinas: escolha peças do seu estilo</h2><p>A nossa linha de camisetas, camisas e&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/polos\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/polos\">polos</a>&nbsp;é incrível. Temos peças para quem tem um estilo mais casual, sério e social e também para quem é mais despojado, extrovertido e informal. Para facilitar a sua escolha, acompanhe abaixo detalhes sobre os principais destaques da categoria e escolha conforme o seu estilo.</p><p>Com o preço e a qualidade dos produtos da Lojas Torra, você vai encher o carrinho e gastar muito pouco. Na seção de camisetas, temos lindos modelos de manga curta, básicas e estampadas, nas mais diversas cores e temas.</p><p>Desde os estilos mais básicos que preferem peças na cor cinza, preta e tons claros até as cores vivas com estampas de séries, marcas e&nbsp;<a href=\"https://www.lojastorra.com.br/personagens/masculino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/personagens/masculino\">personagens</a>&nbsp;da Marvel, Os Simpsons, DC Comics, Warner e outros. Você também encontra modelos de times de futebol, e basquete e marcas de qualidade como Ecko Unlimited e Gangster. E como não poderia deixar de ser, as peças originais da Lojas Torra, é claro.</p><p>Além das camisetas, confira também as camisas sociais e polos para ocasiões mais formais e um estilo mais casual. Modelos básicos em&nbsp;<strong>diversas cores nos tamanhos P ao XGG.</strong></p><h2>Calças, shorts e bermudas masculinas: diversos estilos e modelagens</h2><p>Não importa o seu estilo, modelagem preferida ou tamanho de&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/calcas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/calcas\">calça</a>. Aqui na Lojas Torra você vai encontrar a peça perfeita. Você pode escolher entre&nbsp;<strong>calças tradicionais, skinny, slim, retas, joggers, croppeds, cargo, parachutes e outros tipos de modelagem.</strong>&nbsp;São diversos tipos de tecido e estilos que vão do fashion ao social e office.</p><p>Também é possível optar entre modelos de cintura média ou cintura baixa, conforme você se sentir mais confortável. Modelos básicos e discretos ou texturizados e rasgados para impactar com estilo.</p><p>Para épocas mais frias, combine as calças com os blusões de moletom e monte conjuntos perfeitos para a prática de esportes e passeios de final de semana.</p><p>Para os dias mais quentes, nossa categoria de&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas\">shorts e bermudas</a>&nbsp;também é muito diversificada. Modelos fitness para usar na academia, jeans com texturas para ocasiões casuais e vários modelos básicos para usar em casa e no dia a dia.</p><h2>Roupas masculinas adulto: linha completa na Lojas Torra</h2><p>Além dos destaques que citamos aqui — só para você ter o gostinho do que pode encontrar, filtre por&nbsp;<strong>estilos, marcas, modelagens, tamanhos, cores, tecidos</strong>&nbsp;e outras opções para encontrar com facilidade o que está buscando. Selecione as suas peças preferidas e separe no seu carrinho para escolher quais quer levar! Confira também nossa seção de&nbsp;<a href=\"https://www.lojastorra.com.br/calcados/masculino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/calcados/masculino\">calçados</a>.</p><p>A nossa dica é passear pela categoria sem pressa. Você vai se surpreender com o que pode encontrar e pode até acabar se deparando com a peça perfeita que você nem lembrava que estava precisando, é por isso que estamos aqui! Compre online e receba no conforto da sua casa.</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/infantil/juvenil-feminino--10---16-anos-/personagens",
+		"title": "Personagens - Juvenil Feminino",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/infantil/juvenil-feminino--10---16-anos-/personagens",
+			"title": "Personagens - Juvenil Feminino",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "219",
+		"id": "219",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 219,
+		"routePrimary": true,
+		"originalSlug": "/infantil/juvenil-feminino--10---16-anos-/personagens"
+	}
+}

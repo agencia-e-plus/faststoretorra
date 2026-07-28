@@ -1,0 +1,197 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Perfumaria",
+	"path": "/perfumes",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "c",
+						"value": "560"
+					}
+				],
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Perfumes",
+					"description": "<p>O perfume é um daqueles itens que todo mundo precisa ter em casa. Além de proporcionar uma fragrância que represente a sua personalidade, esse produto também pode afetar a sua autoestima, a criação da sua identidade pessoal e ainda servir como um poder de atração para conquistar aquela pessoa especial.</p><p>Na Lojas Torra, você encontra uma seleção completa de perfumes masculinos e <a href=\"https://www.lojastorra.com.br/feminino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino\">femininos</a>. São itens com fragrância florais, cítricas, amadeiradas e muitas outras para as mais variadas ocasiões, das mais simples e cotidianas até as mais elegantes e sofisticadas. Não deixe de conferir!</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<h2>Perfumes masculinos e femininos: La Rive, Phytoderm e Fiorucci</h2><p>Com os perfumes masculinos e femininos da Torra, você pode mudar a perspectiva do mundo a sua volta! Isso porque as nossas fragrâncias são desenvolvidas com notas únicas, como a de <strong>mandarina, lavanda, maçã, baunilha, cedro, flor de laranjeira</strong> e muitas outras que oferecem poder, sedução e autoridade.</p><p>Trabalhamos com as melhores marcas do mundo da perfumaria, como a Phytoderm, La Rive, Fiorucci e outras conhecidas por seus perfumes maravilhosos. Encontre perfumes amadeirados, doces, florais, cítricos e muitos outros para o seu dia a dia. Role a tela e confira algumas opções disponíveis na Torra.</p><h3>Explorer Fire Phytoderm Perfume Masculino</h3><p>Se você está procurando um perfume <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/masculino\">masculino </a>de família olfativa amadeirado e oriental, o Explorer Fire Phytoderm é, sem dúvidas, uma das melhores opções. Seu aroma intenso, sedutor e cheio de personalidade possui notas de topo de lima, gengibre, mandarina, e maçã, criando um resultado incrível para as suas produções.</p><p>O seu frasco único apresenta detalhes robustos e pesados, demonstrando a força e a impulsividade do homem Explorer. Seu líquido possui cor em âmbar, e seu cartucho remete a folhas secas caídas ao chão. Não perca tempo, adquira o seu agora mesmo na Lojas Torra!</p><h3>Lumière Paris Fiorucci Perfume Feminino</h3><p>Para elas, as fragrâncias precisam dar aquele toque final naquele look mais sensual como o cropped com saia ou um <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\">vestido </a>elegante. A fragrância Lumière Paris Fiorucci é a escolha perfeita para você que está procurando um perfume <strong>sensual, quente e iluminado</strong>.</p><p>Em sua composição, encontramos notas florais e orientais de tangerina, laranja, pimenta rosa, sândalo e âmbar. É a escolha perfeita para quem quer um perfume para usar em ocasiões especiais, seja para ir a um casamento, festa ou para sair com aquela pessoa especial. Aproveite as ótimas condições de pagamento do nosso site!</p><h3>Black Creek La Rive Perfume Masculino</h3><p>Black Creek La Rive é um perfume masculino da marca La Rive que se destaca por sua fragrância sofisticada e marcante. Lançado para atender homens que buscam uma presença forte e elegante, o perfume é ideal para diversas ocasiões, tanto para o dia a dia quanto para eventos especiais.</p><p>A fragrância possui boa fixação, com uma duração prolongada que mantém a presença ao longo do dia. Aproveite e conheça também nossa seleção de <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/masculino/camisas\">camisas</a> para ter looks incríveis para qualquer ocasião!</p><h3>Luna Dolce Phytoderm Perfume Feminino</h3><p>Luna Dolce é um perfume feminino da marca Phytoderm que revela a <strong>mulher podedora, sensual e atraente</strong> que você é! Com notas que misturam ameixa roxa, canela, lichia e um toque cítrico de limão siciliano, traduzindo uma fragrância elegante e perfeita para as mais variadas ocasiões do dia a dia.</p><p>E para ficar melhor ainda, você pode adquirir o <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/kit-feminino-phytoderm-deo-colonia-luna-dolce-mini-30ml----creme-80g-69121000087157/p\">Kit Feminino Phytoderm Deo Colônia Luna Dolce Mini + Creme</a>, onde o segundo produto da linha proporcionará uma pele mais hidrata, macia e que irá aumentar a durabilidade e projeção da fragrância. Compre agora mesmo!</p><hr><p>Continue navegando na Lojas Torra e conheça outras seleções de produtos pensados para você. Por aqui, você encontra <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/calcados\">calçados</a>, moletons, conjuntos, jeans e muito mais. Boas compras!</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/perfumes"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/perfumes",
+		"title": "Perfumaria",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/perfumes",
+			"title": "Perfumaria",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "212",
+		"id": "212",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 212,
+		"routePrimary": true,
+		"originalSlug": "/perfumes"
+	}
+}
