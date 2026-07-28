@@ -160,12 +160,6 @@ function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
 		});
 }
 
-function nestedValue(value: unknown, fieldPath: string): unknown {
-	return fieldPath
-		.split('.')
-		.reduce<unknown>((current, key) => (isRecord(current) ? current[key] : undefined), value);
-}
-
 function contentTypeFor(page: PageBlock): string | null {
 	if (page.__cms?.contentType) return page.__cms.contentType;
 	if (page.path && !page.path.startsWith(SYNTHETIC_PATH_PREFIX)) return page.path === '/' ? 'home' : 'landingPage';
@@ -181,8 +175,9 @@ function docIdFor(key: string, block: PageBlock): string {
 }
 
 function slugFor(block: PageBlock): string | null {
-	const seoSlug = nestedValue(settingsFor(block), 'seo.slug');
-	if (typeof seoSlug === 'string') return seoSlug;
+	// `path` is the single source of truth for the route. `seo.slug` is a
+	// content field that can drift from `path` (e.g. a page duplicated in the
+	// CMS keeps the source page's slug), so it must not drive routing.
 	return typeof block.path === 'string' ? block.path : null;
 }
 
