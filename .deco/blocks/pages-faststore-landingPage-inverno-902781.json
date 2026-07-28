@@ -74,6 +74,9 @@
               "hide": true
             }
           ]
+        },
+        {
+          "configs": []
         }
       ],
       "floatingControls": true,
