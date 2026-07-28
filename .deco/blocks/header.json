@@ -174,9 +174,9 @@
       },
       {
         "label": {
-          "highlightType": "new",
-          "text": "Novidades",
-          "url": "/novidades"
+          "highlightType": "regular",
+          "text": "Dia dos Pais",
+          "url": "/presente-dia-dos-pais"
         }
       },
       {
