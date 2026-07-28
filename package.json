@@ -10,7 +10,7 @@
 		"start:faststore": "faststore dev",
 		"start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch",
 		"start": "faststore start",
-		"build": "faststore build",
+		"build": "bun run deco:runtime && faststore build",
 		"test": "faststore test",
 		"test:deco-codegen": "bun test scripts/generate-deco-sections.test.ts",
 		"test:deco-cms": "bun run deco:runtime && bun test scripts/deco/*.test.ts",
