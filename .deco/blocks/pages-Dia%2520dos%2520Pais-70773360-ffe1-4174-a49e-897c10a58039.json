@@ -8,6 +8,21 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/BannerSlider.tsx",
+      "banners": [
+        {
+          "desktop": "https://decoims.com/lojastorra-2/2f80d953-f289-4695-a0d7-63a221e7ef7a/1920x350px---polos-1.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/367826c4-9e6e-4bda-b143-602b9f2b3b4d/570x650ox---polos-1.jpg",
+          "alt": "Polos leve 3 pague 2",
+          "href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+          "gaEvent": {
+            "promotionName": "CMSDECO-rotativo polos leve 3 pague 2_lp-dia-dos-pais"
+          }
+        }
+      ],
+      "mode": "1920x350 | 570x650"
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [],
       "floatingControls": true,
@@ -15,7 +30,7 @@
       "renderModalSimilars": true,
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5741",
+        "clusterId": "5769",
         "first": 36,
         "sort": "release_desc"
       },
