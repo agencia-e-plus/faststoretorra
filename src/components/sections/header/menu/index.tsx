@@ -40,7 +40,10 @@ const LabelSchema: SchemaObject<LabelProps> = {
 const buildSchema = (depth: number, currentLevel: number = 0): SchemaObject<ItemProps> => {
 	return {
 		type: 'object',
-		title: `Nível ${currentLevel} / Item`,
+		// Template Mustache (suportado pelo admin da deco): mostra o valor de `label.text`
+		// — o nome do item — na lista, em vez de um rótulo estático igual para todos.
+		// Item recém-criado (sem nome) aparece com título vazio até ser preenchido.
+		title: `{{{label.text}}}`,
 		properties: {
 			label: LabelSchema,
 			children:

@@ -110,19 +110,22 @@ interface MenuLabelCms {
 
 // JSON Schema has no clean way to represent an arbitrarily deep recursive
 // type, so the CMS-configurable menu is unrolled to a fixed depth instead —
-// same limit the old hand-written buildSchema(2) enforced.
-/** @title Nível 2 / Item */
+// same limit the old hand-written buildSchema(2) enforced. Title is a
+// Mustache template (supported by the deco admin): shows label.text — the
+// item's own name — in the list, instead of a static "Item" label (see
+// src/components/sections/header/menu/index.tsx's buildSchema).
+/** @title {{{label.text}}} */
 interface MenuItemLevel2Cms {
 	label?: MenuLabelCms;
 }
 
-/** @title Nível 1 / Item */
+/** @title {{{label.text}}} */
 interface MenuItemLevel1Cms {
 	label?: MenuLabelCms;
 	children?: MenuItemLevel2Cms[];
 }
 
-/** @title Nível 0 / Item */
+/** @title {{{label.text}}} */
 interface MenuItemLevel0Cms {
 	label?: MenuLabelCms;
 	children?: MenuItemLevel1Cms[];
