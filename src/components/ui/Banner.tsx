@@ -4,7 +4,20 @@ import { Image, ImageSchema, Props as ImageProps } from './Image';
 
 export interface BannerProps {
 	image: ImageProps;
-	link: { url: string; openInNewTab?: boolean };
+	/** @title Link */
+	link: {
+		/**
+		 * @title URL
+		 * @description URL de redirecionamento do banner
+		 */
+		url: string;
+		/**
+		 * @title Abrir em nova aba?
+		 * @description Se marcado, o banner redireciona para a URL em uma nova aba
+		 * @widget checkboxes
+		 */
+		openInNewTab?: boolean;
+	};
 }
 
 export const Banner = ({ image, link, ...props }: BannerProps & HTMLAttributes<HTMLAnchorElement>) => {

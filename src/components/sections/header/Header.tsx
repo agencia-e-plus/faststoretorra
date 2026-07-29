@@ -13,9 +13,11 @@ import { WishlistLink } from './wishlist';
 import { Cart } from './cart';
 import { MobileMenu } from './menu/mobile';
 
+/** @title Header - Lojas Torra */
 export interface HeaderProps {
 	sectionProps: SectionProps;
 	alertCarousel: AlertCarouselProps;
+	/** @title Links do header */
 	links: CustomLinkProps[];
 	menu: MenuProps;
 }
