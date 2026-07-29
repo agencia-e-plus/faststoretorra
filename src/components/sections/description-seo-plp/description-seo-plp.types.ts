@@ -8,4 +8,5 @@ export interface DescriptionSEOPLPEntry extends Matchable {
 export interface DescriptionSEOPLPProps {
 	sectionProps: SectionProps;
 	descriptionsSEOPLPs?: DescriptionSEOPLPEntry[];
+	skipLazyLoadingSection?: boolean;
 }

@@ -21,6 +21,7 @@ export interface BannerSliderProps {
 	infinite?: boolean;
 	/** Primeiro slide com prioridade de carregamento (LCP). */
 	preload?: boolean;
+	skipLazyLoadingSection?: boolean;
 }
 
 export type { BannerSliderDimensionMode } from './banner-slider-dimension-presets';

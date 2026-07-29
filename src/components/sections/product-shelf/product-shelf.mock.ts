@@ -2,6 +2,7 @@ import type { ProductShelfProps } from './ProductShelf';
 
 /** Conteúdo espelhado do bloco Deco `site/sections/Product/ProductShelf.tsx` (release). */
 export const PRODUCT_SHELF_MOCK: ProductShelfProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {
 		mobile: { marginTop: '32px', marginBottom: '0px' },
 		desktop: { marginTop: '16px', marginBottom: '0px' },

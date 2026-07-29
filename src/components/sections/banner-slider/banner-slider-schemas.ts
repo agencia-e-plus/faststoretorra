@@ -54,6 +54,13 @@ export const BannerSliderSchema: SchemaObject<BannerSliderProps> = {
 	title: 'Banner Slider - Lojas Torra',
 	description: 'Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		mode: {
 			type: 'string',

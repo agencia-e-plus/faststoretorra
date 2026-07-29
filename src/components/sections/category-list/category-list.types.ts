@@ -21,4 +21,5 @@ export interface CategoryListProps {
 	groups: CategoryListGroup[];
 	/** Intervalo do autoplay em segundos (0 desliga). */
 	interval?: number;
+	skipLazyLoadingSection?: boolean;
 }

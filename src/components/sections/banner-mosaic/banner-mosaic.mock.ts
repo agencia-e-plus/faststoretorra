@@ -6,6 +6,7 @@ import type { BannerMosaicProps } from './BannerMosaic';
  * O export Deco original lista muitas páginas (`pages`); aqui só entram algumas variantes — acrescente as demais conforme o CMS.
  */
 export const BANNER_MOSAIC_MOCK: BannerMosaicProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	items: [
 		{

@@ -16,4 +16,5 @@ export interface CampaignCarouselPLPProps {
 	sectionProps: SectionProps;
 	mode: BannerSliderDimensionMode;
 	groups?: CampaignCarouselPLPGroup[];
+	skipLazyLoadingSection?: boolean;
 }

@@ -2,6 +2,7 @@ import type { BenefitsProps } from './Benefits';
 
 /** Conteúdo espelhado do bloco `Benefits - 01` em https://www.lojastorra.com.br/live/release (home `/`). */
 export const BENEFITS_MOCK: BenefitsProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },

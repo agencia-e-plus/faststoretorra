@@ -2,6 +2,7 @@ import type { CategoryListProps } from './category-list.types';
 
 /** Conteúdo espelhado de `section-sample.json` (LP Grandes Marcas / release). */
 export const CATEGORY_LIST_MOCK: CategoryListProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	interval: 0,
 	groups: [

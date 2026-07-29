@@ -39,6 +39,13 @@ export const CampaignCarouselPLPSchema: SchemaObject<CampaignCarouselPLPProps> =
 	description:
 		'Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		mode: {
 			type: 'string',

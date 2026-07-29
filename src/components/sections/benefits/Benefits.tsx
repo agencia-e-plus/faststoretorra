@@ -23,6 +23,7 @@ export interface BenefitsProps {
 	benefits?: BenefitItemProps[];
 	/** Intervalo do autoplay em segundos (0 desliga). */
 	interval?: number;
+	skipLazyLoadingSection?: boolean;
 }
 
 const BenefitItemSchema: SchemaObject<BenefitItemProps> = {
@@ -142,6 +143,13 @@ export const BenefitsSchema: SchemaObject<BenefitsProps> = {
 	type: 'object',
 	title: 'Benefits - Lojas Torra',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		interval: {
 			type: 'number',

@@ -1,6 +1,7 @@
 import type { CampaignCarouselPLPProps } from './campaign-carousel-plp.types';
 
 export const CAMPAIGN_CAROUSEL_PLP_MOCK: CampaignCarouselPLPProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	mode: '1920x350 | 570x650',
 	groups: [

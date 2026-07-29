@@ -5,6 +5,7 @@
 		{
 			"name": "BannerSlider",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -326,6 +327,7 @@
 		{
 			"name": "Benefits",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -378,6 +380,7 @@
 		{
 			"name": "BannerMosaic",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "15px",
@@ -604,6 +607,7 @@
 		{
 			"name": "BannerSlider",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "15px",
@@ -643,6 +647,7 @@
 		{
 			"name": "BannerMosaic",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "15px",
@@ -829,6 +834,7 @@
 		{
 			"name": "ProductShelf",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",
@@ -863,6 +869,7 @@
 		{
 			"name": "BannerSlider",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",
@@ -895,6 +902,7 @@
 		{
 			"name": "BannerMosaic",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",
@@ -988,6 +996,7 @@
 		{
 			"name": "KonfidencyReviews",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",

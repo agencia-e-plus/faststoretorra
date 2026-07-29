@@ -28,6 +28,7 @@ export interface SearchResultProps {
 	renderModalBuy?: boolean;
 	renderModalSimilars?: boolean;
 	filterSetup?: FilterSetup[];
+	skipLazyLoadingSection?: boolean;
 }
 
 export const SearchResult = (props: SearchResultProps) => {
@@ -98,6 +99,13 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 	type: 'object',
 	title: 'Search Result - Lojas Torra',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		searchProps: SearchResultSearchPropsSchema,
 		titlesSEOPLPs: {

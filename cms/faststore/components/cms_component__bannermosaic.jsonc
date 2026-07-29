@@ -8,6 +8,12 @@
 		"type": "object",
 		"description": "Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.",
 		"properties": {
+			"skipLazyLoadingSection": {
+				"type": "boolean",
+				"title": "Skip lazy loading",
+				"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+				"default": true,
+			},
 			"sectionProps": {
 				"type": "object",
 				"title": "Propriedades da seção",

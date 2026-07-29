@@ -2,6 +2,7 @@ import type { FAQV2Props } from './faq-v2.types';
 
 /** Conteúdo espelhado de section-schema.json (FAQV2 / pages-category release). */
 export const FAQ_V2_MOCK: FAQV2Props = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	faqList: [
 		{

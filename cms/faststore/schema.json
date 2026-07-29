@@ -4016,6 +4016,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -5467,6 +5473,12 @@
 			"deprecated": false,
 			"description": "Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -5988,6 +6000,12 @@
 			"deprecated": false,
 			"description": "Carrossel full-width com imagens desktop/mobile, equivalente ao BannerSlider v2 da Deco.",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -6359,6 +6377,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -6618,6 +6642,12 @@
 			"deprecated": false,
 			"description": "Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -6980,6 +7010,12 @@
 			"deprecated": false,
 			"description": "Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro na URL (filter.).",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -8043,6 +8079,12 @@
 			"deprecated": false,
 			"description": "Descrição expandível para SEO em PLP: exibe a primeira entrada da lista cujos matchers (URL, data etc.) casam com o contexto atual.",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -8541,6 +8583,12 @@
 			"deprecated": false,
 			"description": "Lista de FAQs condicionais por matchers (URL, data etc.). Exibe todos os grupos que casam com a página atual.",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -10024,6 +10072,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -10807,6 +10861,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",

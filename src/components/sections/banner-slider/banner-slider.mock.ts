@@ -2,6 +2,7 @@ import type { BannerSliderProps } from './BannerSlider';
 
 /** Conteúdo espelhado de `banner-slider-src.mock` (sliderOptions do bloco Deco), para preview local. */
 export const BANNER_SLIDER_MOCK: BannerSliderProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	mode: '1920x350 | 570x650',
 	preload: true,

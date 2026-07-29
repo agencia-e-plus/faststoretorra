@@ -71,6 +71,7 @@ export interface ItemProps extends Matchable {
 export interface BannerMosaicProps {
 	sectionProps: SectionProps;
 	items: ItemProps[];
+	skipLazyLoadingSection?: boolean;
 }
 
 const EMPTY_BANNERS: BannerMosaicSlide[] = [];
@@ -371,6 +372,13 @@ export const BannerMosaicSchema: SchemaObject<BannerMosaicProps> = {
 	title: 'Banner Mosaic - Lojas Torra',
 	description: 'Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		items: {
 			type: 'array',

@@ -25,6 +25,7 @@ export interface ProductShelfProps {
 	searchProps: SearchProps;
 	itemListId?: string;
 	itemListName?: string;
+	skipLazyLoadingSection?: boolean;
 }
 
 export const ProductShelf = (props: ProductShelfProps) => {
@@ -153,6 +154,13 @@ export const ProductShelfSchema: SchemaObject<ProductShelfProps> = {
 	type: 'object',
 	title: 'Product Shelf - Lojas Torra',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		title: {
 			type: 'string',

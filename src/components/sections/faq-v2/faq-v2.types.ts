@@ -15,4 +15,5 @@ export interface FAQV2Entry extends Matchable {
 export interface FAQV2Props {
 	sectionProps: SectionProps;
 	faqList?: FAQV2Entry[];
+	skipLazyLoadingSection?: boolean;
 }

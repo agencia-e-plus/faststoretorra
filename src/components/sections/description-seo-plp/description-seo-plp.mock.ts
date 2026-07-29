@@ -1,6 +1,7 @@
 import type { DescriptionSEOPLPProps } from './description-seo-plp.types';
 
 export const DESCRIPTION_SEO_PLP_MOCK: DescriptionSEOPLPProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	descriptionsSEOPLPs: [
 		{

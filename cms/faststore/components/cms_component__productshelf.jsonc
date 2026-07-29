@@ -7,6 +7,12 @@
 		"title": "Product Shelf - Lojas Torra",
 		"type": "object",
 		"properties": {
+			"skipLazyLoadingSection": {
+				"type": "boolean",
+				"title": "Skip lazy loading",
+				"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+				"default": true,
+			},
 			"sectionProps": {
 				"type": "object",
 				"title": "Propriedades da seção",

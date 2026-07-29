@@ -5,6 +5,7 @@
 		{
 			"name": "CampaignCarouselPLP",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -126,6 +127,7 @@
 		{
 			"name": "BannerMosaic",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",
@@ -141,6 +143,7 @@
 		{
 			"name": "SearchResult",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -1051,6 +1054,7 @@
 		{
 			"name": "DescriptionSEOPLP",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",
@@ -1838,6 +1842,7 @@
 		{
 			"name": "FAQV2",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "16px",

@@ -2,6 +2,7 @@ import type { SearchResultProps } from './SearchResult';
 
 /** Defaults da seção PLP / busca (paridade com `Result` em lojastorra-2 `components/search/SearchResult.tsx`). */
 export const SEARCH_RESULT_MOCK: SearchResultProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {
 		mobile: { marginTop: '0px', marginBottom: '0px' },
 		desktop: { marginTop: '0px', marginBottom: '0px' },
