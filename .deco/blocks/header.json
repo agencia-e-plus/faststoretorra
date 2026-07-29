@@ -2954,23 +2954,59 @@
         "children": [
           {
             "label": {
+              "text": "Maquiagem",
+              "url": "beleza/maquiagem",
+              "highlightType": "regular"
+            },
+            "children": [
+              {
+                "label": {
+                  "url": "/beleza/maquiagem/boca",
+                  "text": "Boca",
+                  "highlightType": "regular"
+                }
+              },
+              {
+                "label": {
+                  "url": "/beleza/maquiagem/olhos",
+                  "text": "Olhos",
+                  "highlightType": "regular"
+                }
+              },
+              {
+                "label": {
+                  "url": "/beleza/maquiagem/pinceis-e-esponjas",
+                  "text": "Pincéis e Esponjas"
+                }
+              },
+              {
+                "label": {
+                  "text": "Rosto",
+                  "url": "/beleza/maquiagem/rosto",
+                  "highlightType": "regular"
+                }
+              }
+            ]
+          },
+          {
+            "label": {
               "highlightType": "regular",
               "text": "Perfumes",
-              "url": "/perfumes"
+              "url": "/beleza/perfumes"
             },
             "children": [
               {
                 "label": {
                   "highlightType": "regular",
                   "text": "Feminino",
-                  "url": "/perfumes/femininos"
+                  "url": "/beleza/perfumes/perfumes-femininos"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
                   "text": "Masculino",
-                  "url": "/perfumes/masculinos"
+                  "url": "/beleza/perfumes/perfumes-masculinos"
                 }
               }
             ]
