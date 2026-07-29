@@ -5,6 +5,7 @@ import type { FooterProps } from './Footer';
  * Use até o CMS VTEX estar preenchido com os mesmos campos.
  */
 export const FOOTER_MOCK: FooterProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {},
 	seo: '<p><strong>Lojas Torra: a moda do preço baixo</strong></p><p>A Torra é uma rede varejista que conta com 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo.<br>Fundada há 33 anos no coração do Brás, a empresa foi criada com o sonho de transformar <br>o varejo popular, tornando-se a verdadeira moda do preço baixo.</p>',
 	aboutUs: [

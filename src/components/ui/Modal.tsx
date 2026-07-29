@@ -1,4 +1,4 @@
-import { ComponentPropsWithoutRef, forwardRef } from 'react';
+import { ComponentPropsWithoutRef, forwardRef, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
 
@@ -9,6 +9,14 @@ export interface ModalProps extends ComponentPropsWithoutRef<'dialog'> {
 
 export const Modal = forwardRef<HTMLDialogElement, ModalProps>(
 	({ children, onClose, open = false, className, ...htmlAttributes }, ref) => {
+		const [mounted, setMounted] = useState(false);
+
+		useEffect(() => {
+			setMounted(true);
+		}, []);
+
+		if (!mounted) return null;
+
 		return createPortal(
 			<dialog
 				ref={ref}

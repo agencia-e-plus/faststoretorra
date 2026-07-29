@@ -1727,6 +1727,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para footer.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",
@@ -9180,6 +9186,12 @@
 			"deprecated": false,
 			"description": "",
 			"properties": {
+				"skipLazyLoadingSection": {
+					"type": "boolean",
+					"title": "Skip lazy loading",
+					"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para header.",
+					"default": true
+				},
 				"sectionProps": {
 					"type": "object",
 					"title": "Propriedades da seção",

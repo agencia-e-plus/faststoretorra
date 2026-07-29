@@ -30,6 +30,7 @@ export interface FooterProps {
 	socialLinks: SocialLink[];
 	paymentMethods: PaymentMethod[];
 	copyrightNotice?: string;
+	skipLazyLoadingSection?: boolean;
 }
 
 export const Footer = (props: FooterProps) => {
@@ -89,6 +90,13 @@ export const FooterSchema: SchemaObject<FooterProps> = {
 	type: 'object',
 	title: 'Footer - Lojas Torra',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para footer.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		seo: {
 			type: 'string',
