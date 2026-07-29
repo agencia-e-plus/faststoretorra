@@ -84,7 +84,7 @@ export function TitleSEO({ items }: TitleSEOProps) {
 	const showMoreToggle = Boolean(description && description.length > 200);
 
 	return (
-		<div className="container-center relative mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
+		<div className="container-center relative mt-[20px] mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
 			<h1 className="text-primary-700 desktop:whitespace-nowrap text-xl font-bold uppercase lg:text-3xl">
 				{title}
 			</h1>
