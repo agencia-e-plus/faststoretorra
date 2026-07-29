@@ -1,13 +1,12 @@
 /**
  * @fileoverview Sections file for generating the sections.json file
  * @description This file is used to generate the sections.json file
- * @usage Run `bun run gens` (or `npm run gens` etc), which runs `scripts/gens.ts`, to generate `sections.json`. Cada seção exporta um schema (ex.: `HeaderSchema`) tipado como `SchemaObject`.
+ * @usage Run `bun run gens` (or `npm run gens` etc), which runs `scripts/gens.ts`, to generate `sections.json`. Cada seção exporta um schema (ex.: `FooterSchema`) tipado como `SchemaObject`. Exceção: Header não está aqui — seu schema vem só do TypeScript (ver src/sections/Header.tsx).
  * @author alanvncs
  */
 
 import { BenefitsSchema } from '../../src/components/sections/benefits';
 import { GlobalConfigSchema } from '../../src/components/sections/global-config';
-import { HeaderSchema } from '../../src/components/sections/header';
 import { FooterSchema } from '../../src/components/sections/footer';
 import { BannerMosaicSchema } from '../../src/components/sections/banner-mosaic';
 import { BannerSliderSchema } from '../../src/components/sections/banner-slider';
@@ -60,10 +59,6 @@ const sections: Section[] = [
 	{
 		name: 'GlobalConfig',
 		schema: GlobalConfigSchema,
-	},
-	{
-		name: 'Header',
-		schema: HeaderSchema,
 	},
 	{
 		name: 'BannerSlider',

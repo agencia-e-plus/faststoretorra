@@ -8,14 +8,20 @@ import { Icon } from '../../../ui/Icon';
 import { useDevice } from '../../../../hooks/useDevice';
 
 interface BannersConfig {
+	/** @title Largura */
 	width: number;
+	/** @title Altura */
 	height: number;
+	/** @title Banners */
 	items?: BannerProps[];
 }
 
+/** @title Alertas */
 export interface AlertCarouselProps {
 	carouselInterval?: number;
+	/** @title Configuração de banners - Mobile */
 	mobile: BannersConfig;
+	/** @title Configuração de banners - Desktop */
 	desktop: BannersConfig;
 }
 

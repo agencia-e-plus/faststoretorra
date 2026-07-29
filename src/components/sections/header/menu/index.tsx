@@ -1,6 +1,15 @@
 export interface LabelProps {
+	/**
+	 * @title Nome/Título
+	 * @description Nome do item / Título do submenu
+	 */
 	text: string;
+	/** @title URL */
 	url?: string;
+	/**
+	 * @title Tipo de destaque
+	 * @default regular
+	 */
 	highlightType?: 'regular' | 'new' | 'outlet';
 }
 
@@ -9,6 +18,7 @@ export interface ItemProps {
 	children?: ItemProps[];
 }
 
+/** @title Configuração do menu (navbar) */
 export interface MenuProps {
 	gaEvent?: GAEvent;
 	items?: ItemProps[];
