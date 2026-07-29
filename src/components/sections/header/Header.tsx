@@ -18,6 +18,7 @@ export interface HeaderProps {
 	alertCarousel: AlertCarouselProps;
 	links: CustomLinkProps[];
 	menu: MenuProps;
+	skipLazyLoadingSection?: boolean;
 }
 
 export const Header = (props: HeaderProps) => {
@@ -110,6 +111,13 @@ export const HeaderSchema: SchemaObject<HeaderProps> = {
 	type: 'object',
 	title: 'Header - Lojas Torra',
 	properties: {
+		skipLazyLoadingSection: {
+			type: 'boolean',
+			title: 'Skip lazy loading',
+			description:
+				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para header.',
+			default: true,
+		},
 		sectionProps: SectionSchema,
 		alertCarousel: AlertCarouselSchema,
 		links: {

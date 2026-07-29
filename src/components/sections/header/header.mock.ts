@@ -1,6 +1,7 @@
 import type { HeaderProps } from './Header';
 
 export const HEADER_MOCK: HeaderProps = {
+	skipLazyLoadingSection: true,
 	sectionProps: {
 		mobile: {
 			marginTop: '0px',

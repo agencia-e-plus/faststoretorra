@@ -1230,6 +1230,7 @@
 		{
 			"name": "Header",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -4777,6 +4778,7 @@
 		{
 			"name": "Footer",
 			"data": {
+				"skipLazyLoadingSection": true,
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",

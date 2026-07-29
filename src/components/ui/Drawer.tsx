@@ -1,4 +1,4 @@
-import { HTMLAttributes, useEffect, useId, useRef } from 'react';
+import { HTMLAttributes, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
 
@@ -25,6 +25,11 @@ export function Drawer({
 	...props
 }: DrawerProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
+	const [mounted, setMounted] = useState(false);
+
+	useEffect(() => {
+		setMounted(true);
+	}, []);
 
 	useEffect(() => {
 		const handler = (e: KeyboardEvent) => {
@@ -65,5 +70,10 @@ export function Drawer({
 		</div>
 	);
 
-	return asPortal ? createPortal(component, document.body) : component;
+	// SSR / primeiro paint: markup na árvore. Portal só no cliente (evita document no server).
+	if (asPortal && mounted) {
+		return createPortal(component, document.body);
+	}
+
+	return component;
 }
