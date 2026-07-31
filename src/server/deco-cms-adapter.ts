@@ -148,6 +148,63 @@ function sectionName(component: string): string {
 	return match?.[1] ?? component;
 }
 
+type SectionSchemaEntry = {
+	name: string;
+	schema?: {
+		properties?: Record<string, { default?: unknown } | undefined>;
+	};
+};
+
+/**
+ * Sections whose schema declares `skipLazyLoadingSection.default === true`.
+ * Used when the Deco block omits the prop (common after import / legacy content)
+ * so RenderSections still SSR instead of wrapping in ViewportObserver.
+ * Explicit `false` in content always wins.
+ */
+function loadSkipLazyDefaults(): ReadonlySet<string> {
+	// eslint-disable-next-line @typescript-eslint/no-require-imports
+	const fs = require('node:fs') as typeof import('node:fs');
+	// eslint-disable-next-line @typescript-eslint/no-require-imports
+	const path = require('node:path') as typeof import('node:path');
+	const cwd = process.cwd();
+	const roots = [cwd.split(`${path.sep}.faststore`)[0]];
+	let dir = cwd;
+	for (let depth = 0; depth < 8; depth++) {
+		roots.push(dir);
+		const parent = path.dirname(dir);
+		if (parent === dir) break;
+		dir = parent;
+	}
+	for (const root of roots) {
+		if (root.includes(`${path.sep}.faststore${path.sep}`)) continue;
+		const candidate = path.join(root, 'cms', 'faststore', 'sections.json');
+		try {
+			if (!fs.statSync(candidate).isFile()) continue;
+			const sections = JSON.parse(fs.readFileSync(candidate, 'utf8')) as SectionSchemaEntry[];
+			const defaults = new Set<string>();
+			for (const entry of sections) {
+				if (entry.schema?.properties?.skipLazyLoadingSection?.default === true) {
+					defaults.add(entry.name);
+				}
+			}
+			return defaults;
+		} catch {
+			// try next root
+		}
+	}
+	console.warn('[deco-cms] could not load cms/faststore/sections.json; skipLazy schema defaults disabled');
+	return new Set();
+}
+
+const SKIP_LAZY_BY_SCHEMA_DEFAULT = loadSkipLazyDefaults();
+
+/** Apply schema defaults that FastStore reads from section `data` (not Deco resolve). */
+function applySectionDataDefaults(name: string, data: Record<string, unknown>): Record<string, unknown> {
+	if (data.skipLazyLoadingSection !== undefined) return data;
+	if (!SKIP_LAZY_BY_SCHEMA_DEFAULT.has(name)) return data;
+	return { ...data, skipLazyLoadingSection: true };
+}
+
 // Map runtime-resolved sections to the shape FastStore renders, dropping the
 // ones flagged for skip-render (global sections referenced inside a page tree).
 function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
@@ -156,7 +213,7 @@ function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
 		.map((section) => {
 			const { [FASTSTORE_SKIP_RENDER]: _skipRender, ...data } = section.props;
 			const name = sectionName(section.component);
-			return { $componentKey: name, data, name };
+			return { $componentKey: name, data: applySectionDataDefaults(name, data), name };
 		});
 }
 

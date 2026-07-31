@@ -8,6 +8,7 @@
 			"__faststoreSkipRender": true
 		},
 		{
+			"skipLazyLoadingSection": true,
 			"sectionProps": {
 				"mobile": {
 					"marginTop": "0px",
@@ -601,6 +602,7 @@
 			"__resolveType": "site/sections/BannerMosaic.tsx"
 		},
 		{
+			"skipLazyLoadingSection": true,
 			"sectionProps": {
 				"mobile": {
 					"marginTop": "15px",
@@ -854,6 +856,7 @@
 			"__resolveType": "site/sections/ProductShelf.tsx"
 		},
 		{
+			"skipLazyLoadingSection": true,
 			"sectionProps": {
 				"mobile": {
 					"marginTop": "16px",

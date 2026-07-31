@@ -80,6 +80,10 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		]);
 		// Every rendered section carries `$componentKey` so RenderSections can resolve it.
 		expect(homePage.sections.every(({ $componentKey, name }) => $componentKey === name)).toBe(true);
+		// Schema default for skipLazyLoadingSection is applied when the Deco block omits the prop
+		// (Benefits on home has no flag in `.deco/blocks`, but schema default is true).
+		const benefits = homePage.sections.find(({ name }) => name === 'Benefits');
+		expect(benefits?.data.skipLazyLoadingSection).toBe(true);
 		expect(getDecoCmsAdapterStats().clientCalls).toBeGreaterThan(0);
 	});
 
