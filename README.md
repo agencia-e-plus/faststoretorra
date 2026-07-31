@@ -3,7 +3,7 @@
 Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`).
 
 - **Frontend**: componentes React e CSS gerado a partir de `tailwind.css`.
-- **CMS**: seções descritas por schemas nos componentes; o arquivo `cms/faststore/sections.json` é gerado para o fluxo FastStore.
+- **CMS**: seções descritas por schemas nos componentes; o arquivo `.deco/section-schemas.gen.json` é gerado para o fluxo FastStore.
 - **Ícones**: SVGs em `icons/` viram sprite em `public/sprites.svg` e tipos em `src/components/ui/IconTypes.ts`.
 
 ---
@@ -87,8 +87,8 @@ Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbo
 
 | Arquivo                       | Papel                                                                                        |
 | ----------------------------- | -------------------------------------------------------------------------------------------- |
-| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                                                        |
-| `cms/faststore/sections.ts`   | Fonte: array com **`name`** + **`schema`** (`SchemaObject`) por seção (ex.: `HeaderSchema`). |
+| `.deco/section-schemas.gen.json` | Gerado — não editar na mão em rotina.                                                        |
+| `src/sections-registry.ts`   | Fonte: array com **`name`** + **`schema`** (`SchemaObject`) por seção (ex.: `HeaderSchema`). |
 
 Só regerar **`sections.json`** a partir de `sections.ts` (sem falar com o CMS):
 
@@ -96,7 +96,7 @@ Só regerar **`sections.json`** a partir de `sections.ts` (sem falar com o CMS):
 bun run gens
 ```
 
-Isso executa **apenas** `bun scripts/gens.ts`: monta o JSON a partir das seções registradas e grava `cms/faststore/sections.json`. **Não** roda `faststore cms-sync`.
+Isso executa **apenas** `bun scripts/gens.ts`: monta o JSON a partir das seções registradas e grava `.deco/section-schemas.gen.json`. **Não** roda `faststore cms-sync`.
 
 Regerar o JSON **e** sincronizar com o CMS VTEX:
 
@@ -114,7 +114,7 @@ Para rodar **somente** `faststore cms-sync` (sem regerar o JSON pelo script dest
 
 1. Use **`SchemaObject<Props>`** e tipos relacionados em **`src/typings/types.d.ts`** para o JSON Schema ficar alinhado às props em TypeScript.
 2. No módulo da UI (ex.: `Header`, `Banner`), exporte uma constante **`…Schema`** (`type: 'object'`, `properties`, `title`, etc.) — padrão do repositório, não `Componente.schema` em classe.
-3. Em **`cms/faststore/sections.ts`**, importe o schema e acrescente ao array: `{ name: 'NomeNoCMS', schema: HeaderSchema }` (veja o `Header` atual).
+3. Em **`src/sections-registry.ts`**, importe o schema e acrescente ao array: `{ name: 'NomeNoCMS', schema: HeaderSchema }` (veja o `Header` atual).
 4. Rode **`bun run gens`** para atualizar só o `sections.json` local, ou **`bun run sync`** se também precisar enviar as definições ao CMS VTEX.
 
 O **`gens.ts`** serializa cada entrada com **`name`** e **`schema`**; faltando um dos dois ou com `schema` inválido, o fluxo quebra na geração ou no TypeScript.
@@ -125,7 +125,7 @@ O **`gens.ts`** serializa cada entrada com **`name`** e **`schema`**; faltando u
 | ----- | ----------------------------------------------------------------- |
 | 1     | Props tipadas + export `…Schema` como `SchemaObject<Props>`       |
 | 2     | Reutilizar schemas de filhos em `properties` quando fizer sentido |
-| 3     | Entrada em `cms/faststore/sections.ts` (`name` + `schema`)        |
+| 3     | Entrada em `src/sections-registry.ts` (`name` + `schema`)        |
 | 4     | `bun run gens` ou `bun run sync` (se for publicar no CMS)         |
 
 ---

@@ -1,4 +1,4 @@
-import sections from '../cms/faststore/sections';
+import sections from '../src/sections-registry';
 
 type SectionEntry = { name: string; schema: Record<string, unknown> };
 
@@ -12,7 +12,7 @@ const out: SectionEntry[] = sections.map(({ name, schema }) => {
 	};
 });
 
-const target = new URL('../cms/faststore/sections.json', import.meta.url);
+const target = new URL('../.deco/section-schemas.gen.json', import.meta.url);
 
 async function main() {
 	await Bun.write(target, `${JSON.stringify(out, null, 2)}\n`);
