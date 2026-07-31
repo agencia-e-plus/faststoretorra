@@ -140,7 +140,7 @@ function propsDefinitionKey(sectionName: string): string {
 
 async function main(): Promise<void> {
 	const projectRoot = path.resolve(import.meta.dirname, '..');
-	const sectionsPath = path.join(projectRoot, 'cms/faststore/sections.json');
+	const sectionsPath = path.join(projectRoot, '.deco/section-schemas.gen.json');
 	const coreSectionsPath = path.join(projectRoot, 'node_modules/@faststore/core/cms/faststore/sections.json');
 	const metaPath = path.join(projectRoot, '.deco/meta.gen.json');
 	const sections = JSON.parse(await readFile(sectionsPath, 'utf8')) as SectionEntry[];

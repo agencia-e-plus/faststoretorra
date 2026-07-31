@@ -204,7 +204,7 @@ async function adapterSource(
 	const source = `/**
  * ${GENERATED_FILE_MARKER}.
  *
- * The exported Props contract comes from cms/faststore/sections.json. Do not
+ * The exported Props contract comes from .deco/section-schemas.gen.json. Do not
  * replace it with React.ComponentProps or Parameters<typeof ${componentName}>.
  */
 import type { ComponentType } from 'react';
@@ -284,7 +284,7 @@ export async function generateDecoSectionAdapters(
 }
 
 async function main(): Promise<void> {
-	const sectionsPath = path.resolve(import.meta.dirname, '../cms/faststore/sections.json');
+	const sectionsPath = path.resolve(import.meta.dirname, '../.deco/section-schemas.gen.json');
 	const sections = JSON.parse(await readFile(sectionsPath, 'utf8')) as SectionEntry[];
 	await generateDecoSectionAdapters(sections);
 }

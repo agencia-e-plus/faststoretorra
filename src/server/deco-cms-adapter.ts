@@ -177,7 +177,7 @@ function loadSkipLazyDefaults(): ReadonlySet<string> {
 	}
 	for (const root of roots) {
 		if (root.includes(`${path.sep}.faststore${path.sep}`)) continue;
-		const candidate = path.join(root, 'cms', 'faststore', 'sections.json');
+		const candidate = path.join(root, '.deco', 'section-schemas.gen.json');
 		try {
 			if (!fs.statSync(candidate).isFile()) continue;
 			const sections = JSON.parse(fs.readFileSync(candidate, 'utf8')) as SectionSchemaEntry[];
@@ -192,7 +192,7 @@ function loadSkipLazyDefaults(): ReadonlySet<string> {
 			// try next root
 		}
 	}
-	console.warn('[deco-cms] could not load cms/faststore/sections.json; skipLazy schema defaults disabled');
+	console.warn('[deco-cms] could not load .deco/section-schemas.gen.json; skipLazy schema defaults disabled');
 	return new Set();
 }
 
