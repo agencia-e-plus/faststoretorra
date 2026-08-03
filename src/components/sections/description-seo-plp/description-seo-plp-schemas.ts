@@ -4,7 +4,8 @@ import type { DescriptionSEOPLPEntry, DescriptionSEOPLPProps } from './descripti
 
 const DescriptionSEOPLPEntrySchema: SchemaObject<DescriptionSEOPLPEntry> = {
 	type: 'object',
-	title: 'Descrição SEO (PLP)',
+	// Mustache: título do item na lista do CMS = a URL/regex do primeiro matcher.
+	title: '{{{matcherConfig.matchers.0.urlRegex}}}',
 	properties: {
 		matcherConfig: MatcherConfigSchema,
 		description: {

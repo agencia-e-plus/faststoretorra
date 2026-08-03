@@ -2130,7 +2130,7 @@
 					"title": "Descrições para SEO",
 					"items": {
 						"type": "object",
-						"title": "Descrição SEO (PLP)",
+						"title": "{{{matcherConfig.matchers.0.urlRegex}}}",
 						"properties": {
 							"matcherConfig": {
 								"type": "object",
