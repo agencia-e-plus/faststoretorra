@@ -5254,6 +5254,7 @@
 						"type": "array",
 						"items": {
 							"type": "object",
+							"title": "{{{matcherConfig.matchers.0.urlRegex}}}",
 							"properties": {
 								"matcherConfig": {
 									"type": "object",
