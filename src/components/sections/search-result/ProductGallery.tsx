@@ -9,6 +9,7 @@ import { GalleryLayoutProvider, useGalleryLayout } from './GalleryLayoutContext'
 import { FloatingControls } from './FloatingControls';
 import { useDevice } from '../../../hooks/useDevice';
 import type { FilterSetup } from './filterSetup';
+import { getAlgoliaHitInsight } from '../../../sdk/algolia';
 // import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 
 export interface ProductGalleryProps {
@@ -24,7 +25,8 @@ const ProductGalleryContent = ({
 	renderModalBuy = false,
 	renderSimilars = true,
 }: ProductGalleryProps) => {
-	const { isLoading, products, totalCount } = useSearchResultContext();
+	const { isLoading, products, totalCount, enableInfiniteScroll, algoliaInsights, searchEngine } =
+		useSearchResultContext();
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
 	const { isMobile, isLoading: isDeviceLoading } = useDevice();
@@ -34,7 +36,11 @@ const ProductGalleryContent = ({
 	const galleryMobileCols = isMobileViewport ? mobileColsLayout : 'cols-2';
 
 	return (
-		<div className="container-center flex w-full flex-row gap-8 max-lg:px-2" id="search-result-products">
+		<div
+			className="container-center flex w-full flex-row gap-8 max-lg:px-2"
+			id="search-result-products"
+			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
+		>
 			<DesktopFacets filterSetup={filterSetup} />
 			<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
@@ -55,6 +61,7 @@ const ProductGalleryContent = ({
 						data-cols-layout={colsLayout}
 						data-mobile-cols={galleryMobileCols}
 						data-mosaico-mobile={galleryMosaicoMobile ? 'true' : 'false'}
+						data-search-engine={searchEngine}
 					>
 						{products.map((product, index) => (
 							<div
@@ -66,14 +73,18 @@ const ProductGalleryContent = ({
 									preload={index === 0}
 									renderSimilars={renderSimilars}
 									renderModalBuy={renderModalBuy}
+									algoliaHit={getAlgoliaHitInsight(algoliaInsights, index)}
 								/>
 							</div>
 						))}
 					</div>
 
-					<InfiniteScrollMessage />
-
-					<InfiniteScrollNextButton />
+					{enableInfiniteScroll ? (
+						<>
+							<InfiniteScrollMessage />
+							<InfiniteScrollNextButton />
+						</>
+					) : null}
 				</div>
 			</div>
 

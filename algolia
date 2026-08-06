@@ -1,18 +1,11 @@
-Segue as chaves para API da Algolia. 
-Application ID: ZBA8ZSZQR9 
-Search API Key: 8a3e7d2ed9622e7f60db75ec44ee36a0 
-Write API Key: 2b74f0a38ff251785753465bd6d543ed 
-Admin API Key: e5380a2a3e9118718905568e2d8f8339 
-Index: torra_products_csv
+Algolia credentials live in `vtex.env` (loaded by the FastStore CLI for local development).
 
+Required keys:
+- NEXT_PUBLIC_ALGOLIA_ENABLED
+- NEXT_PUBLIC_ALGOLIA_APPLICATION_ID
+- NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY
+- NEXT_PUBLIC_ALGOLIA_PRODUCTS_INDEX (default: products)
+- NEXT_PUBLIC_ALGOLIA_SUGGESTIONS_INDEX (default: products_query_suggestions)
 
-Crawler User Id
-c42c0840-bd3d-43a1-88cc-69febb5fd6db
-
-Crawler API Key
-bed904dc4a4a0736f7995ac792b2a4bb
-
-Secret Name
-ALGOLIA_ADMIN_API_KEY
-Your Algolia App ID
-ZBA8ZSZQR9
+Admin/Write keys belong only in private env for indexing scripts — never in the browser bundle.
+If keys were previously committed elsewhere, rotate them in the Algolia dashboard.

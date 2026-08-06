@@ -13,6 +13,12 @@
 		{
 			"name": "SearchResult",
 			"data": {
+				"searchProps": {
+					"type": "advanced",
+					"engine": "algolia",
+					"first": 36,
+					"sort": "score_desc"
+				},
 				"sectionProps": {
 					"mobile": {
 						"marginTop": "0px",
@@ -31,7 +37,7 @@
 	],
 	"cmsDocumentId": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
 	"productGallery": {
-		"itemsPerPage": 12,
+		"itemsPerPage": 36,
 		"sortBySelection": "score_desc"
 	},
 	"seo": {

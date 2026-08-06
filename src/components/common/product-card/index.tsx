@@ -5,6 +5,7 @@ import { twMerge } from 'tailwind-merge';
 import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
 import { type Product, getProductPricing } from '../../../sdk/vtex/product';
+import type { AlgoliaHitInsight } from '../../../sdk/algolia';
 import { ProductCardBody } from './ProductCardBody';
 import { ProductCardMedia } from './ProductCardMedia';
 import { ProductCardTimerBar } from './timer';
@@ -38,6 +39,8 @@ export interface ProductCardProps {
 	modalSimilarsRenderHorizontally?: boolean;
 	renderModalBuy?: boolean;
 	onWishlistAdd?: () => void;
+	/** Insights Algolia (Sourei/GTM data-insights-*). */
+	algoliaHit?: AlgoliaHitInsight;
 	/** Atributos extras do grid (ex.: data-af-*). */
 	[key: string]: unknown;
 }
@@ -64,6 +67,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		modalSimilarsRenderHorizontally = false,
 		renderModalBuy = false,
 		onWishlistAdd,
+		algoliaHit,
 		...rootHtmlProps
 	} = props;
 
@@ -141,6 +145,13 @@ export const ProductCard = (props: ProductCardProps) => {
 					'flex h-full flex-col overflow-hidden',
 					modalSimilarsRenderHorizontally && 'flex-row!',
 				)}
+				{...(algoliaHit
+					? {
+							'data-insights-object-id': algoliaHit.objectId,
+							'data-insights-position': String(algoliaHit.position),
+							'data-insights-query-id': algoliaHit.queryId,
+						}
+					: {})}
 			>
 				<ProductCardMedia
 					product={product}

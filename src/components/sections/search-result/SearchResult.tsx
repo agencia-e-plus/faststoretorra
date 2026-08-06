@@ -137,6 +137,7 @@ export const SearchResultSchema: SchemaObject<SearchResultProps> = {
 		},
 		// Migração CMS pendente: variant, CategoryFiltersMatcher,
 		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
-		// filterNotDepartament, preload, algolia.
+		// filterNotDepartament, preload.
+		// Algolia: searchProps.engine = 'algolia' na página /s (PLP categoria fica em vtex).
 	},
 };

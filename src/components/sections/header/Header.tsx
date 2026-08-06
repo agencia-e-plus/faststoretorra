@@ -19,10 +19,12 @@ export interface HeaderProps {
 	links: CustomLinkProps[];
 	menu: MenuProps;
 	skipLazyLoadingSection?: boolean;
+	/** Autocomplete via Algolia (busca textual). Requer NEXT_PUBLIC_ALGOLIA_* em vtex.env. */
+	useAlgoliaAutocomplete?: boolean;
 }
 
 export const Header = (props: HeaderProps) => {
-	const { sectionProps, alertCarousel, links, menu } = props;
+	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
 
@@ -57,7 +59,7 @@ export const Header = (props: HeaderProps) => {
 						<MobileMenu links={links} menuProps={menu} />
 
 						<div className="hidden w-full px-5 group-data-[micro-header=true]/header:flex">
-							<Searchbar />
+							<Searchbar useAlgoliaAutocomplete={useAlgoliaAutocomplete} />
 						</div>
 
 						<div className="absolute left-1/2 -translate-x-1/2 group-data-[micro-header=true]/header:hidden">
@@ -73,7 +75,7 @@ export const Header = (props: HeaderProps) => {
 					</div>
 
 					<div className="w-full max-w-full px-5 group-data-[micro-header=true]/header:hidden">
-						<Searchbar />
+						<Searchbar useAlgoliaAutocomplete={useAlgoliaAutocomplete} />
 					</div>
 				</div>
 
@@ -90,7 +92,7 @@ export const Header = (props: HeaderProps) => {
 
 						<Logo />
 
-						<Searchbar />
+						<Searchbar useAlgoliaAutocomplete={useAlgoliaAutocomplete} />
 
 						<div className="flex flex-none items-center justify-end gap-6">
 							<WishlistLink />
@@ -126,5 +128,11 @@ export const HeaderSchema: SchemaObject<HeaderProps> = {
 			items: CustomLinkSchema,
 		},
 		menu: MenuSchema,
+		useAlgoliaAutocomplete: {
+			type: 'boolean',
+			title: 'Autocomplete Algolia',
+			description: 'Usa Algolia no autocomplete do header (requer NEXT_PUBLIC_ALGOLIA_* em vtex.env).',
+			default: true,
+		},
 	},
 };

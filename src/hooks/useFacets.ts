@@ -26,14 +26,21 @@ export type UseFacetsResult = {
 	facets: Facet[];
 };
 
-export const useFacets = (variables: GetIntelligentSearchFacetsQueryVariables): UseFacetsResult => {
+export const useFacets = (
+	variables: GetIntelligentSearchFacetsQueryVariables,
+	options?: { doNotRun?: boolean },
+): UseFacetsResult => {
 	const facetsRef = useRef<Facet[]>([]);
 
-	const { data, isLoading, error } = useFacetsQuery(variables);
+	const { data, isLoading, error } = useFacetsQuery(variables, {
+		doNotRun: options?.doNotRun,
+	});
 
 	if (error) throw error;
 
 	const facets = useMemo(() => {
+		if (options?.doNotRun) return [];
+
 		const nextFacets = data?.intelligentSearchFacets;
 
 		if (nextFacets?.length) {
@@ -41,10 +48,10 @@ export const useFacets = (variables: GetIntelligentSearchFacetsQueryVariables): 
 		}
 
 		return facetsRef.current;
-	}, [data]);
+	}, [data, options?.doNotRun]);
 
 	return {
-		isLoading,
+		isLoading: options?.doNotRun ? false : isLoading,
 		facets,
 	};
 };

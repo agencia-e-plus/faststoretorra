@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchResultContext } from '../SearchResultContext';
 import { Icon } from '../../../ui/Icon';
-import { SORT_OPTIONS, labelForSort, type SearchSort } from '.';
+import { getSortOptions, labelForSort, type SearchSort } from '.';
 
 /** Desktop — paridade com `Sort.tsx` da Deco (dropdown, não modal). */
 export const SortSelectorDesktop = () => {
 	const [open, setOpen] = useState(false);
-	const { sort, setSort } = useSearchResultContext();
+	const { sort, setSort, searchEngine } = useSearchResultContext();
 	const rootRef = useRef<HTMLDivElement>(null);
+	const sortOptions = getSortOptions(searchEngine);
 
 	const applySort = useCallback(
 		(next: SearchSort) => {
@@ -28,7 +29,7 @@ export const SortSelectorDesktop = () => {
 		return () => document.removeEventListener('pointerdown', onPointerDown);
 	}, [open]);
 
-	const currentLabel = labelForSort(sort);
+	const currentLabel = labelForSort(sort, searchEngine);
 
 	return (
 		<div className="desktop:flex hidden items-center gap-2" ref={rootRef}>
@@ -56,7 +57,7 @@ export const SortSelectorDesktop = () => {
 						role="listbox"
 					>
 						<div className="flex flex-col gap-y-2.5 p-[11px]">
-							{SORT_OPTIONS.map(({ value, label }) => (
+							{sortOptions.map(({ value, label }) => (
 								<button
 									key={value}
 									type="button"

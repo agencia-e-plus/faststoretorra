@@ -23,10 +23,28 @@ export type UseProductsResult = {
 	totalCount: number;
 };
 
-export const useProducts = (searchProps?: SearchProps): UseProductsResult => {
+const shouldSkipProductsQuery = (searchProps?: SearchProps, doNotRun?: boolean) => {
+	if (doNotRun) return true;
+	if (!searchProps) return false;
+
+	if (searchProps.type === 'products' && (!searchProps.products || searchProps.products.length === 0)) {
+		return true;
+	}
+
+	if (searchProps.type === 'skus' && (!searchProps.skus || searchProps.skus.length === 0)) {
+		return true;
+	}
+
+	return false;
+};
+
+export const useProducts = (searchProps?: SearchProps, options?: { doNotRun?: boolean }): UseProductsResult => {
+	const skip = shouldSkipProductsQuery(searchProps, options?.doNotRun);
 	const mergedVariables = parseSearchProps(searchProps);
 
-	const { data, isLoading, error } = useProductsQuery(mergedVariables);
+	const { data, isLoading, error } = useProductsQuery(mergedVariables, {
+		doNotRun: skip,
+	});
 
 	if (error) throw error;
 
@@ -38,8 +56,8 @@ export const useProducts = (searchProps?: SearchProps): UseProductsResult => {
 	const products = edges.map((edge) => edge.node) as Product[];
 
 	return {
-		isLoading,
-		products,
-		totalCount,
+		isLoading: skip ? false : isLoading,
+		products: skip ? [] : products,
+		totalCount: skip ? 0 : totalCount,
 	};
 };

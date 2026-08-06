@@ -4,14 +4,16 @@ import { Image } from '../../../../ui/Image';
 import { Loader } from '../../../../ui/Loader';
 import { useProductPricing } from '../../../../../hooks/useSuggestions';
 import { formatPrice } from '../../../../../sdk/format';
+import { getAlgoliaHitInsight, type AlgoliaInsights } from '../../../../../sdk/algolia';
 
 interface Props {
 	searchTerm: string;
 	products: ClientSearchSuggestionsQueryQuery['search']['suggestions']['products'];
 	loading: boolean;
+	algoliaInsights?: AlgoliaInsights | null;
 }
 
-export const ProductList = ({ products, searchTerm, loading }: Props) => {
+export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: Props) => {
 	const firstThreeProducts = products.slice(0, 3);
 
 	if (!searchTerm) return null;
@@ -27,21 +29,29 @@ export const ProductList = ({ products, searchTerm, loading }: Props) => {
 					</span>
 
 					<ul className="scrollbar flex h-[250px] flex-col gap-px overflow-y-auto lg:h-full lg:flex-row lg:gap-6">
-						{firstThreeProducts.map((product) => {
-							const { slug, image: images, isVariantOf, offers } = product;
+						{firstThreeProducts.map((product, index) => {
+							const { slug, image: images, isVariantOf } = product;
 							const url = `/${slug}/p`;
 							const imageUrl = images.find((image) => image.url)?.url;
 							const name = isVariantOf.name;
+							const algoliaHit = getAlgoliaHitInsight(algoliaInsights, index);
 
 							const { listPrice, price } = useProductPricing(product);
 
 							if (!imageUrl) return null;
 
 							return (
-								<li>
+								<li key={product.id ?? slug ?? index}>
 									<a
 										href={url}
 										className="flex w-full max-w-[375] flex-row items-center justify-center gap-8 py-1 align-middle lg:max-w-[172px] lg:flex-col lg:items-start lg:gap-1"
+										{...(algoliaHit
+											? {
+													'data-insights-object-id': algoliaHit.objectId,
+													'data-insights-position': String(algoliaHit.position),
+													'data-insights-query-id': algoliaHit.queryId,
+												}
+											: {})}
 									>
 										<Image
 											height={258}

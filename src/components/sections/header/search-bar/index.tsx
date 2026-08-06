@@ -10,12 +10,14 @@ export interface Props {
 	placeholder?: string;
 	formAction?: string;
 	queryKey?: string;
+	useAlgoliaAutocomplete?: boolean;
 }
 
 export const Searchbar = ({
 	placeholder = 'O que você procura hoje?',
 	formAction = '/s',
 	queryKey: name = 'q',
+	useAlgoliaAutocomplete = false,
 }: Props) => {
 	const [searchTerm, setSearchTerm] = useState('');
 
@@ -32,7 +34,7 @@ export const Searchbar = ({
 					setSearchTerm={setSearchTerm}
 				/>
 
-				<SearchBarResult searchTerm={searchTerm} />
+				<SearchBarResult searchTerm={searchTerm} useAlgoliaAutocomplete={useAlgoliaAutocomplete} />
 			</div>
 		</>
 	);

@@ -1,4 +1,4 @@
-import { usePLP } from '@faststore/core';
+import { isPLP, isSearchPage, usePage, usePLP } from '@faststore/core';
 import { useSearch, type SearchState } from '@faststore/sdk';
 import { IStoreSelectedFacet } from '@faststore/core/api';
 import {
@@ -9,6 +9,7 @@ import {
 import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useFacets } from './useFacets';
 import { useProducts } from './useProducts';
+import { useAlgoliaListing } from './useAlgoliaListing';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 import {
@@ -20,11 +21,13 @@ import {
 	normalizeSearchProps,
 	parseSearchProps,
 	resolveAutoSearchConfig,
+	resolveSearchEngine,
+	type SearchEngine,
 	type SearchProps,
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
+import type { AlgoliaInsights } from '../sdk/algolia';
 
-// ClientProductGalleryQueryQuery
 export type Facet = Filter_FacetsFragment;
 export type SelectedFacet = IStoreSelectedFacet;
 
@@ -49,6 +52,9 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	removeAllFacets: () => {},
 	setRangeFacet: () => {},
 	loadNextProducts: () => {},
+	searchEngine: 'vtex',
+	enableInfiniteScroll: true,
+	algoliaInsights: null,
 };
 
 export type ContextData = {
@@ -67,6 +73,9 @@ export type ContextData = {
 	removeAllFacets: () => void;
 	setRangeFacet: (facetKey: string, min: number, max: number) => void;
 	loadNextProducts: () => void;
+	searchEngine: SearchEngine;
+	enableInfiniteScroll: boolean;
+	algoliaInsights: AlgoliaInsights | null;
 };
 
 type FetchedPages = Record<number, Product[]>;
@@ -86,6 +95,7 @@ const buildProductSearchProps = (
 	if (props.type === 'advanced') {
 		return {
 			type: 'advanced',
+			engine: props.engine,
 			term: resolvedConfig.term,
 			selectedFacets,
 			sort: resolvedConfig.sort,
@@ -103,7 +113,18 @@ const buildProductSearchProps = (
 	};
 };
 
+const resolvePageKind = (pageContext: ReturnType<typeof usePage>): 'search' | 'plp' | 'other' => {
+	if (isSearchPage(pageContext)) return 'search';
+	if (isPLP(pageContext)) return 'plp';
+	return 'other';
+};
+
 export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
+	const pageContext = usePage();
+	const pageKind = resolvePageKind(pageContext);
+	const searchEngine = resolveSearchEngine(searchProps, pageKind);
+	const useAlgolia = searchEngine === 'algolia';
+
 	const plpContext = usePLP();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const allProducts = useMemo(() => {
@@ -174,8 +195,17 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 				term: term ?? '',
 				selectedFacets,
 				itemsPerPage,
+				searchEngine,
 			}),
-		[searchProps, resolvedConfig.hasVtexDefaults, resolvedConfig.sort, term, selectedFacets, itemsPerPage],
+		[
+			searchProps,
+			resolvedConfig.hasVtexDefaults,
+			resolvedConfig.sort,
+			term,
+			selectedFacets,
+			itemsPerPage,
+			searchEngine,
+		],
 	);
 
 	const lastQueryKeyRef = useRef<string | null>(null);
@@ -213,17 +243,36 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		};
 	}, [searchProps, itemsPerPage, resolvedConfig]);
 
-	const { facets: availableFacets } = useFacets(facetsVariables);
+	const algoliaListing = useAlgoliaListing({
+		enabled: useAlgolia,
+		term: resolvedConfig.term ?? term ?? '',
+		selectedFacets: getFlattenSelectedFacets(resolvedConfig.selectedFacets),
+		sort: resolvedConfig.sort,
+		page,
+		hitsPerPage: itemsPerPage || DEFAULT_ITEMS_PER_PAGE,
+	});
 
-	const { isLoading, products, totalCount } = useProducts(productSearchProps);
+	const { facets: isFacets } = useFacets(facetsVariables, { doNotRun: useAlgolia });
+	const {
+		isLoading: isProductsLoading,
+		products: isProducts,
+		totalCount: isTotalCount,
+	} = useProducts(productSearchProps, { doNotRun: useAlgolia });
+
+	const isLoading = useAlgolia ? algoliaListing.isLoading : isProductsLoading;
+	const pageProducts = useAlgolia ? algoliaListing.products : isProducts;
+	const totalCount = useAlgolia ? algoliaListing.totalCount : isTotalCount;
+	const availableFacets = useAlgolia ? algoliaListing.availableFacets : isFacets;
+	const algoliaInsights = useAlgolia ? algoliaListing.algoliaInsights : null;
 
 	useEffect(() => {
-		if (isLoading || !products.length) return;
+		if (useAlgolia) return;
+		if (isLoading || !pageProducts.length) return;
 		setFetchedPages((prev) => {
 			if (prev[page]?.length) return prev;
-			return { ...prev, [page]: products };
+			return { ...prev, [page]: pageProducts };
 		});
-	}, [products, page, isLoading]);
+	}, [pageProducts, page, isLoading, useAlgolia]);
 
 	useEffect(() => {
 		if (totalCount > 0) {
@@ -232,10 +281,10 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 	}, [totalCount]);
 
 	const stableTotalCount = totalCount > 0 ? totalCount : totalCountRef.current;
-	const isInitialLoading = isLoading && allProducts.length === 0;
-	const isLoadingMore = isLoading && allProducts.length > 0;
+	const displayedProducts = useAlgolia ? pageProducts : allProducts;
+	const isInitialLoading = isLoading && displayedProducts.length === 0;
+	const isLoadingMore = !useAlgolia && isLoading && allProducts.length > 0;
 
-	// `unique` -> only one value can be selected at a time
 	const toggleFacet = useCallback(
 		(facet: SelectedFacet, unique = false) => {
 			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
@@ -300,7 +349,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		availableFacets,
 		selectedFacets,
 		currentPage: page,
-		products: allProducts,
+		products: displayedProducts,
 		totalCount: stableTotalCount,
 		sort: resolvedConfig.sort,
 		setSort,
@@ -310,5 +359,8 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
 		setRangeFacet,
 		loadNextProducts,
 		itemsPerPage,
+		searchEngine,
+		enableInfiniteScroll: !useAlgolia,
+		algoliaInsights,
 	};
 };

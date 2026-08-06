@@ -1,4 +1,5 @@
 import { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from '@faststore/core/api';
+import { isAlgoliaConfigured, isAlgoliaEnvEnabled } from '../../algolia/config';
 
 export interface ClusterSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
 	type: 'cluster';
@@ -15,8 +16,12 @@ export interface ProductsSearchProps extends Partial<ClientManyProductsQueryQuer
 	products: string[];
 }
 
+export type SearchEngine = 'vtex' | 'algolia';
+
 export interface AdvancedSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
 	type: 'advanced';
+	/** Motor de busca. `algolia` só para página `/s` (autocomplete + search). PLP categoria permanece `vtex`. */
+	engine?: SearchEngine;
 }
 
 /** Overrides do CMS (term, sort, facets, paginação) extraídos de qualquer `SearchProps`. */
@@ -62,7 +67,7 @@ export const getCmsSearchOverrides = (searchProps?: SearchProps): SearchResultCo
 			return overrides;
 		}
 		case 'advanced': {
-			const { type: _, ...overrides } = normalized;
+			const { type: _, engine: __, ...overrides } = normalized;
 			return overrides;
 		}
 	}
@@ -148,7 +153,25 @@ export const fromProductsProps = (props: ProductsSearchProps): ClientManyProduct
 };
 
 export const fromAdvancedProps = (props: AdvancedSearchProps): ClientManyProductsQueryQueryVariables => {
-	return mergeDefaultVariables(props);
+	const { engine: _, ...rest } = props;
+	return mergeDefaultVariables(rest);
+};
+
+export const resolveSearchEngine = (
+	searchProps: SearchProps | undefined,
+	pageKind: 'search' | 'plp' | 'other' = 'other',
+): SearchEngine => {
+	if (!isAlgoliaConfigured() || !isAlgoliaEnvEnabled()) return 'vtex';
+
+	const normalized = normalizeSearchProps(searchProps);
+
+	if (normalized.type === 'advanced' && normalized.engine === 'algolia') return 'algolia';
+	if (normalized.type === 'advanced' && normalized.engine === 'vtex') return 'vtex';
+
+	// Default: Algolia only on the textual search page when env is on.
+	if (pageKind === 'search') return 'algolia';
+
+	return 'vtex';
 };
 
 export const parseSearchProps = (props?: SearchProps): ClientManyProductsQueryQueryVariables => {
@@ -208,6 +231,15 @@ export const SearchPropsSchema: SchemaObject<SearchProps> = {
 				'Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto.',
 			properties: {
 				type: { type: 'string', enum: ['advanced'], default: 'advanced' },
+				engine: {
+					type: 'string',
+					title: 'Motor de busca',
+					description:
+						'algolia = busca textual (/s). vtex = Intelligent Search (padrão em PLP de categoria).',
+					enum: ['vtex', 'algolia'],
+					enumNames: ['VTEX Intelligent Search', 'Algolia'],
+					default: 'vtex',
+				},
 				term: { type: 'string', title: 'Termo de busca (opcional)' },
 				selectedFacets: {
 					type: 'array',

@@ -143,6 +143,7 @@ export function FacetFilterValues({
 									selected ? 'bg-primary-700 border-0 text-white' : 'text-neutral-1'
 								} ${dimmed ? 'opacity-10' : ''}`}
 								onClick={() => onToggleValue(facetKey, value)}
+								data-insights-filter={`${facetKey}:${value}`}
 							>
 								<span className="font-lato grid place-content-center p-2 text-center text-sm">
 									{label}
@@ -207,6 +208,7 @@ export function FacetFilterValues({
 										title={label}
 										disabled={isPending}
 										onClick={() => onToggleValue(facetKey, value)}
+										data-insights-filter={`${facetKey}:${value}`}
 									>
 										<span
 											className={`border-neutral-3 flex h-5 w-5 shrink-0 items-center justify-center border ${

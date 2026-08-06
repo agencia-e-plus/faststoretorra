@@ -1,5 +1,6 @@
 export type { SearchSort } from '../../../../hooks/usePLPContext';
 import type { SearchSort } from '../../../../hooks/usePLPContext';
+import { ALGOLIA_SORT_OPTIONS } from '../../../../sdk/algolia';
 
 export const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
 	{ value: 'score_desc', label: 'Relevância' },
@@ -12,8 +13,12 @@ export const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
 	{ value: 'price_desc', label: 'Maior preço' },
 ];
 
-export function labelForSort(sort: SearchSort): string {
-	return SORT_OPTIONS.find((o) => o.value === sort)?.label ?? 'Relevância';
+export function getSortOptions(searchEngine: 'vtex' | 'algolia' = 'vtex') {
+	return searchEngine === 'algolia' ? ALGOLIA_SORT_OPTIONS : SORT_OPTIONS;
+}
+
+export function labelForSort(sort: SearchSort, searchEngine: 'vtex' | 'algolia' = 'vtex'): string {
+	return getSortOptions(searchEngine).find((o) => o.value === sort)?.label ?? 'Relevância';
 }
 
 export { SortSelectorDesktop } from './desktop';
