@@ -27,45 +27,45 @@
   resolved "https://registry.npmjs.org/@algolia/client-account/-/client-account-4.24.0.tgz"
   integrity sha512-adcvyJ3KjPZFDybxlqnf+5KgxJtBjwTPTeyG2aOyoJvx0Y8dUQAEOEVOJ/GBxX0WWNbmaSrhDURMhc+QeevDsA==
   dependencies:
-    "@algolia/transporter" "4.24.0"
     "@algolia/client-common" "4.24.0"
     "@algolia/client-search" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/client-analytics@4.24.0":
   version "4.24.0"
   resolved "https://registry.npmjs.org/@algolia/client-analytics/-/client-analytics-4.24.0.tgz"
   integrity sha512-y8jOZt1OjwWU4N2qr8G4AxXAzaa8DBvyHTWlHzX/7Me1LX8OayfgHexqrsL4vSBcoMmVw2XnVW9MhL+Y2ZDJXg==
   dependencies:
-    "@algolia/transporter" "4.24.0"
     "@algolia/client-common" "4.24.0"
     "@algolia/client-search" "4.24.0"
     "@algolia/requester-common" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/client-common@4.24.0":
   version "4.24.0"
   resolved "https://registry.npmjs.org/@algolia/client-common/-/client-common-4.24.0.tgz"
   integrity sha512-bc2ROsNL6w6rqpl5jj/UywlIYC21TwSSoFHKl01lYirGMW+9Eek6r02Tocg4gZ8HAw3iBvu6XQiM3BEbmEMoiA==
   dependencies:
-    "@algolia/transporter" "4.24.0"
     "@algolia/requester-common" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/client-personalization@4.24.0":
   version "4.24.0"
   resolved "https://registry.npmjs.org/@algolia/client-personalization/-/client-personalization-4.24.0.tgz"
   integrity sha512-l5FRFm/yngztweU0HdUzz1rC4yoWCFo3IF+dVIVTfEPg906eZg5BOd1k0K6rZx5JzyyoP4LdmOikfkfGsKVE9w==
   dependencies:
-    "@algolia/transporter" "4.24.0"
     "@algolia/client-common" "4.24.0"
     "@algolia/requester-common" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/client-search@4.24.0":
   version "4.24.0"
   resolved "https://registry.npmjs.org/@algolia/client-search/-/client-search-4.24.0.tgz"
   integrity sha512-uRW6EpNapmLAD0mW47OXqTP8eiIx5F6qN9/x/7HHO6owL3N1IXqydGwW5nhDFBrV+ldouro2W1VX3XlcUXEFCA==
   dependencies:
-    "@algolia/transporter" "4.24.0"
     "@algolia/client-common" "4.24.0"
     "@algolia/requester-common" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/logger-common@4.24.0":
   version "4.24.0"
@@ -84,17 +84,17 @@
   resolved "https://registry.npmjs.org/@algolia/recommend/-/recommend-4.24.0.tgz"
   integrity sha512-P9kcgerfVBpfYHDfVZDvvdJv0lEoCvzNlOy2nykyt5bK8TyieYyiD0lguIJdRZZYGre03WIAFf14pgE+V+IBlw==
   dependencies:
-    "@algolia/transporter" "4.24.0"
+    "@algolia/cache-browser-local-storage" "4.24.0"
     "@algolia/cache-common" "4.24.0"
+    "@algolia/cache-in-memory" "4.24.0"
     "@algolia/client-common" "4.24.0"
     "@algolia/client-search" "4.24.0"
     "@algolia/logger-common" "4.24.0"
     "@algolia/logger-console" "4.24.0"
-    "@algolia/cache-in-memory" "4.24.0"
+    "@algolia/requester-browser-xhr" "4.24.0"
     "@algolia/requester-common" "4.24.0"
     "@algolia/requester-node-http" "4.24.0"
-    "@algolia/requester-browser-xhr" "4.24.0"
-    "@algolia/cache-browser-local-storage" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 "@algolia/requester-browser-xhr@4.24.0":
   version "4.24.0"
@@ -4610,21 +4610,21 @@ algoliasearch@4.24.0:
   resolved "https://registry.npmjs.org/algoliasearch/-/algoliasearch-4.24.0.tgz"
   integrity sha512-bf0QV/9jVejssFBmz2HQLxUadxk574t4iwjCKp5E7NBzwKkrDEhKPISIIjAU/p6K5qDx3qoeh4+26zWN1jmw3g==
   dependencies:
-    "@algolia/recommend" "4.24.0"
-    "@algolia/transporter" "4.24.0"
+    "@algolia/cache-browser-local-storage" "4.24.0"
     "@algolia/cache-common" "4.24.0"
+    "@algolia/cache-in-memory" "4.24.0"
+    "@algolia/client-account" "4.24.0"
+    "@algolia/client-analytics" "4.24.0"
     "@algolia/client-common" "4.24.0"
+    "@algolia/client-personalization" "4.24.0"
     "@algolia/client-search" "4.24.0"
     "@algolia/logger-common" "4.24.0"
-    "@algolia/client-account" "4.24.0"
     "@algolia/logger-console" "4.24.0"
-    "@algolia/cache-in-memory" "4.24.0"
-    "@algolia/client-analytics" "4.24.0"
+    "@algolia/recommend" "4.24.0"
+    "@algolia/requester-browser-xhr" "4.24.0"
     "@algolia/requester-common" "4.24.0"
     "@algolia/requester-node-http" "4.24.0"
-    "@algolia/requester-browser-xhr" "4.24.0"
-    "@algolia/client-personalization" "4.24.0"
-    "@algolia/cache-browser-local-storage" "4.24.0"
+    "@algolia/transporter" "4.24.0"
 
 ansi-align@^3.0.0:
   version "3.0.1"
