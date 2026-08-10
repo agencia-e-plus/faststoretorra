@@ -6,16 +6,18 @@ import { PaymentMethodConfig, PaymentMethodConfigSchema } from '../components/se
 import { InstitutionalLink } from '../components/sections/institutional/menu/InstitutionalMenu';
 
 export interface GlobalConfigProps {
-	freeShippingTarget?: number;
+	freeShippingTarget?: number | string;
 	timers?: ProductCardTimer[];
 	seals?: ProductCardSeal[];
 	paymentMethodsConfigs: PaymentMethodConfig[];
 	logo?: LogoProps;
-	pixDiscount?: number;
+	pixDiscount?: number | string;
 	institutionalLinks?: InstitutionalLink[];
 }
 
-export interface GlobalConfigStateProps extends GlobalConfigProps {
+export interface GlobalConfigStateProps extends Omit<GlobalConfigProps, 'freeShippingTarget' | 'pixDiscount'> {
+	freeShippingTarget?: number;
+	pixDiscount?: number;
 	setState: (value: GlobalConfigProps) => void;
 }
 

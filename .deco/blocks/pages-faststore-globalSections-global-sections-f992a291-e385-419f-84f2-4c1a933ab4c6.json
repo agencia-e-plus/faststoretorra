@@ -1189,7 +1189,7 @@
 				"goToHome": true
 			},
 			"pixDiscount": 0,
-			"freeShippingTarget": "199,99",
+			"freeShippingTarget": 199.99,
 			"__resolveType": "site/sections/GlobalConfig.tsx"
 		},
 		{

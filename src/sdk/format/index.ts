@@ -26,6 +26,23 @@ export const formatPrice = (price: number, currency = CURRENCY, locale = LOCALE)
 	return formatter(currency, locale).format(price);
 };
 
+/** Parses CMS money values that may arrive as number or BR/US string (e.g. "199,99"). */
+export const parseMoneyValue = (value: unknown): number | undefined => {
+	if (typeof value === 'number') {
+		return Number.isFinite(value) ? value : undefined;
+	}
+
+	if (typeof value !== 'string') return undefined;
+
+	const trimmed = value.trim();
+	if (!trimmed) return undefined;
+
+	const normalized = trimmed.includes(',') ? trimmed.replace(/\./g, '').replace(',', '.') : trimmed;
+	const parsed = Number(normalized);
+
+	return Number.isFinite(parsed) ? parsed : undefined;
+};
+
 export const formatShippingEstimate = (estimate: string) => {
 	const [, time, type] = estimate.split(/(\d+)/);
 	const isSingular = time === '1';

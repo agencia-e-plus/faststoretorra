@@ -14,7 +14,9 @@ interface Props {
 export const FreeShippingBar = ({ total, currency, locale, variant }: Props) => {
 	const { freeShippingTarget } = useGlobalConfig();
 
-	if (!freeShippingTarget) return null;
+	if (!freeShippingTarget || !Number.isFinite(freeShippingTarget) || !Number.isFinite(total)) {
+		return null;
+	}
 
 	const remaining = freeShippingTarget - total;
 
