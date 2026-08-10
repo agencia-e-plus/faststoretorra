@@ -4510,6 +4510,7 @@
 								"type": "array",
 								"items": {
 									"type": "object",
+									"title": "{{{label.text}}}",
 									"properties": {
 										"label": {
 											"type": "object",
@@ -4540,6 +4541,7 @@
 											"type": "array",
 											"items": {
 												"type": "object",
+												"title": "{{{label.text}}}",
 												"properties": {
 													"label": {
 														"type": "object",
@@ -4570,6 +4572,7 @@
 														"type": "array",
 														"items": {
 															"type": "object",
+															"title": "{{{label.text}}}",
 															"properties": {
 																"label": {
 																	"type": "object",

@@ -146,14 +146,18 @@ async function main(): Promise<void> {
 	const sections = JSON.parse(await readFile(sectionsPath, 'utf8')) as SectionEntry[];
 	const coreSections = JSON.parse(await readFile(coreSectionsPath, 'utf8')) as SectionEntry[];
 	const coreSectionNames = new Set(['BannerText', 'Breadcrumb', 'Children', 'EmptyState']);
-	const allSections = [...sections, ...coreSections.filter(({ name }) => coreSectionNames.has(name))];
+	const allSections = [
+		...sections.map((section) => ({ section, core: false })),
+		...coreSections.filter(({ name }) => coreSectionNames.has(name)).map((section) => ({ section, core: true })),
+	];
 	const meta = JSON.parse(await readFile(metaPath, 'utf8')) as DecoMeta;
 
-	const missingDefinitions: string[] = [];
-	for (const section of allSections) {
+	const missingOurSections: string[] = [];
+	const missingCoreSections: string[] = [];
+	for (const { section, core } of allSections) {
 		const definitionKey = propsDefinitionKey(section.name);
 		if (!(definitionKey in meta.schema.definitions)) {
-			missingDefinitions.push(section.name);
+			(core ? missingCoreSections : missingOurSections).push(section.name);
 			continue;
 		}
 
@@ -164,8 +168,19 @@ async function main(): Promise<void> {
 		meta.schema.definitions[definitionKey] = fastStoreSchemaToDeco(section.schema);
 	}
 
-	if (missingDefinitions.length > 0) {
-		throw new Error(`Blocks CLI did not generate Props definitions for: ${missingDefinitions.join(', ')}`);
+	// Core sections live in @faststore/core, not src/sections, so the Blocks CLI (which
+	// only scans src/sections) never emits Props definitions for them — there is nothing
+	// to restore, and that is expected. Warn and continue. Aborting here (as this used to)
+	// left meta.gen.json as the raw Blocks CLI output, silently dropping every hand-authored
+	// Mustache item title (e.g. Header menu `{{{label.text}}}`). Only a MISSING one of OUR
+	// sections is a real error.
+	if (missingCoreSections.length > 0) {
+		console.warn(
+			`deco meta: skipped ${missingCoreSections.length} core section(s) not emitted by Blocks CLI: ${missingCoreSections.join(', ')}`,
+		);
+	}
+	if (missingOurSections.length > 0) {
+		throw new Error(`Blocks CLI did not generate Props definitions for: ${missingOurSections.join(', ')}`);
 	}
 
 	injectSiteApp(meta);
