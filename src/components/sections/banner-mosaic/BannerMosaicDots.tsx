@@ -8,26 +8,6 @@ export interface BannerMosaicDotsControl {
 	};
 }
 
-export const BannerMosaicDotsControlSchema: SchemaObject<BannerMosaicDotsControl> = {
-	type: 'object',
-	title: 'Indicadores (dots)',
-	properties: {
-		type: {
-			type: 'string',
-			title: 'Estilo',
-			enum: ['v1', 'v2'],
-		},
-		hideControls: {
-			type: 'object',
-			title: 'Esconder dots',
-			properties: {
-				mobile: { type: 'boolean', title: 'Mobile' },
-				desktop: { type: 'boolean', title: 'Desktop' },
-			},
-		},
-	},
-};
-
 export interface BannerMosaicDotsProps {
 	mosaicId: string;
 	pageCount: number;

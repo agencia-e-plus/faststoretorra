@@ -5,7 +5,6 @@ import { Section } from '../../ui/Section';
 import { ProductDetailsGallery } from './gallery';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
 import { usePDPContext } from '../../../hooks/usePDPContext';
-import { SectionSchema } from '../../ui/Section';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
 import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
@@ -62,35 +61,4 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 			)}
 		</Section>
 	);
-};
-
-const ShippingTextsSchema: SchemaObject<NonNullable<ProductDetailsProps['shippingTexts']>> = {
-	type: 'object',
-	title: 'Textos do simulador de frete',
-	properties: {
-		label: { type: 'string', title: 'Label do calcular CEP', default: DEFAULT_SHIPPING_TEXTS.label },
-		placeholder: { type: 'string', title: 'Placeholder do CEP', default: DEFAULT_SHIPPING_TEXTS.placeholder },
-		button: { type: 'string', title: 'Texto do botão simular CEP', default: DEFAULT_SHIPPING_TEXTS.button },
-		dontKnowCEP: { type: 'string', title: 'Texto do não sei meu CEP', default: DEFAULT_SHIPPING_TEXTS.dontKnowCEP },
-	},
-};
-
-export const ProductDetailsSchema: SchemaObject<ProductDetailsProps> = {
-	type: 'object',
-	title: 'Product Details - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		shippingTexts: ShippingTextsSchema,
-		shippingVariant: {
-			type: 'string',
-			title: 'Variante do simulador de frete',
-			enum: ['open', 'closed'],
-			default: 'open',
-		},
-		renderOnlyShipping: {
-			type: 'boolean',
-			title: 'Exibir apenas opções de entrega',
-			default: false,
-		},
-	},
 };

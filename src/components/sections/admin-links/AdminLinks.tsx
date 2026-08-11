@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface AdminLinkItem {
 	image: string;
@@ -12,35 +12,6 @@ export interface AdminLinksProps {
 	sectionProps: SectionProps;
 	links: AdminLinkItem[];
 }
-
-const AdminLinkItemSchema: SchemaObject<AdminLinkItem> = {
-	type: 'object',
-	title: 'Link administrativo',
-	properties: {
-		image: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		category: {
-			type: 'string',
-			title: 'Categoria',
-		},
-		action: {
-			type: 'string',
-			title: 'Ação',
-		},
-		href: {
-			type: 'string',
-			title: 'URL',
-		},
-		newTab: {
-			type: 'boolean',
-			title: 'Abrir em nova aba',
-		},
-	},
-	required: ['image', 'category', 'action'],
-};
 
 const cardClassName =
 	'group flex w-full min-w-[240px] max-w-[320px] flex-col items-center justify-center gap-9 rounded-[30px] bg-neutral-2 px-5 py-5 text-center text-white transition-all duration-[400ms] ease-in-out hover:border-primary-700 hover:bg-primary-700/90 hover:text-white';
@@ -86,18 +57,4 @@ export const AdminLinks = ({ sectionProps, links }: AdminLinksProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const AdminLinksSchema: SchemaObject<AdminLinksProps> = {
-	type: 'object',
-	title: 'Admin Links - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		links: {
-			type: 'array',
-			title: 'Links',
-			items: AdminLinkItemSchema,
-		},
-	},
-	required: ['links'],
 };

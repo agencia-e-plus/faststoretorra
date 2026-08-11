@@ -7,7 +7,7 @@
  *
  * The blocks CLI runs with `--skip-apps` (see scripts/deco/generate.ts), so this
  * app is never discovered automatically — its schema is injected into
- * `.deco/meta.gen.json` by scripts/finalize-deco-meta.ts. The `globalSections`
+ * `.deco/meta.gen.json` by scripts/inject-site-app.ts. The `globalSections`
  * picker there is filled from the live sections union, so it offers exactly the
  * same sections as a page editor.
  *

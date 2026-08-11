@@ -2,20 +2,15 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { useMatching } from '../../../hooks/useMatching';
-import { MatcherConfigSchema, type Matchable } from '../../../sdk/matcher';
+import { type Matchable } from '../../../sdk/matcher';
 import type { BannerSliderSlideGaEvent } from '../banner-slider/banner-slider.types';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
-import { Section, SectionSchema, type SectionProps } from '../../ui/Section';
+import { Section, type SectionProps } from '../../ui/Section';
 import { Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
-import { BannerMosaicArrow, BannerMosaicArrowControlSchema, type BannerMosaicArrowControl } from './BannerMosaicArrow';
-import { BannerMosaicDots, BannerMosaicDotsControlSchema, type BannerMosaicDotsControl } from './BannerMosaicDots';
-import {
-	BannerMosaicItemTitle,
-	BannerMosaicSectionTitle,
-	BannerMosaicTitleOptionsSchema,
-	type BannerMosaicTitleOptions,
-} from './BannerMosaicTitle';
+import { BannerMosaicArrow, type BannerMosaicArrowControl } from './BannerMosaicArrow';
+import { BannerMosaicDots, type BannerMosaicDotsControl } from './BannerMosaicDots';
+import { BannerMosaicItemTitle, BannerMosaicSectionTitle, type BannerMosaicTitleOptions } from './BannerMosaicTitle';
 import { bannerMosaicDimensionModes, type BannerMosaicDimensionMode } from './banner-mosaic-dimension-presets';
 import {
 	buildRuntimeSliderLayout,
@@ -270,120 +265,4 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 			</div>
 		</Section>
 	);
-};
-
-const BannerMosaicSlideGaSchema: SchemaObject<BannerSliderSlideGaEvent> = {
-	type: 'object',
-	title: 'Evento Analytics (opcional)',
-	properties: {
-		promotionID: { type: 'string', title: 'promotion-id' },
-		promotionName: { type: 'string', title: 'promotion-name' },
-		locationID: { type: 'string', title: 'location-id' },
-		creativeName: { type: 'string', title: 'creative-name' },
-		creativeSlot: { type: 'string', title: 'creative-slot' },
-	},
-};
-
-const BannerMosaicSlideSchema: SchemaObject<BannerMosaicSlide> = {
-	type: 'object',
-	title: 'Banner',
-	// required: ['desktop', 'mobile', 'alt'],
-	properties: {
-		desktop: {
-			type: 'string',
-			title: 'Imagem desktop',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		mobile: {
-			type: 'string',
-			title: 'Imagem mobile',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		alt: { type: 'string', title: 'Texto alternativo' },
-		href: { type: 'string', title: 'URL de destino (opcional)' },
-		target: { type: 'boolean', title: 'Abrir em nova aba' },
-		title: { type: 'string', title: 'Título abaixo da imagem' },
-		description: { type: 'string', title: 'Descrição abaixo da imagem' },
-		gaEvent: BannerMosaicSlideGaSchema,
-		matcherConfig: MatcherConfigSchema,
-	},
-};
-
-const BannerMosaicItemsPerDeviceSchema: SchemaObject<BannerMosaicItemsPerDevice> = {
-	type: 'object',
-	title: 'Quantidade por dispositivo',
-	properties: {
-		mobile: { type: 'number', title: 'Mobile' },
-		tablet: { type: 'number', title: 'Tablet' },
-		desktop: { type: 'number', title: 'Desktop' },
-	},
-};
-
-const BannerMosaicSliderOptionsSchema: SchemaObject<BannerMosaicSliderOptions> = {
-	type: 'object',
-	title: 'Slider / mosaico',
-	// required: ['mode', 'banners'],
-	properties: {
-		mode: {
-			type: 'string',
-			title: 'Modo de dimensão',
-			enum: [...bannerMosaicDimensionModes],
-		},
-		banners: {
-			type: 'array',
-			title: 'Banners',
-			items: BannerMosaicSlideSchema,
-		},
-		itemsPerDevice: BannerMosaicItemsPerDeviceSchema,
-		arrowControl: BannerMosaicArrowControlSchema,
-		dotsControl: BannerMosaicDotsControlSchema,
-		infinite: { type: 'boolean', title: 'Slider infinito' },
-		brightness: { type: 'boolean', title: 'Brilho reduzido até hover' },
-		zoom: { type: 'boolean', title: 'Zoom no hover (desktop)' },
-		showAllButton: { type: 'boolean', title: 'Botão Ver tudo' },
-		center: { type: 'boolean', title: 'Centralizar quando couber tudo' },
-		breathing: { type: 'boolean', title: 'Respiro no mobile' },
-		interval: {
-			type: 'number',
-			title: 'Autoplay (segundos)',
-			description: 'Omitir ou 0 desliga.',
-		},
-	},
-};
-
-const BannerMosaicItemPropsSchema: SchemaObject<ItemProps> = {
-	type: 'object',
-	title: 'Variante do mosaico',
-	description:
-		'Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).',
-	properties: {
-		matcherConfig: MatcherConfigSchema,
-		sliderOptions: BannerMosaicSliderOptionsSchema,
-		titleOptions: BannerMosaicTitleOptionsSchema,
-		preload: {
-			type: 'boolean',
-			title: 'Priorizar primeiro banner (LCP)',
-		},
-	},
-};
-
-export const BannerMosaicSchema: SchemaObject<BannerMosaicProps> = {
-	type: 'object',
-	title: 'Banner Mosaic - Lojas Torra',
-	description: 'Carrossel de múltiplos banners por linha, equivalente ao BannerMosaic v2 da Deco.',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-		items: {
-			type: 'array',
-			title: 'Variantes por contexto',
-			items: BannerMosaicItemPropsSchema,
-		},
-	},
 };

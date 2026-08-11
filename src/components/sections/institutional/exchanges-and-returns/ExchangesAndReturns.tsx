@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { Image } from '../../../ui/Image';
-import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
+import { Section, SectionProps } from '../../../ui/Section';
 import {
 	EXCHANGES_AND_RETURNS_IMAGES,
 	GENIUS_RETURNS_URL,
@@ -286,12 +286,4 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 			<StoreExchangeModal open={isStoreModalOpen} onClose={() => setIsStoreModalOpen(false)} />
 		</Section>
 	);
-};
-
-export const ExchangesAndReturnsSchema: SchemaObject<ExchangesAndReturnsProps> = {
-	type: 'object',
-	title: 'Exchanges and Returns - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

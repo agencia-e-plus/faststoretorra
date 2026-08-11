@@ -3,5 +3,3 @@ import { ExchangesAndReturns as ExchangesAndReturnsComponent, ExchangesAndReturn
 export const ExchangesAndReturns = (props: ExchangesAndReturnsProps) => {
 	return <ExchangesAndReturnsComponent {...props} />;
 };
-
-export { ExchangesAndReturnsSchema } from './ExchangesAndReturns';

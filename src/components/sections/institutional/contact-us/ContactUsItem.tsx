@@ -31,35 +31,6 @@ export interface ContactUsItemProps {
 	infos: ContactUsItemData[];
 }
 
-export const ContactUsItemSchema: SchemaObject<ContactUsItemData> = {
-	type: 'object',
-	title: 'Item',
-	properties: {
-		srcIcon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: icons,
-		},
-		iconHeight: { type: 'number', title: 'Altura do ícone' },
-		iconWidth: { type: 'number', title: 'Largura do ícone' },
-		text: {
-			type: 'string',
-			title: 'Texto',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		hrefLink: { type: 'string', title: 'Link' },
-		external: { type: 'boolean', title: 'Abrir em nova aba' },
-		featured: { type: 'boolean', title: 'Destaque em laranja' },
-		isSendEmail: { type: 'boolean', title: 'Abrir formulário de e-mail' },
-		emailType: {
-			type: 'string',
-			title: 'Tipo de e-mail',
-			enum: ['Loja Física', 'Loja Virtual'],
-		},
-		labelChat: { type: 'boolean', title: 'Abrir chat' },
-	},
-};
-
 export const ContactUsItem = ({ infos }: ContactUsItemProps) => {
 	return (
 		<>

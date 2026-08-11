@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface ResponsiveBannerImage {
 	src: string;
@@ -12,23 +12,6 @@ export interface BannerFullWidthProps {
 	alt?: string;
 	href?: string;
 }
-
-const ResponsiveBannerImageSchema: SchemaObject<ResponsiveBannerImage> = {
-	type: 'object',
-	title: 'Imagem',
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		width: {
-			type: 'number',
-			title: 'Largura (px)',
-		},
-	},
-	required: ['src', 'width'],
-};
 
 export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: BannerFullWidthProps) => {
 	const picture = (
@@ -59,29 +42,4 @@ export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: Ba
 			</div>
 		</Section>
 	);
-};
-
-export const BannerFullWidthSchema: SchemaObject<BannerFullWidthProps> = {
-	type: 'object',
-	title: 'Banner Full Width - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		desktop: {
-			...ResponsiveBannerImageSchema,
-			title: 'Imagem desktop',
-		},
-		mobile: {
-			...ResponsiveBannerImageSchema,
-			title: 'Imagem mobile',
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo',
-		},
-		href: {
-			type: 'string',
-			title: 'Link de destino',
-		},
-	},
-	required: ['desktop', 'mobile'],
 };

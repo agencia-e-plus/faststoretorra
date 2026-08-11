@@ -1,9 +1,8 @@
 import { useId } from 'react';
-import { Banner, BannerProps, BannerSchema } from '../../../ui/Banner';
+import { Banner, BannerProps } from '../../../ui/Banner';
 import { Slider, PrevButton, NextButton, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 
-import { produce } from 'immer';
 import { Icon } from '../../../ui/Icon';
 import { useDevice } from '../../../../hooks/useDevice';
 
@@ -65,52 +64,3 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 };
 
 // Reconstrói o schema do Banner para remover as propriedades de width e height
-const alertCarouselBannerItemSchema = produce(BannerSchema, (draft) => {
-	delete draft.properties.image?.properties?.width;
-	delete draft.properties.image?.properties?.height;
-});
-
-export const AlertCarouselSchema: SchemaObject<AlertCarouselProps> = {
-	title: 'Alertas',
-	type: 'object',
-	properties: {
-		mobile: {
-			type: 'object',
-			title: 'Configuração de banners - Mobile',
-			properties: {
-				width: {
-					type: 'number',
-					title: 'Largura',
-				},
-				height: {
-					type: 'number',
-					title: 'Altura',
-				},
-				items: {
-					type: 'array',
-					title: 'Banners',
-					items: alertCarouselBannerItemSchema,
-				},
-			},
-		},
-		desktop: {
-			type: 'object',
-			title: 'Configuração de banners - Desktop',
-			properties: {
-				width: {
-					type: 'number',
-					title: 'Largura',
-				},
-				height: {
-					type: 'number',
-					title: 'Altura',
-				},
-				items: {
-					type: 'array',
-					title: 'Banners',
-					items: alertCarouselBannerItemSchema,
-				},
-			},
-		},
-	},
-};

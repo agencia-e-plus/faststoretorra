@@ -9,26 +9,6 @@ export interface BannerMosaicArrowControl {
 	};
 }
 
-export const BannerMosaicArrowControlSchema: SchemaObject<BannerMosaicArrowControl> = {
-	type: 'object',
-	title: 'Setas',
-	properties: {
-		type: {
-			type: 'string',
-			title: 'Estilo',
-			enum: ['v1', 'v2', 'v3', 'v4'],
-		},
-		hideControls: {
-			type: 'object',
-			title: 'Esconder setas',
-			properties: {
-				mobile: { type: 'boolean', title: 'Mobile' },
-				desktop: { type: 'boolean', title: 'Desktop' },
-			},
-		},
-	},
-};
-
 export interface BannerMosaicArrowProps {
 	arrowControl?: BannerMosaicArrowControl;
 	imageHeight?: number | string;

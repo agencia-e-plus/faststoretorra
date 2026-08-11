@@ -8,7 +8,7 @@ import { formatPrice } from '../../../sdk/format';
 import { Product, getProductPricing, getProductSizes } from '../../../sdk/vtex/product';
 import { Button } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { BuyTogetherItem, BuyTogetherSlotState } from './BuyTogetherItem';
 
 export interface BuyTogetherProps {
@@ -245,12 +245,4 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const BuyTogetherSchema: SchemaObject<BuyTogetherProps> = {
-	type: 'object',
-	title: 'Buy Together - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

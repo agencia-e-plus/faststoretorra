@@ -3,5 +3,3 @@ import { ProductDetails as ProductDetailsComponent, ProductDetailsProps } from '
 export const ProductDetails = (props: ProductDetailsProps) => {
 	return <ProductDetailsComponent {...props} />;
 };
-
-export { ProductDetailsSchema } from './ProductDetails';

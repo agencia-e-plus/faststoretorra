@@ -8,5 +8,3 @@ export const SearchResult = (props: SearchResultProps) => {
 		</SearchResultProvider>
 	);
 };
-
-export { SearchResultSchema } from './SearchResult';

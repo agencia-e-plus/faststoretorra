@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 
 import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { APP_BENEFITS_MOCK } from './app-benefits.mock';
 
 export interface AppBenefitItem {
@@ -16,31 +16,6 @@ export interface AppBenefitsProps {
 	sectionProps: SectionProps;
 	benefits: AppBenefitItem[];
 }
-
-const AppBenefitItemSchema: SchemaObject<AppBenefitItem> = {
-	type: 'object',
-	title: 'Benefício',
-	properties: {
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: [...icons],
-		},
-		iconWidth: {
-			type: 'number',
-			title: 'Largura do ícone (px)',
-		},
-		iconHeight: {
-			type: 'number',
-			title: 'Altura do ícone (px)',
-		},
-		text: {
-			type: 'string',
-			title: 'Texto',
-		},
-	},
-	required: ['icon', 'iconWidth', 'iconHeight', 'text'],
-};
 
 export const AppBenefits = ({ sectionProps, benefits }: AppBenefitsProps) => {
 	return (
@@ -67,19 +42,4 @@ export const AppBenefits = ({ sectionProps, benefits }: AppBenefitsProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const AppBenefitsSchema: SchemaObject<AppBenefitsProps> = {
-	type: 'object',
-	title: 'App Benefits - Lojas Torra',
-	default: APP_BENEFITS_MOCK,
-	properties: {
-		sectionProps: SectionSchema,
-		benefits: {
-			type: 'array',
-			title: 'Benefícios',
-			items: AppBenefitItemSchema,
-		},
-	},
-	required: ['benefits'],
 };

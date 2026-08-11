@@ -1,7 +1,7 @@
 import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface InstitutionalBenefitItem {
 	text: string;
@@ -17,32 +17,6 @@ export interface InstitutionalBenefitsProps {
 	title?: string;
 	benefits?: InstitutionalBenefitItem[];
 }
-
-const InstitutionalBenefitItemSchema: SchemaObject<InstitutionalBenefitItem> = {
-	type: 'object',
-	title: 'Benefício',
-	properties: {
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: [...icons],
-		},
-		iconWidth: {
-			type: 'number',
-			title: 'Largura do ícone (px)',
-		},
-		iconHeight: {
-			type: 'number',
-			title: 'Altura do ícone (px)',
-		},
-		text: {
-			type: 'string',
-			title: 'Texto',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['icon', 'iconWidth', 'iconHeight', 'text'],
-};
 
 export const InstitutionalBenefits = ({
 	sectionProps,
@@ -94,29 +68,4 @@ export const InstitutionalBenefits = ({
 			</div>
 		</Section>
 	);
-};
-
-export const InstitutionalBenefitsSchema: SchemaObject<InstitutionalBenefitsProps> = {
-	type: 'object',
-	title: 'Institutional Benefits - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		upperText: {
-			type: 'string',
-			title: 'Texto superior',
-		},
-		isPrimaryColor: {
-			type: 'boolean',
-			title: 'Label superior em laranja?',
-		},
-		title: {
-			type: 'string',
-			title: 'Título principal',
-		},
-		benefits: {
-			type: 'array',
-			title: 'Benefícios',
-			items: InstitutionalBenefitItemSchema,
-		},
-	},
 };

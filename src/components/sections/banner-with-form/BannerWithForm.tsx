@@ -3,7 +3,7 @@ import { FormEvent, RefObject, useMemo, useRef, useState } from 'react';
 import { Button } from '../../ui/Button';
 import { Image } from '../../ui/Image';
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface BannerWithFormBanner {
 	src: string;
@@ -454,78 +454,4 @@ export const BannerWithForm = ({
 			</div>
 		</Section>
 	);
-};
-
-const BannerWithFormBannerSchema: SchemaObject<BannerWithFormBanner> = {
-	type: 'object',
-	title: 'Banner',
-	required: ['src', 'alt', 'width', 'height'],
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo',
-		},
-		width: {
-			type: 'number',
-			title: 'Largura (px)',
-		},
-		height: {
-			type: 'number',
-			title: 'Altura (px)',
-		},
-	},
-};
-
-export const BannerWithFormSchema: SchemaObject<BannerWithFormProps> = {
-	type: 'object',
-	title: 'Banner With Form - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		backgroundSrc: {
-			type: 'string',
-			title: 'Imagem de fundo',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		backgroundcolor: {
-			type: 'object',
-			title: 'Cor de fundo',
-			properties: {
-				text: {
-					type: 'string',
-					title: 'Cor (hex)',
-				},
-			},
-		},
-		desktopHeight: {
-			type: 'number',
-			title: 'Altura desktop (px)',
-		},
-		mobileHeight: {
-			type: 'number',
-			title: 'Altura mobile (px)',
-		},
-		banner: BannerWithFormBannerSchema,
-		title: {
-			type: 'string',
-			title: 'Título do formulário',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		active: {
-			type: 'object',
-			title: 'Menu superior',
-			properties: {
-				status: {
-					type: 'string',
-					title: 'Exibir menu',
-					enum: ['sim', 'nao'],
-				},
-			},
-		},
-	},
-	required: ['backgroundSrc', 'banner', 'title'],
 };

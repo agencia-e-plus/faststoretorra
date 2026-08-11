@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import { Icon } from '../../ui/Icon';
 import { Logo } from '../../ui/Logo';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 const LOGO_WIDTH = 100;
 const LOGO_HEIGHT = 70;
@@ -34,12 +34,4 @@ export const DashboardHeader = ({ sectionProps }: DashboardHeaderProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const DashboardHeaderSchema: SchemaObject<DashboardHeaderProps> = {
-	type: 'object',
-	title: 'Dashboard Header - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

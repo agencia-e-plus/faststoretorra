@@ -22,64 +22,6 @@ export interface CouponCardProps {
 	restrictions: string[];
 }
 
-export const CouponCardImagesSchema: SchemaObject<CouponCardImages> = {
-	type: 'object',
-	title: 'Imagens',
-	properties: {
-		mobile: {
-			type: 'string',
-			title: 'Imagem mobile',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		desktop: {
-			type: 'string',
-			title: 'Imagem desktop',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-	},
-	required: ['mobile', 'desktop'],
-};
-
-export const CouponCardSchema: SchemaObject<CouponCardProps> = {
-	type: 'object',
-	title: 'Cupom',
-	properties: {
-		images: CouponCardImagesSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-		},
-		selectLink: {
-			type: 'string',
-			title: 'Ação do botão',
-			enum: ['Opção de Link', 'Opção de Copiar'],
-			default: 'Opção de Copiar',
-		},
-		link: {
-			type: 'string',
-			title: 'Link do botão',
-		},
-		coupon: {
-			type: 'string',
-			title: 'Código do cupom',
-		},
-		restrictions: {
-			type: 'array',
-			title: 'Restrições',
-			items: {
-				type: 'string',
-				title: 'Restrição',
-			},
-		},
-	},
-	required: ['images', 'title', 'description', 'coupon', 'restrictions'],
-};
-
 export const CouponCard = ({
 	images,
 	coupon,

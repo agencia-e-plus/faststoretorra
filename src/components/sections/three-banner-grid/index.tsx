@@ -3,5 +3,3 @@ import { ThreeBannerGrid as ThreeBannerGridComponent, ThreeBannerGridProps } fro
 export const ThreeBannerGrid = (props: ThreeBannerGridProps) => {
 	return <ThreeBannerGridComponent {...props} />;
 };
-
-export { ThreeBannerGridSchema } from './ThreeBannerGrid';

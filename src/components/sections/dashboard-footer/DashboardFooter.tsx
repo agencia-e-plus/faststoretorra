@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { resolveDashboardFooterImageSrc } from './dashboard-footer-images';
 
 export interface DashboardFooterImage {
@@ -18,44 +18,6 @@ export interface DashboardFooterProps {
 	text: string;
 	socialNetworkImages: DashboardFooterSocialLink[];
 }
-
-const DashboardFooterImageSchema: SchemaObject<DashboardFooterImage> = {
-	type: 'object',
-	title: 'Imagem',
-	required: ['src', 'alt'],
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo',
-		},
-		width: {
-			type: 'number',
-			title: 'Largura',
-		},
-		height: {
-			type: 'number',
-			title: 'Altura',
-		},
-	},
-};
-
-const DashboardFooterSocialLinkSchema: SchemaObject<DashboardFooterSocialLink> = {
-	type: 'object',
-	title: 'Rede social',
-	required: ['image', 'url'],
-	properties: {
-		image: DashboardFooterImageSchema,
-		url: {
-			type: 'string',
-			title: 'URL',
-		},
-	},
-};
 
 export const DashboardFooter = ({ sectionProps, text, socialNetworkImages }: DashboardFooterProps) => {
 	return (
@@ -87,22 +49,4 @@ export const DashboardFooter = ({ sectionProps, text, socialNetworkImages }: Das
 			</div>
 		</Section>
 	);
-};
-
-export const DashboardFooterSchema: SchemaObject<DashboardFooterProps> = {
-	type: 'object',
-	title: 'Dashboard Footer - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		text: {
-			type: 'string',
-			title: 'Texto de copyright',
-		},
-		socialNetworkImages: {
-			type: 'array',
-			title: 'Redes sociais',
-			items: DashboardFooterSocialLinkSchema,
-		},
-	},
-	required: ['text', 'socialNetworkImages'],
 };

@@ -1,6 +1,6 @@
 import React, { HTMLAttributes } from 'react';
 import Link from 'next/link';
-import { Image, ImageSchema, Props as ImageProps } from './Image';
+import { Image, Props as ImageProps } from './Image';
 
 export interface BannerProps {
 	image: ImageProps;
@@ -13,31 +13,4 @@ export const Banner = ({ image, link, ...props }: BannerProps & HTMLAttributes<H
 			<Image {...image} />
 		</Link>
 	);
-};
-
-export const BannerSchema: SchemaObject<BannerProps> = {
-	type: 'object',
-	title: 'Banner',
-	properties: {
-		image: ImageSchema,
-		link: {
-			type: 'object',
-			title: 'Link',
-			properties: {
-				url: {
-					type: 'string',
-					title: 'URL',
-					description: 'URL de redirecionamento do banner',
-				},
-				openInNewTab: {
-					type: 'boolean',
-					title: 'Abrir em nova aba?',
-					description: 'Se marcado, o banner redireciona para a URL em uma nova aba',
-					widget: {
-						'ui:widget': 'checkboxes',
-					},
-				},
-			},
-		},
-	},
 };

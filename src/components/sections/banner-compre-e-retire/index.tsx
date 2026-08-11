@@ -3,5 +3,3 @@ import { BannerCompreERetire as BannerCompreERetireComponent, BannerCompreERetir
 export const BannerCompreERetire = (props: BannerCompreERetireProps) => {
 	return <BannerCompreERetireComponent {...props} />;
 };
-
-export { BannerCompreERetireSchema } from './BannerCompreERetire';

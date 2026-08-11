@@ -3,7 +3,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
 import { Image } from '../../ui/Image';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface NewsletterContent {
 	title: string;
@@ -31,58 +31,6 @@ export interface NewsletterProps {
 type FormErrors = {
 	email: string;
 	LGPD: string;
-};
-
-const NewsletterContentSchema: SchemaObject<NewsletterContent> = {
-	type: 'object',
-	title: 'Newsletter',
-	required: ['title', 'subtitle'],
-	properties: {
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		subtitle: {
-			type: 'string',
-			title: 'Subtítulo',
-		},
-	},
-};
-
-const AppStoreBadgeSchema: SchemaObject<AppStoreBadge> = {
-	type: 'object',
-	title: 'Badge da loja de apps',
-	required: ['src', 'href', 'alt'],
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		href: {
-			type: 'string',
-			title: 'URL',
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo',
-		},
-	},
-};
-
-const AppBlockSchema: SchemaObject<AppBlock> = {
-	type: 'object',
-	title: 'App Torra',
-	required: ['qrCode', 'ios', 'android'],
-	properties: {
-		qrCode: {
-			type: 'string',
-			title: 'QR Code',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		ios: AppStoreBadgeSchema,
-		android: AppStoreBadgeSchema,
-	},
 };
 
 const NEWSLETTER_ENDPOINT = 'https://cloud.news.lojastorra.com.br/integracaossjs';
@@ -287,14 +235,4 @@ export const Newsletter = (props: NewsletterProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const NewsletterSchema: SchemaObject<NewsletterProps> = {
-	type: 'object',
-	title: 'Newsletter - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		newsletter: NewsletterContentSchema,
-		app: AppBlockSchema,
-	},
 };

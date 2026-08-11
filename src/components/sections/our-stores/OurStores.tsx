@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { useOurStores } from '../../../hooks/useOurStores';
 import { Icon } from '../../ui/Icon';
-import { Section, SectionSchema } from '../../ui/Section';
+import { Section } from '../../ui/Section';
 import { OurStoresCard } from './OurStoresCard';
 import { buildAutocompleteOptions, filterAutocomplete, filterStoresByAutocomplete } from './our-stores-search';
 import type { OurStoresProps } from './our-stores.types';
@@ -148,39 +148,4 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 			</div>
 		</Section>
 	);
-};
-
-export const OurStoresSchema: SchemaObject<OurStoresProps> = {
-	type: 'object',
-	title: 'Our Stores - Lojas Torra',
-	default: {
-		sectionProps: {},
-		alt: 'Background',
-		mobile: '/images/our-stores/hero-mobile.webp',
-		desktop: '/images/our-stores/hero-desktop.webp',
-		preload: true,
-	},
-	properties: {
-		sectionProps: SectionSchema,
-		preload: {
-			type: 'boolean',
-			title: 'Pré-carregar imagem',
-			default: true,
-		},
-		mobile: {
-			type: 'string',
-			title: 'Imagem mobile',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		desktop: {
-			type: 'string',
-			title: 'Imagem desktop',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo da imagem',
-		},
-	},
-	required: ['mobile', 'desktop', 'alt'],
 };

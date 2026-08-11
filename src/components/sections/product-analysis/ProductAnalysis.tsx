@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Breadcrumb } from '../../common/breadcrumb';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { ProductAnalysisForm } from './ProductAnalysisForm';
 import { ProductAnalysisDepartamentCategories } from './ProductAnalysisDepartamentCategories';
 import { ProductAnalysisListing } from './ProductAnalysisListing';
@@ -47,13 +47,4 @@ export const ProductAnalysis = ({ sectionProps }: ProductAnalysisProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const ProductAnalysisSchema: SchemaObject<ProductAnalysisProps> = {
-	type: 'object',
-	title: 'Product Analysis - Lojas Torra',
-	default: PRODUCT_ANALYSIS_MOCK,
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

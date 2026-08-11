@@ -3,5 +3,3 @@ import { DashboardHeader as DashboardHeaderComponent, DashboardHeaderProps } fro
 export const DashboardHeader = (props: DashboardHeaderProps) => {
 	return <DashboardHeaderComponent {...props} />;
 };
-
-export { DashboardHeaderSchema } from './DashboardHeader';

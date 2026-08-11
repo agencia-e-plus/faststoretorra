@@ -1,8 +1,8 @@
 import { create } from 'zustand';
-import { LogoSchema, type LogoProps } from '../components/ui/Logo';
-import { ProductCardTimer, ProductCardTimerSchema } from '../components/common/product-card/timer';
-import { ProductCardSeal, ProductCardSealSchema } from '../components/common/product-card/seal';
-import { PaymentMethodConfig, PaymentMethodConfigSchema } from '../components/sections/product-details/payment-methods';
+import { type LogoProps } from '../components/ui/Logo';
+import { ProductCardTimer } from '../components/common/product-card/timer';
+import { ProductCardSeal } from '../components/common/product-card/seal';
+import { PaymentMethodConfig } from '../components/sections/product-details/payment-methods';
 import { InstitutionalLink } from '../components/sections/institutional/menu/InstitutionalMenu';
 
 export interface GlobalConfigProps {
@@ -58,30 +58,14 @@ export const useGlobalConfig = create<GlobalConfigStateProps>((set) => ({
 			label: 'Regulamentos Promocionais',
 		},
 	],
-	setState: (value) => set(value),
+	setState: (value) =>
+		set({
+			...value,
+			freeShippingTarget:
+				value.freeShippingTarget === undefined || value.freeShippingTarget === ''
+					? undefined
+					: Number(value.freeShippingTarget),
+			pixDiscount:
+				value.pixDiscount === undefined || value.pixDiscount === '' ? undefined : Number(value.pixDiscount),
+		}),
 }));
-
-export const GlobalConfigSchema: SchemaObject<GlobalConfigProps> = {
-	type: 'object',
-	title: 'Global Config - Lojas Torra',
-	properties: {
-		freeShippingTarget: {
-			type: 'number',
-			title: 'Frete grátis',
-			description: 'Valor mínimo para ativar o frete grátis',
-		},
-		timers: { type: 'array', title: 'Cronômetros', items: ProductCardTimerSchema },
-		seals: { type: 'array', title: 'Selos', items: ProductCardSealSchema },
-		paymentMethodsConfigs: {
-			type: 'array',
-			title: 'Configurações de métodos de pagamento',
-			items: PaymentMethodConfigSchema,
-		},
-		logo: LogoSchema,
-		pixDiscount: {
-			type: 'number',
-			title: 'Desconto no Pix',
-			description: 'Deixe vazio para desativar o desconto no Pix',
-		},
-	},
-};

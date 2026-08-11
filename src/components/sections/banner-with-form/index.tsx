@@ -3,5 +3,3 @@ import { BannerWithForm as BannerWithFormComponent, BannerWithFormProps } from '
 export const BannerWithForm = (props: BannerWithFormProps) => {
 	return <BannerWithFormComponent {...props} />;
 };
-
-export { BannerWithFormSchema } from './BannerWithForm';

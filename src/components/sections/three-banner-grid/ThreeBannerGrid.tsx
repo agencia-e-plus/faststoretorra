@@ -1,5 +1,5 @@
 import styles from '../app-torra-images.module.css';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface ThreeBannerGridImage {
 	src: string;
@@ -16,35 +16,6 @@ export interface ThreeBannerGridProps {
 	ThreeImage: ThreeBannerGridImage;
 	mainImageOnLeft?: boolean;
 }
-
-const ThreeBannerGridImageSchema: SchemaObject<ThreeBannerGridImage> = {
-	type: 'object',
-	title: 'Imagem',
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		width: {
-			type: 'number',
-			title: 'Largura (px)',
-		},
-		height: {
-			type: 'number',
-			title: 'Altura (px)',
-		},
-		href: {
-			type: 'string',
-			title: 'Link',
-		},
-		external: {
-			type: 'boolean',
-			title: 'Abrir em nova aba',
-		},
-	},
-	required: ['src', 'width', 'height'],
-};
 
 export const ThreeBannerGrid = ({
 	sectionProps,
@@ -95,29 +66,4 @@ export const ThreeBannerGrid = ({
 			</div>
 		</Section>
 	);
-};
-
-export const ThreeBannerGridSchema: SchemaObject<ThreeBannerGridProps> = {
-	type: 'object',
-	title: 'Three Banner Grid - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		OneImage: {
-			...ThreeBannerGridImageSchema,
-			title: 'Primeira imagem',
-		},
-		TwoImage: {
-			...ThreeBannerGridImageSchema,
-			title: 'Segunda imagem',
-		},
-		ThreeImage: {
-			...ThreeBannerGridImageSchema,
-			title: 'Terceira imagem',
-		},
-		mainImageOnLeft: {
-			type: 'boolean',
-			title: 'Imagem principal na esquerda',
-		},
-	},
-	required: ['OneImage', 'TwoImage', 'ThreeImage'],
 };

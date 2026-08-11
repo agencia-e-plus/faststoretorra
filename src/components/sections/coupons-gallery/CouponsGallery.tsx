@@ -1,6 +1,6 @@
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
-import { CouponCard, CouponCardProps, CouponCardSchema } from './CouponCard';
+import { Section, SectionProps } from '../../ui/Section';
+import { CouponCard, CouponCardProps } from './CouponCard';
 
 export interface CouponsGalleryProps {
 	sectionProps: SectionProps;
@@ -32,27 +32,4 @@ export const CouponsGallery = ({ sectionProps, coupons, title, content }: Coupon
 			</div>
 		</Section>
 	);
-};
-
-export const CouponsGallerySchema: SchemaObject<CouponsGalleryProps> = {
-	type: 'object',
-	title: 'Coupons Gallery - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		coupons: {
-			type: 'array',
-			title: 'Lista de cupons',
-			items: CouponCardSchema,
-		},
-		content: {
-			type: 'string',
-			title: 'Informações adicionais',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['coupons'],
 };

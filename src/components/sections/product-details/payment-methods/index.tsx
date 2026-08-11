@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal } from '../../../ui/Modal';
 import { Icon } from '../../../ui/Icon';
-import { Image, Props as ImageProps, ImageSchema } from '../../../ui/Image';
+import { Image, Props as ImageProps } from '../../../ui/Image';
 import { Product, getProductPricing } from '../../../../sdk/vtex/product';
 import { RichText } from '../../../ui/RichText';
 import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
@@ -150,29 +150,4 @@ export const PaymentMethods = ({ product }: PaymentMethodsProps) => {
 			/>
 		</div>
 	);
-};
-
-export const PaymentMethodConfigSchema: SchemaObject<PaymentMethodConfig> = {
-	type: 'object',
-	title: 'Configuração de método de pagamento',
-	required: ['methodId', 'image'],
-	properties: {
-		methodId: {
-			type: 'string',
-			title: 'ID do método',
-			description:
-				'Identificador do método de pagamento (não usar a prop `id` — reservada pelo Content Platform em arrays)',
-			enum: ['Cartão Torra', 'Pix', 'Boleto', 'Ame', 'Pic Pay', 'Cartão de Crédito'],
-		},
-		image: ImageSchema,
-		label: { type: 'string', title: 'Label', description: 'Nome a ser exibido no método de pagamento' },
-		active: { type: 'boolean', title: 'Ativo', default: true },
-		installmentText: {
-			type: 'string',
-			title: 'Texto de parcelamento',
-			description: '{{billingDuration}} -> Quantidade de parcelas, {{billingIncrement}} -> Valor da parcela',
-			default: '**{{billingDuration}}x** de **{{billingIncrement}}** sem juros',
-		},
-		max: { type: 'number', title: 'Máximo de parcelas', default: 10 },
-	},
 };

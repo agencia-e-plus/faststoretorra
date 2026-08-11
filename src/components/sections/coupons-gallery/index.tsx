@@ -3,5 +3,3 @@ import { CouponsGallery as CouponsGalleryComponent, CouponsGalleryProps } from '
 export const CouponsGallery = (props: CouponsGalleryProps) => {
 	return <CouponsGalleryComponent {...props} />;
 };
-
-export { CouponsGallerySchema } from './CouponsGallery';

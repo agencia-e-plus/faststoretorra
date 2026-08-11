@@ -3,5 +3,3 @@ import { StaticBreadcrumb as StaticBreadcrumbComponent, StaticBreadcrumbProps } 
 export const StaticBreadcrumb = (props: StaticBreadcrumbProps) => {
 	return <StaticBreadcrumbComponent {...props} />;
 };
-
-export { StaticBreadcrumbSchema } from './StaticBreadcrumb';

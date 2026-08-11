@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { type Matchable, MatcherConfigSchema } from '../../../../sdk/matcher';
+import { type Matchable } from '../../../../sdk/matcher';
 import { Icon } from '../../../ui/Icon';
 
 export interface ProductCardTimer extends Matchable {
@@ -13,37 +13,6 @@ export interface ProductCardTimer extends Matchable {
 	showInShelf?: boolean;
 	showInPDP?: boolean;
 }
-
-const ProductCardTimerLayoutSchema: SchemaObject<NonNullable<ProductCardTimer['layout']>> = {
-	type: 'object',
-	title: 'Layout do cronômetro',
-	properties: {
-		bgColor: { type: 'string', title: 'Cor de fundo' },
-		textColor: { type: 'string', title: 'Cor do texto' },
-	},
-};
-
-export const ProductCardTimerSchema: SchemaObject<ProductCardTimer> = {
-	type: 'object',
-	title: 'Cronômetro',
-	required: ['end'],
-	properties: {
-		start: {
-			type: 'string',
-			title: 'Data inicial',
-			widget: { 'ui:widget': 'date-time' },
-		},
-		end: {
-			type: 'string',
-			title: 'Data final',
-			widget: { 'ui:widget': 'date-time' },
-		},
-		layout: ProductCardTimerLayoutSchema,
-		showInShelf: { type: 'boolean', title: 'Mostrar na prateleira' },
-		showInPDP: { type: 'boolean', title: 'Mostrar na PDP' },
-		matcherConfig: MatcherConfigSchema,
-	},
-};
 
 export interface ProductCardTimerBarProps {
 	timer: ProductCardTimer;

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { filterSeals, formatSeals } from './formatSeals';
 import { SealList } from './SealList';
 import { SealSearch } from './SealSearch';
@@ -31,13 +31,4 @@ export const SealsDashboard = ({ sectionProps }: SealsDashboardProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const SealsDashboardSchema: SchemaObject<SealsDashboardProps> = {
-	type: 'object',
-	title: 'Seals Dashboard - Lojas Torra',
-	default: SEALS_DASHBOARD_MOCK,
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

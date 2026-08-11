@@ -3,5 +3,3 @@ import { ProductAnalysis as ProductAnalysisComponent, ProductAnalysisProps } fro
 export const ProductAnalysis = (props: ProductAnalysisProps) => {
 	return <ProductAnalysisComponent {...props} />;
 };
-
-export { ProductAnalysisSchema } from './ProductAnalysis';

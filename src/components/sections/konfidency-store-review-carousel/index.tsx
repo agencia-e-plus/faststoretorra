@@ -6,5 +6,3 @@ import {
 export const KonfidencyStoreReviewCarousel = (props: KonfidencyStoreReviewCarouselProps) => {
 	return <KonfidencyStoreReviewCarouselComponent {...props} />;
 };
-
-export { KonfidencyStoreReviewCarouselSchema } from './KonfidencyStoreReviewCarousel';

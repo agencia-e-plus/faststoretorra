@@ -21,33 +21,3 @@ export const Image = forwardRef<HTMLImageElement, Props>(
 		);
 	},
 );
-
-export const ImageSchema: SchemaObject<Props> = {
-	type: 'object',
-	title: 'Imagem',
-	required: ['src', 'alt'],
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: {
-				'ui:widget': 'media-gallery',
-			},
-		},
-		alt: {
-			type: 'string',
-			title: 'Texto alternativo',
-			description: 'Texto alternativo da imagem',
-		},
-		width: {
-			type: 'number',
-			title: 'Largura (opcional)',
-			description: 'Largura da imagem',
-		},
-		height: {
-			type: 'number',
-			title: 'Altura (opcional)',
-			description: 'Altura da imagem',
-		},
-	},
-};
