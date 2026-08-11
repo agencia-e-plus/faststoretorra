@@ -6,7 +6,6 @@ const tsx = path.join(projectRoot, 'node_modules/.bin/tsx');
 
 const commands = [
 	[bun, 'run', 'deco:runtime'],
-	[bun, 'run', 'deco:adapters'],
 	[
 		tsx,
 		'node_modules/@decocms/blocks-cli/scripts/generate.ts',
@@ -38,7 +37,7 @@ const commands = [
 		'--framework',
 		'faststore',
 	],
-	[bun, 'scripts/finalize-deco-meta.ts'],
+	[bun, 'scripts/inject-site-app.ts'],
 ];
 
 for (const command of commands) {

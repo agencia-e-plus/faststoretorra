@@ -15,5 +15,3 @@ export const GlobalConfig = (props: GlobalConfigProps) => {
 
 	return <div data-global-config className="hidden" />;
 };
-
-export { GlobalConfigSchema } from '../../../hooks/useGlobalConfig';

@@ -1,20 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NextSeo } from 'next-seo';
 import slugify from 'slugify';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { useSearchResultContext } from './SearchResultContext';
-import { SearchResultSearchProps, SearchResultSearchPropsSchema } from '../../../sdk/vtex/search';
-import { TitleSEO, TextSEOPLPEntrySchema, type TextSEO } from './TitleSEO';
+import { SearchResultSearchProps } from '../../../sdk/vtex/search';
+import { TitleSEO, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { ProductGallery } from './ProductGallery';
-import { EmptySearch, notFoundBannersPropertySchema, type NotFoundBannerItem } from './empty-search';
+import { EmptySearch, type NotFoundBannerItem } from './empty-search';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 import { ModalBuy } from '../../common/product-card/modal-buy';
 import { ModalSimilars } from '../../common/product-card/similars-drawer';
 import type { FilterSetup } from './filterSetup';
-import { filterSetupPropertySchema } from './search-result-schemas';
 
 export type { FilterSetup, FilterSetupConfig } from './filterSetup';
 
@@ -93,51 +92,4 @@ export const SearchResult = (props: SearchResultProps) => {
 			</Section>
 		</>
 	);
-};
-
-export const SearchResultSchema: SchemaObject<SearchResultProps> = {
-	type: 'object',
-	title: 'Search Result - Lojas Torra',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-		searchProps: SearchResultSearchPropsSchema,
-		titlesSEOPLPs: {
-			type: 'array',
-			title: 'Títulos e textos SEO (PLP)',
-			description:
-				'Bloco de H1 + descrição HTML por página, com matchers (URL, data etc.). Prioriza a entrada cujo label coincide com o pathname.',
-			items: TextSEOPLPEntrySchema,
-		},
-		notFoundBanners: notFoundBannersPropertySchema,
-		filterSetup: filterSetupPropertySchema,
-		floatingControls: {
-			type: 'boolean',
-			title: 'Controles flutuantes (mobile)',
-			description: 'Barra fixa inferior no mobile com filtro, ordenação e layout da vitrine (paridade Deco).',
-			default: true,
-		},
-		renderModalBuy: {
-			type: 'boolean',
-			title: 'Modal de compra (mobile)',
-			description: 'Exibe o botão de sacola nos cards e o modal de compra rápida no mobile.',
-			default: true,
-		},
-		renderModalSimilars: {
-			type: 'boolean',
-			title: 'Modal de similares',
-			description: 'Exibe o botão "Ver mais cores" nos cards e o drawer lateral de produtos similares.',
-			default: true,
-		},
-		// Migração CMS pendente: variant, CategoryFiltersMatcher,
-		// title (shelf 404), products (shelf 404), backgroundColors, customPage,
-		// filterNotDepartament, preload.
-		// Algolia: searchProps.engine = 'algolia' na página /s (PLP categoria fica em vtex).
-	},
 };

@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 import { Icon } from '../../ui/Icon';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
 
@@ -25,40 +25,6 @@ export interface BenefitsProps {
 	interval?: number;
 	skipLazyLoadingSection?: boolean;
 }
-
-const BenefitItemSchema: SchemaObject<BenefitItemProps> = {
-	type: 'object',
-	title: 'Benefício',
-	properties: {
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: [...benefitIconIds],
-		},
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		label: {
-			type: 'array',
-			title: 'Linhas de texto',
-			items: { type: 'string', title: 'Linha' },
-		},
-		width: {
-			type: 'string',
-			title: 'Largura do ícone (px ou número como string)',
-		},
-		height: {
-			type: 'string',
-			title: 'Altura do ícone (px ou número como string)',
-		},
-		link: {
-			type: 'string',
-			title: 'URL (opcional; transforma o bloco em link)',
-		},
-	},
-	required: ['icon', 'title', 'label'],
-};
 
 const BenefitsButtons = () => (
 	<>
@@ -137,30 +103,4 @@ export const Benefits = (props: BenefitsProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const BenefitsSchema: SchemaObject<BenefitsProps> = {
-	type: 'object',
-	title: 'Benefits - Lojas Torra',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-		interval: {
-			type: 'number',
-			title: 'Intervalo do carrossel (segundos)',
-			default: 5,
-			description: 'Use 0 para desativar o avanço automático.',
-		},
-		benefits: {
-			type: 'array',
-			title: 'Lista de benefícios',
-			items: BenefitItemSchema,
-		},
-	},
 };

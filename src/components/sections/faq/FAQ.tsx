@@ -2,7 +2,7 @@ import Collapsable from '../../ui/Collapsable';
 import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface FAQQuestion {
 	question: string;
@@ -16,23 +16,6 @@ export interface FAQProps {
 	icon: AvailableIcons;
 	questions: FAQQuestion[];
 }
-
-const FAQQuestionSchema: SchemaObject<FAQQuestion> = {
-	type: 'object',
-	title: 'Pergunta',
-	properties: {
-		question: {
-			type: 'string',
-			title: 'Pergunta',
-		},
-		answer: {
-			type: 'string',
-			title: 'Resposta',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['question', 'answer'],
-};
 
 export const FAQ = ({ sectionProps, title, description, icon, questions = [] }: FAQProps) => {
 	return (
@@ -77,31 +60,4 @@ export const FAQ = ({ sectionProps, title, description, icon, questions = [] }: 
 			</div>
 		</Section>
 	);
-};
-
-export const FAQSchema: SchemaObject<FAQProps> = {
-	type: 'object',
-	title: 'FAQ - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-		},
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: [...icons],
-		},
-		questions: {
-			type: 'array',
-			title: 'Perguntas',
-			items: FAQQuestionSchema,
-		},
-	},
-	required: ['title', 'description', 'icon', 'questions'],
 };

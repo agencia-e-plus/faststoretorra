@@ -148,10 +148,9 @@ function sectionName(component: string): string {
 	return match?.[1] ?? component;
 }
 
-type SectionSchemaEntry = {
-	name: string;
+type DecoMetaFile = {
 	schema?: {
-		properties?: Record<string, { default?: unknown } | undefined>;
+		definitions?: Record<string, { properties?: Record<string, { default?: unknown } | undefined> } | undefined>;
 	};
 };
 
@@ -160,6 +159,10 @@ type SectionSchemaEntry = {
  * Used when the Deco block omits the prop (common after import / legacy content)
  * so RenderSections still SSR instead of wrapping in ViewportObserver.
  * Explicit `false` in content always wins.
+ *
+ * Read from the generated `.deco/meta.gen.json` — the same schema Deco infers
+ * from each `src/sections/*.tsx` `Props`. Definition keys are `base64(<source
+ * path>)@Props`, so the section name is decoded from the key.
  */
 function loadSkipLazyDefaults(): ReadonlySet<string> {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -177,22 +180,30 @@ function loadSkipLazyDefaults(): ReadonlySet<string> {
 	}
 	for (const root of roots) {
 		if (root.includes(`${path.sep}.faststore${path.sep}`)) continue;
-		const candidate = path.join(root, 'cms', 'faststore', 'sections.json');
+		const candidate = path.join(root, '.deco', 'meta.gen.json');
 		try {
 			if (!fs.statSync(candidate).isFile()) continue;
-			const sections = JSON.parse(fs.readFileSync(candidate, 'utf8')) as SectionSchemaEntry[];
+			const meta = JSON.parse(fs.readFileSync(candidate, 'utf8')) as DecoMetaFile;
+			const definitions = meta.schema?.definitions ?? {};
 			const defaults = new Set<string>();
-			for (const entry of sections) {
-				if (entry.schema?.properties?.skipLazyLoadingSection?.default === true) {
-					defaults.add(entry.name);
+			for (const [key, definition] of Object.entries(definitions)) {
+				if (!key.endsWith('@Props')) continue;
+				if (definition?.properties?.skipLazyLoadingSection?.default !== true) continue;
+				let source: string;
+				try {
+					source = Buffer.from(key.slice(0, -'@Props'.length), 'base64').toString('utf8');
+				} catch {
+					continue;
 				}
+				const name = /(?:^|\/)([^/]+)\.tsx?$/.exec(source)?.[1];
+				if (name) defaults.add(name);
 			}
 			return defaults;
 		} catch {
 			// try next root
 		}
 	}
-	console.warn('[deco-cms] could not load cms/faststore/sections.json; skipLazy schema defaults disabled');
+	console.warn('[deco-cms] could not load .deco/meta.gen.json; skipLazy schema defaults disabled');
 	return new Set();
 }
 

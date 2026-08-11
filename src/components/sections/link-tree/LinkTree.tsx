@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 const PONTOS_WHITE_SRC = 'https://decoims.com/lojastorra-2/3e866920-f9ee-43a6-abc9-0f58d5870a58/pontos.svg';
 const PONTOS_ORANGE_SRC = 'https://decoims.com/lojastorra-2/afb5bc53-3527-47fb-b8c8-34d80c160000/pontos-laranja.svg';
@@ -29,70 +29,6 @@ export interface LinkTreeProps {
 	titleRedes?: string;
 	social?: LinkTreeSocial[];
 }
-
-const LinkTreeGaSchema: SchemaObject<GAEvent> = {
-	type: 'object',
-	title: 'Evento Analytics (opcional)',
-	properties: {
-		eventType: {
-			type: 'string',
-			title: 'Tipo de evento',
-			enum: ['click', 'view', 'both', 'none'],
-		},
-		promotionID: { type: 'string', title: 'promotion-id' },
-		promotionName: { type: 'string', title: 'promotion-name' },
-		locationID: { type: 'string', title: 'location-id' },
-		creativeName: { type: 'string', title: 'creative-name' },
-		creativeSlot: { type: 'string', title: 'creative-slot' },
-	},
-};
-
-const LinkTreeLinkSchema: SchemaObject<LinkTreeLink> = {
-	type: 'object',
-	title: 'Link',
-	required: ['label', 'href'],
-	properties: {
-		label: {
-			type: 'string',
-			title: 'Texto',
-		},
-		href: {
-			type: 'string',
-			title: 'URL',
-		},
-		newTab: {
-			type: 'boolean',
-			title: 'Abrir em nova aba',
-		},
-		gaEvent: LinkTreeGaSchema,
-	},
-};
-
-const LinkTreeSocialSchema: SchemaObject<LinkTreeSocial> = {
-	type: 'object',
-	title: 'Rede social',
-	required: ['label', 'href', 'icon'],
-	properties: {
-		label: {
-			type: 'string',
-			title: 'Nome',
-		},
-		href: {
-			type: 'string',
-			title: 'URL',
-		},
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		newTab: {
-			type: 'boolean',
-			title: 'Abrir em nova aba',
-		},
-		gaEvent: LinkTreeGaSchema,
-	},
-};
 
 function linkTreeGaAttributes(ga?: GAEvent): Record<string, string> {
 	if (!ga) return {};
@@ -217,50 +153,4 @@ export const LinkTree = ({
 			</div>
 		</Section>
 	);
-};
-
-export const LinkTreeSchema: SchemaObject<LinkTreeProps> = {
-	type: 'object',
-	title: 'Link Tree - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-		},
-		style: {
-			type: 'string',
-			title: 'Estilo dos botões',
-			enum: ['Dark', 'Ligth'],
-			default: 'Dark',
-		},
-		links: {
-			type: 'array',
-			title: 'Links',
-			items: LinkTreeLinkSchema,
-		},
-		bgImage: {
-			type: 'string',
-			title: 'Imagem de fundo',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		avatar: {
-			type: 'string',
-			title: 'Avatar',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		titleRedes: {
-			type: 'string',
-			title: 'Título das redes sociais',
-		},
-		social: {
-			type: 'array',
-			title: 'Redes sociais',
-			items: LinkTreeSocialSchema,
-		},
-	},
 };

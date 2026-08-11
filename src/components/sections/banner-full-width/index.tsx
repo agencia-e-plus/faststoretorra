@@ -3,5 +3,3 @@ import { BannerFullWidth as BannerFullWidthComponent, BannerFullWidthProps } fro
 export const BannerFullWidth = (props: BannerFullWidthProps) => {
 	return <BannerFullWidthComponent {...props} />;
 };
-
-export { BannerFullWidthSchema } from './BannerFullWidth';

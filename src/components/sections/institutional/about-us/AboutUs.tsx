@@ -1,6 +1,6 @@
 import { Image } from '../../../ui/Image';
 import { RichText } from '../../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
+import { Section, SectionProps } from '../../../ui/Section';
 
 export interface AboutUsSectionItem {
 	title?: string;
@@ -14,32 +14,6 @@ export interface AboutUsProps {
 	sections?: AboutUsSectionItem[];
 	contact: string;
 }
-
-const AboutUsSectionItemSchema: SchemaObject<AboutUsSectionItem> = {
-	type: 'object',
-	title: 'Seção',
-	properties: {
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		content: {
-			type: 'string',
-			title: 'Conteúdo',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		bannerSrc: {
-			type: 'string',
-			title: 'Banner',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		bannerAlt: {
-			type: 'string',
-			title: 'Banner alt',
-		},
-	},
-	required: ['content', 'bannerSrc', 'bannerAlt'],
-};
 
 export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) => {
 	return (
@@ -108,23 +82,4 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 			</div>
 		</Section>
 	);
-};
-
-export const AboutUsSchema: SchemaObject<AboutUsProps> = {
-	type: 'object',
-	title: 'About Us - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		sections: {
-			type: 'array',
-			title: 'Seções',
-			items: AboutUsSectionItemSchema,
-		},
-		contact: {
-			type: 'string',
-			title: 'Dados de contato',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['contact'],
 };

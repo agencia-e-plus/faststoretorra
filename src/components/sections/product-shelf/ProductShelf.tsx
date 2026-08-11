@@ -4,9 +4,9 @@ import { useId } from 'react';
 import { useProducts } from '../../../hooks/useProducts';
 import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
 import { getProductPricing } from '../../../sdk/vtex/product';
-import { SearchProps, SearchPropsSchema } from '../../../sdk/vtex/search';
+import { SearchProps } from '../../../sdk/vtex/search';
 import { Icon } from '../../ui/Icon';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
 import { ProductCard } from '../../common/product-card';
@@ -148,46 +148,4 @@ export const ProductShelf = (props: ProductShelfProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const ProductShelfSchema: SchemaObject<ProductShelfProps> = {
-	type: 'object',
-	title: 'Product Shelf - Lojas Torra',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título da prateleira',
-		},
-		seeMore: {
-			type: 'object',
-			title: 'Link "Ver tudo"',
-			properties: {
-				description: {
-					type: 'string',
-					title: 'Texto',
-				},
-				href: {
-					type: 'string',
-					title: 'URL',
-				},
-			},
-		},
-		itemListId: {
-			type: 'string',
-			title: 'ID da lista (analytics)',
-		},
-		itemListName: {
-			type: 'string',
-			title: 'Nome da lista (analytics)',
-		},
-		searchProps: SearchPropsSchema,
-	},
 };

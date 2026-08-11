@@ -1,12 +1,11 @@
 import { useId } from 'react';
 import Link from 'next/link';
-import { produce } from 'immer';
 
 import { useDevice } from '../../../../hooks/useDevice';
 import { Breadcrumb } from '../../../common/breadcrumb';
-import { BannerProps, BannerSchema } from '../../../ui/Banner';
+import { BannerProps } from '../../../ui/Banner';
 import { Icon } from '../../../ui/Icon';
-import { Image, ImageSchema } from '../../../ui/Image';
+import { Image } from '../../../ui/Image';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 
@@ -16,31 +15,6 @@ export type NotFoundBannerItem = BannerProps & { label: string };
 export interface EmptySearchProps {
 	notFoundBanners: NotFoundBannerItem[];
 }
-
-const NotFoundBannerImageSchema = produce(ImageSchema, (draft) => {
-	delete draft.properties?.width;
-	delete draft.properties?.height;
-});
-
-const NotFoundBannerItemSchema: SchemaObject<NotFoundBannerItem> = {
-	type: 'object',
-	title: 'Categoria (busca vazia)',
-	properties: {
-		image: NotFoundBannerImageSchema,
-		link: BannerSchema.properties!.link!,
-		label: {
-			type: 'string',
-			title: 'Rótulo',
-			description: 'Texto da categoria abaixo da imagem',
-		},
-	},
-};
-
-export const notFoundBannersPropertySchema: SchemaObject<NotFoundBannerItem[]> = {
-	type: 'array',
-	title: 'Categorias (busca sem resultado)',
-	items: NotFoundBannerItemSchema,
-};
 
 export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 	const id = useId();
@@ -199,12 +173,4 @@ export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 			)}
 		</div>
 	);
-};
-
-export const EmptySearchSchema: SchemaObject<EmptySearchProps> = {
-	type: 'object',
-	title: 'Empty Search',
-	properties: {
-		notFoundBanners: notFoundBannersPropertySchema,
-	},
 };

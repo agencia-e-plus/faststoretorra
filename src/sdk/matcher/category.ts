@@ -14,20 +14,3 @@ export const categoryMatcher: Matcher<CategoryMatcherProps> = (matcher, context)
 		) ?? false
 	);
 };
-
-export const CategorySchema: SchemaObject<CategoryMatcherProps> = {
-	type: 'object',
-	title: 'Categoria',
-	description: 'Defina a categoria onde o elemento deve ser exibido',
-	properties: {
-		matcherType: {
-			type: 'string',
-			enum: ['category'],
-			default: 'category',
-		},
-		value: {
-			title: 'ID da categoria',
-			type: 'string',
-		},
-	},
-};

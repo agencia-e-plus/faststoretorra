@@ -3,5 +3,3 @@ import { CallToActionApp as CallToActionAppComponent, CallToActionAppProps } fro
 export const CallToActionApp = (props: CallToActionAppProps) => {
 	return <CallToActionAppComponent {...props} />;
 };
-
-export { CallToActionAppSchema } from './CallToActionApp';

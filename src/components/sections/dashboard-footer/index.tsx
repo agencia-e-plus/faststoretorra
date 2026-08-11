@@ -3,5 +3,3 @@ import { DashboardFooter as DashboardFooterComponent, DashboardFooterProps } fro
 export const DashboardFooter = (props: DashboardFooterProps) => {
 	return <DashboardFooterComponent {...props} />;
 };
-
-export { DashboardFooterSchema } from './DashboardFooter';

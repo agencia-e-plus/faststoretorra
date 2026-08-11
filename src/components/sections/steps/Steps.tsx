@@ -1,7 +1,7 @@
 import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface StepItem {
 	icon: AvailableIcons;
@@ -18,36 +18,6 @@ export interface StepsProps {
 	description?: string;
 	steps?: StepItem[];
 }
-
-const StepItemSchema: SchemaObject<StepItem> = {
-	type: 'object',
-	title: 'Passo',
-	properties: {
-		icon: {
-			type: 'string',
-			title: 'Ícone',
-			enum: [...icons],
-		},
-		iconWidth: {
-			type: 'number',
-			title: 'Largura do ícone (px)',
-		},
-		iconHeight: {
-			type: 'number',
-			title: 'Altura do ícone (px)',
-		},
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['icon', 'iconWidth', 'iconHeight', 'title', 'description'],
-};
 
 export const Steps = ({ sectionProps, steps, title, upperText, description }: StepsProps) => {
 	return (
@@ -96,29 +66,4 @@ export const Steps = ({ sectionProps, steps, title, upperText, description }: St
 			</div>
 		</Section>
 	);
-};
-
-export const StepsSchema: SchemaObject<StepsProps> = {
-	type: 'object',
-	title: 'Steps - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		upperText: {
-			type: 'string',
-			title: 'Texto superior',
-		},
-		title: {
-			type: 'string',
-			title: 'Título principal',
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-		},
-		steps: {
-			type: 'array',
-			title: 'Passos',
-			items: StepItemSchema,
-		},
-	},
 };

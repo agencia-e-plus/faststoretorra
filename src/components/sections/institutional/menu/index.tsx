@@ -3,5 +3,3 @@ import { InstitutionalMenu as InstitutionalMenuComponent, InstitutionalMenuProps
 export const InstitutionalMenu = (props: InstitutionalMenuProps) => {
 	return <InstitutionalMenuComponent {...props} />;
 };
-
-export { InstitutionalMenuSchema } from './InstitutionalMenu';

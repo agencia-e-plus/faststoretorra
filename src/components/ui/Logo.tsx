@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Image, ImageSchema } from './Image';
+import { Image } from './Image';
 
 import type { Props as ImageProps } from './Image';
 import { useGlobalConfig } from '../../hooks/useGlobalConfig';
@@ -28,20 +28,4 @@ export const Logo = (props: LogoProps) => {
 			<Image {...image} />
 		</Link>
 	);
-};
-
-export const LogoSchema: SchemaObject<LogoProps> = {
-	type: 'object',
-	title: 'Logo',
-	properties: {
-		image: ImageSchema,
-		goToHome: {
-			type: 'boolean',
-			title: 'Ir para home ao clicar',
-			description: 'Se marcado, o logo redireciona para a home ao ser clicado',
-			widget: {
-				'ui:widget': 'checkboxes',
-			},
-		},
-	},
 };

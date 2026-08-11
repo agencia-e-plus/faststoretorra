@@ -1,4 +1,4 @@
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface KonfidencyReviewsProps {
 	sectionProps: SectionProps;
@@ -20,19 +20,4 @@ export const KonfidencyReviews = (props: KonfidencyReviewsProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const KonfidencyReviewsSchema: SchemaObject<KonfidencyReviewsProps> = {
-	type: 'object',
-	title: 'Konfidency Reviews - Lojas Torra',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-	},
 };

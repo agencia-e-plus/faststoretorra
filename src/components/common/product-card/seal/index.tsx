@@ -1,4 +1,4 @@
-import { type Matchable, MatcherConfigSchema } from '../../../../sdk/matcher';
+import { type Matchable } from '../../../../sdk/matcher';
 
 export interface ProductCardSeal extends Matchable {
 	label?: string;
@@ -11,32 +11,6 @@ export interface ProductCardSeal extends Matchable {
 	showInShelf?: boolean;
 	showInPDP?: boolean;
 }
-
-export const ProductCardSealSchema: SchemaObject<ProductCardSeal> = {
-	type: 'object',
-	title: 'Selo',
-	properties: {
-		label: { type: 'string', title: 'Texto do selo' },
-		image: {
-			type: 'string',
-			title: 'Imagem (URL)',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		size: { type: 'string', title: 'Tamanho (ex.: 32x32)' },
-		bgColor: { type: 'string', title: 'Cor de fundo' },
-		bgTransparent: { type: 'boolean', title: 'Fundo transparente' },
-		color: { type: 'string', title: 'Cor do texto' },
-		position: {
-			type: 'string',
-			title: 'Posição',
-			enum: ['top-left', 'bottom-left', 'bottom-right'],
-			enumNames: ['Superior esquerdo', 'Inferior esquerdo', 'Inferior direito'],
-		},
-		showInShelf: { type: 'boolean', title: 'Mostrar na prateleira' },
-		showInPDP: { type: 'boolean', title: 'Mostrar na PDP' },
-		matcherConfig: MatcherConfigSchema,
-	},
-};
 
 export interface SealBadgeProps {
 	seal: ProductCardSeal;

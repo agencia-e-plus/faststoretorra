@@ -24,15 +24,3 @@ export const Icon = ({ id, strokeWidth = 16, size, width, height, ...otherProps 
 		</svg>
 	);
 };
-
-export const IconSchema: SchemaObject<IconProps> = {
-	type: 'object',
-	title: 'Ícone',
-	properties: {
-		id: {
-			type: 'string',
-			title: 'ID do ícone',
-			enum: icons,
-		},
-	},
-};

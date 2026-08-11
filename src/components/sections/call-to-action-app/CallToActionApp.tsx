@@ -1,6 +1,6 @@
 import styles from '../app-torra-images.module.css';
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface CallToActionAppImage {
 	src: string;
@@ -17,35 +17,6 @@ export interface CallToActionAppProps {
 	description?: string;
 	mainImageOnLeft?: boolean;
 }
-
-const CallToActionAppImageSchema: SchemaObject<CallToActionAppImage> = {
-	type: 'object',
-	title: 'Imagem',
-	properties: {
-		src: {
-			type: 'string',
-			title: 'Imagem',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		width: {
-			type: 'number',
-			title: 'Largura (px)',
-		},
-		height: {
-			type: 'number',
-			title: 'Altura (px)',
-		},
-		href: {
-			type: 'string',
-			title: 'Link',
-		},
-		external: {
-			type: 'boolean',
-			title: 'Abrir em nova aba',
-		},
-	},
-	required: ['src', 'width', 'height'],
-};
 
 export const CallToActionApp = ({
 	sectionProps,
@@ -95,31 +66,4 @@ export const CallToActionApp = ({
 			</div>
 		</Section>
 	);
-};
-
-export const CallToActionAppSchema: SchemaObject<CallToActionAppProps> = {
-	type: 'object',
-	title: 'Call To Action App - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		mainImage: {
-			...CallToActionAppImageSchema,
-			title: 'Imagem principal',
-		},
-		title: {
-			type: 'string',
-			title: 'Título',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		description: {
-			type: 'string',
-			title: 'Descrição',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		mainImageOnLeft: {
-			type: 'boolean',
-			title: 'Imagem principal na esquerda',
-		},
-	},
-	required: ['mainImage'],
 };

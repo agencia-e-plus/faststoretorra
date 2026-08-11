@@ -13,31 +13,6 @@ export interface BannerMosaicTitleOptions {
 	desktop?: BannerMosaicTitleStyles;
 }
 
-export const BannerMosaicTitleStylesSchema: SchemaObject<BannerMosaicTitleStyles> = {
-	type: 'object',
-	title: 'Estilo do título',
-	properties: {
-		center: { type: 'boolean', title: 'Centralizar' },
-		line: { type: 'boolean', title: 'Linha nas laterais' },
-		uppercase: { type: 'boolean', title: 'Maiúsculas' },
-		size: {
-			type: 'string',
-			title: 'Tamanho',
-			enum: ['Pequeno', 'Médio', 'Grande'],
-		},
-	},
-};
-
-export const BannerMosaicTitleOptionsSchema: SchemaObject<BannerMosaicTitleOptions> = {
-	type: 'object',
-	title: 'Título da seção',
-	properties: {
-		title: { type: 'string', title: 'Texto' },
-		mobile: BannerMosaicTitleStylesSchema,
-		desktop: BannerMosaicTitleStylesSchema,
-	},
-};
-
 export interface BannerMosaicSectionTitleProps {
 	title?: string;
 	classNames?: string;

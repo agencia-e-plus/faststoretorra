@@ -1,5 +1,5 @@
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface ParagraphProps {
 	sectionProps: SectionProps;
@@ -17,22 +17,4 @@ export const Paragraph = ({ sectionProps, title, section }: ParagraphProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const ParagraphSchema: SchemaObject<ParagraphProps> = {
-	type: 'object',
-	title: 'Paragraph - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		title: {
-			type: 'string',
-			title: 'Título',
-		},
-		section: {
-			type: 'string',
-			title: 'Texto',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-	},
-	required: ['section'],
 };

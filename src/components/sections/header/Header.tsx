@@ -1,10 +1,10 @@
 import { useId } from 'react';
 import { Logo } from '../../ui/Logo';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
-import { AlertCarousel, AlertCarouselProps, AlertCarouselSchema } from './alert-carousel';
-import { CustomLinkProps, CustomLinkSchema, DesktopCustomLinks } from './custom-link';
-import { MenuProps, MenuSchema } from './menu';
+import { AlertCarousel, AlertCarouselProps } from './alert-carousel';
+import { CustomLinkProps, DesktopCustomLinks } from './custom-link';
+import { MenuProps } from './menu';
 import { DesktopMenu } from './menu/desktop';
 import { Searchbar } from './search-bar';
 import { User } from './user';
@@ -107,32 +107,4 @@ export const Header = (props: HeaderProps) => {
 			</header>
 		</Section>
 	);
-};
-
-export const HeaderSchema: SchemaObject<HeaderProps> = {
-	type: 'object',
-	title: 'Header - Lojas Torra',
-	properties: {
-		skipLazyLoadingSection: {
-			type: 'boolean',
-			title: 'Skip lazy loading',
-			description:
-				'Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para header.',
-			default: true,
-		},
-		sectionProps: SectionSchema,
-		alertCarousel: AlertCarouselSchema,
-		links: {
-			type: 'array',
-			title: 'Links do header',
-			items: CustomLinkSchema,
-		},
-		menu: MenuSchema,
-		useAlgoliaAutocomplete: {
-			type: 'boolean',
-			title: 'Autocomplete Algolia',
-			description: 'Usa Algolia no autocomplete do header (requer NEXT_PUBLIC_ALGOLIA_* em vtex.env).',
-			default: true,
-		},
-	},
 };

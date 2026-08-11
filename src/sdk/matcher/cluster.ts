@@ -14,20 +14,3 @@ export const clusterMatcher: Matcher<ClusterMatcherProps> = (matcher, context) =
 		) ?? false
 	);
 };
-
-export const ClusterSchema: SchemaObject<ClusterMatcherProps> = {
-	type: 'object',
-	title: 'Cluster',
-	description: 'Defina o cluster onde o elemento deve ser exibido',
-	properties: {
-		matcherType: {
-			type: 'string',
-			enum: ['cluster'],
-			default: 'cluster',
-		},
-		value: {
-			title: 'ID do cluster',
-			type: 'string',
-		},
-	},
-};

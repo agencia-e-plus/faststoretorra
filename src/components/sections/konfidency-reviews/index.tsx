@@ -3,5 +3,3 @@ import { KonfidencyReviews as KonfidencyReviewsComponent, KonfidencyReviewsProps
 export const KonfidencyReviews = (props: KonfidencyReviewsProps) => {
 	return <KonfidencyReviewsComponent {...props} />;
 };
-
-export { KonfidencyReviewsSchema } from './KonfidencyReviews';

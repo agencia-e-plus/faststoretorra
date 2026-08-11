@@ -4,7 +4,7 @@ import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
 import { formatUrl } from '../../../../utils/formatUrl';
 import { Icon } from '../../../ui/Icon';
 import { Select } from '../../../ui/Select';
-import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
+import { Section, SectionProps } from '../../../ui/Section';
 
 export type InstitutionalLink = {
 	url: string;
@@ -137,12 +137,4 @@ export const InstitutionalMenu = (props: InstitutionalMenuProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const InstitutionalMenuSchema: SchemaObject<InstitutionalMenuProps> = {
-	type: 'object',
-	title: 'Institutional Menu - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-	},
 };

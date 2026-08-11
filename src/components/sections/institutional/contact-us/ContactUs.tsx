@@ -1,5 +1,5 @@
-import { Section, SectionProps, SectionSchema } from '../../../ui/Section';
-import { ContactUsItem, ContactUsItemSchema, type ContactUsItemData } from './ContactUsItem';
+import { Section, SectionProps } from '../../../ui/Section';
+import { ContactUsItem, type ContactUsItemData } from './ContactUsItem';
 
 export interface ContactUsCard {
 	label: string;
@@ -11,20 +11,6 @@ export interface ContactUsProps {
 	title?: string;
 	cards: ContactUsCard[];
 }
-
-const ContactUsCardSchema: SchemaObject<ContactUsCard> = {
-	type: 'object',
-	title: 'Card',
-	properties: {
-		label: { type: 'string', title: 'Título' },
-		items: {
-			type: 'array',
-			title: 'Itens',
-			items: ContactUsItemSchema,
-		},
-	},
-	required: ['label', 'items'],
-};
 
 export const ContactUs = ({ sectionProps, cards, title }: ContactUsProps) => {
 	return (
@@ -49,19 +35,4 @@ export const ContactUs = ({ sectionProps, cards, title }: ContactUsProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const ContactUsSchema: SchemaObject<ContactUsProps> = {
-	type: 'object',
-	title: 'Contact Us - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		title: { type: 'string', title: 'Título' },
-		cards: {
-			type: 'array',
-			title: 'Cards',
-			items: ContactUsCardSchema,
-		},
-	},
-	required: ['cards'],
 };

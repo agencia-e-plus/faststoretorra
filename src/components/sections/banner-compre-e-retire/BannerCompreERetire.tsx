@@ -1,7 +1,7 @@
 import { twMerge } from 'tailwind-merge';
 
 import { RichText } from '../../ui/RichText';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 
 export interface BannerCompreERetireProps {
 	sectionProps: SectionProps;
@@ -48,32 +48,4 @@ export const BannerCompreERetire = ({
 			</div>
 		</Section>
 	);
-};
-
-export const BannerCompreERetireSchema: SchemaObject<BannerCompreERetireProps> = {
-	type: 'object',
-	title: 'Banner Compre E Retire - Lojas Torra',
-	properties: {
-		sectionProps: SectionSchema,
-		text: {
-			type: 'string',
-			title: 'Texto',
-			widget: { 'ui:widget': 'draftjs-rich-text' },
-		},
-		banner: {
-			type: 'string',
-			title: 'Banner desktop',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		bannerMobile: {
-			type: 'string',
-			title: 'Banner mobile',
-			widget: { 'ui:widget': 'media-gallery' },
-		},
-		bannerAlt: {
-			type: 'string',
-			title: 'Texto alternativo do banner',
-		},
-	},
-	required: ['text', 'banner', 'bannerMobile', 'bannerAlt'],
 };

@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 import { Icon } from '../../ui/Icon';
-import { Section, SectionProps, SectionSchema } from '../../ui/Section';
+import { Section, SectionProps } from '../../ui/Section';
 import { TEXT_ROW_MOCK } from './text-row.mock';
 
 export interface TextRowProps {
@@ -64,22 +64,4 @@ export const TextRow = ({ sectionProps, texts }: TextRowProps) => {
 			</div>
 		</Section>
 	);
-};
-
-export const TextRowSchema: SchemaObject<TextRowProps> = {
-	type: 'object',
-	title: 'Text Row - Lojas Torra',
-	default: TEXT_ROW_MOCK,
-	properties: {
-		sectionProps: SectionSchema,
-		texts: {
-			type: 'array',
-			title: 'Textos',
-			items: {
-				type: 'string',
-				title: 'Texto',
-			},
-		},
-	},
-	required: ['texts'],
 };

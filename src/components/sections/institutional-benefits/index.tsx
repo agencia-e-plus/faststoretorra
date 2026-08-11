@@ -6,5 +6,3 @@ import {
 export const InstitutionalBenefits = (props: InstitutionalBenefitsProps) => {
 	return <InstitutionalBenefitsComponent {...props} />;
 };
-
-export { InstitutionalBenefitsSchema } from './InstitutionalBenefits';

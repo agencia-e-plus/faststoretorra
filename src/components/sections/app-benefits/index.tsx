@@ -3,5 +3,3 @@ import { AppBenefits as AppBenefitsComponent, AppBenefitsProps } from './AppBene
 export const AppBenefits = (props: AppBenefitsProps) => {
 	return <AppBenefitsComponent {...props} />;
 };
-
-export { AppBenefitsSchema } from './AppBenefits';
