@@ -35,7 +35,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		const home = Object.values(blocks).find((block) => block.path === '/');
 		const pages = Object.entries(blocks).filter(([key]) => key.startsWith('pages-'));
 
-		expect(pages).toHaveLength(148);
+		expect(pages).toHaveLength(249);
 		for (const [, page] of pages) {
 			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'header')).toBe(true);
 			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'footer')).toBe(true);
@@ -89,7 +89,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 
 	test('lists every imported landing page and resolves a specific one by slug', async () => {
 		const all = await clientCreatedBeforePatch.listEntries(params('landingPage'));
-		expect(all.totalItems).toBe(139);
+		expect(all.totalItems).toBe(240);
 
 		const page = await clientCreatedBeforePatch.getEntryBySlug(
 			params('landingPage', { slug: '/tendencia-acessorios' }),
