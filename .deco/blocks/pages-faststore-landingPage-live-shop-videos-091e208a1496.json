@@ -1,0 +1,322 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Live Shop Videos",
+	"path": "/live-shop-videos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"label": "Lives",
+					"url": "/live-shop-videos"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/VideoGrid.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Confira as lives passadas:",
+			"mainVideoKey": "6qOrCoa-dWw",
+			"backgroundSrc": "https://decoims.com/lojastorra-2/e71574e8-4cd6-4a7c-b710-a5ce76331212/1742418196674-508819f3-fff6-4356-b4ff-494ecc1b6965.jpg",
+			"videos": [
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2023-12-30T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2023-11-12T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "Live 02/09",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				},
+				{
+					"videoKey": "6qOrCoa-dWw",
+					"date": "2001-02-24T03:00:00.000Z",
+					"theme": "Moda Praia",
+					"description": "Nova coleção da moda praia."
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SocialMedia.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Acompanhe em nossas redes sociais:",
+			"socials": [
+				{
+					"icon": "Facebook",
+					"iconWidth": "11",
+					"iconHeight": "23",
+					"bgColor": "#206ae5"
+				},
+				{
+					"icon": "Instagram",
+					"iconWidth": "27",
+					"iconHeight": "26",
+					"bgColor": "#fc4d7c"
+				},
+				{
+					"icon": "Youtube",
+					"iconWidth": "27",
+					"iconHeight": "26",
+					"bgColor": "#e50002"
+				},
+				{
+					"icon": "Tiktok",
+					"iconWidth": "27",
+					"iconHeight": "26",
+					"bgColor": "#09001e"
+				},
+				{
+					"icon": "WhatsApp",
+					"iconWidth": "25",
+					"iconHeight": "25",
+					"bgColor": "#12cb51"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/ProductShelf.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Aproveite o que está aqui",
+			"searchProps": {
+				"type": "advanced",
+				"term": "blusa",
+				"first": 12,
+				"sort": "price_desc"
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/live-shop-videos",
+		"title": "Live Shop Videos",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/live-shop-videos",
+			"title": "Live Shop Videos",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "091e208a1496",
+		"id": "091e208a1496",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 15,
+		"routePrimary": true,
+		"originalSlug": "/live-shop-videos",
+		"pageKind": "content"
+	}
+}

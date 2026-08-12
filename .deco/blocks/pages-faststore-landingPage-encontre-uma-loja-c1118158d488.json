@@ -1,0 +1,56 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Encontre uma Loja",
+	"path": "/encontre-uma-loja",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/OurStores.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mobile": "https://decoims.com/lojastorra-2/51cb99a3-4511-4c08-a14c-df9f5e0ea639/1742417847865-d970aad2-b375-40a8-a08c-2108325f7efd.webp",
+			"desktop": "https://decoims.com/lojastorra-2/0ec00d68-3455-4191-8c49-a2757d5df8f1/1742417849217-80eec530-d6df-4d2d-aa43-c803e7ec1cf9.webp",
+			"alt": "Background",
+			"preload": true
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/encontre-uma-loja",
+		"title": "Encontre uma Loja",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/encontre-uma-loja",
+			"title": "Encontre uma Loja",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "c1118158d488",
+		"id": "c1118158d488",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 11,
+		"routePrimary": true,
+		"originalSlug": "/encontre-uma-loja",
+		"pageKind": "content"
+	}
+}

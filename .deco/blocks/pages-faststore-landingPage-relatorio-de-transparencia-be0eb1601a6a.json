@@ -1,0 +1,106 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Relatório de Transparência",
+	"path": "/relatorio-de-transparencia",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"label": "Relatório de Transparência",
+					"url": "/relatorio-de-transparencia"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Relatório de Transparência e Igualdade Salarial ",
+			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/185f7d24-ad52-4da4-a418-892962b47b0c/Relatorio-de-Igualdade-Salarial---TACC.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/3bbfb938-10c5-43d3-9ec7-5b5acf9536be/Relatorio-de-Igualdade-Salarial---MR3.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/f7986fd9-2145-4ff5-a069-933d8cd61f71/Relatorio-de-Igualdade-Salarial---Magazine-Bko.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/relatorio-de-transparencia",
+		"title": "Relatório de Transparência",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/relatorio-de-transparencia",
+			"title": "Relatório de Transparência",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "be0eb1601a6a",
+		"id": "be0eb1601a6a",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 24,
+		"routePrimary": true,
+		"originalSlug": "/relatorio-de-transparencia",
+		"pageKind": "content"
+	}
+}

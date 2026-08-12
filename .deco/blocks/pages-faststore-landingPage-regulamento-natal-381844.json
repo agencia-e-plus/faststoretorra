@@ -1,0 +1,106 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Regulamento Natal",
+	"path": "/regulamento-natal",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Regulamento da Promoção",
+			"section": "<h2 style=\"text-align: center\">“NATAL TORRA 2025”&nbsp;</h2><p><br><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A Campanha Dia das Crianças Torra oferece brinde a cada R$120,00 de compras em produtos do setor infantil da Lojas Torra, durante o período da campanha.&nbsp;</span></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Vamos descobrir como funciona a promoção Dia das Crianças Torra?</span></strong></p><p></p><ol><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Quais são as empresas participantes?</span></strong></p></li></ol><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Todas as unidades da Lojas Torra participam desta promoção, assim como o e-commerce&nbsp; (site e aplicativo) da Magazine Torra Torra LTDA.</span></p><p></p><ol start=\"2\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Quem pode ganhar o brinde?</span></strong></p></li></ol><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Qualquer pessoa que efetuar compra no valor pré-determinado no setor infantil da Lojas Torra. A cada R$120,00 comprados do setor infantil, a pessoa pode escolher um dos brindes disponíveis no momento da compra.</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">O cupom fiscal será carimbado e rubricado para indicar que o brinde já foi retirado.&nbsp;</span></p><p></p><ol start=\"3\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Qual o período da Promoção?</span></strong></p></li></ol><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A promoção é válida no período de 8h do dia 22/09/2025 até 22h do dia 12/10/2025 exclusivamente para o e-commerce (site e aplicativo) que vai ter a promoção antecipada.&nbsp;</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Para as lojas físicas, a promoção é válida de 8h do dia 24/09/2025 até 22h do dia 12/10/2025.</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A promoção pode ser encerrada antes, quando os brindes esgotarem. Os brindes não terão reposição e nem serão remanejados entre as unidades Lojas Torra.&nbsp;</span></p><p></p><ol start=\"4\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Posso somar as notas para ganhar um brinde?</span></strong></p></li></ol><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Não será permitida a somatória de notas fiscais para atingir o valor de R$ 120,00 (cento e vinte reais) para participar da promoção, bem como os valores residuais resultantes dos valores excedentes a R$ 120,00 (cento e vinte reais) ou seus múltiplos em cada compra realizada será desprezado, bem como não poderá ser transferido a terceiros.</span></p><p></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span><u><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Exemplificativamente</span></u><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">: uma compra no valor de R$ 250,00 (duzentos e cinquenta reais) dará ao cliente participante o direito a 2 (dois) brindes, sendo que, o valor residual de R$ 10,00 (dez reais) será desprezado para fins de cadastro na promoção e obtenção de outro brinde.</span></p><p><br></p><ol start=\"5\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Quais são os brindes disponíveis na Promoção Dia das Crianças Torra?</span></strong></p></li></ol><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Os brindes disponíveis são copos de 350 ml ou compartimentos com tampa. Cada brinde possui a estampa de um personagem:</span></p><ul><li><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Stitch;</span></p></li><li><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Minnie;</span></p></li><li><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Homem Aranha;</span></p></li><li><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Hello Kitty;</span></p></li><li><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Batman.</span></p></li></ul><p></p><ol start=\"6\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Como eu faço para receber o meu brinde?</span></strong></p></li></ol><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">O brinde será entregue pelo promotor de caixa da Loja Torra no momento da efetuação da compra em loja física. Para o e-commerce, o brinde será escolhido ao finalizar o pedido e, conforme disponibilidade, será enviado juntamente ao pedido.&nbsp;</span></p><p></p><ol start=\"7\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Divulgação dos brindes na internet</span></strong></p></li></ol><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A imagem ilustrativa do prêmio será exibida ao público por meio das peças promocionais da Loja Torra.&nbsp;</span></p><p></p><ol start=\"8\"><li><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Informações adicionais</span></strong></p></li></ol><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Os participantes poderão ser excluídos automaticamente da promoção em caso de suspeita de fraude, de não preenchimento dos requisitos previamente determinados de acordo com as regras do regulamento da promoção.</span></p><p></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A responsabilidade da empresa promotora com o participante contemplado encerra-se no momento da entrega do prêmio, não cabendo ao contemplado discutir ou redefinir as condições e/ou premissas da promoção ou do prêmio.</span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">&nbsp;</span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Nos termos da legislação em vigor, não será permitida a conversão do prêmio em dinheiro ou, ainda, a sua substituição por outro, bem como a transferência do prêmio à terceiro, que não o contemplado, em data anterior à sua efetiva entrega e integralização ao patrimônio deste.</span></p><p></p><ol start=\"9\"><li><p style=\"text-align: justify\"><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Certificado de Autorização da promoção Dia das Crianças Torra</span></strong></p></li></ol><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">CERTIFICADO DE AUTORIZAÇÃO SPA/MF Nº. 02.044032/2025</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Para verificar a autenticidade do Regulamento, acesse a opção 'Consulta Pública da Promoção Comercial', no endereço </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://scpc.seae.fazenda.gov.br\"><u><span style=\"color: rgb(17, 85, 204); font-size: 11pt\">https://scpc.seae.fazenda.gov.br</span></u></a><span style=\"color: rgb(0, 0, 0); font-size: 11pt\"> e informe o número do Certificado de Autorização.</span></p><p></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A participação na presente Promoção caracteriza, por si, a aceitação por parte dos consumidores participantes de todos os termos e condições estabelecidos neste regulamento.</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Confira o regulamento completo neste link.&nbsp;</span></p><p></p><h2><span style=\"color: rgb(0, 0, 0); font-size: 16pt\">Leve 5 pague 4</span></h2><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Você amou os brindes do Dia das Crianças Torra?</span><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\"> Então prepare-se para mais benefícios nesta campanha de Dia das Compras.&nbsp;</span></strong></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Durante a Campanha,</span><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\"> a cada 5 produtos infantis comprados, 1 produto sai de graça</span></strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">. Isso mesmo, na sua compra de 5 itens, você ganha o produto mais barato de presente.&nbsp;</span></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Esse mega desconto é válido para todas as unidades de loja física, para o site e também para o APP Torra.&nbsp;</span></strong></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Como funciona a promoção?</span></strong></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Escolha as peças no site ou APP Torra, escolha a numeração e coloque as peças no carrinho. Ao finalizar o pedido, o desconto vai ser aplicado diretamente no seu carrinho.&nbsp;</span></p><p></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">A sua compra deu R$120,00 ou mais?</span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Então não esqueça de escolher os seus brindes.</span></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Qual o período da Promoção?</span></strong></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Para o e-commerce (site e APP), a promoção é válida desde as 8h do dia 22/09/2025 até&nbsp; 22h do dia 12/10/2025</span></strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">, assim como a dinâmica dos brindes. Para a loja física, a promoção é válida desde as 8h do dia 24/09/2025 até 12/10/2025.</span></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Na Torra, o Dia das Crianças é recheado de presentes e benefícios.&nbsp;</span></strong></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/dia-das-criancas?page=1\"><strong>Compre agora!</strong></a></p>"
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<pre><code>&lt;p style=\"text-align: center;\" data-mce-style=\"text-align: center;\"&gt;&lt;a class=\"btn group hover:bg-primary-700 itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-primary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://decoims.com/lojastorra-2/ab331ced-ddfd-4b70-81a8-63f020183a5b/Torra-Torra-12-vale-brinde_NC_Regulamento_Aditamento.pdf\" target=\"_blank\" rel=\"noopener\" data-mce-style=\"color: #fff!important; text-decoration: none;\" data-mce-href=\"https://decoims.com/lojastorra-2/ab331ced-ddfd-4b70-81a8-63f020183a5b/Torra-Torra-12-vale-brinde_NC_Regulamento_Aditamento.pdf\"&gt;Veja o regulamento completo&lt;/a&gt;&lt;/p&gt;</code></pre>"
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"skipLazyLoadingSection": true,
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<h2>Roupas femininas: blusas, moletons, calças e mais!</h2><p>As roupas femininas disponíveis em nossa página acompanham as principais tendências do momento. Por aqui, você encontra calças, blusas, casacos, shorts e vestidos que estão sempre em alta, seja <strong>durante o verão ou o inverno</strong>.</p><p>A nossa principal missão é fazer você se sentir bem com o seu próprio estilo e personalidade. Para que isso seja possível, selecionamos peças com modelagens que se ajustam ao corpo e não marcam a silhueta.</p><p>Gostou da ideia? Então, continue rolando esta página e conheça a nossa seleção de moda feminina!</p><h3>Blusas femininas de manga longa, regata e mais</h3><p>É fato: toda mulher precisa de uma<a href=\"https://www.lojastorra.com.br/feminino/blusas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/blusas\"> blusinha feminina</a> para montar os seus looks. Não importa se a peça tenha um estilo básico, minimalista, sofisticado ou qualquer outro — ela é indispensável no seu dia a dia!</p><p><strong>Camisetas, cropped tops, blusas de alcinha, ciganinhas, batas</strong>… Enfim, qualquer um desses modelos são muito bem-vindos em seu guarda-roupa e com certeza dão um charme a mais para ele.</p><h3>Calças femininas: pantalona, wide leg e outras</h3><p>Nada melhor do que<a href=\"https://www.lojastorra.com.br/feminino/calcas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/calcas\"> comprar uma boa calça feminina</a>, concorda? Confortável, versátil e atemporal, a peça é encontrada em diferentes modelos: wide leg, skinny, flare, cargo e assim segue.</p><p>Mas não para por aí, viu? Nesta página, você escolhe entre opções fabricadas em algodão, jeans, malha ou moletom, que se adaptam em qualquer corpo e vestem <strong>do 36 ao 54 e do P ao G3</strong> —perfeito! 😍</p><h3>Moletom liso, estampado e de personagem</h3><p>O moletom é uma roupa-chave na seção de moda feminina. E a gente sabe muito bem o motivo, não é? Quentinho, cheio de estilo e personalidade, ele é perfeito para usar durante o inverno e em dias com a temperatura amena.</p><p>Para se enquadrar em seus looks, as nossas alternativas contam com<strong> cores, estampas e desenhos de personagens super estilosos</strong>. Sem dúvidas, o<a href=\"https://www.lojastorra.com.br/feminino/moletons\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/moletons\"> moletom perfeito para você investir</a> está aqui!</p><h3>Saias curtas, midis e longas</h3><p>Super fresquinhas e confortáveis, as<a href=\"https://www.lojastorra.com.br/feminino/saias\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/saias\"> saias</a> são companheiras fiéis para todas as ocasiões, desde eventos sociais até os momentos casuais com a família. Em outras palavras: o seu guarda-roupa precisa de, ao menos, uma peça com essa modelagem para ficar completo.</p><p>Não vai deixar de agarrar essa oportunidade, né? Aproveite que está em nossa página e escolha a sua saia — tem versões com <strong>comprimento longo, midi ou curto</strong>.</p><h3>Vestidos e macacões femininos</h3><p>Uma só peça e o visual está pronto: os<a href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\"> vestidos</a> e macaquinhos são as roupas favoritas de mulheres que gostam de praticidade na hora de montar os looks. Esse é o seu caso? Então, escolha entre as nossas opções com cores atemporais e estampas clássicas, como as de xadrez e florais.</p><h3>Shorts feminino: jeans, moletinho, poliéster</h3><p>Em nossa seleção de roupas femininas, você encontra um <a href=\"https://www.lojastorra.com.br/feminino/shorts-e-bermudas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/feminino/shorts-e-bermudas\">setor repleto de shorts </a>para aproveitar o seu verão. Tem modelos justos, soltinhos, com bolsos, desfiados e muito mais. Todos eles <strong>fabricados em tecidos respiráveis</strong> e que não incomodam o corpo, como o moletinho, o jeans, o algodão e o poliéster.</p><h2>Roupas da moda fitness e moda praia feminina</h2><p>Além de todas as nossas roupas básicas para o dia a dia, a nossa seleção oferece peças para os seus momentos de atividade física e lazer. Os nossos tecidos tecnológicos e modelagens inovadoras oferecem o conforto que você precisa para mexer o corpo e<strong> curtir a praia </strong>despreocupada.</p><p>E ainda não acabou: temos diversas outras categorias repletas de peças lindas esperando por você. Encha o carrinho e viva todas essas possibilidades!</p><p>Boas compras! 😉</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					}
+				},
+				{
+					"description": "<h2>Camisetas, camisas e polos masculinas: escolha peças do seu estilo</h2><p>A nossa linha de camisetas, camisas e&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/polos\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/polos\">polos</a>&nbsp;é incrível. Temos peças para quem tem um estilo mais casual, sério e social e também para quem é mais despojado, extrovertido e informal. Para facilitar a sua escolha, acompanhe abaixo detalhes sobre os principais destaques da categoria e escolha conforme o seu estilo.</p><p>Com o preço e a qualidade dos produtos da Lojas Torra, você vai encher o carrinho e gastar muito pouco. Na seção de camisetas, temos lindos modelos de manga curta, básicas e estampadas, nas mais diversas cores e temas.</p><p>Desde os estilos mais básicos que preferem peças na cor cinza, preta e tons claros até as cores vivas com estampas de séries, marcas e&nbsp;<a href=\"https://www.lojastorra.com.br/personagens/masculino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/personagens/masculino\">personagens</a>&nbsp;da Marvel, Os Simpsons, DC Comics, Warner e outros. Você também encontra modelos de times de futebol, e basquete e marcas de qualidade como Ecko Unlimited e Gangster. E como não poderia deixar de ser, as peças originais da Lojas Torra, é claro.</p><p>Além das camisetas, confira também as camisas sociais e polos para ocasiões mais formais e um estilo mais casual. Modelos básicos em&nbsp;<strong>diversas cores nos tamanhos P ao XGG.</strong></p><h2>Calças, shorts e bermudas masculinas: diversos estilos e modelagens</h2><p>Não importa o seu estilo, modelagem preferida ou tamanho de&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/calcas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/calcas\">calça</a>. Aqui na Lojas Torra você vai encontrar a peça perfeita. Você pode escolher entre&nbsp;<strong>calças tradicionais, skinny, slim, retas, joggers, croppeds, cargo, parachutes e outros tipos de modelagem.</strong>&nbsp;São diversos tipos de tecido e estilos que vão do fashion ao social e office.</p><p>Também é possível optar entre modelos de cintura média ou cintura baixa, conforme você se sentir mais confortável. Modelos básicos e discretos ou texturizados e rasgados para impactar com estilo.</p><p>Para épocas mais frias, combine as calças com os blusões de moletom e monte conjuntos perfeitos para a prática de esportes e passeios de final de semana.</p><p>Para os dias mais quentes, nossa categoria de&nbsp;<a href=\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/masculino/shorts-e-bermudas\">shorts e bermudas</a>&nbsp;também é muito diversificada. Modelos fitness para usar na academia, jeans com texturas para ocasiões casuais e vários modelos básicos para usar em casa e no dia a dia.</p><h2>Roupas masculinas adulto: linha completa na Lojas Torra</h2><p>Além dos destaques que citamos aqui — só para você ter o gostinho do que pode encontrar, filtre por&nbsp;<strong>estilos, marcas, modelagens, tamanhos, cores, tecidos</strong>&nbsp;e outras opções para encontrar com facilidade o que está buscando. Selecione as suas peças preferidas e separe no seu carrinho para escolher quais quer levar! Confira também nossa seção de&nbsp;<a href=\"https://www.lojastorra.com.br/calcados/masculino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/calcados/masculino\">calçados</a>.</p><p>A nossa dica é passear pela categoria sem pressa. Você vai se surpreender com o que pode encontrar e pode até acabar se deparando com a peça perfeita que você nem lembrava que estava precisando, é por isso que estamos aqui! Compre online e receba no conforto da sua casa.</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/regulamento-natal",
+		"title": "Regulamento Natal",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/regulamento-natal",
+			"title": "Regulamento Natal",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "381844",
+		"id": "381844",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 5,
+		"routePrimary": true,
+		"originalSlug": "/regulamento-natal",
+		"pageKind": "content"
+	}
+}
