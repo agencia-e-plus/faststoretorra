@@ -1,0 +1,87 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Política de Entrega",
+	"path": "/institucional/politica-de-entrega",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Política de Entrega",
+					"url": "/institucional/politica-de-entrega"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/InstitutionalMenu.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Política de Entrega",
+			"section": "<p>As Lojas Torra oferecem as seguintes opções de entrega: Correios e transportadoras.</p><p>Para consultar o rastreamento do seu pedido junto a transportadora ou Correios, clique em \"meus pedidos” no menu superior do site.</p><p></p><p>As entregas serão realizadas de segunda a sexta das 8h às 20h, exceto feriado, podendo ser recebidas por terceiros, mediante a assinatura e número do documento.</p><p>São efetuadas três tentativas de entrega em dias úteis. Sem sucesso na entrega, o produto será devolvido ao nosso centro de distribuição.</p><p></p><p>Para consultar o prazo e o valor do frete para sua localidade, basta colocar um ou mais produtos na sacola de compras e adicionar o CEP para onde quer a entrega do seu pedido.</p><p></p><p><strong>FRETE GRÁTIS EM COMPRAS COM VALOR MÍNIMO ESTIPULADO</strong></p><p></p><p>Os valores cobrados pelo frete são exatamente os valores dos parceiros de entrega das Lojas Torra.</p><p>Em alguns momentos, a Loja Virtual Torra poderá efetuar promoção de frete grátis com um valor mínimo definido. Fique atenta a essas oportunidades e confira as condições.</p><p></p><p>Não entregamos/expedimos compras para o exterior. Não realizamos entrega em Caixa Postal.</p><p>Após a finalização do seu pedido, não será possível alteração do endereço de entrega. O cadastro de endereço deve ser realizado diretamente em seu cadastro no site ou no ato da compra. No caso dessa necessidade, deverá ser solicitado o cancelamento e a realização de um novo pedido.</p><p></p><p><strong>ENTREGA TURBO</strong></p><p>Oferecemos a opção de Entrega Turbo para regiões selecionadas na cidade de São Paulo:</p><p></p><pre><code>&lt;table style=\"font-family: Lato, sans-serif; border: 1px solid rgb(222, 222, 223); height: 100%; width: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 1px; text-align: left; background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); padding: 5px;\" class=\"mce-item-table\"&gt;\n\n  &lt;thead&gt;\n\n    &lt;tr&gt;\n\n      &lt;th style=\"background-color: rgb(236, 239, 241); color: rgb(0, 0, 0); padding: 5px; border-width: 1px; border-style: solid; border-color: rgb(222, 222, 223);\"&gt;CEP Inicio&lt;/th&gt;\n\n      &lt;th style=\"background-color: rgb(236, 239, 241); color: rgb(0, 0, 0); padding: 5px; border-width: 1px; border-style: solid; border-color: rgb(222, 222, 223);\"&gt;CEP Fim&lt;/th&gt;\n\n      &lt;th style=\"background-color: rgb(236, 239, 241); color: rgb(0, 0, 0); padding: 5px; border-width: 1px; border-style: solid; border-color: rgb(222, 222, 223);\"&gt;Bairro SP&lt;/th&gt;\n\n    &lt;/tr&gt;\n\n  &lt;/thead&gt;\n\n  &lt;tbody&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01000-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01099-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Centro&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01100-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01199-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Bom Retiro&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01200-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01299-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Vila Buarque&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01300-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01399-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Consolação&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01400-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01499-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Jardins&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01500-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;01599-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Liberdade&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02000-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02099-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Santana&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02100-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02199-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Vila Maria&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02200-000&lt;/td&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02299-999&lt;/td&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Jaçanã e Tucuruvi&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02300-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02399-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Tremembé&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02400-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02499-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Mandaqui&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02500-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02599-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Casa Verde&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02600-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02699-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Cachoeirinha&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02700-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;02799-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Limão&lt;/td&gt;&lt;/tr&gt;\n\n    &lt;tr&gt;&lt;td style=\"white-space: break-spaces;padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;03000-000&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;03099-999&lt;/td&gt;&lt;td style=\"padding: 5px; border: 1px solid rgb(222, 222, 223);\"&gt;Brás&lt;/td&gt;&lt;/tr&gt;\n\n  &lt;/tbody&gt;\n\n&lt;/table&gt;</code></pre><p></p><p>- Válido para compras realizadas até 12h do mesmo dia.</p><p>- A Entrega Turbo possui valor fixo de R$14,90 para todos os CEPs contemplados.</p><p>- Válido para todo site e APP, exceto departamento de Casa.</p><p>- Serviço disponível exclusivamente em dias úteis, de segunda à sexta-feira.</p><p>- Durante o período de Black Friday, e adicionado 1 dia no prazo de entrega, já informado antes de concluir a compra</p><p></p><p><strong>DÚVIDAS? ENTRE EM CONTATO COM A CENTRAL DE ATENDIMENTO AO CLIENTE!</strong></p>"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/institucional/politica-de-entrega",
+		"title": "Política de Entrega",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/institucional/politica-de-entrega",
+			"title": "Política de Entrega",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "5429eba94411",
+		"id": "5429eba94411",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 18,
+		"routePrimary": true,
+		"originalSlug": "/institucional/politica-de-entrega",
+		"pageKind": "content"
+	}
+}

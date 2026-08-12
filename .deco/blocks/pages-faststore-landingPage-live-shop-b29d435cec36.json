@@ -1,0 +1,143 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Live Shop",
+	"path": "/live-shop",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"label": "Live Shop - Torra",
+					"url": "/live-shop"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/BannerWithForm.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"backgroundSrc": "https://decoims.com/lojastorra-2/64c218cc-71e8-4b96-b2fd-6265462209f7/1742417677338-b91b6516-7751-4e94-95e5-6e2152386397.jpg",
+			"desktopHeight": 480,
+			"mobileHeight": 800,
+			"banner": {
+				"alt": "live shop torra",
+				"src": "https://decoims.com/lojastorra-2/a7070a80-a11b-45c9-9855-a9efd3521e61/1742417675399-0d710ce5-c94d-4b1a-b26b-94e48211600c.png",
+				"width": 570,
+				"height": 474
+			},
+			"title": "<p><strong>Venha participar</strong> da nossa live!</p>"
+		},
+		{
+			"__resolveType": "site/sections/TextRow.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"texts": [
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop",
+				"Live Shop"
+			]
+		},
+		{
+			"__resolveType": "site/sections/AppBenefits.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"benefits": [
+				{
+					"icon": "Gift",
+					"iconWidth": 33,
+					"iconHeight": 37,
+					"text": "Sorteio Surpresa"
+				},
+				{
+					"icon": "DiscountTag",
+					"iconWidth": 39,
+					"iconHeight": 39,
+					"text": "Descontos Exclusivos "
+				},
+				{
+					"icon": "Person",
+					"iconWidth": 40,
+					"iconHeight": 40,
+					"text": "Convidados Especiais"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/live-shop",
+		"title": "Live Shop",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/live-shop",
+			"title": "Live Shop",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "b29d435cec36",
+		"id": "b29d435cec36",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 14,
+		"routePrimary": true,
+		"originalSlug": "/live-shop",
+		"pageKind": "content"
+	}
+}

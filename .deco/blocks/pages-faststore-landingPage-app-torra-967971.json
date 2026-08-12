@@ -1,0 +1,156 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "App Torra ",
+	"path": "/app-torra",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Baixe o App",
+					"url": "/app-torra"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/BannerFullWidth.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://decoims.com/lojastorra-2/9cabdcfe-7689-43f9-a852-44cad9ddcbba/Banner_Topo_Desktop.png",
+				"width": 469
+			},
+			"mobile": {
+				"src": "https://decoims.com/lojastorra-2/680b2625-ac72-40d9-a98b-00b2e964428c/Banner_Topo_Mobile.png",
+				"width": 578
+			},
+			"alt": "Baixe o APP Torra. Vem conhecer os benefícios! Ganhe 10% de desconto na primeira compra.",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93"
+		},
+		{
+			"__resolveType": "site/sections/ThreeBannerGrid.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"OneImage": {
+				"src": "https://decoims.com/lojastorra-2/77f11145-0514-4e86-83f4-a62f36a5b4ac/10X-sem-juros.png",
+				"height": 133,
+				"width": 210
+			},
+			"TwoImage": {
+				"src": "https://decoims.com/lojastorra-2/7661933c-ef57-4042-a7db-5313d692291c/Clique-e-Retire.png",
+				"height": 133,
+				"width": 311
+			},
+			"ThreeImage": {
+				"src": "https://decoims.com/lojastorra-2/483bca88-f38e-4b32-8f42-1da474992e38/diferenciais.png",
+				"height": 263,
+				"width": 720
+			},
+			"mainImageOnLeft": false
+		},
+		{
+			"__resolveType": "site/sections/CallToActionApp.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mainImage": {
+				"src": "https://decoims.com/lojastorra-2/82482614-a69a-4f9f-8bdf-aa397f41211d/modelo-aplicativo-celular.png",
+				"height": 600,
+				"width": 543,
+				"external": false
+			},
+			"title": "<p>Lojas Torra na <br>palma da sua mão</p>",
+			"description": "<p>Aproveite a <strong>moda do preço baixo </strong>na palma da sua mão! Baixe o APP Torra e garanta mais facilidade, rapidez e segurança.<br><span class=\"text-secondary-700\" style=\"font-size: 16pt;\" data-mce-style=\"font-size: 16pt;\"><strong>Leve a Torra com você!</strong></span></p><p><br data-mce-bogus=\"1\"></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://decoims.com/lojastorra-2/d620cfd2-31f2-4f6b-9bf3-35fc38fa66ef/hugeicons_dress-03.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://decoims.com/lojastorra-2/d620cfd2-31f2-4f6b-9bf3-35fc38fa66ef/hugeicons_dress-03.png\">Compra facilitada</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Tudo que você precisa em moda feminina, masculina, infantil e calçados. E também o nosso departamento de Casa: cama, mesa e banho. </span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://decoims.com/lojastorra-2/66dc1881-2ee2-44bb-b6f1-cd78aa4a98f1/mynaui_mobile.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://decoims.com/lojastorra-2/66dc1881-2ee2-44bb-b6f1-cd78aa4a98f1/mynaui_mobile.png\">Acesso ao Cartão Torra&nbsp;</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Acesse o Cartão Torra diretamente da sua casa: veja o seu limite, o resumo das faturas, pague a sua fatura com PIX ou boleto e muito mais!</span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://decoims.com/lojastorra-2/468df84b-95e4-4e40-8e36-9345b0b5217c/ri_heart-line.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://decoims.com/lojastorra-2/468df84b-95e4-4e40-8e36-9345b0b5217c/ri_heart-line.png\">Salvar os Favoritos</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Clique no coração e encontre os seus produtos favoritos com facilidade. Só não vai deixar esgotar, tá bom?</span></p><p><span class=\"text-primary-700 font-extrabold\" style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\" data-mce-style=\"font-size: 16pt; display: flex; flex-direction: row; align-items: center;\"><img class=\"mr-2\" src=\"https://decoims.com/lojastorra-2/ce803462-cb84-48cd-b049-21ff3a557b41/carbon_notification.png\" width=\"31&quot;\" height=\"31\" data-mce-src=\"https://decoims.com/lojastorra-2/ce803462-cb84-48cd-b049-21ff3a557b41/carbon_notification.png\">Ative as Notificações</span></p><p><span style=\"font-size: 12pt;\" data-mce-style=\"font-size: 12pt;\">Receba as notificações e não perca as promoções e novidades que chegam todos os dias no APP Torra para você.</span></p>",
+			"mainImageOnLeft": true
+		},
+		{
+			"__resolveType": "site/sections/BannerFullWidth.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://decoims.com/lojastorra-2/36776898-0cce-4244-86c6-9e113efe725e/banner-download-app-desktop.png",
+				"width": 340
+			},
+			"mobile": {
+				"src": "https://decoims.com/lojastorra-2/fa5927f6-66a1-4d4f-bc65-8facf63585fc/banner-download-app-mobile.png",
+				"width": 578
+			},
+			"alt": "Baixe o APP Torra. Vem conhecer os benefícios! Ganhe 10% de desconto na primeira compra.",
+			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/app-torra",
+		"title": "App Torra ",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/app-torra",
+			"title": "App Torra ",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "967971",
+		"id": "967971",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 0,
+		"routePrimary": true,
+		"originalSlug": "/app-torra",
+		"pageKind": "content"
+	}
+}

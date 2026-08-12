@@ -38,6 +38,10 @@
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Lb25maWRlbmN5UmV2aWV3cy50c3g=",
 					"namespace": "site"
 				},
+				"site/sections/SocialMedia.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+					"namespace": "site"
+				},
 				"site/sections/AboutUs.tsx": {
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 					"namespace": "site"
@@ -60,6 +64,10 @@
 				},
 				"site/sections/BannerFullWidth.tsx": {
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
+					"namespace": "site"
+				},
+				"site/sections/BannerWithButton.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
 					"namespace": "site"
 				},
 				"site/sections/CampaignCarouselPLP.tsx": {
@@ -150,6 +158,10 @@
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9QYWdlQmxhY2tGcmlkYXkudHN4",
 					"namespace": "site"
 				},
+				"site/sections/ImageGallery.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+					"namespace": "site"
+				},
 				"site/sections/DashboardHeader.tsx": {
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 					"namespace": "site"
@@ -164,6 +176,10 @@
 				},
 				"site/sections/GlobalConfig.tsx": {
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
+					"namespace": "site"
+				},
+				"site/sections/VideoGrid.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
 					"namespace": "site"
 				},
 				"site/sections/ProductDetails.tsx": {
@@ -736,6 +752,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 							},
@@ -758,6 +778,10 @@
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+							},
+							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 							},
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -848,6 +872,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 							},
@@ -862,6 +890,10 @@
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+							},
+							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 							},
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -1079,6 +1111,10 @@
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 										},
 										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+										},
+										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 										},
@@ -1101,6 +1137,10 @@
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+										},
+										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 										},
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -1191,6 +1231,10 @@
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 										},
 										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+										},
+										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 										},
@@ -1205,6 +1249,10 @@
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+										},
+										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 										},
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -1290,6 +1338,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 							},
@@ -1312,6 +1364,10 @@
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+							},
+							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 							},
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -1402,6 +1458,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 							},
@@ -1416,6 +1476,10 @@
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+							},
+							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 							},
 							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -1495,6 +1559,10 @@
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 										},
 										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+										},
+										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 										},
@@ -1517,6 +1585,10 @@
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+										},
+										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 										},
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -1607,6 +1679,10 @@
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 										},
 										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+										},
+										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 										},
@@ -1621,6 +1697,10 @@
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+										},
+										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 										},
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -1726,6 +1806,10 @@
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 															},
 															{
+																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+															},
+															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 															},
@@ -1748,6 +1832,10 @@
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+															},
+															{
+																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 															},
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -1838,6 +1926,10 @@
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 															},
 															{
+																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+															},
+															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 															},
@@ -1852,6 +1944,10 @@
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+															},
+															{
+																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 															},
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -3385,6 +3481,306 @@
 					}
 				}
 			},
+			"c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props": {
+				"type": "object",
+				"properties": {
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true,
+						"title": "Texto"
+					},
+					"socials": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/Resolvable"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"icon": {
+											"type": "string",
+											"enum": [
+												"Alert",
+												"App",
+												"Arrow",
+												"ArrowDown",
+												"ArrowLeft",
+												"ArrowLeftCircle",
+												"ArrowLeftCircleBg",
+												"ArrowLeftCircleCart",
+												"ArrowLeftCircleDark",
+												"ArrowLeftVar",
+												"ArrowRight",
+												"ArrowRightCircle",
+												"ArrowRightCircleBg",
+												"ArrowRightCircleDark",
+												"ArrowRightDown",
+												"ArrowRightVar",
+												"ArrowsPointingOut",
+												"Bag",
+												"BannerArrowLeft",
+												"Bars3",
+												"Bars3White",
+												"Blog",
+												"BlogWithB",
+												"BreadcrumbArrow",
+												"BuyTogetherChecked",
+												"Calculator",
+												"Card",
+												"Chat",
+												"Check",
+												"Checked",
+												"CheckoutBag",
+												"CheckoutBuyTogetherEqual",
+												"CheckoutBuyTogetherPlus",
+												"CheckoutChevronDown",
+												"CheckoutEdit",
+												"CheckoutGift",
+												"CheckoutHomePin",
+												"CheckoutInputCheck",
+												"CheckoutLock",
+												"CheckoutMapPin",
+												"CheckoutMapPinStar",
+												"CheckoutMinus",
+												"CheckoutMobileMinus",
+												"CheckoutMobilePlus",
+												"CheckoutMoney",
+												"CheckoutPin",
+												"CheckoutPlus",
+												"CheckoutRedudantX",
+												"CheckoutRefresh",
+												"CheckoutShipping",
+												"CheckoutTrash",
+												"CheckoutUnion",
+												"CheckoutWarning",
+												"ChevronDown",
+												"ChevronDownOld",
+												"ChevronLeft",
+												"ChevronRight",
+												"ChevronUp",
+												"Circle",
+												"Clipboard",
+												"Close",
+												"Close-Cookie",
+												"Close-Shipping",
+												"CollapsableArrow",
+												"creditCard",
+												"DebitCard",
+												"Deco",
+												"Delivery",
+												"DescChevronDown",
+												"DescChevronUp",
+												"Diners",
+												"Discord",
+												"Discount",
+												"DiscountRounded",
+												"DiscountTag",
+												"DiscountWithBg",
+												"DownloadApp",
+												"Ellipse",
+												"Elo",
+												"Email",
+												"EPlus",
+												"Facebook",
+												"FaleConosco",
+												"Faq",
+												"Filter",
+												"FilterBars",
+												"FilterList",
+												"FindStore",
+												"FindStoreWhite",
+												"FreeShipping",
+												"Gift",
+												"Heart",
+												"Help",
+												"Home",
+												"Horizontal3Bars",
+												"House",
+												"Hypercard",
+												"Info",
+												"InputError",
+												"InputSuccess",
+												"Instagram",
+												"Iphone",
+												"LayoutHorizontal",
+												"LayoutMosaic",
+												"LayoutSquare",
+												"LetsEncrypt",
+												"Linkedin",
+												"LinkProductAnalysis",
+												"Loading",
+												"Location",
+												"LocationPin",
+												"Logo",
+												"LogoNormalized",
+												"MagnifyingGlass",
+												"MagnifyingGlassOld",
+												"MagnifyingGlassProductAnalysis",
+												"Map",
+												"MapPin",
+												"Mastercard",
+												"Microphone",
+												"Minus",
+												"OrderBy",
+												"PaymentMethodsChevron",
+												"Percent",
+												"Person",
+												"Phone",
+												"PhoneCall",
+												"Pix",
+												"pixCard",
+												"Plus",
+												"ProductCard",
+												"ProductZoom",
+												"QuestionMarkCircle",
+												"Questions",
+												"Replace",
+												"Return",
+												"RoundCheck",
+												"RoundedEmail",
+												"Sac",
+												"Sale",
+												"Security",
+												"ShoppingCart",
+												"SizeArrowLeft",
+												"SizeArrowRight",
+												"SolarSaleLinear",
+												"SpecialCollection",
+												"Spinner",
+												"Store",
+												"TableSearch",
+												"Tiktok",
+												"Timer",
+												"torraCard",
+												"TorraLogo",
+												"TorraLogoBg",
+												"TorraSkewFill",
+												"Trash",
+												"TriangleDown",
+												"Trolley",
+												"Truck",
+												"TruckCheckout",
+												"Twitter",
+												"TwoCards",
+												"User",
+												"Vertical3Bars",
+												"Vertical4Bars",
+												"Visa",
+												"Vtex",
+												"VtexCertified",
+												"WhatsApp",
+												"WhatsAppPrimary",
+												"Wishlist",
+												"WishlistFill",
+												"X",
+												"XMark",
+												"Youtube"
+											],
+											"title": "Ícone"
+										},
+										"iconWidth": {
+											"type": "string",
+											"nullable": true,
+											"title": "Largura do ícone"
+										},
+										"iconHeight": {
+											"type": "string",
+											"nullable": true,
+											"title": "Altura do ícone"
+										},
+										"bgColor": {
+											"type": "string",
+											"nullable": true,
+											"title": "Cor de fundo",
+											"format": "color"
+										},
+										"href": {
+											"type": "string",
+											"nullable": true,
+											"title": "URL de redirecionamento"
+										},
+										"external": {
+											"type": "boolean",
+											"nullable": true,
+											"title": "Abrir em nova aba?"
+										}
+									},
+									"required": ["icon"],
+									"title": "Rede social"
+								},
+								"title": "Redes sociais"
+							}
+						],
+						"title": "Redes sociais"
+					}
+				},
+				"required": ["socials"],
+				"title": "Social Media - Lojas Torra"
+			},
+			"c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=": {
+				"title": "site/sections/SocialMedia.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/SocialMedia.tsx"],
+						"default": "site/sections/SocialMedia.tsx"
+					}
+				}
+			},
 			"c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props": {
 				"type": "object",
 				"properties": {
@@ -4625,6 +5021,210 @@
 						"type": "string",
 						"enum": ["site/sections/BannerFullWidth.tsx"],
 						"default": "site/sections/BannerFullWidth.tsx"
+					}
+				}
+			},
+			"c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props": {
+				"type": "object",
+				"properties": {
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"groups": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"matcherConfig": {
+									"type": "object",
+									"properties": {
+										"matchers": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"matcherType": {
+														"type": "string",
+														"const": "url",
+														"nullable": true,
+														"default": "url",
+														"title": "MatcherType"
+													},
+													"urlRegex": {
+														"type": "string",
+														"nullable": true,
+														"title": "Regex da URL"
+													}
+												},
+												"title": "Padrão de URL (regex)"
+											},
+											"nullable": true,
+											"title": "Matchers"
+										}
+									},
+									"nullable": true,
+									"title": "Condições de exibição"
+								},
+								"title": {
+									"type": "string",
+									"nullable": true,
+									"title": "Título"
+								},
+								"banners": {
+									"anyOf": [
+										{
+											"$ref": "#/definitions/Resolvable"
+										},
+										{
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"src": {
+														"type": "string",
+														"title": "Imagem",
+														"format": "image-uri"
+													},
+													"width": {
+														"type": "number",
+														"title": "Largura"
+													},
+													"height": {
+														"type": "number",
+														"title": "Altura"
+													},
+													"alt": {
+														"type": "string",
+														"nullable": true,
+														"title": "Texto alternativo"
+													},
+													"href": {
+														"type": "string",
+														"nullable": true,
+														"title": "Link"
+													},
+													"openInNewTab": {
+														"type": "boolean",
+														"nullable": true,
+														"title": "Abrir em nova aba?"
+													},
+													"label": {
+														"type": "string",
+														"nullable": true,
+														"title": "Legenda (abaixo da imagem)"
+													},
+													"gaEvent": {
+														"type": "object",
+														"properties": {
+															"promotionID": {
+																"type": "string",
+																"nullable": true,
+																"title": "PromotionID"
+															},
+															"promotionName": {
+																"type": "string",
+																"nullable": true,
+																"title": "PromotionName"
+															},
+															"locationID": {
+																"type": "string",
+																"nullable": true,
+																"title": "LocationID"
+															},
+															"creativeName": {
+																"type": "string",
+																"nullable": true,
+																"title": "CreativeName"
+															},
+															"creativeSlot": {
+																"type": "string",
+																"nullable": true,
+																"title": "CreativeSlot"
+															}
+														},
+														"title": "Evento do analytics",
+														"nullable": true
+													}
+												},
+												"required": ["src", "width", "height"],
+												"title": "{{{alt}}}"
+											},
+											"title": "Banners"
+										}
+									],
+									"title": "Banners"
+								}
+							},
+							"required": ["banners"],
+							"title": "Grupo"
+						},
+						"nullable": true,
+						"title": "Grupos"
+					},
+					"interval": {
+						"type": "number",
+						"nullable": true,
+						"title": "Intervalo do autoplay (s)"
+					}
+				},
+				"title": "Banner With Button - Lojas Torra"
+			},
+			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==": {
+				"title": "site/sections/BannerWithButton.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/BannerWithButton.tsx"],
+						"default": "site/sections/BannerWithButton.tsx"
 					}
 				}
 			},
@@ -9827,6 +10427,204 @@
 					}
 				}
 			},
+			"c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props": {
+				"type": "object",
+				"properties": {
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true,
+						"title": "Título"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true,
+						"title": "Descrição"
+					},
+					"banners": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/Resolvable"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"srcMobile": {
+											"type": "string",
+											"title": "Imagem mobile",
+											"format": "image-uri"
+										},
+										"srcDesktop": {
+											"type": "string",
+											"nullable": true,
+											"title": "Imagem desktop",
+											"format": "image-uri"
+										},
+										"alt": {
+											"type": "string",
+											"title": "Texto alternativo"
+										},
+										"href": {
+											"type": "string",
+											"nullable": true,
+											"title": "Link"
+										},
+										"gaEvent": {
+											"type": "object",
+											"properties": {
+												"promotionID": {
+													"type": "string",
+													"nullable": true,
+													"title": "PromotionID"
+												},
+												"promotionName": {
+													"type": "string",
+													"nullable": true,
+													"title": "PromotionName"
+												},
+												"locationID": {
+													"type": "string",
+													"nullable": true,
+													"title": "LocationID"
+												},
+												"creativeName": {
+													"type": "string",
+													"nullable": true,
+													"title": "CreativeName"
+												},
+												"creativeSlot": {
+													"type": "string",
+													"nullable": true,
+													"title": "CreativeSlot"
+												}
+											},
+											"title": "Evento do analytics",
+											"nullable": true
+										}
+									},
+									"required": ["srcMobile", "alt"],
+									"title": "{{{alt}}}"
+								},
+								"maxItems": 4,
+								"minItems": 4,
+								"title": "Banners"
+							}
+						],
+						"nullable": true,
+						"title": "Banners"
+					},
+					"layout": {
+						"type": "object",
+						"properties": {
+							"borderRadius": {
+								"type": "object",
+								"properties": {
+									"mobile": {
+										"type": "string",
+										"enum": ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"],
+										"nullable": true,
+										"default": "none",
+										"title": "Mobile"
+									},
+									"desktop": {
+										"type": "string",
+										"enum": ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"],
+										"nullable": true,
+										"default": "none",
+										"title": "Desktop"
+									}
+								},
+								"nullable": true,
+								"title": "Borda"
+							},
+							"headerAlignment": {
+								"type": "string",
+								"enum": ["center", "left"],
+								"nullable": true,
+								"title": "Alinhamento do cabeçalho"
+							},
+							"mobile": {
+								"type": "string",
+								"enum": ["Asymmetric", "Symmetrical"],
+								"nullable": true,
+								"title": "Mobile"
+							},
+							"desktop": {
+								"type": "string",
+								"enum": ["Asymmetric", "Symmetrical"],
+								"nullable": true,
+								"title": "Desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Layout"
+					}
+				},
+				"title": "Image Gallery - Lojas Torra"
+			},
+			"c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4": {
+				"title": "site/sections/ImageGallery.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/ImageGallery.tsx"],
+						"default": "site/sections/ImageGallery.tsx"
+					}
+				}
+			},
 			"c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props": {
 				"type": "object",
 				"properties": {
@@ -11064,6 +11862,127 @@
 					}
 				}
 			},
+			"c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props": {
+				"type": "object",
+				"properties": {
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"backgroundSrc": {
+						"type": "string",
+						"nullable": true,
+						"title": "Imagem de fundo",
+						"format": "image-uri"
+					},
+					"mainVideoKey": {
+						"type": "string",
+						"nullable": true,
+						"title": "Key / ID do YouTube do vídeo principal"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true,
+						"title": "Título do grid de vídeos"
+					},
+					"videos": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/Resolvable"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"videoKey": {
+											"type": "string",
+											"title": "Key / ID do vídeo do YouTube"
+										},
+										"date": {
+											"type": "string",
+											"title": "Data",
+											"format": "datetime"
+										},
+										"theme": {
+											"type": "string",
+											"title": "Tema"
+										},
+										"description": {
+											"type": "string",
+											"title": "Descrição"
+										}
+									},
+									"required": ["videoKey", "date", "theme", "description"],
+									"title": "{{{theme}}}"
+								},
+								"title": "Vídeos exibidos no grid"
+							}
+						],
+						"nullable": true,
+						"title": "Vídeos exibidos no grid"
+					}
+				},
+				"title": "Video Grid - Lojas Torra"
+			},
+			"c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4": {
+				"title": "site/sections/VideoGrid.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/VideoGrid.tsx"],
+						"default": "site/sections/VideoGrid.tsx"
+					}
+				}
+			},
 			"c3JjL3NlY3Rpb25zL1Byb2R1Y3REZXRhaWxzLnRzeA==@Props": {
 				"type": "object",
 				"properties": {
@@ -11815,6 +12734,10 @@
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 					},
 					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+					},
+					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 					},
@@ -11837,6 +12760,10 @@
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+					},
+					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 					},
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -11927,6 +12854,10 @@
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 					},
 					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+					},
+					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 					},
@@ -11941,6 +12872,10 @@
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+					},
+					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 					},
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -12022,6 +12957,10 @@
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 								},
 								{
+									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+								},
+								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 								},
@@ -12044,6 +12983,10 @@
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+								},
+								{
+									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 								},
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -12134,6 +13077,10 @@
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 								},
 								{
+									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+								},
+								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 								},
@@ -12148,6 +13095,10 @@
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+								},
+								{
+									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 								},
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",
@@ -12243,6 +13194,10 @@
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 					},
 					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
+					},
+					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 					},
@@ -12265,6 +13220,10 @@
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
+					},
+					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoQnV0dG9uLnRzeA==",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 					},
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9DYW1wYWlnbkNhcm91c2VsUExQLnRzeA==",
@@ -12355,6 +13314,10 @@
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 					},
 					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9JbWFnZUdhbGxlcnkudHN4",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
+					},
+					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 					},
@@ -12369,6 +13332,10 @@
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9HbG9iYWxDb25maWcudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
+					},
+					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9WaWRlb0dyaWQudHN4",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 					},
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Qcm9kdWN0RGV0YWlscy50c3g=",

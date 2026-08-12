@@ -1,0 +1,106 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Quem Somos",
+	"path": "/institucional/quem-somos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Quem Somos",
+					"url": "/institucional/quem-somos"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/InstitutionalMenu.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/AboutUs.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"contact": "<p><br data-mce-bogus=\"1\"></p>",
+			"sections": [
+				{
+					"title": "Lojas Torra",
+					"content": "<h3><strong>Poder é ser quem você é!</strong></h3><p><br data-mce-bogus=\"1\"></p><p>A Torra foi fundada no coração do Brás por quatro irmãos que tinham o sonho de transformar o varejo popular por meio da inovação e do empreendedorismo. </p><p><br data-mce-bogus=\"1\"></p><p>Em 33 anos, a Torra expandiu sua presença para 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo. A empresa evoluiu sem perder suas raízes de simplicidade, honestidade e qualidade. </p><p><br data-mce-bogus=\"1\"></p><p>Hoje, a rede varejista conta com um mix completo de produtos e ambientes pensados para o conforto do consumidor, a marca se orgulha de ser uma rede que alia modernidade, acolhimento e conexão com seu público. </p><p><br data-mce-bogus=\"1\"></p><p>A Torra segue inovando e expandindo, reafirmando sua posição como 'A Moda do Preço Baixo'.</p>",
+					"bannerSrc": "https://decoims.com/lojastorra-2/1053a72e-08cc-47e4-a9e5-a5b1a9fbdffb/1742417909300-1c548a9f-42fb-4955-baeb-b28f0551f9e2.png",
+					"bannerAlt": "vitrina das lojas torra"
+				},
+				{
+					"title": "Nossa História",
+					"content": "<p>A trajetória das Lojas Torra teve início em 1992, quando a empresa foi fundada com o nome Torra Torra, uma referência às roupas comercializadas a preços competitivos. Em 2018, a marca passou a adotar o nome Lojas Torra, como parte de um processo de modernização e de aproximação com seu público, sem abrir mão de sua essência e reconhecimento conquistado ao longo dos anos sob o nome Torra Torra.</p><p>&nbsp;</p><p>Ao longo das décadas de 1990 e 2000, a rede expandiu sua atuação para além da região central de São Paulo, inaugurando unidades em cidades do interior paulista e, posteriormente, em outros estados do país. Em 2020, a empresa deu mais um passo em sua modernização, ao ingressar no mercado digital, com o lançamento de seu site e aplicativo, ampliando seus canais de atendimento e vendas para todo o território nacional.</p><p></p>",
+					"bannerSrc": "https://decoims.com/lojastorra-2/5aca5680-cfba-407a-b692-f0eb80157bb0/NIC_1033.JPG",
+					"bannerAlt": "Nossa História"
+				},
+				{
+					"title": "Nossa Cultura",
+					"content": "<p><strong>MISSÃO</strong><br>Vender produtos de moda com preço baixo e proporcionar bem-estar aos clientes por meio de uma experiência de compra agradável. </p><p><br><strong>VISÃO</strong><br>Ser a maior referência do país no varejo de moda com preços baixos, sendo sustentável e desejada por fornecedores, clientes, colaboradores e sociedade. </p><p><br><strong>VALORES</strong></p><ul><li>Transparência</li><li>Organização</li><li>Respeito</li><li>Resiliência</li><li>Agilidade<br></li></ul>",
+					"bannerSrc": "https://decoims.com/lojastorra-2/488a6d89-c6e7-47e1-a6d8-21f9bbb6ce9e/1742417910889-ec97400f-e221-435f-87ba-1545ba15a1ef.png",
+					"bannerAlt": "caminhão das lojas torra"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/institucional/quem-somos",
+		"title": "Quem Somos",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/institucional/quem-somos",
+			"title": "Quem Somos",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "a8c06ee3024a",
+		"id": "a8c06ee3024a",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 21,
+		"routePrimary": true,
+		"originalSlug": "/institucional/quem-somos",
+		"pageKind": "content"
+	}
+}
