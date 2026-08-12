@@ -103,7 +103,7 @@ export interface GrupoDeBanners {
 	interval?: number;
 }
 /**
- * @title Período
+ * @title Período {{{start}}} — {{{end}}}
  * @description Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.
  */
 export interface Periodo {
@@ -123,7 +123,7 @@ export interface Periodo {
 	end?: string;
 }
 /**
- * @title Padrão de URL (regex)
+ * @title Padrão de URL {{{urlRegex}}}
  * @description Defina o padrão (regex) de URL onde o elemento deve ser exibido
  */
 export interface PadraoDeURLRegex {
@@ -137,7 +137,7 @@ export interface PadraoDeURLRegex {
 	urlRegex?: string;
 }
 /**
- * @title Produto (grupo)
+ * @title Produto {{{value}}}
  * @description Exibe quando o produto for o grupo (productGroupID) informado.
  */
 export interface ProdutoGrupo {
@@ -151,7 +151,7 @@ export interface ProdutoGrupo {
 	value?: string;
 }
 /**
- * @title Cluster
+ * @title Cluster {{{value}}}
  * @description Defina o cluster onde o elemento deve ser exibido
  */
 export interface Cluster {
@@ -165,7 +165,7 @@ export interface Cluster {
 	value?: string;
 }
 /**
- * @title Categoria
+ * @title Categoria {{{id}}}
  * @description Defina a categoria onde o elemento deve ser exibido
  */
 export interface Categoria {
@@ -242,7 +242,7 @@ export interface Slide {
 	};
 }
 /**
- * @title Período
+ * @title Período {{{start}}} — {{{end}}}
  * @description Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.
  */
 export interface Periodo1 {
@@ -262,7 +262,7 @@ export interface Periodo1 {
 	end?: string;
 }
 /**
- * @title Padrão de URL (regex)
+ * @title Padrão de URL {{{urlRegex}}}
  * @description Defina o padrão (regex) de URL onde o elemento deve ser exibido
  */
 export interface PadraoDeURLRegex1 {
@@ -276,7 +276,7 @@ export interface PadraoDeURLRegex1 {
 	urlRegex?: string;
 }
 /**
- * @title Produto (grupo)
+ * @title Produto {{{value}}}
  * @description Exibe quando o produto for o grupo (productGroupID) informado.
  */
 export interface ProdutoGrupo1 {
@@ -290,7 +290,7 @@ export interface ProdutoGrupo1 {
 	value?: string;
 }
 /**
- * @title Cluster
+ * @title Cluster {{{value}}}
  * @description Defina o cluster onde o elemento deve ser exibido
  */
 export interface Cluster1 {
@@ -304,7 +304,7 @@ export interface Cluster1 {
 	value?: string;
 }
 /**
- * @title Categoria
+ * @title Categoria {{{id}}}
  * @description Defina a categoria onde o elemento deve ser exibido
  */
 export interface Categoria1 {
