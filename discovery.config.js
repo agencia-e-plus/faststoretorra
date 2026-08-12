@@ -115,7 +115,12 @@ module.exports = {
 		beforeFiles: [
 			{
 				source: '/sitemap.xml',
-				destination: '/v0/sitemap',
+				destination: 'https://secure.lojastorra.com.br/sitemap.xml',
+				locale: false,
+			},
+			{
+				source: '/sitemap/:path*',
+				destination: 'https://secure.lojastorra.com.br/sitemap/:path*',
 				locale: false,
 			},
 			{
