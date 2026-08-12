@@ -33,6 +33,7 @@ module.exports = {
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,
 		incrementAddress: false,
+		subDomainPrefix: ['faststore'],
 	},
 
 	// Default session
@@ -59,11 +60,11 @@ module.exports = {
 	},
 
 	// Production URLs
-	storeUrl: 'https://torrafaststore.vtex.app',
-	secureSubdomain: 'https://secure.vtexfaststore.com/',
-	checkoutUrl: 'https://www.lojastorra.com.br/checkout',
-	loginUrl: 'https://secure.vtexfaststore.com/api/io/login',
-	accountUrl: 'https://secure.vtexfaststore.com/api/io/account',
+	storeUrl: 'https://faststore.lojastorra.com.br',
+	secureSubdomain: 'https://faststore.lojastorra.com.br/',
+	checkoutUrl: 'https://faststore.lojastorra.com.br/checkout',
+	loginUrl: 'https://faststore.lojastorra.com.br/api/io/login',
+	accountUrl: 'https://faststore.lojastorra.com.br/api/io/account',
 
 	previewRedirects: {
 		home: '/',
