@@ -9045,6 +9045,16 @@
       }
     }
   }
+  .\[\&_\.btn\]\:min-w-0 {
+    & .btn {
+      min-width: calc(var(--spacing) * 0);
+    }
+  }
+  .\[\&_\.btn\]\:shrink {
+    & .btn {
+      flex-shrink: 1;
+    }
+  }
   .\[\&_\.modal-backdrop\]\:bg-black\/50 {
     & .modal-backdrop {
       background-color: color-mix(in srgb, #000000 50%, transparent);
@@ -9231,6 +9241,11 @@
   .\[\&_h3\]\:text-primary-700 {
     & h3 {
       color: var(--color-primary-700);
+    }
+  }
+  .\[\&_img\]\:h-auto {
+    & img {
+      height: auto;
     }
   }
   .\[\&_img\]\:max-w-full {

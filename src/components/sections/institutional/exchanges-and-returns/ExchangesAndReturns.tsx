@@ -112,11 +112,12 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 								</div>
 								<Image
 									unoptimized
-									className="rounded-[10px]"
+									className="h-auto w-full max-w-[654px] rounded-[10px] object-cover"
 									src={EXCHANGES_AND_RETURNS_IMAGES.exchangePolicy}
 									alt="POLÍTICA DE TROCAS"
 									width={654}
 									height={425}
+									sizes="(max-width: 1023px) 100vw, 654px"
 								/>
 							</div>
 						</div>
@@ -178,11 +179,12 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 							<div className="relative flex w-full flex-col items-center justify-between lg:flex-row lg:items-center">
 								<Image
 									unoptimized
-									className="rounded-[10px]"
+									className="h-auto w-full max-w-[654px] rounded-[10px] object-cover"
 									src={EXCHANGES_AND_RETURNS_IMAGES.returnPolicy}
 									alt="POLÍTICA DE DEVOLUÇÕES"
 									width={654}
 									height={425}
+									sizes="(max-width: 1023px) 100vw, 654px"
 								/>
 								<div className="flex flex-col items-center lg:items-start">
 									<div className="bottom-[49px] left-0 z-20 w-full max-w-[680px] rounded-[12px] bg-white/90 px-0 py-6 lg:px-6 lg:py-4">
