@@ -650,6 +650,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/jeans/masculino-plus-size-jeans$"
+              }
+            ]
+          },
+          "label": "/jeans/masculino-plus-size-jeans",
+          "title": "Jeans Masculino Plus Size",
+          "description": "<p></p>\n"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/plus-size/masculino-plus-size/camisas$"
               }
             ]
