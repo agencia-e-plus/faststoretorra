@@ -9,7 +9,7 @@
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
-      "hideHome": true,
+      "hideHome": false,
       "items": [
         {
           "label": "Trocas e Devoluções",
