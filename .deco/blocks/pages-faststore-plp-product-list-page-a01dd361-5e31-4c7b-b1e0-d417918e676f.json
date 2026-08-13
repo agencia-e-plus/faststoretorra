@@ -1294,7 +1294,7 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/feminino$"
+                "urlRegex": "/minha-nova-url"
               }
             ]
           },
