@@ -767,12 +767,38 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/surf-e-praia$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/surf-e-praia",
+          "title": "Moda Praia Masculina Plus Size",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/infantil/bebe-menina--0---3-anos-$"
               }
             ]
           },
           "label": "/infantil/bebe-menina--0---3-anos-",
           "title": "Roupas para Bebê Menina 0-3 Anos",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/bebe-menina--0---3-anos-/moletons$"
+              }
+            ]
+          },
+          "label": "/infantil/bebe-menina--0---3-anos-/moletons",
+          "title": "Moletons e Blusões para Bebê Menina",
           "description": "<p></p><p></p>"
         }
       ],
