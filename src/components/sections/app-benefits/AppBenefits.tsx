@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 import { Icon, type AvailableIcons } from '../../ui/Icon';
 import { icons } from '../../ui/IconTypes';
 import { Section, SectionProps } from '../../ui/Section';
-import { APP_BENEFITS_MOCK } from './app-benefits.mock';
 
 export interface AppBenefitItem {
 	text: string;

@@ -4,7 +4,6 @@ import { Section, SectionProps } from '../../ui/Section';
 import { filterSeals, formatSeals } from './formatSeals';
 import { SealList } from './SealList';
 import { SealSearch } from './SealSearch';
-import { SEALS_DASHBOARD_MOCK } from './seals-dashboard.mock';
 import type { FormattedSeals } from './types';
 
 export interface SealsDashboardProps {

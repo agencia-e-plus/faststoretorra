@@ -1,7 +1,6 @@
 import { BannerMosaic as BannerMosaicComponent, BannerMosaicProps } from './BannerMosaic';
-import { BANNER_MOSAIC_MOCK } from './banner-mosaic.mock';
 
-/** Props do CMS / da página. */
+/** Props do CMS / da página. Sem conteúdo cadastrado, o componente retorna null. */
 export const BannerMosaic = (props: BannerMosaicProps) => {
-	return <BannerMosaicComponent {...BANNER_MOSAIC_MOCK} {...props} />;
+	return <BannerMosaicComponent {...props} />;
 };

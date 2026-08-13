@@ -2,7 +2,6 @@ import { useId } from 'react';
 
 import { Icon } from '../../ui/Icon';
 import { Section, SectionProps } from '../../ui/Section';
-import { TEXT_ROW_MOCK } from './text-row.mock';
 
 export interface TextRowProps {
 	sectionProps: SectionProps;

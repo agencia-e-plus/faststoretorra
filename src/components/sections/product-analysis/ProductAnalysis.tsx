@@ -7,7 +7,6 @@ import { ProductAnalysisListing } from './ProductAnalysisListing';
 import { ProductSkuAndSimilars } from './ProductSkuAndSimilars';
 import { useProductAnalysisStore } from './product-analysis-state';
 import { useProductAnalysisCategoryTree } from './useProductAnalysisQueries';
-import { PRODUCT_ANALYSIS_MOCK } from './product-analysis.mock';
 
 export interface ProductAnalysisProps {
 	sectionProps: SectionProps;
