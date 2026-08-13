@@ -722,6 +722,19 @@
           "label": "/plus-size/masculino-plus-size/casacos-e-jaquetas",
           "title": "Casacos e Jaquetas Masculinas Plus Size",
           "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/esporte/esporte-plus-masculino$"
+              }
+            ]
+          },
+          "label": "/esporte/esporte-plus-masculino",
+          "title": "Roupas Fitness e Esportivas Plus Size Masculino",
+          "description": "<p></p><p></p>"
         }
       ],
       "notFoundBanners": [
