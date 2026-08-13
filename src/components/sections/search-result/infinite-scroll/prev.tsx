@@ -21,7 +21,7 @@ export const InfiniteScrollPrevButton = () => {
 			className="bg-primary-700 hover:bg-primary-500 group h-12 w-52 font-semibold text-white transition-colors"
 		>
 			<a
-				href={`/${anchorLinkSEO}`}
+				href={anchorLinkSEO}
 				target="_self"
 				title={`Veja a ${currentPage - 1}ª página do nosso catalogo`}
 				className="pointer-events-none"
