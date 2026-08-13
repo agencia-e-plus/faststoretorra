@@ -11,6 +11,57 @@ export interface RichTextProps extends ComponentPropsWithoutRef<'div'> {
 
 const HTML_TAG_PATTERN = /<\/?[a-z][\s\S]*?>/i;
 
+/**
+ * Conteúdo migrado do CMS ainda carrega URLs do loader de imagem do deco
+ * (`/live/invoke/website/loaders/image.ts?src=...`). Esse endpoint não existe
+ * nesta storefront e responde 404, quebrando as imagens do rich text.
+ */
+const DECO_IMAGE_LOADER_PATTERN = /^(?:https?:\/\/[^/]+)?\/live\/invoke\/[^?]*\?/i;
+const IMG_TAG_PATTERN = /<img\b[^>]*>/gi;
+const SRCSET_ATTR_PATTERN = /\ssrcset\s*=\s*"([^"]*)"/gi;
+const SIZES_ATTR_PATTERN = /\ssizes\s*=\s*"[^"]*"/gi;
+const SRC_ATTR_PATTERN = /(\ssrc\s*=\s*")([^"]*)(")/gi;
+
+function isDecoLoaderUrl(url: string): boolean {
+	return DECO_IMAGE_LOADER_PATTERN.test(url);
+}
+
+/** Extrai a URL absoluta do asset do parâmetro `src` do loader do deco. */
+function resolveDecoLoaderUrl(url: string): string | null {
+	const query = url.slice(url.indexOf('?') + 1).replace(/&amp;/g, '&');
+	const assetUrl = new URLSearchParams(query).get('src');
+
+	return assetUrl && /^https?:\/\//i.test(assetUrl) ? assetUrl : null;
+}
+
+function sanitizeImgTag(tag: string): string {
+	let hasSrcset = true;
+
+	const withSrcset = tag.replace(SRCSET_ATTR_PATTERN, (_attribute, value: string) => {
+		const candidates = value
+			.split(',')
+			.map((candidate) => candidate.trim())
+			.filter((candidate) => candidate && !isDecoLoaderUrl(candidate.split(/\s+/)[0]));
+
+		hasSrcset = candidates.length > 0;
+
+		// Sem candidatos válidos, o browser passa a usar o `src` (asset já servido pelo CDN).
+		return hasSrcset ? ` srcset="${candidates.join(', ')}"` : '';
+	});
+
+	const withoutOrphanSizes = hasSrcset ? withSrcset : withSrcset.replace(SIZES_ATTR_PATTERN, '');
+
+	return withoutOrphanSizes.replace(SRC_ATTR_PATTERN, (attribute, prefix: string, value: string, suffix: string) =>
+		isDecoLoaderUrl(value) ? `${prefix}${resolveDecoLoaderUrl(value) ?? value}${suffix}` : attribute,
+	);
+}
+
+function sanitizeDecoLoaderUrls(html: string): string {
+	if (!html.includes('/live/invoke/')) return html;
+
+	return html.replace(IMG_TAG_PATTERN, sanitizeImgTag);
+}
+
 function isHtml(content: string): boolean {
 	return HTML_TAG_PATTERN.test(content);
 }
@@ -43,12 +94,12 @@ function parseContent(content: string): string {
 
 	if (trimmedContent.startsWith('{')) {
 		const draftHtml = parseDraftContent(trimmedContent);
-		if (draftHtml !== null) return draftHtml;
+		if (draftHtml !== null) return sanitizeDecoLoaderUrls(draftHtml);
 	}
 
-	if (isHtml(trimmedContent)) return trimmedContent;
+	if (isHtml(trimmedContent)) return sanitizeDecoLoaderUrls(trimmedContent);
 
-	return marked.parse(trimmedContent, { async: false });
+	return sanitizeDecoLoaderUrls(marked.parse(trimmedContent, { async: false }));
 }
 
 export const RichText = forwardRef<HTMLDivElement, RichTextProps>(({ content, ...htmlAttributes }, ref) => {
