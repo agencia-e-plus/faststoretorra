@@ -813,6 +813,504 @@ if (!globalThis.URLPattern) {
   globalThis.URLPattern = Y;
 }
 
+// node_modules/@decocms/blocks/src/cms/registry.ts
+var G2 = globalThis;
+if (!G2.__deco) G2.__deco = {};
+if (!G2.__deco.sectionRegistry) G2.__deco.sectionRegistry = {};
+if (!G2.__deco.sectionOptions) G2.__deco.sectionOptions = {};
+if (!G2.__deco.resolvedComponents) G2.__deco.resolvedComponents = {};
+if (!G2.__deco.syncComponents) G2.__deco.syncComponents = {};
+if (!G2.__deco.onBeforeResolvePropsRegistry) G2.__deco.onBeforeResolvePropsRegistry = {};
+var registry = G2.__deco.sectionRegistry;
+var sectionOptions = G2.__deco.sectionOptions;
+var resolvedComponents = G2.__deco.resolvedComponents;
+var syncComponents = G2.__deco.syncComponents;
+var onBeforeResolvePropsRegistry = G2.__deco.onBeforeResolvePropsRegistry;
+function registerSections(sections, defaultOptions) {
+  for (const [key, loader] of Object.entries(sections)) {
+    registry[key] = loader;
+    if (defaultOptions) sectionOptions[key] = { ...defaultOptions };
+  }
+}
+function getSection(resolveType) {
+  return registry[resolveType];
+}
+function registerOnBeforeResolveProps(sectionKey, fn) {
+  onBeforeResolvePropsRegistry[sectionKey] = fn;
+}
+function getOnBeforeResolveProps(sectionKey) {
+  return onBeforeResolvePropsRegistry[sectionKey];
+}
+
+// node_modules/@decocms/blocks/src/matchers/override.ts
+var DECO_MATCHERS_OVERRIDE_PARAM = "x-deco-matchers-override";
+function addPair(values, pair) {
+  const idx = pair.indexOf("=");
+  if (idx <= 0) return;
+  values[pair.slice(0, idx)] = pair.slice(idx + 1) === "1";
+}
+function parseFromHeaders(ctx) {
+  const val = ctx.request?.headers.get(DECO_MATCHERS_OVERRIDE_PARAM) ?? ctx.headers?.[DECO_MATCHERS_OVERRIDE_PARAM];
+  if (!val) return void 0;
+  const values = {};
+  for (const pair of val.split(" ")) addPair(values, pair);
+  return values;
+}
+function parseFromQS(ctx) {
+  if (!ctx.url) return void 0;
+  let url;
+  try {
+    url = new URL(ctx.url);
+  } catch {
+    return void 0;
+  }
+  if (!url.searchParams.has(DECO_MATCHERS_OVERRIDE_PARAM)) return void 0;
+  const values = {};
+  for (const pair of url.searchParams.getAll(DECO_MATCHERS_OVERRIDE_PARAM)) {
+    addPair(values, pair);
+  }
+  return values;
+}
+var EMPTY = {};
+var overridesByRequest = /* @__PURE__ */ new WeakMap();
+function getMatchersOverride(ctx) {
+  const request = ctx.request;
+  if (request) {
+    const cached = overridesByRequest.get(request);
+    if (cached) return cached;
+  }
+  const values = parseFromHeaders(ctx) ?? parseFromQS(ctx) ?? EMPTY;
+  if (request) overridesByRequest.set(request, values);
+  return values;
+}
+function hasMatchersOverride(ctx) {
+  const overrides = getMatchersOverride(ctx);
+  for (const _2 in overrides) return true;
+  return false;
+}
+var indexByBlocks = /* @__PURE__ */ new WeakMap();
+function walkBlock(node, blockId, path, index) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    for (let i = 0; i < node.length; i++) {
+      walkBlock(node[i], blockId, path ? `${path}.${i}` : `${i}`, index);
+    }
+    return;
+  }
+  const obj = node;
+  if (path && typeof obj.__resolveType === "string") {
+    index.set(obj, `${blockId}@${path}`);
+  }
+  for (const [key, value] of Object.entries(obj)) {
+    if (key === "__resolveType") continue;
+    walkBlock(value, blockId, path ? `${path}.${key}` : key, index);
+  }
+}
+function getRuleOverrideId(blocks, rule) {
+  let index = indexByBlocks.get(blocks);
+  if (!index) {
+    index = /* @__PURE__ */ new WeakMap();
+    for (const [blockId, block] of Object.entries(blocks)) {
+      walkBlock(block, blockId, "", index);
+    }
+    indexByBlocks.set(blocks, index);
+  }
+  return index.get(rule);
+}
+
+// node_modules/@decocms/blocks/src/middleware/observability.ts
+var asyncHooks = __toESM(require("node:async_hooks"), 1);
+
+// node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
+var METRIC_HTTP_CLIENT_REQUEST_DURATION = "http.client.request.duration";
+var METRIC_HTTP_SERVER_REQUEST_DURATION = "http.server.request.duration";
+
+// node_modules/@decocms/blocks/src/sdk/requestContextStorage.ts
+var import_node_async_hooks = require("node:async_hooks");
+var storage = new import_node_async_hooks.AsyncLocalStorage();
+
+// node_modules/@decocms/blocks/src/sdk/detectDevice.ts
+var MOBILE_RE = /mobile|android.*mobile|iphone|ipod|webos|blackberry|opera mini|iemobile/i;
+var TABLET_RE = /ipad|tablet|kindle|silk|playbook|android(?!.*mobile)/i;
+function isMobileUA(userAgent) {
+  return MOBILE_RE.test(userAgent) || TABLET_RE.test(userAgent);
+}
+
+// node_modules/@decocms/blocks/src/sdk/requestContext.ts
+var BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|linkedinbot|twitterbot|whatsapp|telegram|googlebot|yandex|baidu|duckduck/i;
+var RequestContext = {
+  /**
+   * Run a function within a request context.
+   *
+   * Call this at the outermost middleware level. Everything inside
+   * the callback (loaders, resolvers, utilities) can access the
+   * context via the static getters.
+   */
+  run(request, fn) {
+    const controller = new AbortController();
+    if (request.signal) {
+      if (request.signal.aborted) {
+        controller.abort(request.signal.reason);
+      } else {
+        request.signal.addEventListener("abort", () => controller.abort(request.signal.reason), {
+          once: true
+        });
+      }
+    }
+    const incomingReqId = request.headers.get("x-request-id");
+    const cfRay = request.headers.get("cf-ray");
+    const requestId = incomingReqId && incomingReqId.length > 0 ? incomingReqId : cfRay && cfRay.length > 0 ? cfRay : typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const ctx = {
+      request,
+      signal: controller.signal,
+      startedAt: Date.now(),
+      requestId,
+      bag: /* @__PURE__ */ new Map(),
+      responseHeaders: new Headers()
+    };
+    return storage.run(ctx, fn);
+  },
+  /**
+   * Get the current request context, or null if not in a request scope.
+   */
+  get current() {
+    return storage.getStore() ?? null;
+  },
+  /**
+   * Get the current Request object.
+   * @throws if called outside a request context
+   */
+  get request() {
+    const ctx = storage.getStore();
+    if (!ctx) throw new Error("RequestContext.request accessed outside a request scope");
+    return ctx.request;
+  },
+  /**
+   * Get the current AbortSignal.
+   * Use this to cancel in-flight operations when the client disconnects.
+   */
+  get signal() {
+    const ctx = storage.getStore();
+    if (!ctx) throw new Error("RequestContext.signal accessed outside a request scope");
+    return ctx.signal;
+  },
+  /**
+   * The stable per-request identifier — see `RequestContextData.requestId`
+   * for the full propagation policy. Returns `null` when called outside a
+   * request scope (vs throwing, because observability helpers in the
+   * shutdown path of a Worker may pull it lazily).
+   */
+  get requestId() {
+    return storage.getStore()?.requestId ?? null;
+  },
+  /**
+   * Detected device type based on User-Agent.
+   */
+  get device() {
+    const ctx = storage.getStore();
+    if (!ctx) return "desktop";
+    if (ctx._device) return ctx._device;
+    const ua = ctx.request.headers.get("user-agent") ?? "";
+    ctx._device = isMobileUA(ua) ? "mobile" : "desktop";
+    return ctx._device;
+  },
+  /**
+   * Whether the request appears to be from a bot/crawler.
+   */
+  get isBot() {
+    const ctx = storage.getStore();
+    if (!ctx) return false;
+    if (ctx._isBot !== void 0) return ctx._isBot;
+    const ua = ctx.request.headers.get("user-agent") ?? "";
+    ctx._isBot = BOT_RE.test(ua);
+    return ctx._isBot;
+  },
+  /**
+   * Elapsed time since the request started (in milliseconds).
+   */
+  get elapsed() {
+    const ctx = storage.getStore();
+    if (!ctx) return 0;
+    return Date.now() - ctx.startedAt;
+  },
+  /**
+   * Fetch with automatic AbortSignal injection.
+   *
+   * When the client disconnects, this fetch aborts automatically.
+   * This is NOT a global monkey-patch -- only code that explicitly
+   * calls `RequestContext.fetch()` gets this behavior.
+   */
+  fetch(input, init) {
+    const ctx = storage.getStore();
+    if (!ctx) return globalThis.fetch(input, init);
+    return globalThis.fetch(input, {
+      ...init,
+      signal: init?.signal ?? ctx.signal
+    });
+  },
+  /**
+   * Outgoing response headers. Handlers write here; the invoke endpoint
+   * copies them into the HTTP Response (mirroring ctx.response.headers
+   * from deco-cx/deco).
+   */
+  get responseHeaders() {
+    const ctx = storage.getStore();
+    if (!ctx) throw new Error("RequestContext.responseHeaders accessed outside a request scope");
+    return ctx.responseHeaders;
+  },
+  /**
+   * Get/set arbitrary values in the request bag.
+   * Useful for middleware to pass data to loaders.
+   */
+  getBag(key) {
+    const ctx = storage.getStore();
+    return ctx?.bag.get(key);
+  },
+  setBag(key, value) {
+    const ctx = storage.getStore();
+    ctx?.bag.set(key, value);
+  },
+  /**
+   * Get an app's state from the request bag.
+   * Apps register their state via `setupApps()` which injects it
+   * into the bag as `app:{name}:state` before each request.
+   *
+   * @example
+   * ```ts
+   * import { RequestContext } from "@decocms/start/sdk/requestContext";
+   * import type { VtexState } from "@decocms/apps/vtex/mod";
+   *
+   * const vtex = RequestContext.getAppState<VtexState>("vtex");
+   * if (vtex) console.log(vtex.config.account);
+   * ```
+   */
+  getAppState(appName) {
+    const ctx = storage.getStore();
+    return ctx?.bag.get(`app:${appName}:state`);
+  }
+};
+
+// node_modules/@decocms/blocks/package.json
+var package_default = {
+  name: "@decocms/blocks",
+  version: "7.37.4",
+  type: "module",
+  engines: {
+    node: ">=24"
+  },
+  description: "Deco framework-agnostic core: CMS block resolution, section registry, matchers, portable SDK utilities",
+  repository: {
+    type: "git",
+    url: "https://github.com/decocms/blocks.git",
+    directory: "packages/blocks"
+  },
+  main: "./src/index.ts",
+  exports: {
+    ".": "./src/index.ts",
+    "./cms": "./src/cms/index.ts",
+    "./cms/client": "./src/cms/client.ts",
+    "./cms/loadDecofileDirectory": "./src/cms/loadDecofileDirectory.ts",
+    "./hooks": "./src/hooks/index.ts",
+    "./preview": "./src/preview/index.ts",
+    "./types": "./src/types/index.ts",
+    "./types/widgets": "./src/types/widgets.ts",
+    "./setup": "./src/setup.ts",
+    "./matchers/builtins": "./src/matchers/builtins.ts",
+    "./matchers/posthog": "./src/matchers/posthog.ts",
+    "./matchers/override": "./src/matchers/override.ts",
+    "./flags/audience": "./src/flags/audience.ts",
+    "./flags/everyone": "./src/flags/everyone.ts",
+    "./flags/flag": "./src/flags/flag.ts",
+    "./flags/types": "./src/flags/types.ts",
+    "./flags/multivariate": "./src/flags/multivariate.ts",
+    "./flags/multivariate/image": "./src/flags/multivariate/image.ts",
+    "./flags/multivariate/message": "./src/flags/multivariate/message.ts",
+    "./flags/multivariate/page": "./src/flags/multivariate/page.ts",
+    "./flags/multivariate/section": "./src/flags/multivariate/section.ts",
+    "./middleware": "./src/middleware/index.ts",
+    "./middleware/healthMetrics": "./src/middleware/healthMetrics.ts",
+    "./middleware/hydrationContext": "./src/middleware/hydrationContext.ts",
+    "./middleware/observability": "./src/middleware/observability.ts",
+    "./middleware/validateSection": "./src/middleware/validateSection.ts",
+    "./sdk": "./src/sdk/index.ts",
+    "./sdk/abTesting": "./src/sdk/abTesting.ts",
+    "./sdk/analytics": "./src/sdk/analytics.ts",
+    "./sdk/cachedLoader": "./src/sdk/cachedLoader.ts",
+    "./sdk/cacheHeaders": "./src/sdk/cacheHeaders.ts",
+    "./sdk/clx": "./src/sdk/clx.ts",
+    "./sdk/cn": "./src/sdk/cn.ts",
+    "./sdk/composite": "./src/sdk/composite.ts",
+    "./sdk/cookie": "./src/sdk/cookie.ts",
+    "./sdk/crypto": "./src/sdk/crypto.ts",
+    "./sdk/csp": "./src/sdk/csp.ts",
+    "./sdk/detectDevice": "./src/sdk/detectDevice.ts",
+    "./sdk/djb2": "./src/sdk/djb2.ts",
+    "./sdk/encoding": "./src/sdk/encoding.ts",
+    "./sdk/env": "./src/sdk/env.ts",
+    "./sdk/fetchCache": "./src/sdk/fetchCache.ts",
+    "./sdk/fetchTimeout": "./src/sdk/fetchTimeout.ts",
+    "./sdk/flags": "./src/sdk/flags.ts",
+    "./sdk/http": "./src/sdk/http.ts",
+    "./sdk/instrumentedFetch": "./src/sdk/instrumentedFetch.ts",
+    "./sdk/invoke": "./src/sdk/invoke.ts",
+    "./sdk/logger": "./src/sdk/logger.ts",
+    "./sdk/mergeCacheControl": "./src/sdk/mergeCacheControl.ts",
+    "./sdk/normalizeUrls": "./src/sdk/normalizeUrls.ts",
+    "./sdk/observability": "./src/sdk/observability.ts",
+    "./sdk/otel": "./src/sdk/otel.ts",
+    "./sdk/otelAdapters": "./src/sdk/otelAdapters.ts",
+    "./sdk/otelAdapters/clickhouseCollector": "./src/sdk/otelAdapters/clickhouseCollector.ts",
+    "./sdk/otelHttpLog": "./src/sdk/otelHttpLog.ts",
+    "./sdk/otelHttpMeter": "./src/sdk/otelHttpMeter.ts",
+    "./sdk/otelHttpTracer": "./src/sdk/otelHttpTracer.ts",
+    "./sdk/redirects": "./src/sdk/redirects.ts",
+    "./sdk/requestContext": "./src/sdk/requestContext.ts",
+    "./sdk/requestContextStorage": {
+      workerd: "./src/sdk/requestContextStorage.ts",
+      node: "./src/sdk/requestContextStorage.ts",
+      browser: "./src/sdk/requestContextStorage.browser.ts",
+      default: "./src/sdk/requestContextStorage.ts"
+    },
+    "./sdk/retry": "./src/sdk/retry.ts",
+    "./sdk/serverTimings": "./src/sdk/serverTimings.ts",
+    "./sdk/signal": "./src/sdk/signal.ts",
+    "./sdk/sitemap": "./src/sdk/sitemap.ts",
+    "./sdk/urlUtils": "./src/sdk/urlUtils.ts",
+    "./sdk/useDevice": "./src/sdk/useDevice.ts",
+    "./sdk/useId": "./src/sdk/useId.ts",
+    "./sdk/useScript": "./src/sdk/useScript.ts",
+    "./sdk/useSuggestions": "./src/sdk/useSuggestions.ts",
+    "./sdk/wrapCaughtErrors": "./src/sdk/wrapCaughtErrors.ts"
+  },
+  scripts: {
+    build: "tsc",
+    test: "vitest run --root ../.. packages/blocks/",
+    typecheck: "tsc --noEmit",
+    "lint:unused": "knip"
+  },
+  dependencies: {
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/semantic-conventions": "^1.41.1",
+    "@tanstack/store": "^0.9.1",
+    clsx: "^2.1.1",
+    "fast-json-patch": "^3.1.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  peerDependencies: {
+    react: "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  devDependencies: {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    esbuild: "^0.27.3",
+    knip: "^5.86.0",
+    typescript: "^5.9.0"
+  },
+  publishConfig: {
+    registry: "https://registry.npmjs.org",
+    access: "public"
+  }
+};
+
+// node_modules/@decocms/blocks/src/sdk/otel.ts
+var DECO_RUNTIME_VERSION = package_default.version;
+
+// node_modules/@decocms/blocks/src/middleware/observability.ts
+var NoopRequestStore = class {
+  get() {
+    return void 0;
+  }
+  run(_value, fn) {
+    return fn();
+  }
+};
+var noopRequestStore = new NoopRequestStore();
+var AlsRequestStore = class {
+  constructor() {
+    __publicField(this, "als");
+    const ALS2 = asyncHooks.AsyncLocalStorage;
+    this.als = ALS2 ? new ALS2() : null;
+  }
+  get() {
+    return this.als?.getStore();
+  }
+  run(value, fn) {
+    return this.als ? this.als.run(value, fn) : fn();
+  }
+};
+var STATE_KEY = /* @__PURE__ */ Symbol.for("@decocms/start/observability/state.v1");
+function getState() {
+  const g = globalThis;
+  if (!g[STATE_KEY]) {
+    g[STATE_KEY] = {
+      tracer: null,
+      meter: null,
+      spanStore: new AlsRequestStore()
+    };
+  }
+  return g[STATE_KEY];
+}
+async function withTracing(name, fn, attributes) {
+  const s = getState();
+  if (!s.tracer) return fn();
+  const span = s.tracer.startSpan(name, attributes);
+  try {
+    const result = await s.spanStore.run(span, fn);
+    span.end();
+    return result;
+  } catch (error) {
+    span.setError?.(error);
+    span.end();
+    throw error;
+  }
+}
+function getMeter() {
+  return getState().meter;
+}
+var MetricNames = {
+  // OTel SemConv (stable).
+  HTTP_SERVER_REQUEST_DURATION: METRIC_HTTP_SERVER_REQUEST_DURATION,
+  HTTP_CLIENT_REQUEST_DURATION: METRIC_HTTP_CLIENT_REQUEST_DURATION,
+  // Deco extensions — no canonical OTel metric exists for these concepts.
+  // Single cache counter dimensioned by `deco.cache.status` — follows the OTel
+  // semconv pattern (cf. nfs.server.repcache.requests + .status). deco-cx/deco
+  // uses the same name so both frameworks aggregate together.
+  // Labels on this counter use short keys (status/profile/layer/provider) —
+  // the metric name already provides the deco.cache.* namespace.
+  CACHE_REQUESTS: "deco.cache.requests",
+  RESOLVE_DURATION: "deco.cms.resolve.duration",
+  LOADER_DURATION: "deco.loader.duration",
+  LOADER_ERRORS: "deco.loader.errors"
+};
+var METRIC_METADATA = {
+  [MetricNames.HTTP_SERVER_REQUEST_DURATION]: {
+    description: "Duration of HTTP server requests handled at the Worker entry point.",
+    unit: "s"
+  },
+  [MetricNames.HTTP_CLIENT_REQUEST_DURATION]: {
+    description: "Duration of outbound HTTP client requests (commerce, generic fetch).",
+    unit: "s"
+  },
+  [MetricNames.CACHE_REQUESTS]: {
+    description: "Cache lookups, dimensioned by status (hit/stale/miss/bypass).",
+    unit: "{request}"
+  },
+  [MetricNames.RESOLVE_DURATION]: {
+    description: "Duration of `deco.cms.resolvePage` \u2014 CMS route to block tree resolution.",
+    unit: "s"
+  },
+  [MetricNames.LOADER_DURATION]: {
+    description: "Per-loader execution duration, emitted by cachedLoader.",
+    unit: "s"
+  },
+  [MetricNames.LOADER_ERRORS]: {
+    description: "Per-loader error count.",
+    unit: "{error}"
+  }
+};
+var isDev = typeof globalThis.process !== "undefined" && globalThis.process.env?.NODE_ENV === "development";
+
 // node_modules/@decocms/blocks/src/sdk/djb2.ts
 function djb2(str) {
   let hash = 5381;
@@ -825,13 +1323,62 @@ function djb2Hex(str) {
   return djb2(str).toString(36);
 }
 
+// node_modules/@decocms/blocks/src/sdk/flags.ts
+var SEGMENT_COOKIE = "deco_segment";
+function trafficToPct(traffic) {
+  if (!Number.isFinite(traffic) || traffic <= 0) return 0;
+  if (traffic >= 1) return 100;
+  return Math.round(traffic * 100);
+}
+function parseSegmentCookie(raw) {
+  if (!raw) return [];
+  try {
+    const seg = JSON.parse(decodeURIComponent(atob(raw)));
+    const pct = seg.pct ?? {};
+    const out = [];
+    for (const name of seg.active ?? []) out.push({ name, value: true, pct: pct[name] ?? -1 });
+    for (const name of seg.inactiveDrawn ?? []) {
+      out.push({ name, value: false, pct: pct[name] ?? -1 });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+// node_modules/@decocms/blocks/src/sdk/inflightTimeout.ts
+var DEFAULT_INFLIGHT_TIMEOUT_MS = 1e4;
+function withInflightTimeout(work, label, ms = DEFAULT_INFLIGHT_TIMEOUT_MS) {
+  let timer;
+  const timeout = new Promise((_2, reject) => {
+    timer = setTimeout(() => {
+      reject(
+        new Error(
+          `[blocks] inflight cache entry "${label}" timed out after ${ms}ms`
+        )
+      );
+    }, ms);
+  });
+  return Promise.race([work, timeout]).finally(() => {
+    if (timer !== void 0) clearTimeout(timer);
+  });
+}
+
 // node_modules/@decocms/blocks/src/cms/loader.ts
-var asyncHooks = __toESM(require("node:async_hooks"), 1);
-var G2 = globalThis;
-if (!G2.__deco) G2.__deco = {};
-var blockData = G2.__deco.blockData ?? {};
-var revision = G2.__deco.revision ?? null;
-var ALS = asyncHooks.AsyncLocalStorage;
+var asyncHooks2 = __toESM(require("node:async_hooks"), 1);
+
+// node_modules/@decocms/blocks/src/cms/draftSource.ts
+var GG = globalThis;
+function getRequestDraftOverride() {
+  return GG.__decoDraftOverrideGetter?.();
+}
+
+// node_modules/@decocms/blocks/src/cms/loader.ts
+var G3 = globalThis;
+if (!G3.__deco) G3.__deco = {};
+var blockData = G3.__deco.blockData ?? {};
+var revision = G3.__deco.revision ?? null;
+var ALS = asyncHooks2.AsyncLocalStorage;
 var blocksOverrideStorage = ALS ? new ALS() : { getStore: () => void 0, run: (_s3, fn) => fn() };
 var changeListeners = [];
 function computeRevision(blocks) {
@@ -840,8 +1387,8 @@ function computeRevision(blocks) {
 function setBlocks(blocks) {
   blockData = blocks;
   revision = computeRevision(blocks);
-  G2.__deco.blockData = blockData;
-  G2.__deco.revision = revision;
+  G3.__deco.blockData = blockData;
+  G3.__deco.revision = revision;
   for (const listener of [...changeListeners]) {
     try {
       listener(blocks, revision);
@@ -850,23 +1397,53 @@ function setBlocks(blocks) {
     }
   }
 }
-function loadBlocks() {
-  if (G2.__deco.blockData && G2.__deco.blockData !== blockData) {
-    blockData = G2.__deco.blockData;
-    revision = G2.__deco.revision ?? null;
+function canonicalBlockKey(key) {
+  try {
+    return decodeURIComponent(key);
+  } catch {
+    return key;
   }
-  const override = blocksOverrideStorage.getStore();
-  if (override) {
-    const merged = { ...blockData };
-    for (const [key, value] of Object.entries(override)) {
-      if (value === null || value === void 0) {
-        delete merged[key];
-      } else {
-        merged[key] = value;
-      }
+}
+function mergeOverride(base, override) {
+  const merged = { ...base };
+  const baseByCanonical = /* @__PURE__ */ new Map();
+  for (const baseKey of Object.keys(merged)) {
+    baseByCanonical.set(canonicalBlockKey(baseKey), baseKey);
+  }
+  for (const [key, value] of Object.entries(override)) {
+    const twin = baseByCanonical.get(canonicalBlockKey(key));
+    if (twin !== void 0 && twin !== key) delete merged[twin];
+    if (value === null || value === void 0) {
+      delete merged[key];
+    } else {
+      merged[key] = value;
     }
-    return merged;
   }
+  return merged;
+}
+var SYNTHETIC_BLOCK_KEY_PREFIX = "__csv_redirects__";
+function applyDraftSnapshot(base, draft) {
+  const out = {};
+  for (const [key, value] of Object.entries(base)) {
+    if (key.startsWith(SYNTHETIC_BLOCK_KEY_PREFIX)) out[key] = value;
+  }
+  for (const [key, value] of Object.entries(draft)) {
+    if (value === null || value === void 0) continue;
+    out[key] = value;
+  }
+  return out;
+}
+function loadBlocks() {
+  if (G3.__deco.blockData && G3.__deco.blockData !== blockData) {
+    blockData = G3.__deco.blockData;
+    revision = G3.__deco.revision ?? null;
+  }
+  const scoped = blocksOverrideStorage.getStore();
+  if (scoped) {
+    return scoped.mode === "merge" ? mergeOverride(blockData, scoped.blocks) : applyDraftSnapshot(blockData, scoped.blocks);
+  }
+  const draft = getRequestDraftOverride();
+  if (draft) return applyDraftSnapshot(blockData, draft);
   return blockData;
 }
 function pathSpecificityKey(path) {
@@ -930,36 +1507,6 @@ function findPageByPath(targetPath) {
     if (params !== null) return { page, params, blockKey: key };
   }
   return null;
-}
-
-// node_modules/@decocms/blocks/src/cms/registry.ts
-var G3 = globalThis;
-if (!G3.__deco) G3.__deco = {};
-if (!G3.__deco.sectionRegistry) G3.__deco.sectionRegistry = {};
-if (!G3.__deco.sectionOptions) G3.__deco.sectionOptions = {};
-if (!G3.__deco.resolvedComponents) G3.__deco.resolvedComponents = {};
-if (!G3.__deco.syncComponents) G3.__deco.syncComponents = {};
-if (!G3.__deco.onBeforeResolvePropsRegistry)
-  G3.__deco.onBeforeResolvePropsRegistry = {};
-var registry = G3.__deco.sectionRegistry;
-var sectionOptions = G3.__deco.sectionOptions;
-var resolvedComponents = G3.__deco.resolvedComponents;
-var syncComponents = G3.__deco.syncComponents;
-var onBeforeResolvePropsRegistry = G3.__deco.onBeforeResolvePropsRegistry;
-function registerSections(sections, defaultOptions) {
-  for (const [key, loader] of Object.entries(sections)) {
-    registry[key] = loader;
-    if (defaultOptions) sectionOptions[key] = { ...defaultOptions };
-  }
-}
-function getSection(resolveType) {
-  return registry[resolveType];
-}
-function registerOnBeforeResolveProps(sectionKey, fn) {
-  onBeforeResolvePropsRegistry[sectionKey] = fn;
-}
-function getOnBeforeResolveProps(sectionKey) {
-  return onBeforeResolvePropsRegistry[sectionKey];
 }
 
 // node_modules/@decocms/blocks/src/cms/schema.ts
@@ -1256,348 +1803,50 @@ registerMatcherSchemas([
   }
 ]);
 
-// node_modules/@decocms/blocks/src/matchers/override.ts
-var DECO_MATCHERS_OVERRIDE_PARAM = "x-deco-matchers-override";
-function addPair(values, pair) {
-  const idx = pair.indexOf("=");
-  if (idx <= 0) return;
-  values[pair.slice(0, idx)] = pair.slice(idx + 1) === "1";
+// node_modules/@decocms/blocks/src/sdk/invoke.ts
+function createAppInvoke(basePath = "/deco/invoke") {
+  return createAppInvokeWith({ basePath });
 }
-function parseFromHeaders(ctx) {
-  const val = ctx.request?.headers.get(DECO_MATCHERS_OVERRIDE_PARAM) ?? ctx.headers?.[DECO_MATCHERS_OVERRIDE_PARAM];
-  if (!val) return void 0;
-  const values = {};
-  for (const pair of val.split(" ")) addPair(values, pair);
-  return values;
-}
-function parseFromQS(ctx) {
-  if (!ctx.url) return void 0;
-  let url;
-  try {
-    url = new URL(ctx.url);
-  } catch {
-    return void 0;
+var invoke = createAppInvoke();
+function createAppInvokeWith(options) {
+  const basePath = options?.basePath ?? "/deco/invoke";
+  const fetcher = options?.fetcher ?? ((input, init) => fetch(input, init));
+  function buildProxy(path) {
+    return new Proxy(
+      Object.assign(async (props) => {
+        const key = path.join("/");
+        for (const k of [key, `${key}.ts`]) {
+          const response = await fetcher(`${basePath}/${k}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(props ?? {})
+          });
+          if (response.status === 404) {
+            await response.body?.cancel();
+            continue;
+          }
+          if (!response.ok) {
+            const error = await response.json().catch(() => ({ error: response.statusText }));
+            throw new Error(
+              `invoke(${k}) failed (${response.status}): ${error.error || response.statusText}`
+            );
+          }
+          return response.json();
+        }
+        throw new Error(`invoke(${key}) failed: handler not found`);
+      }, {}),
+      {
+        get(_target, prop) {
+          if (typeof prop === "symbol") return void 0;
+          if (prop === "then" || prop === "catch" || prop === "finally") {
+            return void 0;
+          }
+          return buildProxy([...path, prop]);
+        }
+      }
+    );
   }
-  if (!url.searchParams.has(DECO_MATCHERS_OVERRIDE_PARAM)) return void 0;
-  const values = {};
-  for (const pair of url.searchParams.getAll(DECO_MATCHERS_OVERRIDE_PARAM)) {
-    addPair(values, pair);
-  }
-  return values;
-}
-var EMPTY = {};
-var overridesByRequest = /* @__PURE__ */ new WeakMap();
-function getMatchersOverride(ctx) {
-  const request = ctx.request;
-  if (request) {
-    const cached = overridesByRequest.get(request);
-    if (cached) return cached;
-  }
-  const values = parseFromHeaders(ctx) ?? parseFromQS(ctx) ?? EMPTY;
-  if (request) overridesByRequest.set(request, values);
-  return values;
-}
-function hasMatchersOverride(ctx) {
-  const overrides = getMatchersOverride(ctx);
-  for (const _2 in overrides) return true;
-  return false;
-}
-var indexByBlocks = /* @__PURE__ */ new WeakMap();
-function walkBlock(node, blockId, path, index) {
-  if (!node || typeof node !== "object") return;
-  if (Array.isArray(node)) {
-    for (let i = 0; i < node.length; i++) {
-      walkBlock(node[i], blockId, path ? `${path}.${i}` : `${i}`, index);
-    }
-    return;
-  }
-  const obj = node;
-  if (path && typeof obj.__resolveType === "string") {
-    index.set(obj, `${blockId}@${path}`);
-  }
-  for (const [key, value] of Object.entries(obj)) {
-    if (key === "__resolveType") continue;
-    walkBlock(value, blockId, path ? `${path}.${key}` : key, index);
-  }
-}
-function getRuleOverrideId(blocks, rule) {
-  let index = indexByBlocks.get(blocks);
-  if (!index) {
-    index = /* @__PURE__ */ new WeakMap();
-    for (const [blockId, block] of Object.entries(blocks)) {
-      walkBlock(block, blockId, "", index);
-    }
-    indexByBlocks.set(blocks, index);
-  }
-  return index.get(rule);
-}
-
-// node_modules/@decocms/blocks/src/middleware/observability.ts
-var asyncHooks2 = __toESM(require("node:async_hooks"), 1);
-
-// node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
-var METRIC_HTTP_CLIENT_REQUEST_DURATION = "http.client.request.duration";
-var METRIC_HTTP_SERVER_REQUEST_DURATION = "http.server.request.duration";
-
-// node_modules/@decocms/blocks/src/sdk/requestContextStorage.ts
-var import_node_async_hooks = require("node:async_hooks");
-var storage = new import_node_async_hooks.AsyncLocalStorage();
-
-// node_modules/@decocms/blocks/package.json
-var package_default = {
-  name: "@decocms/blocks",
-  version: "7.20.7",
-  type: "module",
-  engines: {
-    node: ">=24"
-  },
-  description: "Deco framework-agnostic core: CMS block resolution, section registry, matchers, portable SDK utilities",
-  repository: {
-    type: "git",
-    url: "https://github.com/decocms/blocks.git",
-    directory: "packages/blocks"
-  },
-  main: "./src/index.ts",
-  exports: {
-    ".": "./src/index.ts",
-    "./cms": "./src/cms/index.ts",
-    "./cms/client": "./src/cms/client.ts",
-    "./cms/loadDecofileDirectory": "./src/cms/loadDecofileDirectory.ts",
-    "./hooks": "./src/hooks/index.ts",
-    "./types": "./src/types/index.ts",
-    "./types/widgets": "./src/types/widgets.ts",
-    "./setup": "./src/setup.ts",
-    "./matchers/builtins": "./src/matchers/builtins.ts",
-    "./matchers/posthog": "./src/matchers/posthog.ts",
-    "./matchers/override": "./src/matchers/override.ts",
-    "./flags/audience": "./src/flags/audience.ts",
-    "./flags/everyone": "./src/flags/everyone.ts",
-    "./flags/flag": "./src/flags/flag.ts",
-    "./flags/types": "./src/flags/types.ts",
-    "./flags/multivariate": "./src/flags/multivariate.ts",
-    "./flags/multivariate/image": "./src/flags/multivariate/image.ts",
-    "./flags/multivariate/message": "./src/flags/multivariate/message.ts",
-    "./flags/multivariate/page": "./src/flags/multivariate/page.ts",
-    "./flags/multivariate/section": "./src/flags/multivariate/section.ts",
-    "./middleware": "./src/middleware/index.ts",
-    "./middleware/healthMetrics": "./src/middleware/healthMetrics.ts",
-    "./middleware/hydrationContext": "./src/middleware/hydrationContext.ts",
-    "./middleware/observability": "./src/middleware/observability.ts",
-    "./middleware/validateSection": "./src/middleware/validateSection.ts",
-    "./sdk": "./src/sdk/index.ts",
-    "./sdk/abTesting": "./src/sdk/abTesting.ts",
-    "./sdk/analytics": "./src/sdk/analytics.ts",
-    "./sdk/cachedLoader": "./src/sdk/cachedLoader.ts",
-    "./sdk/cacheHeaders": "./src/sdk/cacheHeaders.ts",
-    "./sdk/clx": "./src/sdk/clx.ts",
-    "./sdk/cn": "./src/sdk/cn.ts",
-    "./sdk/composite": "./src/sdk/composite.ts",
-    "./sdk/cookie": "./src/sdk/cookie.ts",
-    "./sdk/crypto": "./src/sdk/crypto.ts",
-    "./sdk/csp": "./src/sdk/csp.ts",
-    "./sdk/detectDevice": "./src/sdk/detectDevice.ts",
-    "./sdk/djb2": "./src/sdk/djb2.ts",
-    "./sdk/encoding": "./src/sdk/encoding.ts",
-    "./sdk/env": "./src/sdk/env.ts",
-    "./sdk/flags": "./src/sdk/flags.ts",
-    "./sdk/http": "./src/sdk/http.ts",
-    "./sdk/instrumentedFetch": "./src/sdk/instrumentedFetch.ts",
-    "./sdk/invoke": "./src/sdk/invoke.ts",
-    "./sdk/logger": "./src/sdk/logger.ts",
-    "./sdk/mergeCacheControl": "./src/sdk/mergeCacheControl.ts",
-    "./sdk/normalizeUrls": "./src/sdk/normalizeUrls.ts",
-    "./sdk/observability": "./src/sdk/observability.ts",
-    "./sdk/otel": "./src/sdk/otel.ts",
-    "./sdk/otelAdapters": "./src/sdk/otelAdapters.ts",
-    "./sdk/otelAdapters/clickhouseCollector": "./src/sdk/otelAdapters/clickhouseCollector.ts",
-    "./sdk/otelHttpLog": "./src/sdk/otelHttpLog.ts",
-    "./sdk/otelHttpMeter": "./src/sdk/otelHttpMeter.ts",
-    "./sdk/otelHttpTracer": "./src/sdk/otelHttpTracer.ts",
-    "./sdk/redirects": "./src/sdk/redirects.ts",
-    "./sdk/requestContext": "./src/sdk/requestContext.ts",
-    "./sdk/requestContextStorage": {
-      workerd: "./src/sdk/requestContextStorage.ts",
-      node: "./src/sdk/requestContextStorage.ts",
-      browser: "./src/sdk/requestContextStorage.browser.ts",
-      default: "./src/sdk/requestContextStorage.ts"
-    },
-    "./sdk/retry": "./src/sdk/retry.ts",
-    "./sdk/serverTimings": "./src/sdk/serverTimings.ts",
-    "./sdk/signal": "./src/sdk/signal.ts",
-    "./sdk/sitemap": "./src/sdk/sitemap.ts",
-    "./sdk/urlUtils": "./src/sdk/urlUtils.ts",
-    "./sdk/useDevice": "./src/sdk/useDevice.ts",
-    "./sdk/useId": "./src/sdk/useId.ts",
-    "./sdk/useScript": "./src/sdk/useScript.ts",
-    "./sdk/useSuggestions": "./src/sdk/useSuggestions.ts",
-    "./sdk/wrapCaughtErrors": "./src/sdk/wrapCaughtErrors.ts"
-  },
-  scripts: {
-    build: "tsc",
-    test: "vitest run --root ../.. packages/blocks/",
-    typecheck: "tsc --noEmit",
-    "lint:unused": "knip"
-  },
-  dependencies: {
-    "@opentelemetry/api": "^1.9.1",
-    "@opentelemetry/semantic-conventions": "^1.41.1",
-    "@tanstack/store": "^0.9.1",
-    clsx: "^2.1.1",
-    "fast-json-patch": "^3.1.0",
-    "tailwind-merge": "^3.3.1"
-  },
-  peerDependencies: {
-    react: "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  devDependencies: {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    esbuild: "^0.27.3",
-    knip: "^5.86.0",
-    typescript: "^5.9.0"
-  },
-  publishConfig: {
-    registry: "https://registry.npmjs.org",
-    access: "public"
-  }
-};
-
-// node_modules/@decocms/blocks/src/sdk/otel.ts
-var DECO_RUNTIME_VERSION = package_default.version;
-
-// node_modules/@decocms/blocks/src/middleware/observability.ts
-var NoopRequestStore = class {
-  get() {
-    return void 0;
-  }
-  run(_value, fn) {
-    return fn();
-  }
-};
-var noopRequestStore = new NoopRequestStore();
-var AlsRequestStore = class {
-  constructor() {
-    __publicField(this, "als");
-    const ALS2 = asyncHooks2.AsyncLocalStorage;
-    this.als = ALS2 ? new ALS2() : null;
-  }
-  get() {
-    return this.als?.getStore();
-  }
-  run(value, fn) {
-    return this.als ? this.als.run(value, fn) : fn();
-  }
-};
-var STATE_KEY = /* @__PURE__ */ Symbol.for("@decocms/start/observability/state.v1");
-function getState() {
-  const g = globalThis;
-  if (!g[STATE_KEY]) {
-    g[STATE_KEY] = {
-      tracer: null,
-      meter: null,
-      spanStore: new AlsRequestStore()
-    };
-  }
-  return g[STATE_KEY];
-}
-async function withTracing(name, fn, attributes) {
-  const s = getState();
-  if (!s.tracer) return fn();
-  const span = s.tracer.startSpan(name, attributes);
-  try {
-    const result = await s.spanStore.run(span, fn);
-    span.end();
-    return result;
-  } catch (error) {
-    span.setError?.(error);
-    span.end();
-    throw error;
-  }
-}
-function getMeter() {
-  return getState().meter;
-}
-var MetricNames = {
-  // OTel SemConv (stable).
-  HTTP_SERVER_REQUEST_DURATION: METRIC_HTTP_SERVER_REQUEST_DURATION,
-  HTTP_CLIENT_REQUEST_DURATION: METRIC_HTTP_CLIENT_REQUEST_DURATION,
-  // Deco extensions — no canonical OTel metric exists for these concepts.
-  // Single cache counter dimensioned by `deco.cache.status` — follows the OTel
-  // semconv pattern (cf. nfs.server.repcache.requests + .status). deco-cx/deco
-  // uses the same name so both frameworks aggregate together.
-  CACHE_REQUESTS: "deco.cache.requests",
-  RESOLVE_DURATION: "deco.cms.resolve.duration",
-  LOADER_DURATION: "deco.loader.duration",
-  LOADER_ERRORS: "deco.loader.errors"
-};
-var METRIC_METADATA = {
-  [MetricNames.HTTP_SERVER_REQUEST_DURATION]: {
-    description: "Duration of HTTP server requests handled at the Worker entry point.",
-    unit: "s"
-  },
-  [MetricNames.HTTP_CLIENT_REQUEST_DURATION]: {
-    description: "Duration of outbound HTTP client requests (commerce, generic fetch).",
-    unit: "s"
-  },
-  [MetricNames.CACHE_REQUESTS]: {
-    description: "Cache lookups, dimensioned by deco.cache.status (hit/stale/miss/bypass).",
-    unit: "{request}"
-  },
-  [MetricNames.RESOLVE_DURATION]: {
-    description: "Duration of `deco.cms.resolvePage` \u2014 CMS route to block tree resolution.",
-    unit: "s"
-  },
-  [MetricNames.LOADER_DURATION]: {
-    description: "Per-loader execution duration, emitted by cachedLoader.",
-    unit: "s"
-  },
-  [MetricNames.LOADER_ERRORS]: {
-    description: "Per-loader error count.",
-    unit: "{error}"
-  }
-};
-var isDev = typeof globalThis.process !== "undefined" && globalThis.process.env?.NODE_ENV === "development";
-
-// node_modules/@decocms/blocks/src/sdk/flags.ts
-var SEGMENT_COOKIE = "deco_segment";
-function trafficToPct(traffic) {
-  if (!Number.isFinite(traffic) || traffic <= 0) return 0;
-  if (traffic >= 1) return 100;
-  return Math.round(traffic * 100);
-}
-function parseSegmentCookie(raw) {
-  if (!raw) return [];
-  try {
-    const seg = JSON.parse(decodeURIComponent(atob(raw)));
-    const pct = seg.pct ?? {};
-    const out = [];
-    for (const name of seg.active ?? []) out.push({ name, value: true, pct: pct[name] ?? -1 });
-    for (const name of seg.inactiveDrawn ?? []) {
-      out.push({ name, value: false, pct: pct[name] ?? -1 });
-    }
-    return out;
-  } catch {
-    return [];
-  }
-}
-
-// node_modules/@decocms/blocks/src/sdk/inflightTimeout.ts
-var DEFAULT_INFLIGHT_TIMEOUT_MS = 1e4;
-function withInflightTimeout(work, label, ms = DEFAULT_INFLIGHT_TIMEOUT_MS) {
-  let timer;
-  const timeout = new Promise((_2, reject) => {
-    timer = setTimeout(() => {
-      reject(
-        new Error(
-          `[blocks] inflight cache entry "${label}" timed out after ${ms}ms`
-        )
-      );
-    }, ms);
-  });
-  return Promise.race([work, timeout]).finally(() => {
-    if (timer !== void 0) clearTimeout(timer);
-  });
+  return buildProxy([]);
 }
 
 // node_modules/@decocms/blocks/src/cms/sectionLoaders.ts
@@ -1606,7 +1855,19 @@ if (!G4.__deco) G4.__deco = {};
 if (!G4.__deco.sectionLoaderRegistry) G4.__deco.sectionLoaderRegistry = /* @__PURE__ */ new Map();
 if (!G4.__deco.layoutSections) G4.__deco.layoutSections = /* @__PURE__ */ new Set();
 if (!G4.__deco.cacheableSections) G4.__deco.cacheableSections = /* @__PURE__ */ new Map();
+if (!G4.__deco.nonCriticalSections) G4.__deco.nonCriticalSections = /* @__PURE__ */ new Set();
 var loaderRegistry = G4.__deco.sectionLoaderRegistry;
+var DEGRADED_BAG_KEY = "deco:degraded-sections";
+var nonCriticalSections = G4.__deco.nonCriticalSections;
+function isCriticalSection(key) {
+  return !nonCriticalSections.has(key);
+}
+function markSectionDegraded(component) {
+  if (!isCriticalSection(component)) return;
+  const set = RequestContext.getBag(DEGRADED_BAG_KEY) ?? /* @__PURE__ */ new Set();
+  set.add(component);
+  RequestContext.setBag(DEGRADED_BAG_KEY, set);
+}
 var cacheableSections = G4.__deco.cacheableSections;
 var layoutSections = G4.__deco.layoutSections;
 var LAYOUT_CACHE_TTL = 5 * 6e4;
@@ -1655,6 +1916,9 @@ function isEagerSection(key) {
 }
 function isNeverDeferSection(key) {
   return G5.__deco.neverDeferSectionKeys?.has(key) ?? false;
+}
+function isAlwaysDeferSection(key) {
+  return G5.__deco.alwaysDeferSectionKeys?.has(key) ?? false;
 }
 var DEFERRED_PROPS_TTL = 12e4;
 var deferredRawPropsCache = /* @__PURE__ */ new Map();
@@ -1812,7 +2076,9 @@ function evaluateVariantRule(rule, ctx) {
   if (!meta || hasMatchersOverride(ctx)) return evaluateMatcher(rule, ctx);
   const already = ctx.flags?.find((f) => f.name === meta.name && f.pct === meta.pct);
   if (already) return already.value;
-  const stored = parseSegmentCookie(ctx.cookies?.[SEGMENT_COOKIE]).find((f) => f.name === meta.name);
+  const stored = parseSegmentCookie(ctx.cookies?.[SEGMENT_COOKIE]).find(
+    (f) => f.name === meta.name
+  );
   const useStored = stored && (stored.pct === -1 || stored.pct === meta.pct);
   const value = useStored ? stored.value : Math.random() < meta.traffic;
   ctx.flags?.push({ name: meta.name, value, pct: meta.pct });
@@ -1828,7 +2094,8 @@ async function resolveProps(obj, rctx) {
 async function internalResolve(value, rctx) {
   if (!value || typeof value !== "object") return value;
   if (Array.isArray(value)) {
-    return Promise.all(value.map((item) => internalResolve(item, rctx)));
+    const resolved = await Promise.all(value.map((item) => internalResolve(item, rctx)));
+    return resolved.filter((item) => item !== void 0);
   }
   const obj = value;
   if (!obj.__resolveType) {
@@ -1857,14 +2124,14 @@ async function internalResolve(value, rctx) {
   }
   if (resolveType === WELL_KNOWN_TYPES.MULTIVARIATE || resolveType === WELL_KNOWN_TYPES.MULTIVARIATE_SECTION) {
     const variants = obj.variants;
-    if (!variants || variants.length === 0) return null;
+    if (!variants || variants.length === 0) return void 0;
     for (const variant of variants) {
       const rule = variant.rule;
       if (evaluateVariantRule(rule, rctx.matcherCtx)) {
         return internalResolve(variant.value, childCtx);
       }
     }
-    return null;
+    return void 0;
   }
   const commerceLoader = getCommerceLoader(resolveType);
   if (commerceLoader) {
@@ -1878,7 +2145,13 @@ async function internalResolve(value, rctx) {
       if (URL.canParse(rctx.matcherCtx.url)) {
         const url = new URL(rctx.matcherCtx.url);
         for (const [k, v2] of url.searchParams.entries()) {
-          if (resolvedProps[k] === void 0) resolvedProps[k] = v2;
+          if (resolvedProps[k] !== void 0) continue;
+          if (k === "page") continue;
+          if ((k === "count" || k === "pageOffset") && Number.isFinite(Number(v2))) {
+            resolvedProps[k] = Number(v2);
+            continue;
+          }
+          resolvedProps[k] = v2;
         }
       } else {
         console.warn(
@@ -1890,6 +2163,7 @@ async function internalResolve(value, rctx) {
       return await commerceLoader(resolvedProps);
     } catch (error) {
       onResolveError(error, resolveType, "Commerce loader");
+      markSectionDegraded(resolveType);
       return null;
     }
   }
@@ -1987,8 +2261,8 @@ async function resolveRawSection(section, rctx) {
 }
 async function resolvePageSeoBlock(seoBlock, rctx) {
   if (!seoBlock || typeof seoBlock !== "object") return null;
-  const botAwareSeo = getAsyncConfig()?.botAwareSeo ?? false;
-  const seoForBot = !botAwareSeo || isEagerRequest(rctx.matcherCtx);
+  const isEagerReq = isEagerRequest(rctx.matcherCtx);
+  const globalBotAware = getAsyncConfig()?.botAwareSeo ?? false;
   const blocks = loadBlocks();
   let current = seoBlock;
   for (let depth = 0; depth < 10; depth++) {
@@ -2031,7 +2305,8 @@ async function resolvePageSeoBlock(seoBlock, rctx) {
       continue;
     }
     const { __resolveType: _2, ...rawProps } = current;
-    const propsToResolve = seoForBot ? rawProps : stripCommerceLoaderProps(rawProps);
+    const skipCommerceForHuman = !isEagerReq && (globalBotAware || sectionIgnoresStructuredData(rawProps));
+    const propsToResolve = skipCommerceForHuman ? stripCommerceLoaderProps(rawProps) : rawProps;
     try {
       const resolvedProps = await resolveProps(propsToResolve, rctx);
       return {
@@ -2068,6 +2343,11 @@ function resolvesToCommerceLoader(value, depth = 0) {
   const block = loadBlocks()[rt];
   if (block) return resolvesToCommerceLoader(block, depth + 1);
   return false;
+}
+function sectionIgnoresStructuredData(props) {
+  if (props.ignoreStructuredData === true) return true;
+  const configJsonLD = props.configJsonLD;
+  return configJsonLD?.ignoreStructuredData === true;
 }
 function stripCommerceLoaderProps(rawProps) {
   const out = {};
@@ -2189,6 +2469,7 @@ function shouldDeferSection(section, flatIndex, cfg, isBotReq, matcherCtx) {
   if (!rt) return false;
   const finalKey = resolveFinalSectionKey(section, matcherCtx);
   if (!finalKey) return false;
+  if (isAlwaysDeferSection(finalKey)) return true;
   if (cfg.respectCmsLazy && isCmsDeferralWrapped(section, matcherCtx)) return true;
   if (isLayoutSection(finalKey)) return false;
   if (isNeverDeferSection(finalKey)) return false;
