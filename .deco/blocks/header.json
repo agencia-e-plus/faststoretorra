@@ -407,7 +407,7 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Vestidos e macacões 💫",
+                  "text": "Vestidos e macacões",
                   "url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
                 }
               },
@@ -509,6 +509,20 @@
                   "highlightType": "regular",
                   "text": "Disney",
                   "url": "/feminino/disney"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Marguerite",
+                  "url": "/marguerite"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Quintess",
+                  "url": "/quintess"
                 }
               },
               {
