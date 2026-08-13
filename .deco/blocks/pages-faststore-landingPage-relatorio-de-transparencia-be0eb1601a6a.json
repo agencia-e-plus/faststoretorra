@@ -44,7 +44,7 @@
 				}
 			},
 			"title": "Relatório de Transparência e Igualdade Salarial ",
-			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/185f7d24-ad52-4da4-a418-892962b47b0c/Relatorio-de-Igualdade-Salarial---TACC.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+			"section": "<embed src=\"https://decoims.com/lojastorra-2/185f7d24-ad52-4da4-a418-892962b47b0c/Relatorio-de-Igualdade-Salarial---TACC.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" />"
 		},
 		{
 			"__resolveType": "site/sections/Paragraph.tsx",
@@ -58,7 +58,7 @@
 					"marginBottom": "0px"
 				}
 			},
-			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/3bbfb938-10c5-43d3-9ec7-5b5acf9536be/Relatorio-de-Igualdade-Salarial---MR3.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+			"section": "<embed src=\"https://decoims.com/lojastorra-2/3bbfb938-10c5-43d3-9ec7-5b5acf9536be/Relatorio-de-Igualdade-Salarial---MR3.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" />"
 		},
 		{
 			"__resolveType": "site/sections/Paragraph.tsx",
@@ -72,7 +72,7 @@
 					"marginBottom": "0px"
 				}
 			},
-			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/f7986fd9-2145-4ff5-a069-933d8cd61f71/Relatorio-de-Igualdade-Salarial---Magazine-Bko.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+			"section": "<embed src=\"https://decoims.com/lojastorra-2/f7986fd9-2145-4ff5-a069-933d8cd61f71/Relatorio-de-Igualdade-Salarial---Magazine-Bko.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" />"
 		},
 		{
 			"__resolveType": "footer",
