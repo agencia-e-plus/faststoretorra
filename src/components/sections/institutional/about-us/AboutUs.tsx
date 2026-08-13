@@ -42,7 +42,9 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 								alt={bannerAlt}
 								width={654}
 								height={425}
-								className="rounded-[10px]"
+								sizes="(max-width: 1023px) 100vw, 654px"
+								unoptimized
+								className="h-auto w-full max-w-[654px] rounded-[10px] object-cover"
 							/>
 						</div>
 					) : (
@@ -55,7 +57,9 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 								alt={bannerAlt}
 								width={654}
 								height={425}
-								className="order-last rounded-[10px] lg:order-first"
+								sizes="(max-width: 1023px) 100vw, 654px"
+								unoptimized
+								className="order-last h-auto w-full max-w-[654px] rounded-[10px] object-cover lg:order-first"
 							/>
 							<div className="flex flex-col items-center lg:items-end">
 								<h2 className="font-lato text-neutral-0 text-[32px] leading-none font-extrabold">
