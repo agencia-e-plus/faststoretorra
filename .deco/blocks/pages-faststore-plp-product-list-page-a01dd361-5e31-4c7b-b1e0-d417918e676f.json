@@ -735,6 +735,32 @@
           "label": "/esporte/esporte-plus-masculino",
           "title": "Roupas Fitness e Esportivas Plus Size Masculino",
           "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/personagens$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/personagens",
+          "title": "Personagens Plus Size Masculino",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/polos$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/polos",
+          "title": "Camisas Polo Plus Size",
+          "description": "<p></p><p></p>"
         }
       ],
       "notFoundBanners": [
@@ -1972,6 +1998,17 @@
             ]
           },
           "description": "<h2><strong>Roupa esportiva plus size masculina — Compre na Lojas Torra!</strong></h2><p>Não há nada melhor do que se sentir bem, confortável e estiloso com roupas esportivas plus size para treinar, concorda? Alguns tecidos, como o <strong>dry fit, o poliéster e o moletom</strong>, são conhecidos por deixarem os movimentos do corpo mais livres, além de garantir mais resfriamento térmico, ou seja, não deixam aquele calorão depois do treino.</p><p>As <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size\"><u>roupas plus size masculinas</u></a> disponíveis da Torra podem entregar tudo isso e muito mais! As camisetas, regatas, calças, jaquetas e outras peças dessa seleção apresentam modelagens para quem quer valorizar o físico, até porque nós oferecemos opções que se adaptam a todos os tipos de corpos.</p><h3><strong>Bermuda esportiva plus size masculina: com bolso, cordão e mais</strong></h3><p>Procurando por <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size/shorts-e-bermudas\"><u>bermudas </u></a>esportivas plus size? Aqui na Torra, você encontra os melhores modelos masculinos do segmento! São opções com bolso, cordão para amarrar e cores que variam entre azul, bege, preto e cinza. Aproveite as promoções do site e compre com os melhores preços!</p><h3><strong>Regata esportiva plus size masculina: azul, cinza, preto e mais</strong></h3><p>As <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size/regatas\"><u>regatas </u></a>esportivas masculinas plus size são ótimas para quem gosta de caminhar ou fazer academia. Elas proporcionam movimentos mais livres e um conforto sem igual para os dias mais quentes. Aqui na Torra, você encontra regatas masculinas plus size feitas em poliéster e outros materiais leves.</p><h3><strong>Jaqueta esportiva plus size masculina: com zíper, capuz, bolso e mais</strong></h3><p>Para quem procura se proteger do frio, sem abrir mão do desempenho, uma <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size/casacos-e-jaquetas\"><u>jaqueta </u></a>esportiva plus size masculina pode fazer toda diferença nos seus treinos! Elas podem proteger quem as utiliza de ventos e chuvas durante práticas esportivas. Em nosso site, trabalhamos com modelos com <strong>bolsos, fechamento em zíper, com capuz e estampas</strong> para dar aquele toque de estilo. Confira!</p><h3><strong>Calça esportiva plus size masculina: com cordão, bolso e mais</strong></h3><p>As <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size/calcas\"><u>calças </u></a>esportivas plus size masculinas são indispensáveis no guarda-roupa de todo homem! Além de serem totalmente confortáveis e adaptadas para exercícios, também exercem uma utilidade casual para quem adora se sentir confortável e estiloso acima de tudo!</p><p>Trabalhamos com modelos do estilo jogger, moletom, peluciado e com diferenciais como bolso, cordão de ajuste, estampas e em vários tamanhos disponíveis: <strong>G1, G2 e G3</strong>. Compre a sua roupa esportiva plus size masculina na Torra!</p><p><br></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/polos$"
+              }
+            ]
+          },
+          "description": "<p><span style=\"color: rgb(68, 68, 68);\">A camisa polo masculina plus size é o meio-termo entre o formal e o despojado. Por isso, ela é perfeita para ser usada com um</span><strong> estilo esporte fino</strong><span style=\"color: rgb(68, 68, 68);\">. Além de tudo, você pode encontrar modelos lisos, básicos ou ter estampas, listras e por aí vai. Ou seja, a polo masculina se adapta muito bem ao seu visual.</span></p><p><span style=\"color: rgb(68, 68, 68);\">Quando o assunto é moda masculina </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size\"><u>plus size</u></a><span style=\"color: rgb(68, 68, 68);\">, por aqui você vai encontrar peças que vão do G1 ao G4. Isto significa que as alternativas atendem a </span><strong>todas as formas e tamanhos de corpos</strong><span style=\"color: rgb(68, 68, 68);\"> dos homens brasileiros. Perfeito, não é mesmo? Então, o que você está esperando para conhecer as opções desta categoria? Escolha a sua agora!</span></p><h2><span style=\"color: rgb(68, 68, 68);\"><strong>Camisa polo plus size masculina lisa: estilo básico e versátil</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">A camisa polo lisa plus size masculina é a opção perfeita para quem quer ter uma peça versátil no guarda-roupa! Ela será o curinga para montar looks incríveis de trabalho, passeio e até para alguns eventos mais formais. Tudo isso com muito estilo e sem precisar abrir mão de quem você é!</span></p><p><span style=\"color: rgb(68, 68, 68);\">Por não ter fechamento com botões até a parte de baixo, o visual de uma polo masculina é mais informal. Além disso, ela consegue transitar por várias composições sem pesar o look. Caso você deseje uma </span><strong>peça mais séria e indicada</strong><span style=\"color: rgb(68, 68, 68);\"> para ocasiões que pedem um traje social, confira as nossas opções de </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino/camisas\"><u>camisas plus size</u></a><span style=\"color: rgb(68, 68, 68);\">.</span></p><h2><span style=\"color: rgb(68, 68, 68);\"><strong>Camisa polo masculina plus size: compre do G1 ao G4!</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">Se a ideia é se vestir bem, você precisa de uma polo plus size! Além disso, para atender a grande variedade de corpos presentes no Brasil, aqui você vai encontrar</span><strong> camisas que vão do G1 ao G4</strong><span style=\"color: rgb(68, 68, 68);\">! Ou seja, com as opções desta categoria você vai poder se vestir com conforto, sem abrir mão do estilo!</span></p><p><span style=\"color: rgb(68, 68, 68);\">Caso você queira comprar</span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino\"><u> roupas plus size masculinas</u></a><span style=\"color: rgb(68, 68, 68);\">, não deixe de conferir o nosso catálogo. Todas as nossas peças foram escolhidas pensando em agradar a todos os estilos. No caso das polos, elas passam por modelos mais sérios e clássicos, como as</span><strong> básicas com bolso</strong><span style=\"color: rgb(68, 68, 68);\">, até as mais informais, como as estampadas e com listras. Escolha a sua agora mesmo!</span></p><h2><span style=\"color: rgb(68, 68, 68);\"><strong>Como se vestir bem com camisa polo?</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">Para se vestir bem com camisa polo, você precisa de uma boa </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/jeans/masculino-plus-size\"><u>calça jeans </u></a><span style=\"color: rgb(68, 68, 68);\">e uma terceira peça. A qual pode ser um cardigan, suéter ou casaco. Além disso, a modernidade e seriedade do seu look </span><strong>ficarão por conta dos acessórios </strong><span style=\"color: rgb(68, 68, 68);\">que você escolher.</span></p><p><span style=\"color: rgb(68, 68, 68);\">A formalidade ou seriedade do visual dependerão das estampas. Nesta categoria você vai encontrar peças que garantem o melhor look em diferentes ocasiões do seu dia a dia. Por isso, escolha a sua aqui no nosso catálogo, de modo que ela combine com o seu estilo!</span></p><p><span style=\"color: rgb(68, 68, 68);\">As camisas polo surgiram como uma peça sofisticada e extremamente formal. Contudo, atualmente, seu uso está muito mais disseminado e, por isso, ela pode ser</span><strong> usada em quase todas as ocasiões</strong><span style=\"color: rgb(68, 68, 68);\">. Por esse motivo, para completar o visual da melhor forma possível, não se esqueça de comprar os melhores </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/acessorios/masculino\"><u>acessórios</u></a><span style=\"color: rgb(68, 68, 68);\">!</span></p>"
         }
       ],
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx"
