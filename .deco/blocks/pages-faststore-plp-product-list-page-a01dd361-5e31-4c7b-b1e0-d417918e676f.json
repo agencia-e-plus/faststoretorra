@@ -663,12 +663,64 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/regatas$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/regatas",
+          "title": "Regatas Masculinas Plus Size",
+          "description": "<p></p>\n"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/shorts-e-bermudas$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/shorts-e-bermudas",
+          "title": "Shorts e Bermudas Plus Size",
+          "description": "<p></p>\n"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/plus-size/masculino-plus-size/camisas$"
               }
             ]
           },
           "label": "/plus-size/masculino-plus-size/camisas",
           "title": "Camisas Masculinas Plus Size: Conforto e Estilo",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/calcas$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/calcas",
+          "title": "Calças Plus Size Masculinas",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas Masculinas Plus Size",
           "description": "<p></p><p></p>"
         }
       ],
@@ -1874,6 +1926,17 @@
             ]
           },
           "description": "<h2><strong>Calça plus size masculina — Conheça os modelos da Lojas Torra!</strong></h2><p></p><p>Estar na moda significa: vestir-se bem, com roupas que aumentam a sua autoestima e te deixam confortável. Para te ajudar a ficar na moda, a Lojas Torra oferece uma coleção completa, com <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino\"><u>roupas masculinas</u></a> em tamanhos plus size que acompanham as principais tendências.</p><p></p><p>Aqui, você encontra <strong>calças para trabalhar, passear, ir a eventos mais formais</strong>, usar durante o dia… Enfim, independentemente de qual seja a ocasião, temos o modelo de calça plus size masculina perfeito para você!</p><p></p><p>Mas e aí, você já deu uma olhadinha nas opções disponíveis em nossa loja online e APP? Ainda não? Então, continue nesta página e saiba mais!</p><p></p><h3><strong>Calça jeans masculina plus size</strong></h3><p></p><p>Clássicas, atemporais e versáteis, as<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/plus-size/masculino/calcas\"><u> calças jeans plus size</u></a> são uma excelente saída para aderir aos looks do dia a dia. E não é em vão não, viu? Além de super confortáveis, elas possuem modelagens que valorizam a silhueta e destacam o quadril.</p><p></p><p>Em nossa seleção, você encontra opções<strong> para todos os tipos de corpos!</strong> Todas elas com designs modernos, como as opções de calças reta, skinny, slim e jogger.</p><p></p><p>Para melhorar, elas ainda contam com tecidos de jeans bem revestidos, que não desgastam as pernas e duram por bastante tempo. Perfeito, não acha? Afinal, nada melhor do que comprar uma calça que está na moda, de qualidade e com preço baixo.</p><p></p><h3><strong>Calça jogger em tamanhos plus size</strong></h3><p></p><p>A calça jogger é uma das principais tendências para esse ano. Em geral, a sua modelagem é marcada por elásticos no tornozelo e na cintura, os quais deixam a peça ainda mais estilosa.</p><p></p><p>Contudo, o estilo não é a única coisa que chama a atenção neste modelo tão queridinho. Para ficar ainda melhor, ele é fabricado com tecidos confortáveis como <strong>o moletom, o poliéster, a malha e a helanca.</strong></p><p></p><p>Justamente por esse motivo, algumas calças jogger são consideradas roupas esportivas. Isso porque elas oferecem toda a flexibilidade que você precisa para praticar atividades físicas.</p><p></p><h3><strong>Calça social plus size: cinza, azul e mais!</strong></h3><p></p><p>Atenção: a calça social plus size é um modelo indispensável para o seu guarda-roupa. Ela é a peça mais indicada para usar em eventos formais, na igreja ou em um jantar romântico com a sua pessoa amada.</p><p></p><p>Sem dúvidas, essa modelagem é o par perfeito para usar ao lado de uma camisa social.</p><p></p><h3><strong>Calça reta plus size com modelagem despojada</strong></h3><p></p><p>Ao contrário do modelo social, a calça reta plus size é a escolha ideal para quem busca por uma peça <strong>despojada, confortável e com estilo casual.</strong> Ela é uma roupa básica para se ter no guarda-roupa e combina com definitivamente TUDO, seja uma blusa, <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/plus-size/masculino/polos\"><u>camiseta polo</u></a>, moletom ou qualquer outra peça de cima.</p><p></p><h2><strong>Opções de calças plus sizes com cores neutras e vibrantes</strong></h2><p></p><p>Para deixar o seus looks com mais personalidade, nossa seleção oferece calças com diferentes cores e lavagens. De forma geral, elas variam entre as opções neutras, como preto, azul-marinho e cinza e vão até as versões mais vibrantes, como amarelo, verde, roxo e vinho.</p><p></p><p>Tudo de bom, você não acha? Então, não perca a sua oportunidade e garanta a sua calça plus size masculina! Navegue por toda a nossa categoria e encontre o modelo que mais combina com o seu<strong> estilo e personalidade.</strong></p><p></p><p>Boas compras! 😉</p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "description": "<h2><strong>Jaquetas jeans masculina plus size: a peça que não sai de moda</strong></h2><p>Entra ano e sai ano, as jaquetas jeans sempre estão em alta. Principalmente com a chegada das frentes frias, elas são peças que entregam muito conforto, aquecimento e também te deixam muito estiloso. <strong>O modelo perfeito está te esperando aqui na seção</strong>. Desde as opções básicas, com tonalidades únicas e sem muitos bolsos até as jaquetas texturizadas, nós temos muitas opções para você escolher.</p><p>E o melhor é que oferecemos ótimas condições de pagamento e parcelamento, assim, você economiza e pode aproveitar a visita para escolher algumas <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size/camisetas\"><u>camisetas masculinas plus size</u></a> bem bacanas para combinar com a sua jaqueta masculina plus size!</p><h2><strong>Casaco de moletom masculino plus size: conforto para o dia a dia</strong></h2><p>Os casacos de moletom são peças que vieram para ficar. A nossa equipe selecionou modelos que são tendência nessa temporada para você ficar sempre confortável e cheio de estilo. Aqui na seção plus size, nós optamos por incluir modelos básicos, com fechamento frontal em zíper e capuz.</p><p>Além de estarem muito baratos, são perfeitos para usar no dia a dia e combinar com qualquer visual. Seja com uma calça jeans e um tênis casual ou um look esportivo para ir à academia, <strong>os casacos de moletom são peças super versáteis e práticas</strong>. Para quem tem um estilo mais arrojado e gosta de se destacar, confira os nossos modelos temáticos com marcas e <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/marvel\"><u>personagens da Marvel</u></a>.</p><h2><strong>Casacos masculinos de inverno casuais</strong></h2><p>Além dos modelos que citamos acima que vão te deixar super fashion em várias ocasiões, você também pode escolher vários modelos de casacos masculinos de inverno casuais, que combinam muito bem com o ambiente de trabalho e com a rotina profissional. Um item que se destaca são os modelos de jaquetas puffer em poliamida, muito eficientes para proteger do vento e combinam muito bem com looks mais sérios.</p><p>Agora, é hora de você ir em busca dos modelos de <strong>casacos e jaquetas masculinas plus size que mais combinam com a sua personalidade e estilo</strong>. Navegue pelas páginas da seção e se surpreenda com as ofertas especiais e os descontos consideráveis em peças promocionais.</p><p>Se você quiser aproveitar a visita para fazer uma renovação completa no seu guarda-roupa, nós temos muito mais para te oferecer com a economia que só a Lojas Torra proporciona. Acesse a seção de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/plus-size/feminino-plus-size/calcas\"><u>calças masculinas plus size </u></a>e encontre uma linha completa de produtos para combinar com os seus casacos e jaquetas. Qualquer dúvida, entre em contato pelos canais de atendimento!</p>"
         },
         {
           "matcherConfig": {
