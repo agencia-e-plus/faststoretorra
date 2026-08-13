@@ -45,18 +45,20 @@ const InstitutionalMenuDesktop = ({ institutionalLinks, formattedUrl }: Institut
 				<li key={item.url} className="w-[250px]">
 					<a
 						href={item.url}
-						className={`group border-neutral-4 flex w-full items-center justify-center border duration-300 ease-out ${
+						className={`group border-neutral-4 relative flex w-full items-center justify-center border duration-300 ease-out ${
 							isActive
 								? 'bg-primary-700 text-white'
 								: 'text-neutral-0 hover:bg-primary-700 bg-white hover:text-white'
 						}`}
 					>
 						<div
-							className={`bg-primary-700 min-h-full w-[10px] max-w-0 duration-300 ease-out group-hover:max-w-[6px] ${
+							className={`bg-primary-700 absolute top-0 left-0 h-full w-[10px] max-w-0 duration-300 ease-out group-hover:max-w-[6px] ${
 								isActive ? 'max-w-[6px]' : ''
 							}`}
 						/>
-						<span className="py-[10px] pl-[18px] leading-normal duration-300 ease-out">{item.label}</span>
+						<span className="flex-1 px-2 py-[10px] text-center leading-normal duration-300 ease-out">
+							{item.label}
+						</span>
 					</a>
 				</li>
 			);
