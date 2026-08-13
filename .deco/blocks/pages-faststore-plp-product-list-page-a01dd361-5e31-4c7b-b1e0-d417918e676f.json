@@ -780,6 +780,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/infantil$"
+              }
+            ]
+          },
+          "label": "/infantil",
+          "title": "Roupas Infantis para Meninas e Meninos",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/infantil/bebe-menina--0---3-anos-$"
               }
             ]
@@ -799,6 +812,19 @@
           },
           "label": "/infantil/bebe-menina--0---3-anos-/moletons",
           "title": "Moletons e Blusões para Bebê Menina",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas para Bebê Menina",
           "description": "<p></p><p></p>"
         }
       ],
