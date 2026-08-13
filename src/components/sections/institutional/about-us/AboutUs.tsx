@@ -43,6 +43,7 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 								width={654}
 								height={425}
 								className="rounded-[10px]"
+								unoptimized
 							/>
 						</div>
 					) : (
@@ -56,6 +57,7 @@ export const AboutUs = ({ sectionProps, sections = [], contact }: AboutUsProps) 
 								width={654}
 								height={425}
 								className="order-last rounded-[10px] lg:order-first"
+								unoptimized
 							/>
 							<div className="flex flex-col items-center lg:items-end">
 								<h2 className="font-lato text-neutral-0 text-[32px] leading-none font-extrabold">
