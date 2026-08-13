@@ -32,6 +32,8 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 		installmentText = '**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros',
 	} = config;
 
+	if (!methodId || !image?.src) return null;
+
 	const isPix = methodId.toLowerCase() === 'pix';
 
 	const { installments = [], bestInstallment } = getProductPricing(product);

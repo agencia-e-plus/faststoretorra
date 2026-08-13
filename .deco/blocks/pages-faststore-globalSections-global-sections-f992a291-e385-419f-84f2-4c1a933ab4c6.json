@@ -1110,7 +1110,7 @@
 					"active": true,
 					"installmentText": "(3% OFF) **R$ {{billingIncrement}}**",
 					"max": 10,
-					"id": "Pix",
+					"methodId": "Pix",
 					"label": "PIX"
 				},
 				{
@@ -1123,7 +1123,7 @@
 					"active": true,
 					"installmentText": "**R$ {{billingIncrement}}**",
 					"max": 10,
-					"id": "Boleto",
+					"methodId": "Boleto",
 					"label": "Boleto"
 				},
 				{
@@ -1136,7 +1136,7 @@
 					"active": true,
 					"installmentText": "**5% Cashback**",
 					"max": 10,
-					"id": "Ame",
+					"methodId": "Ame",
 					"label": "Ame"
 				},
 				{
@@ -1149,7 +1149,7 @@
 					"active": true,
 					"installmentText": "**R$ {{billingIncrement}}**",
 					"max": 10,
-					"id": "Pic Pay",
+					"methodId": "Pic Pay",
 					"label": "Pic Pay"
 				},
 				{
@@ -1162,7 +1162,7 @@
 					"active": true,
 					"installmentText": "**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros",
 					"max": 10,
-					"id": "Cartão Torra",
+					"methodId": "Cartão Torra",
 					"label": "Cartão Torra"
 				},
 				{
@@ -1175,7 +1175,7 @@
 					"active": true,
 					"installmentText": "**{{billingDuration}}x** de **R$ {{billingIncrement}}** sem juros",
 					"max": 2,
-					"id": "Cartão de Crédito",
+					"methodId": "Cartão de Crédito",
 					"label": "Cartão de Crédito"
 				}
 			],
