@@ -44,7 +44,7 @@
 				}
 			},
 			"title": "Termo de Uso",
-			"section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/4e6fbf93-177f-4213-8f6f-9a110b844a78/Grupo-Torra_Termos-de-Uso.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre>"
+			"section": "<embed src=\"https://decoims.com/lojastorra-2/4e6fbf93-177f-4213-8f6f-9a110b844a78/Grupo-Torra_Termos-de-Uso.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" />"
 		},
 		{
 			"__resolveType": "footer",

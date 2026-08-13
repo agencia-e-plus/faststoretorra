@@ -29,7 +29,7 @@
 				"width": 555,
 				"height": 469
 			},
-			"title": "<pre><code>&lt;div class=\"font-lato text-3xl font-light text-center text-white [&amp;amp;&amp;gt;*:empty]:h-5\"&gt;&lt;h2&gt;Fique por dentro de&lt;br&gt;&lt;strong class=\"text-primary-700 font-black\"&gt;TODAS PROMOÇÕES&lt;/strong&gt;&lt;/h2&gt;&lt;/div&gt;</code></pre>",
+			"title": "<div class=\"font-lato text-3xl font-light text-center text-white [&amp;&gt;*:empty]:h-5\"><h2>Fique por dentro de<br><strong class=\"text-primary-700 font-black\">TODAS PROMOÇÕES</strong></h2></div>",
 			"active": {
 				"status": "sim"
 			}

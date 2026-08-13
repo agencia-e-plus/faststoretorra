@@ -39,7 +39,7 @@
 					"marginBottom": "0px"
 				}
 			},
-			"section": "<pre><code>&lt;h1 class=\"font-lato text-[32px] text-center lg:text-start font-extrabold text-neutral-0 pt-8 pb-4 mt-8 mb-8\"&gt;Cupons e Promoções Lojas Torra&lt;/h1&gt;</code></pre>"
+			"section": "<h1 class=\"font-lato text-[32px] text-center lg:text-start font-extrabold text-neutral-0 pt-8 pb-4 mt-8 mb-8\">Cupons e Promoções Lojas Torra</h1>"
 		},
 		{
 			"__resolveType": "site/sections/CouponsGallery.tsx",
