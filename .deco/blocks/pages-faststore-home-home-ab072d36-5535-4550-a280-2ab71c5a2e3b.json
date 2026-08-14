@@ -32,7 +32,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-08-10T11:59:00.000Z",
-                "end": "2026-08-17T11:59:00.000Z"
+                "end": "2026-08-24T11:59:00.000Z"
               }
             ]
           },
@@ -52,7 +52,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-08-10T11:59:00.000Z",
-                "end": "2026-08-17T11:59:00.000Z"
+                "end": "2026-08-24T11:59:00.000Z"
               }
             ]
           },
@@ -72,7 +72,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-08-10T11:59:00.000Z",
-                "end": "2026-08-17T11:59:00.000Z"
+                "end": "2026-08-24T11:59:00.000Z"
               }
             ]
           },
@@ -104,6 +104,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": " Lingerie - L3P2_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
+          "alt": "Bodies - L3 por 29,99",
+          "href": "https://www.lojastorra.com.br/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "hello-kitty_home_rotativo7",
             "locationID": "Top_Full_Banner"
           },
@@ -120,126 +140,6 @@
           "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/afefc06b-6403-489e-b6aa-056ee9df69dc___4a4f2becdf94d60e5d865d0c7b7e3d5d.jpg",
           "alt": "SPACE",
           "href": "/hello-kitty"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "lp-maes_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ee4143ce-8ba7-4830-89d6-46f34c01507d___7d429f484c6a4655bf8e1ead659a757d.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/078910de-919b-439a-99a7-1614fbaa94a0___fef99ddd638ba72eb45e6bb73246b9d9.jpg",
-          "alt": "Presentes dia das mães a partir de R$29,99",
-          "href": "https://www.lojastorra.com.br/presente-dia-das-maes"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "tricosl3p2_rotativo2",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/f48a8cce-4d4c-4871-a227-718efd45e4cb___f47028530f9235a056579cbcdb212678.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/872fc8a1-3c53-4949-868b-e19eaf84f0f8___2dde18daba0c41abccb933a3477d82ed.jpg",
-          "alt": "Tricôs dia das mães Leve 3 Pague 2",
-          "href": "https://www.lojastorra.com.br/5584?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "calçados femininos _rotativo3",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0507145b-e2fa-4fb0-8cb6-2367d41ea0b7___1a5b61fdbd6b89cf898c46216f521cb1.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c1755b92-cd00-4adf-a538-94b7691676bf___6fc378cc6e8fed129e75a087e27cd79f.jpg",
-          "alt": "Calçados femininos a partir de R$ 69,99",
-          "href": "/calcados/feminino-calcados"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "outono inverno masculino _rotativo3",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/f04e6d9c-8928-4240-883d-67c94fa15298___a5f629383edf1c9f20f4a9dd9fb48e2e.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/33a9e492-49a8-46cd-9595-c541e5fb5bf5___f798454617e58af1c1546eecfa76c838.jpg",
-          "alt": "Masculino Outono/ Inverno a partir de 29,99",
-          "href": "/5589?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "jeans _rotativo5",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/fa9f88a8-9205-471b-96d8-f4056f3b34cb___b3c87b5600f119852f8b0a27624e42bc.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b4854a8c-3fd9-4e40-a06c-fdeadbbf54af___afddd2a5eed4fc7b9808faac0dfd7e99.jpg",
-          "alt": "Jeans Feminino e Masculino com marcas exclusivas",
-          "href": "/5681?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "lar_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-04-27T11:59:00Z",
-                "end": "2026-05-04T11:59:00Z"
-              }
-            ]
-          },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8787a970-c4c6-4a93-bc73-17e371fa0c4b___c366f3d75d5d9dd3c6664f8bd978904d.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/92b435ea-dba2-4c1d-9330-b73acc40faf6___f3c3b4dfa63a006e1250256ac5053c6d.jpg",
-          "alt": "Tudo para o Lar itens a partir de R$9,99",
-          "href": "/casa"
         }
       ],
       "interval": 0,
