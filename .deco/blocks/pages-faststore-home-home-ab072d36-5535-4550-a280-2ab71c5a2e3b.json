@@ -226,6 +226,10 @@
               {
                 "matcherType": "url",
                 "urlRegex": "/"
+              },
+              {
+                "end": "2026-08-17T11:59:00.000Z",
+                "matcherType": "date"
               }
             ]
           },
@@ -290,6 +294,95 @@
               "size": "Grande"
             },
             "title": "INVERNO PRA TODA FAMÍLIA"
+          }
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/"
+              },
+              {
+                "start": "2026-08-17T03:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-24T03:00:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "banners": [
+              {
+                "gaEvent": {
+                  "promotionName": "Tênis Fem + Masc a partir de R$79,99_home_retangulo1",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/cb642a38-bc8d-4619-877b-55dc181c9335-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/7b4a9478-2910-4c70-a9a2-00c4b04744bf-web-1.jpg",
+                "alt": "Tênis Fem + Masc a partir de R$79,99",
+                "href": "https://www.lojastorra.com.br/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.category-2=feminino-calcados&filter.subcategorias=tenis&filter.category-2=masculino-calcados"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Calçados Infantis a partir de R$29,99_home_retangulo2",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/1db47d8c-58f9-4460-b95c-26ead01fb3cb-web-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/e383284c-55fb-4fd1-b9ab-47ae7ca90a6b-web-3.jpg",
+                "alt": "Calçados Infantis a partir de R$29,99",
+                "href": "https://www.lojastorra.com.br/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Sandálias e Rasteiras a partir de R$29,99_home_retangulo2",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/78a1de2a-53f1-4289-9514-d5ead343b137-web-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/22332851-a326-4506-8c7e-c6a1a40cd301-web-2.jpg",
+                "alt": "Sandálias e Rasteiras a partir de R$29,99",
+                "href": "https://www.lojastorra.com.br/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.subcategorias=rasteirinhas&filter.subcategorias=sandalias&filter.category-2=feminino-calcados"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Chinelos a partir de R$16,99_home_retangulo4",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/60d39040-1c28-4d4e-8a85-91ee6e6c32e8-web-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/0f2ef948-a72e-40fb-a263-d0f6806ecfff-web-4.jpg",
+                "alt": "Chinelos a partir de R$16,99",
+                "href": "https://www.lojastorra.com.br/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.subcategorias=chinelos"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 2,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "hideControls": {},
+              "type": "v3"
+            },
+            "dotsControl": {
+              "hideControls": {}
+            },
+            "mode": "293x394 | 367x493",
+            "infinite": true,
+            "zoom": true
+          },
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            },
+            "title": "CALÇADOS PRA TODA FAMÍLIA"
           }
         }
       ],
