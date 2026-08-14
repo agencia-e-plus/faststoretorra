@@ -560,12 +560,22 @@
         },
         {
           "target": false,
-          "gaEvent": {},
-          "matcherConfig": {},
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/226a7b2e-af09-4f97-a0bc-828aaa7a93a6___f8a982ae57fe2a5acadd8ec46d22040b.jpg",
-          "href": "/personagens",
-          "alt": "Personagens a partir de R$17,99",
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/317c73ce-df24-4484-815f-9217123306e6___ec2ad8e125a441f88972b8d598d623dc.jpg"
+          "gaEvent": {
+            "promotionName": "Fitness - Tudo com 25% Off_home-middle2"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-10T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/0630a32d-3b8a-4e91-8630-1b29a86201a8-570x650px-mob.jpg",
+          "href": "https://www.lojastorra.com.br/5845?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+          "alt": "Fitness - Tudo com 25% Off",
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/594a98ca-ce7b-4ed7-bc91-2551c461c0d8-1920x350px.jpg"
         }
       ],
       "interval": 0,
