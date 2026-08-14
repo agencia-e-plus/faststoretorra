@@ -815,14 +815,22 @@
       "banners": [
         {
           "target": false,
-          "gaEvent": {},
-          "matcherConfig": {
-            "matchers": []
+          "gaEvent": {
+            "promotionName": "Renove seu Lar a partir de R$15,99_home-full"
           },
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/a5b3c8f9-e920-4f8c-bd1b-796acdd75853___2f44a0a85732a570f5568d13ee115fc6.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/73e69cb5-83f7-4b02-b767-910595ad0fe4___076cd9a65570eb68b215d1420d1e8ffc.jpg",
-          "alt": "São João a partir de R$ 29,99",
-          "href": "/sao-joao"
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-10T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/10aee479-8728-4efa-bc1a-4e08ecae7135-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/10360e38-5f90-46d4-9ab7-e0b2891e1240-570x650px-mobile.gif",
+          "alt": "Renove seu Lar a partir de R$15,99",
+          "href": "/casa"
         }
       ],
       "interval": 0,
