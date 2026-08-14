@@ -291,6 +291,83 @@
             },
             "title": "INVERNO PRA TODA FAMÍLIA"
           }
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/"
+              },
+              {
+                "start": "2026-08-10T03:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-17T03:00:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "banners": [
+              {
+                "gaEvent": {
+                  "promotionName": "Tênis Fem + Masc a partir de R$79,99_home_retangulo1",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/5462162e-8119-4dbe-bca5-04ce789e32c0-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/5462162e-8119-4dbe-bca5-04ce789e32c0-web-1.jpg",
+                "alt": "Tênis Fem + Masc a partir de R$79,99",
+                "href": "https://www.lojastorra.com.br/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.category-2=feminino-calcados&filter.subcategorias=tenis&filter.category-2=masculino-calcados"
+              },
+              {
+                "gaEvent": {},
+                "matcherConfig": {},
+                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/58095392-39a7-41e8-a39b-283f0ce93273___b92473883c31727b8415c4f376310987.jpg",
+                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/be09d092-801f-40fd-91d0-ea6b38fbfc98___b92473883c31727b8415c4f376310987.jpg",
+                "href": "https://www.lojastorra.com.br/5589?filter.productClusterIds=5589&page=1&sort=release%3Adesc"
+              },
+              {
+                "gaEvent": {},
+                "matcherConfig": {},
+                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/a681162a-63cd-4c21-803a-4b4a3f3391a3___47c4f1b7e7c56f767e345c5bf9946dfd.jpg",
+                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/f15d9639-09c0-4250-871d-fde2982dc7d2___47c4f1b7e7c56f767e345c5bf9946dfd.jpg",
+                "href": "https://www.lojastorra.com.br/5595?sort=release%3Adesc&filter.genero=feminino&filter.productClusterIds=5595&filter.genero=menina&page=1"
+              },
+              {
+                "gaEvent": {},
+                "matcherConfig": {},
+                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4bc191f8-4ea1-4ae2-80a4-ce23711d988e___c8ba83c95c744096848769f2b983096d.jpg",
+                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/020ce4d7-f000-4140-92a3-388a00cb4413___c8ba83c95c744096848769f2b983096d.jpg",
+                "href": "https://www.lojastorra.com.br/5595?sort=release%3Adesc&filter.genero=menino&filter.productClusterIds=5595&filter.genero=masculino&page=1"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 2,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "hideControls": {},
+              "type": "v3"
+            },
+            "dotsControl": {
+              "hideControls": {}
+            },
+            "mode": "293x394 | 367x493",
+            "infinite": true,
+            "zoom": true
+          },
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            },
+            "title": "INVERNO PRA TODA FAMÍLIA"
+          }
         }
       ],
       "sliderOptions": {
