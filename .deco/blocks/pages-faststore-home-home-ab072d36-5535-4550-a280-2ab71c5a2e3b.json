@@ -541,12 +541,22 @@
       "banners": [
         {
           "target": false,
-          "gaEvent": {},
-          "matcherConfig": {},
-          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8b8ee373-6ac2-4b14-993a-cc3e1456bb56___cbd4d556a7962cfa3ac8326ce0df32b0.jpg",
-          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/682ce5f8-e997-40b1-849d-b05ee16ac873___463924ba2af8863d82f2060b69eaedd5.jpg",
-          "href": "/dia-dos-namorados",
-          "alt": "NAMORADOS PRESENTES a partir de R$29,99"
+          "gaEvent": {
+            "promotionName": "Básicos - Tudo com 25% Off_home-middle1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-10T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/0e1e2ddf-b7d9-44e2-8d36-68c061f977c2-1920x350px.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/b515df7c-3267-4c76-b05e-4bdb50006f02-570x650px-mob.jpg",
+          "href": "https://www.lojastorra.com.br/5844?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+          "alt": "Básicos - Tudo com 25% Off"
         },
         {
           "target": false,
