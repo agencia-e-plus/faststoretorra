@@ -26,7 +26,8 @@
               {
                 "matcherType": "url",
                 "urlRegex": "/feminino"
-              }
+              },
+              ""
             ]
           },
           "images": [
@@ -137,7 +138,14 @@
           "marginBottom": "0px"
         }
       },
-      "__resolveType": "site/sections/BannerMosaic.tsx"
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "sliderOptions": {
+            "mode": "293x394 | 367x493"
+          }
+        }
+      ]
     },
     {
       "sectionProps": {
