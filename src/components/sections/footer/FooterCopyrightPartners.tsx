@@ -22,7 +22,7 @@ export const FooterCopyrightPartners = (props: FooterCopyrightPartnersProps) => 
 					href="https://www.agenciaeplus.com.br/"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="Agência E-Plus - desenvolvido por (abre em nova aba)"
+					aria-label="Desenvolvido por Agência E-Plus (abre em nova aba)"
 				>
 					<Icon id="EPlus" width={110} height={20} />
 				</a>
