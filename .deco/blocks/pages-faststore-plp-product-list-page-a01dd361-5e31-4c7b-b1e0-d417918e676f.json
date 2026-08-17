@@ -1827,6 +1827,45 @@
           "label": "/plus-size/masculino-plus-size",
           "title": "Roupas Plus Size Masculinas",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/masculino-plus-size-moda-intima"
+              }
+            ]
+          },
+          "label": "/moda-intima/masculino-plus-size-moda-intima",
+          "title": "Moda Íntima Masculina Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/masculino-plus-size-moda-intima/cuecas-e-samba-cancao$"
+              }
+            ]
+          },
+          "label": "/moda-intima/masculino-plus-size-moda-intima/cuecas-e-samba-cancao",
+          "title": "Cuecas Masculinas Plus Size: Boxer, Slip e Samba Canção",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/masculino-plus-size-moda-intima/pijamas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/masculino-plus-size-moda-intima/pijamas",
+          "title": "Pijamas Masculinos Plus Size",
+          "description": ""
         }
       ],
       "notFoundBanners": [
