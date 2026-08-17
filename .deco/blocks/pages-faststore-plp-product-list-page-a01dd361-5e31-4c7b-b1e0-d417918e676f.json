@@ -1677,12 +1677,51 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/plus-size/feminino-plus-size/blusas$"
+                "urlRegex": "/plus-size/feminino-plus-size/vestidos-e-macacoes$"
               }
             ]
           },
-          "label": "/plus-size/feminino-plus-size/blusas",
-          "title": "Blusas Plus Size Femininas",
+          "label": "/plus-size/feminino-plus-size/vestidos-e-macacoes",
+          "title": "Vestidos e Macacões Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/calcas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/calcas",
+          "title": "Calças Femininas Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/shorts-e-bermudas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/shorts-e-bermudas",
+          "title": "Shorts e Bermudas Femininas Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/saias$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/saias",
+          "title": "Saias Plus Size: Diversos Estilos",
           "description": ""
         }
       ],
