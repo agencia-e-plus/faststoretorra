@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 
-import { useMatching } from '../../../hooks/useMatching';
+import { useMatcherContext } from '../../../hooks/useMatching';
+import { filterMatching } from '../../../sdk/matcher';
 import { BannerSliderSlideItem } from '../banner-slider/BannerSliderSlideItem';
 import type { BannerSliderSlide } from '../banner-slider/banner-slider.types';
 import { resolveSlides } from '../banner-slider/resolve-slides';
@@ -92,19 +93,24 @@ export const CampaignCarouselPLP = (props: CampaignCarouselPLPProps) => {
 	const { sectionProps, mode, groups: groupsProp } = props;
 	const hasPlpFilter = usePlpQueryHasFilter();
 	const groupsStable = groupsProp ?? EMPTY_GROUPS;
-	const matchedGroups = useMatching(groupsStable);
-	const [firstGroup] = matchedGroups;
-	const slidesSource = firstGroup?.images;
-	const slidesForMatching = slidesSource ?? EMPTY_SLIDES;
-	const matchedSlides = useMatching(slidesForMatching);
+	const matcherContext = useMatcherContext();
+	const matchedGroups = filterMatching(groupsStable, matcherContext);
+	// A broader group (e.g. `/feminino`) can match the same URL as a more specific
+	// one (`/feminino/blusas`) and can have every slide filtered out by its own
+	// date windows. Taking only the first match would then render nothing, so skip
+	// matched groups with no visible slide and use the first one that has content.
+	const activeGroup = matchedGroups.find(
+		(group) => filterMatching(group.images ?? EMPTY_SLIDES, matcherContext).length > 0,
+	);
+	const matchedSlides = filterMatching(activeGroup?.images ?? EMPTY_SLIDES, matcherContext);
 
 	const sliderId = `torra-campaign-plp-${useId().replace(/:/g, '')}`;
-	const preload = firstGroup?.preload ?? false;
-	const intervalSec = firstGroup?.interval ?? 5;
+	const preload = activeGroup?.preload ?? false;
+	const intervalSec = activeGroup?.interval ?? 5;
 
 	const images = resolveSlides(mode, matchedSlides, preload);
 
-	if (hasPlpFilter || !firstGroup || images.length === 0) {
+	if (hasPlpFilter || !activeGroup || images.length === 0) {
 		return null;
 	}
 
