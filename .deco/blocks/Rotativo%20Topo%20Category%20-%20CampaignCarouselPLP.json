@@ -146,7 +146,7 @@
       ],
       "preload": false,
       "interval": 8,
-      "label": "/calçados$"
+      "label": "/calcados$"
     }
   ],
   "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
