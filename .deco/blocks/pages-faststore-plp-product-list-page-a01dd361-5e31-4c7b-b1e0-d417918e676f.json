@@ -198,7 +198,7 @@
               "type": "v3"
             },
             "infinite": true,
-            "brightness": false,
+            "brightness": true,
             "dotsControl": {
               "type": "v1"
             }
