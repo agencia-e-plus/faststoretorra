@@ -778,16 +778,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "ESPECIAL DE INVERNO",
+      "title": "JEANS COM 25%OFF",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        "href": "/5843?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
       },
-      "itemListId": "novidades-outono-inverno_home_bottom",
-      "itemListName": "Novidades Outono Inverno Home Button",
+      "itemListId": "jeans-25off_home_bottom",
+      "itemListName": "Jeans com 25%off Inverno Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5599",
+        "clusterId": "5843",
         "first": 9,
         "sort": "release_desc"
       },
