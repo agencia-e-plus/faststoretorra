@@ -151,5 +151,5 @@
   ],
   "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
   "name": "Rotativo Topo Category - CampaignCarouselPLP",
-  "skipLazyLoadingSection": false
+  "skipLazyLoadingSection": true
 }
