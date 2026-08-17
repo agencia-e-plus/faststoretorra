@@ -1619,6 +1619,71 @@
           "label": "/moda-intima/infantil-menino-moda-intima/pijamas",
           "title": "Moda Praia Juvenil Masculino -  10 a 16 anos",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size$"
+              }
+            ]
+          },
+          "label": "/plus-size",
+          "title": "Roupas Plus Size para Homens e Mulheres",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size",
+          "title": "Roupas Femininas Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas Plus Size Femininas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/cardigans-e-sueteres$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/cardigans-e-sueteres",
+          "title": "Cardigãs e Suéteres Femininos Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/blusas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/blusas",
+          "title": "Blusas Plus Size Femininas",
+          "description": ""
         }
       ],
       "notFoundBanners": [
