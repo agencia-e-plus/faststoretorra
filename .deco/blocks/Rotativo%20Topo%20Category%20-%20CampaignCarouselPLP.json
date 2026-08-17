@@ -146,9 +146,10 @@
       ],
       "preload": false,
       "interval": 8,
-      "label": "/calcados$"
+      "label": "/calcados"
     }
   ],
   "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-  "name": "Rotativo Topo Category - CampaignCarouselPLP"
+  "name": "Rotativo Topo Category - CampaignCarouselPLP",
+  "skipLazyLoadingSection": true
 }
