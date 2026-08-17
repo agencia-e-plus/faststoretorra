@@ -1255,6 +1255,19 @@
           "label": "/infantil/meninos--4---8-anos-/moletons",
           "title": "Moletons Infantis Para Meninos",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas para Meninas 4-8 Anos",
+          "description": ""
         }
       ],
       "notFoundBanners": [
