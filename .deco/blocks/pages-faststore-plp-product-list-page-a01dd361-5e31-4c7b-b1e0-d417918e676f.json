@@ -1723,6 +1723,45 @@
           "label": "/plus-size/feminino-plus-size/saias",
           "title": "Saias Plus Size: Diversos Estilos",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/camisas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/camisas",
+          "title": "Camisas Femininas Plus Size Variadas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/feminino-plus-size-jeans$"
+              }
+            ]
+          },
+          "label": "/jeans/feminino-plus-size-jeans",
+          "title": "Jeans Plus Size Feminino",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/moda-praia$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/moda-praia",
+          "title": "Moda Praia Feminina Plus Size",
+          "description": ""
         }
       ],
       "notFoundBanners": [
