@@ -171,7 +171,69 @@
           "marginBottom": "0px"
         }
       },
-      "__resolveType": "site/sections/BannerMosaic.tsx"
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "sliderOptions": {
+            "mode": "400x280 | 400x280",
+            "banners": [
+              {
+                "alt": "Calçados Feminino a partir 49,99",
+                "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=feminino&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/72fc3060-4243-425b-b4df-3e60ddb6e115/calcados-femininos.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/505fab9a-bcdb-44ce-b080-6a82c767be57/calcados-femininos.jpg"
+              },
+              {
+                "alt": "Calçados Infantis a partir 29,00",
+                "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/09a88748-73f3-4aa8-9cb2-7a321d98d7ce/infantil.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/09a88748-73f3-4aa8-9cb2-7a321d98d7ce/infantil.jpg"
+              },
+              {
+                "alt": "Calçados Masculinos a partir 99,99",
+                "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=masculino&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2739faaf-672e-4d63-959a-ff23913440d5/masc.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/15b1cae6-75b2-4f99-baba-c0d034701aa9/masc.jpg"
+              }
+            ],
+            "infinite": true,
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 3
+            },
+            "arrowControl": {
+              "type": "v4"
+            },
+            "dotsControl": {
+              "type": "v1",
+              "hideControls": {
+                "desktop": true
+              }
+            }
+          },
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "uppercase": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "uppercase": true,
+              "size": "Grande"
+            }
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados$"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "sectionProps": {
