@@ -23,6 +23,7 @@ import {
 	getItemsQuantityForViewport,
 	mosaicViewportKind,
 	resolveMosaicSlides,
+	resolveSlideAccessibleName,
 } from './banner-mosaic-utils';
 
 export interface BannerMosaicSlide extends Matchable {
@@ -173,6 +174,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 						{images.map((image, idx) => {
 							const imageDomId = `torra-banner-mosaic-image-${mosaicReactId}-${idx}`;
 							const gaAttrs = gaDataAttributes(image.gaEvent);
+							const accessibleName = resolveSlideAccessibleName(image);
 							const wrapClass = twMerge(
 								'relative group overflow-hidden transition-all duration-300',
 								runtimeSlider.layout.brightness
@@ -195,7 +197,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 										<img
 											className={imgClass}
 											src={image.mobile}
-											alt={image.alt}
+											alt={accessibleName}
 											width={image.layout.mobile.width}
 											height={image.layout.mobile.height}
 											loading={image.loading}
@@ -227,14 +229,14 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 											href={image.href}
 											target={image.target ? '_blank' : '_self'}
 											rel={image.target ? 'noopener noreferrer' : undefined}
-											aria-label={image.alt}
+											aria-label={accessibleName}
 											className={wrapClass}
 											{...gaAttrs}
 										>
 											{inner}
 										</a>
 									) : (
-										<div id={imageDomId} aria-label={image.alt} className={wrapClass} {...gaAttrs}>
+										<div id={imageDomId} aria-label={accessibleName} className={wrapClass} {...gaAttrs}>
 											{inner}
 										</div>
 									)}
