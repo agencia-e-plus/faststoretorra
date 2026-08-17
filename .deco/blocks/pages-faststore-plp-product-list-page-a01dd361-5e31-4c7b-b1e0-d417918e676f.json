@@ -122,6 +122,40 @@
           "preload": false,
           "interval": 8,
           "label": "/feminino/blusas"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados$"
+              }
+            ]
+          },
+          "images": [
+            {
+              "target": false,
+              "gaEvent": {
+                "promotionName": "dep-blusas-fem_rotativo1"
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "date",
+                    "start": "2026-04-07T14:59:00Z",
+                    "end": "2026-05-11T02:59:00Z"
+                  }
+                ]
+              },
+              "desktop": "https://decoims.com/lojastorra-2/2026/08/df043b9b-165e-48ca-bd2d-34e28b624fe0-image.avif",
+              "mobile": "https://decoims.com/lojastorra-2/2026/08/62022ed3-2324-4b9b-93ed-2d91b64f9ee8-570x650px-mobile.avif",
+              "alt": "Grandes Marcas Calçados - itens a partir de R$99,99",
+              "href": "https://www.lojastorra.com.br/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+            }
+          ],
+          "preload": false,
+          "interval": 8,
+          "label": "/calçados$"
         }
       ],
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx"
