@@ -1138,6 +1138,45 @@
           "label": "/infantil/meninas--4---8-anos-/bermudas-e-shorts",
           "title": "Bermudas e Shorts Infantis para Meninas de 4 a 8 anos",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/saias-e-shortsaias$"
+              }
+            ]
+          },
+          "label": "/infantil/meninas--4---8-anos-/saias-e-shortsaias",
+          "title": "Saias e Shorts Saia Infantil",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/calcas-e-leggings$"
+              }
+            ]
+          },
+          "label": "/infantil/meninas--4---8-anos-/calcas-e-leggings",
+          "title": "Calças e Leggings Infantis Para Meninas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/conjuntos$"
+              }
+            ]
+          },
+          "label": "/infantil/meninas--4---8-anos-/conjuntos",
+          "title": "Conjuntos Infantis de Verão e Inverno para Meninas",
+          "description": ""
         }
       ],
       "notFoundBanners": [
@@ -2650,6 +2689,28 @@
             ]
           },
           "description": "<h2><strong>Bermuda e short infantil menina: variedade, conforto e estilo</strong></h2><p>Quando o assunto é roupa versátil para as pequenas, a bermuda e o short são os destaques. Essenciais no armário, elas acompanham o ritmo dinâmico das crianças, trazendo conforto para brincar, ir à escola e curtir o parque com os amiguinhos.</p><p>Nesta seleção, você encontra opções que traduzem as tendências da moda infantil. Escolha entre short infantil com estampas divertidas e delicadas, short saia para menina com babados e laços, além de short jeans confortáveis com bordados e ajuste de laço.</p><p>Aqui, o conforto se junta ao preço baixo, celebrando diferentes estilos e garantindo liberdade para cada menina ser quem quiser, no seu próprio momento. Veja os estilos mais desejados a seguir e aproveite para renovar o guarda-roupa!</p><h3><strong>Short infantil estampado: cores, diversão e aconchego</strong></h3><p>O short infantil estampado garante pontos extras de alegria nos looks das pequenas! <strong>Com estampas florais, corações ou temas divertidos, deixam tudo mais colorido</strong>. Fáceis de vestir, têm elástico confortável na cintura e tecidos leves, perfeitos para dias de sol e muita brincadeira.</p><p>Esses modelos combinam com <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/blusas-e-regatas\"><u>blusas ou regatas</u></a>, criando produções de muita personalidade. Para looks prontos para passeios ou encontros, aposte em conjuntos infantis para meninas que também trazem shorts estampados.</p><h3><strong>Short saia menina: delicadeza, liberdade e muito charme</strong></h3><p>Amada por unir o visual fofo da saia ao conforto do short, o short saia menina enche de estilo qualquer produção. Os babados e laços delicados trazem aquele toque especial, enquanto a modelagem soltinha permite movimentos livres, ideal para brincar, dançar ou participar de festinhas sem preocupações. Vai bem com blusas de manga longa, casaquinhos e sapatilhas!</p><h3><strong>Short jeans infantil: resistência e estilo para todos os dias</strong></h3><p>Para as meninas que não param, o short jeans infantil é uma aposta perfeita! Com lavagens modernas e mimos como bordados, barra desfiada ou lacinho ajustável na cintura, eles trazem personalidade e praticidade. O jeans com elastano garante liberdade, aconchego e muita durabilidade para aguentar até as brincadeiras mais animadas.</p><p>Short jeans combina com tudo o que facilita muito compor<strong> looks fresquinhos e autênticos para qualquer ocasião</strong>. Vale a pena apostar!</p><h2><strong>Por que escolher bermuda e short infantil menina no Torra?</strong></h2><p>Nossas opções de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-\"><u>roupas infantis para meninas </u></a>estão disponíveis em tecidos que cuidam da pele, com acabamentos suaves e regulagens adaptáveis a cada fase da infância. Ainda, oferecemos opções de shorts e bermudas em diferentes tamanhos, estampas e preços.</p><h2><strong>Quais modelos de shorts estão em alta para meninas?</strong></h2><p>Os favoritos do momento são os shorts com estampas alegres, shorts saia com babadinhos e laços e bermudas jeans com detalhes. Sempre há uma opção para cada jeito e fase!</p><h2><strong>Qual o tecido mais confortável?</strong></h2><p>Algodão, o moletinho são queridinhos por serem leves, macios e permitirem brincar com liberdade. O acabamento suave evita desconfortos na pele delicada das crianças.Agora para aqueles looks mais arrumadinhos, vale apostar no tecido jeans com elastano, ele é menos rígido que o jeans padrão e traz mais conforto. <strong>Aproveite o melhor da moda, preços baixos e mais liberdade </strong>para cada menina ser quem quiser.</p><p>Para explorar ainda mais opções de roupas, que tal conferir nossos modelinhos exclusivos de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/vestidos-e-macacoes\"><u>vestidos para meninas</u></a>? Separamos aqueles looks lindos e supermodernos. Acesse já!</p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/calcas-e-leggings$"
+              }
+            ]
+          },
+          "description": "<h2><strong>Calças e leggings para meninas: skinny, wide leg, flare e muito mais</strong></h2><p>Se tem uma coisa que é quase tão divertida quanto brincar no parquinho, é escolher o look perfeito para o dia a dia. Seja para a escola, um passeio no parque ou aquela festa de aniversário, a Torra fez uma seleção de calças que se encaixam perfeitamente em qualquer ocasião.</p><p>O mais legal é que, por aqui, tem opções para todos os gostos, com tamanhos que vão do 4 aos 12 anos. Agora, vamos juntas explorar os looks incríveis que a gente tem por aqui? Confira!</p><h3><strong>Calças jeans para meninas: diversas lavagens e modelos</strong></h3><p>O jeans é aquele clássico que nunca sai de moda, e para as meninas não poderia ser diferente! Com uma infinidade de opções de lavagens e modelos, esses modelos de calças conquistaram de vez o <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil\"><u>guarda-roupa infantil</u></a>.</p><p>Se a escolha é por algo mais moderno e justo ao corpo, a calça skinny é o melhor modelo. <strong>Ela se ajusta bem ao corpo, deixando o movimento confortável</strong>, além de ser superprática para quem adora uma produção mais descolada.</p><p>Agora, se o desejo é algo mais solto e confortável, a wide leg tem um corte mais amplo, sendo super versátil com aquele toque de estilo urbano que as crianças amam. Ela vai bem com um top cropped para o dia ou até um body mais arrumadinho para um evento especial.</p><p>As opções de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/jeans/infantil--4--8-anos--jeans/calcas\"><u>calças jeans infantis</u></a> vão de lavagens claras a mais escuras, com tons estonados ou os mais uniformes. Mas seja qual for o modelo ou a lavagem escolhida, o jeans nunca deixa de ser uma peça-chave para garantir estilo, conforto e liberdade no dia a dia das meninas. Vale a pena apostar!</p><h3><strong>Calças leggings infantis para meninas: preta, rosa, roxa e mais</strong></h3><p>As calças leggings são aquele tipo de peça que combina com tudo: confortáveis, práticas e superestilosas! Seja para um dia de aula, para brincar no parque ou até para ficar confortável em casa, elas são sempre a escolha certa.</p><p>E o melhor é que, aqui na Torra, elas vêm em uma infinidade de cores e estilos, como o clássico preto, que é super versátil e fácil de combinar com qualquer camiseta infantil de menina. Mas também tem as opções mais divertidas, como <strong>o rosa e o roxo, perfeitas para as meninas que adoram um visual mais vibrante</strong> e cheio de personalidade.</p><p>Além de ser uma peça superconfortável, a legging se adapta a todas as estações. No inverno, combina super bem com um <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/casacos-e-jaquetas\"><u>casaco quentinho para menina</u></a>, e, no verão, é leve e fresquinha, ideal para usar com uma regatinha básica. No final, o que importa é que a sua menina se sinta bem e estilosa, até porque conforto nunca sai de moda, não é mesmo?</p><h3><strong>Calças de moletom infantil: personagens e estampas divertidas</strong></h3><p>Confortáveis, quentinhas e flexíveis, as calças de moletom são perfeitas para aqueles dias de muita brincadeira, as tardes de filmes em casa ou até mesmo os dias mais gelados de inverno. Mas o melhor é que, além do conforto, elas também entregam estilo, com personagens e estampas divertidas que fazem qualquer menina se sentir linda.</p><p>Quem resiste a um <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/moletons\"><u>moletom para menina</u></a> com a estampa do Stitch? Ou então, para as pequenas que são fãs da Minnie e querem montar um look tão empolgante quanto uma aventura da Disney? Esses detalhes são perfeitos para dar aquele toque de magia e fantasia ao visual, além de deixar o dia ainda mais alegre.</p><p>Com calças de moletom, as crianças podem viver suas aventuras com <strong>muito mais liberdade e, claro, com muito estilo!</strong></p><p>Agora que você já conheceu as incríveis opções de calças e leggings para meninas, é hora de dar aquele UP no look! Não perca tempo, explore nossos <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/conjuntos\"><u>conjuntos infantis para meninas</u></a> e encontre o visual perfeito para a sua pequena! 👗✨</p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/meninas--4---8-anos-/conjuntos$"
+              }
+            ]
+          },
+          "description": "<h2><strong>Conjuntos infantis femininos para todos os momentos da sua criança!</strong></h2><p>Aqui na Lojas Torra, pensamos em cada detalhe para que sua filha esteja sempre confortável e protegida, independentemente da estação do ano. Seja nos dias quentes de verão ou nos momentos mais frios do inverno, nossos conjuntos infantis femininos são pensados para acompanhar cada movimento da sua criança, proporcionando o equilíbrio perfeito entre estilo, proteção e diversão.</p><h3><strong>Conjuntos infantis de verão</strong></h3><p>Nos dias quentes do verão, a prioridade é garantir que as crianças se sintam à vontade e frescas enquanto brincam e se divertam com seus conjuntinhos de roupa.</p><p>Por isso, os <strong>conjuntos infantis femininos de verão na Torra são compostos por peças leves</strong>, como regatinhas e <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/bermudas-e-shorts\"><u>shorts</u></a>, leggings e camisetas mais soltinhas que permitem que a pele respire, evitando o desconforto do calor excessivo, enquanto trazem liberdade de movimento, ideal para a correria e as brincadeiras do dia a dia.</p><h3><strong>Conjuntos infantis de inverno</strong></h3><p>Quando o frio chega, é essencial proteger sua filhota com peças quentinhas, mas que não comprometam o estilo. Os conjuntos infantis femininos de inverno na Torra são perfeitos para manter o corpo aquecido durante os dias frios.</p><p>As calças são práticas e confortáveis, além de oferecerem liberdade de movimento, o que é ideal para as brincadeiras mesmo nos dias mais gelados. Já as blusas de manga longa são feitas em tecidos macios e aconchegantes, garantindo proteção sem perder o estilo! Seja para um passeio no parque ou uma tarde em casa, <strong>esses conjuntos são ideais para todas as ocasiões</strong>!</p><h2><strong>Conjuntos infantis divertidos para sua menina escolher</strong></h2><p>Sabemos que as crianças, especialmente as meninas, adoram ter autonomia na hora de escolher suas próprias roupas. Muitas vezes inspiradas por suas mães, tias, avós ou até <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/personagens/infantil\"><u>personagens</u></a> como Princesas da Disney, essa fase é importante para o desenvolvimento da autoestima e da personalidade.</p><p>Por isso, a Torra oferece uma variedade de conjuntos femininos que combinam diversão e estilo, permitindo que sua filha faça suas escolhas com confiança e diversão!</p><h3><strong>Conjuntos femininos infantis em diversas cores para você se inspirar</strong></h3><p>Uma das maiores vantagens dos conjuntos infantis para <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos\"><u>meninas</u></a> na Torra é a diversidade de cores e estilos disponíveis. Temos opções em cores vibrantes e delicadas como <strong>conjuntos rosa, amarelo, azul, floral e verde</strong>, além de opções mais neutras, como o preto, cinza e branco, bem fashionistas, que permitem inúmeras combinações. Independentemente da cor preferida da sua filha, na Torra, você encontra o conjunto ideal que reflete a personalidade dela!</p><h2><strong>Diferenciais que só a Torra oferece!</strong></h2><p>Além da variedade de modelos, a Torra oferece vantagens incríveis para facilitar sua compra. Aqui, você pode aproveitar condições especiais como retirada grátis na loja e troca facilitada, com a primeira troca gratuita em cada pedido. Além disso, com o Cartão Torra, você pode parcelar suas compras em até 10x sem juros, já com outros cartões de crédito, as condições são de até 6x sem juros.</p><p>Agora que você já sabe tudo sobre nossos conjuntos infantis femininos, escolha o ideal para a sua pequena. Confira também a nossa seção de <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/infantil/meninas--4---8-anos-/vestidos\"><u>vestidos</u></a>. Aqui, você encontra qualidade, variedade e ótimas condições de pagamento!</p>"
         }
       ],
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx"
