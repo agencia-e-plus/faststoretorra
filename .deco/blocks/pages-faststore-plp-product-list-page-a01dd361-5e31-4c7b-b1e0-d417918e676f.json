@@ -1203,6 +1203,32 @@
           "label": "/infantil/meninas--4---8-anos-/moda-praia",
           "title": "Moda Praia Infantil para Meninas",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas",
+          "title": "Pijamas e Camisolas Infantis Menina",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/acessorios/meninas$"
+              }
+            ]
+          },
+          "label": "/acessorios/meninas",
+          "title": "Acessórios Infantis para Menina",
+          "description": ""
         }
       ],
       "notFoundBanners": [
