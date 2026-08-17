@@ -1034,6 +1034,45 @@
           "label": "/infantil/bebe-menino--0---3-anos-/bodies",
           "title": "Bodies para Bebê Menino: Conforto e Estilo",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/infantil/bebe-menino--0---3-anos-/macacoes$"
+              }
+            ]
+          },
+          "label": "/infantil/bebe-menino--0---3-anos-/macacoes",
+          "title": "Macacões para Bebê Menino: Conforto e Qualidade",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/bebes-calcados$"
+              }
+            ]
+          },
+          "label": "/calcados/bebes-calcados",
+          "title": "Calçados para Bebê: Primeiros Passos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menino-moda-intima/pijamas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menino-moda-intima/pijamas",
+          "title": "Pijamas Infantis para Meninos",
+          "description": ""
         }
       ],
       "notFoundBanners": [
