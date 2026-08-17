@@ -154,7 +154,9 @@ function labelFromHref(href: string) {
 		.replace(/\.[a-z0-9]+$/i, '')
 		.replace(/[-_+]+/g, ' ')
 		.trim()
-		.replace(/\b\p{Ll}/gu, (char) => char.toUpperCase());
+		.split(/\s+/)
+		.map((word) => (word ? word.charAt(0).toUpperCase() + word.slice(1) : word))
+		.join(' ');
 }
 
 /**
