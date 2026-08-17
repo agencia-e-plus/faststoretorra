@@ -1775,6 +1775,58 @@
           "label": "/moda-intima/feminino-plus-size-moda-intima",
           "title": "Moda Íntima Plus Size Feminina",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino-plus-size-moda-intima/sutias$"
+              }
+            ]
+          },
+          "label": "/moda-intima/feminino-plus-size-moda-intima/sutias",
+          "title": "Sutiãs Femininos Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino-plus-size-moda-intima/calcinhas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/feminino-plus-size-moda-intima/calcinhas",
+          "title": "Calcinhas Plus Size de Renda e Malha",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino-plus-size-moda-intima/pijamas-feminino$"
+              }
+            ]
+          },
+          "label": "/moda-intima/feminino-plus-size-moda-intima/pijamas-feminino",
+          "title": "Pijamas Femininos Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/masculino-plus-size$"
+              }
+            ]
+          },
+          "label": "/plus-size/masculino-plus-size",
+          "title": "Roupas Plus Size Masculinas",
+          "description": ""
         }
       ],
       "notFoundBanners": [
