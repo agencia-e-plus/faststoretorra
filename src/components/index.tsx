@@ -4,19 +4,11 @@ if (typeof window === 'undefined') {
 	// CP Data Plane — keeping the store's content editable through the Deco CMS.
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	require('../server/deco-cms-adapter').installDecoCmsAdapter();
-} else {
-	// Client: instala o guard que impede a materialização inicial do estado de busca na
-	// URL da PLP. Roda aqui (registry estático, carregado antes dos effects de mount) porque
-	// o hook do SDK do core não é sobrescrevível no build — ver suppressInitialPlpUrl.ts.
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	require('../sdk/search/suppressInitialPlpUrl').installSuppressInitialPlpUrl();
-
-	if (process.env.NODE_ENV === 'development') {
-		// Dev-only: auto-reload the page when a `.deco/blocks/*.json` file changes, driven by the
-		// adapter's live-reload SSE server. Loaded as a split chunk under the client branch so the
-		// production build tree-shakes it away entirely.
-		void import('./dev/deco-live-reload').then(({ startDecoLiveReload }) => startDecoLiveReload());
-	}
+} else if (process.env.NODE_ENV === 'development') {
+	// Dev-only: auto-reload the page when a `.deco/blocks/*.json` file changes, driven by the
+	// adapter's live-reload SSE server. Loaded as a split chunk under the client branch so the
+	// production build tree-shakes it away entirely.
+	void import('./dev/deco-live-reload').then(({ startDecoLiveReload }) => startDecoLiveReload());
 }
 
 import { BannerMosaic } from './sections/banner-mosaic';

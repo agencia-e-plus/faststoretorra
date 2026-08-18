@@ -2,6 +2,15 @@ import { sendAnalyticsEvent, Item } from '@faststore/sdk';
 import { StoreBreadcrumbList } from '@faststore/core/api';
 import { Product, getProductPricing } from '../vtex/product';
 
+// Instala o guard que impede a materialização inicial do estado de busca na URL da PLP.
+// Ancorado aqui porque o `_app` importa este módulo estaticamente — logo roda ANTES da
+// hidratação (e do primeiro write do mount do ProductListing do core), sem o flash. Chamada
+// explícita (não import por efeito) para não ser removida por tree-shaking. Ver
+// suppressInitialPlpUrl.ts.
+import { installSuppressInitialPlpUrl } from '../search/suppressInitialPlpUrl';
+
+installSuppressInitialPlpUrl();
+
 export const getCategoriesFromBreadcrumb = ({
 	breadcrumbList,
 	cutLastLevel = false,
