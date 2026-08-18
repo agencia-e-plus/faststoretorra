@@ -112,6 +112,35 @@ module.exports = {
 		webhookUrls: ['https://torrafaststore.myvtex.com/cms-releases/webhook-releases'],
 	},
 
+	// Normaliza o `sort` legado da VTEX (dois-pontos) -> formato do FastStore (underscore) no
+	// SERVIDOR, via 308, antes de qualquer JS do cliente. URLs antigas indexadas/banners chegam
+	// como `?sort=release%3Adesc`; um provider de busca eager do core parseia esse `sort` na
+	// hidratação e o `@faststore/sdk` lança `Uknown sorting option release:desc` de forma
+	// síncrona (React #423 -> "client-side exception"), derrubando a página em QUALQUER rota
+	// (home, PLP, cluster). Como o parse do core roda antes de qualquer módulo da loja, não dá p/
+	// prevenir no client sem flash -> resolvemos com um redirect no servidor: o browser já pede a
+	// URL limpa e o core nunca vê o token inválido. 308 canoniza p/ SEO. Só cold loads / URLs
+	// externas passam por aqui; navegação client-side (Link) não dispara redirects e já é coberta
+	// pelo patch de history em `src/sdk/search/normalizeLegacySortParam.ts`.
+	redirects: async () => {
+		const LEGACY_SORTS = {
+			'release:desc': 'release_desc',
+			'price:desc': 'price_desc',
+			'price:asc': 'price_asc',
+			'orders:desc': 'orders_desc',
+			'name:desc': 'name_desc',
+			'name:asc': 'name_asc',
+			'discount:desc': 'discount_desc',
+			'score:desc': 'score_desc',
+		};
+		return Object.entries(LEGACY_SORTS).map(([legacy, canonical]) => ({
+			source: '/:path*',
+			has: [{ type: 'query', key: 'sort', value: legacy }],
+			destination: `/:path*?sort=${canonical}`,
+			permanent: true,
+		}));
+	},
+
 	rewrites: async () => ({
 		beforeFiles: [
 			{
