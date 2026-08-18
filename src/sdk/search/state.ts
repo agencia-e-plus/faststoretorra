@@ -16,42 +16,28 @@ import { hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
  * monta — transformando `/masculino` em
  * `/masculino?category-1=masculino&fuzzy=0&operator=and&facets=...&sort=...&page=0`.
  *
- * Aqui suprimimos apenas essa normalização inicial: enquanto o usuário não aplicar um
- * filtro nem trocar a ordenação, a URL permanece limpa. Assim que ele interage (filtra
- * ou muda o sort), voltamos ao comportamento padrão e a URL passa a refletir o estado —
- * mantendo-a compartilhável.
+ * Aqui suprimimos essa normalização inicial de forma determinística: enquanto a URL
+ * estiver limpa e não houver filtros ativos do usuário (ignora category-*, fuzzy,
+ * operator), nunca escrevemos — a URL fica limpa no mount, sem o flash de
+ * "adiciona-e-tira". Assim que o usuário aplica um filtro de fato, a URL volta a
+ * refletir o estado completo (incluindo o sort atual), mantendo-a compartilhável.
+ *
+ * Obs.: uma troca de ordenação SEM nenhum filtro ativo não é escrita na URL — foi uma
+ * escolha consciente para eliminar a corrida do mount (o `sort` chega ao `onChange` em
+ * etapas; comparar contra um "sort padrão" memorizado era instável e causava o flash).
  */
-
-// Sort "padrão" de cada rota (o que chega no mount, antes de qualquer interação).
-// Preenchido na primeira normalização limpa de cada rota; sobrevive à reutilização do
-// componente entre navegações client-side.
-const defaultSortByPath = new Map<string, string>();
 
 export const useApplySearchState = () => {
 	const { resolveLink } = useLink();
 
 	return useCallback(
 		(url: URL) => {
-			const { selectedFacets, sort } = parseSearchState(url);
+			const { selectedFacets } = parseSearchState(url);
 			const urlIsClean = window.location.search === '';
-			const currentSort = sort ?? '';
 
-			// Só consideramos "entrada limpa" quando a URL ainda não tem parâmetros e não há
-			// filtros ativos do usuário (ignora category-*, fuzzy, operator).
+			// Entrada limpa e sem filtros ativos do usuário -> mantém a URL limpa.
 			if (urlIsClean && !hasActivePlpFilters(selectedFacets)) {
-				const defaultSort = defaultSortByPath.get(url.pathname);
-
-				if (defaultSort === undefined) {
-					// Primeira normalização da rota: memoriza o sort padrão e mantém a URL limpa.
-					defaultSortByPath.set(url.pathname, currentSort);
-					return;
-				}
-
-				// Sem filtros e ainda com o sort padrão -> mantém a URL limpa.
-				if (currentSort === defaultSort) {
-					return;
-				}
-				// sort != padrão => o usuário trocou a ordenação: deixa escrever na URL.
+				return;
 			}
 
 			const newUrl = `${url.pathname}${url.search}`;
