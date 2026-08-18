@@ -8,8 +8,14 @@ import { Product, getProductPricing } from '../vtex/product';
 // explícita (não import por efeito) para não ser removida por tree-shaking. Ver
 // suppressInitialPlpUrl.ts.
 import { installSuppressInitialPlpUrl } from '../search/suppressInitialPlpUrl';
+// Normaliza `sort` legado da VTEX (`release:desc`) p/ o formato do SDK (`release_desc`) na URL,
+// antes da hidratação, senão o `useSearchParams` do template PLP do core re-parseia o `asPath`
+// cru e crasha a PLP. Instalado por último p/ ser o wrapper externo de push/replaceState
+// (normaliza antes de o guard de PLP inspecionar a URL). Ver normalizeLegacySortParam.ts.
+import { installNormalizeLegacySortParam } from '../search/normalizeLegacySortParam';
 
 installSuppressInitialPlpUrl();
+installNormalizeLegacySortParam();
 
 export const getCategoriesFromBreadcrumb = ({
 	breadcrumbList,
