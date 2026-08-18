@@ -2024,6 +2024,32 @@
           "label": "/casa/cama/fronhas",
           "title": "Fronhas e Capas para Travesseiro",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cama/fronhas$"
+              }
+            ]
+          },
+          "label": "/casa/mesa",
+          "title": "Itens para Mesa Posta",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/mesa/pano-de-copa$"
+              }
+            ]
+          },
+          "label": "/casa/mesa/pano-de-copa",
+          "title": "Seleção de Panos de Copa",
+          "description": ""
         }
       ],
       "notFoundBanners": [
@@ -4081,6 +4107,17 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/mesa$"
+              }
+            ]
+          },
+          "description": "<h2><span style=\"color: rgb(68, 68, 68);\"><strong>Compre toalhas de mesa, jogo americano e muito mais!</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">Nada melhor do que ter bons produtos na cozinha, não é mesmo?</span><strong> Eles vão impactar diretamente na decoração da sua casa e vão deixar tudo mais aconchegante </strong><span style=\"color: rgb(68, 68, 68);\">e do jeito que você sempre quis! Aqui na Lojas Torra você compra aquela </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/toalhas-de-mesa\"><u>toalha de mesa</u></a><span style=\"color: rgb(68, 68, 68);\"> tão bonita que parece ter sido feita pensando na sua cozinha.</span></p><p><span style=\"color: rgb(68, 68, 68);\">Confira as opções disponíveis e se surpreenda com a nossa variedade de produtos!</span></p><h2><span style=\"color: rgb(68, 68, 68);\"><strong>Tudo para a mesa na Lojas Torra</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">Sabe quando a gente pensa que podia encontrar tudo para decorar a cozinha em um lugar só? Esse lugar é a Lojas Torra. Aqui nós temos os melhores produtos para mesa e eles se encaixam no seu estilo de vida. Veja o que você vai encontrar nesta categoria:</span></p><h3><span style=\"color: rgb(68, 68, 68);\"><strong>Pano de Copa</strong></span></h3><p><span style=\"color: rgb(68, 68, 68);\">Os </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/pano-de-copa\"><u>panos de copa</u></a><span style=\"color: rgb(68, 68, 68);\"> são os clássicos pano de prato! Eles são praticamente patrimônio nacional, não é mesmo? Por esse motivo, sua casa precisa ter os mais estilosos e que absorvam toda a umidade. Dessa forma, confira as opções disponíveis na nossa loja e tenha </span><strong>panos de prato geométricos, divertidos, criativos</strong><span style=\"color: rgb(68, 68, 68);\"> e muito mais!</span></p><h3><span style=\"color: rgb(68, 68, 68);\"><strong>Toalha de Mesa</strong></span></h3><p><span style=\"color: rgb(68, 68, 68);\">Seja na mesa posta ou em uma refeição do cotidiano, a toalha de mesa precisa ter alguns atributos indispensáveis: ser bonita, ter um bom caimento e estar no tamanho correto. Por esse motivo, aqui na Lojas Torra nós temos uma grande variedade de tamanhos e formatos de toalhas de cozinha. Além disso, veja os nossos</span><strong> trilhos de mesa, que são um espetáculo à parte</strong><span style=\"color: rgb(68, 68, 68);\"> e são ideais para serem usados em copas ou salas de jantar.</span></p><h3><span style=\"color: rgb(68, 68, 68);\"><strong>Jogo americano, luva térmica e mais!</strong></span></h3><p><span style=\"color: rgb(68, 68, 68);\">Atire a primeira pedra quem nunca percebeu que precisava de uma</span><strong> luva térmica</strong><span style=\"color: rgb(68, 68, 68);\"> bem na hora de tirar o bolo do forno! E na hora de preparar um jantar especial para alguém, você notou que não tinha um bom </span><strong>jogo americano para decorar a mesa</strong><span style=\"color: rgb(68, 68, 68);\">? Isso mostra como os </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/acessorios\"><u>acessórios </u></a><span style=\"color: rgb(68, 68, 68);\">precisam fazer parte de todas as cozinhas. Veja as opções disponíveis aqui na nossa loja!</span></p><h3><span style=\"color: rgb(68, 68, 68);\"><strong>Kits de cozinha</strong></span></h3><p><span style=\"color: rgb(68, 68, 68);\">Nada melhor que ter tudo combinando na cozinha de casa, não é? Então, confira os </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/kits\"><u>kits para mesa</u></a><span style=\"color: rgb(68, 68, 68);\"> exclusivos. Eles são compostos de</span><strong> luva térmica e descanso de panela, panos de copa, panos multiuso</strong><span style=\"color: rgb(68, 68, 68);\"> e muito mais. O melhor de tudo é que estes produtos têm preços especiais. Confira!</span></p><h2><span style=\"color: rgb(68, 68, 68);\"><strong>Compre com o melhor preço na Lojas Torra!</strong></span></h2><p><span style=\"color: rgb(68, 68, 68);\">Na Lojas Torra você tem o melhor preço sem abrir mão da qualidade e da segurança na hora de comprar. Por isso, se você quer comprar online com entrega para todo o país, aqui é o lugar certo.&nbsp;</span></p><p><span style=\"color: rgb(68, 68, 68);\">Nossa loja é fruto de uma tradição de mais de 30 anos no mercado varejista. Atualmente temos mais de 70 lojas espalhadas por mais 13 estados do Brasil. Isso evidencia nosso compromisso com a sua satisfação. Então, não perca tempo e </span><strong>compre com confiança e bem-estar, </strong><span style=\"color: rgb(68, 68, 68);\">aqui na Lojas Torra!</span></p><p><span style=\"color: rgb(68, 68, 68);\">Antes de fechar a sua compra, lembre-se de terminar a decoração da sua cozinha. Por isso, confira as nossas opções de </span><a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/tapetes/cozinha\"><u>tapetes de cozinha</u></a><span style=\"color: rgb(68, 68, 68);\">!</span></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/jeans/feminino-jeans/calcas$"
               }
             ]
@@ -4163,6 +4200,17 @@
             ]
           },
           "description": "<h2>Calça legging bonita e confortável é na Lojas Torra!</h2><p>É fato: toda mulher precisa de, ao menos, uma calça legging no guarda-roupa. A peça é coringa para vestir em ocasiões em que o conforto e a flexibilidade são indispensáveis — como para fazer uma caminhada ou uma boa faxina na casa. Justamente por esse motivo, preparamos uma seleção repleta de opções para você escolher.</p><p>E sabe o que é o melhor? O conforto não é o único ponto importante aqui na Lojas Torra. Além dele, te oferecemos peças bonitas, estilosas e que acompanham as principais tendências da <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino\">moda feminina</a>. Esse é nosso jeitinho de te mostrar que dá para <strong>se vestir bem usando roupas que te deixam à vontade.</strong></p><p>Gostou da ideia? Conheça um pouco mais sobre a nossa seleção! ⬇️</p><h3>Legging feminina texturizada</h3><p>A legging feminina texturizada é fabricada com um tecido mais robusto de alta compressão. Por conta disso, ela é uma das opções queridinhas para fazer exercícios físicos, se destacando na nossa seção de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino/esporte-e-fitness\">moda fitness feminina</a>. E tudo isso não é em vão, viu? Graças ao seu material, ela é uma escolha mais resistente e não marca a calcinha.</p><p>E vale dizer que em nossa página você encontra todas essas versões em tamanhos que vão do P ao G3. Aproveite!</p><h3>Calça legging com recortes e modelagens modernas</h3><p>Além dos modelos de legging tradicionais, temos várias opções modernas e cheias de estilo — perfeitas para montar looks casuais. Dentre as nossas opções, você escolhe entre <strong>versões com fenda, em estampa xadrez, com recortes coloridos ou transparentes</strong>, com forro peluciado (ideais para usar no inverno) e muito mais!</p><p>Vamos combinar: todas elas são maravilhosas, não é? Então, não deixe de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino/calcas\">comprar a sua calça feminina</a> em nosso site! Aproveite todas as nossas opções e pague mais barato. 😉</p><h3>Legging feminina preta, azul, cinza e em outras cores</h3><p>Por ser uma peça versátil, a legging feminina é uma ótima alternativa para colecionar no guarda-roupa. Afinal, dá para usá-la em diversos momentos, seja durante o dia ou à noite. Por esse motivo, separamos opções com cores diferentes, como:</p><ul><li><p>Preto;</p></li><li><p>Azul;</p></li><li><p>Cinza;</p></li><li><p>Verde;</p></li><li><p>Marrom;</p></li><li><p>Rosa;</p></li><li><p>Salmão.</p></li></ul><p>Isso tudo sem falar nas versões cintilantes, que são super estilosas e combinam com — literalmente — tudo, desde uma <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino/blusas\">blusinha básica</a> até um top de academia.</p><p>E aí, está esperando o quê? Escolha a sua favorita e adicione em seu carrinho de compras!</p><h2>Monte os seus looks fitness com a Lojas Torra!</h2><p>Se você ama montar looks fitness, chegou ao lugar certo. As leggings são apenas uma das nossas opções de roupas esportivas para você comprar. Além delas, temos<strong> shorts para academia, blusas para malhar, jaquetas corta-vento</strong> e outras para incluir nas suas composições.</p><p>Pode falar, desse jeito fica até difícil de resistir — né?🤭 Navegue por toda a nossa seleção e monte o seu look completo com preços acessíveis, que você só encontra na Lojas Torra!</p><p>Boas compras! &lt;3</p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/mesa/pano-de-copa$"
+              }
+            ]
+          },
+          "description": "<h2><strong>Panos de copa Teka: maciez e eficiência para o seu dia a dia</strong></h2><p>Os panos de prato da marca Teka que você encontra aqui na Lojas Torra contam com um design elegante e diversas opções de cores e estampas para adicionar um toque de charme à sua casa.</p><p>Selecione os modelos que mais combinam com a decoração da sua cozinha, monte uma coleção e <strong>tenha panos para usar em todos os dias </strong>da semana sem repetir.</p><p>Para aproveitar e economizar ainda mais, invista nos <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/kits\"><u>kits de pano de copa</u></a>, perfeitos para uso diário e também podem ser uma ótima opção para presentear quem está indo morar sozinho.</p><p>Com diversas opções de tamanho, todos foram projetados para envolver facilmente as peças a serem secas, tornando o processo mais rápido e eficiente. Veja algumas opções de medidas que você pode encontrar:</p><ul><li><p>37x60 centímetros;</p></li><li><p>40x60 centímetros;</p></li><li><p>40x65 centímetros;</p></li><li><p>45x65 centímetros;</p></li><li><p>45x70 centímetros.</p></li></ul><p>Fique à vontade para navegar sem pressa pela seção e descobrir panos de prato lindos e encantadores para complementar a decoração da sua casa.</p><h2><strong>Compre toalhas de mesa para a sua casa na Lojas Torra</strong></h2><p>Além da nossa seção de panos de copa, aqui na Lojas Torra, também montamos uma página com dezenas de modelos de toalha de mesa.</p><p>Após escolher os seus panos, dê uma passadinha por lá e aproveite as ofertas para escolher<a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa/toalhas-de-mesa\"><u> toalhas de mesa</u></a> para combinar com o resto da decoração da sua casa, montando composições lindas.</p><p>São opções com <strong>estampa floral, estampas temáticas, modelos coloridos</strong> e toalhas para mesa de chá delicadas e ricamente trabalhadas.</p><h2><strong>Kits e acessórios de mesa</strong></h2><p>Aproveitando a oportunidade, você também pode conhecer as páginas de acessórios de mesa e comprar lindos jogos e lugares americanos para montar mesas postas encantadoras.</p><p>São opções retangulares e redondas para combinar com os seus jogos de louças e permitir que você <strong>ofereça refeições em um ambiente agradável e elegante</strong> para a sua família e convidados.</p><p>Para as crianças, temos lindos modelos de sanduicheiras, perfeitas para levar um lanche saudável e reforçado para a escola com segurança e higiene. São opções básicas e temáticas.</p><p>Ainda temos os panos multiúso e as luvas de forno em kits combinando com panos para você ter uma cozinha cheia de estilo.</p><p>Renove a decoração da sua casa com os<a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/casa/mesa\"><u> itens de mesa</u></a> da Lojas Torra e compre online produtos de qualidade com ótimos preços e condições de pagamento e parcelamento. Aproveite!</p>"
         }
       ],
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx"
