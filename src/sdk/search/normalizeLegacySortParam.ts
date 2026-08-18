@@ -1,32 +1,42 @@
 import { normalizeSearchSort } from '../../utils/normalizeSearchSort';
 
 /**
- * Normaliza o param `sort` de URLs legadas (formato VTEX, com dois-pontos) para o formato do
- * FastStore (underscore) ANTES da hidratação.
+ * Normaliza o param `sort` legado da VTEX (formato com dois-pontos) para o formato do FastStore
+ * (underscore), cobrindo os dois caminhos de entrada numa URL legada.
  *
  * Contexto: URLs antigas da loja (banners, links de productCluster, resultados indexados
  * pelo Google) usam o formato legado da VTEX, ex.:
  *   /5843?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1
  *
- * O `@faststore/sdk` só aceita o formato underscore (`release_desc`). Numa PLP servida pelo
- * template do core (productCluster, coleção), o próprio core lê o `sort` da URL:
- * `ProductListingPage.useSearchParams` faz `const { asPath } = useRouter()` e
- * `parseSearchState(new URL(asPath, ...))`. O `parse` chama `isSearchSort` e, com
- * `sort=release:desc`, lança de forma síncrona
+ * O `@faststore/sdk` só aceita o formato underscore (`release_desc`). Um provider de busca do
+ * core, renderizado eager dentro do `_app`, lê o `sort` da URL na hidratação
+ * (`parseSearchState(new URL(useRouter().asPath, ...))`); com `sort=release:desc`, `isSearchSort`
+ * lança de forma síncrona
  *   [sdk]: Uknown sorting option release:desc
- * derrubando a PLP inteira (React #423 -> "client-side exception"). Por isso sanitizar só no
- * nosso hook `useSearchParamsFromPath` NÃO basta — ele só roda no branch não-template; o
- * template do core (não sobrescrivível em prod) re-parseia a URL crua.
+ * derrubando a página inteira (React #423 -> "client-side exception"). Acontece em QUALQUER rota
+ * com o sort legado (home, PLP nomeada, cluster), não só nas PLPs de template.
  *
- * Fix: reescrevemos a URL (colon->underscore) antes da hidratação, para que o `asPath` que o
- * router deriva de `window.location` já chegue limpo ao core. Valores não mapeáveis têm o
- * `sort` removido, p/ o SDK cair no default — nunca deixamos um token inválido passar.
+ * TIMING — por que não dá p/ prevenir: a premissa antiga ("`_app` importa
+ * `src/sdk/analytics/index.ts` estaticamente, logo o install roda ANTES da hidratação") é FALSA
+ * no build v4. Verificado no bundle de produção: o `_buildManifest` lista `/_app -> []` e o chunk
+ * do guard é dependência do `/[...slug]`; `_app-*.js` não contém nenhum símbolo de `sdk/analytics`.
+ * `sdk/analytics` só é importado por SEÇÕES (ProductShelf/SearchResult/…), então este install é
+ * avaliado LAZY — depois de o Next já ter capturado o `asPath` cru no `createRouter` e de o
+ * provider do core já ter lançado. Nenhum módulo da loja roda antes desse parse; prevenir o crash
+ * SEM flash exige um redirect no servidor.
  *
- * TIMING: mesmo racional do `installSuppressInitialPlpUrl` — ancorado em
- * `src/sdk/analytics/index.ts`, importado estaticamente pelo `_app`. O grafo do `_app` é
- * avaliado ANTES da hidratação (e antes de o router singleton do Next ler a URL), então a
- * reescrita já aconteceu quando o core parseia o `asPath`. Também patcheamos push/replaceState
- * p/ cobrir navegação client-side p/ links legados (banner-mosaic, productCluster) sem reload.
+ * Fix primário (sem flash): redirect 308 em `discovery.config.js` (`redirects`) normaliza o `sort`
+ * legado no SERVIDOR, antes de qualquer JS — o cold load já chega limpo e o core nunca vê o token
+ * inválido. Este módulo é o FALLBACK client-side, caso o redirect não pegue (p/ ex. se o build do
+ * FastStore não repassar `redirects`): quando o install roda num cold load cujo `sort` ainda está
+ * legado, o core JÁ leu o `asPath` cru e travou — um `replaceState` silencioso não conserta o
+ * `asPath` já capturado. Então forçamos `location.replace` na URL normalizada: o reload faz o core
+ * reparsear um `sort` válido (o mesmo refresh manual, automatizado — pisca a tela de erro e abre
+ * sozinho). Idempotente: a URL limpa não dispara novo replace (sort válido -> `normalizedUrl`
+ * devolve `null`), então não há loop. Quando o redirect 308 funciona, este fallback fica dormente.
+ *
+ * Navegação client-side (SPA) NÃO recarrega: links legados passam pelo patch de push/replaceState
+ * abaixo, que normaliza a URL antes de o core lê-la — sem crash e sem reload.
  */
 
 /**
@@ -54,11 +64,14 @@ export function installNormalizeLegacySortParam(): void {
 	if (w.__legacySortGuardInstalled) return;
 	w.__legacySortGuardInstalled = true;
 
-	// 1) Normaliza a URL atual ANTES da hidratação, p/ o core parsear um `asPath` válido.
-	// Só a query muda (o sort é aplicado client-side), então não há mismatch de hidratação.
+	// 1) Cold load com sort legado: o core (provider eager no `_app`) já leu o `asPath` cru e
+	// travou antes deste install rodar (ver TIMING no topo). `replaceState` não conserta o
+	// `asPath` já capturado -> forçamos um reload na URL normalizada p/ o core reparsear um sort
+	// válido. Idempotente (a URL limpa não volta a normalizar), logo sem loop.
 	const current = normalizedUrl(window.location.href, window.location.origin);
 	if (current) {
-		window.history.replaceState(window.history.state, '', current.pathname + current.search + current.hash);
+		window.location.replace(current.pathname + current.search + current.hash);
+		return; // navegação em curso; nada mais a instalar nesta página
 	}
 
 	// 2) Cobre navegação client-side p/ links legados que ainda apontam p/ o formato antigo.
