@@ -217,6 +217,10 @@
 				"website/flags/multivariate/section.ts": {
 					"$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw==",
 					"namespace": "website"
+				},
+				"site/sections/BannerRow.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJSb3cudHN4",
+					"namespace": "site"
 				}
 			},
 			"loaders": {},
@@ -13151,6 +13155,295 @@
 						"type": "string",
 						"enum": ["site/apps/site.ts"],
 						"default": "site/apps/site.ts"
+					}
+				}
+			},
+			"c3JjL3NlY3Rpb25zL0Jhbm5lclJvdy50c3g=@Props": {
+				"type": "object",
+				"properties": {
+					"skipLazyLoadingSection": {
+						"type": "boolean",
+						"nullable": true,
+						"title": "Skip lazy loading",
+						"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+						"default": false
+					},
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile",
+								"description": "Margens da seção para dispositivos móveis"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop",
+								"description": "Margens da seção para dispositivos desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true,
+						"title": "Título da seção"
+					},
+					"images": {
+						"anyOf": [
+							{
+								"$ref": "#/definitions/Resolvable"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"desktop": {
+											"type": "string",
+											"title": "Imagem desktop",
+											"format": "image-uri"
+										},
+										"mobile": {
+											"type": "string",
+											"title": "Imagem mobile",
+											"format": "image-uri"
+										},
+										"alt": {
+											"type": "string",
+											"nullable": true,
+											"title": "Texto alternativo"
+										},
+										"href": {
+											"type": "string",
+											"nullable": true,
+											"title": "URL de destino (opcional)"
+										},
+										"target": {
+											"type": "boolean",
+											"nullable": true,
+											"title": "Abrir em nova aba",
+											"default": false
+										},
+										"gaEvent": {
+											"type": "object",
+											"properties": {
+												"promotionID": {
+													"type": "string",
+													"nullable": true,
+													"title": "promotion-id"
+												},
+												"promotionName": {
+													"type": "string",
+													"nullable": true,
+													"title": "promotion-name"
+												},
+												"locationID": {
+													"type": "string",
+													"nullable": true,
+													"title": "location-id"
+												},
+												"creativeName": {
+													"type": "string",
+													"nullable": true,
+													"title": "creative-name"
+												},
+												"creativeSlot": {
+													"type": "string",
+													"nullable": true,
+													"title": "creative-slot"
+												}
+											},
+											"nullable": true,
+											"title": "Evento Analytics (opcional)"
+										},
+										"matcherConfig": {
+											"type": "object",
+											"properties": {
+												"matchers": {
+													"type": "array",
+													"items": {
+														"anyOf": [
+															{
+																"type": "object",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"const": "date",
+																		"nullable": true,
+																		"default": "date",
+																		"title": "MatcherType"
+																	},
+																	"start": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "Data de início (opcional)",
+																		"format": "date-time"
+																	},
+																	"end": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "Data de fim (opcional)",
+																		"format": "date-time"
+																	}
+																},
+																"title": "Período {{{start}}} — {{{end}}}",
+																"description": "Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado."
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"const": "url",
+																		"nullable": true,
+																		"default": "url",
+																		"title": "MatcherType"
+																	},
+																	"urlRegex": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "Regex da URL"
+																	}
+																},
+																"title": "Padrão de URL {{{urlRegex}}}",
+																"description": "Defina o padrão (regex) de URL onde o elemento deve ser exibido"
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"const": "product",
+																		"nullable": true,
+																		"default": "product",
+																		"title": "MatcherType"
+																	},
+																	"value": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "ID do produto"
+																	}
+																},
+																"title": "Produto {{{value}}}",
+																"description": "Exibe quando o produto for o grupo (productGroupID) informado."
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"const": "cluster",
+																		"nullable": true,
+																		"default": "cluster",
+																		"title": "MatcherType"
+																	},
+																	"value": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "ID do cluster"
+																	}
+																},
+																"title": "Cluster {{{value}}}",
+																"description": "Defina o cluster onde o elemento deve ser exibido"
+															},
+															{
+																"type": "object",
+																"properties": {
+																	"matcherType": {
+																		"type": "string",
+																		"const": "category",
+																		"nullable": true,
+																		"default": "category",
+																		"title": "MatcherType"
+																	},
+																	"id": {
+																		"type": "string",
+																		"nullable": true,
+																		"title": "ID da categoria"
+																	}
+																},
+																"title": "Categoria {{{id}}}",
+																"description": "Defina a categoria onde o elemento deve ser exibido"
+															}
+														]
+													},
+													"nullable": true,
+													"description": "Se um dos matchers for verdadeiro, o elemento ficará visível.",
+													"title": "Matchers"
+												}
+											},
+											"nullable": true,
+											"title": "Configuração de exibição (matcher)",
+											"description": "Defina as condições de visibilidade do elemento"
+										}
+									},
+									"required": ["desktop", "mobile"],
+									"title": "Banner",
+									"titleBy": "alt"
+								},
+								"title": "Banners"
+							}
+						],
+						"nullable": true,
+						"title": "Banners"
+					},
+					"interval": {
+						"type": "number",
+						"nullable": true,
+						"title": "Autoplay (segundos)",
+						"description": "0 desliga o avanço automático.",
+						"default": 0
+					}
+				},
+				"title": "Banner Row - Lojas Torra",
+				"description": "Linha de banners (\"Conheça também\") para PLP: cada item pode ter matcher de URL e o bloco é ocultado quando há filtro na URL (filter.)."
+			},
+			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJSb3cudHN4": {
+				"title": "site/sections/BannerRow.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclJvdy50c3g=@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/BannerRow.tsx"],
+						"default": "site/sections/BannerRow.tsx"
 					}
 				}
 			}
