@@ -7213,11 +7213,6 @@
       display: none;
     }
   }
-  .desktop\:h-\[190px\] {
-    @media (width >= 1220px) {
-      height: 190px;
-    }
-  }
   .desktop\:h-\[460px\] {
     @media (width >= 1220px) {
       height: 460px;
@@ -9569,6 +9564,20 @@ html, body {
   --tw-border-opacity: 0;
   background-color: hsl(0 0 84 / 1);
   --tw-bg-opacity: 0.2;
+}
+[data-header-spacer] {
+  --header-spacer-h: 171px;
+  height: var(--header-spacer-h);
+}
+@media (min-width: 768px) {
+  [data-header-spacer] {
+    --header-spacer-h: 243px;
+  }
+}
+@media (min-width: 1220px) {
+  [data-header-spacer] {
+    --header-spacer-h: 177px;
+  }
 }
 @layer base {
   :root:not(span) {
