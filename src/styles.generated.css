@@ -7546,6 +7546,11 @@
       display: none;
     }
   }
+  .md\:h-\[244px\] {
+    @media (width >= 48rem) {
+      height: 244px;
+    }
+  }
   .md\:h-screen {
     @media (width >= 48rem) {
       height: 100vh;

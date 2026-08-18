@@ -34,27 +34,27 @@ export const Header = (props: HeaderProps) => {
 	 * section da página não fique escondida atrás dele.
 	 */
 	const [headerHeight, setHeaderHeight] = useState<number>();
+	/**
+	 * O guard precisa ser lido dentro do callback do ResizeObserver: durante a transição de
+	 * `max-height` o callback dispara antes do efeito ser recriado e escreveria a altura do
+	 * micro header no espaçador (salto de layout / CLS na home).
+	 */
+	const showMicroHeaderRef = useRef(showMicroHeader);
+	showMicroHeaderRef.current = showMicroHeader;
 
 	useEffect(() => {
 		const element = headerRef.current;
 
 		if (!element) return;
 
-		/**
-		 * Com o micro header ativo o header encolhe, então a altura medida não serve para o
-		 * espaçador (causaria salto no conteúdo). Nesse estado descartamos a medida — as
-		 * classes responsivas voltam a valer, o que também evita altura obsoleta ao
-		 * redimensionar/rotacionar o dispositivo enquanto a página está rolada.
-		 */
-		if (showMicroHeader) {
-			const dropStaleHeight = () => setHeaderHeight(undefined);
-
-			window.addEventListener('resize', dropStaleHeight);
-
-			return () => window.removeEventListener('resize', dropStaleHeight);
-		}
-
 		const syncHeight = () => {
+			/**
+			 * Com o micro header ativo o header encolhe: a altura medida não serve para o
+			 * espaçador. Mantemos a última altura medida no estado normal, para que o
+			 * conteúdo da página não suba/desça ao rolar.
+			 */
+			if (showMicroHeaderRef.current) return;
+
 			const height = element.getBoundingClientRect().height;
 			setHeaderHeight((prev) => (prev === height ? prev : height));
 		};
@@ -152,7 +152,7 @@ export const Header = (props: HeaderProps) => {
 			{/* Espaçador: reserva a altura do header fixo */}
 			<div
 				aria-hidden="true"
-				className="md:h-[244px] desktop:h-[190px] h-[176px]"
+				className="desktop:h-[190px] h-[176px] md:h-[244px]"
 				style={headerHeight ? { height: headerHeight } : undefined}
 			/>
 		</Section>
