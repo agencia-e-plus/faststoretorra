@@ -38,7 +38,21 @@ export const Header = (props: HeaderProps) => {
 	useEffect(() => {
 		const element = headerRef.current;
 
-		if (!element || showMicroHeader) return;
+		if (!element) return;
+
+		/**
+		 * Com o micro header ativo o header encolhe, então a altura medida não serve para o
+		 * espaçador (causaria salto no conteúdo). Nesse estado descartamos a medida — as
+		 * classes responsivas voltam a valer, o que também evita altura obsoleta ao
+		 * redimensionar/rotacionar o dispositivo enquanto a página está rolada.
+		 */
+		if (showMicroHeader) {
+			const dropStaleHeight = () => setHeaderHeight(undefined);
+
+			window.addEventListener('resize', dropStaleHeight);
+
+			return () => window.removeEventListener('resize', dropStaleHeight);
+		}
 
 		const syncHeight = () => {
 			const height = element.getBoundingClientRect().height;
@@ -56,7 +70,7 @@ export const Header = (props: HeaderProps) => {
 	return (
 		<Section
 			{...sectionProps}
-			className="group/header border-primary-500 z-header sticky top-0"
+			className="group/header border-primary-500 z-header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
 			<header
@@ -138,7 +152,7 @@ export const Header = (props: HeaderProps) => {
 			{/* Espaçador: reserva a altura do header fixo */}
 			<div
 				aria-hidden="true"
-				className="h-[176px] desktop:h-[190px]"
+				className="md:h-[244px] desktop:h-[190px] h-[176px]"
 				style={headerHeight ? { height: headerHeight } : undefined}
 			/>
 		</Section>
