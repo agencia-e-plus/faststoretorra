@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Logo } from '../../ui/Logo';
 import { Section, SectionProps } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
@@ -27,6 +27,31 @@ export const Header = (props: HeaderProps) => {
 	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
+	const headerRef = useRef<HTMLElement>(null);
+	/**
+	 * O header é `fixed`, então não ocupa espaço no fluxo. O espaçador abaixo reserva
+	 * a altura do header (medida no estado normal, sem micro header) para que a primeira
+	 * section da página não fique escondida atrás dele.
+	 */
+	const [headerHeight, setHeaderHeight] = useState<number>();
+
+	useEffect(() => {
+		const element = headerRef.current;
+
+		if (!element || showMicroHeader) return;
+
+		const syncHeight = () => {
+			const height = element.getBoundingClientRect().height;
+			setHeaderHeight((prev) => (prev === height ? prev : height));
+		};
+
+		syncHeight();
+
+		const observer = new ResizeObserver(syncHeight);
+		observer.observe(element);
+
+		return () => observer.disconnect();
+	}, [showMicroHeader]);
 
 	return (
 		<Section
@@ -34,12 +59,11 @@ export const Header = (props: HeaderProps) => {
 			className="group/header border-primary-500 z-header sticky top-0"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			{/*
-			 * O header é estático dentro da `Section` `sticky top-0`: assim ele reserva a própria
-			 * altura no fluxo em todos os breakpoints (a primeira section da página não fica
-			 * escondida atrás dele) e continua fixo no topo ao rolar, via a Section.
-			 */}
-			<header id="header" className="w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
+			<header
+				ref={headerRef}
+				id="header"
+				className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg"
+			>
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
 				</span>
@@ -110,6 +134,13 @@ export const Header = (props: HeaderProps) => {
 				{/* Menu - Desktop */}
 				<DesktopMenu {...menu} />
 			</header>
+
+			{/* Espaçador: reserva a altura do header fixo */}
+			<div
+				aria-hidden="true"
+				className="h-[176px] desktop:h-[190px]"
+				style={headerHeight ? { height: headerHeight } : undefined}
+			/>
 		</Section>
 	);
 };
