@@ -978,6 +978,18 @@
                 "urlRegex": "/"
               }
             ]
+          },
+          "titleOptions": {
+            "title": "FIQUE POR DENTRO",
+            "mobile": {
+              "center": true,
+              "line": false,
+              "uppercase": true
+            },
+            "desktop": {
+              "center": true,
+              "uppercase": true
+            }
           }
         }
       ],
