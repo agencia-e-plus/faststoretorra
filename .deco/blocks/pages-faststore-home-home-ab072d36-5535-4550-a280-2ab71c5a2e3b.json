@@ -997,7 +997,12 @@
             ]
           }
         }
-      ]
+      ],
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "px"
+        }
+      }
     }
   ],
   "seo": {
