@@ -3453,9 +3453,6 @@
   .h-\[136px\] {
     height: 136px;
   }
-  .h-\[176px\] {
-    height: 176px;
-  }
   .h-\[250px\] {
     height: 250px;
   }
@@ -7216,11 +7213,6 @@
       display: none;
     }
   }
-  .desktop\:h-\[190px\] {
-    @media (width >= 1220px) {
-      height: 190px;
-    }
-  }
   .desktop\:h-\[460px\] {
     @media (width >= 1220px) {
       height: 460px;
@@ -7544,11 +7536,6 @@
   .md\:hidden {
     @media (width >= 48rem) {
       display: none;
-    }
-  }
-  .md\:h-\[244px\] {
-    @media (width >= 48rem) {
-      height: 244px;
     }
   }
   .md\:h-screen {
@@ -9577,6 +9564,20 @@ html, body {
   --tw-border-opacity: 0;
   background-color: hsl(0 0 84 / 1);
   --tw-bg-opacity: 0.2;
+}
+[data-header-spacer] {
+  --header-spacer-h: 171px;
+  height: var(--header-spacer-h);
+}
+@media (min-width: 768px) {
+  [data-header-spacer] {
+    --header-spacer-h: 243px;
+  }
+}
+@media (min-width: 1220px) {
+  [data-header-spacer] {
+    --header-spacer-h: 177px;
+  }
 }
 @layer base {
   :root:not(span) {
