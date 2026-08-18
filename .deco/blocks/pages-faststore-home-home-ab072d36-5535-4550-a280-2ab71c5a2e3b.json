@@ -930,23 +930,6 @@
       "__resolveType": "site/sections/BannerMosaic.tsx"
     },
     {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "__resolveType": "site/sections/KonfidencyReviews.tsx"
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    },
-    {
       "__resolveType": "site/sections/BannerMosaic.tsx",
       "items": [
         {
@@ -997,7 +980,32 @@
             ]
           }
         }
-      ]
+      ],
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "16px"
+        },
+        "desktop": {
+          "marginTop": "32px"
+        }
+      }
+    },
+    {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "__resolveType": "site/sections/KonfidencyReviews.tsx"
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
     }
   ],
   "seo": {
