@@ -97,6 +97,28 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		expect(page.name).toBe('Tendência Acessórios');
 	});
 
+	test('synthesizes a cluster PLP for a bare numeric slug (legacy VTEX product-cluster URL)', async () => {
+		// `/5843?map=productClusterIds` has no CMS page; the adapter renders a cluster PLP so the
+		// legacy "Ver tudo" / indexed URLs work instead of 404ing.
+		const page = await clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/5843' }));
+
+		const searchResult = page.sections.find(({ name }: { name: string }) => name === 'SearchResult');
+		expect(searchResult).toBeDefined();
+		expect(searchResult.$componentKey).toBe('SearchResult');
+		expect(searchResult.data.searchProps).toEqual({
+			type: 'cluster',
+			clusterId: '5843',
+			first: 36,
+			sort: 'release_desc',
+		});
+	});
+
+	test('does not synthesize a cluster PLP for an unknown non-numeric slug (stays a 404)', async () => {
+		await expect(
+			clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/this-slug-does-not-exist' })),
+		).rejects.toThrow();
+	});
+
 	test('reflects block edits in place without reinstalling (hot reload)', async () => {
 		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
 		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
