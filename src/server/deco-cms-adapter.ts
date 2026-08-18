@@ -120,6 +120,37 @@ const SITE_BLOCK_ID = 'site';
 const GLOBAL_SECTIONS_PAGE_KEY = 'pages-__faststore-global-sections';
 const GLOBAL_SECTIONS_PATH = `${SYNTHETIC_PATH_PREFIX}__global-sections`;
 
+// Legacy VTEX product-cluster URLs — `/{clusterId}?map=productClusterIds` (e.g. a shelf's
+// "Ver tudo", or a link indexed from the old storefront) — have no FastStore route: cluster
+// PLPs live as CMS landing pages at *named* slugs (`/basicos`, `/barbie`, …), so a bare
+// numeric path resolves to nothing and 404s. Instead of a redirect per cluster (there are
+// dozens, plus indexed URLs we don't control), we synthesize a landing page on the fly for a
+// bare numeric slug, carrying the same `SearchResult` cluster section the CMS pages use. The
+// section fetches the cluster's products client-side from `searchProps`, so a static section
+// descriptor renders identically to a hand-built page. `getStaticProps` checks the landing
+// page BEFORE the VTEX collection query, so this short-circuits the 404 and keeps the URL.
+const CLUSTER_SLUG_RE = /^\/(\d+)$/;
+const CLUSTER_PAGE_ID_PREFIX = 'deco-legacy-cluster-';
+
+// Mirrors the resolved shape of the `SearchResult` cluster section used by the CMS cluster
+// PLPs (props copied from a real page, e.g. `/basicos`). Kept in sync by hand — it's a small,
+// stable prop set; the section's own schema supplies defaults for anything omitted here.
+function clusterLandingSections(clusterId: string): FastStoreSection[] {
+	const data = {
+		skipLazyLoadingSection: true,
+		filterSetup: [] as unknown[],
+		floatingControls: true,
+		renderModalBuy: true,
+		renderModalSimilars: true,
+		searchProps: { type: 'cluster', clusterId, first: 36, sort: 'release_desc' },
+		sectionProps: {
+			desktop: { marginTop: '0px', marginBottom: '0px' },
+			mobile: { marginTop: '0px', marginBottom: '0px' },
+		},
+	};
+	return [{ $componentKey: 'SearchResult', data, name: 'SearchResult' }];
+}
+
 const state = {
 	clientCalls: 0,
 	resolvedDocuments: 0,
@@ -427,7 +458,28 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 	const getEntryBySlug = async (contentType: string, slug: string): Promise<PageContent | null> => {
 		const normalized = slug.startsWith('/') ? slug : `/${slug}`;
 		const page = index.pages.find((candidate) => candidate.type === contentType && candidate.slug === normalized);
-		return page ? toPageContent(await resolveDoc(page)) : null;
+		if (page) return toPageContent(await resolveDoc(page));
+
+		// No CMS page at this slug. If it's a bare numeric path (a legacy VTEX product-cluster
+		// URL), synthesize a cluster PLP so it renders instead of 404ing. Only landing-page
+		// lookups synthesize; `plp`/`pdp`/collection resolution is untouched. Global sections
+		// are prepended just like `resolveDoc` does for real pages (header/footer come from the
+		// core's own global-sections injection).
+		const cluster = contentType === 'landingPage' ? CLUSTER_SLUG_RE.exec(normalized) : null;
+		if (cluster) {
+			const clusterId = cluster[1];
+			const globalSections = await resolveGlobalSections();
+			return {
+				id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
+				name: `Coleção ${clusterId}`,
+				sections: [...globalSections, ...clusterLandingSections(clusterId)],
+				settings: { seo: { slug: normalized } },
+				status: 'published',
+				type: 'landingPage',
+				versionId: null,
+			};
+		}
+		return null;
 	};
 
 	return { getEntryById, getEntryBySlug, listEntries, reload: applyBlocks };
