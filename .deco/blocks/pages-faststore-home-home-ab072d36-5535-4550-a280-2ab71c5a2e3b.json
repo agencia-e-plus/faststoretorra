@@ -945,6 +945,59 @@
     {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "sliderOptions": {
+            "mode": "400x280 | 400x280",
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/180805e3-3574-471d-8e34-328c8a68cc48/tendencias-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/180805e3-3574-471d-8e34-328c8a68cc48/tendencias-copiar.jpg",
+                "alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
+                "href": "/tendencias-de-moda"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/4cb3d817-4e16-4e87-9fa4-fa186db4ecfa/app-mobile.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/4cb3d817-4e16-4e87-9fa4-fa186db4ecfa/app-mobile.jpg",
+                "alt": "Baixe o APP Torra",
+                "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/8d2c06a2-9f0e-4aac-a89e-b2c719f3938f/blog-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/8d2c06a2-9f0e-4aac-a89e-b2c719f3938f/blog-copiar.jpg",
+                "alt": "BLOG TORRA",
+                "href": "https://blog.lojastorra.com.br/"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/807dd1b7-abbd-430b-81ff-5780b8c98604/frete---199.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/807dd1b7-abbd-430b-81ff-5780b8c98604/frete---199.jpg",
+                "alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
+                "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 3
+            },
+            "arrowControl": {
+              "type": "v4"
+            },
+            "infinite": true
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "seo": {
