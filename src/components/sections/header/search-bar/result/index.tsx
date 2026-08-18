@@ -1,13 +1,19 @@
 import { useSuggestions } from '../../../../../hooks/useSuggestions';
+import type { Suggestions } from '../index';
 import { ProductList } from './product-list';
 import { TermList } from './term-list';
 
 interface Props {
 	searchTerm?: string;
 	useAlgoliaAutocomplete?: boolean;
+	searchSuggestions?: Suggestions[];
 }
 
-export const SearchBarResult = ({ searchTerm = '', useAlgoliaAutocomplete = false }: Props) => {
+export const SearchBarResult = ({
+	searchTerm = '',
+	useAlgoliaAutocomplete = false,
+	searchSuggestions,
+}: Props) => {
 	const { error, products, terms, loading, algoliaInsights, algoliaIndex } = useSuggestions(searchTerm, {
 		algolia: useAlgoliaAutocomplete,
 	});
@@ -20,7 +26,12 @@ export const SearchBarResult = ({ searchTerm = '', useAlgoliaAutocomplete = fals
 			{...(algoliaIndex ? { 'data-insights-index': algoliaIndex } : {})}
 		>
 			<div className="desktop:justify-between desktop:gap-14 mt-6 flex h-full w-full flex-col gap-4 py-2 pr-4 pl-4 lg:flex-row lg:pr-[48px] lg:pl-[56px]">
-				<TermList searchTerm={searchTerm} terms={terms} loading={loading} />
+				<TermList
+					searchTerm={searchTerm}
+					terms={terms}
+					loading={loading}
+					searchSuggestions={searchSuggestions}
+				/>
 
 				{terms.length > 0 && products.length > 0 && (
 					<div className="border-neutral-4 desktop:block hidden h-full border-l" />
