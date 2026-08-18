@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 
-import { useMatching } from '../../../hooks/useMatching';
+import { useMatcherContext } from '../../../hooks/useMatching';
+import { filterMatching } from '../../../sdk/matcher';
 import { RichText } from '../../ui/RichText';
 import { Section } from '../../ui/Section';
 import type { DescriptionSEOPLPEntry, DescriptionSEOPLPProps } from './description-seo-plp.types';
@@ -29,11 +30,42 @@ const DescriptionSEOBody = ({ content }: { content: string }) => {
 	);
 };
 
+/**
+ * How much of the current pathname an entry's URL matchers cover.
+ *
+ * The CMS regexes are not anchored at the start (`/feminino$`), so a broad
+ * category entry also matches a deeper URL (`/acessorios/feminino`). Ranking by
+ * the length of the matched slice makes the most specific entry win instead of
+ * whichever one happens to come first in the list.
+ */
+const urlSpecificity = (entry: DescriptionSEOPLPEntry, currentUrl: string): number => {
+	const matchers = entry.matcherConfig?.matchers ?? [];
+
+	return matchers.reduce((score, matcher) => {
+		if (matcher.matcherType !== 'url' || !matcher.urlRegex) return score;
+
+		try {
+			const matchedSlice = new RegExp(matcher.urlRegex).exec(currentUrl)?.[0];
+			return Math.max(score, matchedSlice?.length ?? 0);
+		} catch {
+			return score;
+		}
+	}, 0);
+};
+
 export const DescriptionSEOPLP = (props: DescriptionSEOPLPProps) => {
 	const { sectionProps, descriptionsSEOPLPs } = props;
 	const list = descriptionsSEOPLPs ?? EMPTY_ENTRIES;
-	const matched = useMatching(list);
-	const first = matched[0];
+	const context = useMatcherContext();
+	const { currentUrl } = context;
+	const first = useMemo(() => {
+		const matched = filterMatching(list, context);
+
+		return matched.reduce<DescriptionSEOPLPEntry | undefined>((best, entry) => {
+			if (!best) return entry;
+			return urlSpecificity(entry, currentUrl) > urlSpecificity(best, currentUrl) ? entry : best;
+		}, undefined);
+	}, [list, context, currentUrl]);
 
 	if (!first?.description) {
 		return null;
