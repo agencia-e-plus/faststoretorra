@@ -20,6 +20,7 @@ if (typeof window === 'undefined') {
 }
 
 import { BannerMosaic } from './sections/banner-mosaic';
+import { BannerRow } from './sections/banner-row';
 import { BannerSlider } from './sections/banner-slider';
 import { CampaignCarouselPLP } from './sections/campaign-carousel-plp';
 import { DescriptionSEOPLP } from './sections/description-seo-plp';
@@ -72,6 +73,7 @@ export default {
 	Header,
 	BannerSlider,
 	BannerMosaic,
+	BannerRow,
 	CampaignCarouselPLP,
 	DescriptionSEOPLP,
 	SuggestionsPLP,
