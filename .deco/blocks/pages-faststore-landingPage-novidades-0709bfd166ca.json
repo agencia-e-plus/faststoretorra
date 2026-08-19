@@ -576,7 +576,7 @@
           "marginBottom": "32px"
         },
         "mobile": {
-          "marginTop": "0px",
+          "marginTop": "32px",
           "marginBottom": "16px"
         }
       }
@@ -600,7 +600,7 @@
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "32px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         }
       },
