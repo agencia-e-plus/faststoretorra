@@ -2,7 +2,7 @@
   "sectionProps": {
     "mobile": {
       "marginTop": "0px",
-      "marginBottom": "0px"
+      "marginBottom": "32px"
     },
     "desktop": {
       "marginTop": "0px",
