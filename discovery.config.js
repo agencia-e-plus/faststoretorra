@@ -106,6 +106,9 @@ module.exports = {
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
 		// without it the catch-all pages never consult our redirect table.
 		enableRedirects: true,
+		noindex: true,
+		nofollow: true,
+		noRobots: false,
 	},
 
 	vtexHeadlessCms: {
