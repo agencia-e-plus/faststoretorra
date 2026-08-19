@@ -9,11 +9,7 @@ interface Props {
 	searchSuggestions?: Suggestions[];
 }
 
-export const SearchBarResult = ({
-	searchTerm = '',
-	useAlgoliaAutocomplete = false,
-	searchSuggestions,
-}: Props) => {
+export const SearchBarResult = ({ searchTerm = '', useAlgoliaAutocomplete = false, searchSuggestions }: Props) => {
 	const { error, products, terms, loading, algoliaInsights, algoliaIndex } = useSuggestions(searchTerm, {
 		algolia: useAlgoliaAutocomplete,
 	});

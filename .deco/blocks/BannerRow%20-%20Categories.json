@@ -1,378 +1,378 @@
 {
-  "sectionProps": {
-    "mobile": {
-      "marginTop": "0px",
-      "marginBottom": "0px"
-    },
-    "desktop": {
-      "marginTop": "0px",
-      "marginBottom": "0px"
-    }
-  },
-  "title": "Conheça também",
-  "images": [
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "cintas-modeladores_categ-moda-intima-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/moda-intima/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/805fd5dd-6282-4f4b-b220-96f1cc6cddc4/1742417268400-88a82e66-c5b6-4ed0-b387-97aa985ed8e2.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/206f6689-3330-4371-8bd8-d126e7178479/1742417267185-82bbc5cb-4b46-40d5-8020-3a6ce5eec5f5.jpg",
-      "alt": "moda-intima - feminino - cintas e modeladores",
-      "href": "/moda-intima/feminino/cintas-e-modeladores?sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "amamentacao_categ-moda-intima-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/moda-intima/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/37d398cd-bf5b-4eac-9e41-c95a0f944534/1742417270796-fcc73664-83ca-4fb9-975d-ba628a4985a3.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/dad99f39-5378-4d46-aab7-379859e08c2a/1742417269595-0a0b609e-a089-4062-9bd8-08244f73c270.jpg",
-      "alt": "moda-intima - feminino - Amamentação",
-      "href": "/2130?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "tapetinhos_categ-casa-tapetes_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/6c9a0c5d-36e0-463c-8921-dd0aef28267b/1742417273194-98ef9177-159d-4c1b-bded-0ca2023ec5cc.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/600c85b8-11b4-4b31-80d9-dbfe85bc35b1/1742417272014-00716485-435e-477c-8490-0a06c9bad11f.jpg",
-      "alt": "/casa/tapetes - Tapetinhos",
-      "href": "/4049?PS=30&map=productClusterIds&page=1&sort=release%3Adesc"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "tapetes-100-150_categ-casa-tapetes_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/13168199-56a2-40ba-9dca-8504963ae810/1742417275777-1c92ebd1-e2d7-4060-b3a0-feda43ff6d03.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/a657dc88-e1f8-4efd-b00b-6dccfa752d10/1742417274461-e0160f83-e557-4302-986e-41cd4a9df215.jpg",
-      "alt": "/casa/tapetes - Tapetes 100x150",
-      "href": "/3428?PS=35&map=productClusterIds&page=1&sort=release%3Adesc"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "tapetes-150-200_categ-casa-tapetes_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/6927369b-480f-4d72-a5e6-64af508fd64d/1742417278307-eaf02d73-6c11-4299-9b5a-9e74d50af9c9.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/a010e0de-402f-4e6e-8c29-67bc3d311f4d/1742417277044-60ac45ca-8213-4675-b44d-ae196b8b2e85.jpg",
-      "alt": "/casa/tapetes - Tapetes 150x200",
-      "href": "/3429?PS=35&map=productClusterIds&page=1&sort=release%3Adesc"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "casa_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/ca60917b-61ec-471d-b840-18fff1aa7903/Casa-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/ec22b996-ba80-4d0f-9721-129bd3d29e5e/Casa-Infantil.jpg",
-      "alt": "/infantil - Casa ",
-      "href": "/casa/infantil"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "calcados_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/d14ed3c2-62c0-4b81-be93-4d479c51a11f/Calcados-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/6f293eee-b293-450b-a746-5c26f9df822d/Calcados-Infantil.jpg",
-      "alt": "/infantil - Calçados",
-      "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "moda-intima_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/aa89ed13-1331-49a9-ad24-97751477ac29/Moda-intima-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/57c711d6-7944-413b-8ca8-dc122bfce3e4/Moda-intima-Infantil.jpg",
-      "alt": "/infantil - Moda íntima",
-      "href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.genero=menina&filter.genero=menino&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "personagens_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/cab8b6e3-4cce-4e61-a8f9-fed34a9857f0/Personagens.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/cea5ecd0-c8d8-495a-a5c1-82619bf8d77f/Personagens.jpg",
-      "alt": "/infantil - personagens",
-      "href": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=infantil-personagens&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "estilo-romantico_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa-bkp$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/74a2764a-7e92-4b75-a117-7c968d6a71a8/Romantico.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/96603e8b-263c-4328-88f0-d0f325e35fec/Romantico.jpg",
-      "alt": "/casa - Estilo Romantico",
-      "href": "/3775?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "estilo-etnico_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa-bkp$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/63cc6473-6587-4c0d-809a-230626b43534/Etnico.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/92d4e173-23e4-466c-a046-c57f1ce0efa3/Etnico.jpg",
-      "alt": "/casa - Estilo Étnico",
-      "href": "/3751?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "estilo-moderno_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/casa-bkp$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/a4bf6b6e-6c1f-4f81-9442-2e597427c4d3/Moderno.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/ad471aaa-9c5d-4072-8db7-58dadca94f9f/Moderno.jpg",
-      "alt": "/casa - Estilo Moderno",
-      "href": "/3773?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "personagens_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/bbe56bc4-d830-4e52-a531-238354f8d6aa/Personagens.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/d9fd5526-d3e3-4309-b52b-d4b3517ebfc6/Personagens.jpg",
-      "alt": "/feminino - personagens",
-      "href": "/personagens?sort=release%3Adesc&filter.c=421&filter.genero=feminino&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "esporte_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/ddd8a9d7-34e9-41e4-9907-7a176520a684/Esporte.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/8d25a077-e594-4768-8ddb-5e2fbb7718cc/Esporte.jpg",
-      "alt": "/feminino - esporte",
-      "href": "/esporte/esporte-feminino?page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "basicos_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/62779d1d-4b7b-444b-956e-cef2ccc9f496/Basicos.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/7f2745c0-b036-4b6a-9798-024c17c5e1eb/Basicos.jpg",
-      "alt": "/feminino - basicos",
-      "href": "/basicos/feminino?page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "look-social_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/feminino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/18a49879-22fd-41e5-999f-4e21b718cfb9/Look-Social.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/85a6c5d3-9a39-480f-b329-3b11c6241bcc/Look-Social.jpg",
-      "alt": "/feminino - look social",
-      "href": "/5254?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "personagens_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/masculino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/df24fca1-5c48-48e3-9f74-d1672e433bdc/Personagens.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/a03828f0-ebc0-4db5-bf4d-1c6da87016a8/Personagens.jpg",
-      "alt": "/masculino-personagens ",
-      "href": "/personagens?sort=release%3Adesc&filter.c=421&filter.genero=masculino&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "nba_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/masculino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/b941b5e1-49db-4d92-9d05-6f7bc5b8f0ef/NBA.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/b5629be4-421d-4249-aa81-07faea20b23a/NBA.jpg",
-      "alt": "/masculino-nba",
-      "href": "/3727?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "marcas_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/masculino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/49fdcfe3-0cbf-41bf-a470-d869997089c0/Marcas.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/b672f54b-4314-406f-8296-d276a33096a2/Marcas.jpg",
-      "alt": "/masculino-marcas",
-      "href": "/masculino?sort=release%3Adesc&filter.brand=gangster&filter.brand=fatal&filter.brand=ecko-unlimited&filter.brand=dixie&filter.category-1=masculino&filter.brand=overcore&page=1"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "look-social_dep-fem_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/masculino$bkp"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/42756095-f562-4478-813a-ebb2ece49c2f/Look-Social.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/e802252a-00ed-44c5-8956-2f405657737e/Look-Social.jpg",
-      "alt": "/masculino-look social",
-      "href": "/5061?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    }
-  ],
-  "__resolveType": "site/sections/BannerRow.tsx",
-  "name": "BannerRow - Categories",
-  "skipLazyLoadingSection": true
+	"sectionProps": {
+		"mobile": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		},
+		"desktop": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		}
+	},
+	"title": "Conheça também",
+	"images": [
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "cintas-modeladores_categ-moda-intima-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/moda-intima/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/805fd5dd-6282-4f4b-b220-96f1cc6cddc4/1742417268400-88a82e66-c5b6-4ed0-b387-97aa985ed8e2.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/206f6689-3330-4371-8bd8-d126e7178479/1742417267185-82bbc5cb-4b46-40d5-8020-3a6ce5eec5f5.jpg",
+			"alt": "moda-intima - feminino - cintas e modeladores",
+			"href": "/moda-intima/feminino/cintas-e-modeladores?sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "amamentacao_categ-moda-intima-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/moda-intima/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/37d398cd-bf5b-4eac-9e41-c95a0f944534/1742417270796-fcc73664-83ca-4fb9-975d-ba628a4985a3.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/dad99f39-5378-4d46-aab7-379859e08c2a/1742417269595-0a0b609e-a089-4062-9bd8-08244f73c270.jpg",
+			"alt": "moda-intima - feminino - Amamentação",
+			"href": "/2130?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "tapetinhos_categ-casa-tapetes_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa/tapetes$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/6c9a0c5d-36e0-463c-8921-dd0aef28267b/1742417273194-98ef9177-159d-4c1b-bded-0ca2023ec5cc.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/600c85b8-11b4-4b31-80d9-dbfe85bc35b1/1742417272014-00716485-435e-477c-8490-0a06c9bad11f.jpg",
+			"alt": "/casa/tapetes - Tapetinhos",
+			"href": "/4049?PS=30&map=productClusterIds&page=1&sort=release%3Adesc"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "tapetes-100-150_categ-casa-tapetes_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa/tapetes$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/13168199-56a2-40ba-9dca-8504963ae810/1742417275777-1c92ebd1-e2d7-4060-b3a0-feda43ff6d03.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/a657dc88-e1f8-4efd-b00b-6dccfa752d10/1742417274461-e0160f83-e557-4302-986e-41cd4a9df215.jpg",
+			"alt": "/casa/tapetes - Tapetes 100x150",
+			"href": "/3428?PS=35&map=productClusterIds&page=1&sort=release%3Adesc"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "tapetes-150-200_categ-casa-tapetes_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa/tapetes$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/6927369b-480f-4d72-a5e6-64af508fd64d/1742417278307-eaf02d73-6c11-4299-9b5a-9e74d50af9c9.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/a010e0de-402f-4e6e-8c29-67bc3d311f4d/1742417277044-60ac45ca-8213-4675-b44d-ae196b8b2e85.jpg",
+			"alt": "/casa/tapetes - Tapetes 150x200",
+			"href": "/3429?PS=35&map=productClusterIds&page=1&sort=release%3Adesc"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "casa_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/infantil$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/ca60917b-61ec-471d-b840-18fff1aa7903/Casa-Infantil.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/ec22b996-ba80-4d0f-9721-129bd3d29e5e/Casa-Infantil.jpg",
+			"alt": "/infantil - Casa ",
+			"href": "/casa/infantil"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "calcados_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/infantil$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/d14ed3c2-62c0-4b81-be93-4d479c51a11f/Calcados-Infantil.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/6f293eee-b293-450b-a746-5c26f9df822d/Calcados-Infantil.jpg",
+			"alt": "/infantil - Calçados",
+			"href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "moda-intima_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/infantil$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/aa89ed13-1331-49a9-ad24-97751477ac29/Moda-intima-Infantil.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/57c711d6-7944-413b-8ca8-dc122bfce3e4/Moda-intima-Infantil.jpg",
+			"alt": "/infantil - Moda íntima",
+			"href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.genero=menina&filter.genero=menino&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "personagens_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/infantil$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/cab8b6e3-4cce-4e61-a8f9-fed34a9857f0/Personagens.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/cea5ecd0-c8d8-495a-a5c1-82619bf8d77f/Personagens.jpg",
+			"alt": "/infantil - personagens",
+			"href": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=infantil-personagens&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "estilo-romantico_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa-bkp$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/74a2764a-7e92-4b75-a117-7c968d6a71a8/Romantico.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/96603e8b-263c-4328-88f0-d0f325e35fec/Romantico.jpg",
+			"alt": "/casa - Estilo Romantico",
+			"href": "/3775?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "estilo-etnico_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa-bkp$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/63cc6473-6587-4c0d-809a-230626b43534/Etnico.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/92d4e173-23e4-466c-a046-c57f1ce0efa3/Etnico.jpg",
+			"alt": "/casa - Estilo Étnico",
+			"href": "/3751?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "estilo-moderno_categ-infantil_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/casa-bkp$"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/a4bf6b6e-6c1f-4f81-9442-2e597427c4d3/Moderno.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/ad471aaa-9c5d-4072-8db7-58dadca94f9f/Moderno.jpg",
+			"alt": "/casa - Estilo Moderno",
+			"href": "/3773?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "personagens_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/bbe56bc4-d830-4e52-a531-238354f8d6aa/Personagens.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/d9fd5526-d3e3-4309-b52b-d4b3517ebfc6/Personagens.jpg",
+			"alt": "/feminino - personagens",
+			"href": "/personagens?sort=release%3Adesc&filter.c=421&filter.genero=feminino&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "esporte_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/ddd8a9d7-34e9-41e4-9907-7a176520a684/Esporte.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/8d25a077-e594-4768-8ddb-5e2fbb7718cc/Esporte.jpg",
+			"alt": "/feminino - esporte",
+			"href": "/esporte/esporte-feminino?page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "basicos_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/62779d1d-4b7b-444b-956e-cef2ccc9f496/Basicos.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/7f2745c0-b036-4b6a-9798-024c17c5e1eb/Basicos.jpg",
+			"alt": "/feminino - basicos",
+			"href": "/basicos/feminino?page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "look-social_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/feminino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/18a49879-22fd-41e5-999f-4e21b718cfb9/Look-Social.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/85a6c5d3-9a39-480f-b329-3b11c6241bcc/Look-Social.jpg",
+			"alt": "/feminino - look social",
+			"href": "/5254?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "personagens_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/masculino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/df24fca1-5c48-48e3-9f74-d1672e433bdc/Personagens.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/a03828f0-ebc0-4db5-bf4d-1c6da87016a8/Personagens.jpg",
+			"alt": "/masculino-personagens ",
+			"href": "/personagens?sort=release%3Adesc&filter.c=421&filter.genero=masculino&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "nba_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/masculino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/b941b5e1-49db-4d92-9d05-6f7bc5b8f0ef/NBA.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/b5629be4-421d-4249-aa81-07faea20b23a/NBA.jpg",
+			"alt": "/masculino-nba",
+			"href": "/3727?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "marcas_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/masculino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/49fdcfe3-0cbf-41bf-a470-d869997089c0/Marcas.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/b672f54b-4314-406f-8296-d276a33096a2/Marcas.jpg",
+			"alt": "/masculino-marcas",
+			"href": "/masculino?sort=release%3Adesc&filter.brand=gangster&filter.brand=fatal&filter.brand=ecko-unlimited&filter.brand=dixie&filter.category-1=masculino&filter.brand=overcore&page=1"
+		},
+		{
+			"target": false,
+			"gaEvent": {
+				"promotionName": "look-social_dep-fem_banner-row"
+			},
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/masculino$bkp"
+					}
+				]
+			},
+			"desktop": "https://decoims.com/lojastorra-2/42756095-f562-4478-813a-ebb2ece49c2f/Look-Social.jpg",
+			"mobile": "https://decoims.com/lojastorra-2/e802252a-00ed-44c5-8956-2f405657737e/Look-Social.jpg",
+			"alt": "/masculino-look social",
+			"href": "/5061?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+		}
+	],
+	"__resolveType": "site/sections/BannerRow.tsx",
+	"name": "BannerRow - Categories",
+	"skipLazyLoadingSection": true
 }
