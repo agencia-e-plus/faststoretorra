@@ -2,11 +2,11 @@
   "sectionProps": {
     "mobile": {
       "marginTop": "0px",
-      "marginBottom": "32px"
+      "marginBottom": "16px"
     },
     "desktop": {
       "marginTop": "0px",
-      "marginBottom": "0px"
+      "marginBottom": "32px"
     }
   },
   "mode": "1920x350 | 570x650",
