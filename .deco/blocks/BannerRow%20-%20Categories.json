@@ -56,7 +56,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
+            "urlRegex": "/casa/tapetes-BKP"
           }
         ]
       },
@@ -74,7 +74,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
+            "urlRegex": "/casa/tapetes-BKP"
           }
         ]
       },
@@ -92,7 +92,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/casa/tapetes$"
+            "urlRegex": "/casa/tapetes-BKP"
           }
         ]
       },
