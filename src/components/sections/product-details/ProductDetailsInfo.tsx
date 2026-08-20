@@ -270,7 +270,7 @@ export const ProductDetailsInfo = ({
 			{/* OutOfStock */}
 			{isUnavailable && (
 				<div className="mt-4">
-					<OutOfStock product={product} />
+					<OutOfStock />
 				</div>
 			)}
 
