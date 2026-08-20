@@ -136,6 +136,46 @@ export type ResolvedMosaicSlide = BannerMosaicSlide & {
 	loading: 'eager' | 'lazy';
 };
 
+const DEFAULT_SLIDE_ACCESSIBLE_NAME = 'Banner';
+
+function labelFromHref(href: string) {
+	const path = href.split(/[?#]/)[0] ?? '';
+	const lastSegment = path.split('/').filter(Boolean).pop();
+	if (!lastSegment) return '';
+
+	let decoded = lastSegment;
+	try {
+		decoded = decodeURIComponent(lastSegment);
+	} catch {
+		// keep the raw segment when it is not a valid percent-encoded string
+	}
+
+	return decoded
+		.replace(/\.[a-z0-9]+$/i, '')
+		.replace(/[-_+]+/g, ' ')
+		.trim()
+		.split(/\s+/)
+		.map((word) => (word ? word.charAt(0).toUpperCase() + word.slice(1) : word))
+		.join(' ');
+}
+
+/**
+ * Every mosaic slide must expose a discernible name, otherwise assistive technology
+ * announces the link/banner as unlabelled. CMS content often ships without `alt`,
+ * so we fall back to the slide texts and finally to the destination path.
+ */
+export function resolveSlideAccessibleName(slide: {
+	alt?: string;
+	title?: string;
+	description?: string;
+	href?: string;
+}): string {
+	const candidates = [slide.alt, slide.title, slide.description, slide.href ? labelFromHref(slide.href) : ''];
+	const name = candidates.find((candidate) => candidate?.trim());
+
+	return name?.trim() ?? DEFAULT_SLIDE_ACCESSIBLE_NAME;
+}
+
 export function resolveMosaicSlides(
 	mode: BannerMosaicDimensionMode,
 	banners: BannerMosaicSlide[],

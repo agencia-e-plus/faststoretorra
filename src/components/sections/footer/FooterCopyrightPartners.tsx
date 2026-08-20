@@ -18,10 +18,20 @@ export const FooterCopyrightPartners = (props: FooterCopyrightPartnersProps) => 
 				{copyrightNotice?.trim() ? copyrightNotice : DEFAULT_COPYRIGHT}
 			</span>
 			<div className="flex gap-4">
-				<a href="https://www.agenciaeplus.com.br/" target="_blank" rel="noopener noreferrer">
+				<a
+					href="https://www.agenciaeplus.com.br/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Desenvolvido por Agência E-Plus (abre em nova aba)"
+				>
 					<Icon id="EPlus" width={110} height={20} />
 				</a>
-				<a href="https://www.vtex.com/pt-br/" target="_blank" rel="noopener noreferrer">
+				<a
+					href="https://www.vtex.com/pt-br/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="VTEX - plataforma de e-commerce (abre em nova aba)"
+				>
 					<Icon id="Vtex" width={60} height={21} />
 				</a>
 			</div>
