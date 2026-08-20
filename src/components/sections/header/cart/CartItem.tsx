@@ -66,7 +66,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 					<span className="text-neutral-0 text-sm font-bold">{name}</span>
 				</Link>
 				<span className="text-neutral-1 text-xs font-bold">Tamanho: {skuName}</span>
-				<div className="flex w-full flex-col sm:flex-row sm:items-center sm:justify-between">
+				<div className="flex w-full flex-row items-center justify-between">
 					<div className="flex min-w-0 items-center gap-2">
 						{listPrice > price && (
 							<span className="text-neutral-2 font-lato text-xs line-through">
@@ -78,7 +78,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 						</span>
 					</div>
 
-					<div className="mt-2 shrink-0 sm:mt-0 sm:ml-2">
+					<div className="ml-2 shrink-0">
 						<QuantitySelector
 							disabled={loading}
 							quantity={quantity}
