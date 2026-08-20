@@ -54,10 +54,24 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	const root = document.getElementById(rootId);
 	const slider = root?.querySelector(`[${ATTRIBUTES['data-slider']}]`);
 	const items = root?.querySelectorAll(`[${ATTRIBUTES['data-slider-item']}]`);
-	const prev = root?.querySelector(`[${ATTRIBUTES['data-slide="prev"']}]`);
-	const next = root?.querySelector(`[${ATTRIBUTES['data-slide="next"']}]`);
+	/* Um mesmo slider pode ter mais de um par de setas (ex.: PDP, com setas nas miniaturas
+	 * e na imagem principal). Por isso escutamos todos, e não apenas o primeiro. */
+	const prevButtons = Array.from(root?.querySelectorAll(`[${ATTRIBUTES['data-slide="prev"']}]`) ?? []);
+	const nextButtons = Array.from(root?.querySelectorAll(`[${ATTRIBUTES['data-slide="next"']}]`) ?? []);
 	const dots = root?.querySelectorAll(`[${ATTRIBUTES['data-dot']}]`);
 	const step = root?.querySelector(`[data-step]`);
+
+	const setDisabled = (buttons: Element[], disabled: boolean) => {
+		buttons.forEach((button) => {
+			if (disabled) {
+				button.setAttribute('disabled', '');
+				button.setAttribute('data-disabled', '');
+			} else {
+				button.removeAttribute('disabled');
+				button.removeAttribute('data-disabled');
+			}
+		});
+	};
 
 	const debug = (data: unknown, id?: string) => {
 		if (!id || id === rootId) console.log(`[SliderJS] ${rootId}`, data);
@@ -96,6 +110,20 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 
 	const pagedDots = Boolean(dotPageStride && dotPageStride > 0);
 
+	/* Podem existir vários elementos com o mesmo `data-dot` (na PDP, as miniaturas e os
+	 * pontinhos abaixo da imagem). Usamos o valor do atributo, não a posição na NodeList. */
+	const dotIndexOf = (dot: Element) => Number(dot.getAttribute(ATTRIBUTES['data-dot']));
+
+	const syncDotActive = (slideIndex: number, isActive: boolean) => {
+		if (!dots) return;
+		for (let d = 0; d < dots.length; d++) {
+			const el = dots.item(d);
+			if (!el || dotIndexOf(el) !== slideIndex) continue;
+			if (isActive) el.setAttribute('data-active', '');
+			else el.removeAttribute('data-active');
+		}
+	};
+
 	const syncPagedDotActive = (slideIndex: number) => {
 		if (!pagedDots || !dots || dots.length === 0) return;
 		const stride = dotPageStride as number;
@@ -115,20 +143,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 		const onFirstPage = pageIndex <= 0;
 		const onLastPage = index >= lastPageStart;
 
-		if (onFirstPage) {
-			prev?.setAttribute('disabled', '');
-			prev?.setAttribute('data-disabled', '');
-		} else {
-			prev?.removeAttribute('disabled');
-			prev?.removeAttribute('data-disabled');
-		}
-		if (onLastPage) {
-			next?.setAttribute('disabled', '');
-			next?.setAttribute('data-disabled', '');
-		} else {
-			next?.removeAttribute('disabled');
-			next?.removeAttribute('data-disabled');
-		}
+		setDisabled(prevButtons, onFirstPage);
+		setDisabled(nextButtons, onLastPage);
 	};
 
 	const goToItem = (index: number) => {
@@ -150,21 +166,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 		syncPagedArrowDisabled(index);
 
 		if (oneByOne) {
-			if (currentIndex === 0) {
-				prev?.setAttribute('disabled', '');
-				prev?.setAttribute('data-disabled', '');
-			} else {
-				prev?.removeAttribute('disabled');
-				prev?.removeAttribute('data-disabled');
-			}
-
-			if (currentIndex === items.length - 1) {
-				next?.setAttribute('disabled', '');
-				next?.setAttribute('data-disabled', '');
-			} else {
-				next?.removeAttribute('disabled');
-				next?.removeAttribute('data-disabled');
-			}
+			setDisabled(prevButtons, !infinite && currentIndex === 0);
+			setDisabled(nextButtons, !infinite && currentIndex === items.length - 1);
 		}
 
 		const sliderEl = slider as HTMLElement;
@@ -251,36 +254,15 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 				const index = Number(item.target.getAttribute('data-slider-item')) || 0;
 
 				if (!pagedDots) {
-					const dot = dots?.item(index);
-					if (item.isIntersecting) {
-						dot?.setAttribute('data-active', '');
-					} else {
-						dot?.removeAttribute('data-active');
-					}
+					syncDotActive(index, item.isIntersecting);
 				} else if (item.isIntersecting) {
 					syncPagedDotActive(index);
 				}
 
 				/* Com dotPageStride, prev/next usam páginas fixas; desabilitar pelo 1º/último slide quebra o meio do carrossel. */
 				if (!infinite && !pagedDots) {
-					if (index === 0) {
-						if (item.isIntersecting) {
-							prev?.setAttribute('disabled', '');
-							prev?.setAttribute('data-disabled', '');
-						} else {
-							prev?.removeAttribute('disabled');
-							prev?.removeAttribute('data-disabled');
-						}
-					}
-					if (index === items.length - 1) {
-						if (item.isIntersecting) {
-							next?.setAttribute('disabled', '');
-							next?.setAttribute('data-disabled', '');
-						} else {
-							next?.removeAttribute('disabled');
-							next?.removeAttribute('data-disabled');
-						}
-					}
+					if (index === 0) setDisabled(prevButtons, item.isIntersecting);
+					if (index === items.length - 1) setDisabled(nextButtons, item.isIntersecting);
 				}
 			});
 		},
@@ -291,18 +273,19 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 
 	const dotHandlers: Array<() => void> = [];
 	for (let it = 0; it < (dots?.length ?? 0); it++) {
+		const dotIndex = dotIndexOf(dots!.item(it)) || 0;
 		const handler = () => {
 			const target = pagedDots
-				? Math.min(it * (dotPageStride as number), items.length - 1)
-				: Math.min(it, items.length - 1);
+				? Math.min(dotIndex * (dotPageStride as number), items.length - 1)
+				: Math.min(dotIndex, items.length - 1);
 			goToItem(target);
 		};
 		dotHandlers.push(handler);
 		dots?.item(it).addEventListener('click', handler);
 	}
 
-	prev?.addEventListener('click', onClickPrev);
-	next?.addEventListener('click', onClickNext);
+	prevButtons.forEach((button) => button.addEventListener('click', onClickPrev));
+	nextButtons.forEach((button) => button.addEventListener('click', onClickNext));
 	goToItem(0);
 
 	const timeout = interval && setInterval(onClickNext, interval);
@@ -316,8 +299,8 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			if (h) dots?.item(it).removeEventListener('click', h);
 		}
 
-		prev?.removeEventListener('click', onClickPrev);
-		next?.removeEventListener('click', onClickNext);
+		prevButtons.forEach((button) => button.removeEventListener('click', onClickPrev));
+		nextButtons.forEach((button) => button.removeEventListener('click', onClickNext));
 
 		observer.disconnect();
 
