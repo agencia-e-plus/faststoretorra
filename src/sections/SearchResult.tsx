@@ -56,6 +56,18 @@ export interface Props {
 		};
 	};
 	/**
+	 * @title Motor de busca
+	 * @description Alterna a vitrine entre Algolia e VTEX Intelligent Search. Se vazio: página /s usa Algolia (com NEXT_PUBLIC_ALGOLIA_ENABLED) e PLP de categoria usa VTEX. Só vale para busca avançada (não cluster/SKUs/produtos fixos).
+	 */
+	engine?:
+		| /**
+		 * @title Com Algolia
+		 */
+		'algolia' /**
+		 * @title Sem Algolia (VTEX)
+		 */
+		| 'vtex';
+	/**
 	 * @title Parâmetros de busca
 	 * @description Busca avançada (padrão) usa a PLP/VTEX da URL; filtros do CMS complementam o contexto. Demais opções definem catálogo fixo para landing pages.
 	 * @default {"type":"advanced"}
@@ -103,6 +115,12 @@ export interface BuscaAvancada {
 	 * @default advanced
 	 */
 	type?: 'advanced';
+	/**
+	 * @title Motor de busca (legado)
+	 * @description Preferir o campo "Motor de busca" da seção. Mantido para conteúdo já publicado em searchProps.engine.
+	 * @ignore
+	 */
+	engine?: 'algolia' | 'vtex';
 	/**
 	 * @title Termo de busca (opcional)
 	 */

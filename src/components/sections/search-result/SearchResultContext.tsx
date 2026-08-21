@@ -15,17 +15,19 @@ export const useSearchResultContext = () => {
 
 export interface SearchResultProviderProps extends React.PropsWithChildren {
 	searchProps?: SearchResultSearchProps;
+	/** CMS: Com Algolia / Sem Algolia (VTEX). */
+	engine?: 'algolia' | 'vtex';
 }
 
 const DEFAULT_ITEMS_PER_PAGE = 24;
 
-const SearchResultContextProvider = ({ children, searchProps }: SearchResultProviderProps) => {
-	const plpContext = usePLPContext(searchProps);
+const SearchResultContextProvider = ({ children, searchProps, engine }: SearchResultProviderProps) => {
+	const plpContext = usePLPContext(searchProps, engine);
 
 	return <SearchResultContext.Provider value={plpContext}>{children}</SearchResultContext.Provider>;
 };
 
-export const SearchResultProvider = ({ children, searchProps }: SearchResultProviderProps) => {
+export const SearchResultProvider = ({ children, searchProps, engine }: SearchResultProviderProps) => {
 	const pageContext = usePage();
 	const applySearchState = useApplySearchState();
 	const cmsDefaults = getCmsSearchOverrides(normalizeSearchProps(searchProps)) ?? {};
@@ -35,7 +37,11 @@ export const SearchResultProvider = ({ children, searchProps }: SearchResultProv
 	const hasTemplateSearchProvider = isPLP(pageContext) || isSearchPage(pageContext);
 
 	if (hasTemplateSearchProvider) {
-		return <SearchResultContextProvider searchProps={searchProps}>{children}</SearchResultContextProvider>;
+		return (
+			<SearchResultContextProvider searchProps={searchProps} engine={engine}>
+				{children}
+			</SearchResultContextProvider>
+		);
 	}
 
 	return (
@@ -46,7 +52,9 @@ export const SearchResultProvider = ({ children, searchProps }: SearchResultProv
 			{...searchParams}
 		>
 			<SearchStateSync />
-			<SearchResultContextProvider searchProps={searchProps}>{children}</SearchResultContextProvider>
+			<SearchResultContextProvider searchProps={searchProps} engine={engine}>
+				{children}
+			</SearchResultContextProvider>
 		</SearchProvider>
 	);
 };
