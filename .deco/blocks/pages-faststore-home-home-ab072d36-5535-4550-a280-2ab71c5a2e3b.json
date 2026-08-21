@@ -968,6 +968,25 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "L3P2 Lingerie_home-full"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-24T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/1ff553bf-42a1-465c-89cc-e87d8de97f9c-1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/d01a0e8d-31fc-4a2a-9397-f62e319c2e0f-570x650px-mobile.jpg",
+          "alt": "Leve 3Pague 2 Lingerie",
+          "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Renove seu Lar a partir de R$15,99_home-full"
           },
           "matcherConfig": {
