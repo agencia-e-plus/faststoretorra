@@ -364,7 +364,7 @@
                 "matcherConfig": {},
                 "desktop": "https://decoims.com/lojastorra-2/2026/08/3cb6830f-baa8-47fe-b2ce-5da687b35eff-web-1.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/08/55953cca-6e12-4719-a362-12fcb218daa6-web-1.jpg",
-                "alt": "Blusas e Regatas (camisas) a partir de R$14,99",
+                "alt": "Blusas e Regatas (camisas) a partir de R$14,99 ",
                 "href": "/feminino/blusas?page=1"
               },
               {
@@ -426,7 +426,7 @@
               "center": true,
               "size": "Grande"
             },
-            "title": "INVERNO PRA TODA FAMÍLIA"
+            "title": "ACABOU DE CHEGAR"
           }
         },
         {
@@ -709,6 +709,25 @@
           "href": "https://www.lojastorra.com.br/5845?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
           "alt": "Fitness - Tudo com 25% Off",
           "desktop": "https://decoims.com/lojastorra-2/2026/08/594a98ca-ce7b-4ed7-bc91-2551c461c0d8-1920x350px.jpg"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans com 25% Off_home-middle"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-24T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/332d7e20-cd52-4aea-9ee4-f0718926308c-570x650px-mob.jpg",
+          "href": "/5843?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+          "alt": "Jeans com 25% Off",
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/58d3cc80-8480-4136-96e7-684bffe8695d-1920x350px.jpg"
         }
       ],
       "interval": 0,
