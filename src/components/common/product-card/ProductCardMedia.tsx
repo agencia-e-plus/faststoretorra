@@ -59,7 +59,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 	return (
 		<div
 			className={twMerge(
-				'relative w-full overflow-hidden',
+				'relative w-full overflow-hidden group-data-[cols-layout=cols-1]/gallery:mr-5 group-data-[cols-layout=cols-1]/gallery:max-w-[147px]',
 				modalSimilarsRenderHorizontally && 'mr-3 max-w-[119px]',
 			)}
 		>
