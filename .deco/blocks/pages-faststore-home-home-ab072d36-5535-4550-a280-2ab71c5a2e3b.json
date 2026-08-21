@@ -348,8 +348,9 @@
                 "urlRegex": "/"
               },
               {
-                "end": "2026-08-17T11:59:00.000Z",
-                "matcherType": "date"
+                "end": "2026-08-31T11:59:00.000Z",
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z"
               }
             ]
           },
@@ -357,35 +358,47 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "inverno-feminino_home_retangulo1",
+                  "promotionName": "Blusas e Regatas (camisas) a partir de R$14,99_home_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a26841f-e9b3-428e-a0d6-2a124b14dd4d___2d78551cd4b11e1314ef4213293d8d0d.jpg",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/642965a0-9999-455d-8616-a18de2293253___2d78551cd4b11e1314ef4213293d8d0d.jpg",
-                "alt": "Inverno feminino a partir de R$ 29,99",
-                "href": "https://www.lojastorra.com.br/5583?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/3cb6830f-baa8-47fe-b2ce-5da687b35eff-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/55953cca-6e12-4719-a362-12fcb218daa6-web-1.jpg",
+                "alt": "Blusas e Regatas (camisas) a partir de R$14,99",
+                "href": "/feminino/blusas?page=1"
               },
               {
-                "gaEvent": {},
+                "gaEvent": {
+                  "promotionName": "Vestidos a partir de R$39,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
                 "matcherConfig": {},
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/58095392-39a7-41e8-a39b-283f0ce93273___b92473883c31727b8415c4f376310987.jpg",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/be09d092-801f-40fd-91d0-ea6b38fbfc98___b92473883c31727b8415c4f376310987.jpg",
-                "href": "https://www.lojastorra.com.br/5589?filter.productClusterIds=5589&page=1&sort=release%3Adesc"
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/049a278e-21d7-45f9-9e97-7d777e70ecff-web-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/f6e2ac12-a84b-418d-aea3-13c0efbfcade-web-2.jpg",
+                "alt": "Vestidos a partir de R$39,99",
+                "href": "/feminino/vestidos-e-macacoes?page=1"
               },
               {
-                "gaEvent": {},
+                "gaEvent": {
+                  "promotionName": "Camisetas e Polos a partir de R$ 29,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
                 "matcherConfig": {},
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/a681162a-63cd-4c21-803a-4b4a3f3391a3___47c4f1b7e7c56f767e345c5bf9946dfd.jpg",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/f15d9639-09c0-4250-871d-fde2982dc7d2___47c4f1b7e7c56f767e345c5bf9946dfd.jpg",
-                "href": "https://www.lojastorra.com.br/5595?sort=release%3Adesc&filter.genero=feminino&filter.productClusterIds=5595&filter.genero=menina&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/2ac7869c-1600-4e1b-a468-56907341917f-web-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/8a8fa2ed-69ed-473b-9e48-8a470f22665f-web-3.jpg",
+                "alt": "Camisetas e Polos  a partir de R$ 29,99",
+                "href": "/masculino?sort=release%3Adesc&filter.category-1=masculino&filter.subcategorias=camisetas&filter.subcategorias=polos&filter.subcategorias=regatas&filter.subcategorias=camisas&page=1"
               },
               {
-                "gaEvent": {},
+                "gaEvent": {
+                  "promotionName": "Camisetinhas (0-16) a partir de R$11,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
                 "matcherConfig": {},
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4bc191f8-4ea1-4ae2-80a4-ce23711d988e___c8ba83c95c744096848769f2b983096d.jpg",
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/020ce4d7-f000-4140-92a3-388a00cb4413___c8ba83c95c744096848769f2b983096d.jpg",
-                "href": "https://www.lojastorra.com.br/5595?sort=release%3Adesc&filter.genero=menino&filter.productClusterIds=5595&filter.genero=masculino&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/d7212c1c-8bd4-4e0c-b706-c634a3ab14f4-web-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/de961b85-606e-4a60-b7c4-a7a0b45dff52-web-4.jpg",
+                "alt": "Camisetinhas (0-16) a partir de R$11,99",
+                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=blusas&filter.subcategorias=camisetas&filter.subcategorias=regatas&filter.subcategorias=polos&page=1"
               }
             ],
             "itemsPerDevice": {
