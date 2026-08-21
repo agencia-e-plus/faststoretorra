@@ -119,10 +119,10 @@ const resolvePageKind = (pageContext: ReturnType<typeof usePage>): 'search' | 'p
 	return 'other';
 };
 
-export const usePLPContext = (searchProps?: SearchResultSearchProps) => {
+export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngine?: SearchEngine) => {
 	const pageContext = usePage();
 	const pageKind = resolvePageKind(pageContext);
-	const searchEngine = resolveSearchEngine(searchProps, pageKind);
+	const searchEngine = resolveSearchEngine(searchProps, pageKind, sectionEngine);
 	const useAlgolia = searchEngine === 'algolia';
 
 	const plpContext = usePLP();

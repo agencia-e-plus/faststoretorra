@@ -23,6 +23,7 @@
 					"marginBottom": "0px"
 				}
 			},
+			"engine": "algolia",
 			"seals": [],
 			"timers": [],
 			"titlesSEOPLPs": [],

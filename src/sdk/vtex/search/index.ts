@@ -20,7 +20,10 @@ export type SearchEngine = 'vtex' | 'algolia';
 
 export interface AdvancedSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
 	type: 'advanced';
-	/** Motor de busca. `algolia` só para página `/s` (autocomplete + search). PLP categoria permanece `vtex`. */
+	/**
+	 * Motor de busca (legado em searchProps). Preferir o campo `engine` da seção Search Result no CMS.
+	 * `algolia` só funciona com NEXT_PUBLIC_ALGOLIA_* configurado.
+	 */
 	engine?: SearchEngine;
 }
 
@@ -160,8 +163,13 @@ export const fromAdvancedProps = (props: AdvancedSearchProps): ClientManyProduct
 export const resolveSearchEngine = (
 	searchProps: SearchProps | undefined,
 	pageKind: 'search' | 'plp' | 'other' = 'other',
+	/** Campo CMS da seção Search Result (tem prioridade sobre searchProps.engine). */
+	sectionEngine?: SearchEngine,
 ): SearchEngine => {
 	if (!isAlgoliaConfigured() || !isAlgoliaEnvEnabled()) return 'vtex';
+
+	if (sectionEngine === 'algolia') return 'algolia';
+	if (sectionEngine === 'vtex') return 'vtex';
 
 	const normalized = normalizeSearchProps(searchProps);
 

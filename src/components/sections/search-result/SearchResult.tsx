@@ -19,6 +19,11 @@ export type { FilterSetup, FilterSetupConfig } from './filterSetup';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
+	/**
+	 * Motor de busca da vitrine. Definido no CMS (Com Algolia / Sem Algolia).
+	 * Se omitido, `/s` usa Algolia (env ligado) e PLP de categoria usa VTEX.
+	 */
+	engine?: 'algolia' | 'vtex';
 	/** Parâmetros de busca. Padrão: busca avançada (PLP/VTEX). Demais tipos para catálogo fixo em LPs. */
 	searchProps?: SearchResultSearchProps;
 	titlesSEOPLPs?: TextSEO[];
