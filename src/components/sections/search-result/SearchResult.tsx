@@ -60,7 +60,7 @@ export const SearchResult = (props: SearchResultProps) => {
 			{renderModalSimilars ? <ModalSimilars /> : null}
 			<Section
 				{...sectionProps}
-				className="flex w-full justify-center"
+				className="z-normal flex w-full justify-center"
 				onLoad={() =>
 					sendViewItemListEvent({
 						products,

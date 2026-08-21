@@ -142,7 +142,7 @@ export const ProductCard = (props: ProductCardProps) => {
 				scroll={false}
 				href={href}
 				className={twMerge(
-					'flex h-full flex-col overflow-hidden',
+					'flex h-full flex-col overflow-hidden group-data-[cols-layout=cols-1]/gallery:flex-row',
 					modalSimilarsRenderHorizontally && 'flex-row!',
 				)}
 				{...(algoliaHit
@@ -174,7 +174,9 @@ export const ProductCard = (props: ProductCardProps) => {
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
 				/>
 				{!modalSimilarsRenderHorizontally ? (
-					<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+					<div className="h-[30px] w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-[34px]">
+						<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+					</div>
 				) : null}
 
 				<ProductCardBody

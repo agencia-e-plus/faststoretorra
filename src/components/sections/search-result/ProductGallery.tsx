@@ -34,6 +34,8 @@ const ProductGalleryContent = ({
 	const isMobileViewport = !isDeviceLoading && isMobile;
 	const galleryMosaicoMobile = isMobileViewport && mosaicoMobile;
 	const galleryMobileCols = isMobileViewport ? mobileColsLayout : 'cols-2';
+	const isMobileListLayout = isMobileViewport && mobileColsLayout === 'cols-1';
+	const galleryColsLayout = isMobileListLayout ? 'cols-1' : colsLayout;
 
 	return (
 		<div
@@ -57,8 +59,8 @@ const ProductGalleryContent = ({
 
 				<div className="flex flex-col items-center gap-6">
 					<div
-						className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:data-[cols-layout=cols-3]:grid-cols-3 desktop:data-[cols-layout=cols-4]:grid-cols-4 relative grid grid-cols-2 items-center gap-2 gap-y-6 data-[mobile-cols=cols-1]:grid-cols-1"
-						data-cols-layout={colsLayout}
+						className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:data-[cols-layout=cols-3]:grid-cols-3 desktop:data-[cols-layout=cols-4]:grid-cols-4 relative grid grid-cols-2 items-center gap-2 gap-y-6 data-[cols-layout=cols-1]:grid-cols-1 data-[mobile-cols=cols-1]:grid-cols-1"
+						data-cols-layout={galleryColsLayout}
 						data-mobile-cols={galleryMobileCols}
 						data-mosaico-mobile={galleryMosaicoMobile ? 'true' : 'false'}
 						data-search-engine={searchEngine}
