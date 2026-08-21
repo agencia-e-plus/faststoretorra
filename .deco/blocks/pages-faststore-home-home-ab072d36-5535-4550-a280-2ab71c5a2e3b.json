@@ -348,8 +348,9 @@
                 "urlRegex": "/"
               },
               {
-                "end": "2026-08-17T11:59:00.000Z",
-                "matcherType": "date"
+                "end": "2026-08-31T11:59:00.000Z",
+                "matcherType": "date",
+                "start": "2026-08-24T03:00:00.000Z"
               }
             ]
           },
@@ -357,14 +358,14 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "inverno-feminino_home_retangulo1",
+                  "promotionName": "Blusas e Regatas (camisas) a partir de R$14,99_home_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a26841f-e9b3-428e-a0d6-2a124b14dd4d___2d78551cd4b11e1314ef4213293d8d0d.jpg",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/642965a0-9999-455d-8616-a18de2293253___2d78551cd4b11e1314ef4213293d8d0d.jpg",
-                "alt": "Inverno feminino a partir de R$ 29,99",
-                "href": "https://www.lojastorra.com.br/5583?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/6b55b3be-7e0e-4166-adbf-c2680decd421-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/69b5590b-8c32-4a47-a4f8-4e2f45ccb619-web-1.jpg",
+                "alt": "Blusas e Regatas (camisas) a partir de R$14,99",
+                "href": "/feminino/blusas?page=1"
               },
               {
                 "gaEvent": {},
