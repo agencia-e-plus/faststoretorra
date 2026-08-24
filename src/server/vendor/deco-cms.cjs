@@ -43,7 +43,8 @@ var runtime_entry_exports = {};
 __export(runtime_entry_exports, {
   registerSections: () => registerSections,
   resolveDecoPage: () => resolveDecoPage,
-  setBlocks: () => setBlocks
+  setBlocks: () => setBlocks,
+  withBlocksOverride: () => withBlocksOverride
 });
 module.exports = __toCommonJS(runtime_entry_exports);
 
@@ -868,6 +869,9 @@ function loadBlocks() {
     return merged;
   }
   return blockData;
+}
+function withBlocksOverride(override, fn) {
+  return blocksOverrideStorage.run(override, fn);
 }
 function pathSpecificityKey(path) {
   const parts = path.split("/").filter(Boolean);
@@ -2461,5 +2465,6 @@ if (typeof globalThis.URLPattern === "undefined") {
 0 && (module.exports = {
   registerSections,
   resolveDecoPage,
-  setBlocks
+  setBlocks,
+  withBlocksOverride
 });

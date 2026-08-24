@@ -11,4 +11,4 @@ if (typeof (globalThis as { URLPattern?: unknown }).URLPattern === 'undefined') 
 	(globalThis as { URLPattern?: unknown }).URLPattern = URLPattern;
 }
 
-export { registerSections, resolveDecoPage, setBlocks } from '@decocms/blocks/cms';
+export { registerSections, resolveDecoPage, setBlocks, withBlocksOverride } from '@decocms/blocks/cms';
