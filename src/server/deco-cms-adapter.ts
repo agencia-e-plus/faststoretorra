@@ -1,5 +1,6 @@
 import { parseDraftPointer, resolveDraftDecofile } from './deco-draft';
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
+import { patchNextForLiveMeta } from './deco-live-meta-patch';
 
 type ResolvedSection = {
 	component: string;
@@ -820,6 +821,10 @@ export function installDecoCmsAdapter(): void {
 	// hand the pointer to the client patch above). Best-effort — a failure just
 	// leaves fast preview off, never breaks published rendering.
 	patchNextPreviewForDraft();
+	// Expose `/live/_meta` (the deco meta manifest + CORS) so the Deco Studio can
+	// read this store's block schemas. Best-effort — a failure just keeps the
+	// route 404ing, never breaks rendering.
+	patchNextForLiveMeta();
 	globalState[INSTALL_KEY] = true;
 	console.log(`[deco-cms] serving FastStore Content Platform from ${Object.keys(blocks).length} block file(s)`);
 	startBlocksWatcher(handler);

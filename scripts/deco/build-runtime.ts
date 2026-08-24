@@ -14,6 +14,13 @@ const blocksOutfile = path.join(projectRoot, '.deco/blocks.gen.json');
 // the watcher can keep `.deco/blocks.gen.json` in sync for the CMS without touching the Next
 // bundle. Prod is unchanged — same content, bundled via the same `require`.
 const vendorBlocksOutfile = path.join(projectRoot, 'src/server/vendor/deco-blocks.json');
+// The deco meta manifest (`.deco/meta.gen.json`) copied next to the blocks so the
+// `/live/_meta` patch (src/server/deco-live-meta-patch.ts) can `require` it and Next
+// bundles it into the server build — same reason as `deco-blocks.json`: never depend
+// on `.deco/` being traced into the production output. Regenerated here on
+// dev/build/prepub and git-ignored, exactly like the vendored blocks.
+const metaSource = path.join(projectRoot, '.deco/meta.gen.json');
+const vendorMetaOutfile = path.join(projectRoot, 'src/server/vendor/deco-meta.json');
 
 function blockId(filename: string): string {
 	const stem = filename.replace(/\.json$/, '');
@@ -186,6 +193,18 @@ async function main(): Promise<void> {
 	await writeFile(blocksOutfile, formattedBlocks);
 	// Same content, second real file: the one the adapter requires / Next bundles.
 	await writeFile(vendorBlocksOutfile, formattedBlocks);
+
+	// Vendor the meta manifest verbatim next to the blocks so the `/live/_meta`
+	// patch can `require` it (Next bundles it into the server build). Best-effort:
+	// a store without a generated meta just serves no `/live/_meta` (the patch
+	// falls through to Next's 404) rather than failing the build.
+	try {
+		await writeFile(vendorMetaOutfile, await readFile(metaSource, 'utf8'));
+	} catch {
+		console.warn(
+			`deco runtime: no ${path.relative(projectRoot, metaSource)} found; /live/_meta will not be served.`,
+		);
+	}
 
 	await build({
 		banner: {

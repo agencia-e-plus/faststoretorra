@@ -17,6 +17,9 @@
 
 /.deco/blocks.gen.json
 /src/server/vendor/deco-blocks.json
+# deco meta manifest vendored from .deco/meta.gen.json by scripts/deco/build-runtime.ts
+# (served at /live/_meta by src/server/deco-live-meta-patch.ts)
+/src/server/vendor/deco-meta.json
 # Next redirect table generated from .deco/redirects.json by scripts/deco/build-runtime.ts
 /src/server/redirects.generated.json
 
