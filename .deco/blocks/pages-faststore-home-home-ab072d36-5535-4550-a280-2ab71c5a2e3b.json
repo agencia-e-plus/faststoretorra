@@ -24,6 +24,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Inverno até 50% off +10% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/09c56f8b-5bc7-4163-b67f-9a3566e7c62a-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/fc0987ba-17f1-42d4-968e-e262b93d0948-570x650px-mobile.jpg",
+          "alt": "Inverno até 50% off +10% off na 2ª peça ",
+          "href": "/5599?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
