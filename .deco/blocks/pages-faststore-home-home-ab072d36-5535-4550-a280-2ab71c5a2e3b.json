@@ -24,6 +24,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-25T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/510649a3-dc7d-446d-93aa-650bbca08f90-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/31ec05de-c7ad-46b6-ad7f-00b1df6a59a6-570x650px-mobile.jpg",
+          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
+          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Inverno até 50% off +10% off na 2ª peça_rotativo1",
             "locationID": "Top_Full_Banner"
           },
@@ -140,26 +160,6 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/08/a608b66d-0cbe-4a6e-a04a-2eac7a912783-570x650px-mobile.jpg",
           "alt": "Tudo para o lar a partir de R$15,99",
           "href": "/casa"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/510649a3-dc7d-446d-93aa-650bbca08f90-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/31ec05de-c7ad-46b6-ad7f-00b1df6a59a6-570x650px-mobile.jpg",
-          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça ",
-          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
