@@ -930,16 +930,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "JEANS COM 25%OFF",
+      "title": "BÁSICOS COM 25%OFF",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5843?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        "href": "/5844?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
       },
-      "itemListId": "jeans-25off_home_bottom",
-      "itemListName": "Jeans com 25%off Inverno Home Button",
+      "itemListId": "Básicos com 25% Off_home_bottom",
+      "itemListName": "Básicos com 25% Off Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5843",
+        "clusterId": "5844",
         "first": 9,
         "sort": "release_desc"
       },
