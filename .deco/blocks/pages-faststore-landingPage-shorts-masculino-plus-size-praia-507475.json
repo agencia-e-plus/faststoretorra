@@ -1,152 +1,152 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": " Shorts Plus Size Praia",
-	"path": "/shorts-masculino-plus-size-praia",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Masculino Plus Size",
-					"url": "/plus-size/masculino-plus-size"
-				},
-				{
-					"label": " Bermuda Plus Size Praia",
-					"url": "/shorts-masculino-plus-size-praia"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-			"groups": [
-				{
-					"images": [
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
-							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						},
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
-							"desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						}
-					],
-					"label": "/feminino/*",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					}
-				},
-				{
-					"images": [
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
-							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						},
-						{
-							"alt": "liquidação",
-							"mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
-							"desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
-						}
-					],
-					"label": "/masculino/*",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					}
-				}
-			],
-			"mode": "1920x350 | 570x650",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "advanced",
-				"selectedFacets": [
-					{
-						"key": "s?q=",
-						"value": "bermuda+praia+plus"
-					}
-				],
-				"first": 24,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": " Shorts Plus Size Praia",
-					"description": "<p><span style=\"font-size: 10pt\">Shorts masculinos plus size para praia e verão. Confortáveis e estilosos para dias quentes e lazer ao ar livre.</span></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": " Shorts Plus Size Praia",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": " Shorts Plus Size Praia",
+  "path": "/shorts-masculino-plus-size-praia",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Masculino Plus Size ",
+          "url": "/plus-size/masculino-plus-size"
+        },
+        {
+          "label": " Bermuda Plus Size Praia",
+          "url": "/shorts-masculino-plus-size-praia"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "groups": [
+        {
+          "images": [
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+              "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            },
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+              "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            }
+          ],
+          "label": "/feminino/*",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          }
+        },
+        {
+          "images": [
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+              "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            },
+            {
+              "alt": "liquidação",
+              "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+              "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+              "gaEvent": {
+                "eventType": "both"
+              }
+            }
+          ],
+          "label": "/masculino/*",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          }
+        }
+      ],
+      "mode": "1920x350 | 570x650",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "advanced",
+        "selectedFacets": [
+          {
+            "key": "s?q=",
+            "value": "bermuda+praia+plus"
+          }
+        ],
+        "first": 24,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": " Shorts Plus Size Praia",
+          "description": "<p><span style=\"font-size: 10pt\">Shorts masculinos plus size para praia e verão. Confortáveis e estilosos para dias quentes e lazer ao ar livre.</span></p>"
+        }
+      ]
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": " Shorts Plus Size Praia",
+    "description": ""
+  }
 }
