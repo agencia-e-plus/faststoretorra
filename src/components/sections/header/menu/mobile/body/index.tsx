@@ -25,7 +25,7 @@ export const MenuBody = ({ navItemsProps, links = [] }: Props) => {
 	};
 
 	return (
-		<Drawer open={menuVisible} onClose={dismiss}>
+		<Drawer open={menuVisible} onClose={dismiss} sideClassName="!bg-white">
 			<div className={`flex h-dvh min-h-full w-full flex-col overflow-auto bg-white`}>
 				{/* Mobile menu header */}
 				<div className="grid grid-cols-3 items-center py-[18px] pr-9 pl-4 md:hidden">

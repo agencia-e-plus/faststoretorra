@@ -3568,6 +3568,9 @@
   .min-h-\[336px\] {
     min-height: 336px;
   }
+  .min-h-dvh {
+    min-height: 100dvh;
+  }
   .min-h-full {
     min-height: 100%;
   }
@@ -4682,6 +4685,9 @@
   }
   .\!bg-\[\#F27237\] {
     background-color: #F27237 !important;
+  }
+  .\!bg-white {
+    background-color: var(--color-white) !important;
   }
   .bg-\[\#1e1f44\] {
     background-color: #1e1f44;

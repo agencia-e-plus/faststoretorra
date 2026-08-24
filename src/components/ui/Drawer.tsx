@@ -10,6 +10,8 @@ export interface DrawerProps extends HTMLAttributes<HTMLDivElement> {
 	openMode?: 'ltr' | 'rtl';
 	asPortal?: boolean;
 	portalZLevel?: 'z-drawer' | 'z-drawer-l1' | 'z-drawer-l2' | 'z-drawer-l3';
+	/** Classes applied to `.drawer-side` (scroll container). Useful for solid overscroll background on iOS. */
+	sideClassName?: string;
 }
 
 export function Drawer({
@@ -22,6 +24,7 @@ export function Drawer({
 	className,
 	asPortal = true,
 	portalZLevel = 'z-drawer',
+	sideClassName,
 	...props
 }: DrawerProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -63,7 +66,7 @@ export function Drawer({
 				}}
 				ref={inputRef}
 			/>
-			<div className="drawer-side">
+			<div className={twMerge('drawer-side', sideClassName)}>
 				{backdrop && <label htmlFor={uniqueID} aria-label="close sidebar" className="drawer-overlay"></label>}
 				{children}
 			</div>

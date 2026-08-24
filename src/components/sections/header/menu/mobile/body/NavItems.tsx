@@ -54,8 +54,15 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 				{children.length > 0 && <Icon id="ArrowRight" width={8} height={17} className="text-primary-700" />}
 			</a>
 
-			<Drawer asPortal backdrop={false} portalZLevel="z-drawer-l1" open={open} onClose={() => setOpen(false)}>
-				<div className="h-full w-full">
+			<Drawer
+				asPortal
+				backdrop={false}
+				portalZLevel="z-drawer-l1"
+				open={open}
+				onClose={() => setOpen(false)}
+				sideClassName="!bg-white"
+			>
+				<div className="h-full min-h-dvh w-full bg-white">
 					<div className="grid grid-cols-3 items-center bg-white py-[18px] pr-9 pl-4 md:hidden">
 						{/* Menu */}
 						<Button
