@@ -20,7 +20,8 @@
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css",
 		"icons": "bun scripts/generate-icons.ts",
 		"prepub": "bun run tailwind && bun run icons && bun run deco:runtime && bun fmt",
-		"fmt": "prettier --write ."
+		"fmt": "prettier --write .",
+		"postinstall": "patch-package"
 	},
 	"dependencies": {
 		"@faststore/cli": "4.4.0",
@@ -62,6 +63,7 @@
 		"immer": "^11.1.4",
 		"json-schema-to-typescript": "15.0.4",
 		"lefthook": "^2.1.9",
+		"patch-package": "^8.0.1",
 		"prettier": "^3.8.3",
 		"prettier-plugin-tailwindcss": "^0.7.2",
 		"tailwindcss": "^4.2.2",
