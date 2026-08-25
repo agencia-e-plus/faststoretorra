@@ -4,10 +4,6 @@
   "path": "/",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
       "skipLazyLoadingSection": true,
       "sectionProps": {
         "mobile": {
@@ -286,6 +282,10 @@
       "infinite": false,
       "preload": false,
       "__resolveType": "site/sections/BannerSlider.tsx"
+    },
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
     },
     {
       "sectionProps": {
