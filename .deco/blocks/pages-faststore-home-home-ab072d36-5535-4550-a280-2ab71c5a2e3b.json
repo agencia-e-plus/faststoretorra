@@ -4,10 +4,6 @@
   "path": "/",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
       "skipLazyLoadingSection": true,
       "sectionProps": {
         "mobile": {
