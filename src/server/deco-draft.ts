@@ -15,12 +15,13 @@
  * the `tryGetPreviewData` patch reads `?__draft=` off the request and the CMS
  * client patch resolves the pulled draft.
  *
- * Inert unless `DECO_ALLOWED_PREVIEW_HOSTS` (or a resolved `DECO_SITE_NAME`)
- * names the request's host: importing this module must never be enough to start
- * fetching from the network and rendering unpublished content. Host-scoping
- * (rather than a boolean) exists because one deployment commonly serves several
- * domains — the preview domain may render drafts while the production domain,
- * on the same build, must ignore a `?__draft=` entirely.
+ * Host-scoped: only requests whose host is in the built-in allowlist
+ * (`BUILT_IN_ALLOWED_PREVIEW_HOSTS`), added via `DECO_ALLOWED_PREVIEW_HOSTS`, or
+ * derived from `DECO_SITE_NAME` may render a draft — everything else ignores a
+ * `?__draft=` entirely, and `DECO_ALLOWED_PREVIEW_HOSTS=none` disables preview
+ * everywhere. Host-scoping (rather than a boolean) exists because one deployment
+ * commonly serves several domains; the SIGNED `?__draft=` grant is the real
+ * capability, host-scoping only bounds blast radius.
  */
 
 /**
@@ -161,13 +162,28 @@ const DEPLOY_PREVIEW_SUFFIX = '.decocdn.com';
 /** A single DNS label — the per-deploy `<hash>`, which carries no dots. */
 const DEPLOY_HASH_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
 
+/**
+ * Preview hosts baked into the build. `vtex.env` is only loaded by the local
+ * FastStore CLI (`dev`/`start`) — the VTEX-hosted production runtime (Janus)
+ * does NOT source it — so relying on `DECO_ALLOWED_PREVIEW_HOSTS` there would
+ * leave preview off. Hardcoding the store's own domains here makes it work in
+ * every environment; `DECO_ALLOWED_PREVIEW_HOSTS` still ADDS hosts on top, and
+ * `DECO_ALLOWED_PREVIEW_HOSTS=none` still kills preview entirely.
+ *
+ * Safe to ship: the SIGNED `?__draft=` grant is the real capability;
+ * host-scoping only bounds blast radius (these are the store's own domains).
+ */
+const BUILT_IN_ALLOWED_PREVIEW_HOSTS = ['torrafaststore.vtex.app', 'faststore.lojastorra.com.br'];
+
 function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: string | null } {
 	const fromEnv = (env.DECO_ALLOWED_PREVIEW_HOSTS ?? '')
 		.split(',')
 		.map((s) => s.trim().toLowerCase())
 		.filter(Boolean);
+	// Kill switch wins over everything, built-ins included.
 	if (fromEnv.includes('none')) return { hosts: [], deployPreviewPrefix: null };
-	const configured = fromEnv.length > 0 ? fromEnv : (G.__decoDraftHosts ?? []);
+	const extra = fromEnv.length > 0 ? fromEnv : (G.__decoDraftHosts ?? []);
+	const configured = [...new Set([...BUILT_IN_ALLOWED_PREVIEW_HOSTS, ...extra])];
 	const site = G.__decoSite ?? env.DECO_SITE_NAME?.trim().toLowerCase();
 	if (!site) return { hosts: configured, deployPreviewPrefix: null };
 	const decoSite = `${site}.deco.site`;
