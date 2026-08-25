@@ -95,14 +95,27 @@ describe('host allowlist (SSRF gate)', () => {
 		expect(previewApiOriginForHost('evil-decocms.com')).toBeNull();
 	});
 
-	test('isDraftHostAllowed honours DECO_ALLOWED_PREVIEW_HOSTS and the `none` kill switch', () => {
+	test('the built-in hosts are allowed even with no env configured', () => {
+		// Baked into the build so preview works where vtex.env is not loaded (VTEX prod runtime).
+		expect(isDraftHostAllowed('torrafaststore.vtex.app', {})).toBe(true);
+		expect(isDraftHostAllowed('faststore.lojastorra.com.br', {})).toBe(true);
+	});
+
+	test('isDraftHostAllowed adds DECO_ALLOWED_PREVIEW_HOSTS on top and honours the `none` kill switch', () => {
+		// env ADDS to the built-ins...
 		expect(isDraftHostAllowed('preview.example.com', { DECO_ALLOWED_PREVIEW_HOSTS: 'preview.example.com' })).toBe(
 			true,
 		);
+		// ...built-ins still allowed alongside an env value...
+		expect(
+			isDraftHostAllowed('faststore.lojastorra.com.br', { DECO_ALLOWED_PREVIEW_HOSTS: 'preview.example.com' }),
+		).toBe(true);
 		expect(isDraftHostAllowed('other.example.com', { DECO_ALLOWED_PREVIEW_HOSTS: 'preview.example.com' })).toBe(
 			false,
 		);
-		expect(isDraftHostAllowed('preview.example.com', { DECO_ALLOWED_PREVIEW_HOSTS: 'none' })).toBe(false);
+		// ...and `none` disables everything, built-ins included.
+		expect(isDraftHostAllowed('faststore.lojastorra.com.br', { DECO_ALLOWED_PREVIEW_HOSTS: 'none' })).toBe(false);
+		// A host in neither the built-ins nor the env is rejected.
 		expect(isDraftHostAllowed('preview.example.com', {})).toBe(false);
 	});
 });
@@ -139,8 +152,15 @@ describe('draftFromRequest', () => {
 describe('resolveDraftDecofile', () => {
 	beforeEach(() => clearDraftCache());
 
-	test('is inert when no preview host is configured', async () => {
-		const blocks = await resolveDraftDecofile({ pointer: 'studio.decocms.com/api/x?token=t@v1', env: {} });
+	test('is inert (no fetch) under the `none` kill switch', async () => {
+		const fetchImpl = (() => {
+			throw new Error('should not fetch when preview is disabled');
+		}) as unknown as typeof fetch;
+		const blocks = await resolveDraftDecofile({
+			pointer: 'studio.decocms.com/api/x?token=t@v1',
+			env: { DECO_ALLOWED_PREVIEW_HOSTS: 'none' },
+			fetchImpl,
+		});
 		expect(blocks).toBeNull();
 	});
 
