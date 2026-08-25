@@ -8,294 +8,284 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
-        {
-          "value": {
-            "skipLazyLoadingSection": true,
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
-            },
-            "mode": "1920x550 | 570x650",
-            "banners": [
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-25T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/510649a3-dc7d-446d-93aa-650bbca08f90-1920x550px-copiar.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/31ec05de-c7ad-46b6-ad7f-00b1df6a59a6-570x650px-mobile.jpg",
-                "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
-                "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Inverno até 50% off +10% off na 2ª peça_rotativo1",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-25T11:59:00.000Z",
-                      "end": "2026-08-26T02:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/09c56f8b-5bc7-4163-b67f-9a3566e7c62a-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/fc0987ba-17f1-42d4-968e-e262b93d0948-570x650px-mobile.jpg",
-                "alt": "Inverno até 50% off +10% off na 2ª peça  ",
-                "href": "/5599?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99_rotativo1",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-31T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/38bd3643-116d-4490-8884-4e7a3f9f44fc-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/900c4d51-5c81-4721-9ed5-d52ac0fe5984-570x650px-mobile.jpg",
-                "alt": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99 ",
-                "href": "/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Pequenos Arrumadinhos a partir de R$ 12,99_rotativo2",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-31T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/47ee1ffa-fa8a-4521-b209-3b98b8102310-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/1d647f7e-0a51-42f1-9e30-669dfa1fd18e-570x650px-mobile.jpg",
-                "alt": "Pequenos Arrumadinhos a partir de R$ 12,99",
-                "href": "/5867?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": " Lingerie - L3P2_rotativo4",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-31T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
-                "alt": "Bodies - L3 por 29,99",
-                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Grandes Marcas (Calçados) a partir de R$99,99_rotativo4",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-31T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/7fe576d4-5b8f-4e33-834e-18e0d96b3259-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/e59559ed-9e8d-4a0f-8e89-b9966e44a921-570x650px-mobile.jpg",
-                "alt": "Grandes Marcas (Calçados) a partir de R$59,99",
-                "href": "/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Tudo para o lar a partir de R$15,99_rotativo5",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-24T11:59:00.000Z",
-                      "end": "2026-08-31T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/7cd1a880-19cf-497d-85ca-69af1a5a277f-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/a608b66d-0cbe-4a6e-a04a-2eac7a912783-570x650px-mobile.jpg",
-                "alt": "Tudo para o lar a partir de R$15,99",
-                "href": "/casa"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "hello-kitty_home_rotativo7",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2025-10-27T11:59:00Z",
-                      "end": "2025-10-27T11:59:00Z"
-                    }
-                  ]
-                },
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b27d07f2-bb2f-4454-be56-ae5f48ebfacc___a8db38010c46fabb4aa56c723c447371.jpg",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/afefc06b-6403-489e-b6aa-056ee9df69dc___4a4f2becdf94d60e5d865d0c7b7e3d5d.jpg",
-                "alt": "SPACE",
-                "href": "/hello-kitty"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Jeans a partir de R$29,99_rotativo1",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-10T11:59:00.000Z",
-                      "end": "2026-08-24T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/9bdbd16e-9aad-429d-8d19-5eee7f4893bd-1920x550px-.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/9861f873-8ed2-460a-801a-a854b45f5cfa-570x650px-mob.jpg",
-                "alt": "Jeans a partir de R$29,99",
-                "href": "/jeans"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Novidades a partir de R$ 29,99_rotativo2",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-10T11:59:00.000Z",
-                      "end": "2026-08-24T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/e5dbea07-85b3-48ab-b8bf-6835134ce0b6-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/c28e217e-f087-49f4-a2a7-a9d3cea7871b-570x650px-mobile.jpg",
-                "alt": "Novidades a partir de R$ 29,99",
-                "href": "https://www.lojastorra.com.br/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Novidades - Infantil  a partir de R$11,99_rotativo3",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-10T11:59:00.000Z",
-                      "end": "2026-08-24T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/fa9e50c5-6380-4ccc-8cbf-f2110c00698e-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/c5f5cb41-11dc-4b6f-8fab-9a55dc3ebd65-570x650px-mobile.jpg",
-                "alt": "Novidades - Infantil  a partir de R$11,99",
-                "href": "https://www.lojastorra.com.br/5856?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": " Lingerie - L3P2_rotativo4",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-10T11:59:00.000Z",
-                      "end": "2026-08-17T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/c90f44d8-0934-4674-a4cc-afc2801703ef-1920x550px-_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/28539916-3fbf-41a2-923d-367142ab35f7-570x650px-mobile.jpg",
-                "alt": " Lingerie - Leve 3 Pague 2",
-                "href": "https://www.lojastorra.com.br/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": " Lingerie - L3P2_rotativo4",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-08-10T11:59:00.000Z",
-                      "end": "2026-08-24T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
-                "alt": "Bodies - L3 por 29,99",
-                "href": "https://www.lojastorra.com.br/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              }
-            ],
-            "interval": 0,
-            "infinite": false,
-            "preload": false,
-            "__resolveType": "site/sections/BannerSlider.tsx"
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
         }
-      ]
+      },
+      "mode": "1920x550 | 570x650",
+      "banners": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-25T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/510649a3-dc7d-446d-93aa-650bbca08f90-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/31ec05de-c7ad-46b6-ad7f-00b1df6a59a6-570x650px-mobile.jpg",
+          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
+          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Inverno até 50% off +10% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-25T11:59:00.000Z",
+                "end": "2026-08-26T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/09c56f8b-5bc7-4163-b67f-9a3566e7c62a-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/fc0987ba-17f1-42d4-968e-e262b93d0948-570x650px-mobile.jpg",
+          "alt": "Inverno até 50% off +10% off na 2ª peça  ",
+          "href": "/5599?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/38bd3643-116d-4490-8884-4e7a3f9f44fc-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/900c4d51-5c81-4721-9ed5-d52ac0fe5984-570x650px-mobile.jpg",
+          "alt": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99 ",
+          "href": "/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Pequenos Arrumadinhos a partir de R$ 12,99_rotativo2",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/47ee1ffa-fa8a-4521-b209-3b98b8102310-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/1d647f7e-0a51-42f1-9e30-669dfa1fd18e-570x650px-mobile.jpg",
+          "alt": "Pequenos Arrumadinhos a partir de R$ 12,99",
+          "href": "/5867?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": " Lingerie - L3P2_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
+          "alt": "Bodies - L3 por 29,99",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Grandes Marcas (Calçados) a partir de R$99,99_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/7fe576d4-5b8f-4e33-834e-18e0d96b3259-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/e59559ed-9e8d-4a0f-8e89-b9966e44a921-570x650px-mobile.jpg",
+          "alt": "Grandes Marcas (Calçados) a partir de R$59,99",
+          "href": "/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Tudo para o lar a partir de R$15,99_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/7cd1a880-19cf-497d-85ca-69af1a5a277f-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/a608b66d-0cbe-4a6e-a04a-2eac7a912783-570x650px-mobile.jpg",
+          "alt": "Tudo para o lar a partir de R$15,99",
+          "href": "/casa"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "hello-kitty_home_rotativo7",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2025-10-27T11:59:00Z",
+                "end": "2025-10-27T11:59:00Z"
+              }
+            ]
+          },
+          "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b27d07f2-bb2f-4454-be56-ae5f48ebfacc___a8db38010c46fabb4aa56c723c447371.jpg",
+          "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/afefc06b-6403-489e-b6aa-056ee9df69dc___4a4f2becdf94d60e5d865d0c7b7e3d5d.jpg",
+          "alt": "SPACE",
+          "href": "/hello-kitty"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans a partir de R$29,99_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/9bdbd16e-9aad-429d-8d19-5eee7f4893bd-1920x550px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/9861f873-8ed2-460a-801a-a854b45f5cfa-570x650px-mob.jpg",
+          "alt": "Jeans a partir de R$29,99",
+          "href": "/jeans"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Novidades a partir de R$ 29,99_rotativo2",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/e5dbea07-85b3-48ab-b8bf-6835134ce0b6-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/c28e217e-f087-49f4-a2a7-a9d3cea7871b-570x650px-mobile.jpg",
+          "alt": "Novidades a partir de R$ 29,99",
+          "href": "https://www.lojastorra.com.br/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Novidades - Infantil  a partir de R$11,99_rotativo3",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/fa9e50c5-6380-4ccc-8cbf-f2110c00698e-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/c5f5cb41-11dc-4b6f-8fab-9a55dc3ebd65-570x650px-mobile.jpg",
+          "alt": "Novidades - Infantil  a partir de R$11,99",
+          "href": "https://www.lojastorra.com.br/5856?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": " Lingerie - L3P2_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-17T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/c90f44d8-0934-4674-a4cc-afc2801703ef-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/28539916-3fbf-41a2-923d-367142ab35f7-570x650px-mobile.jpg",
+          "alt": " Lingerie - Leve 3 Pague 2",
+          "href": "https://www.lojastorra.com.br/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": " Lingerie - L3P2_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-10T11:59:00.000Z",
+                "end": "2026-08-24T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
+          "alt": "Bodies - L3 por 29,99",
+          "href": "https://www.lojastorra.com.br/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "interval": 0,
+      "infinite": false,
+      "preload": false,
+      "__resolveType": "site/sections/BannerSlider.tsx"
     },
     {
       "sectionProps": {
