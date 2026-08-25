@@ -17,3 +17,5 @@ src/server/vendor
 # redirect spreadsheet source + generated table (build-runtime.ts)
 .deco/redirects.csv
 src/server/redirects.generated.json
+patches/
+
