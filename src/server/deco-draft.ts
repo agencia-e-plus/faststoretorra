@@ -183,7 +183,7 @@ function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: st
 	// Kill switch wins over everything, built-ins included.
 	if (fromEnv.includes('none')) return { hosts: [], deployPreviewPrefix: null };
 	const extra = fromEnv.length > 0 ? fromEnv : (G.__decoDraftHosts ?? []);
-	const configured = [...new Set([...BUILT_IN_ALLOWED_PREVIEW_HOSTS, ...extra])];
+	const configured = Array.from(new Set([...BUILT_IN_ALLOWED_PREVIEW_HOSTS, ...extra]));
 	const site = G.__decoSite ?? env.DECO_SITE_NAME?.trim().toLowerCase();
 	if (!site) return { hosts: configured, deployPreviewPrefix: null };
 	const decoSite = `${site}.deco.site`;
