@@ -32,34 +32,14 @@
               {
                 "matcherType": "date",
                 "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-25T11:59:00.000Z"
+                "end": "2026-08-31T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/510649a3-dc7d-446d-93aa-650bbca08f90-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/31ec05de-c7ad-46b6-ad7f-00b1df6a59a6-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/4ec9cd59-5238-42c8-b151-2eb9560e1bba-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/67d5412e-5bc5-4766-b079-e7e36d2ae8a0-570x650px-mobile.jpg",
           "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
           "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Inverno até 50% off +10% off na 2ª peça_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-08-25T11:59:00.000Z",
-                "end": "2026-08-28T02:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/09c56f8b-5bc7-4163-b67f-9a3566e7c62a-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/fc0987ba-17f1-42d4-968e-e262b93d0948-570x650px-mobile.jpg",
-          "alt": "Inverno até 50% off +10% off na 2ª peça  ",
-          "href": "/5599?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
