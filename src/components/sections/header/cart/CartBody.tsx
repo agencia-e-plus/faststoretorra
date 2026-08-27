@@ -48,7 +48,7 @@ export const CartBody = ({
 	return (
 		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl" sideClassName="!bg-white">
 			<div className="desktop-max-h-[799px] flex h-dvh w-full max-w-[433px] flex-col items-center overflow-hidden bg-white">
-				<div className="flex w-full items-center justify-between py-5 pr-[14px] pl-[19px]">
+				<div className="flex w-full shrink-0 items-center justify-between py-5 pr-[14px] pl-[19px]">
 					<div className="flex items-center gap-2">
 						<span className="font-lato text-neutral-0 text-sm">Minha Sacola</span>
 						<CartButton />
@@ -76,12 +76,12 @@ export const CartBody = ({
 				) : (
 					<>
 						{/* Free Shipping Bar */}
-						<div className="w-full px-2 py-2">
+						<div className="w-full shrink-0 px-2 py-2">
 							<FreeShippingBar total={subtotal} locale={locale} currency={currency} />
 						</div>
 
 						{/* Cart Items */}
-						<ul className="divide-neutral-4 scrollbar divide-y-px flex max-h-[calc(100vh-440px)] w-full shrink grow flex-col gap-3 overflow-y-auto px-2 pb-4 lg:max-h-[360px]">
+						<ul className="divide-neutral-4 scrollbar divide-y-px flex w-full min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4">
 							{items.map((item, index) => (
 								<li>
 									<CartItem
@@ -96,7 +96,7 @@ export const CartBody = ({
 						</ul>
 
 						{/* Shipping simulation (minicart) placed above footer */}
-						<div className="w-full bg-[#37375B] px-4 pt-[10px] pb-[10px]">
+						<div className="w-full shrink-0 bg-[#37375B] px-4 pt-[10px] pb-[10px]">
 							<ShippingSimulationMinicart
 								items={shippingItems}
 								texts={{
@@ -109,7 +109,7 @@ export const CartBody = ({
 						</div>
 
 						{/* Cart Footer */}
-						<footer className={twMerge('bottom-0 z-50 w-full bg-[#f6f6f6]', footerHeightClass)}>
+						<footer className={twMerge('bottom-0 z-50 w-full shrink-0 bg-[#f6f6f6]', footerHeightClass)}>
 							{/* Compra */}
 							<div className="flex flex-col gap-3 pt-4 pb-3">
 								<Coupon
