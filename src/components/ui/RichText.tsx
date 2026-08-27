@@ -66,6 +66,34 @@ function isHtml(content: string): boolean {
 	return HTML_TAG_PATTERN.test(content);
 }
 
+const NAMED_ENTITIES: Record<string, string> = {
+	'&lt;': '<',
+	'&gt;': '>',
+	'&quot;': '"',
+	'&#39;': "'",
+	'&#039;': "'",
+	'&nbsp;': ' ',
+	'&amp;': '&',
+};
+
+function decodeEntities(text: string): string {
+	return text.replace(/&(?:lt|gt|quot|amp|nbsp|#0?39);/g, (entity) => NAMED_ENTITIES[entity] ?? entity);
+}
+
+/**
+ * Embeds de HTML cru autorados no CMS chegam escapados dentro de `<pre>`
+ * (ex.: botões de CTA como `<pre><code>&lt;div&gt;...&lt;/div&gt;</code></pre>`).
+ * Sem decodificar, o `<pre>` renderiza o código-fonte como texto. Espelha o
+ * comportamento do `RenderHTML` do projeto de origem (deco/Fresh).
+ */
+function decodePreBlocks(html: string): string {
+	if (!html.includes('<pre')) return html;
+	return html.replace(
+		/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi,
+		(_match, inner: string) => `<pre>${decodeEntities(inner)}</pre>`,
+	);
+}
+
 function getDraftBlocksText(blocks: RawDraftContentState['blocks']): string {
 	return blocks.map((block) => block.text ?? '').join('');
 }
@@ -94,12 +122,12 @@ function parseContent(content: string): string {
 
 	if (trimmedContent.startsWith('{')) {
 		const draftHtml = parseDraftContent(trimmedContent);
-		if (draftHtml !== null) return sanitizeDecoLoaderUrls(draftHtml);
+		if (draftHtml !== null) return decodePreBlocks(sanitizeDecoLoaderUrls(draftHtml));
 	}
 
-	if (isHtml(trimmedContent)) return sanitizeDecoLoaderUrls(trimmedContent);
+	if (isHtml(trimmedContent)) return decodePreBlocks(sanitizeDecoLoaderUrls(trimmedContent));
 
-	return sanitizeDecoLoaderUrls(marked.parse(trimmedContent, { async: false }));
+	return decodePreBlocks(sanitizeDecoLoaderUrls(marked.parse(trimmedContent, { async: false })));
 }
 
 export const RichText = forwardRef<HTMLDivElement, RichTextProps>(({ content, ...htmlAttributes }, ref) => {
