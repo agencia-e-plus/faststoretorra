@@ -584,7 +584,40 @@
     {
       "__resolveType": "site/sections/SearchResult.tsx",
       "skipLazyLoadingSection": true,
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "productClusterNames",
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/novidades"
+                  }
+                ]
+              },
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/novidades"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
