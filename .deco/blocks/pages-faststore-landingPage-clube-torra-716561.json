@@ -57,7 +57,7 @@
 			"href": "/"
 		},
 		{
-			"__resolveType": "site/sections/Paragraph.tsx",
+			"__resolveType": "site/sections/Container.tsx",
 			"sectionProps": {
 				"desktop": {
 					"marginTop": "0px",
@@ -68,8 +68,7 @@
 					"marginBottom": "0px"
 				}
 			},
-			"title": "Clube Torra: Programa de Afiliados",
-			"section": ""
+			"section": "<div class=\"flex justify-center px-4\"><div class=\"flex flex-col gap-2 w-full max-w-[1220px]\"><h1 class=\"font-bold text-2xl lg:text-3xl leading-none text-primary-700\">Clube Torra: Programa de Afiliados</h1></div></div>"
 		},
 		{
 			"__resolveType": "site/sections/BannerSlider.tsx",
