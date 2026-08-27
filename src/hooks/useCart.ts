@@ -67,52 +67,49 @@ export interface CartProps extends SDKCart<CartItemProps> {
  * racing with the write of the item that was just added.
  *
  * `onValidateCart` below is called by the SDK on every change to the store and can return a
- * cart to be re-applied. We use it to accept every change made by the user and to reject
- * hydrations that would drop the items the user just added.
+ * cart to be re-applied. We use it to reject a hydration that would drop the items the user
+ * just added.
+ *
+ * The last cart written by the user is recorded synchronously by `withUserChange` (right after
+ * the mutation, still in the click handler) instead of from inside `onValidateCart`: the SDK
+ * cancels a pending validation whenever a new value is set, so a validation triggered by the
+ * user is not guaranteed to run at all.
  */
-let lastUserCart: CartProps | null = null;
-let isUserChange = false;
+interface TorraCart {
+	lastUserCart: CartProps | null;
+	store?: ReturnType<typeof createCartStore<CartProps>>;
+}
+
+const globalScope = globalThis as typeof globalThis & { __torraCart?: TorraCart };
+
+// Both the store and the state `onValidateCart` depends on live on the same global object, so a
+// second evaluation of this module reuses the single store instance (and therefore a single
+// persistence layer) and still shares the state with the validator that is actually attached.
+const torraCart: TorraCart = (globalScope.__torraCart ??= { lastUserCart: null });
 
 const onValidateCart = async (value: CartProps): Promise<CartProps | null> => {
-	if (isUserChange) {
-		isUserChange = false;
-		lastUserCart = value;
+	const { lastUserCart } = torraCart;
 
-		return null;
-	}
-
-	// Change came from the persistence layer (hydration/refocus sync).
+	// A hydration (initial load / refocus sync) resolving with an empty cart would wipe what the
+	// user has just added, so we re-apply the user's cart instead.
 	if (lastUserCart && lastUserCart.items.length > 0 && value.items.length === 0) {
 		return lastUserCart;
 	}
 
-	lastUserCart = value;
-
 	return null;
 };
 
-const globalScope = globalThis as typeof globalThis & {
-	__torraCartStore?: ReturnType<typeof createCartStore<CartProps>>;
-};
+const cartStore = (torraCart.store ??= createCartStore<CartProps>(defaultCart, onValidateCart));
 
-// Guarantees a single store instance (and therefore a single persistence layer) even if this
-// module ends up evaluated more than once by the bundler.
-const cartStore =
-	globalScope.__torraCartStore ??
-	(globalScope.__torraCartStore = createCartStore<CartProps>(defaultCart, onValidateCart));
-
-/** Flags the next store change as user initiated, so `onValidateCart` keeps it as is. */
+/** Records the cart the user just wrote, so a racing hydration cannot discard it. */
 const withUserChange =
 	<T extends (...args: any[]) => any>(fn: T) =>
 	(...args: Parameters<T>): ReturnType<T> => {
-		isUserChange = true;
+		const result = fn(...args);
 
-		try {
-			return fn(...args);
-		} catch (error) {
-			isUserChange = false;
-			throw error;
-		}
+		torraCart.lastUserCart = cartStore.read();
+
+		return result;
 	};
 
 const cartMutations = {
