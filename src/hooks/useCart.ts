@@ -54,7 +54,73 @@ export interface CartProps extends SDKCart<CartItemProps> {
 	shouldSplitItem?: boolean;
 }
 
-const cartStore = createCartStore<CartProps>(defaultCart);
+/**
+ * The cart store from `@faststore/sdk` persists the cart on IndexedDB and hydrates it
+ * asynchronously (on creation, and again on `focus`/`visibilitychange`). That hydration
+ * overwrites whatever is in memory with the persisted value - or with the (empty) default
+ * cart when there is nothing persisted yet.
+ *
+ * Because of that, an item added by the user could be silently wiped right after being
+ * added (the minicart opened, showed the item and then went back to "Sua sacola está vazia!"):
+ * either because the first hydration resolved after the click, or because a second
+ * evaluation of this module attached another hydration to the same (globally cached) store,
+ * racing with the write of the item that was just added.
+ *
+ * `onValidateCart` below is called by the SDK on every change to the store and can return a
+ * cart to be re-applied. We use it to accept every change made by the user and to reject
+ * hydrations that would drop the items the user just added.
+ */
+let lastUserCart: CartProps | null = null;
+let isUserChange = false;
+
+const onValidateCart = async (value: CartProps): Promise<CartProps | null> => {
+	if (isUserChange) {
+		isUserChange = false;
+		lastUserCart = value;
+
+		return null;
+	}
+
+	// Change came from the persistence layer (hydration/refocus sync).
+	if (lastUserCart && lastUserCart.items.length > 0 && value.items.length === 0) {
+		return lastUserCart;
+	}
+
+	lastUserCart = value;
+
+	return null;
+};
+
+const globalScope = globalThis as typeof globalThis & {
+	__torraCartStore?: ReturnType<typeof createCartStore<CartProps>>;
+};
+
+// Guarantees a single store instance (and therefore a single persistence layer) even if this
+// module ends up evaluated more than once by the bundler.
+const cartStore =
+	globalScope.__torraCartStore ??
+	(globalScope.__torraCartStore = createCartStore<CartProps>(defaultCart, onValidateCart));
+
+/** Flags the next store change as user initiated, so `onValidateCart` keeps it as is. */
+const withUserChange =
+	<T extends (...args: any[]) => any>(fn: T) =>
+	(...args: Parameters<T>): ReturnType<T> => {
+		isUserChange = true;
+
+		try {
+			return fn(...args);
+		} catch (error) {
+			isUserChange = false;
+			throw error;
+		}
+	};
+
+const cartMutations = {
+	addItem: withUserChange(cartStore.addItem),
+	updateItemQuantity: withUserChange(cartStore.updateItemQuantity),
+	removeItem: withUserChange(cartStore.removeItem),
+	emptyCart: withUserChange(cartStore.emptyCart),
+};
 
 export const parseProduct = (product: Product, selectedSkuId: string) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
@@ -88,7 +154,9 @@ export const parseProduct = (product: Product, selectedSkuId: string) => {
 export function useCart() {
 	const cart = useSyncExternalStore(cartStore.subscribe, cartStore.read, cartStore.readInitial);
 
-	const { getItem, addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart, inCart, isEmpty } = cartStore;
+	const { getItem, inCart, isEmpty } = cartStore;
+
+	const { addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart } = cartMutations;
 
 	const addCoupon = useCallback(
 		async (code: string) => {
