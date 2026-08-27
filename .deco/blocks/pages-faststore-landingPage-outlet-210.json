@@ -1,152 +1,261 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Outlet",
-	"path": "/outlet",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Outlet",
-					"url": "/outlet"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "cluster",
-				"clusterId": "165",
-				"first": 36,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": "Outlet",
-					"description": "<p></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						},
-						{
-							"href": "*",
-							"title": "Tênis preto"
-						},
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": "Outlet",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Outlet",
+  "path": "/outlet",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Outlet",
+          "url": "/outlet"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "skipLazyLoadingSection": true,
+      "filterSetup": [
+        {
+          "label": "productClusterNames",
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/novidades"
+                  }
+                ]
+              },
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/novidades"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Categoria",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/novidades"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "165",
+        "first": 36,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "title": "Outlet",
+          "label": "Outlet",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/outlet"
+              }
+            ]
+          }
+        }
+      ],
+      "notFoundBanners": [
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/3c835c35-3994-4427-b767-2544f25aa736/1742417279760-69919d4c-095b-45e0-8c1d-cd8c93c930ce.jpg",
+            "alt": "Feminino"
+          },
+          "link": {
+            "url": "/feminino"
+          },
+          "label": "Feminino"
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/cf93a679-cbed-4288-97f9-b5fb4837dd71/1742417281315-9d796a91-b80f-474b-9d1b-c9dd019e773c.jpg",
+            "alt": "masculino"
+          },
+          "link": {
+            "url": "/masculino"
+          },
+          "label": "Masculino"
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/4870add0-6340-4763-ad94-7dbc5ec62f39/1742417282819-3dc2aba9-a71d-4262-8600-5bbd2854c92a.jpg",
+            "alt": "infantil"
+          },
+          "link": {
+            "url": "/infantil"
+          },
+          "label": "Infantil"
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2c32757c-4936-4838-adb7-7bc1951c2d6f/1742417284126-3d698360-adf9-4835-b1fe-3cc11577178a.jpg",
+            "alt": "plus size"
+          },
+          "link": {
+            "url": "/plus-size"
+          },
+          "label": "Plus Size"
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2af5a635-1739-48cc-b7ff-260420c34b6d/1742417285748-876643a3-b01a-41bb-b691-58686bf5024b.jpg",
+            "alt": "moda intima"
+          },
+          "link": {
+            "url": "/moda-intima"
+          },
+          "label": "Moda Íntima"
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Outlet",
+    "description": ""
+  }
 }
