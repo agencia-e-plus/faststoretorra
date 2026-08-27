@@ -39,7 +39,7 @@
                 "matchers": [
                   {
                     "matcherType": "url",
-                    "urlRegex": "/novidades"
+                    "urlRegex": "/outlet"
                   }
                 ]
               },
@@ -56,7 +56,7 @@
                 "matchers": [
                   {
                     "matcherType": "url",
-                    "urlRegex": "/novidades"
+                    "urlRegex": "/outlet"
                   }
                 ]
               }
@@ -72,7 +72,7 @@
                 "matchers": [
                   {
                     "matcherType": "url",
-                    "urlRegex": "/novidades"
+                    "urlRegex": "/outlet"
                   }
                 ]
               }
