@@ -54,7 +54,70 @@ export interface CartProps extends SDKCart<CartItemProps> {
 	shouldSplitItem?: boolean;
 }
 
-const cartStore = createCartStore<CartProps>(defaultCart);
+/**
+ * The cart store from `@faststore/sdk` persists the cart on IndexedDB and hydrates it
+ * asynchronously (on creation, and again on `focus`/`visibilitychange`). That hydration
+ * overwrites whatever is in memory with the persisted value - or with the (empty) default
+ * cart when there is nothing persisted yet.
+ *
+ * Because of that, an item added by the user could be silently wiped right after being
+ * added (the minicart opened, showed the item and then went back to "Sua sacola está vazia!"):
+ * either because the first hydration resolved after the click, or because a second
+ * evaluation of this module attached another hydration to the same (globally cached) store,
+ * racing with the write of the item that was just added.
+ *
+ * `onValidateCart` below is called by the SDK on every change to the store and can return a
+ * cart to be re-applied. We use it to reject a hydration that would drop the items the user
+ * just added.
+ *
+ * The last cart written by the user is recorded synchronously by `withUserChange` (right after
+ * the mutation, still in the click handler) instead of from inside `onValidateCart`: the SDK
+ * cancels a pending validation whenever a new value is set, so a validation triggered by the
+ * user is not guaranteed to run at all.
+ */
+interface TorraCart {
+	lastUserCart: CartProps | null;
+	store?: ReturnType<typeof createCartStore<CartProps>>;
+}
+
+const globalScope = globalThis as typeof globalThis & { __torraCart?: TorraCart };
+
+// Both the store and the state `onValidateCart` depends on live on the same global object, so a
+// second evaluation of this module reuses the single store instance (and therefore a single
+// persistence layer) and still shares the state with the validator that is actually attached.
+const torraCart: TorraCart = (globalScope.__torraCart ??= { lastUserCart: null });
+
+const onValidateCart = async (value: CartProps): Promise<CartProps | null> => {
+	const { lastUserCart } = torraCart;
+
+	// A hydration (initial load / refocus sync) resolving with an empty cart would wipe what the
+	// user has just added, so we re-apply the user's cart instead.
+	if (lastUserCart && lastUserCart.items.length > 0 && value.items.length === 0) {
+		return lastUserCart;
+	}
+
+	return null;
+};
+
+const cartStore = (torraCart.store ??= createCartStore<CartProps>(defaultCart, onValidateCart));
+
+/** Records the cart the user just wrote, so a racing hydration cannot discard it. */
+const withUserChange =
+	<T extends (...args: any[]) => any>(fn: T) =>
+	(...args: Parameters<T>): ReturnType<T> => {
+		const result = fn(...args);
+
+		torraCart.lastUserCart = cartStore.read();
+
+		return result;
+	};
+
+const cartMutations = {
+	addItem: withUserChange(cartStore.addItem),
+	updateItemQuantity: withUserChange(cartStore.updateItemQuantity),
+	removeItem: withUserChange(cartStore.removeItem),
+	emptyCart: withUserChange(cartStore.emptyCart),
+};
 
 export const parseProduct = (product: Product, selectedSkuId: string) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
@@ -88,7 +151,9 @@ export const parseProduct = (product: Product, selectedSkuId: string) => {
 export function useCart() {
 	const cart = useSyncExternalStore(cartStore.subscribe, cartStore.read, cartStore.readInitial);
 
-	const { getItem, addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart, inCart, isEmpty } = cartStore;
+	const { getItem, inCart, isEmpty } = cartStore;
+
+	const { addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart } = cartMutations;
 
 	const addCoupon = useCallback(
 		async (code: string) => {
