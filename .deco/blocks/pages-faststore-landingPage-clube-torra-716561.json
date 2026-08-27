@@ -1,0 +1,338 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Clube de Afiliados Torra",
+	"path": "/clube-torra",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/BannerSlider.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"desktop": "https://decoims.com/lojastorra-2/97d41e90-5253-4414-8cb1-ac0e9e8aea3d/1---Banner-principal.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/3f921a93-922a-459d-bd6f-7669674f2a9e/1---principal-mob.jpg",
+					"alt": "Compartilhe seus achadinhos da Torra com seu link exclusivo de indicação e receba uma remuneração pelas vendas realizadas através dele!",
+					"href": "https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557",
+					"gaEvent": {
+						"promotionName": "clube torra_banner1topo"
+					}
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/BannerFullWidth.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://decoims.com/lojastorra-2/fa03fd4a-dcdc-4345-a2b5-1ece8d8c97d0/2---Faixa-comissao.jpg",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://decoims.com/lojastorra-2/856cdce3-2a36-40af-9e6f-94b9006157d4/2---faixa-mob.jpg",
+				"width": 500
+			},
+			"alt": "10% remuneração por venda | 10% Desconto com cupom | 0 Custo para participar | ∞ Vendas sem limite",
+			"href": "/"
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Clube Torra: Programa de Afiliados",
+			"section": ""
+		},
+		{
+			"__resolveType": "site/sections/BannerSlider.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"desktop": "https://decoims.com/lojastorra-2/44dc890d-a0a9-4ed4-af1e-fd80d396b72d/3---Passo-a-passo-copiar-2.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/202b608c-5dc9-4431-9dc1-9fba10952816/3---passo-a-passo-mob.jpg",
+					"alt": " PASSO A PASSO  Em menos de 5 minutos você já pode compartilhar e começar a ganhar. Cadastre-se na Awin Crie sua conta gratuita na plataforma Awin. Leva só alguns minutos. Acesse o programa Torra Encontre o programa Clube de Afiliados Torra e solicite sua aprovação. Gere seu link Escolha os produtos que você ama e gere seu link personalizado com rastreamento e compartilhe onde quiser.. Compartilhe Divulgue no Instagram, WhatsApp, TikTok, blog — onde quiser e para quem  Receba sua comissão A cada compra feita pelo seu link, 10% entram direto na sua conta.",
+					"gaEvent": {
+						"promotionName": "clube torra_passo a passo"
+					}
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/Paragraph.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"section": "<pre><code>&lt;div class=\"flex items-center justify-center\"&gt; &lt;div class=\"max-w-[1220px] mx-auto px-5 xl:px-0 pb-0 lg:pb-9 w-full flex flex-col items-center\"&gt; &lt;div class=\"flex flex-col lg:flex-row justify-center items-center lg:items-center relative w-full\"&gt; &lt;div class=\"gap-6 bg-white/90 rounded-[12px] left-0 z-20 w-full bottom-[49px] px-0 py-2 lg:px-6 lg:py-4 flex justify-center flex-col md:flex-row\"&gt; &lt;a class=\"font-lato min-h-[90px] text-center items-center leading-[1.5] rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://ui.awin.com/publisher-signup/br/awin/step1?advertiser=119557\" data-mce-style=\"color: #fff!important; text-decoration: none;\"&gt;INSCREVA-SE AGORA&lt;/a&gt;&lt;a class=\"font-lato min-h-[90px] text-center leading-[1.5] items-center rounded-full group lg:text-2xl hover:bg-primary-700 flex itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-secondary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin\" data-mce-style=\"color: #fff!important; text-decoration: none;\"&gt;JÁ FAZ PARTE?&lt;br&gt;ACESSE SUA CONTA&lt;/a&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</code></pre>"
+		},
+		{
+			"__resolveType": "site/sections/BannerSlider.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"desktop": "https://decoims.com/lojastorra-2/e9fec4e1-7d7b-4c35-9506-c9251b722c42/4---beneficios.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/0a8b1848-1ea6-48e6-9960-5f8c40fdf399/4---beneficios-mob.jpg",
+					"alt": " BENEFÍCIOS PARA VOCÊ  Mais do que comissão, você oferece vantagem real pra quem compra pelo seu link. Renda extra todo mês Ganhe comissão em cada venda gerada pelo seu link, sem limite de quanto você pode ganhar. Destaque: 10% de comissão Desconto exclusivo no link Quem comprar pelo seu link ganha desconto na hora — um diferencial que facilita muito a indicação. Destaque: 10% de desconto Cupom nominal para destaques Afiliados com bom desempenho recebem cupom com o próprio nome Painel completo de resultados Acompanhe cliques, conversões e comissões em tempo real pela plataforma Awin. Destaque: Via plataforma Awin Trabalhe no seu tempo Sem meta, sem horário. Compartilhe quando quiser e aproveite seu tempo da forma que faz mais sentido pra você. Produtos que todo mundo quer Torra tem moda feminina, masculina, infantil, calçados e muito mais. Sempre tem algo certo para o seu público.",
+					"gaEvent": {
+						"promotionName": "clube torra_beneficios"
+					}
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/BannerSlider.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"desktop": "https://decoims.com/lojastorra-2/444aa7ec-1c24-4181-a151-04a378ff1559/5---todos-querem-ser.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/34341a41-942e-4346-952e-45ad0ff879e4/5---todos-querem-mob.jpg",
+					"alt": " TODO MUNDO PODE SER UM AFILIADO Não importa o tamanho da sua audiência ou quantos seguidores você tem. Se você curte moda e quer uma renda extra, é pra você. Criadores de conteúdo ·  Profissionais liberais ·  Quem fica em casa ·  Estudantes ·  Influenciadores de moda ·  Quem ama comprar",
+					"gaEvent": {
+						"promotionName": "clube torra_todos podem ser afiliados"
+					}
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/BannerSlider.tsx",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"mode": "1920x550 | 570x650",
+			"banners": [
+				{
+					"desktop": "https://decoims.com/lojastorra-2/dabe2154-80c7-4969-892e-42ca142f385d/5---awin.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/d79f6315-75a6-41f0-9b90-d36d59b566e5/6---awin-mob.jpg",
+					"alt": " SEGURANÇA E TRANSPARÊNCIA DA AWIN Plataforma de afiliados líder mundial Rastreamento preciso de cada clique e venda Painel com dados em tempo real Pagamento automatizado e confiável Suporte dedicado para afiliados Cadastro gratuito e simples",
+					"gaEvent": {
+						"promotionName": "clube torra_segurança e transparencia awin"
+					}
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/FAQ.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"title": "Perguntas Frequentes",
+			"description": " Este FAQ contém informações sobre o Clube Torra — Programa de Afiliados. Todo conteúdo publicitário gerado por afiliados deve ser identificado como tal, em conformidade com o Guia de Marketing e Publicidade por Influenciadores Digitais do CONAR (edição 2026, vigente desde 1º/06/2026) e o Código de Defesa do Consumidor.",
+			"icon": "Questions",
+			"questions": [
+				{
+					"question": "O que é o Clube Torra - Programa de Afiliados?",
+					"answer": "<p>O Clube Torra é o programa de marketing de afiliados da Lojas Torra, operado em</p><p style=\"text-align: start\">parceria com a plataforma Awin. Qualquer pessoa pode se cadastrar gratuitamente, gerar</p><p style=\"text-align: start\">links rastreáveis dos produtos Torra e receber remuneração por cada venda aprovada</p><p style=\"text-align: start\">gerada pelo seu link ou cupom.<br><br></p>"
+				},
+				{
+					"question": "O que é a Awin?",
+					"answer": "<p>A Awin (CNPJ 14.182.871/0001-88) é a plataforma de marketing de afiliados parceira da</p><p style=\"text-align: start\">Torra. É por meio dela que você cria sua conta, gera links personalizados, acompanha</p><p style=\"text-align: start\">cliques e vendas em tempo real, e gerencia o recebimento das suas remunerações. A</p><p style=\"text-align: start\">Torra não realiza pagamentos diretos aos afiliados — todos os pagamentos são</p><p style=\"text-align: start\">realizados pela Awin.<br></p>"
+				},
+				{
+					"question": "Quanto custa participar?",
+					"answer": "<p>Nada. O cadastro é totalmente gratuito. Não há taxa de adesão, mensalidade ou valor</p><p style=\"text-align: start\">mínimo de investimento para começar.</p>"
+				},
+				{
+					"question": "As vendas são válidas para todas as lojas Torra?",
+					"answer": "<p>Não. A remuneração é gerada somente por compras realizadas na loja digital da Torra:</p><p style=\"text-align: start\">site <span style=\"color: #4805ff\">(</span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://lojastorra.com.br\"><span style=\"color: #4805ff\">lojastorra.com.br</span></a><span style=\"color: #4805ff\">)</span> e aplicativo. Compras nas lojas físicas não geram remuneração no</p><p style=\"text-align: start\">programa.</p>"
+				},
+				{
+					"question": "O que eu preciso para ser um afiliado?",
+					"answer": "<p>Para participar você precisa:</p><p style=\"text-align: start\">• Ter um canal de divulgação ativo: redes sociais, blog, site, canal de conteúdo,</p><p style=\"text-align: start\">WhatsApp ou outro meio digital.</p><p style=\"text-align: start\">• Ser maior de 18 anos (pessoa física) ou ter CNPJ ativo (pessoa jurídica).</p><p style=\"text-align: start\">• Aceitar os Termos Padrão Awin para Afiliados e os Termos e Condições do Clube</p><p style=\"text-align: start\">Torra.</p><p style=\"text-align: start\"><strong><span style=\"color: #b30000\">Importante:</span></strong><span style=\"color: #b30000\"> não são aceitos perfis que se passem pela Torra, utilizem dados de</span></p><p style=\"text-align: start\"><span style=\"color: #b30000\">clientes da empresa ou informações privilegiadas profissionais para gerar vendas.</span></p>"
+				},
+				{
+					"question": "Posso fazer mais de um cadastro?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: medium\">Não. É permitido apenas um cadastro por CPF ou CNPJ.</span></p>"
+				},
+				{
+					"question": "Preciso ter muitos seguidores?",
+					"answer": "<p>Não. O programa é aberto para qualquer pessoa, independentemente do tamanho da</p><p style=\"text-align: start\">audiência. Muitos afiliados começam compartilhando links com amigos, familiares e</p><p style=\"text-align: start\">contatos via WhatsApp. O que importa é a qualidade da indicação.</p>"
+				},
+				{
+					"question": "Quanto eu ganho de remuneração por venda?",
+					"answer": "<p>A remuneração por venda varia de acordo com o tipo de afiliado:</p><p style=\"text-align: start\">• Influenciadores e perfis de achadinhos: 10% por venda (e até 12% para parceiros</p><p style=\"text-align: start\">selecionados).</p><p style=\"text-align: start\">• Sites de cupom, cashback e fidelidade: 5% por venda.</p><p style=\"text-align: start\">A remuneração é calculada sobre o valor do pedido aprovado, com base no último clique</p><p style=\"text-align: start\">do comprador no link do afiliado dentro de um período de 15 dias (cookie de</p><p style=\"text-align: start\">rastreamento).</p>"
+				},
+				{
+					"question": "Quando recebo minha remuneração por venda aprovada?",
+					"answer": "<p>O pagamento segue as seguintes etapas:</p><p style=\"text-align: start\">• Cada venda é registrada em tempo real no painel Awin como \"pendente\".</p><p style=\"text-align: start\">• O período de validação é de até 60 dias após a venda — prazo necessário para</p><p style=\"text-align: start\">confirmação do pedido e exclusão de devoluções e cancelamentos.</p><p style=\"text-align: start\">• Após aprovação, a remuneração fica disponível para saque via Awin, respeitado</p><p style=\"text-align: start\">o calendário oficial de pagamentos da plataforma.</p><p style=\"text-align: start\">Remuneração mínima para saque: R$ 100,00. Saldos inferiores acumulam para o</p><p style=\"text-align: start\">próximo ciclo.</p>"
+				},
+				{
+					"question": "Se o cliente cancelar a compra ou exercer o direito de arrependimento, eu recebo a remuneração?",
+					"answer": "<p>Não. A remuneração é devida somente por vendas efetivamente aprovadas. Se o cliente</p><p style=\"text-align: start\">cancelar o pedido, devolver o produto ou exercer o direito de arrependimento previsto no</p><p style=\"text-align: start\">art. 49 do Código de Defesa do Consumidor — até 7 (sete) dias corridos após o</p><p style=\"text-align: start\">recebimento, nas compras realizadas pelo site ou aplicativo —, a venda não é aprovada e</p><p style=\"text-align: start\">nenhuma remuneração é gerada, ainda que a compra tenha sido feita por meio do seu</p><p style=\"text-align: start\">link ou cupom. É justamente para apurar cancelamentos, devoluções e arrependimentos</p><p style=\"text-align: start\">que existe o período de validação de até 60 dias. Caso a remuneração já tenha sido</p><p style=\"text-align: start\">validada e o cancelamento ocorra em seguida, o valor correspondente é estornado e</p><p style=\"text-align: start\">descontado em ciclos futuros de pagamento.</p>"
+				},
+				{
+					"question": "O valor da remuneração pode ser convertido em voucher ou crédito na Torra?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: medium\">Não. O pagamento da remuneração é depositado diretamente na conta bancária cadastrada na plataforma Awin. Não há conversão em vouchers, créditos de loja ou outros benefícios.</span></p>"
+				},
+				{
+					"question": "Existe limite de vendas ou de ganhos?",
+					"answer": "<p>Não há limite. Você pode gerar quantas vendas quiser e receberá remuneração por todas</p><p>as aprovadas. As remunerações são válidas somente para vendas realizadas através dos</p><p>links do site Lojas Torra parametrizados dentro da plataforma Awin.</p>"
+				},
+				{
+					"question": "Como devo identificar minhas publicações como publicitárias?",
+					"answer": "<p>Todo conteúdo em que você promove produtos Torra e recebe remuneração por isso é</p><p style=\"text-align: start\">publicidade e deve ser identificado. Use obrigatoriamente uma das expressões</p><p style=\"text-align: start\">recomendadas pelo CONAR:</p><p style=\"text-align: start\">• #publi (expressão padrão — Tabela CONAR 2026, p. 22)</p><p style=\"text-align: start\">• #publicidade (expressão padrão — Tabela CONAR 2026, p. 22)</p><p style=\"text-align: start\">• Funcionalidade de 'parceria paga' ou 'contém conteúdo promocional' das próprias</p><p style=\"text-align: start\">plataformas (Instagram, TikTok, YouTube)</p><p style=\"text-align: start\"><strong><span style=\"color: rgb(184, 0, 0)\">Evite:</span></strong><span style=\"color: rgb(184, 0, 0)\"> #parceiro, #colaboração (não suficientes — CONAR 2026). O uso de termos em</span></p><p style=\"text-align: start\"><span style=\"color: rgb(184, 0, 0)\">língua estrangeira como #ad, #adv ou #advertisement requer cautela: o CONAR 2026 (p.</span></p><p style=\"text-align: start\"><span style=\"color: rgb(184, 0, 0)\">23) os lista como expressões de uso contextual, exigindo avaliação da compreensão pelo</span></p><p style=\"text-align: start\"><span style=\"color: rgb(184, 0, 0)\">público impactado. Para o público Torra, prefira sempre #publi ou #publicidade. A</span></p><p style=\"text-align: start\"><span style=\"color: rgb(184, 0, 0)\">ausência de identificação pode resultar em responsabilização do afiliado e da Torra</span></p><p style=\"text-align: start\"><span style=\"color: rgb(184, 0, 0)\">perante o CONAR e o PROCON.</span></p>"
+				},
+				{
+					"question": "Posso divulgar nos meus canais como quiser?",
+					"answer": "<p><span style=\"font-size: 11pt\">Você tem liberdade para criar o conteúdo de divulgação, respeitando as seguintes regras:</span></p><p><span style=\"font-size: 11pt\">• Identificar sempre o caráter publicitário com #publi ou #publicidade (expressões</span></p><p><span style=\"font-size: 11pt\">padrão CONAR 2026, Tabela p. 22).</span></p><p><span style=\"font-size: 11pt\">• Não criar conteúdo enganoso, falso ou que deturpe as características dos</span></p><p><span style=\"font-size: 11pt\">produtos Torra.</span></p><p><span style=\"font-size: 11pt\">• Não se passar pela Torra nem criar perfis que imitem a marca.</span></p><p><span style=\"font-size: 11pt\">• Não usar dados de clientes da Torra ou informações obtidas em contexto</span></p><p><span style=\"font-size: 11pt\">profissional.</span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">• Não comprar palavras-chave do Google referentes à Torra ou termos relacionados à marca. </span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">• Não impulsionar conteúdos de terceiros com o link de afiliado sem autorização.</span></p>"
+				},
+				{
+					"question": "Posso ter um cupom com o meu nome?",
+					"answer": "<p>O cupom nominal é um benefício exclusivo para afiliados que se destacam no programa</p><p style=\"text-align: start\">por consistência nas indicações, bom volume de vendas e engajamento ao longo do</p><p style=\"text-align: start\">tempo. Ele é oferecido pela Torra mediante convite — não há como solicitar. As mesmas</p><p style=\"text-align: start\">regras de identificação publicitária se aplicam ao uso do cupom.</p>"
+				},
+				{
+					"question": "Como gerar links para produtos específicos?",
+					"answer": "<p>Use a ferramenta de Deeplink na plataforma Awin: copie a URL do produto desejado, cole</p><p style=\"text-align: start\">no gerador de Deeplink e seu link de afiliado será criado automaticamente com o</p><p style=\"text-align: start\">rastreamento configurado.</p>"
+				},
+				{
+					"question": "Posso impulsionar publicações com links de afiliado?",
+					"answer": "<p>A divulgação orgânica é permitida em qualquer canal. Para impulsionamento pago</p><p style=\"text-align: start\">(tráfego pago, mídia programática, links patrocinados), consulte previamente as políticas</p><p style=\"text-align: start\">da Awin e as regras do programa Torra, pois algumas verticais têm restrições específicas.</p><p style=\"text-align: start\">Em qualquer caso, a identificação publicitária é obrigatória.</p>"
+				},
+				{
+					"question": "Existe diferença entre afiliados Pessoa Física e Pessoa Jurídica?",
+					"answer": "<p>As taxas de remuneração são iguais. A diferença está no tratamento tributário:</p><p style=\"text-align: start\">• Pessoa Física: a Awin acrescenta 20% sobre o valor da remuneração no momento</p><p style=\"text-align: start\">do faturamento, correspondente ao INSS retido. O líquido recebido é equivalente</p><p style=\"text-align: start\">ao da PJ.</p><p style=\"text-align: start\">• Pessoa Jurídica: a remuneração é paga pelo valor contratado, cabendo à PJ</p><p style=\"text-align: start\">recolher os tributos aplicáveis ao seu regime.</p>"
+				},
+				{
+					"question": "A Torra pode alterar ou encerrar o programa?",
+					"answer": "<p>Sim. A Torra reserva-se o direito de alterar, suspender ou encerrar o programa de</p><p style=\"text-align: start\">afiliados, bem como revisar regras, benefícios e percentuais de remuneração. Alterações</p><p style=\"text-align: start\">relevantes serão comunicadas com antecedência mínima de 30 dias, salvo nos casos de</p><p style=\"text-align: start\">descumprimento das regras por parte do afiliado, que podem resultar em suspensão ou</p><p style=\"text-align: start\">encerramento imediato do cadastro.</p>"
+				},
+				{
+					"question": "Onde encontro mais informações e suporte?",
+					"answer": "<p><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">Para dúvidas operacionais, financeiras e técnicas sobre a plataforma, o suporte oficial é a Awin:</span></p><p><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">• FAQ completo Awin: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.awin.com/br/publisher-terms \"><span style=\"color: rgb(0, 64, 214); font-size: 12pt\">https://www.awin.com/br/publisher-terms</span></a></p><p><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">• Suporte Awin Brasil: </span></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:brazil-nb@awin.com\"><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">brazil-nb@awin.com </span></a></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"partnersuccess@awin.com\"><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">partnersuccess@awin.com</span></a></p><p><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">• Central do afiliado (painel): </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"http://ui.awin.com\"><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">ui.awin.com</span></a></p><p></p><p><strong><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">Não encontrou o que procurava?</span></strong><span style=\"color: rgb(0, 0, 0); font-size: 12pt\"> Acesse o FAQ completo da Awin ou entre em contato com o suporte da plataforma pelo e-mail </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:brazil-nb@awin.com\"><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">brazil-nb@awin.com</span></a><span style=\"color: rgb(0, 0, 0); font-size: 12pt\">. A Awin é a responsável oficial pelo suporte operacional do programa.</span></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/BannerFullWidth.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"desktop": {
+				"src": "https://decoims.com/lojastorra-2/8e07a0e9-22bc-4f7c-97d4-f97a6eb51023/7---CTA.jpg",
+				"width": 1920
+			},
+			"mobile": {
+				"src": "https://decoims.com/lojastorra-2/c2e70777-f82a-44ba-b74a-a63c42e85a3d/7---cta-1.jpg",
+				"width": 500
+			},
+			"alt": "Comece hoje. Ganhe agora. Cadastre-se na Awin e entre no Clube de Afiliados Torra em poucos minutos. Botão: Quero ser afiliado Torra →",
+			"href": "https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin"
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/clube-torra",
+		"title": "Clube de Afiliados Torra",
+		"description": ""
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/clube-torra",
+			"title": "Clube de Afiliados Torra",
+			"description": ""
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "716561",
+		"id": "716561",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 0,
+		"routePrimary": true,
+		"originalSlug": "/clube-torra",
+		"pageKind": "content"
+	}
+}

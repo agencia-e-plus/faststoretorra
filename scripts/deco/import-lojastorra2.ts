@@ -62,6 +62,7 @@ const TARGET_CONTENT_PATHS = new Set<string>([
 	'/institucional/cupons-pesquisa',
 	'/grupo-whatsapp',
 	'/regulamento-dia-das-criancas',
+	'/clube-torra',
 ]);
 
 type Rec = Record<string, unknown>;
@@ -456,6 +457,33 @@ function tBannerUnique(sec: Rec): Rec | null {
 	};
 }
 
+// TorraBanner "Banner Slider" → the rebuilt BannerSlider carousel (desktop/mobile slides + gaEvent).
+const SLIDER_MODES = new Set(['1920x550 | 570x650', '1920x350 | 570x650', '1920x350 | 720x750']);
+const GA_EVENT_KEYS = ['promotionID', 'promotionName', 'locationID', 'creativeName', 'creativeSlot'];
+function tBannerSlider(sec: Rec): Rec | null {
+	const page = asArray(sec.pages)[0];
+	if (!isRec(page)) return null;
+	const opts = isRec(page.sliderOptions) ? page.sliderOptions : page;
+	const banners = asArray(opts.banners)
+		.map((b) => ({
+			desktop: str(b.desktop) ?? '',
+			mobile: str(b.mobile) ?? '',
+			alt: str(b.alt) ?? '',
+			...(str(b.href) !== undefined ? { href: b.href } : {}),
+			...(isRec(b.gaEvent) ? { gaEvent: keep(b.gaEvent, GA_EVENT_KEYS) } : {}),
+		}))
+		.filter((b) => b.desktop || b.mobile);
+	if (!banners.length) return null;
+	const mode = str(opts.mode);
+	return {
+		__resolveType: 'site/sections/BannerSlider.tsx',
+		skipLazyLoadingSection: true,
+		sectionProps: DM,
+		...(mode && SLIDER_MODES.has(mode) ? { mode } : {}),
+		banners,
+	};
+}
+
 // BannerWithTitle → BannerFullWidth (its optional heading is dropped; unused on migrated pages).
 function tBannerWithTitle(sec: Rec): Rec | null {
 	if (!str(sec.desktop) && !str(sec.mobile)) return null;
@@ -575,6 +603,7 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	SearchStore: (s) => tOurStores(s),
 	ProductShelf: (s) => tProductShelf(s),
 	// mapped-onto-closest
+	BannerSlider: (s) => tBannerSlider(s),
 	BannerUnique: (s) => tBannerUnique(s),
 	BannerWithTitle: (s) => tBannerWithTitle(s),
 	TextSection: (s) => tTextSection(s),
