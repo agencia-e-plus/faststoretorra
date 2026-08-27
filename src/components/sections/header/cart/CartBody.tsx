@@ -46,8 +46,8 @@ export const CartBody = ({
 	};
 
 	return (
-		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl">
-			<div className="desktop-max-h-[799px] flex h-screen w-full max-w-[433px] flex-col items-center overflow-hidden bg-white">
+		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl" sideClassName="!bg-white">
+			<div className="desktop-max-h-[799px] flex h-dvh w-full max-w-[433px] flex-col items-center overflow-hidden bg-white">
 				<div className="flex w-full items-center justify-between py-5 pr-[14px] pl-[19px]">
 					<div className="flex items-center gap-2">
 						<span className="font-lato text-neutral-0 text-sm">Minha Sacola</span>
