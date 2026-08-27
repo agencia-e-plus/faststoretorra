@@ -1010,95 +1010,105 @@
       "__resolveType": "site/sections/BannerSlider.tsx"
     },
     {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        }
-      },
-      "sliderOptions": {
-        "banners": [
-          {
-            "gaEvent": {
-              "promotionName": "tendencias-de-moda_fiquepordentro_home"
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "16px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              }
             },
-            "matcherConfig": {},
-            "desktop": "https://assets.decocache.com/lojastorra-2/43fa1829-80fb-4d6c-9188-b6925f70b661/tendencias.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/1665e6a4-95ed-411b-98b9-3a48deea6429/tendencias.jpg",
-            "alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
-            "href": "/tendencias-de-moda"
+            "sliderOptions": {
+              "banners": [
+                {
+                  "gaEvent": {
+                    "promotionName": "tendencias-de-moda_fiquepordentro_home"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://assets.decocache.com/lojastorra-2/43fa1829-80fb-4d6c-9188-b6925f70b661/tendencias.jpg",
+                  "mobile": "https://assets.decocache.com/lojastorra-2/1665e6a4-95ed-411b-98b9-3a48deea6429/tendencias.jpg",
+                  "alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
+                  "href": "/tendencias-de-moda"
+                },
+                {
+                  "gaEvent": {
+                    "promotionName": "baixe-o-app_fiquepordentro_home"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
+                  "mobile": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
+                  "alt": "Baixe o APP Torra",
+                  "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+                },
+                {
+                  "gaEvent": {
+                    "promotionName": "blog_fiquepordentro_home"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
+                  "mobile": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
+                  "alt": "BLOG TORRA",
+                  "href": "https://blog.lojastorra.com.br/"
+                },
+                {
+                  "gaEvent": {
+                    "promotionName": "fretegratis_fiquepordentro_home"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
+                  "mobile": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
+                  "alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
+                  "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+                }
+              ],
+              "itemsPerDevice": {
+                "mobile": 1,
+                "tablet": 3,
+                "desktop": 3
+              },
+              "arrowControl": {
+                "hideControls": {},
+                "type": "v4"
+              },
+              "dotsControl": {
+                "hideControls": {},
+                "type": "v1"
+              },
+              "mode": "400x280 | 400x280",
+              "infinite": true,
+              "brightness": false,
+              "zoom": false,
+              "breathing": false
+            },
+            "titleOptions": {
+              "mobile": {
+                "center": true,
+                "line": false,
+                "uppercase": true,
+                "size": "Grande"
+              },
+              "desktop": {
+                "center": true,
+                "line": false,
+                "uppercase": true,
+                "size": "Grande"
+              },
+              "title": "Fique por Dentro"
+            },
+            "preload": true,
+            "__resolveType": "site/sections/BannerMosaic.tsx"
           },
-          {
-            "gaEvent": {
-              "promotionName": "baixe-o-app_fiquepordentro_home"
-            },
-            "matcherConfig": {},
-            "desktop": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
-            "mobile": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg",
-            "alt": "Baixe o APP Torra",
-            "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "blog_fiquepordentro_home"
-            },
-            "matcherConfig": {},
-            "desktop": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/9483a305-188e-4ac4-b39e-685a47df75d7/blog.jpg",
-            "alt": "BLOG TORRA",
-            "href": "https://blog.lojastorra.com.br/"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "fretegratis_fiquepordentro_home"
-            },
-            "matcherConfig": {},
-            "desktop": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
-            "alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
-            "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ],
-        "itemsPerDevice": {
-          "mobile": 1,
-          "tablet": 3,
-          "desktop": 3
-        },
-        "arrowControl": {
-          "hideControls": {},
-          "type": "v4"
-        },
-        "dotsControl": {
-          "hideControls": {},
-          "type": "v1"
-        },
-        "mode": "400x280 | 400x280",
-        "infinite": true,
-        "brightness": false,
-        "zoom": false,
-        "breathing": false
-      },
-      "titleOptions": {
-        "mobile": {
-          "center": true,
-          "line": false,
-          "uppercase": true,
-          "size": "Grande"
-        },
-        "desktop": {
-          "center": true,
-          "line": false,
-          "uppercase": true,
-          "size": "Grande"
-        },
-        "title": "Fique por Dentro"
-      },
-      "preload": true,
-      "__resolveType": "site/sections/BannerMosaic.tsx"
+        }
+      ]
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
