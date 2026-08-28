@@ -1,5 +1,7 @@
 import type { StoreOfferRoot, StoreProductRoot } from '@faststore/api';
 
+import { resolveAdditionalProperty, type AdditionalPropertyRoot } from './additionalProperty';
+
 export const productResolver = {
 	StoreProduct: {
 		customProperties: ({ isVariantOf }: StoreProductRoot) => {
@@ -10,6 +12,12 @@ export const productResolver = {
 			const { description } = isVariantOf;
 			return description;
 		},
+		/**
+		 * Extends native FastStore `additionalProperty` with cluster + category
+		 * entries so seal/timer matchers (`name === 'cluster' | 'category'`) work.
+		 */
+		additionalProperty: (root: StoreProductRoot) =>
+			resolveAdditionalProperty(root as StoreProductRoot & AdditionalPropertyRoot),
 	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {
