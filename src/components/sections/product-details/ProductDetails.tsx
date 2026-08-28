@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
@@ -22,10 +23,24 @@ const NotFound = () => (
 	</div>
 );
 
+/** Reseta o scroll ao entrar/voltar na PDP (mobile: Link+history podem restaurar posição). */
+function useResetPdpScroll(productKey: string | undefined) {
+	useEffect(() => {
+		window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+		// Next/browser podem restaurar o scroll após o paint no popstate — reforça no próximo frame.
+		const frame = window.requestAnimationFrame(() => {
+			window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+		});
+		return () => window.cancelAnimationFrame(frame);
+	}, [productKey]);
+}
+
 export const ProductDetails = (props: ProductDetailsProps) => {
 	const { sectionProps, pdpPriceBanners, shippingTexts, shippingVariant, renderOnlyShipping } = props;
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
+	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
+	useResetPdpScroll(productKey);
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
 	const wasNotFound = !isLoading && !product;
 

@@ -139,7 +139,6 @@ export const ProductCard = (props: ProductCardProps) => {
 	return (
 		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
 			<Link
-				scroll={false}
 				href={href}
 				className={twMerge(
 					'flex h-full flex-col overflow-hidden group-data-[cols-layout=cols-1]/gallery:flex-row',
