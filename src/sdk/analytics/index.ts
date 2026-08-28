@@ -13,7 +13,9 @@ import { installSuppressInitialPlpUrl } from '../search/suppressInitialPlpUrl';
 // cru e crasha a PLP. Instalado por último p/ ser o wrapper externo de push/replaceState
 // (normaliza antes de o guard de PLP inspecionar a URL). Ver normalizeLegacySortParam.ts.
 import { installNormalizeLegacySortParam } from '../search/normalizeLegacySortParam';
+import { installCaptureLandingSearchParams } from '../search/captureLandingSearchParams';
 
+installCaptureLandingSearchParams();
 installSuppressInitialPlpUrl();
 installNormalizeLegacySortParam();
 

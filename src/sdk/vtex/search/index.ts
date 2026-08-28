@@ -163,10 +163,14 @@ export const fromAdvancedProps = (props: AdvancedSearchProps): ClientManyProduct
 export const resolveSearchEngine = (
 	searchProps: SearchProps | undefined,
 	pageKind: 'search' | 'plp' | 'other' = 'other',
-	/** Campo CMS da seção Search Result (tem prioridade sobre searchProps.engine). */
+	/** Campo CMS da seção Search Result (tem prioridade sobre searchProps.engine em PLPs/LPs). */
 	sectionEngine?: SearchEngine,
 ): SearchEngine => {
 	if (!isAlgoliaConfigured() || !isAlgoliaEnvEnabled()) return 'vtex';
+
+	// /s: VTEX IS como em lojastorra.com.br (total ~4595, release_desc, sorts completos).
+	// Algolia na busca textual fica desligado até a produção Deco voltar a usá-lo.
+	if (pageKind === 'search') return 'vtex';
 
 	if (sectionEngine === 'algolia') return 'algolia';
 	if (sectionEngine === 'vtex') return 'vtex';
@@ -175,9 +179,6 @@ export const resolveSearchEngine = (
 
 	if (normalized.type === 'advanced' && normalized.engine === 'algolia') return 'algolia';
 	if (normalized.type === 'advanced' && normalized.engine === 'vtex') return 'vtex';
-
-	// Default: Algolia only on the textual search page when env is on.
-	if (pageKind === 'search') return 'algolia';
 
 	return 'vtex';
 };

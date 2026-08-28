@@ -57,7 +57,7 @@ export interface Props {
 	};
 	/**
 	 * @title Motor de busca
-	 * @description Alterna a vitrine entre Algolia e VTEX Intelligent Search. Se vazio: página /s usa Algolia (com NEXT_PUBLIC_ALGOLIA_ENABLED) e PLP de categoria usa VTEX. Só vale para busca avançada (não cluster/SKUs/produtos fixos).
+	 * @description Alterna a vitrine entre Algolia e VTEX Intelligent Search. A página /s usa sempre VTEX (paridade com a produção). Em PLPs/LPs, o CMS pode optar por Algolia; nesse caso só relevância/preço têm réplica Algolia.
 	 */
 	engine?:
 		| /**

@@ -18,6 +18,7 @@ export const mapSortToAlgoliaIndex = (sort?: AlgoliaSearchSort | string | null):
 	}
 };
 
+/** Sorts com réplica Algolia. Demais opções da PLP só existem no VTEX IS. */
 export const ALGOLIA_SORT_OPTIONS: { value: AlgoliaSearchSort; label: string }[] = [
 	{ value: 'score_desc', label: 'Relevância' },
 	{ value: 'price_asc', label: 'Menor preço' },

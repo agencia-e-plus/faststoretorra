@@ -28,7 +28,9 @@ module.exports = {
 
 	// Platform specific configs for API
 	api: {
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torrafaststore',
+		// Conta de catálogo/IS da loja (paridade com Deco/produção). O projeto CP/WebOps
+		// continua em `contentSource.project: torrafaststore`.
+		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
 		workspace: 'master',
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,

@@ -13,6 +13,7 @@ export const SORT_OPTIONS: { value: SearchSort; label: string }[] = [
 	{ value: 'price_desc', label: 'Maior preço' },
 ];
 
+/** VTEX: lista completa. Algolia: só réplicas (relevância + preço). */
 export function getSortOptions(searchEngine: 'vtex' | 'algolia' = 'vtex') {
 	return searchEngine === 'algolia' ? ALGOLIA_SORT_OPTIONS : SORT_OPTIONS;
 }

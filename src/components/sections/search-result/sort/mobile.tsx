@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { useSearchResultContext } from '../SearchResultContext';
 import { Icon } from '../../../ui/Icon';
-import { SORT_OPTIONS, type SearchSort } from '.';
+import { getSortOptions, type SearchSort } from '.';
 
 /**
  * Mobile — sheet inferior + overlay (como ordenação no `FloatingControls` da Deco).
@@ -9,7 +9,8 @@ import { SORT_OPTIONS, type SearchSort } from '.';
  */
 export const SortSelectorMobile = () => {
 	const [open, setOpen] = useState(false);
-	const { sort, setSort } = useSearchResultContext();
+	const { sort, setSort, searchEngine } = useSearchResultContext();
+	const sortOptions = getSortOptions(searchEngine);
 	const headingId = useId();
 
 	const applySort = useCallback(
@@ -71,7 +72,7 @@ export const SortSelectorMobile = () => {
 						</div>
 						<div className="border-neutral-3 border-t pt-4">
 							<ul className="grid gap-y-5">
-								{SORT_OPTIONS.map(({ value, label }) => (
+								{sortOptions.map(({ value, label }) => (
 									<li key={value} className="pl-5">
 										<button
 											type="button"

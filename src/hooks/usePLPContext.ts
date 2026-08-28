@@ -27,6 +27,7 @@ import {
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
+import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
 
 export type Facet = Filter_FacetsFragment;
 export type SelectedFacet = IStoreSelectedFacet;
@@ -79,6 +80,7 @@ export type ContextData = {
 };
 
 type FetchedPages = Record<number, Product[]>;
+type FetchedInsightHits = Record<number, NonNullable<AlgoliaInsights['hits']>>;
 
 const buildProductSearchProps = (
 	searchProps: SearchResultSearchProps | undefined,
@@ -127,11 +129,17 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const plpContext = usePLP();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
+	const [fetchedInsightHits, setFetchedInsightHits] = useState<FetchedInsightHits>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
 			.sort((a, b) => Number(a) - Number(b))
 			.flatMap((pageKey) => fetchedPages[Number(pageKey)]);
 	}, [fetchedPages]);
+	const allInsightHits = useMemo(() => {
+		return Object.keys(fetchedInsightHits)
+			.sort((a, b) => Number(a) - Number(b))
+			.flatMap((pageKey) => fetchedInsightHits[Number(pageKey)]);
+	}, [fetchedInsightHits]);
 
 	const searchState = useSearch();
 	const { state, setState, itemsPerPage, setItemsPerPage } = searchState;
@@ -166,6 +174,12 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			itemsPerPage,
 		);
 
+		// Template Search do FastStore materializa score_desc; Deco/PLP usam release_desc.
+		// Só força o default da loja quando a URL de entrada não trazia sort explícito.
+		if (pageKind === 'search' && !landingSearchHadSort()) {
+			initialState.sort = DEFAULT_PLP_SORT;
+		}
+
 		if (initialState.itemsPerPage) {
 			setItemsPerPage(initialState.itemsPerPage);
 		}
@@ -184,7 +198,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 				page: 0,
 			});
 		}
-	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage]);
+	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
 
 	const queryKey = useMemo(
 		() =>
@@ -196,6 +210,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 				selectedFacets,
 				itemsPerPage,
 				searchEngine,
+				useAlgolia,
 			}),
 		[
 			searchProps,
@@ -205,6 +220,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			selectedFacets,
 			itemsPerPage,
 			searchEngine,
+			useAlgolia,
 		],
 	);
 
@@ -213,6 +229,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	useEffect(() => {
 		if (lastQueryKeyRef.current !== null && lastQueryKeyRef.current !== queryKey) {
 			setFetchedPages({});
+			setFetchedInsightHits({});
 			totalCountRef.current = 0;
 		}
 
@@ -263,16 +280,25 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const pageProducts = useAlgolia ? algoliaListing.products : isProducts;
 	const totalCount = useAlgolia ? algoliaListing.totalCount : isTotalCount;
 	const availableFacets = useAlgolia ? algoliaListing.availableFacets : isFacets;
-	const algoliaInsights = useAlgolia ? algoliaListing.algoliaInsights : null;
+	const pageAlgoliaInsights = useAlgolia ? algoliaListing.algoliaInsights : null;
 
 	useEffect(() => {
-		if (useAlgolia) return;
 		if (isLoading || !pageProducts.length) return;
 		setFetchedPages((prev) => {
 			if (prev[page]?.length) return prev;
 			return { ...prev, [page]: pageProducts };
 		});
-	}, [pageProducts, page, isLoading, useAlgolia]);
+	}, [pageProducts, page, isLoading]);
+
+	useEffect(() => {
+		if (!useAlgolia || isLoading) return;
+		const hits = pageAlgoliaInsights?.hits;
+		if (!hits?.length) return;
+		setFetchedInsightHits((prev) => {
+			if (prev[page]?.length) return prev;
+			return { ...prev, [page]: hits };
+		});
+	}, [useAlgolia, isLoading, page, pageAlgoliaInsights]);
 
 	useEffect(() => {
 		if (totalCount > 0) {
@@ -281,9 +307,19 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	}, [totalCount]);
 
 	const stableTotalCount = totalCount > 0 ? totalCount : totalCountRef.current;
-	const displayedProducts = useAlgolia ? pageProducts : allProducts;
+	const displayedProducts = allProducts;
 	const isInitialLoading = isLoading && displayedProducts.length === 0;
-	const isLoadingMore = !useAlgolia && isLoading && allProducts.length > 0;
+	const isLoadingMore = isLoading && allProducts.length > 0;
+
+	const algoliaInsights = useMemo((): AlgoliaInsights | null => {
+		if (!useAlgolia) return null;
+		if (!allInsightHits.length) return pageAlgoliaInsights;
+		return {
+			indexName: pageAlgoliaInsights?.indexName ?? '',
+			queryId: pageAlgoliaInsights?.queryId ?? '',
+			hits: allInsightHits,
+		};
+	}, [useAlgolia, allInsightHits, pageAlgoliaInsights]);
 
 	const toggleFacet = useCallback(
 		(facet: SelectedFacet, unique = false) => {
@@ -360,7 +396,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		loadNextProducts,
 		itemsPerPage,
 		searchEngine,
-		enableInfiniteScroll: !useAlgolia,
+		enableInfiniteScroll: true,
 		algoliaInsights,
 	};
 };
