@@ -8,20 +8,6 @@
 			"__faststoreSkipRender": true
 		},
 		{
-			"sectionProps": {
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"section": "<p>.</p>\n",
-			"__resolveType": "site/sections/Paragraph.tsx"
-		},
-		{
 			"__resolveType": "footer",
 			"__faststoreSkipRender": true
 		}
@@ -38,12 +24,7 @@
 		"sourceOrder": 5,
 		"routePrimary": true,
 		"originalSlug": null,
-		"sectionIds": [null, "1782826442578", null],
-		"draftjs": [
-			{
-				"path": "sections[1].data.section",
-				"value": "{\"blocks\":[{\"key\":\"dsho6\",\"text\":\".\",\"type\":\"unstyled\",\"depth\":0,\"inlineStyleRanges\":[],\"entityRanges\":[],\"data\":{}}],\"entityMap\":{}}"
-			}
-		]
+		"sectionIds": [null, null],
+		"draftjs": []
 	}
 }

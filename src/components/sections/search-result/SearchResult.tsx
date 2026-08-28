@@ -53,6 +53,7 @@ export const SearchResult = (props: SearchResultProps) => {
 	const listId = slugify(listName, { lower: true });
 	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
 	const hasBreadcrumb = (breadcrumbList?.itemListElement?.length ?? 0) > 0;
+	const hasProducts = totalCount > 0 || products.length > 0;
 
 	useEffect(() => {
 		if (!isLoading) setShowSkeleton(false);
@@ -84,14 +85,21 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{(totalCount > 0 || products.length > 0) && (
+					{showSkeleton && !hasProducts ? (
+						<div
+							className="a-skeleton container-center mb-10 min-h-[50vh] w-full rounded"
+							aria-busy="true"
+							aria-label="Carregando produtos"
+						/>
+					) : null}
+					{hasProducts ? (
 						<ProductGallery
 							filterSetup={filterSetup}
 							floatingControls={floatingControls}
 							renderModalBuy={renderModalBuy}
 							renderSimilars={renderModalSimilars}
 						/>
-					)}
+					) : null}
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>

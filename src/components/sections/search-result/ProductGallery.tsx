@@ -25,8 +25,7 @@ const ProductGalleryContent = ({
 	renderModalBuy = false,
 	renderSimilars = true,
 }: ProductGalleryProps) => {
-	const { isLoading, products, totalCount, enableInfiniteScroll, algoliaInsights, searchEngine } =
-		useSearchResultContext();
+	const { products, totalCount, enableInfiniteScroll, algoliaInsights, searchEngine } = useSearchResultContext();
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
 	const { isMobile, isLoading: isDeviceLoading } = useDevice();
@@ -44,7 +43,7 @@ const ProductGalleryContent = ({
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
 			<DesktopFacets filterSetup={filterSetup} />
-			<div data-show-skeleton={isLoading ? '' : undefined} className="flex grow flex-col">
+			<div className="flex grow flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 					<div className="flex w-full justify-between px-2 lg:px-0">
 						<span className="text-neutral-0 font-lato text-sm">
