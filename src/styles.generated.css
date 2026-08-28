@@ -1110,6 +1110,19 @@
   :is(.validator:user-invalid, .validator:has(:user-invalid), .validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .validator-hint {
     display: revert-layer;
   }
+  @layer daisyui.l1.l2 {
+    .collapse-open {
+      grid-template-rows: max-content 1fr;
+    }
+    .collapse-open  > .collapse-content {
+      content-visibility: visible;
+      min-height: fit-content;
+      padding-bottom: 1rem;
+      @supports not (content-visibility: visible) {
+        visibility: visible;
+      }
+    }
+  }
   .collapse {
     visibility: collapse;
   }
@@ -3873,6 +3886,9 @@
   .h-px {
     height: 1px;
   }
+  .h-screen {
+    height: 100vh;
+  }
   .max-h-11 {
     max-height: calc(var(--spacing) * 11);
   }
@@ -4393,6 +4409,9 @@
   }
   .flex-shrink-0 {
     flex-shrink: 0;
+  }
+  .shrink {
+    flex-shrink: 1;
   }
   .shrink-0 {
     flex-shrink: 0;
@@ -7047,6 +7066,9 @@
     }
     .desktop\:gap-y-5 {
       row-gap: calc(var(--spacing) * 5);
+    }
+    .desktop\:\!bg-transparent {
+      background-color: transparent !important;
     }
     .desktop\:text-xs {
       font-size: var(--text-xs);

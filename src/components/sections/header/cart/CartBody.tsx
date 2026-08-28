@@ -46,7 +46,7 @@ export const CartBody = ({
 	};
 
 	return (
-		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl" sideClassName="!bg-white">
+		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl" sideClassName="!bg-white desktop:!bg-transparent">
 			<div className="desktop-max-h-[799px] flex h-dvh w-full max-w-[433px] flex-col items-center overflow-hidden bg-white">
 				<div className="flex w-full shrink-0 items-center justify-between py-5 pr-[14px] pl-[19px]">
 					<div className="flex items-center gap-2">
@@ -81,7 +81,7 @@ export const CartBody = ({
 						</div>
 
 						{/* Cart Items */}
-						<ul className="divide-neutral-4 scrollbar divide-y-px flex w-full min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4">
+						<ul className="divide-neutral-4 scrollbar divide-y-px flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4">
 							{items.map((item, index) => (
 								<li>
 									<CartItem
