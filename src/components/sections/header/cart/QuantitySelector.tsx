@@ -42,6 +42,9 @@ function QuantitySelector({ handleUpdateQuantity, quantity, disabled, loading, v
 				min={1}
 				value={quantity}
 				disabled={disabled}
+				onChange={() => {
+					/* quantity commits on blur; controlled value needs onChange for React */
+				}}
 				onBlur={(e) => handleUpdateQuantity(e.currentTarget.valueAsNumber)}
 				maxLength={3}
 				size={3}

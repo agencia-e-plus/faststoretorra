@@ -82,8 +82,8 @@ export const CartBody = ({
 
 						{/* Cart Items */}
 						<ul className="divide-neutral-4 scrollbar divide-y-px flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4">
-							{items.map((item, index) => (
-								<li>
+							{items.map((item) => (
+								<li key={item.id}>
 									<CartItem
 										item={item}
 										locale={locale}
