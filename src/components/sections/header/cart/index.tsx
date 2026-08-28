@@ -1,11 +1,12 @@
 import { CartButton } from './CartButton';
 import { CartBody } from './CartBody';
 
+/** Ícone do carrinho — pode aparecer em mobile e desktop. */
 export const Cart = () => {
-	return (
-		<div>
-			<CartButton />
-			<CartBody />
-		</div>
-	);
+	return <CartButton />;
+};
+
+/** Drawer do minicart — deve existir uma única instância no Header. */
+export const CartDrawer = () => {
+	return <CartBody />;
 };

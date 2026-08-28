@@ -7,6 +7,11 @@ export const fragment = gql(`
 				slas {
 					id
 					name
+					carrier
+					price
+					shippingEstimate
+					localizedEstimates
+					deliveryChannel
 					pickupPointId
 					pickupDistance
 					pickupStoreInfo {

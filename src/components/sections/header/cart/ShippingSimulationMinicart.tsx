@@ -50,7 +50,7 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 				setLoading(true);
 
 				const result = await simulate({
-					postalCode,
+					postalCode: postalCode.replace(/\D/g, ''),
 					country: COUNTRY,
 					items: items.map(({ id, seller, quantity }) => ({
 						id,
@@ -65,13 +65,23 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 						.filter((sla): sla is ShippingSla => sla != null) ?? [];
 
 				const minPrice = getMinDeliveryPrice(simulationSlas);
+
+				if (!simulationSlas.length || minPrice == null) {
+					clearSimulation();
+					setErrorMessage('Não encontramos frete para este CEP.');
+					return;
+				}
+
 				setSimulation(simulationSlas, minPrice);
 				setErrorMessage('');
+			} catch {
+				clearSimulation();
+				setErrorMessage('Não foi possível calcular o frete. Tente novamente.');
 			} finally {
 				setLoading(false);
 			}
 		},
-		[items, postalCode, setSimulation, simulate],
+		[clearSimulation, items, postalCode, setSimulation, simulate],
 	);
 
 	const handleClear = () => {
@@ -122,6 +132,7 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 						</Button>
 					)}
 				</div>
+				{errorMessage ? <span className="text-xs text-red-400">{errorMessage}</span> : null}
 			</form>
 		</div>
 	);
