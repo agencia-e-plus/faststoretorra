@@ -23,8 +23,8 @@
           "marginBottom": "0px"
         },
         "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginTop": "32px",
+          "marginBottom": "16px"
         }
       },
       "engine": "algolia",
