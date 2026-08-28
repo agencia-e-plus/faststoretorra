@@ -47,3 +47,5 @@ algolia.local
 # faststore
 /.faststore
 lighthouserc.js
+
+lt.log
