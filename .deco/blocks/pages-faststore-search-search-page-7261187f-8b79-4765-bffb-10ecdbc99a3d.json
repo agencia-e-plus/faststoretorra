@@ -8,11 +8,6 @@
       "__faststoreSkipRender": true
     },
     {
-      "icon": "House",
-      "alt": "All Products result!!",
-      "__resolveType": "site/sections/Breadcrumb.tsx"
-    },
-    {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
       "items": [
         {
