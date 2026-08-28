@@ -239,7 +239,10 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "site/sections/StaticBreadcrumb.tsx"
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "items": [
+        {}
+      ]
     }
   ],
   "__settings": {
