@@ -11,7 +11,7 @@
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
       "items": [
         {
-          "label": "Busca",
+          "label": "Buscas",
           "url": "/s"
         }
       ]
