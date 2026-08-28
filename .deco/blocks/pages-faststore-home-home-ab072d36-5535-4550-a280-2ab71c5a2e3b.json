@@ -655,21 +655,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Básicos - Tudo com 25% Off_home-middle1"
+            "promotionName": " Olympikus a partir de 199,99_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-10T11:59:00.000Z",
+                "start": "2026-08-31T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-08-24T11:59:00.000Z"
+                "end": "2026-09-07T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/0e1e2ddf-b7d9-44e2-8d36-68c061f977c2-1920x350px.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/b515df7c-3267-4c76-b05e-4bdb50006f02-570x650px-mob.jpg",
-          "href": "https://www.lojastorra.com.br/5844?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
-          "alt": "Básicos - Tudo com 25% Off"
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/a322613c-9a82-43b5-86f6-f1f0207dc771-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/303d8c85-fcaa-4bc7-ad14-2247d5b5ca9e-570x650px-mobile.jpg",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=olympikus&page=1",
+          "alt": " Olympikus a partir de 199,99"
         },
         {
           "target": false,
