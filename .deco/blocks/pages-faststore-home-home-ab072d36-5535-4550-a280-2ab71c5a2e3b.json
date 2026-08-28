@@ -948,6 +948,25 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": " Banho - 2° peça com 25%Off_home-full"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-08-31T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/3180934a-8014-424f-92a9-0096bedf599e-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/cdec49a3-645c-43b8-9447-f6b5c31d0cac-570x650px-mobile.jpg",
+          "alt": " Banho - 2° peça com 25%Off",
+          "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "L3P2 Lingerie_home-full"
           },
           "matcherConfig": {
