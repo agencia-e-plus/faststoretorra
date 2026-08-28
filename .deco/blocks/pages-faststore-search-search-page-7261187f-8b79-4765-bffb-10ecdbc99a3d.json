@@ -13,6 +13,15 @@
       "__resolveType": "site/sections/Breadcrumb.tsx"
     },
     {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "items": [
+        {
+          "label": "Busca",
+          "url": "/s"
+        }
+      ]
+    },
+    {
       "sectionProps": {
         "mobile": {
           "marginTop": "0px",
@@ -237,15 +246,6 @@
     {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
-    },
-    {
-      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
-      "items": [
-        {
-          "label": "Busca",
-          "url": "/s"
-        }
-      ]
     }
   ],
   "__settings": {
