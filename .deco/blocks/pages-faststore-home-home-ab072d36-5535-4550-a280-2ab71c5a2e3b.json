@@ -24,26 +24,6 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/4ec9cd59-5238-42c8-b151-2eb9560e1bba-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/67d5412e-5bc5-4766-b079-e7e36d2ae8a0-570x650px-mobile.jpg",
-          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
-          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
             "promotionName": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
@@ -60,6 +40,26 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/08/900c4d51-5c81-4721-9ed5-d52ac0fe5984-570x650px-mobile.jpg",
           "alt": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99 ",
           "href": "/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-08-24T11:59:00.000Z",
+                "end": "2026-08-31T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/08/4ec9cd59-5238-42c8-b151-2eb9560e1bba-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/08/67d5412e-5bc5-4766-b079-e7e36d2ae8a0-570x650px-mobile.jpg",
+          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
+          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
