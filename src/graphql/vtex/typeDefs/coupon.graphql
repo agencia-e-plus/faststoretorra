@@ -1,6 +1,41 @@
+"""
+Mensagem retornada pelo Checkout ao aplicar cupom.
+"""
+type OrderFormCouponMessage {
+	code: String
+	text: String
+}
+
+"""
+Resultado da aplicação de cupom no orderForm.
+"""
+type ApplyOrderFormCouponResult {
+	"""
+	Código do cupom aplicado (null se removido / rejeitado).
+	"""
+	coupon: String
+
+	"""
+	Mensagens do orderForm (ex.: couponNotFound, couponExpired).
+	"""
+	messages: [OrderFormCouponMessage!]!
+}
+
 extend type Query {
 	"""
 	Verifica se um cupom existe no Master Data (entidade CO).
 	"""
 	masterdataCouponExists(name: String!): Boolean!
+
+	"""
+	Cupom atualmente aplicado no orderForm (marketingData.coupon), ou null.
+	"""
+	orderFormCoupon(orderFormId: String!): String
+}
+
+extend type Mutation {
+	"""
+	Aplica ou remove (text vazio) um cupom no orderForm via Checkout API (server-side).
+	"""
+	applyOrderFormCoupon(orderFormId: String!, text: String!): ApplyOrderFormCouponResult!
 }

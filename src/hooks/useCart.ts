@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
-import { storeUrl } from '../../discovery.config';
 import { Product, getProductPricing, getProductSizes } from '../sdk/vtex/product';
+import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 
 export interface CartItemImage {
 	url: string;
@@ -185,24 +185,17 @@ export function useCart() {
 	const { getItem, inCart, isEmpty } = cartStore;
 
 	const { addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart } = cartMutations;
+	const { applyCoupon } = useApplyOrderFormCoupon();
 
 	const addCoupon = useCallback(
 		async (code: string) => {
 			const { id } = cart;
-			const url = `${storeUrl}/api/checkout/pub/orderForm/${id}/coupons`;
 
 			if (!id) throw new Error('Cart ID is not available');
 
-			fetch(url, {
-				method: 'POST',
-				body: JSON.stringify({ text: code }),
-				headers: {
-					Accept: 'application/json',
-					'Content-Type': 'application/json',
-				},
-			}).catch((error) => console.log('Erro', error));
+			await applyCoupon(id, code);
 		},
-		[cart],
+		[cart, applyCoupon],
 	);
 
 	const addItem = useCallback(
