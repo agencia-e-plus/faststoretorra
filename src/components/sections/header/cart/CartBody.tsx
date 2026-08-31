@@ -34,8 +34,10 @@ export const CartBody = ({
 	const shippingPrice = useShippingStore((state) => state.shippingPrice);
 
 	const isEmpty = items.length === 0;
+	// Shipping simulation expects the SKU id — cart `item.id` is a composite
+	// (`sku::seller::…`) from ValidateCart and returns empty logisticsInfo.
 	const shippingItems = items.map((item) => ({
-		id: item.id,
+		id: item.itemOffered.sku,
 		seller: item.seller.identifier,
 		quantity: item.quantity,
 	}));
