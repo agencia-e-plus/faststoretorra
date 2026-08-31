@@ -564,6 +564,48 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Camisetas",
+                  "url": "/masculino/camisetas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Polos",
+                  "url": "/masculino/polos"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Camisas",
+                  "url": "/masculino/camisas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Regatas",
+                  "url": "/masculino/regatas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Calças",
+                  "url": "/masculino/calcas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Shorts e bermudas",
+                  "url": "/masculino/shorts-e-bermudas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Moletons",
                   "url": "/masculino/moletons"
                 }
@@ -585,48 +627,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Camisetas",
-                  "url": "/masculino/camisetas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Calças",
-                  "url": "/masculino/calcas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Polos",
-                  "url": "/masculino/polos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Shorts e bermudas",
-                  "url": "/masculino/shorts-e-bermudas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Regatas",
-                  "url": "/masculino/regatas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Camisas",
-                  "url": "/masculino/camisas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Calçados",
                   "url": "/calcados/masculino-calcados"
                 }
@@ -634,15 +634,15 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Cintos, Bolsas e Chapéus",
-                  "url": "/acessorios/masculino"
+                  "text": "Relógios",
+                  "url": "/relogios/masculinos"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Relógios",
-                  "url": "/relogios/masculinos"
+                  "text": "Cintos, Bolsas e Chapéus",
+                  "url": "/acessorios/masculino"
                 }
               }
             ]
@@ -671,13 +671,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Personagens",
-                  "url": "/personagens/masculino-personagens"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Esporte e Fitness",
                   "url": "/esporte/esporte-masculino"
                 }
@@ -687,6 +680,13 @@
                   "highlightType": "regular",
                   "text": "Surf e Praia",
                   "url": "/masculino/surf-e-praia"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Personagens",
+                  "url": "/personagens/masculino-personagens"
                 }
               }
             ]
@@ -731,20 +731,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/plus-size/masculino-plus-size/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Suéteres e Tricôs",
-                  "url": "/plus-size/masculino-plus-size/sueteres-e-tricos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Camisetas",
                   "url": "/plus-size/masculino-plus-size/camisetas"
                 }
@@ -752,22 +738,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Jeans",
-                  "url": "/jeans/masculino-plus-size-jeans"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Regatas",
-                  "url": "/plus-size/masculino-plus-size/regatas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Shorts e bermudas",
-                  "url": "/plus-size/masculino-plus-size/shorts-e-bermudas"
+                  "text": "Polos",
+                  "url": "/plus-size/masculino-plus-size/polos"
                 }
               },
               {
@@ -780,6 +752,13 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Regatas",
+                  "url": "/plus-size/masculino-plus-size/regatas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Calças",
                   "url": "/plus-size/masculino-plus-size/calcas"
                 }
@@ -787,8 +766,36 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Shorts e bermudas",
+                  "url": "/plus-size/masculino-plus-size/shorts-e-bermudas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Moletons",
+                  "url": "/plus-size/masculino-plus-size/moletons"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Casacos e Jaquetas",
                   "url": "/plus-size/masculino-plus-size/casacos-e-jaquetas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Suéteres e Tricôs",
+                  "url": "/plus-size/masculino-plus-size/sueteres-e-tricos"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Jeans",
+                  "url": "/jeans/masculino-plus-size-jeans"
                 }
               },
               {
@@ -803,13 +810,6 @@
                   "highlightType": "regular",
                   "text": "Personagens",
                   "url": "/plus-size/masculino-plus-size/personagens"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Polos",
-                  "url": "/plus-size/masculino-plus-size/polos"
                 }
               },
               {
