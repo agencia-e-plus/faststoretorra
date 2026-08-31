@@ -505,44 +505,16 @@
               },
               {
                 "label": {
-                  "highlightType": "regular",
-                  "text": "Demillus",
-                  "url": "/demillus"
+                  "text": "Biotipo",
+                  "url": "/biotipo",
+                  "highlightType": "regular"
                 }
               },
               {
                 "label": {
+                  "url": "/berry---co-",
                   "highlightType": "regular",
-                  "text": "Delcotton",
-                  "url": "/delcotton"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "DelRio",
-                  "url": "/feminino/delrio"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Dilady",
-                  "url": "/dilady"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Disney",
-                  "url": "/feminino/disney"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Marguerite",
-                  "url": "/marguerite"
+                  "text": "Berry & Co"
                 }
               },
               {
@@ -555,8 +527,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Trifil",
-                  "url": "/trifil"
+                  "text": "Marguerite",
+                  "url": "/marguerite"
                 }
               },
               {
@@ -569,8 +541,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Zee Rucci",
-                  "url": "/feminino/zee-rucci"
+                  "text": "Disney",
+                  "url": "/feminino/disney"
                 }
               }
             ]
