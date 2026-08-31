@@ -417,9 +417,9 @@
                 "urlRegex": "/"
               },
               {
-                "start": "2026-08-31T11:59:00.000Z",
+                "start": "2026-08-31T03:00:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-07T11:59:00.000Z"
+                "end": "2026-09-07T03:00:00.000Z"
               }
             ]
           },
@@ -1184,6 +1184,9 @@
         }
       },
       "__resolveType": "site/sections/KonfidencyReviews.tsx"
+    },
+    {
+      "__resolveType": "Newsletter"
     },
     {
       "__resolveType": "footer",
