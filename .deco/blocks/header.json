@@ -177,27 +177,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/feminino/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Casacos e jaquetas",
-                  "url": "/feminino/casacos-e-jaquetas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Cardigans e suéteres",
-                  "url": "/feminino/cardigans-e-sueteres"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Blusas",
                   "url": "/feminino/blusas"
                 }
@@ -233,13 +212,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Calçados",
-                  "url": "/calcados/feminino-calcados"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Camisas",
                   "url": "/feminino/camisas"
                 }
@@ -247,8 +219,29 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Cintos, Bolsas e Chapéus",
-                  "url": "/acessorios/feminino"
+                  "text": "Moletons",
+                  "url": "/feminino/moletons"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Casacos e jaquetas",
+                  "url": "/feminino/casacos-e-jaquetas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Cardigans e suéteres",
+                  "url": "/feminino/cardigans-e-sueteres"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Calçados",
+                  "url": "/calcados/feminino-calcados"
                 }
               },
               {
@@ -256,6 +249,13 @@
                   "highlightType": "regular",
                   "text": "Relógios",
                   "url": "/relogios/femininos"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Cintos, Bolsas e Chapéus",
+                  "url": "/acessorios/feminino"
                 }
               }
             ]
@@ -270,13 +270,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Básicos",
-                  "url": "/basicos/feminino"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Jeans",
                   "url": "/jeans/feminino-jeans"
                 }
@@ -284,8 +277,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Personagens",
-                  "url": "/personagens/feminino-personagens"
+                  "text": "Básicos",
+                  "url": "/basicos/feminino"
                 }
               },
               {
@@ -300,6 +293,13 @@
                   "highlightType": "regular",
                   "text": "Moda praia",
                   "url": "/feminino/moda-praia"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Personagens",
+                  "url": "/personagens/feminino-personagens"
                 }
               }
             ]
@@ -386,6 +386,48 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Blusas",
+                  "url": "/plus-size/feminino-plus-size/blusas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Vestidos e macacões",
+                  "url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Calças",
+                  "url": "/plus-size/feminino-plus-size/calcas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Shorts e bermudas",
+                  "url": "/plus-size/feminino-plus-size/shorts-e-bermudas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Saias",
+                  "url": "/plus-size/feminino-plus-size/saias"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Camisas",
+                  "url": "/plus-size/feminino-plus-size/camisas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Moletons",
                   "url": "/plus-size/feminino-plus-size/moletons"
                 }
@@ -407,50 +449,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Vestidos e macacões",
-                  "url": "/plus-size/feminino-plus-size/vestidos-e-macacoes"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Camisas",
-                  "url": "/plus-size/feminino-plus-size/camisas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Blusas",
-                  "url": "/plus-size/feminino-plus-size/blusas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Jeans",
                   "url": "/jeans/feminino-plus-size-jeans"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Saias",
-                  "url": "/plus-size/feminino-plus-size/saias"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Shorts e bermudas",
-                  "url": "/plus-size/feminino-plus-size/shorts-e-bermudas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Calças",
-                  "url": "/plus-size/feminino-plus-size/calcas"
                 }
               },
               {
@@ -476,6 +476,33 @@
               "url": "/feminino"
             },
             "children": [
+              {
+                "label": {
+                  "text": "Donatta",
+                  "url": "/donatta",
+                  "highlightType": "regular"
+                }
+              },
+              {
+                "label": {
+                  "text": "Luv",
+                  "url": "/luv",
+                  "highlightType": "regular"
+                }
+              },
+              {
+                "label": {
+                  "text": "Collors",
+                  "url": "/collors"
+                }
+              },
+              {
+                "label": {
+                  "text": "Sawary",
+                  "url": "/sawary",
+                  "highlightType": "regular"
+                }
+              },
               {
                 "label": {
                   "highlightType": "regular",
