@@ -154,23 +154,28 @@ function routePath({ contentType, document, slugCounts }: ImportContext): { path
 	};
 }
 
+let convertedDraftValues = 0;
+
 export function documentToBlock(context: ImportContext): Record<string, unknown> {
 	const { contentType, document, sourceOrder } = context;
 	const drafts: DraftBackup[] = [];
 	const { path: pagePath, routePrimary } = routePath(context);
 	const settings = structuredClone(document.settings ?? {});
 
+	const sections = (document.sections ?? []).map((section, sectionIndex) => ({
+		...(convertDraftValues(section.data ?? {}, drafts, `sections[${sectionIndex}].data`) as Record<
+			string,
+			unknown
+		>),
+		__resolveType: `site/sections/${section.name}.tsx`,
+	}));
+	convertedDraftValues += drafts.length;
+
 	return {
 		__resolveType: 'website/pages/Page.tsx',
 		name: document.name,
 		path: pagePath,
-		sections: (document.sections ?? []).map((section, sectionIndex) => ({
-			...(convertDraftValues(section.data ?? {}, drafts, `sections[${sectionIndex}].data`) as Record<
-				string,
-				unknown
-			>),
-			__resolveType: `site/sections/${section.name}.tsx`,
-		})),
+		sections,
 		...(isRecord(settings.seo) ? { seo: settings.seo } : {}),
 		__settings: settings,
 		__cms: {
@@ -185,7 +190,6 @@ export function documentToBlock(context: ImportContext): Record<string, unknown>
 			routePrimary,
 			originalSlug: document.settings?.seo?.slug ?? null,
 			sectionIds: (document.sections ?? []).map((section) => section.id ?? null),
-			...(drafts.length > 0 ? { draftjs: drafts } : {}),
 		},
 	};
 }
@@ -294,17 +298,11 @@ async function main(): Promise<void> {
 	}
 	await rm(stagingDir, { recursive: true });
 
-	const draftCount = Array.from(blocks.values()).reduce((total, block) => {
-		const cms = block.__cms as { draftjs?: DraftBackup[] };
-		return total + (cms.draftjs?.length ?? 0);
-	}, 0);
 	const missingSlugs = byType.landingPage.filter((document) => !document.settings?.seo?.slug).length;
 	const duplicateSlugs = Array.from(landingSlugCounts.values()).filter((count) => count > 1).length;
 
 	console.log(`deco import: wrote ${blocks.size} FastStore CMS document(s) → ${OUT_DIR}`);
-	console.log(
-		`deco import: converted ${draftCount} Draft.js value(s) to HTML (raw values retained in __cms.draftjs)`,
-	);
+	console.log(`deco import: converted ${convertedDraftValues} Draft.js value(s) to HTML`);
 	console.log(
 		`deco import: preserved ${missingSlugs} slugless landing page(s) and ${duplicateSlugs} duplicate slug group(s)`,
 	);
