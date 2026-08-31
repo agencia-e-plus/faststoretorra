@@ -39,6 +39,8 @@ export interface CartItemProps extends SDKCartItem {
 	quantity: number;
 	price: number;
 	listPrice: number;
+	priceWithTaxes: number;
+	listPriceWithTaxes: number;
 	seller: { identifier: string };
 	itemOffered: CartItemOffered;
 }
@@ -157,6 +159,8 @@ export const parseProduct = (product: Product, selectedSkuId: string) => {
 		quantity: 1,
 		price,
 		listPrice,
+		priceWithTaxes: defaultOffer?.priceWithTaxes ?? price,
+		listPriceWithTaxes: defaultOffer?.listPriceWithTaxes ?? listPrice,
 		seller: {
 			identifier: defaultOffer?.seller?.identifier ?? '1',
 		},
