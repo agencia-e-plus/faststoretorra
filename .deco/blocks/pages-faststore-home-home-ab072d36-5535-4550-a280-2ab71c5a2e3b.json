@@ -910,16 +910,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "BÁSICOS COM 25%OFF",
+      "title": "PRIMAVERA VERÃO",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5844?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        "href": "/5855?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
       },
-      "itemListId": "Básicos com 25% Off_home_bottom",
-      "itemListName": "Básicos com 25% Off Home Button",
+      "itemListId": "Primavera verão_home_bottom",
+      "itemListName": "Primavera verãoHome Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5844",
+        "clusterId": "5855",
         "first": 9,
         "sort": "release_desc"
       },
