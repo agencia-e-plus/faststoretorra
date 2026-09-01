@@ -2006,6 +2006,32 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/cama/colchas$"
+              }
+            ]
+          },
+          "label": "/casa/cama/colchas",
+          "title": "Colchas de casal, solteiro, queen, king e mais",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cama/jogos-de-cama$"
+              }
+            ]
+          },
+          "label": "/casa/cama/jogos-de-cama",
+          "title": "Jogos de Cama",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/cama/lencol$"
               }
             ]
@@ -2038,6 +2064,45 @@
           },
           "label": "/casa/cama/fronhas",
           "title": "Fronhas e Capas para Travesseiro",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cama/porta-travesseiro$"
+              }
+            ]
+          },
+          "label": "/casa/cama/porta-travesseiro",
+          "title": "Porta Travesseiros Estampados e Lisos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cama/protetores-e-capas$"
+              }
+            ]
+          },
+          "label": "/casa/cama/protetores-e-capas",
+          "title": "Protetores, Capas e Saias de Cama",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cama/cobertores-e-mantass$"
+              }
+            ]
+          },
+          "label": "/casa/cama/cobertores-e-mantas",
+          "title": "Mantas e cobertores de casal, queen, solteiro, infantil e mais",
           "description": ""
         },
         {
