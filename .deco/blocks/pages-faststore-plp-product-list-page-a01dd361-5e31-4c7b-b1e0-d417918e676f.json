@@ -375,12 +375,51 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/personagens/infantil-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/infantil-personagens",
+          "title": "Roupas Infantis de Personagens",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/personagens/feminino-personagens$"
               }
             ]
           },
           "label": "/personagens/feminino-personagens",
           "title": "Roupas de Personagens Femininas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens/masculino-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/masculino-personagens",
+          "title": "Roupas Masculinas de Personagens",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens/casa-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/casa-personagens",
+          "title": "Itens de Personagens para Sua Casa",
           "description": ""
         },
         {
