@@ -713,6 +713,20 @@
           "sliderOptions": {
             "banners": [
               {
+                "desktop": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
+                "mobile": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
+                "alt": "Ruby Rose",
+                "target": true,
+                "href": "/ruby-rose"
+              },
+              {
+                "gaEvent": {},
+                "matcherConfig": {},
+                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6a5cce50-f0e3-4131-85c5-81ab8651fdc9___1c364b08ac9f927702e9602909f6474a.png",
+                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a715002-299d-493e-acda-f2396d430a3c___1c364b08ac9f927702e9602909f6474a.png",
+                "href": "/disney"
+              },
+              {
                 "gaEvent": {},
                 "matcherConfig": {},
                 "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9443727a-e610-4a3a-94ef-8e870da4f0d6___697eb76e203c31f88316ecbac85c6e65.png",
@@ -753,13 +767,6 @@
                 "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c6acd59-ec43-4422-abfb-a1274eac3dca___34508281a968469b35110ee163ab84d2.png",
                 "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bc7e6ec5-4540-4365-afc5-15dc6edcb9c5___34508281a968469b35110ee163ab84d2.png",
                 "href": "/ollie"
-              },
-              {
-                "gaEvent": {},
-                "matcherConfig": {},
-                "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6a5cce50-f0e3-4131-85c5-81ab8651fdc9___1c364b08ac9f927702e9602909f6474a.png",
-                "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a715002-299d-493e-acda-f2396d430a3c___1c364b08ac9f927702e9602909f6474a.png",
-                "href": "/disney"
               },
               {
                 "gaEvent": {},
