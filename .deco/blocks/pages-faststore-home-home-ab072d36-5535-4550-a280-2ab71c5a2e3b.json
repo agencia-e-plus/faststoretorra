@@ -655,7 +655,7 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": " Olympikus a partir de 199,99_home-middle1"
+            "promotionName": "Ollie a partir de 89,99_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
@@ -666,48 +666,29 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/a322613c-9a82-43b5-86f6-f1f0207dc771-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/303d8c85-fcaa-4bc7-ad14-2247d5b5ca9e-570x650px-mobile.jpg",
-          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=olympikus&page=1",
-          "alt": " Olympikus a partir de 199,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/763111be-5127-41d6-a909-cc574e5df1cb-1920x350px-full_middle-ollie.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/84886538-89ce-4f2a-9a58-0cdd363692f1-570x650px-mobile-ollie.jpg",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=ollie",
+          "alt": " Ollie a partir de 89,99"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Fitness - Tudo com 25% Off_home-middle2"
+            "promotionName": "Moleca a partir de 49,99_home-middle2"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-10T11:59:00.000Z",
+                "start": "2026-08-31T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-08-24T11:59:00.000Z"
+                "end": "2026-09-07T11:59:00.000Z"
               }
             ]
           },
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/0630a32d-3b8a-4e91-8630-1b29a86201a8-570x650px-mob.jpg",
-          "href": "https://www.lojastorra.com.br/5845?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
-          "alt": "Fitness - Tudo com 25% Off",
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/594a98ca-ce7b-4ed7-bc91-2551c461c0d8-1920x350px.jpg"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Jeans com 25% Off_home-middle"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-08-24T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-08-31T11:59:00.000Z"
-              }
-            ]
-          },
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/332d7e20-cd52-4aea-9ee4-f0718926308c-570x650px-mob.jpg",
-          "href": "/5843?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
-          "alt": "Jeans com 25% Off",
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/58d3cc80-8480-4136-96e7-684bffe8695d-1920x350px.jpg"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/59676978-c97d-4620-86de-d8d637775d6a-1920x350px-full_middle-moleca.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/bf8c2c4a-ad19-4b26-b5fc-37bf40006a6b-570x650px-mobile-moleca.jpg",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=moleca&page=1",
+          "alt": "Moleca a partir de 49,99"
         }
       ],
       "interval": 0,
