@@ -57,6 +57,7 @@ import { SealsDashboard } from './sections/seals-dashboard';
 import { DashboardHeader } from './sections/dashboard-header';
 import { DashboardFooter } from './sections/dashboard-footer';
 import { ProductAnalysis } from './sections/product-analysis';
+import { NoIndex } from './sections/no-index';
 
 // Exports all sections
 
@@ -107,4 +108,5 @@ export default {
 	DashboardHeader,
 	DashboardFooter,
 	ProductAnalysis,
+	NoIndex,
 };

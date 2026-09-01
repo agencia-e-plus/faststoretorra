@@ -119,6 +119,36 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		).rejects.toThrow();
 	});
 
+	test('injects a NoIndex section when the page SEO sets noIndexing', async () => {
+		const blocks = blocksGen as Record<string, { path?: string; __settings?: Record<string, unknown> }>;
+		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
+		expect(homeKey).toBeDefined();
+
+		// Baseline: a normally-indexed page carries no NoIndex section.
+		const before = await firstEntry('home');
+		expect(before.sections.map(({ name }) => name)).not.toContain('NoIndex');
+
+		const edited = structuredClone(blocks);
+		edited[homeKey!].__settings = { seo: { noIndexing: true } };
+		reloadDecoCmsBlocks(edited);
+		try {
+			const after = await firstEntry('home');
+			const noIndex = after.sections.find(({ name }: { name: string }) => name === 'NoIndex');
+			expect(noIndex).toBeDefined();
+			expect(noIndex.$componentKey).toBe('NoIndex');
+			// Forced into SSR so the robots meta lands in the initial HTML (crawlers
+			// never run the deferred, client-only render).
+			expect(noIndex.data.skipLazyLoadingSection).toBe(true);
+		} finally {
+			// Restore the original decofile so ordering-sensitive tests are unaffected.
+			reloadDecoCmsBlocks(blocks);
+		}
+
+		// Restored: flag gone, no NoIndex section.
+		const restored = await firstEntry('home');
+		expect(restored.sections.map(({ name }) => name)).not.toContain('NoIndex');
+	});
+
 	test('reflects block edits in place without reinstalling (hot reload)', async () => {
 		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
 		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
