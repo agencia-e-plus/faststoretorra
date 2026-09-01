@@ -349,19 +349,6 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "^/calcados/feminino-calcados$"
-              }
-            ]
-          },
-          "label": "/calcados/feminino-calcados",
-          "title": "Calçados Femininos",
-          "description": "<p></p>\n"
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
                 "urlRegex": "^/feminino/camisas$"
               }
             ]
@@ -369,6 +356,45 @@
           "label": "/feminino/camisas",
           "title": "Camisas Femininas",
           "description": "<p>As camisas femininas são clássicos da moda, usadas tanto para o trabalho como peças formais quanto em ocasiões festivas que pedem uma produção mais elegante — elas estão com tudo! Aqui, temos modelos com as mais variadas estampas: brancas tradicionais, coloridas, com transparência, xadrez e muito mais. Navegue e confira!</p>\n"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino/moda-praia$"
+              }
+            ]
+          },
+          "label": "/feminino/moda-praia",
+          "title": "Moda Praia Feminina",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens/feminino-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/feminino-personagens",
+          "title": "Roupas de Personagens Femininas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "^/calcados/feminino-calcados$"
+              }
+            ]
+          },
+          "label": "/calcados/feminino-calcados",
+          "title": "Calçados Femininos",
+          "description": "<p></p>\n"
         },
         {
           "matcherConfig": {
@@ -2598,6 +2624,104 @@
           "label": "/moda-intima/infantil-menino-moda-intima/cuecas",
           "title": "Cuecas infantis para meninos",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino/pijamas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/feminino/pijamas",
+          "title": "Pijamas Femininos: Conforto e Estilo",
+          "description": ""
+        },
+        {
+          "title": "Camisolas Femininas: Conforto e Estilo",
+          "label": "/moda-intima/feminino/camisolas",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "product",
+                "value": "/moda-intima/feminino/camisolas$"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Camisolas Femininas: Conforto e Estilo",
+          "label": "/moda-intima/feminino/sutias",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "product",
+                "value": "/moda-intima/feminino/sutias$"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Calcinhas Femininas para Cada Momento",
+          "label": "/moda-intima/feminino/calcinhas",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "product",
+                "value": "/moda-intima/feminino/calcinhas$"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Lingerie",
+          "label": "/lingerie",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "product",
+                "value": "/lingerie$"
+              }
+            ]
+          },
+          "description": "<p><span style=\"font-size: 14px; color: rgb(76, 76, 76);\">A lingerie é o poder secreto de toda mulher, o conjunto certo para cada ocasião é garantia de segurança e autoestima. Na Torra, você encontra lingerie e lingerie plus size para completar a sua gaveta com tudo que você precisa: sutiã básico, sutiã de renda, calcinha de algodão, calcinha modeladora, calicinha fio e de renda e mais. Confira!</span></p>"
+        },
+        {
+          "label": "/moda-intima/feminino/meias",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino/meias$"
+              }
+            ]
+          },
+          "title": "Meias Femininas: Conforto e Estilo"
+        },
+        {
+          "label": "/moda-intima/feminino/meia-calca",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino/meia-calca$"
+              }
+            ]
+          },
+          "title": "Meia-calça Feminina: Estilo e Variedade"
+        },
+        {
+          "label": "/moda-intima/feminino/cintas-e-modeladores",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/feminino/cintas-e-modeladores$"
+              }
+            ]
+          },
+          "title": "Cintas e Modeladores Femininos"
         }
       ],
       "notFoundBanners": [
