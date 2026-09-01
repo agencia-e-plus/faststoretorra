@@ -427,6 +427,45 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/personagens/calcados-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/calcados-personagens",
+          "title": "Calçados de Personagens",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens/moda-intima-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/moda-intima-personagens",
+          "title": "Pijamas de Personagens",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens/acessorios-personagens$"
+              }
+            ]
+          },
+          "label": "/personagens/acessorios-personagens",
+          "title": "Acessórios de Personagens Favoritos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "^/calcados/feminino-calcados$"
               }
             ]
