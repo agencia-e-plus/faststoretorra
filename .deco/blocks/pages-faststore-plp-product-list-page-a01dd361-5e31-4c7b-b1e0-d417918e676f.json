@@ -202,7 +202,8 @@
             "dotsControl": {
               "type": "v1"
             }
-          }
+          },
+          "preload": false
         }
       ]
     },
