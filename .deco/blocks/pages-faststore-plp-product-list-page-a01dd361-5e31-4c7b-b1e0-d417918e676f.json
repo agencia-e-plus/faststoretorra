@@ -1824,6 +1824,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/moletons$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/moletons",
+          "title": "Moletons Femininos Plus Size: Conforto e Estilo",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/jeans/feminino-plus-size-jeans$"
               }
             ]
