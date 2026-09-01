@@ -115,32 +115,12 @@
     },
     {
       "showInDesktop": true,
-      "url": "https://www.lojastorra.com.br/institucional/fale-conosco",
+      "url": "/institucional/fale-conosco",
       "text": "Fale Conosco",
       "icon": "FaleConosco",
       "width": 11,
       "height": 11,
       "openInNewTab": true
-    },
-    {
-      "__resolveType": "website/flags/multivariate.ts",
-      "variants": [
-        {
-          "value": {
-            "showInDesktop": false,
-            "url": "https://www.whatsapp.com/channel/0029VaGerW1CBtxKndbTk10d",
-            "text": "Canal WhatsApp",
-            "icon": "WhatsApp",
-            "width": 24,
-            "height": 24,
-            "highlightInMobile": false,
-            "openInNewTab": false
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
     },
     {
       "showInDesktop": false,
