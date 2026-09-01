@@ -2091,6 +2091,110 @@
           "label": "/calcados/feminino-calcados/tenis",
           "title": "Tênis Feminino: Slip On, Casual, Esportivo",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/rasteirinhas$"
+              }
+            ]
+          },
+          "label": "/calcados/feminino-calcados/rasteirinhas",
+          "title": "Rasteirinhas Femininas, Conforto e Estilo",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/meninas-calcados/chinelos$"
+              }
+            ]
+          },
+          "label": "/calcados/meninas-calcados/chinelos",
+          "title": "Chinelos Infantis Para Meninas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/meninos-calcados/chinelos$"
+              }
+            ]
+          },
+          "label": "/calcados/meninos-calcados/chinelos",
+          "title": "Chinelos Infantis Para Meninos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/juvenil---10---16-anos--jeans$"
+              }
+            ]
+          },
+          "label": "/jeans/juvenil---10---16-anos--jeans",
+          "title": "Roupas Jeans Juvenil",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/juvenil---10---16-anos--jeans/vestidos-e-macacoes$"
+              }
+            ]
+          },
+          "label": "/jeans/juvenil---10---16-anos--jeans/vestidos-e-macacoes",
+          "title": "Vestidos e Macacões Juvenis em Jeans",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/esporte/esporte-feminino$"
+              }
+            ]
+          },
+          "label": "/esporte/esporte-feminino",
+          "title": "Roupas Fitness e Esportivas Femininas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menino-moda-intima$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menino-moda-intima",
+          "title": "Moda Íntima Infantil Menino",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menino-moda-intima/cuecas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menino-moda-intima/cuecas",
+          "title": "Cuecas infantis para meninos",
+          "description": ""
         }
       ],
       "notFoundBanners": [
