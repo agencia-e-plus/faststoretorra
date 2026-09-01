@@ -2462,13 +2462,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Jaquetas e Parkas",
-                  "url": "/jeans/feminino-jeans/jaquetas-e-parkas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Calças",
                   "url": "/jeans/feminino-jeans/calcas"
                 }
@@ -2483,13 +2476,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Vestido e Macacões",
-                  "url": "/jeans/feminino-jeans/vestidos-e-macacoes"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Saias",
                   "url": "/jeans/feminino-jeans/saia"
                 }
@@ -2499,6 +2485,20 @@
                   "highlightType": "regular",
                   "text": "Blusas e Camisas",
                   "url": "/jeans/feminino-jeans/blusas-e-camisas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Vestido e Macacões",
+                  "url": "/jeans/feminino-jeans/vestidos-e-macacoes"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Jaquetas e Parkas",
+                  "url": "/jeans/feminino-jeans/jaquetas-e-parkas"
                 }
               }
             ]
