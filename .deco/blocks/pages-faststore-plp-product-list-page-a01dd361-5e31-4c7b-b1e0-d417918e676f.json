@@ -654,19 +654,6 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/moda-intima/masculino/pijamas$"
-              }
-            ]
-          },
-          "label": "/moda-intima/masculino/pijamas",
-          "title": "Pijama Masculino: Curto, Longo e Estampado",
-          "description": "<p></p>\n"
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
                 "urlRegex": "/moda-intima/masculino/cuecas-e-samba-cancao$"
               }
             ]
@@ -1616,19 +1603,6 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas$"
-              }
-            ]
-          },
-          "label": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas",
-          "title": "Pijamas e Camisolas Infantis Menina",
-          "description": ""
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
                 "urlRegex": "/infantil/juvenil-masculino--10---16-anos-$"
               }
             ]
@@ -1720,19 +1694,6 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/moda-intima/infantil-menino-moda-intima/pijamas$"
-              }
-            ]
-          },
-          "label": "/moda-intima/infantil-menino-moda-intima/pijamas",
-          "title": "Moda Praia Juvenil Masculino -  10 a 16 anos",
-          "description": ""
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
                 "urlRegex": "/plus-size$"
               }
             ]
@@ -1759,25 +1720,12 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/plus-size/feminino-plus-size/casacos-e-jaquetas$"
+                "urlRegex": "/plus-size/feminino-plus-size/blusas$"
               }
             ]
           },
-          "label": "/plus-size/feminino-plus-size/casacos-e-jaquetas",
-          "title": "Casacos e Jaquetas Plus Size Femininas",
-          "description": ""
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/plus-size/feminino-plus-size/cardigans-e-sueteres$"
-              }
-            ]
-          },
-          "label": "/plus-size/feminino-plus-size/cardigans-e-sueteres",
-          "title": "Cardigãs e Suéteres Femininos Plus Size",
+          "label": "/plus-size/feminino-plus-size/blusas",
+          "title": "Blusas Plus Size Femininas",
           "description": ""
         },
         {
@@ -1804,6 +1752,32 @@
           },
           "label": "/plus-size/feminino-plus-size/calcas",
           "title": "Calças Femininas Plus Size",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas Plus Size Femininas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/plus-size/feminino-plus-size/cardigans-e-sueteres$"
+              }
+            ]
+          },
+          "label": "/plus-size/feminino-plus-size/cardigans-e-sueteres",
+          "title": "Cardigãs e Suéteres Femininos Plus Size",
           "description": ""
         },
         {
@@ -2604,6 +2578,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas",
+          "title": "Pijamas e Camisolas Infantis Menina",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/moda-intima/infantil-menino-moda-intima$"
               }
             ]
@@ -2623,6 +2610,19 @@
           },
           "label": "/moda-intima/infantil-menino-moda-intima/cuecas",
           "title": "Cuecas infantis para meninos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/infantil-menino-moda-intima/pijamas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/infantil-menino-moda-intima/pijamas",
+          "title": "Moda Praia Juvenil Masculino -  10 a 16 anos",
           "description": ""
         },
         {
@@ -2722,6 +2722,19 @@
             ]
           },
           "title": "Cintas e Modeladores Femininos"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima/masculino/pijamas$"
+              }
+            ]
+          },
+          "label": "/moda-intima/masculino/pijamas",
+          "title": "Pijama Masculino: Curto, Longo e Estampado",
+          "description": "<p></p>\n"
         }
       ],
       "notFoundBanners": [
