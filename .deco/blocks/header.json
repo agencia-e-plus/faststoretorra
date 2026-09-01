@@ -917,15 +917,22 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/bebe-menina--0---3-anos-/moletons"
+                  "text": "Conjuntos",
+                  "url": "/infantil/bebe-menina--0---3-anos-/conjuntos"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas"
+                  "text": "Vestidos e Macacões",
+                  "url": "/infantil/bebe-menina--0---3-anos-/vestidos-e-macacoes"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Bodies",
+                  "url": "/infantil/bebe-menina--0---3-anos-/bodies"
                 }
               },
               {
@@ -945,27 +952,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Bodies",
-                  "url": "/infantil/bebe-menina--0---3-anos-/bodies"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Conjuntos",
-                  "url": "/infantil/bebe-menina--0---3-anos-/conjuntos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Vestidos e Macacões",
-                  "url": "/infantil/bebe-menina--0---3-anos-/vestidos-e-macacoes"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Calças e Leggings",
                   "url": "/infantil/bebe-menina--0---3-anos-/calcas-e-leggings"
                 }
@@ -973,8 +959,22 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Moletons",
+                  "url": "/infantil/bebe-menina--0---3-anos-/moletons"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Jeans",
                   "url": "/jeans/bebes--0---3-anos--jeans"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas"
                 }
               },
               {
@@ -1024,15 +1024,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/bebe-menino--0---3-anos-/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/bebe-menino--0---3-anos-/casacos-e-jaquetas"
+                  "text": "Conjuntos",
+                  "url": "/infantil/bebe-menino--0---3-anos-/conjuntos?page=1"
                 }
               },
               {
@@ -1040,6 +1033,13 @@
                   "highlightType": "regular",
                   "text": "Camisetas e Regatas",
                   "url": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Camisas e Polos",
+                  "url": "/infantil/bebe-menino--0---3-anos-/camisas-e-polos"
                 }
               },
               {
@@ -1059,15 +1059,22 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Conjuntos",
-                  "url": "/infantil/bebe-menino--0---3-anos-/conjuntos?page=1"
+                  "text": "Bodies",
+                  "url": "/infantil/bebe-menino--0---3-anos-/bodies"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Camisas e Polos",
-                  "url": "/infantil/bebe-menino--0---3-anos-/camisas-e-polos"
+                  "text": "Macacões",
+                  "url": "/infantil/bebe-menino--0---3-anos-/macacoes"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Moletons",
+                  "url": "/infantil/bebe-menino--0---3-anos-/moletons"
                 }
               },
               {
@@ -1080,22 +1087,15 @@
               {
                 "label": {
                   "highlightType": "regular",
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/bebe-menino--0---3-anos-/casacos-e-jaquetas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
                   "text": "Moda Praia",
                   "url": "/infantil/bebe-menino--0---3-anos-/moda-praia"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Bodies",
-                  "url": "/infantil/bebe-menino--0---3-anos-/bodies"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Macacões",
-                  "url": "/infantil/bebe-menino--0---3-anos-/macacoes"
                 }
               },
               {
@@ -1138,15 +1138,15 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas"
+                  "text": "Vestidos e Macacões",
+                  "url": "/infantil/meninas--4---8-anos-/vestidos-e-macacoes"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/meninas--4---8-anos-/moletons"
+                  "text": "Conjuntos",
+                  "url": "/infantil/meninas--4---8-anos-/conjuntos"
                 }
               },
               {
@@ -1180,15 +1180,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Conjuntos",
-                  "url": "/infantil/meninas--4---8-anos-/conjuntos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Vestidos e Macacões",
-                  "url": "/infantil/meninas--4---8-anos-/vestidos-e-macacoes"
+                  "text": "Moletons",
+                  "url": "/infantil/meninas--4---8-anos-/moletons"
                 }
               },
               {
@@ -1196,6 +1189,13 @@
                   "highlightType": "regular",
                   "text": "Jeans",
                   "url": "/jeans/infantil--4--8-anos--jeans"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas"
                 }
               },
               {
@@ -1252,15 +1252,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/meninos--4---8-anos-/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas"
+                  "text": "Conjuntos",
+                  "url": "/infantil/meninos--4---8-anos-/conjuntos"
                 }
               },
               {
@@ -1268,6 +1261,13 @@
                   "highlightType": "regular",
                   "text": "Camisetas e Regatas",
                   "url": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Camisas e Polos",
+                  "url": "/infantil/meninos--4---8-anos-/camisas-e-polos"
                 }
               },
               {
@@ -1287,15 +1287,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Conjuntos",
-                  "url": "/infantil/meninos--4---8-anos-/conjuntos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Camisas e Polos",
-                  "url": "/infantil/meninos--4---8-anos-/camisas-e-polos"
+                  "text": "Moletons",
+                  "url": "/infantil/meninos--4---8-anos-/moletons"
                 }
               },
               {
@@ -1303,6 +1296,13 @@
                   "highlightType": "regular",
                   "text": "Jeans",
                   "url": "/jeans/infantil--4--8-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=infantil--4--8-anos--jeans&filter.genero=menino"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas"
                 }
               },
               {
@@ -1359,15 +1359,8 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/juvenil-feminino--10---16-anos-/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/juvenil-feminino--10---16-anos-/casacos-e-jaquetas"
+                  "text": "Vestidos e Macacões",
+                  "url": "/infantil/juvenil-feminino--10---16-anos-/vestidos-e-macacoes"
                 }
               },
               {
@@ -1394,15 +1387,22 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Vestidos e Macacões",
-                  "url": "/infantil/juvenil-feminino--10---16-anos-/vestidos-e-macacoes"
+                  "text": "Jeans",
+                  "url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menina"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Jeans",
-                  "url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menina"
+                  "text": "Moletons",
+                  "url": "/infantil/juvenil-feminino--10---16-anos-/moletons"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/juvenil-feminino--10---16-anos-/casacos-e-jaquetas"
                 }
               },
               {
@@ -1445,22 +1445,15 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Moletons",
-                  "url": "/infantil/juvenil-masculino--10---16-anos-/moletons"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Casacos e Jaquetas",
-                  "url": "/infantil/juvenil-masculino--10---16-anos-/casacos-e-jaquetas"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Camisetas e Regatas",
                   "url": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Camisas e Polos",
+                  "url": "/infantil/juvenil-masculino--10---16-anos-/camisas-e-polos"
                 }
               },
               {
@@ -1480,15 +1473,22 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Camisas e Polos",
-                  "url": "/infantil/juvenil-masculino--10---16-anos-/camisas-e-polos"
+                  "text": "Jeans",
+                  "url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menino"
                 }
               },
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Jeans",
-                  "url": "/jeans/juvenil---10---16-anos--jeans?sort=release%3Adesc&filter.category-1=jeans&filter.category-2=juvenil---10---16-anos--jeans&filter.genero=menino"
+                  "text": "Casacos e Jaquetas",
+                  "url": "/infantil/juvenil-masculino--10---16-anos-/casacos-e-jaquetas"
+                }
+              },
+              {
+                "label": {
+                  "highlightType": "regular",
+                  "text": "Moletons",
+                  "url": "/infantil/juvenil-masculino--10---16-anos-/moletons"
                 }
               },
               {
