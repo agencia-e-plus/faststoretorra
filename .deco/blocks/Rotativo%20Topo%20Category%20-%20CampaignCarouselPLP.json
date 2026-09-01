@@ -517,38 +517,48 @@
       "label": "/moda-intima"
     },
     {
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/moda-intima/infantil-menina-moda-intima$"
-          }
-        ]
-      },
-      "images": [
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "duckmeiasbebe_modaintima-menina"
-          },
-          "matcherConfig": {
-            "matchers": [
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/moda-intima/infantil-menina-moda-intima$"
+                }
+              ]
+            },
+            "images": [
               {
-                "matcherType": "date",
-                "start": "2025-09-22T03:00:00.000Z",
-                "end": "2026-10-13T02:59:00.000Z"
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "duckmeiasbebe_modaintima-menina"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "start": "2025-09-22T03:00:00.000Z",
+                      "end": "2026-10-13T02:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/ac3a4653-f884-436d-b903-8850137f9223/1920x350px--full_middle-geral.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/edd71715-6ad7-497d-a2c4-209140d7dab0/570x650px-mobile---menina.jpg",
+                "alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
+                "href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menina"
               }
-            ]
+            ],
+            "preload": false,
+            "interval": 8,
+            "label": "/moda-intima/infantil-menina-moda-intima"
           },
-          "desktop": "https://decoims.com/lojastorra-2/ac3a4653-f884-436d-b903-8850137f9223/1920x350px--full_middle-geral.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/edd71715-6ad7-497d-a2c4-209140d7dab0/570x650px-mobile---menina.jpg",
-          "alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
-          "href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menina"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
         }
-      ],
-      "preload": false,
-      "interval": 8,
-      "label": "/moda-intima/infantil-menina-moda-intima"
+      ]
     },
     {
       "matcherConfig": {
