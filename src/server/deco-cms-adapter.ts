@@ -158,6 +158,23 @@ function clusterLandingSections(clusterId: string): FastStoreSection[] {
 	return [{ $componentKey: 'SearchResult', data, name: 'SearchResult' }];
 }
 
+// FastStore section that emits `<meta name="robots" content="noindex, nofollow">`
+// (src/components/sections/no-index). Registered in src/components/index.tsx.
+const NO_INDEX_COMPONENT = 'NoIndex';
+
+// When a page's SEO settings carry `noIndexing: true` (the "No Indexing" field of
+// the CMS SEO block), prepend a synthetic section that renders `<NextSeo noindex
+// nofollow />`. The page `<head>` here is rendered by @faststore/core (next-seo),
+// which has no per-page noindex input, so we inject a next-seo section instead of
+// relying on a setting the core would ignore. `skipLazyLoadingSection` forces SSR
+// so the robots meta lands in the initial HTML (crawlers never run the deferred,
+// client-only render).
+function noIndexSectionsFor(settings: Record<string, unknown>): FastStoreSection[] {
+	const seo = isRecord(settings.seo) ? settings.seo : undefined;
+	if (!seo || seo.noIndexing !== true) return [];
+	return [{ $componentKey: NO_INDEX_COMPONENT, data: { skipLazyLoadingSection: true }, name: NO_INDEX_COMPONENT }];
+}
+
 const state = {
 	clientCalls: 0,
 	resolvedDocuments: 0,
@@ -480,14 +497,20 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 			}
 
 			state.resolvedDocuments++;
-			// Global sections render on top of every page.
-			const sections = [...globalSections, ...toFastStoreSections(result.resolvedSections)];
+			const settings = settingsFor(block);
+			// A `noIndexing` page prepends the noindex section; global sections then
+			// render on top of the page's own content.
+			const sections = [
+				...noIndexSectionsFor(settings),
+				...globalSections,
+				...toFastStoreSections(result.resolvedSections),
+			];
 
 			return {
 				id: docId,
 				name: block.name ?? key,
 				sections,
-				settings: settingsFor(block),
+				settings,
 				slug,
 				sourceOrder: block.__cms?.sourceOrder ?? Number.MAX_SAFE_INTEGER,
 				type,
