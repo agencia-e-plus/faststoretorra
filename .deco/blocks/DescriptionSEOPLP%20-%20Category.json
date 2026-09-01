@@ -1401,7 +1401,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "r/calcados/feminino-calcados/tenis$"
+            "urlRegex": "/calcados/feminino-calcados/tenis$"
           }
         ]
       },
