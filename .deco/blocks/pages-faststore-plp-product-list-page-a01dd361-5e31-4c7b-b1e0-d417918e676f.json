@@ -2292,6 +2292,71 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/tapetes/sala-e-quarto$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes/sala-e-quarto",
+          "title": "Tapetes para Sala e Quarto",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/tapetes/capachos$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes/capachos",
+          "title": "Capachos de Porta",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/tapetes/cozinha$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes/cozinha",
+          "title": "Tapetes de Cozinha Antiderrapantes",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/tapetes/passadeira$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes/passadeira",
+          "title": "Passadeiras Antiderrapantes",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/tapetes/passadeira$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes/tapetinhos",
+          "title": "Tapetes Pequenos para Sua Casa",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/cortinas$"
               }
             ]
