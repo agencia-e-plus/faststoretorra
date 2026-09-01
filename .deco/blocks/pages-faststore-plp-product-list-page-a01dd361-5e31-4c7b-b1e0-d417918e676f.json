@@ -1980,6 +1980,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa$"
+              }
+            ]
+          },
+          "label": "/casa",
+          "title": "Cama, Mesa e Banho",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/cama$"
               }
             ]
@@ -2058,6 +2071,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/decoracao$"
+              }
+            ]
+          },
+          "label": "/casa/decoracao",
+          "title": "Itens de decoração para Casa",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/decoracao/capas-para-almofadas$"
               }
             ]
@@ -2077,6 +2103,97 @@
           },
           "label": "/casa/decoracao/capas-para-sofas",
           "title": "Capas para Sofás",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/banho$"
+              }
+            ]
+          },
+          "label": "/casa/banho",
+          "title": "Toalhas e Roupões de Banho",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/tapetes$"
+              }
+            ]
+          },
+          "label": "/casa/tapetes",
+          "title": "Tapetes para Casa e Decoração",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cortinas$"
+              }
+            ]
+          },
+          "label": "/casa/cortinas",
+          "title": "Cortinas: Sala, Blackout e Mais",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/infantil$"
+              }
+            ]
+          },
+          "label": "/casa/infantil",
+          "title": "Cama, Mesa e Banho Infantil",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/infantil/cama$"
+              }
+            ]
+          },
+          "label": "/casa/infantil/cama",
+          "title": "Roupa de Cama Infantil",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/infantil/banho$"
+              }
+            ]
+          },
+          "label": "/casa/infantil/banho",
+          "title": "Toalhas de Banho e Roupões Infantis",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/infantil/decoracao$"
+              }
+            ]
+          },
+          "label": "/casa/infantil/decoracao",
+          "title": "Decoração de Quarto Infantil",
           "description": ""
         },
         {
