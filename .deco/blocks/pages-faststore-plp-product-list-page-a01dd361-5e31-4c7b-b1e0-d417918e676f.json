@@ -1473,6 +1473,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas para Meninos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/calcados/meninos-calcados$"
               }
             ]
