@@ -2078,6 +2078,19 @@
           "label": "/casa/decoracao/capas-para-sofas",
           "title": "Capas para Sofás",
           "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/tenis$"
+              }
+            ]
+          },
+          "label": "/calcados/feminino-calcados/tenis",
+          "title": "Tênis Feminino: Slip On, Casual, Esportivo",
+          "description": ""
         }
       ],
       "notFoundBanners": [
