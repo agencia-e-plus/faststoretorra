@@ -1005,6 +1005,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas$"
+              }
+            ]
+          },
+          "label": "/infantil/bebe-menina--0---3-anos-/casacos-e-jaquetas",
+          "title": "Casacos e Jaquetas para Bebê Menina",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/calcados/bebes-calcados$"
               }
             ]
