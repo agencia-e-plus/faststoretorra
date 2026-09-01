@@ -1,137 +1,234 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Personagens",
-	"path": "/personagens",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "advanced",
-				"selectedFacets": [
-					{
-						"key": "c",
-						"value": "421"
-					}
-				],
-				"first": 24,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": "Roupas de Personagens",
-					"description": "<p></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						},
-						{
-							"href": "*",
-							"title": "Tênis preto"
-						},
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": "Personagens",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Personagens",
+  "path": "/personagens",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/CategoryList.tsx",
+      "groups": [
+        {
+          "title": "Personagens Favoritos",
+          "categories": [
+            {
+              "alt": "Stitch",
+              "href": "/lilo-stitch",
+              "gaEvent": {
+                "locationID": "lilo-stitch_personagens_1"
+              },
+              "src": "https://decoims.com/lojastorra-2/c7d81262-58a1-4260-9bd0-d079c43365d1/Lilo-e-Stitch.png"
+            },
+            {
+              "alt": "Mickey e Amigos",
+              "href": "/mickey-e-amigos",
+              "src": "https://decoims.com/lojastorra-2/5a3d0727-ea09-4df0-834c-fc5c67633157/Mickey-e-Amigos.png",
+              "gaEvent": {
+                "locationID": "mickey-e-amigos_personagens_2"
+              }
+            },
+            {
+              "alt": "Homem-Aranha",
+              "href": "/homem-aranha",
+              "src": "https://decoims.com/lojastorra-2/d27b3707-8ae7-400d-827b-b1f67841793e/Homem-Aranha.png",
+              "gaEvent": {
+                "locationID": "homem-aranha_personagens_3"
+              }
+            },
+            {
+              "alt": "Patrulha Canina",
+              "href": "/patrulha-canina",
+              "gaEvent": {
+                "locationID": "patrulha-canina_personagens_4"
+              },
+              "src": "https://decoims.com/lojastorra-2/b6d4b3b2-34a1-452f-9ffa-8d5c0ebb2d22/Patrulha-Canina.png"
+            },
+            {
+              "alt": "Snoopy",
+              "href": "/snoopy",
+              "gaEvent": {
+                "locationID": "snoopy_personagens_5"
+              }
+            },
+            {
+              "alt": "Hello Kitty",
+              "href": "/hello-kitty",
+              "gaEvent": {
+                "locationID": "hello-kitty_personagens_6"
+              }
+            },
+            {
+              "alt": " One Piece",
+              "href": "/one-piece",
+              "src": "https://decoims.com/lojastorra-2/c70ba319-b6a7-4a51-8ed4-aa074c99e705/One-Piece.png"
+            },
+            {
+              "alt": "Batman",
+              "href": "/batman",
+              "src": "https://decoims.com/lojastorra-2/a896e435-80a0-449a-af8a-cbb0de2505d8/Batman.png"
+            },
+            {
+              "alt": "O Rei Leão",
+              "href": "/rei-leao",
+              "gaEvent": {
+                "locationID": "rei-leao_personagens_10"
+              }
+            },
+            {
+              "alt": "Marie",
+              "href": "/marie",
+              "src": "https://decoims.com/lojastorra-2/86587ef2-c67d-402f-8a40-c8802e8f1b2b/Marie-1.png",
+              "gaEvent": {
+                "locationID": "marie_personagens_11"
+              }
+            },
+            {
+              "alt": " Rick And Morty",
+              "href": "/rick-and-morty",
+              "src": "https://decoims.com/lojastorra-2/4aea2b2b-bbdf-4a30-a072-8d07c8bf5b4f/Rick-and-Morty.png",
+              "gaEvent": {
+                "locationID": " rick-and-morty_personagens_12"
+              }
+            }
+          ],
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/personagens"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "advanced",
+        "selectedFacets": [
+          {
+            "key": "c",
+            "value": "421"
+          }
+        ],
+        "first": 24,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": "Roupas de Personagens",
+          "description": "<p></p>"
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Personagens",
+    "description": ""
+  }
 }
