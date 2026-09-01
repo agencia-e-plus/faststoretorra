@@ -1057,6 +1057,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas$"
+              }
+            ]
+          },
+          "label": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas",
+          "title": "Camisetas e Regatas para Bebê Menino",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/infantil/bebe-menino--0---3-anos-/casacos-e-jaquetas$"
               }
             ]
