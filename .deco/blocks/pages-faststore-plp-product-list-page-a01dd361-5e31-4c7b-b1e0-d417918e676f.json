@@ -563,6 +563,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/jeans/feminino-jeans$"
+              }
+            ]
+          },
+          "label": "/jeans/feminino-jeans",
+          "title": "Roupas Jeans Feminina: Calças, Shorts e Saias",
+          "description": "<p></p><p></p>"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/jeans/masculino-jeans$"
               }
             ]
