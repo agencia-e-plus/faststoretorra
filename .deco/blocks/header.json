@@ -129,8 +129,8 @@
       "icon": "WhatsApp",
       "width": 24,
       "height": 24,
-      "highlightInMobile": true,
-      "openInNewTab": true
+      "highlightInMobile": false,
+      "openInNewTab": false
     },
     {
       "showInDesktop": false,
@@ -149,7 +149,7 @@
       "icon": "Sale",
       "width": 30,
       "height": 20,
-      "highlightInMobile": true
+      "highlightInMobile": false
     }
   ],
   "menu": {
