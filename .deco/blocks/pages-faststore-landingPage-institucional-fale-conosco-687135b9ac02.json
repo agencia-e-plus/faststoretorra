@@ -68,26 +68,6 @@
               "labelChat": false
             },
             {
-              "__resolveType": "website/flags/multivariate.ts",
-              "variants": [
-                {
-                  "value": {
-                    "srcIcon": "WhatsAppPrimary",
-                    "iconHeight": 16,
-                    "iconWidth": 19,
-                    "text": "<p>Whatsapp<br>11 4020-9766</p>",
-                    "hrefLink": "https://api.whatsapp.com/send?phone=551140209766",
-                    "external": true,
-                    "featured": false,
-                    "emailType": "Loja Física"
-                  },
-                  "rule": {
-                    "__resolveType": "website/matchers/never.ts"
-                  }
-                }
-              ]
-            },
-            {
               "srcIcon": "PhoneCall",
               "iconHeight": 15,
               "iconWidth": 16,
@@ -141,26 +121,6 @@
               "isSendEmail": false,
               "emailType": "Loja Virtual",
               "labelChat": true
-            },
-            {
-              "__resolveType": "website/flags/multivariate.ts",
-              "variants": [
-                {
-                  "value": {
-                    "srcIcon": "WhatsAppPrimary",
-                    "iconHeight": 18,
-                    "iconWidth": 17,
-                    "text": "<p>Whatsapp<br>11 4020-9766 - opção 2</p>",
-                    "hrefLink": "https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.",
-                    "external": true,
-                    "featured": false,
-                    "emailType": "Loja Física"
-                  },
-                  "rule": {
-                    "__resolveType": "website/matchers/never.ts"
-                  }
-                }
-              ]
             },
             {
               "srcIcon": "PhoneCall",
