@@ -2123,6 +2123,19 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/mesa/toalhas-de-mesa$"
+              }
+            ]
+          },
+          "label": "/casa/mesa/toalhas-de-mesa",
+          "title": "Toalhas de Mesa Redondas e Quadradas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/mesa/pano-de-copa$"
               }
             ]
@@ -2136,12 +2149,51 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/mesa/acessorios$"
+              }
+            ]
+          },
+          "label": "/casa/mesa/acessorios",
+          "title": "Lugares Americanos",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/decoracao$"
               }
             ]
           },
           "label": "/casa/decoracao",
           "title": "Itens de decoração para Casa",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/decoracao/mantas-para-sofas$"
+              }
+            ]
+          },
+          "label": "/casa/decoracao/mantas-para-sofas",
+          "title": "Mantas para Sofás",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/decoracao/almofadas$"
+              }
+            ]
+          },
+          "label": "/casa/decoracao/almofadas",
+          "title": "Almofadas",
           "description": ""
         },
         {
@@ -2181,6 +2233,45 @@
           },
           "label": "/casa/banho",
           "title": "Toalhas e Roupões de Banho",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/banho/roupao$"
+              }
+            ]
+          },
+          "label": "/casa/banho/roupao",
+          "title": "Roupões de Banho",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/banho/toalhas$"
+              }
+            ]
+          },
+          "label": "/casa/banho/toalhas",
+          "title": "Toalhas de Banho e Rosto",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/banho/tapetes$"
+              }
+            ]
+          },
+          "label": "/casa/banho/tapetes",
+          "title": "Tapetes para Banheiro de Diversos Modelos",
           "description": ""
         },
         {
