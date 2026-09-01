@@ -1,222 +1,242 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Fale Conosco",
-	"path": "/institucional/fale-conosco",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Fale Conosco",
-					"url": "/institucional/fale-conosco"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/InstitutionalMenu.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/ContactUs.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"title": "Fale Conosco",
-			"cards": [
-				{
-					"label": "Cartão Torra",
-					"items": [
-						{
-							"srcIcon": "Faq",
-							"iconHeight": 16,
-							"iconWidth": 19,
-							"text": "<p>FAQ</p>",
-							"hrefLink": "https://cartaotorra.com.br/",
-							"featured": true,
-							"emailType": "Loja Física",
-							"labelChat": false
-						},
-						{
-							"srcIcon": "WhatsAppPrimary",
-							"iconHeight": 16,
-							"iconWidth": 19,
-							"text": "<p>Whatsapp<br>11 4020-9766</p>",
-							"hrefLink": "https://api.whatsapp.com/send?phone=551140209766",
-							"external": true,
-							"featured": false,
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "PhoneCall",
-							"iconHeight": 15,
-							"iconWidth": 16,
-							"text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 1</p>",
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "App",
-							"iconHeight": 15,
-							"iconWidth": 16,
-							"text": "<p>Demais localidades</p><p>0800-60-86772</p>",
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "Chat",
-							"iconHeight": 12,
-							"iconWidth": 16,
-							"text": "<p>Chat</p>",
-							"isSendEmail": false,
-							"emailType": "Loja Virtual",
-							"labelChat": true
-						}
-					]
-				},
-				{
-					"label": "Loja Virtual",
-					"items": [
-						{
-							"srcIcon": "Horizontal3Bars",
-							"iconHeight": 17,
-							"iconWidth": 17,
-							"text": "<p>Acompanhar meu pedidos</p>",
-							"hrefLink": "https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/",
-							"featured": true,
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "Return",
-							"iconHeight": 18,
-							"iconWidth": 18,
-							"text": "<p>Solicitar troca e devolução</p>",
-							"hrefLink": "https://www.lojastorra.com.br/institucional/trocas-e-devolucoes",
-							"featured": true,
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "Chat",
-							"iconHeight": 12,
-							"iconWidth": 16,
-							"text": "<p>Chat</p>",
-							"isSendEmail": false,
-							"emailType": "Loja Virtual",
-							"labelChat": true
-						},
-						{
-							"srcIcon": "WhatsAppPrimary",
-							"iconHeight": 18,
-							"iconWidth": 17,
-							"text": "<p>Whatsapp<br>11 4020-9766 - opção 2</p>",
-							"hrefLink": "https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.",
-							"external": true,
-							"featured": false,
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "PhoneCall",
-							"iconHeight": 15,
-							"iconWidth": 16,
-							"text": "<p>(11) 4020-9766 - Opção 2</p><p>Seg a Sexta das 8h às 17h.</p><p>Exceto feriados.</p>",
-							"emailType": "Loja Física"
-						}
-					]
-				},
-				{
-					"label": "Loja Física",
-					"items": [
-						{
-							"srcIcon": "LocationPin",
-							"iconHeight": 17,
-							"iconWidth": 15,
-							"text": "<p>Loja mais próxima</p>",
-							"hrefLink": "https://www.lojastorra.com.br/encontre-uma-loja",
-							"featured": true,
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "Chat",
-							"iconHeight": 12,
-							"iconWidth": 16,
-							"text": "<p>Chat</p>",
-							"isSendEmail": false,
-							"emailType": "Loja Virtual",
-							"labelChat": true
-						},
-						{
-							"srcIcon": "PhoneCall",
-							"iconHeight": 15,
-							"iconWidth": 16,
-							"text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 3</p>",
-							"emailType": "Loja Física"
-						},
-						{
-							"srcIcon": "App",
-							"iconHeight": 15,
-							"iconWidth": 16,
-							"text": "<p>Demais localidades</p><p>0800-60-86772</p>",
-							"emailType": "Loja Física"
-						}
-					]
-				}
-			]
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"slug": "/institucional/fale-conosco",
-		"title": "Fale Conosco",
-		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/institucional/fale-conosco",
-			"title": "Fale Conosco",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "687135b9ac02",
-		"id": "687135b9ac02",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 13,
-		"routePrimary": true,
-		"originalSlug": "/institucional/fale-conosco",
-		"pageKind": "content"
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Fale Conosco",
+  "path": "/institucional/fale-conosco",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Fale Conosco",
+          "url": "/institucional/fale-conosco"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/InstitutionalMenu.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/ContactUs.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Fale Conosco",
+      "cards": [
+        {
+          "label": "Cartão Torra",
+          "items": [
+            {
+              "srcIcon": "Faq",
+              "iconHeight": 16,
+              "iconWidth": 19,
+              "text": "<p>FAQ</p>",
+              "hrefLink": "https://cartaotorra.com.br/",
+              "featured": true,
+              "emailType": "Loja Física",
+              "labelChat": false
+            },
+            {
+              "__resolveType": "website/flags/multivariate.ts",
+              "variants": [
+                {
+                  "value": {
+                    "srcIcon": "WhatsAppPrimary",
+                    "iconHeight": 16,
+                    "iconWidth": 19,
+                    "text": "<p>Whatsapp<br>11 4020-9766</p>",
+                    "hrefLink": "https://api.whatsapp.com/send?phone=551140209766",
+                    "external": true,
+                    "featured": false,
+                    "emailType": "Loja Física"
+                  },
+                  "rule": {
+                    "__resolveType": "website/matchers/never.ts"
+                  }
+                }
+              ]
+            },
+            {
+              "srcIcon": "PhoneCall",
+              "iconHeight": 15,
+              "iconWidth": 16,
+              "text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 1</p>",
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "App",
+              "iconHeight": 15,
+              "iconWidth": 16,
+              "text": "<p>Demais localidades</p><p>0800-60-86772</p>",
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "Chat",
+              "iconHeight": 12,
+              "iconWidth": 16,
+              "text": "<p>Chat</p>",
+              "isSendEmail": false,
+              "emailType": "Loja Virtual",
+              "labelChat": true
+            }
+          ]
+        },
+        {
+          "label": "Loja Virtual",
+          "items": [
+            {
+              "srcIcon": "Horizontal3Bars",
+              "iconHeight": 17,
+              "iconWidth": 17,
+              "text": "<p>Acompanhar meu pedidos</p>",
+              "hrefLink": "https://www.lojastorra.com.br/login?ReturnUrl=%2f_secure%2faccount#/",
+              "featured": true,
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "Return",
+              "iconHeight": 18,
+              "iconWidth": 18,
+              "text": "<p>Solicitar troca e devolução</p>",
+              "hrefLink": "https://www.lojastorra.com.br/institucional/trocas-e-devolucoes",
+              "featured": true,
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "Chat",
+              "iconHeight": 12,
+              "iconWidth": 16,
+              "text": "<p>Chat</p>",
+              "isSendEmail": false,
+              "emailType": "Loja Virtual",
+              "labelChat": true
+            },
+            {
+              "__resolveType": "website/flags/multivariate.ts",
+              "variants": [
+                {
+                  "value": {
+                    "srcIcon": "WhatsAppPrimary",
+                    "iconHeight": 18,
+                    "iconWidth": 17,
+                    "text": "<p>Whatsapp<br>11 4020-9766 - opção 2</p>",
+                    "hrefLink": "https://api.whatsapp.com/send?phone=551140209766&text=Ol%C3%A1%20equipe%20Torra,%20preciso%20de%20uma%20ajuda.",
+                    "external": true,
+                    "featured": false,
+                    "emailType": "Loja Física"
+                  },
+                  "rule": {
+                    "__resolveType": "website/matchers/never.ts"
+                  }
+                }
+              ]
+            },
+            {
+              "srcIcon": "PhoneCall",
+              "iconHeight": 15,
+              "iconWidth": 16,
+              "text": "<p>(11) 4020-9766 - Opção 2</p><p>Seg a Sexta das 8h às 17h.</p><p>Exceto feriados.</p>",
+              "emailType": "Loja Física"
+            }
+          ]
+        },
+        {
+          "label": "Loja Física",
+          "items": [
+            {
+              "srcIcon": "LocationPin",
+              "iconHeight": 17,
+              "iconWidth": 15,
+              "text": "<p>Loja mais próxima</p>",
+              "hrefLink": "https://www.lojastorra.com.br/encontre-uma-loja",
+              "featured": true,
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "Chat",
+              "iconHeight": 12,
+              "iconWidth": 16,
+              "text": "<p>Chat</p>",
+              "isSendEmail": false,
+              "emailType": "Loja Virtual",
+              "labelChat": true
+            },
+            {
+              "srcIcon": "PhoneCall",
+              "iconHeight": 15,
+              "iconWidth": 16,
+              "text": "<p>Capitais e regiões metropolitanas</p><p>4020-9766 - Opção 3</p>",
+              "emailType": "Loja Física"
+            },
+            {
+              "srcIcon": "App",
+              "iconHeight": 15,
+              "iconWidth": 16,
+              "text": "<p>Demais localidades</p><p>0800-60-86772</p>",
+              "emailType": "Loja Física"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "slug": "/institucional/fale-conosco",
+    "title": "Fale Conosco",
+    "description": ""
+  },
+  "__settings": {
+    "seo": {
+      "slug": "/institucional/fale-conosco",
+      "title": "Fale Conosco",
+      "description": ""
+    }
+  },
+  "__cms": {
+    "source": "lojastorra-2",
+    "contentType": "landingPage",
+    "documentId": "687135b9ac02",
+    "id": "687135b9ac02",
+    "status": "published",
+    "versionStatus": "published",
+    "sourceOrder": 13,
+    "routePrimary": true,
+    "originalSlug": "/institucional/fale-conosco",
+    "pageKind": "content"
+  }
 }
