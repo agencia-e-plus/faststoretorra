@@ -2370,6 +2370,58 @@
             "matchers": [
               {
                 "matcherType": "url",
+                "urlRegex": "/casa/cortinas/sala-e-quarto$"
+              }
+            ]
+          },
+          "label": "/casa/cortinas/sala-e-quarto",
+          "title": "Cortinas para Sala e Quarto",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cortinas/black-out$"
+              }
+            ]
+          },
+          "label": "/casa/cortinas/black-out",
+          "title": "Cortinas Blackout",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cortinas/cozinha$"
+              }
+            ]
+          },
+          "label": "/casa/cortinas/cozinha",
+          "title": "Cortinas para Cozinha",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/cortinas/varao$"
+              }
+            ]
+          },
+          "label": "/casa/cortinas/varao",
+          "title": "Varões para Cortinas",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
                 "urlRegex": "/casa/infantil$"
               }
             ]
