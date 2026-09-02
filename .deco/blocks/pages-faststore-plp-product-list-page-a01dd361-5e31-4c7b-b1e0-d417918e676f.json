@@ -2760,6 +2760,18 @@
           "label": "/moda-intima/masculino/pijamas",
           "title": "Pijama Masculino: Curto, Longo e Estampado",
           "description": "<p></p>\n"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/esporte"
+              }
+            ]
+          },
+          "label": "/esporte",
+          "title": "Roupas Fitness e Esportivas"
         }
       ],
       "notFoundBanners": [
