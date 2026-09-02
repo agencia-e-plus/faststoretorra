@@ -64,7 +64,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/9f1f8f51-ea5a-44be-bfe9-163698e06d32-4.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/fb287232-60ad-4d80-bfd5-60400929dc1b-4.jpg",
                 "alt": "Plus Size Feminino",
-                "href": "h/plus-size/feminino-plus-size",
+                "href": "/plus-size/feminino-plus-size",
                 "gaEvent": {
                   "promotionName": "Plus Size Feminino_novidades"
                 }
@@ -85,7 +85,7 @@
                 "gaEvent": {
                   "promotionName": "Jeans Masculino_novidades"
                 },
-                "href": "/jeans/masculino-jeans?page=1"
+                "href": "https://www.lojastorra.com.br/jeans/masculino-jeans?page=1"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/f504d66b-3f20-4b8d-8544-385ee280354d-7.jpg",
@@ -112,13 +112,13 @@
                 "gaEvent": {
                   "promotionName": "Camisetas Meninos_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1"
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/f7e42c3c-c585-4517-98f9-f06575069fd7-10.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/8eecb948-be1a-46bb-af20-b92afe77ddce-10.jpg",
                 "alt": "Conjuntos Mno e Mna",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
                 "gaEvent": {
                   "promotionName": "Conjuntos Mno e Mna_novidades"
                 },
@@ -128,7 +128,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/38e01b2c-6b5c-40fb-b4f0-75b16bbfee26-12.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/19c08966-a74e-445c-8e27-bebcd5b01fec-12.jpg",
                 "alt": "Vestidos Infantil",
-                "href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=menina&filter.subcategorias=salopetes&filter.subcategorias=vestidos&filter.subcategorias=macacoes",
+                "href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=menina&filter.subcategorias=salopetes&filter.subcategorias=vestidos&filter.subcategorias=macacoes",
                 "gaEvent": {
                   "promotionName": "Vestidos Infantil_novidades"
                 }
@@ -140,7 +140,7 @@
                 "gaEvent": {
                   "promotionName": "Calças, shorts e Saias_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=bermudas&filter.subcategorias=calcas&filter.subcategorias=saias&filter.subcategorias=shorts&filter.subcategorias=short-saias&page=1"
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=bermudas&filter.subcategorias=calcas&filter.subcategorias=saias&filter.subcategorias=shorts&filter.subcategorias=short-saias&page=1"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/03b62ec7-f0c6-405d-9c65-3a4f5de5a828-13.jpg",
@@ -149,7 +149,7 @@
                 "gaEvent": {
                   "promotionName": "Calças e Bermudas Infantil_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=calcas&filter.subcategorias=bermudas&page=1"
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=calcas&filter.subcategorias=bermudas&page=1"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/dae5d8fc-4a30-4c82-af9c-a9cad6b743a8-14.jpg",
