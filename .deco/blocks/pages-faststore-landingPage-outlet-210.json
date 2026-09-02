@@ -19,11 +19,11 @@
       "sectionProps": {
         "desktop": {
           "marginTop": "0px",
-          "marginBottom": "16px"
+          "marginBottom": "0px"
         },
         "mobile": {
           "marginTop": "0px",
-          "marginBottom": "12px"
+          "marginBottom": "0px"
         }
       }
     },
