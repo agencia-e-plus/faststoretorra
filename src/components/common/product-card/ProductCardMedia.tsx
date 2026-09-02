@@ -56,12 +56,18 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		modalSimilarsRenderHorizontally = false,
 	} = props;
 
+	const { className: imgClassName, style: imgStyle, ...otherImgProps } = restImgProps;
+	const aspectRatio = `${imageWidth} / ${imageHeight}`;
+	const imageFillClassName = 'absolute inset-0 h-full w-full object-cover';
+	const imageFillStyle = { height: '100%', width: '100%', objectFit: 'cover' as const };
+
 	return (
 		<div
 			className={twMerge(
-				'relative w-full overflow-hidden group-data-[cols-layout=cols-1]/gallery:mr-5 group-data-[cols-layout=cols-1]/gallery:max-w-[147px]',
+				'bg-neutral-3 relative w-full overflow-hidden group-data-[cols-layout=cols-1]/gallery:mr-5 group-data-[cols-layout=cols-1]/gallery:max-w-[147px]',
 				modalSimilarsRenderHorizontally && 'mr-3 max-w-[119px]',
 			)}
+			style={{ aspectRatio }}
 		>
 			{bottomLeftSeals.length > 0 || showOffBadge ? (
 				<div className="absolute bottom-[10px] left-[10px] z-10 flex flex-col gap-2">
@@ -109,22 +115,28 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			</div>
 
 			<Image
+				{...otherImgProps}
 				src={front.url ?? ''}
 				alt={front.alternateName ?? displayName}
 				width={imageWidth}
 				height={imageHeight}
 				loading={imageLoading}
-				className="w-full"
-				{...restImgProps}
+				className={twMerge(imageFillClassName, imgClassName)}
+				style={{ ...imgStyle, ...imageFillStyle }}
 			/>
 			{back?.url ? (
 				<Image
+					{...otherImgProps}
 					src={back.url}
 					alt={back.alternateName ?? displayName}
 					width={imageWidth}
 					height={imageHeight}
-					className="max-md:animate-blink absolute inset-0 w-full opacity-0 transition-opacity md:group-hover/slide:opacity-100"
-					{...restImgProps}
+					className={twMerge(
+						imageFillClassName,
+						'max-md:animate-blink opacity-0 transition-opacity md:group-hover/slide:opacity-100',
+						imgClassName,
+					)}
+					style={{ ...imgStyle, ...imageFillStyle }}
 				/>
 			) : null}
 
