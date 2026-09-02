@@ -1,0 +1,101 @@
+{
+  "__resolveType": "site/sections/CategoryList.tsx",
+  "groups": [
+    {
+      "title": "Personagens Favoritos",
+      "categories": [
+        {
+          "alt": "Stitch",
+          "href": "/lilo-stitch",
+          "gaEvent": {
+            "locationID": "lilo-stitch_personagens_1"
+          },
+          "src": "https://decoims.com/lojastorra-2/c7d81262-58a1-4260-9bd0-d079c43365d1/Lilo-e-Stitch.png"
+        },
+        {
+          "alt": "Mickey e Amigos",
+          "href": "/mickey-e-amigos",
+          "src": "https://decoims.com/lojastorra-2/5a3d0727-ea09-4df0-834c-fc5c67633157/Mickey-e-Amigos.png",
+          "gaEvent": {
+            "locationID": "mickey-e-amigos_personagens_2"
+          }
+        },
+        {
+          "alt": "Homem-Aranha",
+          "href": "/homem-aranha",
+          "src": "https://decoims.com/lojastorra-2/d27b3707-8ae7-400d-827b-b1f67841793e/Homem-Aranha.png",
+          "gaEvent": {
+            "locationID": "homem-aranha_personagens_3"
+          }
+        },
+        {
+          "alt": "Patrulha Canina",
+          "href": "/patrulha-canina",
+          "gaEvent": {
+            "locationID": "patrulha-canina_personagens_4"
+          },
+          "src": "https://decoims.com/lojastorra-2/b6d4b3b2-34a1-452f-9ffa-8d5c0ebb2d22/Patrulha-Canina.png"
+        },
+        {
+          "alt": "Snoopy",
+          "href": "/snoopy",
+          "gaEvent": {
+            "locationID": "snoopy_personagens_5"
+          },
+          "src": "https://decoims.com/lojastorra-2/07b63227-720d-43ac-b613-c62d19972337/Snoopy.png"
+        },
+        {
+          "alt": "Hello Kitty",
+          "href": "/hello-kitty",
+          "gaEvent": {
+            "locationID": "hello-kitty_personagens_6"
+          },
+          "src": "https://decoims.com/lojastorra-2/0a592538-c9de-448a-a098-37afa3e8fe5c/Hello-Kitty.png"
+        },
+        {
+          "alt": " One Piece",
+          "href": "/one-piece",
+          "src": "https://decoims.com/lojastorra-2/c70ba319-b6a7-4a51-8ed4-aa074c99e705/One-Piece.png"
+        },
+        {
+          "alt": "Batman",
+          "href": "/batman",
+          "src": "https://decoims.com/lojastorra-2/a896e435-80a0-449a-af8a-cbb0de2505d8/Batman.png"
+        },
+        {
+          "alt": "O Rei Leão",
+          "href": "/rei-leao",
+          "gaEvent": {
+            "locationID": "rei-leao_personagens_10"
+          },
+          "src": "https://decoims.com/lojastorra-2/2a447327-9d0d-4719-8f3b-fea09cb498a0/Rei-Leao.png"
+        },
+        {
+          "alt": "Marie",
+          "href": "/marie",
+          "src": "https://decoims.com/lojastorra-2/86587ef2-c67d-402f-8a40-c8802e8f1b2b/Marie-1.png",
+          "gaEvent": {
+            "locationID": "marie_personagens_11"
+          }
+        },
+        {
+          "alt": " Rick And Morty",
+          "href": "/rick-and-morty",
+          "src": "https://decoims.com/lojastorra-2/4aea2b2b-bbdf-4a30-a072-8d07c8bf5b4f/Rick-and-Morty.png",
+          "gaEvent": {
+            "locationID": " rick-and-morty_personagens_12"
+          }
+        }
+      ],
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/personagens"
+          }
+        ]
+      }
+    }
+  ],
+  "name": "CategoryList - BolinhasPersonagens"
+}
