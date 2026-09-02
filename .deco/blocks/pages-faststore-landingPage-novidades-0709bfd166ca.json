@@ -34,157 +34,130 @@
             "mode": "150x205 | 160x215",
             "banners": [
               {
-                "desktop": "https://decoims.com/lojastorra-2/2442878a-8f0d-4a3e-bdfd-c23310a7dbce/1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2442878a-8f0d-4a3e-bdfd-c23310a7dbce/1.jpg",
-                "alt": "Blusas de Inverno Feminino",
-                "href": "/feminino?sort=release%3Adesc&filter.category-1=feminino&filter.subcategorias=casacos&filter.subcategorias=jaquetas&filter.subcategorias=sueteres&filter.subcategorias=camisas&filter.subcategorias=blusoes&filter.subcategorias=parkas&filter.subcategorias=cardigans&filter.subcategorias=capas&filter.subcategorias=blazer&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/6cabca11-d0ca-4ff9-be4e-0f28fafb4df8-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/1eff7617-db9f-462d-8f19-aff6080aa5d4-2.jpg",
+                "alt": "Blusas e Regatas",
+                "href": "https://www.lojastorra.com.br/feminino?sort=release%3Adesc&filter.category-1=feminino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=coletes&filter.subcategorias=bodies&filter.subcategorias=camisetas&page=1",
                 "gaEvent": {
-                  "promotionName": "blusasinverno-femininas_novidades"
+                  "promotionName": "Blusas e Regatas-femininas_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/da4316ea-eac1-48b4-9e11-d6539f60ee6b/2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/da4316ea-eac1-48b4-9e11-d6539f60ee6b/2.jpg",
-                "alt": "Blusas e Regatas femininas",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/6a90337c-244a-4578-bdbd-1a574a9ce0a1-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/ac655941-0e8c-4a67-bf1b-d468e56b5865-1.jpg",
+                "alt": "Vestidos e Macacões",
                 "gaEvent": {
-                  "promotionName": "blusaseregatas-femininas_novidades"
+                  "promotionName": "Vestidos e Macacões_novidades"
                 },
-                "href": "/feminino?sort=release%3Adesc&filter.category-1=feminino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=coletes&filter.subcategorias=bodies&filter.subcategorias=camisetas&page=1"
+                "href": "https://www.lojastorra.com.br/feminino/vestidos-e-macacoes?page=1"
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2a8e3eb5-068a-41a6-9070-5712c921a4fd/3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/f8dc52ae-e34e-4165-a53d-1eaea6723d94/3.jpg",
-                "alt": "Calças femininas",
-                "href": "/feminino/calcas?page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/63f0b293-eb7e-4495-ab9e-1bf3ec8b59f8-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/cbb6b9a0-b998-4c2f-b779-6c31e09d3f14-3.jpg",
+                "alt": "Jeans Feminino",
+                "href": "https://www.lojastorra.com.br/jeans/feminino-jeans",
                 "gaEvent": {
-                  "promotionName": "calças-femininas_novidades"
+                  "promotionName": "Jeans Feminino_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/b6438ac6-9192-4055-a55a-f7ec7c706963/4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/b6438ac6-9192-4055-a55a-f7ec7c706963/4.jpg",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9f1f8f51-ea5a-44be-bfe9-163698e06d32-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/fb287232-60ad-4d80-bfd5-60400929dc1b-4.jpg",
                 "alt": "Plus Size Feminino",
-                "href": "/plus-size/feminino-plus-size",
+                "href": "https://www.lojastorra.com.br/plus-size/feminino-plus-size",
                 "gaEvent": {
-                  "promotionName": "plussize-femininas_novidades"
+                  "promotionName": "Plus Size Feminino_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/41267a3e-c335-47ba-94b2-864bf6344838/5.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/41267a3e-c335-47ba-94b2-864bf6344838/5.jpg",
-                "alt": "Blusas de Inverno Masculino",
-                "href": "/masculino?sort=release%3Adesc&filter.category-1=masculino&filter.subcategorias=casacos&filter.subcategorias=jaquetas&filter.subcategorias=sueteres&filter.subcategorias=blusoes&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/56e26687-b211-482b-b0c6-28e389b62895-5.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/08014e58-d860-47bd-82c4-a5d551cb8b56-5.jpg",
+                "alt": "Camisetas e Camisas Masculina",
+                "href": "https://www.lojastorra.com.br/masculino?sort=release%3Adesc&filter.category-1=masculino&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1",
                 "gaEvent": {
-                  "promotionName": "blusasinverno-masculinas_novidades"
+                  "promotionName": "Camisetas e Camisas Masculina_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/8708eddf-9e4d-48c0-ac9c-243708108012/6.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/fde80c0a-2010-45c6-8c22-117134848915/6.jpg",
-                "alt": "Camisetas e Camisas masculinas",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/1858f34b-6541-4c75-a89d-d154fd97413f-6.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/9b2d60e1-e8c8-499d-8ccb-cf1844b5e985-6.jpg",
+                "alt": "Jeans Masculino",
                 "gaEvent": {
-                  "promotionName": "camisetasecamisas-masculinas_novidades"
+                  "promotionName": "Jeans Masculino_novidades"
                 },
-                "href": "/masculino?sort=release%3Adesc&filter.category-1=masculino&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1"
+                "href": "https://www.lojastorra.com.br/jeans/masculino-jeans?page=1"
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/240824d7-e0df-4278-909b-2882f7cf9b98/7.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/0b111ce6-8300-41ba-816f-30a0b3cff55a/7.jpg",
-                "alt": "Calças Masculinas",
-                "href": "/masculino/calcas",
-                "gaEvent": {
-                  "promotionName": "calças-masculinas_novidades"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/9ffbc43c-9b73-43ec-bbe3-28121db98c74/10.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/450dd9c0-5d21-46e2-92b8-d436dd42bf75/10.jpg",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/f504d66b-3f20-4b8d-8544-385ee280354d-7.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/bd58c19d-9815-4ed8-9593-8e37d257d9cd-7.jpg",
                 "alt": "Plus Size Masculino",
-                "href": "/plus-size/masculino-plus-size",
+                "href": "https://www.lojastorra.com.br/plus-size/masculino-plus-size",
                 "gaEvent": {
-                  "promotionName": "plussize-masculinas_novidades"
+                  "promotionName": "Plus Size Masculino_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/48c1bd38-6eaf-419e-9ded-6d1e41a8492b/8.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/48c1bd38-6eaf-419e-9ded-6d1e41a8492b/8.jpg",
-                "alt": "Blusas de Inverno Menina",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/e2bc251c-7ebe-463f-a94a-90e6d8d34f85-8.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/7e1f98da-5122-4c87-a62c-d8594e8fd56d-8.jpg",
+                "alt": "Blusas Meninas",
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&filter.subcategorias=coletes&page=1",
                 "gaEvent": {
-                  "promotionName": "blusasinverno-menina_novidades"
-                },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=casacos&filter.subcategorias=jaquetas&filter.subcategorias=blusoes&filter.subcategorias=sueteres&filter.genero=menina&page=1"
+                  "promotionName": "Blusas Meninas_novidades"
+                }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/fdad2568-eff0-4873-831f-16cfd7111e60/9.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/fdad2568-eff0-4873-831f-16cfd7111e60/9.jpg",
-                "alt": "Blusas de Inverno Menino",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=casacos&filter.subcategorias=jaquetas&filter.subcategorias=blusoes&filter.subcategorias=sueteres&filter.genero=menino&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/e609611b-1484-4aa7-a09e-9e7fc90afc39-9.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/f023e96a-eede-437e-88ad-233ed3e94f53-9.jpg",
+                "alt": "Camisetas Meninos",
                 "gaEvent": {
-                  "promotionName": "blusasinverno-menino_novidades"
+                  "promotionName": "Camisetas Meninos_novidades"
+                },
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/f7e42c3c-c585-4517-98f9-f06575069fd7-10.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/8eecb948-be1a-46bb-af20-b92afe77ddce-10.jpg",
+                "alt": "Conjuntos Mno e Mna",
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
+                "gaEvent": {
+                  "promotionName": "Conjuntos Mno e Mna_novidades"
                 },
                 "target": true
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/af38fdef-d819-43c5-8710-92ebde1eb73c/11.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/f6839242-16ad-4c7a-9942-9e7590efc3ef/11.jpg",
-                "alt": "Calças Menina",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=calcas&filter.genero=menina&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/38e01b2c-6b5c-40fb-b4f0-75b16bbfee26-12.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/19c08966-a74e-445c-8e27-bebcd5b01fec-12.jpg",
+                "alt": "Vestidos Infantil",
+                "href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=menina&filter.subcategorias=salopetes&filter.subcategorias=vestidos&filter.subcategorias=macacoes",
                 "gaEvent": {
-                  "promotionName": "calças-menina_novidades"
+                  "promotionName": "Vestidos Infantil_novidades"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/5d29d0f8-ca85-4ed6-a170-d4afa038551d/12.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/c7b958e4-2ae1-4101-b813-1d70b0200efc/12.jpg",
-                "alt": "Calças Menino",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/7457534c-d6c4-4386-aebd-8edc9ba088da-11.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/0a8888b3-ab70-4eea-ae62-0b765b3e6b51-11.jpg",
+                "alt": "Calças, shorts e Saias",
                 "gaEvent": {
-                  "promotionName": "calças-menino_novidades"
+                  "promotionName": "Calças, shorts e Saias_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=calcas&filter.genero=menino&page=1"
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=bermudas&filter.subcategorias=calcas&filter.subcategorias=saias&filter.subcategorias=shorts&filter.subcategorias=short-saias&page=1"
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/0d29ae8a-6f58-4c20-b9b7-be18e0c5675b/13.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/10cf5efa-cc9d-48f1-a343-1fa68d8210a0/13.jpg",
-                "alt": "Blusas Meninas",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/03b62ec7-f0c6-405d-9c65-3a4f5de5a828-13.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/a497638c-5dc4-4465-9928-6cd66187e6ea-13.jpg",
+                "alt": "Calças e Bermudas Infantil",
                 "gaEvent": {
-                  "promotionName": "blusas-menina_novidades"
+                  "promotionName": "Calças e Bermudas Infantil_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&filter.subcategorias=coletes&page=1"
+                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=calcas&filter.subcategorias=bermudas&page=1"
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/b0f5f1b1-3fda-4516-a58a-cafd42b2adfa/14.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/b04e1962-c310-4738-9c48-f1dfc65d26bb/14.jpg",
-                "alt": "Camisetas Meninos",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1",
-                "gaEvent": {
-                  "promotionName": "camisetas-meninos_novidades"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/56a41c7a-c903-4008-8a86-d44d425ac6fe/15.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/56a41c7a-c903-4008-8a86-d44d425ac6fe/15.jpg",
-                "alt": "Conjuntos",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
-                "gaEvent": {
-                  "promotionName": "conjuntos-infantil_novidades"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/84b3ad48-d62d-4d08-95fa-50dfe8a997c6/16.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/84b3ad48-d62d-4d08-95fa-50dfe8a997c6/16.jpg",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/dae5d8fc-4a30-4c82-af9c-a9cad6b743a8-14.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/57fa050d-9396-49e0-a292-97464d99fb39-14.jpg",
                 "alt": "Calçados",
                 "href": "/calcados",
                 "gaEvent": {
                   "promotionName": "calçados_novidades"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/c0529972-70bf-496e-9f18-1283681bfb41/17.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/4a24580f-5497-4b61-8311-05a961235e86/17.jpg",
-                "alt": "Casa",
-                "href": "/casa",
-                "gaEvent": {
-                  "promotionName": "casa_novidades"
                 }
               },
               {
@@ -194,6 +167,15 @@
                 "href": "/moda-intima",
                 "gaEvent": {
                   "promotionName": "moda-intima_novidades"
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/94f0e7b5-bc03-4d76-960f-ee58b99f5cfa-15.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/6022f5ac-68a2-484b-aef3-56fd5b9868cf-15.jpg",
+                "alt": "Casa",
+                "href": "/casa",
+                "gaEvent": {
+                  "promotionName": "casa_novidades"
                 }
               }
             ],
