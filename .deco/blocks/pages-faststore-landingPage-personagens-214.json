@@ -50,14 +50,16 @@
               "href": "/snoopy",
               "gaEvent": {
                 "locationID": "snoopy_personagens_5"
-              }
+              },
+              "src": "https://decoims.com/lojastorra-2/07b63227-720d-43ac-b613-c62d19972337/Snoopy.png"
             },
             {
               "alt": "Hello Kitty",
               "href": "/hello-kitty",
               "gaEvent": {
                 "locationID": "hello-kitty_personagens_6"
-              }
+              },
+              "src": "https://decoims.com/lojastorra-2/0a592538-c9de-448a-a098-37afa3e8fe5c/Hello-Kitty.png"
             },
             {
               "alt": " One Piece",
@@ -74,7 +76,8 @@
               "href": "/rei-leao",
               "gaEvent": {
                 "locationID": "rei-leao_personagens_10"
-              }
+              },
+              "src": "https://decoims.com/lojastorra-2/2a447327-9d0d-4719-8f3b-fea09cb498a0/Rei-Leao.png"
             },
             {
               "alt": "Marie",
