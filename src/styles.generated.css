@@ -1998,6 +1998,9 @@
   .inset-0 {
     inset: 0px;
   }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
   @layer daisyui.l1.l2 {
     .dropdown-center {
       --anchor-h: center;
@@ -5793,6 +5796,9 @@
   .group-has-\[\.buy-together-buy-button\[data-has-two-items-selected\=false\]\:hover\]\/hover-buy-button\:opacity-100:is(:where(.group\/hover-buy-button):has(:is(.buy-together-buy-button[data-has-two-items-selected=false]:hover)) *) {
     opacity: 100%;
   }
+  .group-has-\[\[data-similars-trigger\]\]\/slide\:bottom-\[50px\]:is(:where(.group\/slide):has(:is([data-similars-trigger])) *) {
+    bottom: 50px;
+  }
   .group-has-\[input\:checked\]\:h-auto:is(:where(.group):has(:is(input:checked)) *) {
     height: auto;
   }
@@ -6313,9 +6319,6 @@
   }
   .has-\[\.konfidency-reviews-details\:empty\]\:hidden:has(:is(.konfidency-reviews-details:empty)) {
     display: none;
-  }
-  .data-active\:visible[data-active] {
-    visibility: visible;
   }
   .data-active\:w-12[data-active] {
     width: calc(var(--spacing) * 12);
@@ -7267,6 +7270,9 @@
     }
     .lg\:not-last\:border-neutral-4:not(:last-child) {
       border-color: var(--color-neutral-4);
+    }
+    .lg\:group-has-\[\[data-similars-trigger\]\]\/slide\:bottom-\[54px\]:is(:where(.group\/slide):has(:is([data-similars-trigger])) *) {
+      bottom: 54px;
     }
     .lg\:first\:pl-0:first-child {
       padding-left: 0px;

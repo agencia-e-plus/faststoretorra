@@ -152,31 +152,33 @@ export const ProductCard = (props: ProductCardProps) => {
 						}
 					: {})}
 			>
-				<ProductCardMedia
-					product={product}
-					isAvailable={available}
-					displayName={displayName}
-					front={front}
-					back={back}
-					imageWidth={imageWidth}
-					imageHeight={imageHeight}
-					imageLoading={imageLoading}
-					restImgProps={restImgProps}
-					topLeftSeals={topLeftSeals}
-					bottomLeftSeals={bottomLeftSeals}
-					bottomRightSeals={bottomRightSeals}
-					showOffBadge={showOffBadge}
-					discountPct={discountPct}
-					onWishlistAdd={onWishlistAdd}
-					renderModalBuy={renderModalBuy}
-					isMobile={isMobileViewport}
-					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
-				/>
-				{!modalSimilarsRenderHorizontally ? (
-					<div className="h-[30px] w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-[34px]">
-						<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
-					</div>
-				) : null}
+				<div className="relative w-full">
+					<ProductCardMedia
+						product={product}
+						isAvailable={available}
+						displayName={displayName}
+						front={front}
+						back={back}
+						imageWidth={imageWidth}
+						imageHeight={imageHeight}
+						imageLoading={imageLoading}
+						restImgProps={restImgProps}
+						topLeftSeals={topLeftSeals}
+						bottomLeftSeals={bottomLeftSeals}
+						bottomRightSeals={bottomRightSeals}
+						showOffBadge={showOffBadge}
+						discountPct={discountPct}
+						onWishlistAdd={onWishlistAdd}
+						renderModalBuy={renderModalBuy}
+						isMobile={isMobileViewport}
+						modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
+					/>
+					{!modalSimilarsRenderHorizontally ? (
+						<div className="absolute inset-x-0 bottom-0 z-20 group-data-[cols-layout=cols-1]/gallery:hidden">
+							<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
+						</div>
+					) : null}
+				</div>
 
 				<ProductCardBody
 					product={product}

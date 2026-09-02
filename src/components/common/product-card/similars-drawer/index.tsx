@@ -125,10 +125,12 @@ export const SimilarsDrawerTrigger = ({ product, renderSimilars }: { product: Pr
 		openProduct(product);
 	};
 
+	if (!active) return null;
+
 	return (
 		<Button
-			data-active={active ? '' : undefined}
-			className="invisible flex h-[30px] w-full items-center justify-center bg-[#003A70] font-bold text-white data-active:visible lg:h-[34px]"
+			data-similars-trigger=""
+			className="flex h-[30px] w-full items-center justify-center bg-[#003A70] text-sm font-bold text-white lg:h-[34px]"
 			onClick={handleClick}
 		>
 			<Icon id="TableSearch" width={20} height={20} className="text-white" />

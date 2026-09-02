@@ -56,6 +56,10 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		modalSimilarsRenderHorizontally = false,
 	} = props;
 
+	/** Quando "Ver mais cores" está ativo, sobe os selos acima da barra (altura da barra + folga). */
+	const bottomSealsOffset =
+		'bottom-[10px] group-has-[[data-similars-trigger]]/slide:bottom-[50px] lg:group-has-[[data-similars-trigger]]/slide:bottom-[54px]';
+
 	return (
 		<div
 			className={twMerge(
@@ -64,7 +68,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			)}
 		>
 			{bottomLeftSeals.length > 0 || showOffBadge ? (
-				<div className="absolute bottom-[10px] left-[10px] z-10 flex flex-col gap-2">
+				<div className={twMerge('absolute left-[10px] z-10 flex flex-col gap-2', bottomSealsOffset)}>
 					<div className="flex flex-col gap-1">
 						{bottomLeftSeals.map((seal, i) => (
 							<SealBadge key={`bl-${i}`} seal={seal} />
@@ -87,7 +91,12 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			) : null}
 
 			{bottomRightSeals.length > 0 ? (
-				<div className="absolute right-[10px] bottom-[10px] z-10 flex max-w-[150px] flex-col gap-1">
+				<div
+					className={twMerge(
+						'absolute right-[10px] z-10 flex max-w-[150px] flex-col gap-1',
+						bottomSealsOffset,
+					)}
+				>
 					{bottomRightSeals.map((seal, i) => (
 						<SealBadge key={`br-${i}`} seal={seal} />
 					))}
