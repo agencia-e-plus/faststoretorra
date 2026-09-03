@@ -2871,6 +2871,42 @@
           }
         ]
       }
+    },
+    {
+      "title": "Sandálias Infantis para Meninas",
+      "label": "/calcados/meninas-calcados/sandalias",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninas-calcados/sandalias$"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tênis Infantil para Menina",
+      "label": "/calcados/meninas-calcados/tenis",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninas-calcados/tenis$"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Botas Infantis para Meninas",
+      "label": "/calcados/meninas-calcados/botas",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninas-calcados/botas$"
+          }
+        ]
+      }
     }
   ],
   "notFoundBanners": [
