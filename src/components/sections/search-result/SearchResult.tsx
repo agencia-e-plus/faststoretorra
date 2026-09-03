@@ -48,7 +48,6 @@ export const SearchResult = (props: SearchResultProps) => {
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
 	const breadcrumbList = useBreadcrumb();
 	const [showSkeleton, setShowSkeleton] = useState(true);
-
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });
 	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
@@ -77,8 +76,8 @@ export const SearchResult = (props: SearchResultProps) => {
 				}
 			>
 				<div className="flex w-full flex-col items-center gap-6">
-					{totalCount > 0 && hasBreadcrumb ? (
-						<div className="border-neutral-5 container-center mt-3 w-full border-t px-5 lg:px-0">
+					{hasBreadcrumb ? (
+						<div className="border-neutral-5 container-center mt-3 w-full border-t px-5 py-3 lg:px-0 lg:py-4">
 							<div className="flex justify-start">
 								<Breadcrumb breadcrumbList={breadcrumbList} />
 							</div>

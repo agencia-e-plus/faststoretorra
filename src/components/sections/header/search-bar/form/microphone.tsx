@@ -18,16 +18,16 @@ function useSpeechRecognition(
 	onError?: (event: SpeechRecognitionErrorEvent) => void,
 ) {
 	const [isListening, setIsListening] = useState(false);
+	const [supported, setSupported] = useState(false);
 	const recognitionRef = useRef<SpeechRecognition | null>(null);
 	const onSpeechRef = useRef(onSpeech);
 	const onErrorRef = useRef(onError);
 	onSpeechRef.current = onSpeech;
 	onErrorRef.current = onError;
 
-	const supported = typeof window !== 'undefined' && !!getSpeechRecognitionCtor();
-
 	useEffect(() => {
 		const Ctor = getSpeechRecognitionCtor();
+		setSupported(!!Ctor);
 		if (!Ctor) return;
 
 		const recognition = new Ctor();

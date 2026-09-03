@@ -22,9 +22,7 @@ export interface TitleSEOProps {
 const EMPTY_ITEMS: TextSEO[] = [];
 
 function useClientLocation(): { pathname: string; search: string } | null {
-	const [loc, setLoc] = useState<{ pathname: string; search: string } | null>(() =>
-		typeof window === 'undefined' ? null : { pathname: window.location.pathname, search: window.location.search },
-	);
+	const [loc, setLoc] = useState<{ pathname: string; search: string } | null>(null);
 
 	useEffect(() => {
 		const read = () => {
