@@ -2907,6 +2907,53 @@
           }
         ]
       }
+    },
+    {
+      "label": "/calcados/meninos-calcados/chuteira",
+      "title": "Chuteira Menino: Qualidade e Conforto",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninos-calcados/chuteira$"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Tênis Infantil para Menino",
+      "label": "/calcados/meninos-calcados/tenis-meninos",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninos-calcados/tenis-meninos$"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sandálias e papetes Infantis para Meninos",
+      "label": "/calcados/meninos-calcados/sandalias-e-papetes",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninos-calcados/sandalias-e-papetes$"
+          }
+        ]
+      }
+    },
+    {
+      "label": "/calcados/meninos-calcados/botas",
+      "title": "Botas Infantis para Meninos Confortáveis",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "product"
+          }
+        ]
+      }
     }
   ],
   "notFoundBanners": [
