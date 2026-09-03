@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
+import { BannerLink } from '../../ui/BannerLink';
 import { Icon } from '../../ui/Icon';
 import { Section } from '../../ui/Section';
 import { NextButton, PrevButton, Slider, SliderItem } from '../../ui/slider';
@@ -63,11 +64,10 @@ export const CategoryList = (props: CategoryListProps) => {
 								index={index}
 								className="carousel-item flex w-[calc((100%-2*8px)*2/5)] flex-col gap-2 md:w-[calc((100%-3*8px)/4)] lg:w-[calc((100%-6*8px)/7)]"
 							>
-								<a
+								<BannerLink
 									id={sliderId}
 									href={href}
-									target={openInNewTab ? '_blank' : undefined}
-									rel={openInNewTab ? 'noopener noreferrer' : undefined}
+									openInNewTab={openInNewTab}
 									className="flex shrink-0 flex-col items-center gap-2 brightness-90 transition duration-300 ease-in-out hover:brightness-100"
 									{...gaAttrs}
 								>
@@ -84,7 +84,7 @@ export const CategoryList = (props: CategoryListProps) => {
 									{label ? (
 										<h3 className="font-lato text-neutral-0 text-sm font-bold">{label}</h3>
 									) : null}
-								</a>
+								</BannerLink>
 							</SliderItem>
 						);
 					})}

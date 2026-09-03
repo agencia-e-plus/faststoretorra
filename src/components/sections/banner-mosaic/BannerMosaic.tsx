@@ -5,6 +5,7 @@ import { useMatching } from '../../../hooks/useMatching';
 import { type Matchable } from '../../../sdk/matcher';
 import type { BannerSliderSlideGaEvent } from '../banner-slider/banner-slider.types';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
+import { BannerLink } from '../../ui/BannerLink';
 import { Section, type SectionProps } from '../../ui/Section';
 import { Slider, SliderItem } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
@@ -222,17 +223,16 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 									style={{ width: runtimeSlider.layout.sliderWidth }}
 								>
 									{image.href ? (
-										<a
+										<BannerLink
 											id={imageDomId}
 											href={image.href}
-											target={image.target ? '_blank' : '_self'}
-											rel={image.target ? 'noopener noreferrer' : undefined}
+											openInNewTab={image.target}
 											aria-label={image.alt}
 											className={wrapClass}
 											{...gaAttrs}
 										>
 											{inner}
-										</a>
+										</BannerLink>
 									) : (
 										<div id={imageDomId} aria-label={image.alt} className={wrapClass} {...gaAttrs}>
 											{inner}

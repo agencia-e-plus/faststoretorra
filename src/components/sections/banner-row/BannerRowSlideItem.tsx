@@ -1,3 +1,4 @@
+import { BannerLink } from '../../ui/BannerLink';
 import { SliderItem } from '../../ui/slider';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
 import type { BannerRowItem } from './banner-row.types';
@@ -39,16 +40,15 @@ export const BannerRowSlideItem = ({ item, index }: BannerRowSlideItemProps) => 
 			className="carousel-item w-full shrink-0 overflow-hidden px-2 md:w-1/2 lg:w-1/3 lg:px-1 xl:w-1/4"
 		>
 			{item.href ? (
-				<a
+				<BannerLink
 					href={item.href}
-					target={item.target ? '_blank' : '_self'}
-					rel={item.target ? 'noopener noreferrer' : undefined}
+					openInNewTab={item.target}
 					aria-label={item.alt}
 					className="flex w-full flex-col items-center gap-3"
 					{...gaAttrs}
 				>
 					{picture}
-				</a>
+				</BannerLink>
 			) : (
 				<div className="flex w-full flex-col items-center gap-3" {...gaAttrs}>
 					{picture}

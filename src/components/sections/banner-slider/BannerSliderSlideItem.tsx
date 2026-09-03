@@ -1,3 +1,4 @@
+import { BannerLink } from '../../ui/BannerLink';
 import { SliderItem } from '../../ui/slider';
 import { gaDataAttributes } from './ga-data-attributes';
 import type { ResolvedSlide } from './resolve-slides';
@@ -34,16 +35,15 @@ export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps
 		<SliderItem index={idx} className="carousel-item w-full">
 			<div className="relative h-auto min-w-screen overflow-y-hidden">
 				{image.href ? (
-					<a
+					<BannerLink
 						href={image.href}
-						target={image.target ? '_blank' : '_self'}
-						rel={image.target ? 'noopener noreferrer' : undefined}
+						openInNewTab={image.target}
 						aria-label={image.alt}
 						className="block w-full"
 						{...gaAttrs}
 					>
 						{picture}
-					</a>
+					</BannerLink>
 				) : (
 					<div className="block w-full" {...gaAttrs}>
 						{picture}

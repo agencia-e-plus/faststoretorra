@@ -1,3 +1,4 @@
+import { BannerLink } from '../../ui/BannerLink';
 import { Section, SectionProps } from '../../ui/Section';
 
 export interface ResponsiveBannerImage {
@@ -33,9 +34,9 @@ export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: Ba
 		<Section {...sectionProps}>
 			<div className="mb-14 w-full overflow-hidden brightness-90 transition-all duration-[400ms] ease-in-out hover:brightness-100">
 				{href ? (
-					<a href={href} className="flex w-full">
+					<BannerLink href={href} className="flex w-full">
 						{picture}
-					</a>
+					</BannerLink>
 				) : (
 					<div className="flex w-full">{picture}</div>
 				)}
