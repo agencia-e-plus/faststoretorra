@@ -348,7 +348,7 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "^/calcados/feminino-calcados$"
+                "urlRegex": "/calcados/feminino-calcados$"
               }
             ]
           },
@@ -2752,7 +2752,7 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/calcados"
+                "urlRegex": "/calcados$"
               }
             ]
           },
@@ -2880,6 +2880,42 @@
             ]
           },
           "title": "Botas Femininas: Pretas, Marrons e de outras Cores"
+        },
+        {
+          "label": "/calcados/masculino-calcados/tenis",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/masculino-calcados/tenis$"
+              }
+            ]
+          },
+          "title": "Tênis Masculino Casual e Esportivo"
+        },
+        {
+          "label": "/calcados/masculino-calcados/sapatenis",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/masculino-calcados/sapatenis$"
+              }
+            ]
+          },
+          "title": "Sapatênis Masculino Confortável"
+        },
+        {
+          "label": "/calcados/masculino-calcados/sapato-social",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/masculino-calcados/sapato-social$"
+              }
+            ]
+          },
+          "title": "Sapato Social Masculino Confortável"
         }
       ],
       "notFoundBanners": [
