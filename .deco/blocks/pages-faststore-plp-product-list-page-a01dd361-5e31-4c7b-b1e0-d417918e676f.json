@@ -2512,32 +2512,6 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/calcados/feminino-calcados/tenis$"
-              }
-            ]
-          },
-          "label": "/calcados/feminino-calcados/tenis",
-          "title": "Tênis Feminino: Slip On, Casual, Esportivo",
-          "description": ""
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/calcados/feminino-calcados/rasteirinhas$"
-              }
-            ]
-          },
-          "label": "/calcados/feminino-calcados/rasteirinhas",
-          "title": "Rasteirinhas Femininas, Conforto e Estilo",
-          "description": ""
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
                 "urlRegex": "/calcados/meninas-calcados/chinelos$"
               }
             ]
@@ -2786,6 +2760,32 @@
           "title": "Calçados Femininos, Masculinos e Infantis"
         },
         {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/tenis$"
+              }
+            ]
+          },
+          "label": "/calcados/feminino-calcados/tenis",
+          "title": "Tênis Feminino: Slip On, Casual, Esportivo",
+          "description": ""
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/rasteirinhas$"
+              }
+            ]
+          },
+          "label": "/calcados/feminino-calcados/rasteirinhas",
+          "title": "Rasteirinhas Femininas, Conforto e Estilo",
+          "description": ""
+        },
+        {
           "label": "/calcados/feminino-calcados/chinelos-feminino",
           "matcherConfig": {
             "matchers": [
@@ -2820,6 +2820,66 @@
             ]
           },
           "title": "Sapato Mocassim Feminino"
+        },
+        {
+          "label": "/calcados/feminino-calcados/sapatilhas",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/sapatilhas$"
+              }
+            ]
+          },
+          "title": "Sapatilhas Femininas"
+        },
+        {
+          "label": "/calcados/feminino-calcados/scarpin",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/scarpin$"
+              }
+            ]
+          },
+          "title": "Scarpins: Salto Alto, Baixo e Mais"
+        },
+        {
+          "label": "/calcados/feminino-calcados/mule",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/mule$"
+              }
+            ]
+          },
+          "title": "Mule Feminino"
+        },
+        {
+          "label": "/calcados/feminino-calcados/tamancos",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/tamancos$"
+              }
+            ]
+          },
+          "title": "Tamancos Femininos"
+        },
+        {
+          "label": "/calcados/feminino-calcados/botas",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/botas$"
+              }
+            ]
+          },
+          "title": "Botas Femininas: Pretas, Marrons e de outras Cores"
         }
       ],
       "notFoundBanners": [
