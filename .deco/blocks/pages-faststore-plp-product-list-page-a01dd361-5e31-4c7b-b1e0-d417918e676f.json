@@ -2772,6 +2772,54 @@
           },
           "label": "/esporte",
           "title": "Roupas Fitness e Esportivas"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados"
+              }
+            ]
+          },
+          "label": "/calcados",
+          "title": "Calçados Femininos, Masculinos e Infantis"
+        },
+        {
+          "label": "/calcados/feminino-calcados/chinelos-feminino",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/chinelos-feminino$"
+              }
+            ]
+          },
+          "title": "Chinelos Femininos Confortáveis"
+        },
+        {
+          "label": "/calcados/feminino-calcados/sandalias",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/sandalias$"
+              }
+            ]
+          },
+          "title": "Sandálias Femininas Rasteiras, com Salto e Mais"
+        },
+        {
+          "label": "/calcados/feminino-calcados/mocassim",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/calcados/feminino-calcados/mocassim$"
+              }
+            ]
+          },
+          "title": "Sapato Mocassim Feminino"
         }
       ],
       "notFoundBanners": [
