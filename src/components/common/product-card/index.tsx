@@ -14,6 +14,14 @@ import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import Link from 'next/link';
 
 /**
+ * A moldura precisa ser exatamente 4:5, o formato do catálogo (1080x1350). Uma proporção
+ * aproximada faz a VTEX devolver a imagem com alguns décimos de pixel de diferença, e essa
+ * sobra aparece como um fio do fundo do card ao lado da imagem.
+ */
+const DEFAULT_IMAGE_WIDTH = 320;
+const DEFAULT_IMAGE_HEIGHT = 400;
+
+/**
  * Props do card de produto (prateleiras + PLP via override do ProductGallery).
  * Campos opcionais espelham o contrato do ProductCard do @faststore/core para o grid de busca.
  */
@@ -112,8 +120,8 @@ export const ProductCard = (props: ProductCardProps) => {
 	const activeTimer = resolvedTimers[0];
 
 	const { width: imgW, height: imgH, loading: imgLoading, ...restImgProps } = imgProps ?? {};
-	const imageWidth = typeof imgW === 'number' ? imgW : 298;
-	const imageHeight = typeof imgH === 'number' ? imgH : 373;
+	const imageWidth = typeof imgW === 'number' ? imgW : DEFAULT_IMAGE_WIDTH;
+	const imageHeight = typeof imgH === 'number' ? imgH : DEFAULT_IMAGE_HEIGHT;
 	const imageLoading = imgLoading ?? (preload ? 'eager' : 'lazy');
 
 	const showOffBadge = showDiscountBadge !== false && hasDiscount;

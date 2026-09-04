@@ -1,4 +1,4 @@
-import { HTMLAttributes, forwardRef, useEffect, useRef, useState } from 'react';
+import { HTMLAttributes, useEffect, useRef, useState } from 'react';
 import { Image, Props as ImageProps } from './Image';
 import { twMerge } from 'tailwind-merge';
 
@@ -15,6 +15,8 @@ export interface ContainerRect {
 	height: number;
 }
 
+const HOVER_QUERY = '(hover: hover) and (pointer: fine)';
+
 const clamp = (min: number, value: number, max: number) => Math.min(Math.max(value, min), max);
 
 export const ZoomableImage = ({
@@ -27,6 +29,47 @@ export const ZoomableImage = ({
 	const imageRef = useRef<HTMLImageElement>(null);
 	const containerRectRef = useRef<ContainerRect>();
 	const { className, ...rest } = containerAttributes ?? {};
+	const [canHover, setCanHover] = useState(false);
+	const [isPointerOver, setIsPointerOver] = useState(false);
+	const [isZoomLoaded, setIsZoomLoaded] = useState(false);
+
+	// O zoom precisa da mesma moldura da imagem visível, senão o enquadramento muda ao ampliar.
+	const zoomSrc =
+		typeof props.loader === 'function' && typeof props.src === 'string' && typeof props.width === 'number'
+			? props.loader({ src: props.src, width: props.width * factor, quality: Number(props.quality) || undefined })
+			: props.src;
+
+	const isZoomVisible = canHover && isPointerOver && isZoomLoaded && typeof zoomSrc === 'string';
+
+	useEffect(() => {
+		const media = window.matchMedia(HOVER_QUERY);
+		const sync = () => {
+			setCanHover(media.matches);
+			if (!media.matches) setIsPointerOver(false);
+		};
+
+		sync();
+		media.addEventListener('change', sync);
+
+		return () => media.removeEventListener('change', sync);
+	}, []);
+
+	/**
+	 * O fundo ampliado só é baixado e pintado a partir do momento em que o ponteiro entra na
+	 * imagem. No iPhone o toque dispara mouseenter; sem o guard de hover isso pinta o fundo a
+	 * 200% no meio do swipe e some quando o dedo levanta — um flash de zoom.
+	 */
+	const handleMouseEnter = () => {
+		if (!canHover) return;
+
+		setIsPointerOver(true);
+
+		if (isZoomLoaded || typeof zoomSrc !== 'string') return;
+
+		const preloader = document.createElement('img');
+		preloader.onload = () => setIsZoomLoaded(true);
+		preloader.src = zoomSrc;
+	};
 
 	const getMousePositionFromEvent = (clientX: number, clientY: number) => {
 		if (!containerRectRef.current) return { xRatio: 0, yRatio: 0 };
@@ -42,13 +85,10 @@ export const ZoomableImage = ({
 		return { xRatio, yRatio };
 	};
 
-	const handleMouseMove = (event: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {
-		if (!containerRef.current) return;
+	const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+		if (!canHover || !containerRef.current) return;
 
-		const clientX = 'clientX' in event ? event.clientX : event.touches[0].clientX;
-		const clientY = 'clientY' in event ? event.clientY : event.touches[0].clientY;
-
-		const { xRatio, yRatio } = getMousePositionFromEvent(clientX, clientY);
+		const { xRatio, yRatio } = getMousePositionFromEvent(event.clientX, event.clientY);
 
 		containerRef.current.style.backgroundPosition = `${xRatio * 100}% ${yRatio * 100}%`;
 	};
@@ -79,17 +119,23 @@ export const ZoomableImage = ({
 		<div
 			{...rest}
 			data-zoomable-image
-			className={twMerge('h-full w-full', 'hover:[&>img]:invisible', className)}
+			className={twMerge('h-full w-full overflow-hidden', className)}
 			ref={containerRef}
+			onMouseEnter={handleMouseEnter}
+			onMouseLeave={() => setIsPointerOver(false)}
 			onMouseMove={handleMouseMove}
-			onTouchMove={handleMouseMove}
 			style={{
-				backgroundImage: `url(${props.src})`,
+				backgroundImage: isZoomVisible ? `url(${zoomSrc})` : undefined,
 				backgroundPosition: 'center',
 				backgroundSize: `${factor * 100}% ${factor * 100}%`,
 			}}
 		>
-			<Image {...props} ref={imageRef} />
+			<Image
+				{...props}
+				ref={imageRef}
+				className={twMerge('h-full w-full object-contain', props.className, isZoomVisible && 'invisible')}
+				style={{ width: '100%', height: '100%', objectFit: 'contain', ...props.style }}
+			/>
 		</div>
 	);
 };

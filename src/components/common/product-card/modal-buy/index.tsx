@@ -18,6 +18,11 @@ import WishlistButton from '../../wishlist/WishlistButton';
 import { NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 import { ModalBuySimilars } from './ModalBuySimilars';
+import { createCatalogImageLoader } from '../../../../utils/catalogImage';
+
+const IMAGE_WIDTH = 163;
+const IMAGE_HEIGHT = 203;
+const imageLoader = createCatalogImageLoader(IMAGE_WIDTH, IMAGE_HEIGHT);
 
 const ModalBuyProductImages = ({ product }: { product: Product }) => {
 	const id = useId();
@@ -39,10 +44,11 @@ const ModalBuyProductImages = ({ product }: { product: Product }) => {
 								index={index}
 							>
 								<Image
+									loader={imageLoader}
 									src={image.url}
 									alt={image.alternateName ?? product.name}
-									width={163}
-									height={203}
+									width={IMAGE_WIDTH}
+									height={IMAGE_HEIGHT}
 								/>
 							</SliderItem>
 						);

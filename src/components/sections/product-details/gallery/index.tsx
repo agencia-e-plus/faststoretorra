@@ -6,10 +6,12 @@ import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/sli
 import { SliderJS } from '../../../ui/slider/SliderJS';
 import { ZoomableImage } from '../../../ui/ZoomableImage';
 import { useDevice } from '../../../../hooks/useDevice';
+import { createCatalogImageLoader } from '../../../../utils/catalogImage';
 
 const WIDTH = 480;
 const HEIGHT = 600;
 const ASPECT_RATIO = `${WIDTH} / ${HEIGHT}`;
+const imageLoader = createCatalogImageLoader(WIDTH, HEIGHT);
 
 export interface ProductDetailsGalleryProps {
 	product: Product;
@@ -43,6 +45,7 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 							<Dot key={img.url ?? index} index={index} className="group cursor-pointer">
 								<div className="row-start-1 gap-1.5 overflow-auto sm:col-span-1 sm:col-start-1 sm:row-start-1 sm:flex sm:flex-col sm:px-0">
 									<Image
+										loader={imageLoader}
 										style={{ aspectRatio: ASPECT_RATIO }}
 										className="group-data-active:border-primary-700 min-w-[63px] object-cover opacity-50 transition-all group-data-active:border-2 group-data-active:opacity-100 sm:min-w-[100px]"
 										width={100}
@@ -72,17 +75,19 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 							<SliderItem
 								key={img.url ?? index}
 								index={index}
-								className="carousel-item w-screen sm:w-[480px]"
+								className="carousel-item w-full overflow-hidden"
 								style={{ aspectRatio: ASPECT_RATIO }}
 							>
 								<ZoomableImage
 									className="w-full"
+									loader={imageLoader}
+									sizes="(max-width: 640px) 95vw, 480px"
 									src={img.url}
 									alt={img.alternateName ?? product.name}
 									width={WIDTH}
 									height={HEIGHT}
 									priority={index === 0}
-									loading={index === 0 ? 'eager' : 'lazy'}
+									loading={index <= 1 ? 'eager' : 'lazy'}
 								/>
 							</SliderItem>
 						))}

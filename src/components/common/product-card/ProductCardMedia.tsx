@@ -2,6 +2,7 @@ import type { ImageProps } from 'next/image';
 import { twMerge } from 'tailwind-merge';
 
 import type { Product } from '../../../sdk/vtex/product';
+import { createCatalogImageLoader } from '../../../utils/catalogImage';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Image } from '../../ui/Image';
 import { ModalBuyTrigger } from './modal-buy';
@@ -58,8 +59,9 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 
 	const { className: imgClassName, style: imgStyle, ...otherImgProps } = restImgProps;
 	const aspectRatio = `${imageWidth} / ${imageHeight}`;
-	const imageFillClassName = 'absolute inset-0 h-full w-full object-cover';
-	const imageFillStyle = { height: '100%', width: '100%', objectFit: 'cover' as const };
+	const imageLoader = createCatalogImageLoader(imageWidth, imageHeight);
+	const imageFillClassName = 'absolute inset-0 h-full w-full object-contain';
+	const imageFillStyle = { height: '100%', width: '100%', objectFit: 'contain' as const };
 
 	return (
 		<div
@@ -116,6 +118,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 
 			<Image
 				{...otherImgProps}
+				loader={imageLoader}
 				src={front.url ?? ''}
 				alt={front.alternateName ?? displayName}
 				width={imageWidth}
@@ -127,6 +130,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			{back?.url ? (
 				<Image
 					{...otherImgProps}
+					loader={imageLoader}
 					src={back.url}
 					alt={back.alternateName ?? displayName}
 					width={imageWidth}
