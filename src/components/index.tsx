@@ -58,6 +58,7 @@ import { DashboardHeader } from './sections/dashboard-header';
 import { DashboardFooter } from './sections/dashboard-footer';
 import { ProductAnalysis } from './sections/product-analysis';
 import { NoIndex } from './sections/no-index';
+import { ThirdPartyScripts } from './sections/third-party-scripts';
 
 // Exports all sections
 
@@ -109,4 +110,5 @@ export default {
 	DashboardFooter,
 	ProductAnalysis,
 	NoIndex,
+	ThirdPartyScripts,
 };
