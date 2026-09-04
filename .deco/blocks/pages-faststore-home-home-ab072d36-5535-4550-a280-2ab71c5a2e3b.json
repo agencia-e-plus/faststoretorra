@@ -328,9 +328,9 @@
                 "urlRegex": "/"
               },
               {
-                "end": "2026-08-31T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z",
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z"
               }
             ]
           },
@@ -338,47 +338,47 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "Blusas e Regatas (camisas) a partir de R$14,99_home_retangulo1",
+                  "promotionName": "3 Bodies por R$29,99_home_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/3cb6830f-baa8-47fe-b2ce-5da687b35eff-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/55953cca-6e12-4719-a362-12fcb218daa6-web-1.jpg",
-                "alt": "Blusas e Regatas (camisas) a partir de R$14,99 ",
-                "href": "/feminino/blusas?page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/ac26aa71-8825-4608-b7be-796ac26f1ebc-web-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/92cfbbac-3165-4da3-99f2-4c3973c139b5-web-4.jpg",
+                "alt": "3 Bodies por R$29,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Vestidos a partir de R$39,99_home_retangulo",
+                  "promotionName": "Calçados com até 30%off_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/049a278e-21d7-45f9-9e97-7d777e70ecff-web-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/f6e2ac12-a84b-418d-aea3-13c0efbfcade-web-2.jpg",
-                "alt": "Vestidos a partir de R$39,99",
-                "href": "/feminino/vestidos-e-macacoes?page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/efa376c6-fb6e-47d6-8b9c-088c15f35367-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/3e3a9b0e-6532-4c59-8f05-246722693aba-web-1.jpg",
+                "alt": "Calçados com até 30%off",
+                "href": "/calcados"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Camisetas e Polos a partir de R$ 29,99_home_retangulo",
+                  "promotionName": "Renove seu quarto - a partir de 15% Off_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/2ac7869c-1600-4e1b-a468-56907341917f-web-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/8a8fa2ed-69ed-473b-9e48-8a470f22665f-web-3.jpg",
-                "alt": "Camisetas e Polos  a partir de R$ 29,99",
-                "href": "https://www.lojastorra.com.br/5869?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/6c4e3af9-ec5f-4c38-af27-575999dc83e8-web-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/6c4e3af9-ec5f-4c38-af27-575999dc83e8-web-2.jpg",
+                "alt": "Renove seu quarto - a partir de 15% Off",
+                "href": "/5871?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Camisetinhas (0-16) a partir de R$11,99_home_retangulo",
+                  "promotionName": " Banho - 25%Off na 2° peça_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/d7212c1c-8bd4-4e0c-b706-c634a3ab14f4-web-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/de961b85-606e-4a60-b7c4-a7a0b45dff52-web-4.jpg",
-                "alt": "Camisetinhas (0-16) a partir de R$11,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=blusas&filter.subcategorias=camisetas&filter.subcategorias=regatas&filter.subcategorias=polos&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/4ed0aef0-76da-4f83-ac86-2c96be8532ac-web-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/fd52c85b-d71a-4a89-ae99-ac6caf9d6753-web-3.jpg",
+                "alt": " Banho - 25%Off na 2° peça",
+                "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               }
             ],
             "itemsPerDevice": {
@@ -406,7 +406,7 @@
               "center": true,
               "size": "Grande"
             },
-            "title": "ACABOU DE CHEGAR"
+            "title": "OFERTAS DA SEMANA"
           }
         },
         {
