@@ -24,122 +24,122 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99_rotativo1",
+            "promotionName": "09do09_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-09T03:00:00.000Z",
+                "end": "2026-09-10T02:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/38bd3643-116d-4490-8884-4e7a3f9f44fc-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/900c4d51-5c81-4721-9ed5-d52ac0fe5984-570x650px-mobile.jpg",
-          "alt": "Novidades Calçados, Fem, Masc, TG a partir de R$29,99 ",
-          "href": "/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/ae6f3c9d-593a-471b-944a-2b443e10b12b-1920x550px-copiar-3.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/97c965d0-dae9-4e2d-8b61-4d608ca6f841-570x650px-mobile.jpg",
+          "alt": "Frete Fixo R$9,99 para todo Brasil nas compras a partir de R$99,99",
+          "href": "/novidades"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Todo Inverno, Útimas Peças: +10% off na 2° peça_rotativo6",
+            "promotionName": "Novidades - Fem +  TG + Calçados a partir de R$29,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/4ec9cd59-5238-42c8-b151-2eb9560e1bba-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/67d5412e-5bc5-4766-b079-e7e36d2ae8a0-570x650px-mobile.jpg",
-          "alt": "Todo Inverno, Útimas Peças: +10% off na 2° peça",
-          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/f09e3764-2a51-4598-8851-9613ac460fb7-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/c235d7d9-d79d-4348-b43d-9f63510a8d44-570x650px-mobile.jpg",
+          "alt": "Novidades - Fem +  TG + Calçados a partir de R$29,99",
+          "href": "/5888?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Pequenos Arrumadinhos a partir de R$ 12,99_rotativo2",
+            "promotionName": "Novidades - Masc +  TG + Calçados a partir de R$29,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/47ee1ffa-fa8a-4521-b209-3b98b8102310-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/1d647f7e-0a51-42f1-9e30-669dfa1fd18e-570x650px-mobile.jpg",
-          "alt": "Pequenos Arrumadinhos a partir de R$ 12,99",
-          "href": "/5867?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/309d3df5-1596-48fb-995a-f50fcbe89115-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/4b3b4dd5-4a22-4726-919a-4999f5c7bc13-570x650px-mobile.jpg",
+          "alt": "Novidades - Masc +  TG + Calçados a partir de R$29,99",
+          "href": "/5889?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": " Lingerie - L3P2_rotativo4",
+            "promotionName": "Lookinhos da Estação a partir de R$11,99_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/0cfcd875-1fb7-4740-92a2-b7cbce8d25e6-1920x550px-full_middle-copiar-2.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/ad6e536a-93ed-484a-aa9d-d79885f13da9-570x650px-mobile.jpg",
-          "alt": "Bodies - L3 por 29,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/9a0605b4-1c8c-4a0d-92bf-a4262e1ea857-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/666a6b67-baa4-4b70-90c6-84008165450c-570x650px-mobile.jpg",
+          "alt": "Lookinhos da Estação a partir de R$11,99",
+          "href": "/5887?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Grandes Marcas (Calçados) a partir de R$99,99_rotativo4",
+            "promotionName": "Calçados Fem, Masc e Inf a partir R$ 29,99_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/7fe576d4-5b8f-4e33-834e-18e0d96b3259-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/e59559ed-9e8d-4a0f-8e89-b9966e44a921-570x650px-mobile.jpg",
-          "alt": "Grandes Marcas (Calçados) a partir de R$59,99",
-          "href": "/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/de3996fc-b2fc-4877-9379-321b5ca82d70-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/88dfb712-c746-43e0-a63c-2275c0a625d3-570x650px-mobile.jpg",
+          "alt": "Calçados Fem, Masc e Inf a partir R$ 29,99",
+          "href": "/calcados"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Tudo para o lar a partir de R$15,99_rotativo5",
+            "promotionName": "Outlet_rotativo5",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-24T11:59:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/7cd1a880-19cf-497d-85ca-69af1a5a277f-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/a608b66d-0cbe-4a6e-a04a-2eac7a912783-570x650px-mobile.jpg",
-          "alt": "Tudo para o lar a partir de R$15,99",
-          "href": "/casa"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/cfe05a6f-87b6-40b5-9757-d222fa085be2-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af5ed50d-276c-42ba-bd56-5e839f77b60a-570x650px-mobile.jpg",
+          "alt": "Outlet até 50% off",
+          "href": "/outlet"
         },
         {
           "target": false,
