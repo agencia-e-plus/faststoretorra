@@ -689,6 +689,25 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/bf8c2c4a-ad19-4b26-b5fc-37bf40006a6b-570x650px-mobile-moleca.jpg",
           "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=moleca&page=1",
           "alt": "Moleca a partir de 49,99"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Todo Inverno até 50% Off + 10% na 2° peça_home-middle1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-08T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-14T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/c27a00a9-1a5c-45e2-aaea-28020a6ba492-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/9ea340a9-49e5-426c-aa18-75d36a1611a6-570x650px-mobile.jpg",
+          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "alt": "Todo Inverno até 50% Off + 10% na 2° peça"
         }
       ],
       "interval": 0,
