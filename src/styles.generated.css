@@ -3496,6 +3496,9 @@
     .btn-block {
       width: 100%;
     }
+    .loading-xs {
+      width: calc(var(--size-selector, 0.25rem) * 4);
+    }
   }
   .w-0 {
     width: 0px;
@@ -5157,6 +5160,9 @@
   .text-left {
     text-align: left;
   }
+  .text-right {
+    text-align: right;
+  }
   .text-start {
     text-align: start;
   }
@@ -5495,6 +5501,9 @@
   }
   .opacity-50 {
     opacity: 50%;
+  }
+  .opacity-70 {
+    opacity: 70%;
   }
   .opacity-100 {
     opacity: 100%;

@@ -1,4 +1,6 @@
 import { useCart } from '../../../../hooks/useCart';
+import { useOrderFormTotalsStore } from '../../../../hooks/useOrderFormTotalsStore';
+import { useSyncOrderFormTotals } from '../../../../hooks/useMasterdataCoupons';
 import { useUI } from '../../../../hooks/useUI';
 import { useShippingStore } from '../../../../hooks/useShippingStore';
 import { formatPrice } from '../../../../sdk/format';
@@ -10,6 +12,7 @@ import CartItem from './CartItem';
 import { Coupon } from './Coupon';
 import { FreeShippingBar } from './FreeShippingBar';
 import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
+import { Loader } from '../../../ui/Loader';
 import { twMerge } from 'tailwind-merge';
 
 export interface CartBodyProps {
@@ -30,8 +33,29 @@ export const CartBody = ({
 	currency,
 }: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
-	const { items, total, discounts, subtotal, updateItemQuantity, removeItem } = useCart();
+	const {
+		items,
+		total,
+		discounts,
+		subtotal,
+		updateItemQuantityConfirmed,
+		removeItemConfirmed,
+		id: cartId,
+	} = useCart();
 	const shippingPrice = useShippingStore((state) => state.shippingPrice);
+	const orderFormDiscounts = useOrderFormTotalsStore((state) => state.discounts);
+	const orderFormItemsTotal = useOrderFormTotalsStore((state) => state.itemsTotal);
+	const isSyncingTotals = useOrderFormTotalsStore((state) => state.isSyncing);
+
+	useSyncOrderFormTotals(
+		cartId,
+		items.length > 0 ? items.map((item) => `${item.id}:${item.quantity}`).join('|') : '',
+	);
+
+	const localDiscounts = discounts !== 0 ? Math.abs(discounts) : 0;
+	const hasOrderFormTotals = orderFormItemsTotal != null && !isSyncingTotals;
+	const displayDiscounts = hasOrderFormTotals ? (orderFormDiscounts ?? 0) : localDiscounts > 0 ? localDiscounts : 0;
+	const netItemsTotal = hasOrderFormTotals ? orderFormItemsTotal - (orderFormDiscounts ?? 0) : subtotal;
 
 	const isEmpty = items.length === 0;
 	// Shipping simulation expects the SKU id — cart `item.id` is a composite
@@ -90,8 +114,8 @@ export const CartBody = ({
 										item={item}
 										locale={locale}
 										currency={currency}
-										onUpdateQuantity={updateItemQuantity}
-										removeItem={removeItem}
+										onUpdateQuantity={updateItemQuantityConfirmed}
+										removeItem={removeItemConfirmed}
 									/>
 								</li>
 							))}
@@ -113,24 +137,24 @@ export const CartBody = ({
 						{/* Cart Footer */}
 						<footer className={twMerge('bottom-0 z-50 w-full shrink-0 bg-[#f6f6f6]', footerHeightClass)}>
 							{/* Compra */}
-							<div className="flex flex-col gap-3 pt-4 pb-3">
-								<Coupon
-									couponMessages={couponMessages}
-									discountValue={discounts > 0 ? discounts : undefined}
-									currency={currency}
-									locale={locale}
-								/>
+							<div
+								className={twMerge(
+									'flex flex-col gap-3 pt-4 pb-3 transition-opacity duration-200',
+									isSyncingTotals && 'opacity-70',
+								)}
+							>
+								<Coupon couponMessages={couponMessages} currency={currency} locale={locale} />
 
 								<div className="text-neutral-1 flex w-full justify-between px-4 text-sm">
 									<span>Valor da compra:</span>
 									<span>{formatPrice(total, currency, locale)}</span>
 								</div>
 
-								{!!discounts && (
+								{!!displayDiscounts && (
 									<div className="flex items-center justify-between px-4">
 										<span className="text-success-700 text-sm">Descontos:</span>
 										<span className="text-success-700 text-sm">
-											{formatPrice(discounts, currency, locale)}
+											{formatPrice(displayDiscounts, currency, locale)}
 										</span>
 									</div>
 								)}
@@ -144,11 +168,26 @@ export const CartBody = ({
 							</div>
 
 							{/* Subtotal */}
-							<div className="mx-4 flex flex-col items-end justify-end gap-2">
+							<div
+								className={twMerge(
+									'mx-4 flex flex-col items-end justify-end gap-2 transition-opacity duration-200',
+									isSyncingTotals && 'opacity-70',
+								)}
+							>
 								<div className="text-neutral-0 flex w-full items-center justify-between font-bold">
-									<span>Subtotal</span>
-									<span>{formatPrice(subtotal + (shippingPrice ?? 0), currency, locale)}</span>
+									<span className="flex items-center gap-2">
+										Subtotal
+										{isSyncingTotals && (
+											<Loader className="loading-xs text-neutral-2" aria-hidden />
+										)}
+									</span>
+									<span>{formatPrice(netItemsTotal + (shippingPrice ?? 0), currency, locale)}</span>
 								</div>
+								{isSyncingTotals && (
+									<span className="text-neutral-2 w-full text-right text-xs">
+										Atualizando valores…
+									</span>
+								)}
 							</div>
 
 							<div className="mt-[9px] flex flex-col items-center gap-4 px-4 pb-[26px]">

@@ -12,10 +12,22 @@ export const ORDER_FORM_COUPON_QUERY = gql(`
   }
 `);
 
+export const ORDER_FORM_TOTALS_QUERY = gql(`
+  query OrderFormTotals($orderFormId: String!) {
+    orderFormTotals(orderFormId: $orderFormId) {
+      coupon
+      discounts
+      itemsTotal
+    }
+  }
+`);
+
 export const APPLY_ORDER_FORM_COUPON_MUTATION = gql(`
   mutation ApplyOrderFormCoupon($orderFormId: String!, $text: String!) {
     applyOrderFormCoupon(orderFormId: $orderFormId, text: $text) {
       coupon
+      discounts
+      itemsTotal
       messages {
         code
         text

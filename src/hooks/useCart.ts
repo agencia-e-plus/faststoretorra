@@ -2,6 +2,7 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
 import { Product, getProductPricing, getProductSizes } from '../sdk/vtex/product';
+import { buildCartWithQuantity, validateCartWithPlatform } from '../sdk/cart/validateCart';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 
 export interface CartItemImage {
@@ -149,6 +150,16 @@ const cartMutations = {
 	emptyCart: withUserChange(cartStore.emptyCart),
 };
 
+function setCartSnapshot(cart: CartProps) {
+	torraCart.allowEmpty = cart.items.length === 0;
+	try {
+		cartStore.set(cart);
+		torraCart.lastUserCart = cart;
+	} finally {
+		torraCart.allowEmpty = false;
+	}
+}
+
 export const parseProduct = (product: Product, selectedSkuId: string) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
 	const { isVariantOf, image, brand, additionalProperty, gtin } = product;
@@ -206,6 +217,20 @@ export function useCart() {
 		[coreAddItem],
 	);
 
+	const updateItemQuantityConfirmed = useCallback(async (id: string, quantity: number) => {
+		const current = cartStore.read() as CartProps;
+		const proposed = buildCartWithQuantity(current, id, quantity);
+		const confirmed = await validateCartWithPlatform(proposed);
+		setCartSnapshot(confirmed);
+	}, []);
+
+	const removeItemConfirmed = useCallback(
+		async (id: string) => {
+			await updateItemQuantityConfirmed(id, 0);
+		},
+		[updateItemQuantityConfirmed],
+	);
+
 	const state = useMemo(() => {
 		const [total, subtotal, discounts] = cart.items.reduce(
 			(acc, item) => {
@@ -229,7 +254,9 @@ export function useCart() {
 			getItem,
 			addItem,
 			updateItemQuantity,
+			updateItemQuantityConfirmed,
 			removeItem,
+			removeItemConfirmed,
 			emptyCart,
 			inCart,
 			isEmpty,
@@ -237,7 +264,19 @@ export function useCart() {
 			discounts,
 			subtotal,
 		};
-	}, [cart, addCoupon, getItem, addItem, updateItemQuantity, removeItem, emptyCart, inCart, isEmpty]);
+	}, [
+		cart,
+		addCoupon,
+		getItem,
+		addItem,
+		updateItemQuantity,
+		updateItemQuantityConfirmed,
+		removeItem,
+		removeItemConfirmed,
+		emptyCart,
+		inCart,
+		isEmpty,
+	]);
 
 	return state;
 }

@@ -11,8 +11,8 @@ export interface Props {
 	item: CartItemProps;
 	locale?: string;
 	currency?: string;
-	onUpdateQuantity: (id: string, quantity: number) => void;
-	removeItem: (id: string) => void;
+	onUpdateQuantity: (id: string, quantity: number) => Promise<void>;
+	removeItem: (id: string) => Promise<void>;
 }
 
 export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem }: Props) => {
@@ -29,13 +29,16 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 
 	const isGift = price < 0.01;
 
-	const handleUpdateQuantity = async (quantity: number) => {
+	const handleUpdateQuantity = async (nextQuantity: number) => {
+		if (loading) return;
+
 		try {
 			setLoading(true);
-			if (quantity === 0) {
-				removeItem(id);
+
+			if (nextQuantity === 0) {
+				await removeItem(id);
 			} else {
-				onUpdateQuantity(id, quantity);
+				await onUpdateQuantity(id, nextQuantity);
 			}
 		} catch (error) {
 			console.error(error);
@@ -81,6 +84,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 					<div className="ml-2 shrink-0">
 						<QuantitySelector
 							disabled={loading}
+							loading={loading}
 							quantity={quantity}
 							handleUpdateQuantity={handleUpdateQuantity}
 						/>

@@ -7,6 +7,26 @@ type OrderFormCouponMessage {
 }
 
 """
+Totais do orderForm relevantes para o minicart (totalizers VTEX).
+"""
+type OrderFormTotals {
+	"""
+	Código do cupom aplicado (null se nenhum).
+	"""
+	coupon: String
+
+	"""
+	Valor absoluto dos descontos (cupom + promoções), em unidade monetária (ex.: BRL).
+	"""
+	discounts: Float!
+
+	"""
+	Subtotal dos itens após promoções de SKU, antes do cupom (unidade monetária).
+	"""
+	itemsTotal: Float!
+}
+
+"""
 Resultado da aplicação de cupom no orderForm.
 """
 type ApplyOrderFormCouponResult {
@@ -14,6 +34,16 @@ type ApplyOrderFormCouponResult {
 	Código do cupom aplicado (null se removido / rejeitado).
 	"""
 	coupon: String
+
+	"""
+	Valor absoluto dos descontos após aplicar/remover cupom.
+	"""
+	discounts: Float!
+
+	"""
+	Subtotal dos itens após promoções de SKU.
+	"""
+	itemsTotal: Float!
 
 	"""
 	Mensagens do orderForm (ex.: couponNotFound, couponExpired).
@@ -31,6 +61,11 @@ extend type Query {
 	Cupom atualmente aplicado no orderForm (marketingData.coupon), ou null.
 	"""
 	orderFormCoupon(orderFormId: String!): String
+
+	"""
+	Totais do orderForm (cupom + totalizers) para exibição no minicart.
+	"""
+	orderFormTotals(orderFormId: String!): OrderFormTotals
 }
 
 extend type Mutation {

@@ -5,9 +5,28 @@ export interface OrderFormCouponMessage {
 	text?: string | null;
 }
 
-export interface ApplyOrderFormCouponResult {
+export interface OrderFormTotalizer {
+	id: string;
+	name?: string;
+	value: number;
+}
+
+export interface OrderFormTotals {
 	coupon: string | null;
+	/** Absolute discount amount in currency units (e.g. BRL). */
+	discounts: number;
+	/** Items subtotal after item-level promos, before coupon (currency units). */
+	itemsTotal: number;
+}
+
+export interface ApplyOrderFormCouponResult extends OrderFormTotals {
 	messages: OrderFormCouponMessage[];
+}
+
+interface OrderFormPayload {
+	marketingData?: { coupon?: string | null } | null;
+	messages?: OrderFormCouponMessage[];
+	totalizers?: OrderFormTotalizer[];
 }
 
 function couponFromOrderForm(orderForm: { marketingData?: { coupon?: string | null } | null }): string | null {
@@ -15,11 +34,24 @@ function couponFromOrderForm(orderForm: { marketingData?: { coupon?: string | nu
 	return coupon && coupon.trim() ? coupon : null;
 }
 
-/**
- * Reads the coupon currently attached to a VTEX orderForm.
- * Must run server-side — browser calls to checkout fail CORS from non-store origins.
- */
-export async function getOrderFormCoupon(orderFormId: string): Promise<string | null> {
+function totalizerValue(totalizers: OrderFormTotalizer[] | undefined, id: string): number {
+	return totalizers?.find((t) => t.id === id)?.value ?? 0;
+}
+
+/** Parses VTEX orderForm totalizers into display-friendly currency values. */
+export function parseOrderFormTotals(orderForm: OrderFormPayload): OrderFormTotals {
+	const totalizers = orderForm.totalizers ?? [];
+	const discountsRaw = totalizerValue(totalizers, 'Discounts');
+	const itemsRaw = totalizerValue(totalizers, 'Items');
+
+	return {
+		coupon: couponFromOrderForm(orderForm),
+		discounts: discountsRaw ? Math.abs(discountsRaw) / 100 : 0,
+		itemsTotal: itemsRaw / 100,
+	};
+}
+
+async function fetchOrderForm(orderFormId: string): Promise<OrderFormPayload | null> {
 	const id = orderFormId.trim();
 
 	if (!id) {
@@ -39,14 +71,34 @@ export async function getOrderFormCoupon(orderFormId: string): Promise<string | 
 
 	if (!response.ok) {
 		const body = await response.text();
-		throw new Error(`Failed to read orderForm coupon (${response.status}): ${body}`);
+		throw new Error(`Failed to read orderForm (${response.status}): ${body}`);
 	}
 
-	const orderForm = (await response.json()) as {
-		marketingData?: { coupon?: string | null } | null;
-	};
+	return (await response.json()) as OrderFormPayload;
+}
 
-	return couponFromOrderForm(orderForm);
+/**
+ * Reads coupon and totals from a VTEX orderForm.
+ * Must run server-side — browser calls to checkout fail CORS from non-store origins.
+ */
+export async function getOrderFormTotals(orderFormId: string): Promise<OrderFormTotals | null> {
+	const orderForm = await fetchOrderForm(orderFormId);
+
+	if (!orderForm) {
+		return null;
+	}
+
+	return parseOrderFormTotals(orderForm);
+}
+
+/**
+ * Reads the coupon currently attached to a VTEX orderForm.
+ * Must run server-side — browser calls to checkout fail CORS from non-store origins.
+ */
+export async function getOrderFormCoupon(orderFormId: string): Promise<string | null> {
+	const totals = await getOrderFormTotals(orderFormId);
+
+	return totals?.coupon ?? null;
 }
 
 /**
@@ -74,13 +126,10 @@ export async function applyOrderFormCoupon(orderFormId: string, text: string): P
 		throw new Error(`Failed to apply coupon (${response.status}): ${body}`);
 	}
 
-	const orderForm = (await response.json()) as {
-		marketingData?: { coupon?: string | null };
-		messages?: OrderFormCouponMessage[];
-	};
+	const orderForm = (await response.json()) as OrderFormPayload;
 
 	return {
-		coupon: couponFromOrderForm(orderForm),
+		...parseOrderFormTotals(orderForm),
 		messages: orderForm.messages ?? [],
 	};
 }

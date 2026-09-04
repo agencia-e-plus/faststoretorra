@@ -8,6 +8,7 @@ import {
 	useMasterdataCouponCheck,
 	useOrderFormCoupon,
 } from '../../../../hooks/useMasterdataCoupons';
+import { useOrderFormTotalsStore } from '../../../../hooks/useOrderFormTotalsStore';
 import { formatPrice } from '../../../../sdk/format';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
@@ -21,12 +22,11 @@ const DEFAULT_COUPON_MESSAGES =
 
 export interface CouponProps {
 	couponMessages?: string;
-	discountValue?: number;
 	currency?: string;
 	locale?: string;
 }
 
-export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue, currency, locale }: CouponProps) => {
+export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, locale }: CouponProps) => {
 	const [loading, setLoading] = useState(false);
 	const [display, setDisplay] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -42,6 +42,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue
 	const { applyCoupon } = useApplyOrderFormCoupon();
 	const session = useSession();
 	const isLoggedIn = Boolean(session?.person?.id);
+	const orderFormDiscounts = useOrderFormTotalsStore((state) => state.discounts);
 
 	useEffect(() => {
 		if (display && inputRef.current) {
@@ -167,7 +168,8 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, discountValue
 		}
 	};
 
-	const formattedDiscount = discountValue && discountValue > 0 ? formatPrice(discountValue, currency, locale) : null;
+	const formattedDiscount =
+		orderFormDiscounts && orderFormDiscounts > 0 ? formatPrice(orderFormDiscounts, currency, locale) : null;
 
 	return (
 		<div className="flex items-start gap-[7px] px-4">

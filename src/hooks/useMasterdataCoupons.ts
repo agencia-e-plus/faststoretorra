@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
 
@@ -6,7 +6,9 @@ import {
 	APPLY_ORDER_FORM_COUPON_MUTATION,
 	MASTERDATA_COUPON_EXISTS_QUERY,
 	ORDER_FORM_COUPON_QUERY,
+	ORDER_FORM_TOTALS_QUERY,
 } from '../queries/vtex/coupon';
+import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 
 interface MasterdataCouponExistsData {
 	masterdataCouponExists: boolean;
@@ -21,8 +23,13 @@ export interface OrderFormCouponMessage {
 	text?: string | null;
 }
 
-export interface ApplyOrderFormCouponResult {
+export interface OrderFormTotalsResult {
 	coupon: string | null;
+	discounts: number;
+	itemsTotal: number;
+}
+
+export interface ApplyOrderFormCouponResult extends OrderFormTotalsResult {
 	messages: OrderFormCouponMessage[];
 }
 
@@ -40,6 +47,14 @@ interface OrderFormCouponData {
 }
 
 interface OrderFormCouponVariables {
+	orderFormId: string;
+}
+
+interface OrderFormTotalsData {
+	orderFormTotals: OrderFormTotalsResult | null;
+}
+
+interface OrderFormTotalsVariables {
 	orderFormId: string;
 }
 
@@ -100,7 +115,117 @@ export function useOrderFormCoupon() {
 	};
 }
 
+export function useOrderFormTotals() {
+	const setTotals = useOrderFormTotalsStore((state) => state.setTotals);
+	const setSyncing = useOrderFormTotalsStore((state) => state.setSyncing);
+	const clearTotals = useOrderFormTotalsStore((state) => state.clearTotals);
+
+	const [runGet, { isLoading, error }] = useLazyQuery<OrderFormTotalsData, OrderFormTotalsVariables>(
+		ORDER_FORM_TOTALS_QUERY,
+		{ orderFormId: '' },
+		{ fetchOptions: { method: 'POST' } },
+	);
+
+	const fetchTotals = useCallback(
+		async (orderFormId: string): Promise<OrderFormTotalsResult | null> => {
+			if (!orderFormId) {
+				clearTotals();
+				return null;
+			}
+
+			setSyncing(true);
+
+			try {
+				const result = await runGet({ orderFormId });
+				const totals = result?.orderFormTotals;
+
+				if (!totals) {
+					clearTotals();
+					return null;
+				}
+
+				setTotals({
+					discounts: totals.discounts,
+					itemsTotal: totals.itemsTotal,
+				});
+
+				return totals;
+			} catch (err) {
+				setSyncing(false);
+				throw err;
+			}
+		},
+		[clearTotals, runGet, setSyncing, setTotals],
+	);
+
+	return {
+		fetchTotals,
+		loading: isLoading,
+		error: (error as Error) ?? null,
+	};
+}
+
+/** Keeps minicart totals in sync with VTEX orderForm totalizers. */
+export function useSyncOrderFormTotals(cartId: string | undefined, itemsSignature: string) {
+	const setTotals = useOrderFormTotalsStore((state) => state.setTotals);
+	const setSyncing = useOrderFormTotalsStore((state) => state.setSyncing);
+	const clearTotals = useOrderFormTotalsStore((state) => state.clearTotals);
+
+	const [runGet] = useLazyQuery<OrderFormTotalsData, OrderFormTotalsVariables>(
+		ORDER_FORM_TOTALS_QUERY,
+		{ orderFormId: '' },
+		{ fetchOptions: { method: 'POST' } },
+	);
+
+	const runGetRef = useRef(runGet);
+	runGetRef.current = runGet;
+
+	useEffect(() => {
+		if (!cartId || !itemsSignature) {
+			clearTotals();
+			return;
+		}
+
+		let cancelled = false;
+
+		void (async () => {
+			setSyncing(true);
+
+			try {
+				const result = await runGetRef.current({ orderFormId: cartId });
+
+				if (cancelled) return;
+
+				const totals = result?.orderFormTotals;
+
+				if (!totals) {
+					clearTotals();
+					return;
+				}
+
+				setTotals({
+					discounts: totals.discounts,
+					itemsTotal: totals.itemsTotal,
+				});
+			} catch {
+				if (!cancelled) {
+					setSyncing(false);
+				}
+			}
+		})();
+
+		return () => {
+			cancelled = true;
+		};
+		// runGet identity from useLazyQuery is unstable — use ref instead.
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- sync only when cart/items change
+	}, [cartId, itemsSignature, clearTotals, setSyncing, setTotals]);
+}
+
 export function useApplyOrderFormCoupon() {
+	const setTotals = useOrderFormTotalsStore((state) => state.setTotals);
+	const setSyncing = useOrderFormTotalsStore((state) => state.setSyncing);
+
 	const [runApply, { isLoading, error }] = useLazyQuery<ApplyOrderFormCouponData, ApplyOrderFormCouponVariables>(
 		APPLY_ORDER_FORM_COUPON_MUTATION,
 		{ orderFormId: '', text: '' },
@@ -113,16 +238,28 @@ export function useApplyOrderFormCoupon() {
 				throw new Error('Cart ID is not available');
 			}
 
-			const result = await runApply({ orderFormId, text });
-			const payload = result?.applyOrderFormCoupon;
+			setSyncing(true);
 
-			if (!payload) {
-				throw new Error('Failed to apply coupon');
+			try {
+				const result = await runApply({ orderFormId, text });
+				const payload = result?.applyOrderFormCoupon;
+
+				if (!payload) {
+					throw new Error('Failed to apply coupon');
+				}
+
+				setTotals({
+					discounts: payload.discounts,
+					itemsTotal: payload.itemsTotal,
+				});
+
+				return payload;
+			} catch (err) {
+				setSyncing(false);
+				throw err;
 			}
-
-			return payload;
 		},
-		[runApply],
+		[runApply, setSyncing, setTotals],
 	);
 
 	return {
