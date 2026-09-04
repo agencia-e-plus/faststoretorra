@@ -24,10 +24,12 @@ export interface IntelligentSearchFacet<T = IntelligentSearchFacetValueBoolean |
 	key: string;
 }
 
+export type IntelligentSearchBreadcrumb = {
+	href: string;
+	name: string;
+};
+
 export interface IntelligentSearchFacetsResult {
 	facets: IntelligentSearchFacet[];
-	breadcrumb?: {
-		href: string;
-		name: string;
-	};
+	breadcrumb?: IntelligentSearchBreadcrumb | IntelligentSearchBreadcrumb[];
 }

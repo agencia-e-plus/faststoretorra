@@ -10,6 +10,7 @@ import { Breadcrumb } from '../../common/breadcrumb';
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, type NotFoundBannerItem } from './empty-search';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
+import { resolveSearchResultBreadcrumb } from '../../../hooks/resolveSearchResultBreadcrumb';
 import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 import { ModalBuy } from '../../common/product-card/modal-buy';
 import { ModalSimilars } from '../../common/product-card/similars-drawer';
@@ -44,9 +45,10 @@ export const SearchResult = (props: SearchResultProps) => {
 		renderModalBuy = true,
 		renderModalSimilars = true,
 		filterSetup,
+		searchProps,
 	} = props;
 	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
-	const breadcrumbList = useBreadcrumb();
+	const breadcrumbList = resolveSearchResultBreadcrumb(useBreadcrumb(), searchProps);
 	const [showSkeleton, setShowSkeleton] = useState(true);
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });

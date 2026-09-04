@@ -4,6 +4,8 @@ import { isAlgoliaConfigured, isAlgoliaEnvEnabled } from '../../algolia/config';
 export interface ClusterSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
 	type: 'cluster';
 	clusterId: string;
+	/** Nome da coleção (cluster). Usado no breadcrumb de LPs sintéticas `/[id]`. */
+	clusterName?: string;
 }
 
 export interface SkusSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {
@@ -58,7 +60,7 @@ export const getCmsSearchOverrides = (searchProps?: SearchProps): SearchResultCo
 
 	switch (normalized.type) {
 		case 'cluster': {
-			const { type: _, clusterId: __, ...overrides } = normalized;
+			const { type: _, clusterId: __, clusterName: ___, ...overrides } = normalized;
 			return overrides;
 		}
 		case 'skus': {
@@ -98,7 +100,10 @@ export {
 	type IntelligentSearchFacetsSearchArgs,
 } from './fetchIntelligentSearchFacets';
 
+export { fetchProductClusterName, readProductClusterName } from './fetchProductClusterName';
+
 export type {
+	IntelligentSearchBreadcrumb,
 	IntelligentSearchFacet,
 	IntelligentSearchFacetsResult,
 	IntelligentSearchFacetValueBoolean,
@@ -130,7 +135,7 @@ export const mergeDefaultVariables = (
 };
 
 export const fromClusterProps = (props: ClusterSearchProps): ClientManyProductsQueryQueryVariables => {
-	const { clusterId, selectedFacets, ...rest } = props;
+	const { clusterId, clusterName: _, selectedFacets, ...rest } = props;
 	const interactiveFacets = getFlattenSelectedFacets(selectedFacets).filter(
 		(facet) => facet.key !== 'productClusterIds',
 	);

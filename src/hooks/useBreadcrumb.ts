@@ -1,5 +1,12 @@
 import { usePage, isPDP, isPLP, PDPContext, PLPContext } from '@faststore/core';
 import type { StoreBreadcrumbList } from '@faststore/api';
+import { EMPTY_BREADCRUMB } from './resolveSearchResultBreadcrumb';
+
+export {
+	EMPTY_BREADCRUMB,
+	fromClusterSearchProps,
+	resolveSearchResultBreadcrumb,
+} from './resolveSearchResultBreadcrumb';
 
 export const fromPDPContext = (context: PDPContext): StoreBreadcrumbList => {
 	const { data } = context;
@@ -28,5 +35,5 @@ export const useBreadcrumb = (): StoreBreadcrumbList => {
 
 	if (isPLP(context)) return fromPLPContext(context);
 
-	return { itemListElement: [], numberOfItems: 0 } as StoreBreadcrumbList;
+	return EMPTY_BREADCRUMB;
 };

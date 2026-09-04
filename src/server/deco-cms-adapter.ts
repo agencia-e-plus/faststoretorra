@@ -1,5 +1,6 @@
 import { parseDraftPointer, resolveDraftDecofile } from './deco-draft';
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
+import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
 
 type ResolvedSection = {
 	component: string;
@@ -139,17 +140,26 @@ const GLOBAL_SECTIONS_PATH = `${SYNTHETIC_PATH_PREFIX}__global-sections`;
 const CLUSTER_SLUG_RE = /^\/(\d+)$/;
 const CLUSTER_PAGE_ID_PREFIX = 'deco-legacy-cluster-';
 
+export type ClusterNameResolver = (clusterId: string) => Promise<string | null>;
+
+let resolveClusterName: ClusterNameResolver = fetchProductClusterName;
+
+/** Test hook — swap the VTEX lookup so adapter tests stay offline. */
+export const setClusterNameResolver = (resolver?: ClusterNameResolver): void => {
+	resolveClusterName = resolver ?? fetchProductClusterName;
+};
+
 // Mirrors the resolved shape of the `SearchResult` cluster section used by the CMS cluster
 // PLPs (props copied from a real page, e.g. `/basicos`). Kept in sync by hand — it's a small,
 // stable prop set; the section's own schema supplies defaults for anything omitted here.
-function clusterLandingSections(clusterId: string): FastStoreSection[] {
+function clusterLandingSections(clusterId: string, clusterName: string): FastStoreSection[] {
 	const data = {
 		skipLazyLoadingSection: true,
 		filterSetup: [] as unknown[],
 		floatingControls: true,
 		renderModalBuy: true,
 		renderModalSimilars: true,
-		searchProps: { type: 'cluster', clusterId, first: 36, sort: 'release_desc' },
+		searchProps: { type: 'cluster', clusterId, clusterName, first: 36, sort: 'release_desc' },
 		sectionProps: {
 			desktop: { marginTop: '0px', marginBottom: '0px' },
 			mobile: { marginTop: '0px', marginBottom: '0px' },
@@ -574,20 +584,30 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		const page = view.pages.find((candidate) => candidate.type === contentType && candidate.slug === normalized);
 		if (page) return toPageContent(await resolveDoc(view, page));
 
+		// A CMS page of another type already owns this slug (e.g. a landing at `/1234`).
+		// Never synthesize a cluster PLP over it — FastStore asked for `contentType` and
+		// missed; stealing the route would hide the editor's page.
+		if (view.pages.some((candidate) => candidate.slug === normalized)) return null;
+
 		// No CMS page at this slug. If it's a bare numeric path (a legacy VTEX product-cluster
-		// URL), synthesize a cluster PLP so it renders instead of 404ing. Only landing-page
+		// URL), synthesize a cluster PLP so it renders instead of 404ing — but only when VTEX
+		// actually has that collection (empty IS breadcrumb ⇒ not a cluster, stay 404 so a
+		// future `/1234` landing page is not confused with a collection). Only landing-page
 		// lookups synthesize; `plp`/`pdp`/collection resolution is untouched. Global sections
 		// are prepended just like `resolveDoc` does for real pages (header/footer come from the
 		// core's own global-sections injection).
 		const cluster = contentType === 'landingPage' ? CLUSTER_SLUG_RE.exec(normalized) : null;
 		if (cluster) {
 			const clusterId = cluster[1];
+			const clusterName = await resolveClusterName(clusterId);
+			if (!clusterName) return null;
+
 			const globalSections = await resolveGlobalSections(view);
 			return {
 				id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
-				name: `Coleção ${clusterId}`,
-				sections: [...globalSections, ...clusterLandingSections(clusterId)],
-				settings: { seo: { slug: normalized } },
+				name: clusterName,
+				sections: [...globalSections, ...clusterLandingSections(clusterId, clusterName)],
+				settings: { seo: { slug: normalized, title: clusterName } },
 				status: 'published',
 				type: 'landingPage',
 				versionId: null,

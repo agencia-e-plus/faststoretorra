@@ -2,7 +2,12 @@ import { beforeAll, describe, expect, test } from 'bun:test';
 import ClientCP from '@vtex/client-cp';
 
 import blocksGen from '../../.deco/blocks.gen.json';
-import { getDecoCmsAdapterStats, installDecoCmsAdapter, reloadDecoCmsBlocks } from '../../src/server/deco-cms-adapter';
+import {
+	getDecoCmsAdapterStats,
+	installDecoCmsAdapter,
+	reloadDecoCmsBlocks,
+	setClusterNameResolver,
+} from '../../src/server/deco-cms-adapter';
 
 const ACCOUNT = 'torrafaststore';
 
@@ -24,7 +29,12 @@ async function firstEntry(contentType: string) {
 	return clientCreatedBeforePatch.getEntry(params(contentType, { entryId: entries[0].id }));
 }
 
-beforeAll(() => installDecoCmsAdapter());
+beforeAll(() => {
+	installDecoCmsAdapter();
+	// Keep cluster synthesis offline: a real collection returns a name; id `1` does not
+	// (mirrors Intelligent Search's empty breadcrumb for unknown clusters).
+	setClusterNameResolver(async (clusterId) => (clusterId === '1' ? null : `Coleção ${clusterId}`));
+});
 
 describe('Deco-backed FastStore Content Platform adapter', () => {
 	test('keeps shared header and footer references out of page content but present in the global entry', async () => {
@@ -102,15 +112,72 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		// legacy "Ver tudo" / indexed URLs work instead of 404ing.
 		const page = await clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/5843' }));
 
+		expect(page.name).toBe('Coleção 5843');
+		expect(page.settings.seo).toEqual({ slug: '/5843', title: 'Coleção 5843' });
 		const searchResult = page.sections.find(({ name }: { name: string }) => name === 'SearchResult');
 		expect(searchResult).toBeDefined();
 		expect(searchResult.$componentKey).toBe('SearchResult');
 		expect(searchResult.data.searchProps).toEqual({
 			type: 'cluster',
 			clusterId: '5843',
+			clusterName: 'Coleção 5843',
 			first: 36,
 			sort: 'release_desc',
 		});
+	});
+
+	test('does not synthesize a cluster PLP when the numeric slug is already a CMS page', async () => {
+		const blocks = structuredClone(blocksGen) as Record<string, { path?: string; name?: string }>;
+		const sourceKey = Object.keys(blocks).find(
+			(key) => key.startsWith('pages-') && blocks[key]?.path === '/tendencia-acessorios',
+		);
+		expect(sourceKey).toBeDefined();
+
+		const edited = structuredClone(blocks);
+		edited['pages-numeric-landing-1234'] = {
+			...structuredClone(blocks[sourceKey!]),
+			name: 'Landing 1234',
+			path: '/1234',
+		};
+		reloadDecoCmsBlocks(edited);
+		try {
+			const page = await clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/1234' }));
+			expect(page.name).toBe('Landing 1234');
+			expect(page.id).not.toContain('deco-legacy-cluster');
+		} finally {
+			reloadDecoCmsBlocks(blocks);
+		}
+	});
+
+	test('does not synthesize a cluster PLP when another page type already owns the numeric slug', async () => {
+		const blocks = structuredClone(blocksGen) as Record<
+			string,
+			{ path?: string; name?: string; __cms?: { contentType?: string } }
+		>;
+		const sourceKey = Object.keys(blocks).find(
+			(key) => key.startsWith('pages-') && blocks[key]?.path === '/tendencia-acessorios',
+		);
+		expect(sourceKey).toBeDefined();
+
+		const edited = structuredClone(blocks);
+		edited['pages-numeric-plp-1234'] = {
+			...structuredClone(blocks[sourceKey!]),
+			name: 'PLP 1234',
+			path: '/1234',
+			__cms: { ...blocks[sourceKey!].__cms, contentType: 'plp' },
+		};
+		reloadDecoCmsBlocks(edited);
+		try {
+			await expect(
+				clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/1234' })),
+			).rejects.toThrow();
+		} finally {
+			reloadDecoCmsBlocks(blocks);
+		}
+	});
+
+	test('does not synthesize a cluster PLP for a numeric slug that is not a VTEX collection', async () => {
+		await expect(clientCreatedBeforePatch.getEntryBySlug(params('landingPage', { slug: '/1' }))).rejects.toThrow();
 	});
 
 	test('does not synthesize a cluster PLP for an unknown non-numeric slug (stays a 404)', async () => {
