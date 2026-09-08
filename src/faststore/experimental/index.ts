@@ -9,6 +9,8 @@ import storeConfig from '../../../discovery.config';
 
 import {
 	ClientSearchSuggestionsQueryDocument,
+	ValidateCartMutationDocument,
+	ValidateSessionDocument,
 	type IStoreCart,
 	type IStoreOffer,
 	type IStoreSession,
@@ -18,7 +20,6 @@ import {
 	type ValidateSessionMutationVariables,
 } from '../api';
 import { request } from '../graphql/request';
-import { coreValidateCartMutation, coreValidateSessionMutation } from '../core/documents';
 
 export type QueryOptions = SWRConfiguration & {
 	doNotRun?: boolean;
@@ -127,13 +128,10 @@ const sessionConfig: Session = {
 
 const validateSession = async (session: Session): Promise<Session | null> => {
 	try {
-		const data = await request<ValidateSessionMutation, ValidateSessionMutationVariables>(
-			coreValidateSessionMutation,
-			{
-				session: session as unknown as IStoreSession,
-				search: typeof window === 'undefined' ? '' : window.location.search,
-			},
-		);
+		const data = await request<ValidateSessionMutation, ValidateSessionMutationVariables>(ValidateSessionDocument, {
+			session: session as unknown as IStoreSession,
+			search: typeof window === 'undefined' ? '' : window.location.search,
+		});
 		return (data.validateSession as unknown as Session | null) ?? null;
 	} catch {
 		return null;
@@ -176,7 +174,7 @@ const validateCart = async (cart: LocalCart): Promise<LocalCart | null> => {
 		} as IStoreCart,
 	} satisfies ValidateCartMutationMutationVariables;
 	const data = await request<ValidateCartMutationMutation, ValidateCartMutationMutationVariables>(
-		coreValidateCartMutation,
+		ValidateCartMutationDocument,
 		variables,
 	);
 	const validated = data.validateCart;
@@ -223,7 +221,7 @@ export const useSuggestions_unstable = (term: string) => {
 		],
 	};
 	return useQuery_unstable(ClientSearchSuggestionsQueryDocument, variables, {
-		doNotRun: term === null || term === undefined,
+		doNotRun: term === null || term === undefined || term.trim().length === 0,
 	});
 };
 

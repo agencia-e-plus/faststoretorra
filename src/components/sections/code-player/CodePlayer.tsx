@@ -2,6 +2,8 @@ import type { CodePlayerProps } from './code-player.types';
 import Script from 'next/script';
 import { useEffect, useState } from 'react';
 import { useCodePlayerInjection, type CodePlayerScript } from './useCodePlayerInjection';
+import { useEngagementGate } from '../third-party-scripts/useEngagementGate';
+import { normalizeCodePlayerDelay, shouldRenderCodePlayerScript } from './schedule';
 
 export type { CodePlayerItem, CodePlayerProps, CodePlayerSnippetType } from './code-player.types';
 
@@ -9,8 +11,8 @@ const resolveSrc = (script: CodePlayerScript) => script.item.src?.trim() || unde
 
 const resolveContent = (script: CodePlayerScript) => script.item.content?.trim() || undefined;
 
-const DelayedScript = ({ script }: { script: CodePlayerScript }) => {
-	const delay = Math.max(0, script.item.delay ?? 0);
+const DelayedScript = ({ script, hasEngagement }: { script: CodePlayerScript; hasEngagement: boolean }) => {
+	const delay = normalizeCodePlayerDelay(script.item.delay);
 	const [ready, setReady] = useState(delay === 0);
 
 	useEffect(() => {
@@ -20,7 +22,7 @@ const DelayedScript = ({ script }: { script: CodePlayerScript }) => {
 		return () => window.clearTimeout(timeoutId);
 	}, [delay]);
 
-	if (!ready) return null;
+	if (!shouldRenderCodePlayerScript(hasEngagement, ready)) return null;
 
 	const src = resolveSrc(script);
 	const content = resolveContent(script);
@@ -34,11 +36,12 @@ const DelayedScript = ({ script }: { script: CodePlayerScript }) => {
 
 export const CodePlayer = ({ items }: CodePlayerProps) => {
 	const scripts = useCodePlayerInjection(items);
+	const hasEngagement = useEngagementGate();
 
 	return (
 		<>
 			{scripts.map((script) => (
-				<DelayedScript key={script.elementId} script={script} />
+				<DelayedScript key={script.elementId} script={script} hasEngagement={hasEngagement} />
 			))}
 		</>
 	);

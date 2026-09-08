@@ -95,14 +95,19 @@ export function Drawer({
 	const previousActiveElement = useRef<HTMLElement | null>(null);
 	const closeRef = useRef(onClose);
 	const [mounted, setMounted] = useState(false);
+	const [hasBeenOpened, setHasBeenOpened] = useState(open);
 	closeRef.current = onClose;
 
 	useEffect(() => {
-		setMounted(true);
-	}, []);
+		if (open) setHasBeenOpened(true);
+	}, [open]);
 
 	useEffect(() => {
-		if (!open) return;
+		if (open || hasBeenOpened) setMounted(true);
+	}, [hasBeenOpened, open]);
+
+	useEffect(() => {
+		if (!open || (asPortal && !mounted)) return;
 
 		const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		previousActiveElement.current = previous;
@@ -127,7 +132,10 @@ export function Drawer({
 				target.focus();
 			}
 		};
-	}, [open, uniqueID]);
+	}, [asPortal, mounted, open, uniqueID]);
+
+	if (!open && !hasBeenOpened) return null;
+	if (asPortal && !mounted) return null;
 
 	const component = (
 		<div

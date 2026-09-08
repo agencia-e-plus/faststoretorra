@@ -100,6 +100,41 @@ in that local run. This is diagnostic evidence, **not Google PSI certification**
 
 ## Validation record
 
+### Homepage performance follow-up
+
+The first successful standalone WebOps candidate, `b283bd33c19a5aa8bc253a688ba76a200eb98692`,
+scored **88 mobile** in Google PSI. The report also contains a load-timeout
+warning, so it is diagnostic evidence, not acceptance. See
+[iteration 001](performance/iteration-001-webops.md) for the exact deployment,
+report and metrics.
+
+The next implementation round removes twelve unnecessary static-section client
+boundaries, defers unopened mobile-menu/cart bodies and nested drawer DOM, skips
+blank search suggestions, and replaces runtime GraphQL map lookups with generated
+documents. Query sources remain versioned in `src/queries/source/` for generation;
+all twenty persisted operations and hashes are unchanged. Slider geometry is read
+before state-related DOM mutations.
+
+CMS CodePlayer JavaScript now uses the same first-engagement/60-second gate as the
+GTM scheduler, in addition to each CMS delay. CSS, script IDs, vendor content,
+matchers and routes are preserved. This is scheduling, not a new consent category
+or consent grant; the unresolved CMP integration above still applies.
+
+The Node 24.14 production build passes after reinstalling the existing frozen
+Yarn lockfile. No dependency versions changed. Seventy tests / 723 assertions and
+the migration audit pass. Local mobile production browser fixtures verify nested
+menu focus/Tab/Escape/focus return, cart open/close, hero arrows/dots, one stylesheet,
+no horizontal overflow, 600-second cache headers, three CMS vendors loading once
+after engagement, and fallback loading without granting GTM consent. Vendor
+requests were intercepted in these functional fixtures, not in Google PSI.
+
+The local initial DOM contains 2,181 elements and the largest homepage client
+chunk is 285,272 bytes uncompressed, compared with 486,122 in the previous local
+build. These are implementation diagnostics; the pushed candidate still needs
+its own successful WebOps deployment and fresh Google PSI report. Final remote
+evidence is retained in PR #337 to avoid creating a new unmeasured commit solely
+to record the result.
+
 ### Build portability follow-up
 
 The first implementation commit, `e98d74b148590d5683b4a0be74c6449d491dea8b`,

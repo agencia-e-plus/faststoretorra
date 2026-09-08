@@ -2919,30 +2919,6 @@ export type OurStoresQueryVariables = Exact<{
 
 export type OurStoresQuery = { ourStores: Array<{ name: string, city: string, address2: string | null, addressFull: string, zipcode: string, region: string | null, dist: number, lat: number, lon: number, neighborhood: string | null, status: string, openHours: { monday: Array<string> | null, tuesday: Array<string> | null, wednesday: Array<string> | null, thursday: Array<string> | null, friday: Array<string> | null, saturday: Array<string> | null, sunday: Array<string> | null }, specificHours: { open: Array<{ startsAt: string, openHours: Array<string> }>, close: Array<{ startsAt: string, openHours: Array<string> }> }, contacts: Array<{ email: string | null, phoneNumbers: Array<string>, name: string | null, fax: string | null, partooPhoneNumber: string | null }>, customFields: Array<{ id: number, type: string, order: number, name: string, value: string | null }> }> };
 
-export type WishlistQueryVariables = Exact<{
-  userId: Scalars['String']['input'];
-}>;
-
-
-export type WishlistQuery = { wishlist: { id: string | null, userId: string, items: Array<{ id: string | null, userId: string, productId: string, skuId: string }> } | null };
-
-export type AddWishlistItemMutationVariables = Exact<{
-  userId: Scalars['String']['input'];
-  item: WishlistItemInput;
-}>;
-
-
-export type AddWishlistItemMutation = { addWishlistItem: { id: string | null, userId: string } | null };
-
-export type RemoveWishlistItemMutationVariables = Exact<{
-  userId: Scalars['String']['input'];
-  productId: Scalars['String']['input'];
-  skuId: Scalars['String']['input'];
-}>;
-
-
-export type RemoveWishlistItemMutation = { removeWishlistItem: { id: string | null, userId: string } | null };
-
 export type MasterdataCouponExistsQueryVariables = Exact<{
   name: Scalars['String']['input'];
 }>;
@@ -3010,6 +2986,30 @@ export type GetProductAnalysisSearchQueryVariables = Exact<{
 
 
 export type GetProductAnalysisSearchQuery = { productAnalysisSearch: { productGroupId: string, similarProductGroupIds: Array<string>, listingProductGroupIds: Array<string>, categoryPath: string, categoriesIds: Array<{ ids: Array<string> }>, categoryProperties: Array<{ name: string, value: string | null, propertyID: string | null }>, breadcrumbList: { numberOfItems: number, itemListElement: Array<{ name: string, item: string, position: number }> } } | null };
+
+export type WishlistQueryVariables = Exact<{
+  userId: Scalars['String']['input'];
+}>;
+
+
+export type WishlistQuery = { wishlist: { id: string | null, userId: string, items: Array<{ id: string | null, userId: string, productId: string, skuId: string }> } | null };
+
+export type AddWishlistItemMutationVariables = Exact<{
+  userId: Scalars['String']['input'];
+  item: WishlistItemInput;
+}>;
+
+
+export type AddWishlistItemMutation = { addWishlistItem: { id: string | null, userId: string } | null };
+
+export type RemoveWishlistItemMutationVariables = Exact<{
+  userId: Scalars['String']['input'];
+  productId: Scalars['String']['input'];
+  skuId: Scalars['String']['input'];
+}>;
+
+
+export type RemoveWishlistItemMutation = { removeWishlistItem: { id: string | null, userId: string } | null };
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -3363,9 +3363,6 @@ export const ServerCollectionPageQueryDocument = {"__meta__":{"operationName":"S
 export const ValidateCartMutationDocument = {"__meta__":{"operationName":"ValidateCartMutation","operationHash":"c878b3ab80442b313d0de76b578db03bdb3f7de2"}} as unknown as TypedDocumentString<ValidateCartMutationMutation, ValidateCartMutationMutationVariables>;
 export const ValidateSessionDocument = {"__meta__":{"operationName":"ValidateSession","operationHash":"8c3a5999496e227f167e9dc79697e6c478d48a9e"}} as unknown as TypedDocumentString<ValidateSessionMutation, ValidateSessionMutationVariables>;
 export const OurStoresDocument = {"__meta__":{"operationName":"OurStores","operationHash":"27ba2448ec5b11bb1ad1a48096a618f6ffe8da7e"}} as unknown as TypedDocumentString<OurStoresQuery, OurStoresQueryVariables>;
-export const WishlistDocument = {"__meta__":{"operationName":"Wishlist","operationHash":"b8fa9dc27199957d93dc435efb1be0ea64ed56c1"}} as unknown as TypedDocumentString<WishlistQuery, WishlistQueryVariables>;
-export const AddWishlistItemDocument = {"__meta__":{"operationName":"AddWishlistItem","operationHash":"45d138104a7710dac885eae0723b1b504cf8c63a"}} as unknown as TypedDocumentString<AddWishlistItemMutation, AddWishlistItemMutationVariables>;
-export const RemoveWishlistItemDocument = {"__meta__":{"operationName":"RemoveWishlistItem","operationHash":"11428dd52e19b5f97800df6a41a75dbea670fe14"}} as unknown as TypedDocumentString<RemoveWishlistItemMutation, RemoveWishlistItemMutationVariables>;
 export const MasterdataCouponExistsDocument = {"__meta__":{"operationName":"MasterdataCouponExists","operationHash":"f3d91ed6c273c11b88e78b7dc0d1096e2f29e4be"}} as unknown as TypedDocumentString<MasterdataCouponExistsQuery, MasterdataCouponExistsQueryVariables>;
 export const OrderFormCouponDocument = {"__meta__":{"operationName":"OrderFormCoupon","operationHash":"32336daa35d4860b57e968e5789c5a363dae7aa0"}} as unknown as TypedDocumentString<OrderFormCouponQuery, OrderFormCouponQueryVariables>;
 export const OrderFormTotalsDocument = {"__meta__":{"operationName":"OrderFormTotals","operationHash":"0aec9fbd69834f840f2b95d7e48e6e996d289c8d"}} as unknown as TypedDocumentString<OrderFormTotalsQuery, OrderFormTotalsQueryVariables>;
@@ -3374,3 +3371,6 @@ export const GetCrossSellingIdsDocument = {"__meta__":{"operationName":"GetCross
 export const GetIntelligentSearchFacetsDocument = {"__meta__":{"operationName":"GetIntelligentSearchFacets","operationHash":"5c19c7a1fff990604f2de327c4bd19f1a858c07c"}} as unknown as TypedDocumentString<GetIntelligentSearchFacetsQuery, GetIntelligentSearchFacetsQueryVariables>;
 export const GetProductAnalysisCategoryTreeDocument = {"__meta__":{"operationName":"GetProductAnalysisCategoryTree","operationHash":"4362af3f41e8b5423ca5128fa9f4b1bd7b3a38e6"}} as unknown as TypedDocumentString<GetProductAnalysisCategoryTreeQuery, GetProductAnalysisCategoryTreeQueryVariables>;
 export const GetProductAnalysisSearchDocument = {"__meta__":{"operationName":"GetProductAnalysisSearch","operationHash":"bb0a3b5b6726803c4a518ba922be893775a6bd44"}} as unknown as TypedDocumentString<GetProductAnalysisSearchQuery, GetProductAnalysisSearchQueryVariables>;
+export const WishlistDocument = {"__meta__":{"operationName":"Wishlist","operationHash":"b8fa9dc27199957d93dc435efb1be0ea64ed56c1"}} as unknown as TypedDocumentString<WishlistQuery, WishlistQueryVariables>;
+export const AddWishlistItemDocument = {"__meta__":{"operationName":"AddWishlistItem","operationHash":"45d138104a7710dac885eae0723b1b504cf8c63a"}} as unknown as TypedDocumentString<AddWishlistItemMutation, AddWishlistItemMutationVariables>;
+export const RemoveWishlistItemDocument = {"__meta__":{"operationName":"RemoveWishlistItem","operationHash":"11428dd52e19b5f97800df6a41a75dbea670fe14"}} as unknown as TypedDocumentString<RemoveWishlistItemMutation, RemoveWishlistItemMutationVariables>;

@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react';
 
-import { gql } from 'src/faststore/api';
+import { AddWishlistItemDocument, RemoveWishlistItemDocument, WishlistDocument } from 'src/faststore/api';
 import {
 	useLazyQuery_unstable as useLazyQuery,
 	useQuery_unstable as useQuery,
@@ -70,39 +70,6 @@ interface RemoveWishlistItemVariables {
 	skuId: string;
 }
 
-const wishlistQuery = gql(`
-  query Wishlist($userId: String!) {
-    wishlist(userId: $userId) {
-      id
-      userId
-      items {
-        id
-        userId
-        productId
-        skuId
-      }
-    }
-  }
-`);
-
-const addWishlistItemMutation = gql(`
-  mutation AddWishlistItem($userId: String!, $item: WishlistItemInput!) {
-    addWishlistItem(userId: $userId, item: $item) {
-      id
-      userId
-    }
-  }
-`);
-
-const removeWishlistItemMutation = gql(`
-  mutation RemoveWishlistItem($userId: String!, $productId: String!, $skuId: String!) {
-    removeWishlistItem(userId: $userId, productId: $productId, skuId: $skuId) {
-      id
-      userId
-    }
-  }
-`);
-
 export function useWishlist(): UseWishlistResult {
 	const session = useSession();
 	const person = session?.person;
@@ -110,20 +77,20 @@ export function useWishlist(): UseWishlistResult {
 	const isLoggedIn = !!userId;
 
 	const { data, error, isLoading, mutate } = useQuery<WishlistQueryData, { userId: string }>(
-		wishlistQuery,
+		WishlistDocument,
 		{ userId: userId ?? '' },
 		{
 			doNotRun: !isLoggedIn,
 		},
 	);
 
-	const [runAdd, addResponse] = useLazyQuery<AddWishlistItemData, AddWishlistItemVariables>(addWishlistItemMutation, {
+	const [runAdd, addResponse] = useLazyQuery<AddWishlistItemData, AddWishlistItemVariables>(AddWishlistItemDocument, {
 		userId: userId ?? '',
 		item: { productId: '', skuId: '' },
 	});
 
 	const [runRemove, removeResponse] = useLazyQuery<RemoveWishlistItemData, RemoveWishlistItemVariables>(
-		removeWishlistItemMutation,
+		RemoveWishlistItemDocument,
 		{
 			userId: userId ?? '',
 			productId: '',

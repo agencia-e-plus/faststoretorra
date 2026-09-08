@@ -1,5 +1,3 @@
-'use client';
-
 import { TextRow as TextRowComponent, TextRowProps } from './TextRow';
 
 export const TextRow = (props: TextRowProps) => {

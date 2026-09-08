@@ -1,5 +1,3 @@
-'use client';
-
 import {
 	InstitutionalBenefits as InstitutionalBenefitsComponent,
 	InstitutionalBenefitsProps,

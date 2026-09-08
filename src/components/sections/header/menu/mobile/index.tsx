@@ -1,8 +1,15 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 import { MenuProps } from '..';
-import { LogoProps } from '../../../../ui/Logo';
 import { CustomLinkProps } from '../../custom-link';
-import { MenuBody } from './body';
 import { MenuButton } from './MenuButton';
+import { useUI } from '../../../../../hooks/useUI';
+
+const MenuBody = dynamic(() => import('./body').then((module) => module.MenuBody), {
+	ssr: false,
+});
 
 export interface MobileMenuProps {
 	menuProps: MenuProps;
@@ -10,10 +17,17 @@ export interface MobileMenuProps {
 }
 
 export const MobileMenu = ({ menuProps, links }: MobileMenuProps) => {
+	const menuVisible = useUI((state) => state.menuVisible);
+	const [menuHasOpened, setMenuHasOpened] = useState(false);
+
+	useEffect(() => {
+		if (menuVisible) setMenuHasOpened(true);
+	}, [menuVisible]);
+
 	return (
 		<div>
 			<MenuButton />
-			<MenuBody navItemsProps={menuProps} links={links} />
+			{menuHasOpened && <MenuBody navItemsProps={menuProps} links={links} />}
 		</div>
 	);
 };

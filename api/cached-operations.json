@@ -6,12 +6,12 @@
   "ServerProductQuery",
   "ServerCollectionPageQuery",
   "OurStores",
-  "Wishlist",
   "MasterdataCouponExists",
   "OrderFormCoupon",
   "OrderFormTotals",
   "GetCrossSellingIds",
   "GetIntelligentSearchFacets",
   "GetProductAnalysisCategoryTree",
-  "GetProductAnalysisSearch"
+  "GetProductAnalysisSearch",
+  "Wishlist"
 ]

@@ -48,9 +48,7 @@ const intersectionX = (element: DOMRect, container: DOMRect): number => {
 };
 
 // as any are ok in typeguard functions
-const isHTMLElement = (x: Element): x is HTMLElement =>
-	// deno-lint-ignore no-explicit-any
-	typeof (x as any).offsetLeft === 'number';
+const isHTMLElement = (x: Element | null): x is HTMLElement => x instanceof HTMLElement;
 
 const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }: Props) => {
 	const root = document.getElementById(rootId);
@@ -152,14 +150,17 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	const goToItem = (index: number) => {
 		const item = items.item(index);
 
-		if (step) step.textContent = String(index + 1);
-
 		if (!isHTMLElement(item)) {
 			console.warn(`Element at index ${index} is not an html element. Skipping carousel`);
 
 			return;
 		}
 
+		const sliderEl = slider as HTMLElement;
+		const targetLeft =
+			sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
+
+		if (step) step.textContent = String(index + 1);
 		currentIndex = index;
 		items.forEach((element) => element.removeAttribute('data-active'));
 		item.setAttribute('data-active', '');
@@ -171,10 +172,6 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			setDisabled(prevButtons, !infinite && currentIndex === 0);
 			setDisabled(nextButtons, !infinite && currentIndex === items.length - 1);
 		}
-
-		const sliderEl = slider as HTMLElement;
-		const targetLeft =
-			sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
 
 		slider.scrollTo({
 			top: 0,
