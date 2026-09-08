@@ -135,6 +135,33 @@ its own successful WebOps deployment and fresh Google PSI report. Final remote
 evidence is retained in PR #337 to avoid creating a new unmeasured commit solely
 to record the result.
 
+### Cart validation convergence and critical CSS
+
+The next deployed candidate, `baa0bf259ea1ab8002892f867e88675b1afa90c6`, passed
+WebOps and clean Linux builds but scored 68 and 86 in two Google PSI mobile runs,
+both with timeout warnings. The raw capture exposed a cart-validation feedback
+loop: 162 cart requests in approximately 35 seconds. See
+[iteration 002](performance/iteration-002-hydration.md) for both reports and the
+diagnosis; neither is acceptance.
+
+The cart adapter now acknowledges unchanged server snapshots by returning `null`
+to the FastStore SDK optimistic middleware. Actual corrections and later shopper
+changes still validate. `fast-deep-equal@3.1.3` is declared directly and represented
+in both lockfiles, not assumed from a transitive development install. Session
+validation already performs the unchanged-snapshot check in its server resolver.
+
+The single root Tailwind stylesheet now uses Next's experimental `inlineCss`
+delivery in production. This removes its blocking request on initial HTML loads;
+it trades independent CSS caching for larger full-page responses. No additional
+authored sheet, custom utility or vendor style bridge was introduced.
+
+The frozen Yarn install, Node 24.14 production build, migration audit, and all
+75 tests / 735 assertions pass. Local production browser fixtures observe two
+initial cart validations followed by an idle request count, while menu, cart,
+carousel, vendor engagement and fallback checks continue to pass. The exact
+pushed revision still requires a successful WebOps build and a new Google PSI
+mobile homepage run before numeric acceptance.
+
 ### Build portability follow-up
 
 The first implementation commit, `e98d74b148590d5683b4a0be74c6449d491dea8b`,

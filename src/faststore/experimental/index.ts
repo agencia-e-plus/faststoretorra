@@ -20,6 +20,7 @@ import {
 	type ValidateSessionMutationVariables,
 } from '../api';
 import { request } from '../graphql/request';
+import { isSameCartSnapshot } from './cart-validation';
 
 export type QueryOptions = SWRConfiguration & {
 	doNotRun?: boolean;
@@ -179,12 +180,13 @@ const validateCart = async (cart: LocalCart): Promise<LocalCart | null> => {
 	);
 	const validated = data.validateCart;
 	if (!validated) return null;
-	return {
+	const nextCart = {
 		id: validated.order.orderNumber,
 		items: validated.order.acceptedOffer.map((item) => ({ ...item, id: getItemId(item) })) as LocalCartItem[],
 		messages: validated.messages,
 		shouldSplitItem: validated.order.shouldSplitItem ?? undefined,
 	};
+	return isSameCartSnapshot(cart, nextCart) ? null : nextCart;
 };
 
 const defaultCartStore = createCartStore<any>(cartConfig, validateCart as any, 'fs::cart');

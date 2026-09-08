@@ -20,6 +20,9 @@ const aliases = {
 module.exports = {
 	poweredByHeader: false,
 	outputFileTracingRoot: root,
+	experimental: {
+		inlineCss: true,
+	},
 	images: {
 		deviceSizes: [360, 412, 540, 768, 1280, 1440],
 		imageSizes: [34, 68, 154, 320],
