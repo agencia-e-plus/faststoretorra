@@ -12,7 +12,7 @@
       "skipLazyLoadingSection": true,
       "sectionProps": {
         "desktop": {
-          "marginTop": "0px",
+          "marginTop": "20px",
           "marginBottom": "0px"
         },
         "mobile": {
