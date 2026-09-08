@@ -1,7 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import persistedDocuments from '../api/persisted-documents.json';
 import { getOperationAST, parse } from 'graphql';
-import { hasPrivateSession, normalizePreviewCookie, parseGraphqlRequest } from '../src/server/graphql-http';
+import {
+	getRequestHostname,
+	hasPrivateSession,
+	normalizePreviewCookie,
+	parseGraphqlRequest,
+} from '../src/server/graphql-http';
 
 const operations = Object.entries(persistedDocuments).map(([operationHash, source]) => {
 	const operation = getOperationAST(parse(source));
@@ -70,6 +75,68 @@ describe('owned GraphQL transport', () => {
 		);
 		expect(normalizePreviewCookie(cookie, 'www.lojastorra.com.br')).toBe(cookie);
 		expect(normalizePreviewCookie(cookie, 'vtex.app.evil.example')).toBe(cookie);
+	});
+
+	test('uses the first forwarded preview authority and preserves cookie attributes', () => {
+		const request = new Request('https://internal.webops/api/graphql', {
+			headers: { 'x-forwarded-host': 'SFJ-123--torrafaststore.preview.VTEX.APP:443, internal.webops' },
+		});
+		const cookie =
+			'checkout.vtex.com=__ofid=opaque; Domain=.torrafaststore.vtexcommercestable.com.br; Path=/; HttpOnly; Secure; SameSite=None';
+		expect(getRequestHostname(request)).toBe('sfj-123--torrafaststore.preview.vtex.app');
+		expect(normalizePreviewCookie(cookie, getRequestHostname(request))).toBe(
+			'checkout.vtex.com=__ofid=opaque; Path=/; HttpOnly; Secure; SameSite=None',
+		);
+	});
+
+	test('falls back to Host and strips only the port', () => {
+		const request = new Request('https://internal.webops/api/graphql', {
+			headers: { host: 'LOCALHOST:3000' },
+		});
+		expect(getRequestHostname(request)).toBe('localhost');
+		expect(
+			normalizePreviewCookie(
+				'checkout.vtex.com=__ofid=opaque; Domain=.store.example; Path=/',
+				getRequestHostname(request),
+			),
+		).toBe('checkout.vtex.com=__ofid=opaque; Path=/');
+	});
+
+	test('rejects malformed forwarded authorities and lookalike hosts', () => {
+		const fallback = new Request('https://internal.webops/api/graphql', {
+			headers: { 'x-forwarded-host': 'https://evil.example/path', host: 'www.lojastorra.com.br:443' },
+		});
+		expect(getRequestHostname(fallback)).toBe('www.lojastorra.com.br');
+
+		const lookalike = new Request('https://internal.webops/api/graphql', {
+			headers: { 'x-forwarded-host': 'vtex.app.evil.example' },
+		});
+		const cookie = 'checkout.vtex.com=__ofid=opaque; Domain=.torrafaststore.vtexcommercestable.com.br; Path=/';
+		expect(getRequestHostname(lookalike)).toBe('vtex.app.evil.example');
+		expect(normalizePreviewCookie(cookie, getRequestHostname(lookalike))).toBe(cookie);
+	});
+
+	test('rejects credentials, malformed ports, and backslash authorities', () => {
+		for (const authority of ['user@evil.example', 'evil.example:not-a-port', 'evil.example\\path']) {
+			const request = new Request('https://internal.webops/api/graphql', {
+				headers: { 'x-forwarded-host': authority, host: 'www.lojastorra.com.br:443' },
+			});
+			expect(getRequestHostname(request)).toBe('www.lojastorra.com.br');
+		}
+	});
+
+	test('falls back to the request URL when no authority header is available', () => {
+		expect(getRequestHostname(new Request('https://fallback.example/api/graphql'))).toBe('fallback.example');
+	});
+
+	test('preserves production-domain cookies when the forwarded host is production', () => {
+		const request = new Request('http://localhost/api/graphql', {
+			headers: { 'x-forwarded-host': 'WWW.LOJASTORRA.COM.BR:443' },
+		});
+		const cookie =
+			'checkout.vtex.com=__ofid=opaque; Domain=.torrafaststore.vtexcommercestable.com.br; Path=/; HttpOnly; Secure; SameSite=Strict';
+		expect(getRequestHostname(request)).toBe('www.lojastorra.com.br');
+		expect(normalizePreviewCookie(cookie, getRequestHostname(request))).toBe(cookie);
 	});
 
 	test('treats authorization and shopper cookies as private', () => {

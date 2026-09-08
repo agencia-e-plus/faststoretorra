@@ -159,8 +159,30 @@ The frozen Yarn install, Node 24.14 production build, migration audit, and all
 75 tests / 735 assertions pass. Local production browser fixtures observe two
 initial cart validations followed by an idle request count, while menu, cart,
 carousel, vendor engagement and fallback checks continue to pass. The exact
-pushed revision still requires a successful WebOps build and a new Google PSI
+pushed revision still required a successful WebOps build and a new Google PSI
 mobile homepage run before numeric acceptance.
+
+### WebOps checkout-cookie correction
+
+Candidate `d3bcfe40c37d803242488aea8b97f69f894bec5d` passed WebOps and Linux builds
+and scored **98 mobile** in Google PSI, but its raw report still contained a
+load-timeout warning. The deployed browser fixture also failed its idle-cart
+assertion. See [iteration 003](performance/iteration-003-critical-css.md).
+
+Chrome confirmed `InvalidDomain` rejection of the checkout cookie on the preview.
+VTEX therefore returned a new order number on every validation. Localhost cookie
+normalization worked, but the adapter used the internal request URL on WebOps
+instead of the externally forwarded host. The correction uses the public request
+hostname for the existing preview host-only cookie policy, preserving production
+cookie domains and all security attributes. Server validation remains enabled.
+
+The Node 24.14 production build and all 81 tests / 748 assertions pass, including
+forwarded preview authorities, invalid host input and unchanged production cookie
+scope. The migration audit still covers 500 source files.
+
+The final pushed correction must pass WebOps, deployed cookie persistence and
+commerce checks, and a fresh Google PSI mobile report. Its exact final evidence
+belongs in PR #337; the unresolved consent integration is a separate owner decision.
 
 ### Build portability follow-up
 

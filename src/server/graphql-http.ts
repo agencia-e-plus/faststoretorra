@@ -69,6 +69,27 @@ export function normalizePreviewCookie(setCookie: string, hostname: string): str
 	return setCookie.replace(/;\s*domain=[^;]+/i, '');
 }
 
+function parseRequestHostname(authority: string | null | undefined): string | null {
+	const value = authority?.trim();
+	if (!value || /[\u0000-\u0020\u007f\\/?#@]/.test(value)) return null;
+	try {
+		const parsed = new URL(`http://${value}`);
+		if (parsed.pathname !== '/' || parsed.search || parsed.hash || parsed.username || parsed.password) return null;
+		return parsed.hostname.toLowerCase();
+	} catch {
+		return null;
+	}
+}
+
+export function getRequestHostname(request: Request): string {
+	const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0];
+	return (
+		parseRequestHostname(forwardedHost) ??
+		parseRequestHostname(request.headers.get('host')) ??
+		new URL(request.url).hostname.toLowerCase()
+	);
+}
+
 export function hasPrivateSession(request: Request): boolean {
 	return Boolean(request.headers.get('authorization') || request.headers.get('cookie'));
 }

@@ -3,6 +3,7 @@ import { execute } from '../../../faststore/server';
 import {
 	GraphqlRequestError,
 	hasPrivateSession,
+	getRequestHostname,
 	normalizePreviewCookie,
 	parseGraphqlRequest,
 } from '../../../server/graphql-http';
@@ -41,7 +42,7 @@ async function handle(request: Request) {
 			headers.set('Cache-Control', stringifyCacheControl(extensions.cacheControl, false));
 		}
 		for (const { setCookie } of cookies) {
-			headers.append('Set-Cookie', normalizePreviewCookie(setCookie, new URL(request.url).hostname));
+			headers.append('Set-Cookie', normalizePreviewCookie(setCookie, getRequestHostname(request)));
 		}
 		return Response.json({ data }, { headers });
 	} catch (error) {
