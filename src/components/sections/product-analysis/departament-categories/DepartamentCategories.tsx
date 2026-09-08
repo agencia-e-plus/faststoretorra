@@ -27,7 +27,7 @@ export const DepartamentCategories = ({
 		.filter((item): item is AnalysisPropertyValue => Boolean(item));
 
 	return (
-		<div className="product-analysis-departaments-categories flex w-full flex-col">
+		<div className="flex w-full flex-col">
 			<input className="peer/view-all hidden" id={VIEW_ALL_ID} type="radio" name="departaments-categories" />
 			<input
 				checked
@@ -37,17 +37,17 @@ export const DepartamentCategories = ({
 				name="departaments-categories"
 			/>
 
-			<div className="group mb-9 flex justify-between">
+			<div className="group mb-9 flex justify-between peer-checked/view-all:[&_[for='product-analysis-view-all']]:hidden peer-checked/view-separated:[&_[for='product-analysis-view-separated']]:hidden">
 				<h2 className="text-info-100 font-inter mb-2 font-bold">DEPARTAMENTOS - CATEGORIAS</h2>
 				<label className="cursor-pointer" htmlFor={VIEW_ALL_ID}>
-					<span className="font-inter flex h-9 items-center gap-3 rounded-md bg-[#767676] px-4 text-sm font-medium text-white select-none">
+					<span className="font-inter bg-grey-102 flex h-9 items-center gap-3 rounded-md px-4 text-sm font-medium text-white select-none">
 						<Icon id="Bars3White" width={24} height={24} />
 						Visualizar todas categorias
 					</span>
 				</label>
 
 				<label className="cursor-pointer" htmlFor={VIEW_SEPARATED_ID}>
-					<span className="font-inter flex h-9 items-center gap-3 rounded-md bg-[#767676] px-4 text-sm font-medium text-white select-none">
+					<span className="font-inter bg-grey-102 flex h-9 items-center gap-3 rounded-md px-4 text-sm font-medium text-white select-none">
 						<Icon id="Bars3White" width={24} height={24} />
 						Visualizar separado
 					</span>

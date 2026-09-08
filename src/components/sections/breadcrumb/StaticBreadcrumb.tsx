@@ -31,7 +31,7 @@ export const StaticBreadcrumb = (props: StaticBreadcrumbProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div className="flex w-full justify-center">
-				<div className="container-center w-full px-5 lg:px-0">
+				<div className="w-full max-w-7xl px-5 lg:px-0">
 					<BreadcrumbComponent breadcrumbList={breadcrumbList} hideHome={hideHome} />
 				</div>
 			</div>

@@ -25,7 +25,7 @@ export const BannerCompreERetire = ({
 					<source srcSet={bannerMobile} media="(max-width: 767px)" width={360} height={300} />
 					<source srcSet={banner} media="(min-width: 768px)" width={1920} height={300} />
 					<img
-						className="h-[300px] w-full object-cover"
+						className="h-72 w-full object-cover"
 						loading="eager"
 						fetchPriority="high"
 						src={banner}
@@ -34,7 +34,7 @@ export const BannerCompreERetire = ({
 						height={300}
 					/>
 				</picture>
-				<div className="absolute top-1/2 left-1/2 container w-[95%] max-w-[1220px] -translate-x-1/2 -translate-y-1/2">
+				<div className="absolute top-1/2 left-1/2 container w-full max-w-7xl -translate-x-1/2 -translate-y-1/2">
 					<RichText
 						content={text}
 						className={twMerge(

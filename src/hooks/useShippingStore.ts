@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ShippingSla } from '@faststore/core/api';
+import type { ShippingSla } from 'src/faststore/api';
 
 interface ShippingStore {
 	simulateResult: ShippingSla[] | null;

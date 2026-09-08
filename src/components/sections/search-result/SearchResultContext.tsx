@@ -1,4 +1,4 @@
-import { isPLP, isSearchPage, usePage } from '@faststore/core';
+import { isPLP, isSearchPage, usePage } from 'src/faststore/core';
 import { SearchProvider } from '@faststore/sdk';
 import { createContext, useContext } from 'react';
 import { useSearchParamsFromPath } from '../../../hooks/useSearchParamsFromPath';

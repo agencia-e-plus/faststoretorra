@@ -1,3 +1,5 @@
+'use client';
+
 import { Container as ContainerComponent, ContainerProps } from './Container';
 
 export const Container = (props: ContainerProps) => {

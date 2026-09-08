@@ -1,4 +1,4 @@
-import type { Filter_FacetsFragment, IStoreSelectedFacet } from '@faststore/core/api';
+import type { Filter_FacetsFragment, IStoreSelectedFacet } from 'src/faststore/api';
 import { formatAlgoliaFacetLabel } from './filters';
 
 type BooleanFacet = Extract<Filter_FacetsFragment, { __typename: 'StoreFacetBoolean' }>;

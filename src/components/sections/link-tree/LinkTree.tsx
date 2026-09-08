@@ -74,7 +74,7 @@ export const LinkTree = ({
 					</p>
 				</header>
 
-				<main className="w-full max-w-[400px]">
+				<main className="w-full max-w-md">
 					<ul className="flex flex-col items-center justify-center gap-4">
 						{links?.map((link) => {
 							const gaAttrs = linkTreeGaAttributes(link.gaEvent);
@@ -121,7 +121,7 @@ export const LinkTree = ({
 
 				<footer className="mt-5">
 					<h3 className="text-neutral-1 text-1xl text-center leading-none lg:text-2xl">{titleRedes}</h3>
-					<ul className="bottom-[49px] flex w-full max-w-[680px] flex-row justify-center rounded-[12px] bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
+					<ul className="bottom-12 flex w-full max-w-2xl flex-row justify-center rounded-xl bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
 						{social?.map((item) => {
 							const gaAttrs = linkTreeGaAttributes(item.gaEvent);
 

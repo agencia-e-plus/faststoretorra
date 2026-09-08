@@ -54,10 +54,10 @@ export const BannerWithButton = ({ sectionProps, groups = [], interval }: Banner
 					</h2>
 				) : null}
 
-				<div className="relative mx-auto flex w-full max-w-[1084px] items-center justify-center pb-2">
+				<div className="relative mx-auto flex w-full max-w-6xl items-center justify-center pb-2">
 					<Slider
 						className={twMerge(
-							'carousel w-full gap-4 lg:gap-7',
+							'flex w-full snap-x snap-mandatory gap-4 overflow-x-auto lg:gap-7',
 							overflow ? 'justify-start' : 'justify-center',
 						)}
 					>
@@ -68,7 +68,7 @@ export const BannerWithButton = ({ sectionProps, groups = [], interval }: Banner
 								<SliderItem
 									key={`${banner.src}-${index}`}
 									index={index}
-									className="carousel-item w-[45%] flex-shrink-0 sm:w-[31%] lg:w-[23%]"
+									className="w-1/2 shrink-0 snap-start sm:w-1/3 lg:w-1/4"
 								>
 									<div className="group flex w-full flex-col items-center gap-4">
 										<a
@@ -85,11 +85,11 @@ export const BannerWithButton = ({ sectionProps, groups = [], interval }: Banner
 												alt={banner.alt}
 												width={banner.width}
 												height={banner.height}
-												className="w-full transition-all duration-[400ms] ease-in-out group-hover:scale-[105%]"
+												className="w-full transition-all duration-300 ease-in-out group-hover:scale-105"
 												loading="lazy"
 												decoding="async"
 											/>
-											<span className="border-neutral-3 font-lato text-neutral-0 hover:border-primary-700 hover:bg-primary-700/90 absolute bottom-4 z-10 cursor-pointer border bg-white/90 px-4 py-2 text-center leading-none font-bold whitespace-nowrap transition-all duration-[400ms] ease-in-out hover:text-white">
+											<span className="border-neutral-3 font-lato text-neutral-0 hover:border-primary-700 hover:bg-primary-700/90 absolute bottom-4 z-10 cursor-pointer border bg-white/90 px-4 py-2 text-center leading-none font-bold whitespace-nowrap transition-all duration-300 ease-in-out hover:text-white">
 												Ver tudo
 											</span>
 										</a>

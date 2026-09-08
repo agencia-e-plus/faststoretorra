@@ -1,3 +1,5 @@
+'use client';
+
 import { ProductShelf as ProductShelfComponent } from './ProductShelf';
 import type { ProductShelfProps } from './ProductShelf';
 

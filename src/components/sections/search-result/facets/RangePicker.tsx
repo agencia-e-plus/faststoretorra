@@ -1,7 +1,6 @@
 import type { ChangeEvent, CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { useCallback, useId } from 'react';
 import { usePriceRange } from '../../../../hooks/usePriceRange';
-import styles from './RangePicker.module.css';
 
 export type RangePickerProps = {
 	limits: { min: number; max: number };
@@ -11,6 +10,8 @@ export type RangePickerProps = {
 };
 
 const COMMIT_KEYS = new Set(['Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+const RANGE_INPUT_CLASS_NAME =
+	'absolute z-1 h-0 w-full pointer-events-none appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-neutral-0 [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-neutral-0 [&::-moz-range-thumb]:cursor-pointer';
 
 export default function RangePicker({ limits, selected, formatValue, onValueCommit }: RangePickerProps) {
 	const { min, max } = limits;
@@ -75,18 +76,18 @@ export default function RangePicker({ limits, selected, formatValue, onValueComm
 
 	if (Math.ceil(max) <= Math.floor(min)) {
 		return (
-			<div className={styles.root}>
+			<div data-range-picker className="flex flex-col gap-3">
 				<p className="text-neutral-2 font-lato text-xs">{formatValue(MIN)}</p>
 			</div>
 		);
 	}
 
 	return (
-		<div className={styles.root} data-applied={applied ? '' : undefined}>
-			<div className={styles.track}>
-				<div className={styles.trackBg} />
-				<div className={styles.trackFill} style={fillStyle} />
-				<div className={styles.sliders}>
+		<div data-range-picker data-applied={applied ? '' : undefined} className="flex flex-col gap-3">
+			<div data-range-picker-track className="relative flex h-1 items-center justify-center">
+				<div data-range-picker-track-bg className="bg-neutral-3 absolute h-full w-full" />
+				<div data-range-picker-track-fill className="absolute h-full w-full" style={fillStyle} />
+				<div data-range-picker-sliders className="relative h-1 w-full">
 					<input
 						type="range"
 						id={fromId}
@@ -95,7 +96,7 @@ export default function RangePicker({ limits, selected, formatValue, onValueComm
 						max={MAX}
 						step={0.1}
 						value={valueA}
-						className={styles.fromSlider}
+						className={RANGE_INPUT_CLASS_NAME}
 						onChange={inputHandlerA}
 						onPointerUp={handlePointerUp}
 						onPointerCancel={handlePointerUp}
@@ -109,6 +110,7 @@ export default function RangePicker({ limits, selected, formatValue, onValueComm
 						max={MAX}
 						step={0.1}
 						value={valueB}
+						className={RANGE_INPUT_CLASS_NAME}
 						onChange={inputHandlerB}
 						onPointerUp={handlePointerUp}
 						onPointerCancel={handlePointerUp}
@@ -117,7 +119,7 @@ export default function RangePicker({ limits, selected, formatValue, onValueComm
 				</div>
 			</div>
 
-			<div className={styles.labels}>
+			<div className="font-lato text-neutral-1 flex justify-end gap-1 text-sm leading-5">
 				<span>{formatValue(valueMin)}</span>
 				<span>-</span>
 				<span>{formatValue(valueMax)}</span>

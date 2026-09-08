@@ -123,7 +123,7 @@ export const DesktopFacets = ({
 
 	const panel = (
 		<div className="p-2">
-			<ul className="flex scrollbar-none flex-col overflow-y-scroll pr-2 md:max-h-none">
+			<ul className="flex [scrollbar-width:none] flex-col overflow-y-scroll pr-2 [-ms-overflow-style:none] md:max-h-none [&::-webkit-scrollbar]:hidden">
 				<div className="border-neutral-3 relative flex flex-col border-b pb-4">
 					<div className="flex items-center gap-2">
 						<Icon id="Filter" width={16} height={16} className="text-primary-700" />
@@ -147,7 +147,7 @@ export const DesktopFacets = ({
 								{selectedLabels.map((currentItem) => (
 									<span
 										key={`${currentItem.key}-${currentItem.value}`}
-										className="text-primary-700 border-primary-700 font-lato relative flex min-w-[70px] items-center gap-1 rounded-full border px-[9px] py-[6px] text-center text-sm"
+										className="text-primary-700 border-primary-700 font-lato relative flex min-w-20 items-center gap-1 rounded-full border px-2 py-1.5 text-center text-sm"
 									>
 										{currentItem.label}
 										<button
@@ -244,5 +244,5 @@ export const DesktopFacets = ({
 		return panel;
 	}
 
-	return <aside className="desktop:block hidden w-min min-w-[253px]">{panel}</aside>;
+	return <aside className="desktop:block hidden w-min min-w-64">{panel}</aside>;
 };

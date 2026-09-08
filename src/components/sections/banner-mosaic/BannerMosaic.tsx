@@ -147,7 +147,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div
-				className="mx-auto flex max-w-[100vw] flex-col gap-2 md:gap-4"
+				className="mx-auto flex max-w-full flex-col gap-2 md:gap-4"
 				style={{
 					maxWidth: runtimeSlider.layout.containerMaxWidth as string | number,
 					paddingLeft: runtimeSlider.layout.containerPaddingX,
@@ -161,12 +161,12 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 				/>
 				<div
 					id={mosaicId}
-					className="group/mosaic relative mx-auto flex max-w-[100vw] flex-col pb-4"
+					className="group/mosaic relative mx-auto flex max-w-full flex-col pb-4"
 					data-has-invisible={hasInvisible ? 'true' : 'false'}
 				>
 					<Slider
 						className={twMerge(
-							'carousel w-full snap-start',
+							'flex w-full snap-x snap-mandatory overflow-x-auto',
 							runtimeSlider.layout.center ? 'justify-center' : 'justify-start',
 						)}
 						style={{ gap: runtimeSlider.layout.sliderGap }}
@@ -182,7 +182,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 							);
 							const imgClass = twMerge(
 								'h-full w-full transition-all duration-300',
-								runtimeSlider.layout.zoom ? 'group-hover:scale-[105%]' : '',
+								runtimeSlider.layout.zoom ? 'group-hover:scale-105' : '',
 							);
 							const inner = (
 								<>
@@ -219,7 +219,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 								<SliderItem
 									key={`${image.desktop}-${image.mobile}-${idx}`}
 									index={idx}
-									className="carousel-item flex flex-col justify-start"
+									className="flex shrink-0 snap-start flex-col justify-start"
 									style={{ width: runtimeSlider.layout.sliderWidth }}
 								>
 									{image.href ? (

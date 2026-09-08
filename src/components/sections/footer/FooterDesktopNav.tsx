@@ -19,11 +19,11 @@ export interface FooterDesktopNavProps {
 export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 	const { aboutUs, help, card, specialCollections, certificates, findShopLink, sac } = props;
 	return (
-		<div className="mx-auto hidden w-full max-w-[1222px] justify-between pb-5 md:flex">
+		<div className="mx-auto hidden w-full max-w-7xl justify-between pb-5 md:flex">
 			<FooterDivider />
 			<div className="flex flex-col">
-				<div className="mb-[19px] flex items-center gap-2">
-					<div className="torra-clip bg-primary-700 h-3 w-6" />
+				<div className="mb-5 flex items-center gap-2">
+					<div className="bg-primary-700 h-3 w-6 [clip-path:polygon(0_19%,100%_0%,100%_100%,0_87%)]" />
 					<span className="font-lato text-neutral-0 font-bold whitespace-nowrap">Sobre a Torra</span>
 				</div>
 				{aboutUs.map(({ label, url }) => (
@@ -40,7 +40,7 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 			<FooterDivider />
 
 			<div className="flex flex-col">
-				<div className="mb-[19px] flex items-center gap-2">
+				<div className="mb-5 flex items-center gap-2">
 					<Icon id="Help" width={20} height={20} />
 					<span className="text-neutral-0 font-lato font-bold">Ajuda</span>
 				</div>
@@ -58,12 +58,12 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 			<FooterDivider />
 
 			<div className="flex flex-col">
-				<div className="mb-[19px] flex items-center gap-2">
+				<div className="mb-5 flex items-center gap-2">
 					<Icon id="Card" width={25} height={19} />
 					<span className="font-lato text-neutral-0 font-bold whitespace-nowrap">Cartão Torra</span>
 				</div>
 
-				<div className="flex max-w-[140px] flex-col text-sm">
+				<div className="flex max-w-36 flex-col text-sm">
 					<ul>
 						{card.links.map(({ label, url }) => (
 							<li key={`${url}-${label}`} className="mb-4">
@@ -84,7 +84,7 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 
 			<div className="flex flex-col">
 				<div className="flex flex-col">
-					<div className="mb-[19px] flex items-center gap-2">
+					<div className="mb-5 flex items-center gap-2">
 						<Icon id="SpecialCollection" width={22} height={19} />
 						<span className="font-lato text-neutral-0 font-bold whitespace-nowrap">Coleções especiais</span>
 					</div>
@@ -104,7 +104,7 @@ export const FooterDesktopNav = (props: FooterDesktopNavProps) => {
 
 			<div className="flex flex-col items-start">
 				<a href={findShopLink}>
-					<div className="bg-neutral-5 mb-[19px] flex gap-2">
+					<div className="bg-neutral-5 mb-5 flex gap-2">
 						<Icon id="FindStore" width={20} height={22} />
 						<span className="text-neutral-0 font-lato font-bold">Encontrar uma loja</span>
 					</div>

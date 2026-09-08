@@ -1,4 +1,4 @@
-import { gql } from '@faststore/core/api';
+import { gql } from 'src/faststore/api';
 
 export const GET_INTELLIGENT_SEARCH_FACETS_QUERY = gql(`
   query GetIntelligentSearchFacets(

@@ -13,14 +13,14 @@ export const IframeModal = ({ children, iframeUrl }: IframeModalProps) => {
 		<>
 			<button
 				type="button"
-				className="font-lato absolute -bottom-1 left-[52px] cursor-pointer"
+				className="font-lato absolute -bottom-1 left-12 cursor-pointer"
 				onClick={() => setIframeOpen((open) => !open)}
 			>
 				{children}
 			</button>
 			{iframeOpen && (
-				<div className="modal modal-open font-lato bg-opacity-50 cursor-pointer rounded-md bg-black">
-					<div className="border-primary-700 relative mx-3 h-full max-h-[740px] w-full max-w-4xl rounded-lg border-2 bg-white p-0">
+				<div className="z-modal font-lato fixed inset-0 flex items-center justify-center bg-black/50">
+					<div className="border-primary-700 relative mx-3 h-full max-h-screen w-full max-w-4xl rounded-lg border-2 bg-white p-0">
 						<iframe className="h-full w-full" src={iframeUrl} title="Fale conosco" />
 						<button
 							type="button"

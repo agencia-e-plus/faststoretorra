@@ -16,13 +16,13 @@ export interface BannerMosaicDotsProps {
 
 const V1Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' | 'pageCount'>) => (
 	<div className="absolute bottom-0 grid w-full place-items-center">
-		<ul className="carousel z-10 flex flex-wrap justify-center gap-2">
+		<ul className="z-10 flex flex-wrap justify-center gap-2">
 			{Array.from({ length: pageCount }).map((_, i) => (
-				<li key={`${mosaicId}-dot-${i}`} className="carousel-item">
+				<li key={`${mosaicId}-dot-${i}`} className="inline-flex">
 					<Dot index={i} className="group cursor-pointer rounded focus:outline-none">
 						<div
 							id={`${mosaicId}--${i}`}
-							className="bg-neutral-3 group-data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12"
+							className="bg-neutral-3 group-data-active:bg-primary-700 h-1 w-4 rounded duration-300 group-data-active:w-12"
 						/>
 					</Dot>
 				</li>
@@ -33,13 +33,13 @@ const V1Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' 
 
 const V2Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' | 'pageCount'>) => (
 	<div className="absolute bottom-0 grid w-full place-items-center">
-		<ul className="carousel z-10 flex flex-wrap justify-center gap-2">
+		<ul className="z-10 flex flex-wrap justify-center gap-2">
 			{Array.from({ length: pageCount }).map((_, i) => (
-				<li key={`${mosaicId}-dot-${i}`} className="carousel-item">
+				<li key={`${mosaicId}-dot-${i}`} className="inline-flex">
 					<Dot index={i} className="group cursor-pointer rounded focus:outline-none">
 						<div
 							id={`${mosaicId}--${i}`}
-							className="bg-neutral-3 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12"
+							className="bg-neutral-3 h-1 w-4 rounded duration-300 group-data-active:w-12"
 						/>
 					</Dot>
 				</li>

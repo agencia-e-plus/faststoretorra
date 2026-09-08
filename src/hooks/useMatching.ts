@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import { filterMatching, Matchable, MatcherContext } from '../sdk/matcher';

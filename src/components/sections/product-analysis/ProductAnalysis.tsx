@@ -33,7 +33,7 @@ export const ProductAnalysis = ({ sectionProps }: ProductAnalysisProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div className="flex min-h-screen w-full flex-col">
-				<div className="mx-auto mb-6 block w-full max-w-[1309px] flex-1 px-5">
+				<div className="mx-auto mb-6 block w-full max-w-7xl flex-1 px-5">
 					<ProductAnalysisForm />
 					<ProductSkuAndSimilars />
 					<ProductAnalysisDepartamentCategories />

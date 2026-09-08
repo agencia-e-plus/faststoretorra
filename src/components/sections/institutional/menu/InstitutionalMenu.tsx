@@ -36,13 +36,13 @@ type InstitutionalMenuLinksProps = {
 };
 
 const InstitutionalMenuDesktop = ({ institutionalLinks, formattedUrl }: InstitutionalMenuLinksProps) => (
-	<ul className="flex list-none flex-wrap items-center justify-center gap-[10px] py-[27px]">
+	<ul className="flex list-none flex-wrap items-center justify-center gap-2.5 py-7">
 		{institutionalLinks.map((item) => {
 			const formattedLink = formatUrl(item.url);
 			const isActive = formattedUrl === formattedLink;
 
 			return (
-				<li key={item.url} className="w-[250px]">
+				<li key={item.url} className="w-64">
 					<a
 						href={item.url}
 						className={`group border-neutral-4 relative flex w-full items-center justify-center border duration-300 ease-out ${
@@ -52,11 +52,11 @@ const InstitutionalMenuDesktop = ({ institutionalLinks, formattedUrl }: Institut
 						}`}
 					>
 						<div
-							className={`bg-primary-700 absolute top-0 left-0 h-full w-[10px] max-w-0 duration-300 ease-out group-hover:max-w-[6px] ${
-								isActive ? 'max-w-[6px]' : ''
+							className={`bg-primary-700 absolute top-0 left-0 h-full w-2.5 max-w-0 duration-300 ease-out group-hover:max-w-1 ${
+								isActive ? 'max-w-1' : ''
 							}`}
 						/>
-						<span className="flex-1 px-2 py-[10px] text-center leading-normal duration-300 ease-out">
+						<span className="flex-1 px-2 py-2.5 text-center leading-normal duration-300 ease-out">
 							{item.label}
 						</span>
 					</a>
@@ -75,7 +75,7 @@ const InstitutionalMenuMobile = ({ institutionalLinks, currentLabel }: Instituti
 	<Select
 		checked
 		title={
-			<div className="bg-primary-700 mx-auto line-clamp-1 flex h-full w-full max-w-[300px] items-center justify-between gap-x-3 px-[18px] py-[10px] text-lg font-bold text-ellipsis whitespace-nowrap text-white">
+			<div className="bg-primary-700 mx-auto line-clamp-1 flex h-full w-full max-w-xs items-center justify-between gap-x-3 px-4 py-2.5 text-lg font-bold text-ellipsis whitespace-nowrap text-white">
 				{currentLabel}
 				<Icon
 					id="Arrow"
@@ -89,14 +89,14 @@ const InstitutionalMenuMobile = ({ institutionalLinks, currentLabel }: Instituti
 		<Select.Options
 			activeId=""
 			className="top-full"
-			subClass="scroll scrollbar max-h-[160px] mx-auto w-full max-w-[300px] bg-transparent group-focus-within:overflow-y-auto"
+			subClass="mx-auto max-h-40 w-full max-w-xs bg-transparent [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 group-focus-within:overflow-y-auto"
 		>
 			<div className="flex flex-col text-sm font-bold">
 				{institutionalLinks.map((item) => (
 					<a
 						key={item.url}
 						href={item.url}
-						className="border-neutral-4 text-neutral-0 hover:bg-primary-700 bg-white py-[10px] pl-[18px] hover:text-white"
+						className="border-neutral-4 text-neutral-0 hover:bg-primary-700 bg-white py-2.5 pl-4 hover:text-white"
 					>
 						{item.label}
 					</a>
@@ -126,7 +126,7 @@ export const InstitutionalMenu = (props: InstitutionalMenuProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div className="bg-neutral-4 w-full py-6">
-				<div className="mx-auto w-full max-w-[1220px] px-5">
+				<div className="mx-auto w-full max-w-7xl px-5">
 					{isMobile ? (
 						<InstitutionalMenuMobile
 							institutionalLinks={institutionalLinks}

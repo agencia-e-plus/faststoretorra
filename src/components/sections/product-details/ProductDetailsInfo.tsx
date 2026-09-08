@@ -1,4 +1,5 @@
 import { twMerge } from 'tailwind-merge';
+import { useEffect, useRef } from 'react';
 import { sendAnalyticsEvent } from '@faststore/sdk';
 import { getCategoriesFromBreadcrumb, mapProductToAnalyticsItem } from '../../../sdk/analytics';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
@@ -48,27 +49,19 @@ export const ProductDetailsInfo = ({
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
-
-	if (!product) return null;
-
-	const { isVariantOf, gtin, additionalProperty } = product;
-	const { name, productGroupID } = isVariantOf;
-	const { price, listPrice, bestInstallment } = getProductPricing(product);
-	const { billingDuration, billingIncrement } = bestInstallment;
-
 	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
+	const lastViewedProduct = useRef<string | null>(null);
 
-	const { value: appsFlyerLink } =
-		additionalProperty.find((property) => property.name.toLowerCase() === 'link appsflyer') ?? {};
-
-	const isKitLook = isKitLookProduct(product);
-
-	const handleLoad = () => {
+	useEffect(() => {
+		if (!product) return;
+		const identity = `${product.isVariantOf.productGroupID}::${product.sku}`;
+		if (lastViewedProduct.current === identity) return;
+		lastViewedProduct.current = identity;
 		sendAnalyticsEvent({
 			name: 'view_item',
 			params: {
 				currency: 'BRL',
-				value: price,
+				value: getProductPricing(product).price,
 				items: [
 					mapProductToAnalyticsItem({
 						product,
@@ -78,10 +71,22 @@ export const ProductDetailsInfo = ({
 				],
 			},
 		});
-	};
+	}, [product, breadcrumbList]);
+
+	if (!product) return null;
+
+	const { isVariantOf, gtin, additionalProperty } = product;
+	const { name, productGroupID } = isVariantOf;
+	const { price, listPrice, bestInstallment } = getProductPricing(product);
+	const { billingDuration, billingIncrement } = bestInstallment;
+
+	const { value: appsFlyerLink } =
+		additionalProperty.find((property) => property.name.toLowerCase() === 'link appsflyer') ?? {};
+
+	const isKitLook = isKitLookProduct(product);
 
 	return (
-		<div className="flex max-w-[392px] flex-col lg:w-[392px]" onLoad={handleLoad}>
+		<div className="flex max-w-96 flex-col lg:w-96">
 			{/* <PDPTimer /> */}
 			<div className="flex items-center">
 				{/* Seals & Name */}
@@ -92,12 +97,12 @@ export const ProductDetailsInfo = ({
 							return (
 								<li
 									className={twMerge(
-										'grid max-w-[200px] place-content-center px-2 text-xs leading-none font-bold',
+										'text-info-100 grid max-w-48 place-content-center bg-white px-2 text-xs leading-none font-bold',
 										!image && 'max-w-fit px-2.5 py-1.5',
 									)}
 									style={{
-										backgroundColor: bgColor ?? '#ffffff',
-										color: color ?? '#171843',
+										...(bgColor ? { backgroundColor: bgColor } : {}),
+										...(color ? { color } : {}),
 										backgroundRepeat: 'no-repeat',
 										backgroundSize: '100% 100%',
 										width: image && s?.[0] && `${s[0]}px`,
@@ -157,7 +162,7 @@ export const ProductDetailsInfo = ({
 						id="yv-review-quickreview"
 						// @ts-ignore
 						value={productGroupID}
-						style={{ height: '23px', cursor: 'pointer' }}
+						className="h-6 cursor-pointer"
 					/>
 				</div>
 			</div>
@@ -242,7 +247,7 @@ export const ProductDetailsInfo = ({
 				style={{ display: 'none' }}
 				className="bt-proveiai bg-primary-700 hover:bg-primary-500 mb-3 rounded-md px-4 py-2 text-base font-bold text-white transition delay-150 duration-300 ease-in-out hover:-translate-y-1"
 			>
-				<span style={{ marginRight: '8px', display: 'inline-flex', verticalAlign: 'middle' }}>
+				<span className="mr-2 inline-flex align-middle">
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"

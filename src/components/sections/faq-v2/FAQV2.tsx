@@ -36,7 +36,7 @@ const FAQV2Group = ({ title, description, questions }: FAQV2Entry) => {
 		<div className="flex flex-col gap-4">
 			{title ? (
 				<div className="bg-secondary-700 flex justify-center p-4">
-					<div className="flex w-full max-w-[1222px] flex-col gap-2">
+					<div className="flex w-full max-w-7xl flex-col gap-2">
 						<h2 className="font-lato text-xl font-bold text-white">{title}</h2>
 						{description ? <p className="font-lato text-base text-white">{description}</p> : null}
 					</div>
@@ -44,7 +44,7 @@ const FAQV2Group = ({ title, description, questions }: FAQV2Entry) => {
 			) : null}
 
 			<div className="flex justify-center px-4">
-				<div className="flex w-full max-w-[1222px] flex-col gap-3">
+				<div className="flex w-full max-w-7xl flex-col gap-3">
 					{questions.map((item, index) => (
 						<FAQV2QuestionItem key={`${item.question}-${index}`} {...item} />
 					))}

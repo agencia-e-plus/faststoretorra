@@ -9,7 +9,7 @@ import type { PageBlackFridayFaqItem, PageBlackFridayProps } from './page-black-
 const PlayStoreIcon = () => (
 	<svg
 		aria-hidden
-		className="w-[45px] fill-white group-hover:fill-black"
+		className="w-12 fill-white group-hover:fill-black"
 		viewBox="0 0 512 512"
 		xmlns="http://www.w3.org/2000/svg"
 	>
@@ -20,7 +20,7 @@ const PlayStoreIcon = () => (
 const AppStoreIcon = () => (
 	<svg
 		aria-hidden
-		className="w-[34px] fill-white group-hover:fill-black"
+		className="w-9 fill-white group-hover:fill-black"
 		viewBox="0 0 384 512"
 		xmlns="http://www.w3.org/2000/svg"
 	>
@@ -79,7 +79,7 @@ export const PageBlackFriday = ({
 			/>
 
 			<div id="baixe-app" className="w-full bg-black px-5 py-5 md:px-0">
-				<div className="font-lato mx-auto flex w-full max-w-[1220px] flex-col items-center gap-8 pt-8 pb-8 text-center">
+				<div className="font-lato mx-auto flex w-full max-w-7xl flex-col items-center gap-8 pt-8 pb-8 text-center">
 					<RichText content={appTitle} className="text-3xl font-light text-white" />
 					<Image
 						src={appImage.src}
@@ -97,9 +97,7 @@ export const PageBlackFriday = ({
 								className="bg-grey-900 flex flex-row items-center gap-5 rounded-xl px-6 py-3 text-lg text-white group-hover:bg-white group-hover:text-black"
 							>
 								<PlayStoreIcon />
-								<span className="w-[135px] text-left leading-5 font-light">
-									Disponível para Play Store
-								</span>
+								<span className="w-36 text-left leading-5 font-light">Disponível para Play Store</span>
 							</a>
 						</div>
 						<div className="group">
@@ -110,9 +108,7 @@ export const PageBlackFriday = ({
 								className="bg-grey-900 flex flex-row items-center gap-5 rounded-xl px-6 py-3 text-lg text-white group-hover:bg-white group-hover:text-black"
 							>
 								<AppStoreIcon />
-								<span className="w-[135px] text-left leading-5 font-light">
-									Disponível para App Store
-								</span>
+								<span className="w-36 text-left leading-5 font-light">Disponível para App Store</span>
 							</a>
 						</div>
 					</div>
@@ -120,9 +116,9 @@ export const PageBlackFriday = ({
 			</div>
 
 			<div id="faq-bkf" className="bg-grey-100 w-full py-5">
-				<div className="font-lato mx-auto flex w-full max-w-[1220px] flex-col items-center gap-8 pt-8 pb-8 text-center">
+				<div className="font-lato mx-auto flex w-full max-w-7xl flex-col items-center gap-8 pt-8 pb-8 text-center">
 					<RichText content={faqTitle} className="text-3xl font-light text-black" />
-					<div className="mx-auto mb-[56px] w-full max-w-[1134px] px-4 xl:px-0">
+					<div className="mx-auto mb-14 w-full max-w-6xl px-4 xl:px-0">
 						{faqItems.map((item, index) => (
 							<BlackFridayFaqItem key={`${item.question}-${index}`} {...item} />
 						))}
@@ -131,9 +127,9 @@ export const PageBlackFriday = ({
 			</div>
 
 			<div id="footer-bkf" className="bg-grey-25 bg-grey-250 w-full py-0">
-				<div className="font-lato mx-auto flex w-full max-w-[1220px] flex-row gap-8 px-8 text-center">
+				<div className="font-lato mx-auto flex w-full max-w-7xl flex-row gap-8 px-8 text-center">
 					<div
-						className="relative flex w-full max-w-[392px] flex-col items-center gap-[18px]"
+						className="relative flex w-full max-w-96 flex-col items-center gap-5"
 						style={{ marginTop: -53 }}
 					>
 						<RichText
@@ -152,7 +148,7 @@ export const PageBlackFriday = ({
 						/>
 					</div>
 					<div
-						className="flex h-[527px] w-full flex-col items-center gap-[18px]"
+						className="flex h-128 w-full flex-col items-center gap-5"
 						style={{
 							background: `url(${contactBackgroundImage}) no-repeat`,
 							backgroundSize: 'cover',
@@ -162,7 +158,7 @@ export const PageBlackFriday = ({
 			</div>
 
 			<div id="info-bkf" className="w-full bg-black py-5">
-				<div className="font-lato align-center mx-auto flex w-full max-w-[1220px] flex-col justify-between gap-8 px-8 text-center md:flex-row">
+				<div className="font-lato align-center mx-auto flex w-full max-w-7xl flex-col justify-between gap-8 px-8 text-center md:flex-row">
 					<RichText content={companyInfo} className="font-lato text-sm font-medium text-white" />
 					<RichText
 						content={socialLinks}

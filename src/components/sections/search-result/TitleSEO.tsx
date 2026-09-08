@@ -53,7 +53,7 @@ export function TitleSEO({ items }: TitleSEOProps) {
 	const showMoreToggle = Boolean(description && description.length > 200);
 
 	return (
-		<div className="container-center relative mt-[20px] mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
+		<div className="relative mt-5 mb-1 flex w-full max-w-7xl flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-8 lg:px-0">
 			<h1 className="text-primary-700 desktop:whitespace-nowrap text-xl font-bold uppercase lg:text-3xl">
 				{title}
 			</h1>
@@ -78,8 +78,8 @@ export function TitleSEO({ items }: TitleSEOProps) {
 			{description ? (
 				<RichText
 					className={twMerge(
-						'text-grey-700 text-justify text-xs leading-[18px] lg:text-start lg:text-sm',
-						showMoreToggle ? 'h-[52px] overflow-hidden peer-open:h-auto' : 'h-auto',
+						'text-grey-700 text-justify text-xs leading-5 lg:text-start lg:text-sm',
+						showMoreToggle ? 'h-14 overflow-hidden peer-open:h-auto' : 'h-auto',
 						'lg:h-auto',
 					)}
 					content={description}

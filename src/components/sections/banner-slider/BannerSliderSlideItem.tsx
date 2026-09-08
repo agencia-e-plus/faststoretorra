@@ -32,7 +32,7 @@ export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps
 	);
 
 	return (
-		<SliderItem index={idx} className="carousel-item w-full">
+		<SliderItem index={idx} className="w-full shrink-0 snap-start">
 			<div className="relative h-auto min-w-screen overflow-y-hidden">
 				{image.href ? (
 					<BannerLink

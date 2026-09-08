@@ -1,3 +1,5 @@
+'use client';
+
 import { Footer as FooterComponent } from './Footer';
 import type { FooterProps } from './Footer';
 

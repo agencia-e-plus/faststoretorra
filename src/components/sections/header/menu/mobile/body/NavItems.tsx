@@ -59,10 +59,10 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 				sideClassName="!bg-white"
 			>
 				<div className="h-full min-h-dvh w-full bg-white">
-					<div className="grid grid-cols-3 items-center bg-white py-[18px] pr-9 pl-4 md:hidden">
+					<div className="desktop:hidden grid grid-cols-3 items-center bg-white py-5 pr-9 pl-4">
 						{/* Menu */}
 						<Button
-							className="btn btn-circle btn-sm btn-ghost"
+							className="grid h-8 w-8 place-items-center rounded-full p-1"
 							aria-label="Abrir menu"
 							onClick={() => {
 								setOpen(false);
@@ -154,7 +154,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 														`nav-child-${childIndex}`
 													}
 													href={navItem.label?.url}
-													className="menu-item"
+													className="border-neutral-5 w-full border-b bg-white px-5 py-4 first:pt-0"
 												>
 													{navItem.label?.text}
 												</a>

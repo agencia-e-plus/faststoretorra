@@ -29,9 +29,9 @@ const usePlpQueryHasFilter = (): boolean => {
 };
 
 const CampaignCarouselPLPControls = () => (
-	<>
-		<div className="absolute top-[calc(50%-16px)] left-5 hidden lg:block xl:left-[calc(50%-610px)]">
-			<PrevButton className="group cursor-pointer">
+	<div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 lg:block">
+		<div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5">
+			<PrevButton className="group pointer-events-auto cursor-pointer">
 				<Icon
 					className="text-white transition-all duration-300 group-hover:hidden"
 					width={34}
@@ -47,9 +47,7 @@ const CampaignCarouselPLPControls = () => (
 					strokeWidth={3}
 				/>
 			</PrevButton>
-		</div>
-		<div className="absolute top-[calc(50%-16px)] right-5 hidden lg:block xl:right-[calc(50%-610px)]">
-			<NextButton className="group cursor-pointer">
+			<NextButton className="group pointer-events-auto cursor-pointer">
 				<Icon
 					className="text-white transition-all duration-300 group-hover:hidden"
 					width={34}
@@ -66,20 +64,20 @@ const CampaignCarouselPLPControls = () => (
 				/>
 			</NextButton>
 		</div>
-	</>
+	</div>
 );
 
 const CampaignCarouselPLPDots = ({ length }: { length: number }) => (
-	<ul className="carousel absolute bottom-2 left-1/2 flex -translate-x-1/2 justify-center">
+	<ul className="absolute bottom-2 left-1/2 flex -translate-x-1/2 justify-center">
 		{Array.from({ length }).map((_, index) => (
-			<li key={index} className="carousel-item p-1">
+			<li key={index} className="inline-flex p-1">
 				<button
 					type="button"
 					data-dot={index}
 					aria-label={`Ir para o slide ${index + 1}`}
 					className="focus:outline-none data-active:[&>div]:w-12"
 				>
-					<div className="h-[4.87px] w-4 rounded bg-white transition-all duration-400 ease-in-out" />
+					<div className="h-1 w-4 rounded bg-white transition-all duration-400 ease-in-out" />
 				</button>
 			</li>
 		))}
@@ -120,11 +118,8 @@ export const CampaignCarouselPLP = (props: CampaignCarouselPLPProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div
-				id={sliderId}
-				className="relative grid grid-cols-[48px_1fr_48px] grid-rows-[1fr_48px_1fr_64px] sm:grid-cols-[120px_1fr_120px]"
-			>
-				<Slider className="carousel carousel-center col-span-full row-span-full w-full">
+			<div id={sliderId} className="relative grid grid-cols-3 grid-rows-4 sm:grid-cols-3">
+				<Slider className="col-span-full row-span-full flex w-full snap-x snap-mandatory overflow-x-auto">
 					{images.map((image, idx) => (
 						<BannerSliderSlideItem
 							key={`${image.desktop}-${image.mobile}-${idx}`}

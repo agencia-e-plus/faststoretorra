@@ -28,7 +28,7 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 
 	return (
 		<div id={id} className="mx-auto flex justify-center lg:justify-between">
-			<div className="relative flex w-full max-w-[737px] gap-4">
+			<div className="relative flex w-full max-w-3xl gap-4">
 				{/* ArrowLeft */}
 				{showArrows && (
 					<PrevButton className="data-disabled:opacity-50">
@@ -37,12 +37,12 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 				)}
 
 				{/* Slider */}
-				<Slider className="carousel carousel-center gap-6">
+				<Slider className="flex snap-x snap-mandatory gap-6 overflow-x-auto">
 					{items.map(({ image, link }, index) => (
 						<SliderItem
 							key={link?.url ?? index}
 							index={index}
-							className="carousel-item w-full items-center justify-center"
+							className="w-full shrink-0 snap-start items-center justify-center"
 						>
 							<Banner image={{ ...image, width, height }} link={link} />
 						</SliderItem>

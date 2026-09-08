@@ -11,7 +11,7 @@ export const MenuButton = () => {
 	};
 
 	return (
-		<Button className="btn btn-circle btn-sm btn-ghost" aria-label="Abrir menu" onClick={onClick}>
+		<Button className="grid h-8 w-8 place-items-center rounded-full p-1" aria-label="Abrir menu" onClick={onClick}>
 			<Icon id={menuVisible ? 'XMark' : 'Bars3'} height={23} width={23} strokeWidth={0.01} />
 		</Button>
 	);

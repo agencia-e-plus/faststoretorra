@@ -1,6 +1,6 @@
-import type { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from '@faststore/core/api';
+import type { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from 'src/faststore/api';
 import type { SearchState } from '@faststore/sdk';
-import { isPLP, type PLPContext } from '@faststore/core';
+import { isPLP, type PLPContext } from 'src/faststore/core';
 import { getCmsSearchOverrides, type SearchProps } from './index';
 
 const DEFAULT_PLP_SORT = 'release_desc' as const;

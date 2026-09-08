@@ -16,8 +16,8 @@ export const SuggestionsPLP = (props: SuggestionsPLPProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<section className="bg-neutral-5 mt-[35px] w-full">
-				<div className="flex flex-col items-center justify-center gap-x-6 gap-y-2 py-[38px] lg:flex-row">
+			<section className="bg-neutral-5 mt-9 w-full">
+				<div className="flex flex-col items-center justify-center gap-x-6 gap-y-2 py-10 lg:flex-row">
 					<span className="font-lato text-neutral-0 text-lg font-extrabold">
 						Outras pessoas também buscaram:
 					</span>

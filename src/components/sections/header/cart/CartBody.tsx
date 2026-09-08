@@ -65,7 +65,7 @@ export const CartBody = ({
 		seller: item.seller.identifier,
 		quantity: item.quantity,
 	}));
-	const footerHeightClass = shippingPrice != null ? 'h-[280px]' : 'h-[270px]';
+	const footerHeightClass = shippingPrice != null ? 'h-72' : 'h-64';
 
 	const dismiss = () => {
 		setCartVisible(false);
@@ -73,27 +73,30 @@ export const CartBody = ({
 
 	return (
 		<Drawer open={cartVisible} onClose={dismiss} openMode="rtl" sideClassName="!bg-white desktop:!bg-transparent">
-			<div className="desktop-max-h-[799px] flex h-dvh w-full max-w-[433px] flex-col items-center overflow-hidden bg-white">
-				<div className="flex w-full shrink-0 items-center justify-between py-5 pr-[14px] pl-[19px]">
+			<div className="desktop:max-h-screen flex h-dvh w-full max-w-xl flex-col items-center overflow-hidden bg-white">
+				<div className="flex w-full shrink-0 items-center justify-between py-5 pr-3.5 pl-5">
 					<div className="flex items-center gap-2">
 						<span className="font-lato text-neutral-0 text-sm">Minha Sacola</span>
 						<CartButton />
 					</div>
-					<Button className="btn btn-ghost h-[48px] w-[70px]" onClick={dismiss}>
+					<Button
+						className="h-12 w-18 border border-transparent bg-transparent p-0 hover:bg-black/5"
+						onClick={dismiss}
+					>
 						<Icon id="ArrowLeftCircleCart" width={38} height={38} />
 						<span className="sr-only">Fechar carrinho</span>
 					</Button>
 				</div>
-				<div className="border-neutral-4 mx-auto w-full max-w-[375px] border-b md:max-w-[850px]" />
+				<div className="border-neutral-4 mx-auto w-full max-w-sm border-b md:max-w-4xl" />
 				{isEmpty ? (
-					<div className="mt-[147px] flex max-w-[273px] flex-col items-center text-center">
+					<div className="mt-36 flex max-w-xs flex-col items-center text-center">
 						<Icon id="Bag" height={90} width={90} className="text-primary-700" />
-						<span className="font-lato mt-[27px] text-2xl font-extrabold">Sua sacola está vazia!</span>
-						<span className="font-lato mt-[14px] text-sm">
+						<span className="font-lato mt-7 text-2xl font-extrabold">Sua sacola está vazia!</span>
+						<span className="font-lato mt-3 text-sm">
 							Que tal aproveitar e conferir algumas ofertas e produtos da Torra?
 						</span>
 						<Button
-							className="font-lato bg-success-700 hover:bg-success-600 mt-[38px] h-[48px] w-[250px] text-white"
+							className="font-lato bg-success-700 hover:bg-success-600 mt-10 h-12 w-64 text-white"
 							onClick={dismiss}
 						>
 							Continuar comprando
@@ -107,7 +110,7 @@ export const CartBody = ({
 						</div>
 
 						{/* Cart Items */}
-						<ul className="divide-neutral-4 scrollbar divide-y-px flex min-h-0 w-full flex-1 flex-col gap-3 overflow-y-auto px-2 pb-4">
+						<ul className="divide-neutral-4 divide-y-px [&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 flex min-h-0 w-full flex-1 [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] flex-col gap-3 overflow-y-auto px-2 pb-4 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5">
 							{items.map((item) => (
 								<li key={item.id}>
 									<CartItem
@@ -122,7 +125,7 @@ export const CartBody = ({
 						</ul>
 
 						{/* Shipping simulation (minicart) placed above footer */}
-						<div className="w-full shrink-0 bg-[#37375B] px-4 pt-[10px] pb-[10px]">
+						<div className="bg-secondary-700 w-full shrink-0 px-4 pt-2.5 pb-2.5">
 							<ShippingSimulationMinicart
 								items={shippingItems}
 								texts={{
@@ -135,7 +138,7 @@ export const CartBody = ({
 						</div>
 
 						{/* Cart Footer */}
-						<footer className={twMerge('bottom-0 z-50 w-full shrink-0 bg-[#f6f6f6]', footerHeightClass)}>
+						<footer className={twMerge('bg-neutral-5 bottom-0 z-50 w-full shrink-0', footerHeightClass)}>
 							{/* Compra */}
 							<div
 								className={twMerge(
@@ -177,9 +180,7 @@ export const CartBody = ({
 								<div className="text-neutral-0 flex w-full items-center justify-between font-bold">
 									<span className="flex items-center gap-2">
 										Subtotal
-										{isSyncingTotals && (
-											<Loader className="loading-xs text-neutral-2" aria-hidden />
-										)}
+										{isSyncingTotals && <Loader className="text-neutral-2 size-3" aria-hidden />}
 									</span>
 									<span>{formatPrice(netItemsTotal + (shippingPrice ?? 0), currency, locale)}</span>
 								</div>
@@ -190,11 +191,11 @@ export const CartBody = ({
 								)}
 							</div>
 
-							<div className="mt-[9px] flex flex-col items-center gap-4 px-4 pb-[26px]">
+							<div className="mt-2 flex flex-col items-center gap-4 px-4 pb-6">
 								<a className="inline-block w-full" href={checkoutHref}>
 									<Button
 										data-deco="buy-button"
-										className="btn-block bg-success-700 hover:bg-success-600 h-[48px] text-white"
+										className="bg-success-700 hover:bg-success-600 block h-12 w-full text-white"
 										disabled={loading || isEmpty}
 										onClick={() => {
 											// sendEvent({

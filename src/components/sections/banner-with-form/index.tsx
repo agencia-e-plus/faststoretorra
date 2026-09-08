@@ -1,3 +1,5 @@
+'use client';
+
 import { BannerWithForm as BannerWithFormComponent, BannerWithFormProps } from './BannerWithForm';
 
 export const BannerWithForm = (props: BannerWithFormProps) => {

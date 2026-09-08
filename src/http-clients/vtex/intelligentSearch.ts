@@ -1,4 +1,4 @@
-import { api, session, storeUrl } from '../../../discovery.config';
+import { api, session, storeUrl } from '../../../discovery.config.js';
 import { BASE_URL } from '../../constants';
 import type { IntelligentSearchFacetsResult } from '../../sdk/vtex/search/types';
 

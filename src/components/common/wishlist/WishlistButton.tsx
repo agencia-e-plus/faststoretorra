@@ -74,7 +74,7 @@ export function WishlistButton({ productGroupID, productID, className, onProduct
 			>
 				<span
 					data-is-in-wishlist={inWishlist ? 'true' : undefined}
-					className="bg-neutral-5 group/wishlist relative flex h-[34px] w-[34px] items-center justify-center rounded-full"
+					className="bg-neutral-5 group/wishlist relative flex h-9 w-9 items-center justify-center rounded-full"
 				>
 					<Icon
 						id="WishlistFill"
@@ -84,7 +84,7 @@ export function WishlistButton({ productGroupID, productID, className, onProduct
 					<Icon
 						id="Wishlist"
 						size={18}
-						className="absolute text-[#7C7C7C] transition-opacity group-hover/wishlist:opacity-0 group-data-[is-in-wishlist='true']/wishlist:opacity-0"
+						className="text-grey-102 absolute transition-opacity group-hover/wishlist:opacity-0 group-data-[is-in-wishlist='true']/wishlist:opacity-0"
 					/>
 				</span>
 			</Button>

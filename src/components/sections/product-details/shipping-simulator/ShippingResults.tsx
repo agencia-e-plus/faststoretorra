@@ -1,6 +1,6 @@
 import { formatPrice, formatShippingEstimate } from '../../../../sdk/format';
 import { getShippingMethods } from './utils';
-import type { ShippingSla } from '@faststore/core/api';
+import type { ShippingSla } from 'src/faststore/api';
 
 interface ShippingResultsProps {
 	slas: ShippingSla[];
@@ -23,7 +23,7 @@ export const ShippingResults = ({ slas, renderOnlyShipping }: ShippingResultsPro
 			<tbody>
 				{methods.map((method) => (
 					<tr key={method.id ?? method.carrier ?? method.displayName}>
-						<td className="max-w-[100px] capitalize">
+						<td className="max-w-24 capitalize">
 							<span
 								className={
 									method.displayName.toLowerCase() === 'turbo'
@@ -34,10 +34,10 @@ export const ShippingResults = ({ slas, renderOnlyShipping }: ShippingResultsPro
 								{method.displayName.toLowerCase()}
 							</span>
 						</td>
-						<td className="max-w-[100px] text-center">
+						<td className="max-w-24 text-center">
 							{method.shippingEstimate ? formatShippingEstimate(method.shippingEstimate) : ''}
 						</td>
-						<td className="max-w-[100px] text-center">
+						<td className="max-w-24 text-center">
 							{method.price === 0 ? 'Grátis' : formatPrice(method.price ?? 0)}
 						</td>
 					</tr>

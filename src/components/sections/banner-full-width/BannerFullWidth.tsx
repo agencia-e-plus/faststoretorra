@@ -20,7 +20,7 @@ export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: Ba
 			<source srcSet={mobile.src} media="(max-width: 767px)" width={mobile.width} />
 			<source srcSet={desktop.src} media="(min-width: 768px)" width={desktop.width} />
 			<img
-				className="h-auto w-full transition-all duration-[400ms] ease-in-out md:hover:scale-[101%]"
+				className="h-auto w-full transition-all duration-300 ease-in-out md:hover:scale-100"
 				src={desktop.src}
 				alt={alt ?? ''}
 				width={desktop.width}
@@ -32,7 +32,7 @@ export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: Ba
 
 	return (
 		<Section {...sectionProps}>
-			<div className="mb-14 w-full overflow-hidden brightness-90 transition-all duration-[400ms] ease-in-out hover:brightness-100">
+			<div className="mb-14 w-full overflow-hidden brightness-90 transition-all duration-300 ease-in-out hover:brightness-100">
 				{href ? (
 					<BannerLink href={href} className="flex w-full">
 						{picture}

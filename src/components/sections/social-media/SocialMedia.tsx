@@ -19,8 +19,8 @@ export interface SocialMediaProps {
 export const SocialMedia = ({ sectionProps, title, socials = [] }: SocialMediaProps) => {
 	return (
 		<Section {...sectionProps}>
-			<div className="relative h-[80px] w-full">
-				<div className="bg-secondary-700 absolute -top-8 left-1/2 flex h-[110px] w-full max-w-[635px] -translate-x-1/2 flex-col items-center gap-3 rounded-[10px] py-4">
+			<div className="relative h-20 w-full">
+				<div className="bg-secondary-700 absolute -top-8 left-1/2 flex h-28 w-full max-w-2xl -translate-x-1/2 flex-col items-center gap-3 rounded-lg py-4">
 					{title ? (
 						<h2 className="font-lato text-center text-lg font-extrabold text-white lg:text-2xl">{title}</h2>
 					) : null}
@@ -33,8 +33,8 @@ export const SocialMedia = ({ sectionProps, title, socials = [] }: SocialMediaPr
 								rel={item.external ? 'noopener noreferrer' : undefined}
 							>
 								<span
-									className="flex h-[38px] w-[38px] items-center justify-center rounded-full"
-									style={{ backgroundColor: item.bgColor ?? '#ffffff' }}
+									className="flex h-9 w-10 items-center justify-center rounded-full bg-white"
+									style={item.bgColor ? { backgroundColor: item.bgColor } : undefined}
 								>
 									<Icon
 										id={item.icon}

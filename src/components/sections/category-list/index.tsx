@@ -1,3 +1,5 @@
+'use client';
+
 import { CategoryList as CategoryListComponent } from './CategoryList';
 import type { CategoryListProps } from './category-list.types';
 

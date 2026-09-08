@@ -1,4 +1,4 @@
-import type { IStoreSelectedFacet, StoreSort } from '@faststore/core/api';
+import type { IStoreSelectedFacet, StoreSort } from 'src/faststore/api';
 import {
 	VtexIntelligentSearchHttpClient,
 	type IntelligentSearchFacetsRequest,

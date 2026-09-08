@@ -1,4 +1,4 @@
-import { gql } from '@faststore/core/api';
+import { gql } from 'src/faststore/api';
 
 export const fragment = gql(`
 	fragment ClientManyProducts on Query {

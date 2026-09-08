@@ -14,7 +14,7 @@ export const Breadcrumb = ({ breadcrumbList, hideHome = false }: BreadcrumbProps
 	const items = hideHome ? itemListElement : [{ name: 'Home', item: '/' }, ...itemListElement];
 
 	return (
-		<ul className="flex scrollbar-none gap-x-2 overflow-x-auto lg:pt-4 lg:pb-4">
+		<ul className="flex [scrollbar-width:none] gap-x-2 overflow-x-auto [-ms-overflow-style:none] lg:pt-4 lg:pb-4 [&::-webkit-scrollbar]:hidden">
 			{items
 				.filter(({ name }) => name)
 				.map(({ name, item }, index) => (

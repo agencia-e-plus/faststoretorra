@@ -1,4 +1,4 @@
-import { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from '@faststore/core/api';
+import { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from 'src/faststore/api';
 import { isAlgoliaConfigured, isAlgoliaEnvEnabled } from '../../algolia/config';
 
 export interface ClusterSearchProps extends Partial<ClientManyProductsQueryQueryVariables> {

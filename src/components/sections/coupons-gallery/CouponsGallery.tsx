@@ -12,14 +12,14 @@ export interface CouponsGalleryProps {
 export const CouponsGallery = ({ sectionProps, coupons, title, content }: CouponsGalleryProps) => {
 	return (
 		<Section {...sectionProps}>
-			<div className="mx-auto w-full max-w-[1222px] px-5 xl:px-0">
+			<div className="mx-auto w-full max-w-7xl px-5 xl:px-0">
 				{title ? (
-					<h2 className="text-neutral-0 border-neutral-4 mb-8 border-b pt-8 pb-4 text-center text-[32px] font-extrabold lg:text-start">
+					<h2 className="text-neutral-0 border-neutral-4 mb-8 border-b pt-8 pb-4 text-center text-3xl font-extrabold lg:text-start">
 						{title}
 					</h2>
 				) : null}
 
-				<div className="flex max-w-[1222px] flex-col items-center gap-x-[7px] gap-y-[7px] self-center sm:flex-row sm:flex-wrap sm:justify-center lg:gap-y-[22px] xl:justify-around">
+				<div className="flex max-w-7xl flex-col items-center gap-x-2 gap-y-2 self-center sm:flex-row sm:flex-wrap sm:justify-center lg:gap-y-6 xl:justify-around">
 					{coupons?.map((coupon, index) => (
 						<CouponCard key={`${coupon.coupon}-${index}`} {...coupon} />
 					))}

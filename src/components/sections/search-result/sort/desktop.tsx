@@ -33,11 +33,11 @@ export const SortSelectorDesktop = () => {
 
 	return (
 		<div className="desktop:flex hidden items-center gap-2" ref={rootRef}>
-			<span className="text-neutral-0 font-lato desktop:block hidden min-w-[77px] text-sm">Ordenar por</span>
-			<div className="desktop:min-w-[190px] relative w-fit">
+			<span className="text-neutral-0 font-lato desktop:block hidden min-w-20 text-sm">Ordenar por</span>
+			<div className="desktop:min-w-48 relative w-fit">
 				<button
 					type="button"
-					className="border-neutral-4 font-lato text-neutral-0 flex w-full cursor-pointer items-center justify-between border p-[11px] text-sm font-bold"
+					className="border-neutral-4 font-lato text-neutral-0 flex w-full cursor-pointer items-center justify-between border p-3 text-sm font-bold"
 					onClick={() => setOpen((v) => !v)}
 					aria-expanded={open}
 					aria-haspopup="listbox"
@@ -53,10 +53,10 @@ export const SortSelectorDesktop = () => {
 				</button>
 				{open ? (
 					<div
-						className="border-neutral-4 absolute top-full -left-px z-20 box-content w-[calc(100%+2px)] scrollbar-none border-r border-b border-l bg-white shadow-lg"
+						className="border-neutral-4 absolute top-full -left-px z-20 box-content w-full [scrollbar-width:none] border-r border-b border-l bg-white shadow-lg [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
 						role="listbox"
 					>
-						<div className="flex flex-col gap-y-2.5 p-[11px]">
+						<div className="flex flex-col gap-y-2.5 p-3">
 							{sortOptions.map(({ value, label }) => (
 								<button
 									key={value}

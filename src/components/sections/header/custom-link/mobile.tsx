@@ -54,11 +54,7 @@ export const MobileCustomLink = ({ url, text, icon, mobileWidth, mobileHeight, o
 	const { width, height } = getMobileIconSize(icon, mobileWidth, mobileHeight);
 
 	return (
-		<a
-			href={url}
-			className="flex w-full items-center gap-2 px-[17px] py-[15px]"
-			target={openInNewTab ? '_blank' : undefined}
-		>
+		<a href={url} className="flex w-full items-center gap-2 px-4 py-4" target={openInNewTab ? '_blank' : undefined}>
 			<Icon id={icon} height={height} width={width} className="shrink-0 text-white" />
 			<span className="font-lato text-sm font-bold text-white">{text}</span>
 		</a>

@@ -28,7 +28,7 @@ export const InstitutionalBenefits = ({
 	return (
 		<Section {...sectionProps}>
 			<div className="bg-secondary-700 w-full py-7">
-				<div className="mx-auto flex w-full max-w-[1134px] flex-col items-center px-5 xl:px-0">
+				<div className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 xl:px-0">
 					{upperText && (
 						<span
 							className={`font-lato cursor-default rounded-full px-7 py-1 font-bold ${
@@ -39,7 +39,7 @@ export const InstitutionalBenefits = ({
 						</span>
 					)}
 					{title && (
-						<h2 className="font-lato mt-2 text-center text-2xl font-extrabold text-white lg:text-start lg:text-[32px]">
+						<h2 className="font-lato mt-2 text-center text-2xl font-extrabold text-white lg:text-start lg:text-3xl">
 							{title}
 						</h2>
 					)}
@@ -49,7 +49,7 @@ export const InstitutionalBenefits = ({
 								key={`${benefit.icon}-${index}`}
 								className="flex flex-col items-center gap-4 lg:flex-row"
 							>
-								<span className="group bg-primary-700 transition-border flex h-[100px] w-[100px] items-center justify-center rounded-[50%] duration-700 ease-in-out hover:rounded-lg hover:bg-white lg:h-[112px] lg:w-[112px] xl:h-[150px] xl:w-[150px]">
+								<span className="group bg-primary-700 flex size-25 items-center justify-center rounded-full transition-all duration-700 ease-in-out hover:rounded-lg hover:bg-white lg:size-28 xl:size-37.5">
 									<Icon
 										id={benefit.icon}
 										width={benefit.iconWidth}
@@ -59,7 +59,7 @@ export const InstitutionalBenefits = ({
 								</span>
 								<RichText
 									content={benefit.text}
-									className="font-lato max-w-[356px] text-center text-xs leading-tight text-white md:text-sm lg:text-start [&_strong]:text-base md:[&_strong]:text-xl"
+									className="font-lato max-w-sm text-center text-xs leading-tight text-white md:text-sm lg:text-start [&_strong]:text-base md:[&_strong]:text-xl"
 								/>
 							</div>
 						))}

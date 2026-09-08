@@ -66,13 +66,13 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 	return (
 		<div
 			className={twMerge(
-				'bg-neutral-3 relative w-full overflow-hidden group-data-[cols-layout=cols-1]/gallery:mr-5 group-data-[cols-layout=cols-1]/gallery:max-w-[147px]',
-				modalSimilarsRenderHorizontally && 'mr-3 max-w-[119px]',
+				'bg-neutral-3 relative w-full overflow-hidden group-data-[cols-layout=cols-1]/gallery:mr-5 group-data-[cols-layout=cols-1]/gallery:max-w-36',
+				modalSimilarsRenderHorizontally && 'mr-3 max-w-32',
 			)}
 			style={{ aspectRatio }}
 		>
 			{bottomLeftSeals.length > 0 || showOffBadge ? (
-				<div className="absolute bottom-[10px] left-[10px] z-10 flex flex-col gap-2">
+				<div className="absolute bottom-2 left-2 z-10 flex flex-col gap-2">
 					<div className="flex flex-col gap-1">
 						{bottomLeftSeals.map((seal, i) => (
 							<SealBadge key={`bl-${i}`} seal={seal} />
@@ -87,7 +87,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			) : null}
 
 			{topLeftSeals.length > 0 ? (
-				<div className="absolute top-[10px] left-[10px] z-10 flex max-w-[calc(100%-70px)] flex-col gap-1">
+				<div className="absolute top-2 left-2 z-10 flex max-w-full flex-col gap-1">
 					{topLeftSeals.map((seal, i) => (
 						<SealBadge key={`tl-${i}`} seal={seal} />
 					))}
@@ -95,7 +95,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 			) : null}
 
 			{bottomRightSeals.length > 0 ? (
-				<div className="absolute right-[10px] bottom-[10px] z-10 flex max-w-[150px] flex-col gap-1">
+				<div className="absolute right-2 bottom-2 z-10 flex max-w-40 flex-col gap-1">
 					{bottomRightSeals.map((seal, i) => (
 						<SealBadge key={`br-${i}`} seal={seal} />
 					))}
@@ -104,7 +104,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 
 			<div
 				className={twMerge(
-					'absolute top-[10px] right-[15px] z-10 grid group-data-[cols-layout=cols-1]/gallery:hidden',
+					'absolute top-2 right-4 z-10 grid group-data-[cols-layout=cols-1]/gallery:hidden',
 					modalSimilarsRenderHorizontally && 'hidden',
 				)}
 			>
@@ -137,7 +137,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					height={imageHeight}
 					className={twMerge(
 						imageFillClassName,
-						'max-md:animate-blink opacity-0 transition-opacity md:group-hover/slide:opacity-100',
+						'opacity-0 transition-opacity max-md:animate-pulse md:group-hover/slide:opacity-100',
 						imgClassName,
 					)}
 					style={{ ...imgStyle, ...imageFillStyle }}

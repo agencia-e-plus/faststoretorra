@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
-import { cartStore_unstable } from '@faststore/core/experimental';
+import { cartStore_unstable } from 'src/faststore/experimental';
 import { Product, getProductPricing, getProductSizes } from '../sdk/vtex/product';
 import { buildCartWithQuantity, validateCartWithPlatform } from '../sdk/cart/validateCart';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';

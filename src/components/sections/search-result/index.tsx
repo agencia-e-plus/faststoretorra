@@ -1,3 +1,5 @@
+'use client';
+
 import { SearchResult as SearchResultComponent, SearchResultProps } from './SearchResult';
 import { SearchResultProvider } from './SearchResultContext';
 

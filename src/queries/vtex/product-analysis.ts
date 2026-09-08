@@ -1,4 +1,4 @@
-import { gql } from '@faststore/core/api';
+import { gql } from 'src/faststore/api';
 
 export const GET_PRODUCT_ANALYSIS_CATEGORY_TREE_QUERY = gql(`
   query GetProductAnalysisCategoryTree($categoryLevels: Int) {

@@ -2,9 +2,9 @@ import { Icon } from '../../ui/Icon';
 import { NextButton, PrevButton } from '../../ui/slider';
 
 export const BannerSliderControls = () => (
-	<>
-		<div className="absolute top-[calc(50%-16px)] left-5 xl:left-[calc(50%-610px)]">
-			<PrevButton className="group cursor-pointer rounded-full bg-black/50 p-1">
+	<div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
+		<div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5">
+			<PrevButton className="group pointer-events-auto cursor-pointer rounded-full bg-black/50 p-1">
 				<Icon
 					className="text-white transition-all duration-300 group-hover:hidden"
 					width={34}
@@ -20,9 +20,7 @@ export const BannerSliderControls = () => (
 					strokeWidth={3}
 				/>
 			</PrevButton>
-		</div>
-		<div className="absolute top-[calc(50%-16px)] right-5 xl:right-[calc(50%-610px)]">
-			<NextButton className="group cursor-pointer rounded-full bg-black/50 p-1">
+			<NextButton className="group pointer-events-auto cursor-pointer rounded-full bg-black/50 p-1">
 				<Icon
 					className="text-white transition-all duration-300 group-hover:hidden"
 					width={34}
@@ -39,5 +37,5 @@ export const BannerSliderControls = () => (
 				/>
 			</NextButton>
 		</div>
-	</>
+	</div>
 );

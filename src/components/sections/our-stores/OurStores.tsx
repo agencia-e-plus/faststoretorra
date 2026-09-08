@@ -54,11 +54,11 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 	return (
 		<Section {...sectionProps}>
 			<section className="relative">
-				<h1 className="relative z-10 m-auto max-w-[320px] pt-[90px] pb-[55px] text-center text-2xl font-medium text-white uppercase">
+				<h1 className="relative z-10 m-auto max-w-xs pt-24 pb-14 text-center text-2xl font-medium text-white uppercase">
 					Busque a loja torra mais <span className="text-primary-700">próxima de você</span>
 				</h1>
-				<div className="relative z-10 flex justify-center px-4 pb-[130px] text-center">
-					<div className="relative flex w-full max-w-[900px] justify-center">
+				<div className="relative z-10 flex justify-center px-4 pb-32 text-center">
+					<div className="relative flex w-full max-w-4xl justify-center">
 						<input
 							onFocus={showResults}
 							onChange={(event) => handleSearch(event.currentTarget.value)}
@@ -69,7 +69,7 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 							placeholder="Busque por Cidade, Estado ou Bairro"
 						/>
 						<span
-							className={`text-primary absolute top-[13px] right-[90px] cursor-pointer rounded-[10px] bg-white p-1 uppercase md:right-[230px] ${
+							className={`text-primary absolute top-3 right-24 cursor-pointer rounded-lg bg-white p-1 uppercase md:right-56 ${
 								text.length < 2 ? 'hidden' : ''
 							}`}
 							onClick={clearSearch}
@@ -86,7 +86,7 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 						</span>
 						<button
 							type="button"
-							className="bg-primary-700 rounded-r-full text-center text-[0.6rem] text-white uppercase md:min-w-[215px] md:text-[14px]"
+							className="bg-primary-700 rounded-r-full text-center text-xs text-white uppercase md:min-w-52 md:text-sm"
 							onClick={showResults}
 						>
 							Buscar unidades
@@ -109,21 +109,21 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 				</picture>
 			</section>
 
-			<div className="mx-auto w-full max-w-[1253px] px-4">
+			<div className="mx-auto w-full max-w-7xl px-4">
 				<div className="lg:flex lg:items-center lg:justify-between">
 					<div>
-						<h3 className="text-primary-700 flex items-center text-[2.5rem] font-bold">
-							<Icon id="Location" className="mr-[10px]" width={31} height={31} />
+						<h3 className="text-primary-700 flex items-center text-4xl font-bold">
+							<Icon id="Location" className="mr-2.5" width={31} height={31} />
 							<span>Lojas</span>
 						</h3>
-						<p className="text-[18px] font-bold text-[#979797]">mais proximas de você</p>
+						<p className="text-neutral-2 text-lg font-bold">mais proximas de você</p>
 					</div>
-					<p className="text-xs font-bold text-[#979797] uppercase">
+					<p className="text-neutral-2 text-xs font-bold uppercase">
 						mostrando das mais próximas para as mais distantes
 					</p>
 				</div>
 
-				<div className="mt-[40px] mb-[50px] grid items-start gap-[15px] md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+				<div className="mt-10 mb-12 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 					{storesAvailable.length > 0
 						? storesAvailable.map((store) => (
 								<OurStoresCard key={`${store.zipcode}-${store.lat}-${store.lon}`} {...store} />
@@ -133,16 +133,16 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 					{!loading && storesAvailable.length === 0 ? (
 						<div className="col-span-full py-10 text-center">
 							<h4 className="text-primary-700 text-xl font-bold">Nenhuma loja encontrada</h4>
-							<p className="mt-2 text-[#979797]">Tente buscar por outra cidade, bairro ou CEP.</p>
+							<p className="text-neutral-2 mt-2">Tente buscar por outra cidade, bairro ou CEP.</p>
 						</div>
 					) : null}
 				</div>
 
 				{loading ? (
 					<div className="flex items-center justify-center">
-						<div className="bg-primary animate-wave mx-[10px] h-[20px] w-[20px] rounded-[50%]" />
-						<div className="bg-primary animate-wave-2 mx-[10px] h-[20px] w-[20px] rounded-[50%]" />
-						<div className="bg-primary animate-wave-3 mx-[10px] h-[20px] w-[20px] rounded-[50%]" />
+						<div className="bg-primary mx-2.5 size-5 animate-pulse rounded-full" />
+						<div className="bg-primary mx-2.5 size-5 animate-pulse rounded-full" />
+						<div className="bg-primary mx-2.5 size-5 animate-pulse rounded-full" />
 					</div>
 				) : null}
 			</div>

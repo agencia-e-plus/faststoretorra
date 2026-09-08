@@ -49,7 +49,10 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 			{wasNotFound ? (
 				<NotFound />
 			) : (
-				<div data-show-skeleton={isLoading} className="container-center px-4 pb-8">
+				<div
+					data-show-skeleton={isLoading}
+					className={`w-full max-w-7xl px-4 pb-8 ${isLoading ? 'bg-neutral-4 animate-pulse [&>*]:invisible' : ''}`}
+				>
 					{product && (
 						<>
 							<div className="mt-2 mb-2 lg:mt-0 lg:mb-0">
@@ -57,7 +60,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 							</div>
 
 							<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">
-								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
+								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-2xl lg:flex-row lg:justify-between">
 									<ProductDetailsGallery product={product} />
 								</div>
 

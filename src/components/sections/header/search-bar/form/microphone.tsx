@@ -81,7 +81,7 @@ export const Microphone = ({ setSearchTerm }: MicrophoneProps) => {
 
 	const iconClassName = [
 		'microphone-icon text-neutral-2',
-		speech.isListening ? 'microphone-icon-active' : '',
+		speech.isListening ? 'text-danger-700' : '',
 		!speech.supported ? 'pointer-events-none opacity-0' : '',
 	]
 		.filter(Boolean)
@@ -93,7 +93,7 @@ export const Microphone = ({ setSearchTerm }: MicrophoneProps) => {
 			aria-pressed={speech.isListening}
 			disabled={!speech.supported}
 			onClick={speech.start}
-			className="relative mr-[11px] ml-4 hidden h-6 w-6 cursor-pointer place-items-center group-focus-within:grid"
+			className="relative mr-3 ml-4 hidden h-6 w-6 cursor-pointer place-items-center group-focus-within:grid"
 		>
 			<Icon id="Microphone" width={14} height={19} strokeWidth={0.01} className={iconClassName} />
 			<span className="sr-only">Procurar por voz</span>

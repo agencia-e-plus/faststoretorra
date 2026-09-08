@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-import { gql } from '@faststore/core/api';
-import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
+import { gql } from 'src/faststore/api';
+import { useLazyQuery_unstable as useLazyQuery } from 'src/faststore/experimental';
 
 import type { OurStore } from '../sdk/partoo/our-stores/types';
 
@@ -151,23 +151,27 @@ export interface UseOurStoresResult {
 	refetch: (coords?: { lat: number; lon: number }) => void;
 }
 
+type OurStoresQueryVariables = {
+	lat?: number;
+	lon?: number;
+};
+
 export const useOurStores = (): UseOurStoresResult => {
 	const [stores, setStores] = useState<OurStore[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<Error | null>(null);
 
-	const [fetchStores, { data, error: queryError }] = useLazyQuery<OurStoresQueryData>(ourStoresQuery, {
-		fetchPolicy: 'network-only',
-	});
+	const [fetchStores, { data, error: queryError }] = useLazyQuery<OurStoresQueryData, OurStoresQueryVariables>(
+		ourStoresQuery,
+		{},
+	);
 
 	const loadStores = useCallback(
 		(coords?: { lat: number; lon: number }) => {
 			setLoading(true);
 			setError(null);
 
-			void fetchStores({
-				variables: coords ? { lat: coords.lat, lon: coords.lon } : {},
-			});
+			void fetchStores(coords ?? {});
 		},
 		[fetchStores],
 	);

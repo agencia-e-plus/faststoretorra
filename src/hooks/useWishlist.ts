@@ -2,12 +2,12 @@
 
 import { useCallback } from 'react';
 
-import { gql } from '@faststore/core/api';
+import { gql } from 'src/faststore/api';
 import {
 	useLazyQuery_unstable as useLazyQuery,
 	useQuery_unstable as useQuery,
 	useSession_unstable as useSession,
-} from '@faststore/core/experimental';
+} from 'src/faststore/experimental';
 
 export interface WishlistItem {
 	id: string;

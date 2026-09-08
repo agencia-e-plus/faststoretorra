@@ -1,5 +1,5 @@
-import { usePDP } from '@faststore/core';
-import type { ClientProductQueryQuery, ServerProductQueryQuery } from '@faststore/core/api';
+import { usePDP } from 'src/faststore/core';
+import type { ClientProductQueryQuery, ServerProductQueryQuery } from 'src/faststore/api';
 import { create } from 'zustand';
 import { useEffect, useMemo } from 'react';
 import { getProductSizes, type Product } from '../sdk/vtex/product';

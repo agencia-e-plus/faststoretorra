@@ -37,7 +37,7 @@ export const BannerRowSlideItem = ({ item, index }: BannerRowSlideItemProps) => 
 	return (
 		<SliderItem
 			index={index}
-			className="carousel-item w-full shrink-0 overflow-hidden px-2 md:w-1/2 lg:w-1/3 lg:px-1 xl:w-1/4"
+			className="w-full shrink-0 snap-start overflow-hidden px-2 md:w-1/2 lg:w-1/3 lg:px-1 xl:w-1/4"
 		>
 			{item.href ? (
 				<BannerLink

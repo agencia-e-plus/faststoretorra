@@ -46,7 +46,7 @@ export const BANNER_COMPRE_E_RETIRE_MOCK = {
 } as const;
 
 export const proseClassName =
-	'[&_h3]:text-[18px] [&_h3]:font-extrabold [&_h3]:text-neutral-0 text-neutral-1 font-lato leading-[15px]';
+	'[&_h3]:text-lg [&_h3]:font-extrabold [&_h3]:text-neutral-0 text-neutral-1 font-lato leading-4';
 
 export const actionButtonClassName =
-	'btn group hover:bg-primary-700 items-center border-neutral-4 bg-primary-700 flex w-[216px] shrink-0 justify-center border px-4 py-3 text-white no-underline duration-300 ease-out hover:border-0 hover:text-white';
+	'group flex w-52 shrink-0 items-center justify-center border border-neutral-4 bg-primary-700 px-4 py-3 text-white no-underline duration-300 ease-out hover:border-0 hover:bg-primary-700 hover:text-white';

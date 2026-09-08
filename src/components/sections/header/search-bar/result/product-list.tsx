@@ -1,4 +1,4 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
+import { ClientSearchSuggestionsQueryQuery } from 'src/faststore/api';
 import { Icon } from '../../../../ui/Icon';
 import { Image } from '../../../../ui/Image';
 import { Loader } from '../../../../ui/Loader';
@@ -28,7 +28,7 @@ export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: 
 						Produtos em destaques
 					</span>
 
-					<ul className="scrollbar flex h-[250px] flex-col gap-px overflow-y-auto lg:h-full lg:flex-row lg:gap-6">
+					<ul className="[&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 flex h-64 [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] flex-col gap-px overflow-y-auto lg:h-full lg:flex-row lg:gap-6 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5">
 						{firstThreeProducts.map((product, index) => {
 							const { slug, image: images, isVariantOf } = product;
 							const url = `/${slug}/p`;
@@ -44,7 +44,7 @@ export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: 
 								<li key={product.id ?? slug ?? index}>
 									<a
 										href={url}
-										className="flex w-full max-w-[375] flex-row items-center justify-center gap-8 py-1 align-middle lg:max-w-[172px] lg:flex-col lg:items-start lg:gap-1"
+										className="flex w-full max-w-sm flex-row items-center justify-center gap-8 py-1 align-middle lg:max-w-44 lg:flex-col lg:items-start lg:gap-1"
 										{...(algoliaHit
 											? {
 													'data-insights-object-id': algoliaHit.objectId,
@@ -70,7 +70,7 @@ export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: 
 										/>
 
 										<div className="flex flex-col">
-											<h3 className="font-lato text-neutral-0 line-clamp-3 text-left text-xs font-bold text-ellipsis lg:h-[40px] lg:text-sm">
+											<h3 className="font-lato text-neutral-0 line-clamp-3 text-left text-xs font-bold text-ellipsis lg:h-10 lg:text-sm">
 												{name}
 											</h3>
 											<div className="flex flex-row items-center gap-x-2">
@@ -94,7 +94,7 @@ export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: 
 						className="text-neutral-2 mt-5 hidden w-full items-center justify-center gap-1 font-bold underline lg:flex"
 					>
 						Ver mais
-						<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-[3px]" />
+						<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-1" />
 					</a>
 				</>
 			)}

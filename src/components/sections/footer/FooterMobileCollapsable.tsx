@@ -12,7 +12,7 @@ export const FooterMobileCollapsable = (props: FooterMobileCollapsableProps) => 
 	const { titleIcon, title, children } = props;
 	return (
 		<Collapsable
-			className="hover:peer-open mb-px bg-[#F8F8F8] px-[19px] py-[15px]"
+			className="hover:peer-open bg-neutral-5 mb-px px-5 py-4"
 			titleNode={
 				<div className="flex items-center justify-between">
 					<div className="flex items-center gap-2">

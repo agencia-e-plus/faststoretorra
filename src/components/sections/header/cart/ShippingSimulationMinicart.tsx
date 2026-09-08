@@ -9,7 +9,7 @@ import {
 } from '../../product-details/shipping-simulator/utils';
 import type { ShippingTexts } from '../../product-details/shipping-simulator/types';
 import { Button } from '../../../ui/Button';
-import type { ShippingSla } from '@faststore/core/api';
+import type { ShippingSla } from 'src/faststore/api';
 
 const COUNTRY = 'BRA';
 
@@ -98,7 +98,7 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 						<input
 							type="text"
 							className={twMerge(
-								'cep-input flex h-[34px] w-full shrink-0 items-center justify-center rounded-[4px] border bg-white px-3 py-[3px] pr-[12px] pl-[11px] text-[16px] text-[#5C5C5C] outline-offset-2 outline-none placeholder:text-[#C4C4C4]',
+								'cep-input text-neutral-1 placeholder:text-neutral-3 flex h-9 w-full shrink-0 items-center justify-center rounded border bg-white px-3 py-1 pr-3 pl-3 text-base outline-offset-2 outline-none',
 								errorMessage ? 'border-red-500' : 'border-neutral-4',
 							)}
 							placeholder={texts.placeholder}
@@ -117,7 +117,7 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 						<Button
 							type="submit"
 							loading={loading}
-							className="cep-simular hover:bg-neutral-0 h-[34px] w-[96px] max-w-[100px] rounded-[4px] bg-[#FF5101] text-sm font-normal text-white transition-colors"
+							className="cep-simular hover:bg-neutral-0 bg-primary-700 h-9 w-24 max-w-24 rounded text-sm font-normal text-white transition-colors"
 						>
 							{texts.button}
 						</Button>
@@ -125,7 +125,7 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 						<Button
 							type="button"
 							loading={false}
-							className="cep-simular hover:bg-neutral-0 h-[34px] w-[96px] max-w-[100px] rounded-[4px] bg-[#FF5101] text-sm font-normal text-white transition-colors"
+							className="cep-simular hover:bg-neutral-0 bg-primary-700 h-9 w-24 max-w-24 rounded text-sm font-normal text-white transition-colors"
 							onClick={handleClear}
 						>
 							Remover

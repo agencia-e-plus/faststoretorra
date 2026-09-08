@@ -31,18 +31,14 @@ const ModalBuyProductImages = ({ product }: { product: Product }) => {
 	if (images.length === 0) return null;
 
 	return (
-		<div id={id} className="min-h-[205px] px-3">
+		<div id={id} className="min-h-52 px-3">
 			<div className="relative flex items-center">
-				<Slider className="carousel flex w-full">
+				<Slider className="flex w-full snap-x snap-mandatory overflow-x-auto">
 					{images.map((image, index) => {
 						if (!image.url) return null;
 
 						return (
-							<SliderItem
-								key={index}
-								className="carousel-item shrink-0 overflow-hidden px-1"
-								index={index}
-							>
+							<SliderItem key={index} className="shrink-0 snap-start overflow-hidden px-1" index={index}>
 								<Image
 									loader={imageLoader}
 									src={image.url}
@@ -55,12 +51,12 @@ const ModalBuyProductImages = ({ product }: { product: Product }) => {
 					})}
 				</Slider>
 
-				<div className="absolute left-[-25px] flex items-center justify-center">
+				<div className="absolute -left-6 flex items-center justify-center">
 					<PrevButton className="p-3" disabled>
 						<Icon width={12} height={12} id="ChevronLeft" strokeWidth={3} className="text-black" />
 					</PrevButton>
 				</div>
-				<div className="absolute right-[-25px] flex items-center justify-center">
+				<div className="absolute -right-6 flex items-center justify-center">
 					<NextButton className="p-3" disabled>
 						<Icon width={12} height={12} id="ChevronRight" strokeWidth={3} className="text-black" />
 					</NextButton>
@@ -96,7 +92,7 @@ const ModalBuySizes = ({
 
 	return (
 		<>
-			<span className="text-grey-800 mb-1 block text-[12px]">Escolha seu tamanho:</span>
+			<span className="text-grey-800 mb-1 block text-xs">Escolha seu tamanho:</span>
 			<ul className="flex flex-wrap items-center gap-2">
 				{sortedSizes.map(({ size, skuId }) => {
 					const isSelected = skuId === selectedSkuId;
@@ -113,7 +109,7 @@ const ModalBuySizes = ({
 									onSelect(skuId);
 								}}
 								className={twMerge(
-									'border-neutral-3 text-neutral-1 font-lato h-[35px] border bg-transparent p-2 px-2 text-sm font-semibold',
+									'border-neutral-3 text-neutral-1 font-lato h-9 border bg-transparent p-2 px-2 text-sm font-semibold',
 									'disabled:bg-primary-700 disabled:cursor-default disabled:border-none disabled:text-white',
 									hasTriedToBuy && !selectedSkuId && 'border-danger-500',
 								)}
@@ -160,9 +156,7 @@ export const ModalBuy = () => {
 
 	if (!selectedProduct) {
 		return (
-			<div
-				className={twMerge('fixed bottom-0 left-0 z-[70] w-full duration-300 lg:hidden', 'translate-y-full')}
-			/>
+			<div className={twMerge('fixed bottom-0 left-0 z-50 w-full duration-300 lg:hidden', 'translate-y-full')} />
 		);
 	}
 
@@ -192,19 +186,17 @@ export const ModalBuy = () => {
 
 	return (
 		<>
-			{isOpen ? (
-				<div className="fixed inset-0 z-[60] bg-black opacity-50 lg:hidden" onClick={handleClose} />
-			) : null}
+			{isOpen ? <div className="fixed inset-0 z-50 bg-black opacity-50 lg:hidden" onClick={handleClose} /> : null}
 			<div
 				className={twMerge(
-					'fixed bottom-0 left-0 z-[70] w-full duration-300 lg:hidden',
+					'fixed bottom-0 left-0 z-50 w-full duration-300 lg:hidden',
 					isOpen ? 'translate-y-0' : 'translate-y-full',
 				)}
 			>
-				<div className="scroll-height relative grid w-full bg-white px-2 pt-12 pb-7">
+				<div className="relative grid max-h-screen w-full overflow-y-auto bg-white px-2 pt-12 pb-7">
 					<ModalBuyProductImages product={selectedProduct} />
 
-					<div className="w-full max-w-[95vw]">
+					<div className="w-full max-w-full">
 						<div className="flex items-start">
 							<div className="relative flex flex-1 flex-col px-3 pt-1 md:gap-0">
 								{isAvailable ? (
@@ -278,7 +270,7 @@ export const ModalBuy = () => {
 										type="button"
 										disabled={!isAvailable}
 										onClick={handleAddToCart}
-										className="addToShelf bg-success-700 hover:bg-success-600 font-lato mt-3 flex h-[33px] w-full items-center justify-center gap-2 border-transparent text-sm font-bold text-white transition-colors disabled:opacity-50"
+										className="addToShelf bg-success-700 hover:bg-success-600 font-lato mt-3 flex h-8 w-full items-center justify-center gap-2 border-transparent text-sm font-bold text-white transition-colors disabled:opacity-50"
 									>
 										<Icon id="Bag" width={22} height={22} />
 										Comprar
@@ -286,7 +278,7 @@ export const ModalBuy = () => {
 									{!selectedSkuId ? (
 										<strong
 											data-tried-to-buy={hasTriedToBuy ? 'true' : undefined}
-											className="text-neutral-2 data-[tried-to-buy=true]:text-primary-700 font-lato absolute bottom-[-20px] left-0 text-center text-sm"
+											className="text-neutral-2 data-[tried-to-buy=true]:text-primary-700 font-lato absolute -bottom-5 left-0 text-center text-sm"
 										>
 											Selecione o tamanho
 										</strong>
@@ -326,7 +318,7 @@ export const ModalBuyTrigger = ({ product }: ModalBuyTriggerProps) => {
 	return (
 		<button
 			type="button"
-			className="product-buy-button bg-success-700 flex h-[34px] w-[34px] items-center justify-center rounded-[60px]"
+			className="product-buy-button bg-success-700 flex h-9 w-9 items-center justify-center rounded-full"
 			onClick={handleClick}
 			id={product.id}
 			aria-label="Comprar produto"

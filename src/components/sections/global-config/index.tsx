@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect } from 'react';
 import { useGlobalConfig, type GlobalConfigProps } from '../../../hooks/useGlobalConfig';
 import type { PaymentMethodConfig } from '../product-details/payment-methods';

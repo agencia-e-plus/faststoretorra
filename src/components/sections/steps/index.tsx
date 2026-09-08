@@ -1,3 +1,5 @@
+'use client';
+
 import { Steps as StepsComponent, StepsProps } from './Steps';
 
 export const Steps = (props: StepsProps) => {

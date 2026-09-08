@@ -40,16 +40,16 @@ export const ContactUsItem = ({ infos }: ContactUsItemProps) => {
 				return (
 					<div
 						key={itemKey}
-						className={`font-lato text-neutral-0 relative mb-4 flex items-center gap-x-[9px] px-7 text-sm ${
+						className={`font-lato text-neutral-0 relative mb-4 flex items-center gap-x-2 px-7 text-sm ${
 							info.featured ? 'text-primary-700 font-bold underline' : ''
-						} ${!info.srcIcon ? 'ml-[26px]' : ''}`}
+						} ${!info.srcIcon ? 'ml-6' : ''}`}
 					>
 						{info.srcIcon && isIcon(info.srcIcon) && (
 							<Icon
 								id={info.srcIcon}
 								height={info.iconHeight}
 								width={info.iconWidth}
-								className="text-primary-700 max-h-[20px] max-w-[20px]"
+								className="text-primary-700 max-h-5 max-w-5"
 							/>
 						)}
 

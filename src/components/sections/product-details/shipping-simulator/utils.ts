@@ -1,4 +1,4 @@
-import type { ShippingSla } from '@faststore/core/api';
+import type { ShippingSla } from 'src/faststore/api';
 
 export type ShippingMethod = ShippingSla & { displayName: string };
 

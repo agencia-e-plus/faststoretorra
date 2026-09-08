@@ -26,7 +26,7 @@ export const OutOfStock = () => {
 
 			<a
 				href={collectionUrl}
-				className="btn bg-primary-700 hover:bg-primary-500 mt-6 text-white transition-colors"
+				className="bg-primary-700 hover:bg-primary-500 mt-6 inline-flex items-center justify-center px-4 py-2 text-white transition-colors"
 			>
 				Ver coleção completa
 			</a>

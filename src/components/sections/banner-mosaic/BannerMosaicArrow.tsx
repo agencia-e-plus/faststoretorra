@@ -23,7 +23,7 @@ const topFromImageHeight = (imageHeight?: number | string) => {
 const V4ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => (
 	<>
 		<div
-			className="absolute left-1 hidden translate-y-[-50%] group-data-[has-invisible=true]/mosaic:block"
+			className="absolute left-1 hidden -translate-y-1/2 group-data-[has-invisible=true]/mosaic:block"
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<PrevButton>
@@ -37,7 +37,7 @@ const V4ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			</PrevButton>
 		</div>
 		<div
-			className="absolute right-1 hidden translate-y-[-50%] group-data-[has-invisible=true]/mosaic:block"
+			className="absolute right-1 hidden -translate-y-1/2 group-data-[has-invisible=true]/mosaic:block"
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<NextButton>
@@ -56,7 +56,7 @@ const V4ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 const V3ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => (
 	<>
 		<div
-			className="absolute left-0 hidden translate-y-[-50%] group-data-[has-invisible=true]/mosaic:block sm:left-[-45px]"
+			className="absolute left-0 hidden -translate-y-1/2 group-data-[has-invisible=true]/mosaic:block sm:-left-12"
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<PrevButton>
@@ -70,7 +70,7 @@ const V3ArrowControls = ({ imageHeight }: { imageHeight?: number | string }) => 
 			</PrevButton>
 		</div>
 		<div
-			className="absolute right-0 hidden translate-y-[-50%] group-data-[has-invisible=true]/mosaic:block sm:right-[-45px]"
+			className="absolute right-0 hidden -translate-y-1/2 group-data-[has-invisible=true]/mosaic:block sm:-right-12"
 			style={{ top: topFromImageHeight(imageHeight) }}
 		>
 			<NextButton>

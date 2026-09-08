@@ -64,12 +64,12 @@ export const BannerRow = (props: BannerRowProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div className="flex justify-center">
-				<div className="mb-10 flex w-full max-w-[1220px] flex-col gap-4 px-0 sm:px-5">
+				<div className="mb-10 flex w-full max-w-7xl flex-col gap-4 px-0 sm:px-5">
 					{title ? (
 						<h2 className="font-lato text-neutral-0 text-center text-lg font-bold lg:text-xl">{title}</h2>
 					) : null}
 					<div id={sliderId} className="relative flex justify-center">
-						<Slider className="carousel flex w-full lg:overflow-hidden">
+						<Slider className="flex w-full snap-x snap-mandatory overflow-x-auto lg:overflow-hidden">
 							{images.map((item, idx) => (
 								<BannerRowSlideItem
 									key={`${item.desktop}-${item.mobile}-${idx}`}

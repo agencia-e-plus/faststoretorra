@@ -27,7 +27,7 @@ export const FooterCertificates = (props: FooterCertificatesProps) => {
 
 	if (variant === 'mobile') {
 		return (
-			<div className="mb-px flex items-center gap-4 bg-white px-[19px] py-[21px]">
+			<div className="mb-px flex items-center gap-4 bg-white px-5 py-5">
 				<span className="text-neutral-0 font-lato font-bold">Certificados</span>
 				<div className="flex gap-2">{iconNodes}</div>
 				<div className="konfidency-store-reviews" data-type="vertical-small" data-color="blue" />

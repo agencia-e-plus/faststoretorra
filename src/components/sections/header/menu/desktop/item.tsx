@@ -16,7 +16,7 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 					clipPath: 'polygon(0 13%,100% 0,100% 100%,0 87%)',
 				}}
 			>
-				<span className="whitespace-nowrap max-[1331px]:text-xs min-[1332px]:text-sm">{label?.text}</span>
+				<span className="whitespace-nowrap max-xl:text-xs xl:text-sm">{label?.text}</span>
 
 				{hasChildren && (
 					<Icon
@@ -40,10 +40,10 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 	return (
 		<div
 			data-show-any-way={showAnyWay ? '' : undefined}
-			className="invisible absolute top-full left-0 flex max-h-[calc(100vh-176px-60px)] w-full justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
+			className="invisible absolute top-full left-0 flex max-h-screen w-full justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
 		>
-			<div className="flex w-full max-w-[1150px] flex-col gap-5">
-				<div className="scrollbar flex justify-between gap-5 overflow-auto pr-2">
+			<div className="flex w-full max-w-6xl flex-col gap-5">
+				<div className="[&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 flex [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] justify-between gap-5 overflow-auto pr-2 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5">
 					{children.map((menuItem) => {
 						return <SubCategoryMenu {...menuItem} departmentLabel={label} />;
 					})}

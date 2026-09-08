@@ -1,3 +1,5 @@
+'use client';
+
 import { ThreeBannerGrid as ThreeBannerGridComponent, ThreeBannerGridProps } from './ThreeBannerGrid';
 
 export const ThreeBannerGrid = (props: ThreeBannerGridProps) => {

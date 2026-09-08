@@ -1,6 +1,6 @@
-import { CrossSellingType, GetCrossSellingIdsQuery, GetCrossSellingIdsQueryVariables } from '@faststore/core/api';
+import { CrossSellingType, GetCrossSellingIdsQuery, GetCrossSellingIdsQueryVariables } from 'src/faststore/api';
 import { Product } from '../sdk/vtex/product';
-import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
+import { useQuery_unstable as useQuery } from 'src/faststore/experimental';
 import { useProducts } from './useProducts';
 import { GET_CROSS_SELLING_IDS_QUERY } from '../queries/vtex/cross-selling';
 

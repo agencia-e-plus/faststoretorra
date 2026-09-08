@@ -39,8 +39,64 @@ The initial source uses FastStore CLI/core 4.4.0 and React 18, with `.faststore/
 as the served output. Deco adapters override the historical Content Platform
 configuration; the current CMS must be determined from executable behavior.
 
-This document starts the migration; no passing candidate score or completed
-implementation is asserted by the baseline entry.
+The baseline measurement and its exact deployment are recorded in
+[iteration 000](performance/iteration-000-baseline.md). Its mobile Performance
+score was **28**; it does not certify the standalone candidate.
+
+## Implementation round 1
+
+PR: <https://github.com/agencia-e-plus/faststoretorra/pull/337> (draft).
+
+- Root Next.js 16 / React 19 commands, App Router routes, native HTTP handlers,
+  local FastStore SDK/API composition and GraphQL generators are implemented.
+- Public homepage, search shell, landing, collection and product routes use
+  600-second ISR. GraphQL results are converted to plain objects at the RSC
+  boundary; private sessions, auth and drafts do not enter public page props.
+- The existing Deco runtime, blocks, section contracts and redirects are
+  retained. Every section key used by current CMS entries is registered.
+  The dev-only editor watcher is excluded from production tracing.
+- The root Tailwind v4 sheet replaces app Sass, CSS Modules, generated styling
+  and DaisyUI. Static sections remain server-rendered; browser behavior lives in
+  client boundaries. Existing CMS-authored vendor CSS/HTML remains external
+  content, not a replacement app stylesheet or component-style bridge.
+- Local Lato WOFF2 faces preserve font weights without Google Fonts requests.
+  Header geometry and the CMS logo exist in initial HTML; only the first
+  homepage hero is promoted to eager/high priority.
+- Script injection uses Next Script, including existing CodePlayer JS and HiBot.
+  The existing GTM ID and commerce-event contracts are retained through an owned
+  analytics transport with separate provisional analytics/marketing eligibility.
+
+### Unresolved consent integration — not production-ready
+
+No functioning storefront CMP or consent emitter was found in the original Torra
+repository. The original GTM loader was immediate. The migration's provisional
+`torra:consent-change` seam starts denied, and currently has no real consent
+source. It is **not** an implemented CMP and must not be used to claim a valid
+performance win from permanently disabled tracking.
+
+The owner must confirm whether the approved consent experience is inside GTM or
+whether a storefront consent UI/integration is required. Complete saved-choice
+replay, vendor consent synchronization, revocation and normal-visitor testing
+under that decision before accepting a PSI result. The engagement fallback
+remains 60 seconds and never grants consent.
+
+### Validation so far
+
+Production generation/build and TypeScript pass. Focused tests cover CMS/draft,
+persisted GraphQL requests, cart input, preview protection, logout domains,
+template selection, RSC serialization and analytics transport.
+
+Local production browser checks passed at mobile and desktop sizes for `/`,
+`/s?q=camisa`, `/infantil`, `/calcados` and `/tendencia-acessorios`. Search sorting
+and category filters update results and URLs. A currently discoverable PDP
+supports selecting size M, adding one item to the anonymous cart and removing it
+back to empty. No purchase, login, customer-form submission or production merge
+was performed. The configured legacy sample PDP is no longer a useful live
+product fixture; select one from current search results for future checks.
+
+The mobile homepage check observed 600-second cache headers, the eager hero,
+working local fonts, header/footer, no page/network errors and zero layout shift
+in that local run. This is diagnostic evidence, **not Google PSI certification**.
 
 ## Validation record
 

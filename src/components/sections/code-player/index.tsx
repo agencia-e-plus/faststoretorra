@@ -1,3 +1,5 @@
+'use client';
+
 import { CodePlayer as CodePlayerComponent, type CodePlayerProps } from './CodePlayer';
 
 export const CodePlayer = (props: CodePlayerProps) => {

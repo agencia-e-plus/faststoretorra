@@ -25,7 +25,7 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 
 			<FooterMobileCollapsable
 				title="Sobre a Torra"
-				titleIcon={<Icon id="LogoNormalized" className="h-[14px] w-[28px]" width={28} height={14} />}
+				titleIcon={<Icon id="LogoNormalized" className="h-4 w-7" width={28} height={14} />}
 			>
 				<div className="mt-5 flex flex-col">
 					{aboutUs.map(({ label, url }) => (
@@ -59,7 +59,7 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 			<FooterDivider isMobile />
 
 			<FooterMobileCollapsable title="Cartão Torra" titleIcon={<Icon id="Card" width={25} height={29} />}>
-				<div className="mt-5 flex max-w-[140px] flex-col text-sm">
+				<div className="mt-5 flex max-w-36 flex-col text-sm">
 					<ul>
 						{card.links.map(({ label, url }) => (
 							<li key={`${url}-${label}`} className="mb-4">
@@ -97,7 +97,7 @@ export const FooterMobileNav = (props: FooterMobileNavProps) => {
 
 			<FooterDivider isMobile />
 
-			<a href={findShopLink} className="bg-neutral-5 mb-px px-[19px] py-[15px]">
+			<a href={findShopLink} className="bg-neutral-5 mb-px px-5 py-4">
 				<div className="flex items-center gap-2">
 					<Icon id="FindStore" width={25} height={20} />
 					<span className="text-neutral-0 font-lato font-bold">Encontrar uma loja</span>

@@ -21,13 +21,13 @@ export const SearchBarForm = ({ formAction, placeholder, name, searchTerm, setSe
 		<form
 			id={formId}
 			action={formAction}
-			className="border-neutral-4 relative z-30 flex h-full max-h-11 min-h-[40px] flex-1 grow items-center overflow-visible rounded-full border bg-[#FAFAFA] lg:min-h-[38px]"
+			className="border-neutral-4 bg-neutral-5 relative z-30 flex h-full max-h-11 min-h-10 flex-1 grow items-center overflow-visible rounded-full border lg:min-h-9"
 		>
 			<Microphone setSearchTerm={setSearchTerm} />
 
 			<input
 				id={inputId}
-				className="microphone placeholder:font-lato font-lato text-neutral-0 h-[38px] max-h-[38px] grow bg-transparent px-5 pb-[2px] text-base outline-none group-focus-within:px-0 placeholder:text-xs"
+				className="microphone placeholder:font-lato font-lato text-neutral-0 h-9 max-h-9 grow bg-transparent px-5 pb-0.5 text-base outline-none group-focus-within:px-0 placeholder:text-xs"
 				name={name}
 				value={searchTerm}
 				onChange={(e) => setSearchTerm(e.target.value)}
@@ -37,7 +37,7 @@ export const SearchBarForm = ({ formAction, placeholder, name, searchTerm, setSe
 			/>
 			<Button
 				type="submit"
-				className="absolute right-[-8px] grid h-full w-14 place-items-center group-focus-within:hidden focus:outline-none"
+				className="absolute -right-2 grid h-full w-14 place-items-center group-focus-within:hidden focus:outline-none"
 				aria-label="Buscar"
 				title="Buscar"
 				tabIndex={-1}
@@ -47,7 +47,7 @@ export const SearchBarForm = ({ formAction, placeholder, name, searchTerm, setSe
 			<Button
 				id={closeId}
 				type="button"
-				className="absolute right-[-8px] hidden h-full w-14 place-items-center group-focus-within:grid"
+				className="absolute -right-2 hidden h-full w-14 place-items-center group-focus-within:grid"
 				aria-label="Fechar busca"
 				title="Fechar busca"
 				onClick={() => setSearchTerm('')}

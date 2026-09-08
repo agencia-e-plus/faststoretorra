@@ -52,7 +52,7 @@ export const SortSelectorMobile = () => {
 						onClick={() => setOpen(false)}
 					/>
 					<div
-						className="scroll-height relative z-70 max-h-[85vh] w-full overflow-y-auto bg-white px-2 py-6 duration-300"
+						className="relative z-70 max-h-full w-full overflow-y-auto bg-white px-2 py-6 duration-300"
 						role="dialog"
 						aria-labelledby={headingId}
 					>

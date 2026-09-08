@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
+import { useLazyQuery_unstable as useLazyQuery } from 'src/faststore/experimental';
 
 import {
 	APPLY_ORDER_FORM_COUPON_MUTATION,

@@ -27,7 +27,7 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 	return (
 		<Button
 			className={twMerge(
-				'bg-success-700 hover:bg-success-600 flex h-12 w-full items-center justify-center gap-2 font-bold text-white transition-colors lg:max-w-[392px]',
+				'bg-success-700 hover:bg-success-600 flex h-12 w-full items-center justify-center gap-2 font-bold text-white transition-colors lg:max-w-96',
 				className,
 			)}
 			{...props}

@@ -1,5 +1,6 @@
 import type { Product } from '../vtex/product';
 import type { AlgoliaHitInsight, AlgoliaInsights, AlgoliaProductHit } from './types';
+import { getAnalyticsConsent } from '../../components/sections/third-party-scripts/useAnalyticsConsent';
 
 export const getAlgoliaHitInsight = (
 	insights: AlgoliaInsights | null | undefined,
@@ -75,14 +76,14 @@ export const isProductInStock = (product: Product): boolean => {
 };
 
 export const pushAlgoliaHitsViewed = (queryId?: string) => {
-	if (typeof window === 'undefined' || !queryId) return;
+	if (typeof window === 'undefined' || !queryId || !getAnalyticsConsent()) return;
 	const w = window as Window & { dataLayer?: Record<string, unknown>[] };
 	w.dataLayer = w.dataLayer ?? [];
 	w.dataLayer.push({ event: 'Hits Viewed' });
 };
 
 export const pushAlgoliaUserToken = (userToken?: string) => {
-	if (typeof window === 'undefined' || !userToken) return;
+	if (typeof window === 'undefined' || !userToken || !getAnalyticsConsent()) return;
 	const w = window as Window & { dataLayer?: Record<string, unknown>[] };
 	w.dataLayer = w.dataLayer ?? [];
 	w.dataLayer.push({ algoliaUserToken: userToken });

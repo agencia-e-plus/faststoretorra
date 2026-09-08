@@ -41,7 +41,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 
 	return (
 		<Section {...sectionProps} className="flex justify-center px-4">
-			<div className="container-center group/shelf flex flex-col gap-4" id={id}>
+			<div className="group/shelf flex w-full max-w-7xl flex-col gap-4" id={id}>
 				<div className="flex w-full items-center justify-center lg:justify-between">
 					{title ? <h2 className="text-neutral-0 text-2xl font-extrabold">{title}</h2> : null}
 					{seeMore?.href && seeMore?.description ? (
@@ -50,20 +50,20 @@ export const ProductShelf = (props: ProductShelfProps) => {
 							className="text-neutral-2 hidden items-center justify-center gap-1 font-bold underline lg:flex"
 						>
 							{seeMore.description}
-							<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-[3px]" />
+							<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-1" />
 						</a>
 					) : null}
 				</div>
 
 				<div>
 					<div className="relative">
-						<div className="container mx-auto grid grid-cols-[48px_1fr_48px] px-0">
-							<Slider className="carousel col-span-full row-start-2 row-end-5 gap-2 lg:gap-x-4">
+						<div className="container mx-auto grid grid-cols-3 px-0">
+							<Slider className="col-span-full row-start-2 row-end-5 flex snap-x snap-mandatory overflow-x-auto">
 								{products.map((product, index) => (
 									<SliderItem
 										key={product.id}
 										index={index}
-										className="group/slide carousel-item w-full max-w-[90%] md:w-[calc((100%-16px)/3)] lg:w-[calc((100%-48px)/4)] lg:pr-0"
+										className="group/slide w-11/12 max-w-full shrink-0 snap-start pr-2 md:w-1/3 lg:w-1/4 lg:pr-4"
 									>
 										<ProductCard
 											product={product}
@@ -95,7 +95,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 							</Slider>
 
 							<>
-								<div className="absolute top-[215px] left-[10px] z-10 hidden lg:block">
+								<div className="absolute top-52 left-2 z-10 hidden lg:block">
 									<PrevButton className="z-10">
 										<Icon
 											className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"
@@ -106,7 +106,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 										/>
 									</PrevButton>
 								</div>
-								<div className="absolute top-[215px] right-[13px] z-10 hidden lg:block">
+								<div className="absolute top-52 right-3 z-10 hidden lg:block">
 									<NextButton className="z-10">
 										<Icon
 											className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"
@@ -128,7 +128,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 							<Dot
 								index={pageIdx}
 								key={pageIdx}
-								className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
+								className="bg-neutral-3 data-active:bg-primary-700 h-1 w-4 rounded duration-300 data-active:w-12"
 							/>
 						))}
 					</ul>
@@ -140,7 +140,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 						className="text-neutral-2 flex w-full items-center justify-center gap-1 font-bold underline lg:hidden"
 					>
 						{seeMore.description}
-						<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-[3px]" />
+						<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-1" />
 					</a>
 				) : null}
 

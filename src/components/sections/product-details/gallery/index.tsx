@@ -29,9 +29,9 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 
 	return (
 		<div id={galleryRootId} className="contents">
-			<div className="sticky top-[100px] flex w-full flex-col items-center gap-x-12 gap-y-2 max-lg:justify-center lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
-				<div className="relative order-1 mt-6 flex max-h-[600px] items-center gap-y-2 max-lg:justify-center lg:-order-1 lg:mt-0 lg:max-w-[480px] lg:flex-col">
-					<PrevButton className="top-1/2 left-[-18px] grid place-content-center transition-opacity disabled:opacity-50 max-lg:absolute max-lg:-translate-y-1/2 max-md:p-3 md:left-0">
+			<div className="sticky top-24 flex w-full flex-col items-center gap-x-12 gap-y-2 max-lg:justify-center lg:w-full lg:max-w-2xl lg:flex-row lg:justify-between">
+				<div className="relative order-1 mt-6 flex max-h-screen items-center gap-y-2 max-lg:justify-center lg:-order-1 lg:mt-0 lg:max-w-96 lg:flex-col">
+					<PrevButton className="top-1/2 -left-4 grid place-content-center transition-opacity disabled:opacity-50 max-lg:absolute max-lg:-translate-y-1/2 max-md:p-3 md:left-0">
 						<Icon
 							height={24}
 							width={15}
@@ -40,14 +40,14 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 						/>
 					</PrevButton>
 
-					<div className="scrollbar flex h-full max-h-[550px] max-w-xs justify-between gap-2 overflow-auto max-lg:flex-row lg:flex-col">
+					<div className="[&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 flex h-full max-h-screen max-w-xs [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] justify-between gap-2 overflow-auto max-lg:flex-row lg:flex-col [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5">
 						{images.map((img, index) => (
 							<Dot key={img.url ?? index} index={index} className="group cursor-pointer">
 								<div className="row-start-1 gap-1.5 overflow-auto sm:col-span-1 sm:col-start-1 sm:row-start-1 sm:flex sm:flex-col sm:px-0">
 									<Image
 										loader={imageLoader}
 										style={{ aspectRatio: ASPECT_RATIO }}
-										className="group-data-active:border-primary-700 min-w-[63px] object-cover opacity-50 transition-all group-data-active:border-2 group-data-active:opacity-100 sm:min-w-[100px]"
+										className="group-data-active:border-primary-700 min-w-16 object-cover opacity-50 transition-all group-data-active:border-2 group-data-active:opacity-100 sm:min-w-24"
 										width={100}
 										height={124}
 										src={img.url ?? ''}
@@ -58,7 +58,7 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 						))}
 					</div>
 
-					<NextButton className="top-1/2 right-[-18px] grid place-content-center transition-opacity disabled:opacity-50 max-lg:absolute max-lg:-translate-y-1/2 max-md:p-3 md:right-0">
+					<NextButton className="top-1/2 -right-4 grid place-content-center transition-opacity disabled:opacity-50 max-lg:absolute max-lg:-translate-y-1/2 max-md:p-3 md:right-0">
 						<Icon height={24} width={15} id="ChevronRight" className="text-neutral-2 lg:rotate-90" />
 					</NextButton>
 				</div>
@@ -70,12 +70,12 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 						</div>
 					) : null}
 
-					<Slider className="carousel w-[480px] max-w-[95vw] gap-6">
+					<Slider className="flex w-96 max-w-full snap-x snap-mandatory gap-6 overflow-x-auto">
 						{images.map((img, index) => (
 							<SliderItem
 								key={img.url ?? index}
 								index={index}
-								className="carousel-item w-full overflow-hidden"
+								className="w-full shrink-0 snap-start overflow-hidden"
 								style={{ aspectRatio: ASPECT_RATIO }}
 							>
 								<ZoomableImage
@@ -105,10 +105,10 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 						</ul>
 					</Slider>
 
-					<PrevButton className="absolute top-[45%] left-0 grid h-10 w-10 place-content-center transition-opacity disabled:opacity-50 lg:-left-12">
+					<PrevButton className="absolute top-1/2 left-0 grid h-10 w-10 place-content-center transition-opacity disabled:opacity-50 lg:-left-12">
 						<Icon height={24} width={15} id="ChevronLeft" className="text-neutral-2" />
 					</PrevButton>
-					<NextButton className="absolute top-[45%] right-0 grid h-10 w-10 place-content-center transition-opacity disabled:opacity-50 lg:-right-12">
+					<NextButton className="absolute top-1/2 right-0 grid h-10 w-10 place-content-center transition-opacity disabled:opacity-50 lg:-right-12">
 						<Icon height={24} width={15} id="ChevronRight" className="text-neutral-2" />
 					</NextButton>
 
