@@ -11,9 +11,10 @@ referência anterior à migração não certifica a nova implementação.
 
 ## Ambiente e comandos
 
-Use Node 24 conforme o `package.json` e Bun no PATH. O fluxo suportado usa Bun;
+Use Node 24 conforme o `package.json` e Bun no PATH para desenvolvimento e testes.
 `bunfig.toml` também gera `yarn.lock`, necessário no WebOps. Mantenha os
-lockfiles alinhados.
+lockfiles alinhados. Os comandos de geração GraphQL, build e start também funcionam
+com `npm run` ou `yarn`, sem exigir Bun no ambiente de produção/WebOps.
 
 ```bash
 bun install

@@ -25,7 +25,9 @@ Start with [README.md](README.md) and the active
   shared interaction/60-second loading gate are separate conditions.
 - Secrets stay server-side. Never print or commit credential values or serialize
   them into client props, metadata, generated browser code or logs.
-- Use Bun and preserve the WebOps lockfile contract. Run applicable generation,
+- Use Bun locally and preserve the WebOps lockfile contract. Production generation,
+  build and start must also work with Node/npm/Yarn, without requiring Bun.
+  Run applicable generation,
   tests, typechecking and production build before claiming completion.
 - The foundation migration stays in one PR to `main`: commit, push, resolve the
   exact SHA's WebOps deployment through GitHub, then measure mobile-homepage PSI.

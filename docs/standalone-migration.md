@@ -100,6 +100,25 @@ in that local run. This is diagnostic evidence, **not Google PSI certification**
 
 ## Validation record
 
+### Build portability follow-up
+
+The first implementation commit, `e98d74b148590d5683b4a0be74c6449d491dea8b`,
+failed WebOps check `102161887708` at `2026-09-08T17:20:28Z`. GitHub returned
+empty build output and no deployment for that SHA, so there is no candidate
+preview or PSI score for it. The failed step's WebOps log is needed to establish
+the cause.
+
+A local audit found that the new production build required Bun, unlike the
+previous Node/Yarn-compatible build. The follow-up removes this requirement from
+GraphQL generation and the production build chain. This is a confirmed portability
+fix, not a confirmed diagnosis of the remote failure.
+
+The full production build passed under Node `24.20.0` with Bun excluded from
+`PATH`. All 67 tests (717 assertions) and the migration source audit passed again.
+Browser fixtures also verified the consent/engagement gate, single GTM loading
+across navigation, and both consented and denied 60-second fallback cases with
+tracking requests intercepted. These fixtures do not replace real CMP validation.
+
 For each candidate, retain the pushed and deployed SHA, deployment/status IDs,
 preview URL, PSI requested/final URL, measurement time, raw Performance score and
 relevant metrics. A protection page, unrelated deployment, API failure or old
