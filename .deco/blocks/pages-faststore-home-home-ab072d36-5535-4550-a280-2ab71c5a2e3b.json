@@ -44,6 +44,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Outlet_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-08T11:59:00.000Z",
+                "end": "2026-09-14T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/cfe05a6f-87b6-40b5-9757-d222fa085be2-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af5ed50d-276c-42ba-bd56-5e839f77b60a-570x650px-mobile.jpg",
+          "alt": "Outlet até 50% off",
+          "href": "/outlet"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Novidades - Fem +  TG + Calçados a partir de R$29,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
@@ -120,26 +140,6 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/88dfb712-c746-43e0-a63c-2275c0a625d3-570x650px-mobile.jpg",
           "alt": "Calçados Fem, Masc e Inf a partir R$ 29,99",
           "href": "/calcados"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Outlet_rotativo5",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-14T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/cfe05a6f-87b6-40b5-9757-d222fa085be2-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/af5ed50d-276c-42ba-bd56-5e839f77b60a-570x650px-mobile.jpg",
-          "alt": "Outlet até 50% off",
-          "href": "/outlet"
         },
         {
           "target": false,
@@ -767,21 +767,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": " Banho - 2° peça com 25%Off_home-full"
+            "promotionName": "Esporte - 2° peça com 20%Off_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-31T11:59:00.000Z",
+                "start": "2026-09-08T11:59:00.000Z",
                 "matcherType": "date",
                 "end": "2026-09-08T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/3180934a-8014-424f-92a9-0096bedf599e-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/cdec49a3-645c-43b8-9447-f6b5c31d0cac-570x650px-mobile.jpg",
-          "alt": " Banho - 2° peça com 25%Off",
-          "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/ff99c1d5-e5e5-4c7b-a420-8ed1ccd72969-1920x350px.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eee2f132-cf4c-4b10-87c3-787a5056f60e-570x650px-mob.jpg",
+          "alt": "Esporte - 2° peça com 20%Off",
+          "href": "/esporte"
         },
         {
           "target": false,
