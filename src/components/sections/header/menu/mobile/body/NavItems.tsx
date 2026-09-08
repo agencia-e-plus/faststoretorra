@@ -34,7 +34,9 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 			<a
 				href={url}
 				data-highlight-type={highlightType}
-				className="border-neutral-5 data-[highlight-type=outlet]:text-primary-700 flex w-full items-center justify-between border-b py-4 pr-6 pl-5 data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold"
+				className={`border-neutral-5 data-[highlight-type=outlet]:text-primary-700 flex w-full items-center justify-between border-b py-4 pr-6 pl-5 data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold ${
+					children.length === 0 ? 'text-sm font-bold' : ''
+				}`}
 				onClick={(event) => {
 					event.preventDefault();
 					if (children.length === 0) {
@@ -42,15 +44,9 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 						return;
 					}
 					setOpen(true);
-					// selectedItem.value = index;
-					// setTimeout(() => {
-					// 	const drawer = document.getElementById('mobile-menu') as HTMLDivElement;
-					// 	if (!drawer) throw new Error('Drawer not found');
-					// 	drawer.scrollTo({ top: 0, behavior: 'smooth' });
-					// });
 				}}
 			>
-				<span className="">{text}</span>
+				<span className={children.length === 0 ? undefined : 'text-neutral-0 font-lato text-sm'}>{text}</span>
 				{children.length > 0 && <Icon id="ArrowRight" width={8} height={17} className="text-primary-700" />}
 			</a>
 
@@ -85,7 +81,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 						</div>
 					</div>
 
-					<div className="flex min-h-full w-full flex-col bg-white">
+					<div className="font-lato flex min-h-full w-full flex-col bg-white text-sm">
 						<a
 							href={url}
 							className="text-neutral-0 border-neutral-5 w-full border-b bg-white px-5 py-4 text-lg font-bold"
@@ -128,7 +124,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 										key={url ?? text ?? `nav-collapsable-${index}`}
 										className="font-lato w-full bg-white text-sm"
 										titleNode={
-											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5">
+											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5 font-bold">
 												{children.length > 0 ? (
 													<>
 														<span>{text}</span>

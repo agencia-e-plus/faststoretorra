@@ -7103,9 +7103,6 @@
     .sm\:w-\[31\%\] {
       width: 31%;
     }
-    .sm\:w-\[480px\] {
-      width: 480px;
-    }
     .sm\:w-full {
       width: 100%;
     }
@@ -8025,11 +8022,6 @@
   }
   .data-active\:\[\&\>div\]\:w-12[data-active] > div {
     width: calc(var(--spacing) * 12);
-  }
-  @media (hover: hover) {
-    .hover\:\[\&\>img\]\:invisible:hover > img {
-      visibility: hidden;
-    }
   }
 }
 :root {
