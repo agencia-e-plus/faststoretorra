@@ -1,0 +1,35 @@
+name: Standalone build
+
+on:
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: standalone-build-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        env:
+            NEXT_TELEMETRY_DISABLED: '1'
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+              with:
+                  ref: ${{ github.event.pull_request.head.sha || github.sha }}
+                  persist-credentials: false
+            - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+              with:
+                  node-version: '24.14.0'
+                  package-manager-cache: false
+            - name: Install from the WebOps lockfile
+              run: npm exec --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile --non-interactive
+            - name: Check migration boundaries
+              run: node scripts/check-migration.mjs
+            - name: Generate and build the owned application
+              run: npm exec --yes --package=yarn@1.22.22 -- yarn build

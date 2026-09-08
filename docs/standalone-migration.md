@@ -119,6 +119,26 @@ Browser fixtures also verified the consent/engagement gate, single GTM loading
 across navigation, and both consented and denied 60-second fallback cases with
 tracking requests intercepted. These fixtures do not replace real CMP validation.
 
+### Clean Yarn build regression
+
+The next commit, `f35a1931a1464b7ac5751f136a117290ca4afdd9`, also failed WebOps
+check `102166142248` at `2026-09-08T17:34:12Z`, without attached logs or a
+deployment. A clean archive of that commit reproduced a concrete build failure
+under Node `24.14.0` and Yarn `1.22.22`: GraphQL generation could not import
+`@faststore/diagnostics` from `@faststore/api`.
+
+The API declares diagnostics as a required peer. Bun installed that peer
+automatically, masking its absence from the application's direct dependencies;
+Yarn Classic did not. Declaring `@faststore/diagnostics@4.4.0` explicitly made the
+isolated checkout's full production build pass. The package must remain a direct
+runtime dependency rather than being inferred from a developer's existing install.
+
+The `Standalone build` GitHub workflow now checks a clean Linux checkout with
+Node `24.14.0`, frozen Yarn `1.22.22` installation, migration boundary checks and
+the full generation/build chain. It uses read-only repository permissions and
+does not deploy. Its result supplements, but does not replace, the exact commit's
+WebOps deployment check and preview verification.
+
 For each candidate, retain the pushed and deployed SHA, deployment/status IDs,
 preview URL, PSI requested/final URL, measurement time, raw Performance score and
 relevant metrics. A protection page, unrelated deployment, API failure or old

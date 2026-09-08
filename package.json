@@ -25,6 +25,7 @@
 	},
 	"dependencies": {
 		"@faststore/api": "4.4.0",
+		"@faststore/diagnostics": "4.4.0",
 		"@faststore/sdk": "4.4.0",
 		"@graphql-tools/schema": "10.0.25",
 		"algoliasearch": "4.24.0",
