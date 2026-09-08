@@ -7,6 +7,7 @@ import RangePicker from '../RangePicker';
 import { FacetFilterValues, type MatcherFilters } from './FacetFilterValues';
 import {
 	facetSectionTitle,
+	isHiddenStorefrontFacet,
 	resolveFilterSetupState,
 	sortFacetsByFilterSetup,
 	useClientPathname,
@@ -70,6 +71,7 @@ export const DesktopFacets = ({
 		const sorted = sortFacetsByFilterSetup(availableFacets, filterSetup);
 
 		return sorted.filter((facet) => {
+			if (isHiddenStorefrontFacet(facet)) return false;
 			if (facet.__typename === 'StoreFacetBoolean' && facet.values.length === 0) return false;
 
 			const hasSelectedValues =
@@ -90,7 +92,7 @@ export const DesktopFacets = ({
 		const acc: SelectedFacetChip[] = [];
 
 		for (const sf of selectedFacets) {
-			if (sf.key === 'available') continue;
+			if (sf.key === 'available' || isHiddenStorefrontFacet(sf)) continue;
 			const facet = byKey.get(sf.key);
 			if (!facet || facet.label === 'Departamento') continue;
 			const meta = facet.values.find((v) => v.value === sf.value);

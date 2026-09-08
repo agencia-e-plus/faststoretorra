@@ -33,6 +33,18 @@ export function facetSectionTitle(label: string): string {
 	return FACET_SECTION_TITLE_MAP[label] ?? label;
 }
 
+/** Facets técnicos de coleção — não devem aparecer na sidebar para o usuário final. */
+const HIDDEN_STOREFRONT_FACET_KEYS = new Set(['productclusternames', 'productclusterids']);
+
+export function isHiddenStorefrontFacet(facet: { key?: string; label?: string }): boolean {
+	const key = facet.key?.toLowerCase();
+	const label = facet.label?.toLowerCase();
+
+	return Boolean(
+		(key && HIDDEN_STOREFRONT_FACET_KEYS.has(key)) || (label && HIDDEN_STOREFRONT_FACET_KEYS.has(label)),
+	);
+}
+
 export function findFilterSetupEntry(
 	filterSetup: FilterSetup[] | undefined,
 	facetLabel: string,
