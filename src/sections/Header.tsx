@@ -369,13 +369,25 @@ export interface Item {
 		| 'XMark'
 		| 'Youtube';
 	/**
-	 * @title Largura
+	 * @title Largura (desktop)
+	 * @description Largura do ícone na barra superior do desktop
 	 */
 	width?: number;
 	/**
-	 * @title Altura
+	 * @title Altura (desktop)
+	 * @description Altura do ícone na barra superior do desktop
 	 */
 	height?: number;
+	/**
+	 * @title Largura (mobile)
+	 * @description Largura do ícone no menu mobile. Se vazio, usa o tamanho padrão do site atual.
+	 */
+	mobileWidth?: number;
+	/**
+	 * @title Altura (mobile)
+	 * @description Altura do ícone no menu mobile. Se vazio, usa o tamanho padrão do site atual.
+	 */
+	mobileHeight?: number;
 	/**
 	 * @title Abrir em nova aba?
 	 */

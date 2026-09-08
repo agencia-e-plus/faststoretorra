@@ -8,6 +8,9 @@ export interface CustomLinkProps {
 	text: string;
 	width?: number;
 	height?: number;
+	/** Dimensões do ícone no menu mobile. Se omitidas, usa o tamanho do site atual. */
+	mobileWidth?: number;
+	mobileHeight?: number;
 	openInNewTab?: boolean;
 	showInDesktop?: boolean;
 	highlightInMobile?: boolean;

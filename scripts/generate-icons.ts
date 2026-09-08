@@ -29,7 +29,7 @@ function readIconsFromFolder(): IconData[] {
 
 		const name = file.name.replace('.svg', '');
 		const filePath = path.join(ICONS_FOLDER, file.name);
-		const svgContent = fs.readFileSync(filePath, 'utf-8');
+		const svgContent = fs.readFileSync(filePath, 'utf-8').replace(/\bviewbox=/gi, 'viewBox=');
 
 		const symbolContent = svgContent.replace('<svg', `<symbol id="${name}"`).replace('</svg>', '</symbol>');
 

@@ -23,9 +23,9 @@ export const User = ({ isWhite }: UserProps) => {
 				>
 					<Icon
 						id="User"
-						className={`${isWhite ? 'text-white' : 'text-neutral-0'}`}
-						width={20}
-						height={20}
+						className={`${isWhite ? 'text-white' : 'text-neutral-0'} shrink-0`}
+						width={19}
+						height={19}
 						strokeWidth={0}
 						fill="none"
 					/>
