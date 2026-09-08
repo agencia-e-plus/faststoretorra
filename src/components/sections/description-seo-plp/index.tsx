@@ -1,3 +1,5 @@
+'use client';
+
 import { DescriptionSEOPLP as DescriptionSEOPLPComponent } from './DescriptionSEOPLP';
 import type { DescriptionSEOPLPProps } from './description-seo-plp.types';
 

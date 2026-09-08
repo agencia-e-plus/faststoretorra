@@ -1,11 +1,11 @@
 import { SearchProps, parseSearchProps } from '../sdk/vtex/search';
 import { Product } from '../sdk/vtex/product';
-import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
+import { useQuery_unstable as useQuery } from 'src/faststore/experimental';
 import {
 	ClientManyProductsQueryDocument,
 	type ClientManyProductsQueryQuery,
 	type ClientManyProductsQueryQueryVariables,
-} from '@faststore/core/api';
+} from 'src/faststore/api';
 
 type QueryOptions = Parameters<typeof useQuery<ClientManyProductsQueryQuery, ClientManyProductsQueryQueryVariables>>[2];
 

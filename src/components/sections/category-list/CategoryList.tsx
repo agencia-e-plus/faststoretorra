@@ -48,12 +48,14 @@ export const CategoryList = (props: CategoryListProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div id={id} className="relative mx-auto flex max-w-[1222px] flex-col py-8 lg:px-14">
+			<div id={id} className="relative mx-auto flex max-w-7xl flex-col py-8 lg:px-14">
 				<h2 className="font-lato text-neutral-0 mb-6 text-center text-2xl font-extrabold lg:text-start">
 					{title}
 				</h2>
 
-				<Slider className={`carousel gap-2 ${categoryCount < 8 ? 'lg:flex lg:justify-center' : ''}`}>
+				<Slider
+					className={`flex snap-x snap-mandatory gap-2 overflow-x-auto ${categoryCount < 8 ? 'lg:justify-center' : ''}`}
+				>
 					{categories.map(({ href, src, alt, label, openInNewTab, gaEvent }, index) => {
 						const sliderId = `${id}::${index}`;
 						const gaAttrs = gaDataAttributes(gaEvent);
@@ -62,7 +64,7 @@ export const CategoryList = (props: CategoryListProps) => {
 							<SliderItem
 								key={`${href}-${index}`}
 								index={index}
-								className="carousel-item flex w-[calc((100%-2*8px)*2/5)] flex-col gap-2 md:w-[calc((100%-3*8px)/4)] lg:w-[calc((100%-6*8px)/7)]"
+								className="flex w-2/5 snap-start flex-col gap-2 md:w-1/4 lg:w-1/6"
 							>
 								<BannerLink
 									id={sliderId}
@@ -92,7 +94,7 @@ export const CategoryList = (props: CategoryListProps) => {
 
 				{showControls ? (
 					<>
-						<div className="absolute top-1/2 left-[10px] hidden lg:block">
+						<div className="absolute top-1/2 left-2 hidden lg:block">
 							<PrevButton>
 								<Icon
 									className="text-neutral-1 cursor-pointer"
@@ -103,7 +105,7 @@ export const CategoryList = (props: CategoryListProps) => {
 								/>
 							</PrevButton>
 						</div>
-						<div className="absolute top-1/2 right-[10px] hidden lg:block">
+						<div className="absolute top-1/2 right-2 hidden lg:block">
 							<NextButton>
 								<Icon
 									className="text-neutral-1 cursor-pointer"

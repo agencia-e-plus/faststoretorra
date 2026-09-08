@@ -36,7 +36,7 @@ export const BuyTogetherItem = ({ slot, slotIndex, onSelectSku, onCycleProduct }
 	};
 
 	return (
-		<li id={sliderRootId} className="relative w-[300px] list-none">
+		<li id={sliderRootId} className="relative w-72 list-none">
 			{products.length > 1 && (
 				<button
 					type="button"
@@ -54,7 +54,7 @@ export const BuyTogetherItem = ({ slot, slotIndex, onSelectSku, onCycleProduct }
 				</button>
 			)}
 
-			<Slider className="carousel w-full">
+			<Slider className="flex w-full snap-x snap-mandatory overflow-x-auto">
 				{products.map((product, itemIndex) => {
 					const { listPrice, price } = getProductPricing(product);
 					const hasDiscount = !!price && price > 0 && !!listPrice && listPrice > price;
@@ -75,7 +75,7 @@ export const BuyTogetherItem = ({ slot, slotIndex, onSelectSku, onCycleProduct }
 						<SliderItem
 							key={`${productGroupId}-${itemIndex}`}
 							index={itemIndex}
-							className="carousel-item w-full"
+							className="w-full shrink-0 snap-start"
 						>
 							<div>
 								<div className="group/image group/input-checked relative">
@@ -96,7 +96,7 @@ export const BuyTogetherItem = ({ slot, slotIndex, onSelectSku, onCycleProduct }
 																'text-neutral-1 border-neutral-3 hover:border-neutral-2 grid h-9 w-9 place-content-center border text-sm transition-all select-none',
 																inStock
 																	? 'border-neutral-1 hover:bg-primary-700 group-has-[.buy-together-buy-button:hover]/hover-buy-button:group-[&:not(:has([data-selected=true]))]/input-checked:border-primary-700 cursor-pointer hover:text-white'
-																	: 'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative cursor-not-allowed after:absolute after:top-0 after:right-0 after:h-px after:w-[150%] after:origin-right after:-rotate-45',
+																	: 'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative cursor-not-allowed after:absolute after:top-0 after:right-0 after:h-px after:w-full after:origin-right after:-rotate-45',
 																isSelected &&
 																	'bg-primary-700 border-primary-700 text-white',
 															)}

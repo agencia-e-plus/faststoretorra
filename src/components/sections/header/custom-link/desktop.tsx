@@ -11,7 +11,7 @@ export const DesktopCustomLinks = ({ links = [] }: DesktopCustomLinksProps) => {
 	if (filteredLinks.length === 0) return null;
 
 	return (
-		<div className="hidden items-center divide-x-2 divide-white text-white lg:flex">
+		<div className="desktop:flex hidden items-center divide-x-2 divide-white text-white">
 			{filteredLinks.map((link) => {
 				return <DesktopCustomLink key={link.url} {...link} />;
 			})}

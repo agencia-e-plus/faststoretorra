@@ -1,3 +1,5 @@
+'use client';
+
 import { HeaderProps, Header as HeaderComponent } from './Header';
 
 export const Header = (props: HeaderProps) => {

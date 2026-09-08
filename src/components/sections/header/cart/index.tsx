@@ -1,5 +1,13 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
 import { CartButton } from './CartButton';
-import { CartBody } from './CartBody';
+import { useUI } from '../../../../hooks/useUI';
+
+const CartBody = dynamic(() => import('./CartBody').then((module) => module.CartBody), {
+	ssr: false,
+});
 
 /** Ícone do carrinho — pode aparecer em mobile e desktop. */
 export const Cart = () => {
@@ -8,5 +16,12 @@ export const Cart = () => {
 
 /** Drawer do minicart — deve existir uma única instância no Header. */
 export const CartDrawer = () => {
-	return <CartBody />;
+	const cartVisible = useUI((state) => state.cartVisible);
+	const [cartHasOpened, setCartHasOpened] = useState(false);
+
+	useEffect(() => {
+		if (cartVisible) setCartHasOpened(true);
+	}, [cartVisible]);
+
+	return cartHasOpened ? <CartBody /> : null;
 };

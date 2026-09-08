@@ -1,4 +1,4 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
+import { ClientSearchSuggestionsQueryQuery } from 'src/faststore/api';
 import { Loader } from '../../../../ui/Loader';
 import type { Suggestions } from '../index';
 
@@ -15,7 +15,7 @@ export const TermList = ({ searchTerm, terms, loading, searchSuggestions }: Prop
 		: (searchSuggestions ?? []).map(({ term }) => term);
 
 	return (
-		<div className="flex h-full min-w-[200px] flex-col">
+		<div className="flex h-full min-w-48 flex-col">
 			<div className="desktop:justify-center flex h-full w-full items-center">
 				{loading ? (
 					<Loader className="text-primary-700" />

@@ -9,11 +9,7 @@ interface Props {
 	searchSuggestions?: Suggestions[];
 }
 
-export const SearchBarResult = ({
-	searchTerm = '',
-	useAlgoliaAutocomplete = false,
-	searchSuggestions,
-}: Props) => {
+export const SearchBarResult = ({ searchTerm = '', useAlgoliaAutocomplete = false, searchSuggestions }: Props) => {
 	const { error, products, terms, loading, algoliaInsights, algoliaIndex } = useSuggestions(searchTerm, {
 		algolia: useAlgoliaAutocomplete,
 	});
@@ -22,10 +18,10 @@ export const SearchBarResult = ({
 
 	return (
 		<div
-			className={`border-neutral-4 desktop:h-[460px] absolute top-0 left-0 z-20 hidden w-full rounded-b-2xl border bg-white pt-[40px] shadow-lg transition-all group-focus-within:block lg:rounded-none lg:border-none`}
+			className={`border-neutral-4 desktop:h-96 absolute top-0 left-0 z-20 hidden w-full rounded-b-2xl border bg-white pt-10 shadow-lg transition-all group-focus-within:block lg:rounded-none lg:border-none`}
 			{...(algoliaIndex ? { 'data-insights-index': algoliaIndex } : {})}
 		>
-			<div className="desktop:justify-between desktop:gap-14 mt-6 flex h-full w-full flex-col gap-4 py-2 pr-4 pl-4 lg:flex-row lg:pr-[48px] lg:pl-[56px]">
+			<div className="desktop:justify-between desktop:gap-14 mt-6 flex h-full w-full flex-col gap-4 py-2 pr-4 pl-4 lg:flex-row lg:pr-12 lg:pl-14">
 				<TermList
 					searchTerm={searchTerm}
 					terms={terms}

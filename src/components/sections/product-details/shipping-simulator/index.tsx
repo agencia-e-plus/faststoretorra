@@ -8,7 +8,7 @@ import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { ShippingResults } from './ShippingResults';
 import { formatPostalCodeInput, getMinDeliveryPrice, validatePostalCode } from './utils';
 import { DEFAULT_SHIPPING_TEXTS, type ShippingSimulatorProps } from './types';
-import type { ShippingSla } from '@faststore/core/api';
+import type { ShippingSla } from 'src/faststore/api';
 
 const COUNTRY = 'BRA';
 
@@ -136,17 +136,17 @@ export const ShippingSimulator = ({
 								errorMessage ? '-top-20 opacity-100' : '-top-16 opacity-0',
 							)}
 						>
-							<span className="grid min-h-10 place-items-center rounded bg-[#707070] py-2 text-center text-white">
+							<span className="bg-grey-500 grid min-h-10 place-items-center rounded py-2 text-center text-white">
 								{errorMessage}
 							</span>
-							<div className="absolute left-1/2 h-0 w-0 -translate-x-1/2 border-t-16 border-r-10 border-l-10 border-t-[#707070] border-r-transparent border-l-transparent" />
+							<div className="border-t-grey-500 absolute left-1/2 h-0 w-0 -translate-x-1/2 border-t-16 border-r-10 border-l-10 border-r-transparent border-l-transparent" />
 						</div>
 
 						<input
 							type="text"
 							className={twMerge(
-								'cep-input placeholder:text-neutral-3 h-11 w-full bg-transparent px-5 text-sm text-[#9C9C9C] outline-none',
-								'border outline-offset-2 focus-within:outline-2 focus-within:outline-[#707070]',
+								'cep-input placeholder:text-neutral-3 text-neutral-2 h-11 w-full bg-transparent px-5 text-sm outline-none',
+								'focus-within:outline-grey-500 border outline-offset-2 focus-within:outline-2',
 								errorMessage ? 'border-red-500' : 'border-neutral-4',
 							)}
 							placeholder={resolvedTexts.placeholder}
@@ -166,7 +166,7 @@ export const ShippingSimulator = ({
 							type="submit"
 							loading={loading}
 							className={twMerge(
-								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-[100px] font-bold text-white transition-colors',
+								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-24 font-bold text-white transition-colors',
 								variantOpenAndClosed && 'h-10!',
 							)}
 						>
@@ -177,7 +177,7 @@ export const ShippingSimulator = ({
 							type="button"
 							loading={false}
 							className={twMerge(
-								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-[100px] font-bold text-white transition-colors',
+								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-24 font-bold text-white transition-colors',
 								variantOpenAndClosed && 'h-10!',
 							)}
 							onClick={handleClear}

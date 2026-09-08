@@ -42,14 +42,14 @@ export const ViewAll = ({ categories }: ViewAllProps) => {
 						<button
 							type="button"
 							aria-label={`Selecionar linha ${index + 1}`}
-							className="h-4 w-4 cursor-pointer border border-[#BEBEBE] p-[2px] before:flex before:h-full before:w-full before:bg-[#BEBEBE] before:opacity-0 group-data-[checked=true]:before:opacity-100"
+							className="border-grey-103 before:bg-grey-103 h-4 w-4 cursor-pointer border p-0.5 before:flex before:h-full before:w-full before:opacity-0 group-data-[checked=true]:before:opacity-100"
 							onClick={() => handleChecked(index)}
 						/>
 					</div>
 				))}
 			</div>
 
-			<div className="product-analysis-scroll flex w-full flex-col overflow-y-auto pb-10">
+			<div className="flex w-full flex-col overflow-y-auto pb-10">
 				<CategoryLine categories={categories} categoriesFilter={categoriesFilter} lastRender={treeDepth} />
 			</div>
 		</div>

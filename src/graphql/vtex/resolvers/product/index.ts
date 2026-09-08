@@ -2,6 +2,17 @@ import type { StoreOfferRoot, StoreProductRoot } from '@faststore/api';
 
 import { resolveAdditionalProperty, type AdditionalPropertyRoot } from './additionalProperty';
 
+type ProductSeller = {
+	commertialOffer?: {
+		AvailableQuantity?: number;
+		Installments?: Array<{
+			PaymentSystemName?: string;
+			NumberOfInstallments?: number;
+			Value?: number;
+		}>;
+	};
+};
+
 export const productResolver = {
 	StoreProduct: {
 		customProperties: ({ isVariantOf }: StoreProductRoot) => {
@@ -21,8 +32,9 @@ export const productResolver = {
 	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {
-			const { sellers } = product;
-			const seller = sellers.find((seller) => seller.commertialOffer.AvailableQuantity > 0) ?? sellers[0];
+			const sellers = product.sellers as ProductSeller[];
+			const seller =
+				sellers.find((candidate) => (candidate.commertialOffer?.AvailableQuantity ?? 0) > 0) ?? sellers[0];
 			const { commertialOffer } = seller ?? {};
 			const { Installments: installments = [] } = commertialOffer ?? {};
 

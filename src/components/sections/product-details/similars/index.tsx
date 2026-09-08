@@ -23,13 +23,16 @@ export const Similars = ({ product }: SimilarsProps) => {
 	if (similars.length <= 1) return null;
 
 	return (
-		<div data-show-skeleton={isLoading} className="my-8 md:max-w-[440px]">
+		<div
+			data-show-skeleton={isLoading}
+			className={`my-8 md:max-w-md ${isLoading ? 'bg-neutral-4 animate-pulse [&>*]:invisible' : ''}`}
+		>
 			<span className="text-neutral-1 mb-2 block text-xs">
 				Cor: <strong>{currentColor}</strong>
 			</span>
 
 			<div className="relative flex items-center" id={id}>
-				<Slider className="carousel flex w-full gap-2">
+				<Slider className="flex w-full snap-x snap-mandatory gap-2 overflow-x-auto">
 					{similars.map((similar, index) => {
 						const { isVariantOf, image: images, name, slug } = similar;
 						const { productGroupID } = isVariantOf;
@@ -41,7 +44,7 @@ export const Similars = ({ product }: SimilarsProps) => {
 						const isCurrentProduct = productGroupID === currentProductGroupID;
 
 						return (
-							<SliderItem className="carousel-item shrink-0 overflow-hidden" index={index}>
+							<SliderItem className="shrink-0 snap-start overflow-hidden" index={index}>
 								<a
 									href={`/${slug}/p`}
 									data-selected={isCurrentProduct ? '' : undefined}

@@ -21,18 +21,18 @@ export const FAQ = ({ sectionProps, title, description, icon, questions = [] }: 
 	return (
 		<Section {...sectionProps}>
 			<div className="bg-secondary-700 w-full">
-				<div className="mx-auto w-full max-w-[1222px] px-4 py-[37px] xl:px-0">
+				<div className="mx-auto w-full max-w-7xl px-4 py-10 xl:px-0">
 					<div className="flex flex-col">
 						<div className="flex items-center gap-3">
 							<Icon className="text-white" width={33} height={33} id={icon} />
-							<h2 className="font-lato text-2xl font-extrabold text-white lg:text-[32px]">{title}</h2>
+							<h2 className="font-lato text-2xl font-extrabold text-white lg:text-3xl">{title}</h2>
 						</div>
 						<span className="font-lato text-base text-white lg:text-lg">{description}</span>
 					</div>
 				</div>
 			</div>
 
-			<div className="mx-auto mb-[56px] w-full max-w-[1134px] px-4 xl:px-0">
+			<div className="mx-auto mb-14 w-full max-w-6xl px-4 xl:px-0">
 				{questions.map(({ question, answer }, index) => (
 					<Collapsable
 						key={`${question}-${index}`}

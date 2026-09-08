@@ -1,208 +1,139 @@
-# Lojas Torra — VTEX FastStore
+# Lojas Torra — storefront standalone
 
-Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`).
+Aplicação Next.js 16 / React 19 com App Router e React Server Components,
+integrações VTEX por GraphQL local e conteúdo do Deco CMS. O código da raiz é a
+fonte de verdade: desenvolvimento, build e produção não dependem de
+`@faststore/cli`, `@faststore/core` ou de uma árvore `.faststore/`.
 
-- **Frontend**: componentes React e CSS gerado a partir de `tailwind.css`.
-- **CMS**: seções descritas por schemas nos componentes; o arquivo `cms/faststore/sections.json` é gerado para o fluxo FastStore.
-- **Ícones**: SVGs em `icons/` viram sprite em `public/sprites.svg` e tipos em `src/components/ui/IconTypes.ts`.
+A migração e sua evidência de desempenho estão em
+[docs/standalone-migration.md](docs/standalone-migration.md). Uma pontuação de
+referência anterior à migração não certifica a nova implementação.
 
----
+## Ambiente e comandos
 
-## Pré-requisitos
-
-- **Node.js** (o projeto declara Volta com Node `18.19.0`).
-- **[Bun](https://bun.sh)** no `PATH` para instalar dependências e executar os scripts da raiz (veja abaixo).
-
-### Uso de Bun — recomendação forte
-
-Embora seja tecnicamente possível instalar dependências com **npm**, **Yarn** ou **pnpm**, **este repositório assume e testa o fluxo com Bun**. Use **Bun** como gerenciador e runtime de scripts na sua máquina.
-
-**Por quê:**
-
-| Motivo                              | Detalhe                                                                                                                                                                                                                                                                                 |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Rapidez**                         | Instalação e execução de scripts costumam ser bem mais rápidas que com ecossistema Node + npm clássico.                                                                                                                                                                                 |
-| **Compatibilidade com o projeto**   | O `package.json` chama `bun` explicitamente em vários scripts (`dev`, `setup`, `gens`, `icons`, `prepub`, etc.). O lockfile e o dia a dia da equipe são pensados em cima do Bun.                                                                                                        |
-| **Exigência da VTEX (`yarn.lock`)** | O **`bunfig.toml`** define `[install.lockfile] print = "yarn"`: ao instalar com **`bun install`**, o Bun **gera ou atualiza o `yarn.lock`**, exigência da **VTEX** para o build da loja.                                                                                                |
-| **Scripts auxiliares**              | Fluxos como geração de ícones (`scripts/generate-icons.ts`), CMS (`scripts/gens.ts`) e outros `.ts` na pasta `scripts/` rodam como **`bun …/arquivo.ts`**. Substituir por `tsx`, `ts-node` ou equivalentes **não é suportado** e costuma quebrar ou divergir do comportamento esperado. |
-| **Menos atrito**                    | Um único CLI cobre instalar pacotes e executar TypeScript sem pipeline extra de compilação só para scripts pontuais.                                                                                                                                                                    |
-
-**CLI do Bun no ambiente:** os scripts do `package.json` chamam o executável **`bun`** (por exemplo `bun scripts/gens.ts`). Ele precisa estar **instalado e no `PATH`** — veja [bun.sh](https://bun.sh). O projeto inclui **`@types/bun`** em `devDependencies` para tipagem ao editar os `.ts` em `scripts/`; isso não substitui o binário do Bun.
-
-Se, por política, outro gerenciador for usado só para **`npm install` / `yarn install`**, os pacotes até podem ser resolvidos, mas **qualquer script que invoque `bun` continua exigindo o Bun instalado**. Por isso o fluxo suportado e descrito aqui é **`bun install`** + **`bun run …`**.
-
----
-
-## Instalação
+Use Node 24 conforme o `package.json` e Bun no PATH para desenvolvimento e testes.
+`bunfig.toml` também gera `yarn.lock`, necessário no WebOps. Mantenha os
+lockfiles alinhados. Os comandos de geração GraphQL, build e start também funcionam
+com `npm run` ou `yarn`, sem exigir Bun no ambiente de produção/WebOps.
 
 ```bash
 bun install
+bun run dev
 ```
 
-Use **`bun install`** (não apenas um gerenciador “equivalente”) para alinhar lockfile, resolução de dependências e o fluxo descrito neste README.
+| Comando                                 | Finalidade                                               |
+| --------------------------------------- | -------------------------------------------------------- |
+| `bun run dev`                           | Gera GraphQL/Deco e inicia o Next em desenvolvimento.    |
+| `bun run build`                         | Gera os artefatos e executa o build de produção do Next. |
+| `bun run start`                         | Serve o build de produção da raiz.                       |
+| `bun run generate`                      | Recria schema, tipos e operações GraphQL persistidas.    |
+| `bun run deco:runtime`                  | Compila o runtime Deco, blocos e tabela de redirects.    |
+| `bun run deco:generate`                 | Atualiza os artefatos de schema/metadados Deco.          |
+| `bun run test:deco-cms`                 | Gera o runtime e testa o contrato CMS/draft.             |
+| `bun test scripts/graphql-http.test.ts` | Testa operações persistidas e isolamento HTTP.           |
+| `bun run icons`                         | Recria o sprite SVG e os tipos de ícones.                |
+| `bun run fmt`                           | Formata o repositório; revise o escopo do diff.          |
 
----
+Variáveis públicas devem existir durante o build para o Next incluí-las no
+cliente. Credenciais VTEX pertencem apenas ao ambiente server-side; nunca
+serializar `VTEX_APP_KEY` ou `VTEX_APP_TOKEN` em props, HTML ou configuração
+pública. Não acrescente credenciais a commits, logs ou evidências de performance.
 
-## Como rodar
+## Onde fica cada responsabilidade
 
-Na raiz do repositório (espelha os `scripts` do `package.json`):
+| Local                                  | Responsabilidade                                                               |
+| -------------------------------------- | ------------------------------------------------------------------------------ |
+| `src/app/`                             | Rotas, layouts RSC, metadados e handlers HTTP.                                 |
+| `src/faststore/`                       | Composição local da API, contexto de página e stores/queries usados pela loja. |
+| `src/graphql/`                         | Schema e resolvers VTEX/customizados do BFF.                                   |
+| `api/`                                 | Schema, documentos e tipos gerados a partir das fontes locais.                 |
+| `src/server/deco-cms-adapter.ts`       | Resolução explícita do conteúdo Deco.                                          |
+| `src/server/deco-draft.ts`             | Pointer de draft, allowlists e snapshot isolado por requisição.                |
+| `src/components/sections/`             | Implementação das seções da storefront.                                        |
+| `src/sections/`, `src/apps/`, `.deco/` | Contratos do editor, configuração e conteúdo Deco existentes.                  |
+| `tailwind.css`                         | Única entrada de estilos Tailwind v4 da aplicação.                             |
+| `icons/`, `public/sprites.svg`         | Fontes e artefato do sistema SVG existente.                                    |
 
-| Comando                   | Descrição                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `bun run dev`             | `concurrently`: **`faststore dev`** e **`start:tailwind`** em paralelo (Tailwind em watch). Uso diário. |
-| `bun run start:faststore` | Só `faststore dev` (sem Tailwind em watch).                                                             |
-| `bun run start:tailwind`  | Só Tailwind em watch: `npx @tailwindcss/cli` de `tailwind.css` → `src/styles.generated.css`.            |
-| `bun run tailwind`        | Gera o CSS **uma vez** (mesmo CLI, **sem** `--watch`). Útil antes de commit ou no `prepub`.             |
-| `bun run build`           | Build de produção (`faststore build`).                                                                  |
-| `bun run start`           | Servidor após build (`faststore start`).                                                                |
-| `bun run test`            | Testes (`faststore test`).                                                                              |
-| `bun run setup`           | `clear` → `bun install` → `prepub` (limpa artefatos, reinstala deps e roda preparação).                 |
-| `bun run clear`           | Remove `node_modules`, `.next` e `.faststore`.                                                          |
-| `bun run prepub`          | `tailwind` (1×) → `icons` → `gens` → `fmt` (pipeline antes de publicar / alinhar artefatos).            |
-| `bun run fmt`             | `prettier --write .`                                                                                    |
+Mantenha layouts e resolução de conteúdo no servidor. Aplique `use client`
+somente nas fronteiras que realmente precisam de hooks, eventos ou APIs do
+navegador; não transforme o registro inteiro de CMS em um bundle cliente.
 
-Fluxo típico: **`bun run dev`** e abrir a URL que o CLI mostrar no terminal.
+## Renderização e cache
 
----
+Páginas públicas cacheáveis usam ISR de **600 segundos**. O PDP mantém seu
+snapshot de produto/SEO no servidor e a atualização de ofertas e variantes no
+cliente. A listagem conserva a escolha Algolia/VTEX da loja e do CMS; a busca
+`/s` mantém o fluxo VTEX existente.
 
-## Geração de ícones
+Sessões, carrinho, autenticação e drafts não podem entrar em cache público.
+Leituras de cookies/headers do visitante não devem tornar a árvore pública
+inteira dinâmica. Teste isolamento de draft e comportamento do CDN na preview,
+além do build local.
 
-1. Coloque ou edite arquivos **`.svg`** na pasta **`icons/`** na raiz (não em `public/`). O nome do arquivo sem `.svg` vira o **id** do símbolo (ex.: `ArrowLeft.svg` → `ArrowLeft`).
-2. Execute:
+O BFF aceita operações GraphQL persistidas conhecidas. Mutations exigem POST;
+respostas personalizadas e respostas que escrevem cookies são privadas.
+A composição direta dos pacotes FastStore necessários não autoriza reintroduzir
+o runtime gerado do core.
 
-```bash
-bun run icons
-```
+## Conteúdo e preview Deco
 
-O script `scripts/generate-icons.ts`:
+O CMS efetivo é **Deco**, mesmo que configuração histórica mencione Content
+Platform. Preserve nomes de seções, referências globais, ordem dos blocos, slugs,
+assets e contratos do editor. Não execute o antigo `faststore cms-sync` para
+este fluxo.
 
-- Lê os `.svg` em `icons/`, monta `<symbol id="…">` e grava **`public/sprites.svg`**.
-- Gera **`src/components/ui/IconTypes.ts`** (`icons` + tipo `AvailableIcons`).
+O build de `scripts/deco/build-runtime.ts` gera o runtime local, snapshots de
+blocos e redirects a partir das fontes versionadas. Não edite esses artefatos
+gerados à mão nem substitua o CMS por um dataset reduzido para melhorar PSI.
 
-Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbol id="NomeDoArquivo">`.
+O Studio fornece `?__draft=<pointer>`. O pointer contém a origem permitida do
+decofile, um grant e a versão. A integração preserva o cookie HttpOnly
+`__deco_draft`, e `?__draft=off` retorna ao publicado. O caminho de draft deve
+ser dinâmico e isolado; não modificar internals do Next para burlar seu cache.
+Não basta a presença de um parâmetro ou header arbitrário para autorizar acesso.
 
----
+| Variável                     | Finalidade                                                 |
+| ---------------------------- | ---------------------------------------------------------- |
+| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts adicionais de preview; `none` desliga o recurso.     |
+| `DECO_SITE_NAME`             | Derivação dos domínios de preview Deco quando configurada. |
+| `DECO_PREVIEW_API_DOMAINS`   | Allowlist das origens da API que fornece drafts.           |
 
-## `sections.json` e `cms-sync`
+Os hosts próprios já definidos na implementação continuam válidos; valores
+vazios não devem ser documentados como desligando automaticamente esses defaults.
 
-| Arquivo                       | Papel                                                                                        |
-| ----------------------------- | -------------------------------------------------------------------------------------------- |
-| `cms/faststore/sections.json` | Gerado — não editar na mão em rotina.                                                        |
-| `cms/faststore/sections.ts`   | Fonte: array com **`name`** + **`schema`** (`SchemaObject`) por seção (ex.: `HeaderSchema`). |
+## Estilos e mídia
 
-Só regerar **`sections.json`** a partir de `sections.ts` (sem falar com o CMS):
+Use utilities Tailwind v4 mobile-first e tokens de marca declarados em
+`@theme`. Prefira a escala padrão mais próxima: `w-9` em vez de `w-[37px]`.
+Não introduza Sass, CSS Modules, seletores de componente, DaisyUI, folha vendor
+ou outra entrada CSS de rota. Variantes de estado e pseudo-elementos não são
+uma licença para reintroduzir valores visuais mágicos.
 
-```bash
-bun run gens
-```
+Preserve o visual mais próximo possível, as opções do CMS e acessibilidade.
+Reserve geometria de header, hero e carrosséis no HTML inicial. A primeira
+imagem visível não deve depender da hidratação para ser descoberta.
+Verifique fontes e URLs de assets tanto no build quanto na preview publicada.
 
-Isso executa **apenas** `bun scripts/gens.ts`: monta o JSON a partir das seções registradas e grava `cms/faststore/sections.json`. **Não** roda `faststore cms-sync`.
+## Scripts e analytics
 
-Regerar o JSON **e** sincronizar com o CMS VTEX:
+GA permanece no container GTM existente. O loader usa `next/script` e uma
+única liberação compartilhada por primeira interação ou fallback de 60 segundos.
+O fallback controla somente carregamento: nunca concede consentimento.
 
-```bash
-bun run sync
-```
+A fonte real de consentimento de Torra ainda está em confirmação durante a
+migração; o gate provisório não deve ser confundido com integração CMP concluída.
+A validação final exige GTM funcional sob a política aprovada, sem desabilitar
+tags para melhorar a medição. Visitas encerradas antes do carregamento podem
+não ser reportadas, conforme o tradeoff aceito.
 
-Isso é o encadeamento **`bun run gens`** (atualiza `sections.json`) **+** **`faststore cms-sync`**. Ou seja, `sync` **sempre** passa pelo `gens` antes do sync.
+## Entrega e validação
 
-Para rodar **somente** `faststore cms-sync` (sem regerar o JSON pelo script deste repo), use o CLI direto na raiz: `npx faststore cms-sync` ou o binário exposto pelo `@faststore/cli` no seu ambiente.
+Toda a migração usa uma única PR para `main`. Cada rodada é commitada e enviada
+à mesma branch; a URL de preview é obtida da API de deployments do GitHub e
+associada ao SHA exato. Registre a medição de homepage mobile no Google PSI.
+O gate numérico é um resultado válido de Performance **maior que 90** para o
+commit final, sem substituir conteúdo ou medir uma página de proteção.
 
----
-
-## Schemas nos componentes (para o CMS ler)
-
-1. Use **`SchemaObject<Props>`** e tipos relacionados em **`src/typings/types.d.ts`** para o JSON Schema ficar alinhado às props em TypeScript.
-2. No módulo da UI (ex.: `Header`, `Banner`), exporte uma constante **`…Schema`** (`type: 'object'`, `properties`, `title`, etc.) — padrão do repositório, não `Componente.schema` em classe.
-3. Em **`cms/faststore/sections.ts`**, importe o schema e acrescente ao array: `{ name: 'NomeNoCMS', schema: HeaderSchema }` (veja o `Header` atual).
-4. Rode **`bun run gens`** para atualizar só o `sections.json` local, ou **`bun run sync`** se também precisar enviar as definições ao CMS VTEX.
-
-O **`gens.ts`** serializa cada entrada com **`name`** e **`schema`**; faltando um dos dois ou com `schema` inválido, o fluxo quebra na geração ou no TypeScript.
-
-### Resumo
-
-| Passo | Ação                                                              |
-| ----- | ----------------------------------------------------------------- |
-| 1     | Props tipadas + export `…Schema` como `SchemaObject<Props>`       |
-| 2     | Reutilizar schemas de filhos em `properties` quando fizer sentido |
-| 3     | Entrada em `cms/faststore/sections.ts` (`name` + `schema`)        |
-| 4     | `bun run gens` ou `bun run sync` (se for publicar no CMS)         |
-
----
-
-## Exemplo: Immer + schema derivado do `Banner` (`AlertCarousel`)
-
-Em `src/components/header/alert-carousel/index.tsx`, o schema dos itens reaproveita **`BannerSchema`**, removendo `width` e `height` de `image` (dimensões vêm da config mobile/desktop).
-
-```ts
-import { produce } from 'immer';
-import { BannerSchema } from '../../ui/Banner';
-
-const alertCarouselBannerItemSchema = produce(BannerSchema, (draft) => {
-	delete draft.properties.image?.properties?.width;
-	delete draft.properties.image?.properties?.height;
-});
-
-export const AlertCarouselSchema: SchemaObject<AlertCarouselProps> = {
-	title: 'Alertas',
-	type: 'object',
-	properties: {
-		mobile: {
-			type: 'object',
-			title: 'Configuração de banners - Mobile',
-			properties: {
-				width: { type: 'number', title: 'Largura' },
-				height: { type: 'number', title: 'Altura' },
-				items: {
-					type: 'array',
-					title: 'Banners',
-					items: alertCarouselBannerItemSchema,
-				},
-			},
-		},
-		desktop: {
-			/* espelhar mobile (largura, altura, items) — ver `alert-carousel/index.tsx` */
-		},
-	},
-};
-```
-
-O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manualmente o schema inteiro só para remover duas chaves. `SchemaObject` e `AlertCarouselProps` vêm dos tipos do projeto (`types.d.ts` e props do componente).
-
----
-
-## Referência rápida
-
-| Objetivo                                            | Comando            |
-| --------------------------------------------------- | ------------------ |
-| Desenvolvimento (app + Tailwind)                    | `bun run dev`      |
-| Sprite + tipos de ícones                            | `bun run icons`    |
-| Só `sections.json` (sem `cms-sync`)                 | `bun run gens`     |
-| `sections.json` + `faststore cms-sync`              | `bun run sync`     |
-| Tailwind 1× (sem watch)                             | `bun run tailwind` |
-| Preparar artefatos (tailwind + ícones + gens + fmt) | `bun run prepub`   |
-| Limpar + instalar + prepub                          | `bun run setup`    |
-| Build                                               | `bun run build`    |
-
-## Fast Preview (`?__draft=`)
-
-O deco Studio gera links de preview com um pointer na URL da própria página:
-
-```
-https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>?token=…@<version>
-```
-
-O storefront lê esse `?__draft=` **no servidor** e renderiza a página real contra o decofile de
-draft puxado do Studio (não-publicado), sem `/api/preview` e sem reescrever páginas. `?__draft=off`
-volta pro conteúdo publicado. Implementação em `src/server/deco-draft.ts` (parse + allowlist + fetch),
-`src/server/deco-draft-next-patch.ts` (patch em `tryGetPreviewData` do Next: bypassa o cache SSG e
-injeta o pointer como `previewData`) e `src/server/deco-cms-adapter.ts` (resolve o draft via
-`withBlocksOverride`, sem mexer no conteúdo publicado).
-
-**É inerte até ser habilitado por host** (upgrade do pacote nunca liga preview sozinho):
-
-| Env                          | Efeito                                                                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts que podem renderizar draft (CSV). `none` = kill switch. Vazio = preview desligado.  |
-| `DECO_SITE_NAME`             | Opcional: infere `<site>.deco.site` e `envs-<site>--*.decocdn.com` como hosts de preview. |
-| `DECO_PREVIEW_API_DOMAINS`   | Opcional: sobrescreve os domínios da API de decofile aceitos (default deco/localhost).    |
+Além do score, valide build, geração, navegação, busca, PDP, carrinho, checkout,
+CMS/draft, redirects, cookies, teclado e scripts após interação. A entrega da PR
+não inclui merge nem publicação em produção.

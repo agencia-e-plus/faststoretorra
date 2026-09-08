@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Filter_FacetsFragment, IStoreSelectedFacet } from '@faststore/core/api';
+import type { Filter_FacetsFragment, IStoreSelectedFacet } from 'src/faststore/api';
 import type { SearchState } from '@faststore/sdk';
 import {
 	buildAlgoliaInsights,

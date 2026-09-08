@@ -4,17 +4,22 @@ import { Image } from './Image';
 import type { Props as ImageProps } from './Image';
 import { useGlobalConfig } from '../../hooks/useGlobalConfig';
 
-export interface LogoProps {
+export interface LogoConfig {
 	image?: ImageProps;
 	goToHome?: boolean;
+}
+
+export interface LogoProps extends LogoConfig {
 	onClick?: () => void;
+	globalConfig?: LogoConfig;
 }
 
 export const Logo = (props: LogoProps) => {
 	const { logo: globalLogo } = useGlobalConfig();
+	const configuredLogo = props.globalConfig ?? globalLogo;
 
-	const image = props.image ?? globalLogo?.image;
-	const goToHome = props.goToHome ?? globalLogo?.goToHome;
+	const image = props.image ?? configuredLogo?.image;
+	const goToHome = props.goToHome ?? configuredLogo?.goToHome;
 
 	if (!image) return null;
 

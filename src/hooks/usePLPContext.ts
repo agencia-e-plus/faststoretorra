@@ -1,12 +1,12 @@
-import { isPLP, isSearchPage, usePage, usePLP } from '@faststore/core';
+import { isPLP, isSearchPage, usePage, usePLP } from 'src/faststore/core';
 import { useSearch, type SearchState } from '@faststore/sdk';
-import { IStoreSelectedFacet } from '@faststore/core/api';
+import { IStoreSelectedFacet } from 'src/faststore/api';
 import {
 	toggleFacet as coreToggleFacet,
 	removeFacet as coreRemoveFacet,
 	setFacet as coreSetFacet,
 } from '@faststore/sdk';
-import type { Filter_FacetsFragment } from '@faststore/core/api';
+import type { Filter_FacetsFragment } from 'src/faststore/api';
 import { useFacets } from './useFacets';
 import { useProducts } from './useProducts';
 import { useAlgoliaListing } from './useAlgoliaListing';

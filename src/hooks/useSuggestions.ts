@@ -1,5 +1,5 @@
-import { ClientSearchSuggestionsQueryQuery } from '@faststore/core/api';
-import { useSuggestions_unstable } from '@faststore/core/experimental';
+import { ClientSearchSuggestionsQueryQuery } from 'src/faststore/api';
+import { useSuggestions_unstable } from 'src/faststore/experimental';
 import { isAlgoliaConfigured, isAlgoliaEnvEnabled } from '../sdk/algolia';
 import { useAlgoliaSuggestions } from './useAlgoliaSuggestions';
 

@@ -21,7 +21,7 @@ interface TableProps {
 
 const RowScheduling = ({ scheduling }: { scheduling: BodySeal['scheduling'] }) => {
 	return (
-		<div className="relative table-cell min-w-[250px] px-4 pt-4 pb-3 align-middle">
+		<div className="relative table-cell min-w-64 px-4 pt-4 pb-3 align-middle">
 			<span className="flex flex-col">
 				<span className="text-grey-102 text-sm">
 					<strong className="font-semibold">Inicial:</strong> {scheduling?.start}
@@ -36,7 +36,7 @@ const RowScheduling = ({ scheduling }: { scheduling: BodySeal['scheduling'] }) =
 
 const RowConditions = ({ conditions }: Pick<BodySeal, 'conditions'>) => {
 	return (
-		<div className="relative table-cell max-w-[250px] min-w-[250px] px-4 pt-4 pb-3 align-middle break-words lg:max-w-[170px] lg:min-w-0">
+		<div className="relative table-cell max-w-64 min-w-64 px-4 pt-4 pb-3 align-middle break-words lg:max-w-44 lg:min-w-0">
 			{conditions?.length === 0 && <span className="text-grey-102" />}
 			{conditions?.map((condition, conditionIndex) => (
 				<div key={`${condition.name}-${conditionIndex}`} className="text-grey-102">
@@ -72,9 +72,9 @@ const RowColor = ({ color }: Pick<BodySeal, 'color'>) => {
 	const textColor = color?.toLocaleLowerCase() === '#ffffff' || !color ? '#767676' : '#FFFFFF';
 
 	return (
-		<div className="relative table-cell min-w-[130px] px-4 pt-4 pb-3 align-middle">
+		<div className="relative table-cell min-w-32 px-4 pt-4 pb-3 align-middle">
 			<span
-				className="text-grey-102 mx-auto flex max-w-[72px] justify-center rounded-md px-2 py-1 text-[12px] font-medium"
+				className="text-grey-102 mx-auto flex max-w-20 justify-center rounded-md px-2 py-1 text-xs font-medium"
 				style={{ color: textColor, background: color ?? undefined }}
 			>
 				{color}
@@ -87,9 +87,9 @@ const RowBackground = ({ color, background }: Pick<BodySeal, 'color' | 'backgrou
 	const textColor = !color ? '#767676' : color;
 
 	return (
-		<div className="relative table-cell min-w-[130px] px-4 pt-4 pb-3 align-middle">
+		<div className="relative table-cell min-w-32 px-4 pt-4 pb-3 align-middle">
 			<span
-				className="text-grey-102 mx-auto flex max-w-[72px] justify-center rounded-md px-2 py-1 text-[12px] font-bold"
+				className="text-grey-102 mx-auto flex max-w-20 justify-center rounded-md px-2 py-1 text-xs font-bold"
 				style={{ color: textColor, background: background ?? undefined }}
 			>
 				{background}
@@ -101,17 +101,17 @@ const RowBackground = ({ color, background }: Pick<BodySeal, 'color' | 'backgrou
 const RowMatcherUrl = ({ matcherUrl }: Pick<BodySeal, 'matcherUrl'>) => {
 	if (!matcherUrl) {
 		return (
-			<div className="relative table-cell max-w-[250px] min-w-[250px] px-4 pt-4 pb-3 align-middle lg:max-w-[170px] lg:min-w-0">
+			<div className="relative table-cell max-w-64 min-w-64 px-4 pt-4 pb-3 align-middle lg:max-w-44 lg:min-w-0">
 				<span className="text-grey-102 flex max-w-max px-2 py-1" />
 			</div>
 		);
 	}
 
 	return (
-		<div className="relative table-cell max-w-[250px] min-w-[250px] px-4 pt-4 pb-3 align-middle break-words lg:max-w-[170px] lg:min-w-0">
+		<div className="relative table-cell max-w-64 min-w-64 px-4 pt-4 pb-3 align-middle break-words lg:max-w-44 lg:min-w-0">
 			<span className="flex items-center">
 				<Icon id="LinkProductAnalysis" width={16} height={16} className="mr-2 shrink-0" />
-				<span className="text-grey-102 line-clamp-2 max-h-[32px] overflow-hidden leading-4">{matcherUrl}</span>
+				<span className="text-grey-102 line-clamp-2 max-h-8 overflow-hidden leading-4">{matcherUrl}</span>
 			</span>
 		</div>
 	);
@@ -121,7 +121,7 @@ const Table = ({ title, header, body, downloadUrl, labelDownload }: TableProps) 
 	if (!body.length) return null;
 
 	return (
-		<section className="font-inter mx-auto w-full max-w-[1310px]">
+		<section className="font-inter mx-auto w-full max-w-7xl">
 			<div className="flex items-start justify-between">
 				<h2 className="text-info-100 mb-5 font-bold uppercase">{title}</h2>
 				<div className="group flex items-center">
@@ -140,7 +140,7 @@ const Table = ({ title, header, body, downloadUrl, labelDownload }: TableProps) 
 				</div>
 			</div>
 			<div className="w-full overflow-auto">
-				<div className="seals-table table w-full">
+				<div className="table w-full">
 					<div className="table-header-group">
 						<div className="bg-info-100 table-row">
 							{header.map((col) => {
@@ -198,7 +198,7 @@ const Table = ({ title, header, body, downloadUrl, labelDownload }: TableProps) 
 									return (
 										<div
 											key={col}
-											className="relative table-cell min-w-[130px] px-4 pt-4 pb-3 align-middle"
+											className="relative table-cell min-w-32 px-4 pt-4 pb-3 align-middle"
 										>
 											<span className="text-grey-102 flex px-2 py-1">{row[key]}</span>
 										</div>
@@ -220,7 +220,7 @@ export interface SealListProps {
 export const SealList = ({ filteredSeals }: SealListProps) => {
 	if (!filteredSeals.active.body.length && !filteredSeals.inactive.body.length) {
 		return (
-			<section className="font-inter mx-auto w-full max-w-[1310px]">
+			<section className="font-inter mx-auto w-full max-w-7xl">
 				<h2 className="text-info-100 mb-5 text-center font-bold uppercase">Nenhum resultado encontrado...</h2>
 			</section>
 		);

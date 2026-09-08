@@ -1,9 +1,9 @@
-import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
+import { useLazyQuery_unstable as useLazyQuery } from 'src/faststore/experimental';
 import {
 	ClientShippingSimulationQueryDocument,
 	ClientShippingSimulationQueryQuery,
 	ClientShippingSimulationQueryQueryVariables,
-} from '@faststore/core/api';
+} from 'src/faststore/api';
 
 export const useShippingSimulation = () => {
 	const [simulate] = useLazyQuery<ClientShippingSimulationQueryQuery, ClientShippingSimulationQueryQueryVariables>(

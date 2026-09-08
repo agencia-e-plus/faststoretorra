@@ -38,13 +38,13 @@ const ProductGalleryContent = ({
 
 	return (
 		<div
-			className="container-center flex w-full flex-row gap-8 max-lg:px-2"
+			className="flex w-full max-w-7xl flex-row gap-8 max-lg:px-2"
 			id="search-result-products"
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
 			<DesktopFacets filterSetup={filterSetup} />
 			<div className="flex grow flex-col">
-				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
+				<div className="mb-5 flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 					<div className="flex w-full justify-between px-2 lg:px-0">
 						<span className="text-neutral-0 font-lato text-sm">
 							<strong>{totalCount}</strong> produtos encontrados

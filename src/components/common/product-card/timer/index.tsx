@@ -42,9 +42,9 @@ export const ProductCardTimerBar = (props: ProductCardTimerBarProps) => {
 	const seconds = Math.floor((left % 60000) / 1000);
 
 	return (
-		<div className="mt-2 flex h-[45px] w-full bg-white px-3 duration-500 md:px-0">
+		<div className="mt-2 flex h-11 w-full bg-white px-3 duration-500 md:px-0">
 			<span
-				className="bg-primary flex h-[45px] w-[45px] items-center justify-center rounded-s-md"
+				className="bg-primary flex h-11 w-12 items-center justify-center rounded-s-md"
 				style={{ backgroundColor: layout?.bgColor }}
 			>
 				<Icon id="Timer" width={24} height={23} className="text-white" />
@@ -62,7 +62,7 @@ export const ProductCardTimerBar = (props: ProductCardTimerBarProps) => {
 					Termina em:
 				</span>{' '}
 				<span
-					className="w-[58px] text-sm leading-none font-semibold text-[#191A45]"
+					className="text-info-100 w-14 text-sm leading-none font-semibold"
 					style={{ color: layout?.textColor }}
 				>
 					{pad(hours)}:{pad(minutes)}:{pad(seconds)}

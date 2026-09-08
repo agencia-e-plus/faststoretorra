@@ -32,7 +32,7 @@ const SizeItem = ({
 					'text-neutral-1 grid h-9 place-content-center border px-2 text-sm transition-all',
 					inStock && !isSelected && 'border-neutral-4 hover:border-neutral-0',
 					!inStock &&
-						'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative overflow-hidden border after:absolute after:top-0 after:right-0 after:h-px after:w-[150%] after:origin-right after:-rotate-45',
+						'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative overflow-hidden border after:absolute after:top-0 after:right-0 after:h-px after:w-full after:origin-right after:-rotate-45',
 					inStock && isSelected && 'bg-primary-700 text-white',
 					!inStock && isSelected && 'border-danger-500 border!',
 				)}

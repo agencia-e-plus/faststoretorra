@@ -28,7 +28,7 @@ export const MenuBody = ({ navItemsProps, links = [] }: Props) => {
 		<Drawer open={menuVisible} onClose={dismiss} sideClassName="!bg-white">
 			<div className={`flex h-dvh min-h-full w-full flex-col overflow-auto bg-white`}>
 				{/* Mobile menu header */}
-				<div className="grid grid-cols-3 items-center py-[18px] pr-9 pl-4 md:hidden">
+				<div className="desktop:hidden grid grid-cols-3 items-center py-5 pr-9 pl-4">
 					{/* Menu */}
 					<MenuButton />
 
@@ -42,7 +42,7 @@ export const MenuBody = ({ navItemsProps, links = [] }: Props) => {
 					</div>
 				</div>
 
-				<div className="bg-primary-700 flex w-full items-center gap-2 border-b border-white px-[17px] py-[15px]">
+				<div className="bg-primary-700 flex w-full items-center gap-2 border-b border-white px-4 py-4">
 					<User isWhite />
 				</div>
 

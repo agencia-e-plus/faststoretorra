@@ -44,7 +44,7 @@ export function Step({
 	...props
 }: { currentIndex?: number } & HTMLAttributes<HTMLSpanElement>) {
 	return (
-		<span data-step className={twMerge('carousel-step', _className?.toString())} {...props}>
+		<span data-step className={twMerge('inline-flex', _className?.toString())} {...props}>
 			{currentIndex}
 		</span>
 	);

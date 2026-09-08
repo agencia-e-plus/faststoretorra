@@ -155,7 +155,7 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div className="mx-auto flex w-full max-w-[1220px] flex-col gap-6 px-4 md:px-0">
+			<div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 md:px-0">
 				<div className="flex flex-col items-center gap-y-1 max-sm:items-start lg:items-start">
 					<h2 className="text-neutral-0 text-2xl font-bold">Aproveite e compre junto</h2>
 					<span className="text-neutral-1">Para completar selecione o seu tamanho</span>
@@ -216,7 +216,7 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 						/>
 					</div>
 
-					<div className="bg-neutral-4/20 flex h-[375px] w-[300px] flex-col items-center justify-center p-10 max-lg:h-auto lg:self-start">
+					<div className="bg-neutral-4/20 flex h-96 w-72 flex-col items-center justify-center p-10 max-lg:h-auto lg:self-start">
 						<span className="text-neutral-0 text-lg">Compre tudo por</span>
 						<strong className="text-primary-700 mt-1 text-2xl font-extrabold">
 							{formatPrice(totalPrice)}
@@ -230,7 +230,7 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 							className={twMerge(
 								'buy-together-buy-button text-neutral-1 outline-neutral-1 mt-6 h-12 w-full px-4 py-3 font-bold outline outline-1 transition-colors',
 								'hover:bg-success-600 hover:text-white hover:outline-none',
-								'hover:disabled:border-neutral-1 hover:disabled:text-neutral-1 hover:disabled:border hover:disabled:bg-[#DDD]',
+								'hover:disabled:border-neutral-1 hover:disabled:text-neutral-1 hover:disabled:bg-neutral-4 hover:disabled:border',
 							)}
 						>
 							Comprar tudo

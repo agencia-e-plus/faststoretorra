@@ -11,8 +11,8 @@ export interface FooterPaymentSocialRowProps {
 export const FooterPaymentSocialRow = (props: FooterPaymentSocialRowProps) => {
 	const { paymentMethods, socialLinks } = props;
 	return (
-		<div className="flex flex-col items-start justify-start gap-[21px] px-[19px] lg:mx-auto lg:flex-row lg:items-center lg:gap-14 lg:py-[17px]">
-			<div className="border-neutral-4 flex w-full flex-col items-start gap-2 border-t pt-[21px] lg:w-fit lg:flex-row lg:items-center lg:border-none lg:pt-0">
+		<div className="flex flex-col items-start justify-start gap-5 px-5 lg:mx-auto lg:flex-row lg:items-center lg:gap-14 lg:py-4">
+			<div className="border-neutral-4 flex w-full flex-col items-start gap-2 border-t pt-5 lg:w-fit lg:flex-row lg:items-center lg:border-none lg:pt-0">
 				<span className="font-lato text-neutral-2 font-bold">FORMAS DE PAGAMENTO</span>
 				<div className="flex flex-wrap gap-2">
 					{paymentMethods.map(({ image, alt }, index) => (
@@ -22,14 +22,14 @@ export const FooterPaymentSocialRow = (props: FooterPaymentSocialRowProps) => {
 							alt={alt}
 							width={32}
 							height={20}
-							className="h-5 w-[28px] lg:h-auto lg:w-[35px]"
+							className="h-5 w-7 lg:h-auto lg:w-9"
 							unoptimized
 						/>
 					))}
 				</div>
 			</div>
 
-			<div className="border-neutral-4 flex w-full flex-col items-start gap-2 border-t pt-[21px] lg:w-fit lg:flex-row lg:items-center lg:border-none lg:pt-0">
+			<div className="border-neutral-4 flex w-full flex-col items-start gap-2 border-t pt-5 lg:w-fit lg:flex-row lg:items-center lg:border-none lg:pt-0">
 				<span className="font-lato text-neutral-2 font-bold">REDES SOCIAIS</span>
 				<div className="flex flex-wrap gap-2">
 					{socialLinks.map((item, index) => {
@@ -45,8 +45,8 @@ export const FooterPaymentSocialRow = (props: FooterPaymentSocialRowProps) => {
 								aria-label={item.text ?? item.href}
 							>
 								<span
-									className="flex h-[28px] w-[28px] items-center justify-center rounded-full"
-									style={{ backgroundColor: item.bgColor ?? '#ffffff' }}
+									className="flex h-7 w-7 items-center justify-center rounded-full bg-white"
+									style={item.bgColor ? { backgroundColor: item.bgColor } : undefined}
 								>
 									<Icon
 										id={item.icon}

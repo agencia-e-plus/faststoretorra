@@ -26,13 +26,13 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 	});
 
 	return (
-		<div className="fixed right-0 bottom-0 h-full w-[95%] max-w-[1052px] bg-white px-[14px] py-10 transition-transform duration-300 md:w-4/5 lg:px-6 lg:py-7">
-			<div className="flex h-full max-h-none flex-col md:max-h-[874px]">
-				<h3 className="text-neutral-0 mb-2 flex h-[36px] w-full items-center justify-between text-base font-bold lg:text-2xl">
+		<div className="fixed right-0 bottom-0 h-full w-full max-w-6xl bg-white px-3.5 py-10 transition-transform duration-300 md:w-4/5 lg:px-6 lg:py-7">
+			<div className="flex h-full max-h-none flex-col md:max-h-none">
+				<h3 className="text-neutral-0 mb-2 flex h-9 w-full items-center justify-between text-base font-bold lg:text-2xl">
 					<span>Resultado do Filtro</span>
 
 					<Button
-						className="top-10 right-[10px] flex h-6 w-6 items-center justify-center lg:top-1 lg:right-[14px]"
+						className="top-10 right-2 flex h-6 w-6 items-center justify-center lg:top-1 lg:right-3"
 						onClick={onClose}
 						aria-label="Fechar modal de similares"
 					>
@@ -41,8 +41,8 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 				</h3>
 
 				<div className="flex h-full w-full flex-col lg:flex-row lg:justify-between">
-					<div className="mb-[14px] flex w-full max-w-[379px] flex-col lg:mr-7 lg:max-w-[321px] lg:min-w-[321px]">
-						<div className="w-full bg-[#F2F2F2] p-2 lg:px-[14px] lg:pt-3 lg:pb-5">
+					<div className="mb-3 flex w-full max-w-sm flex-col lg:mr-7 lg:max-w-xs lg:min-w-xs">
+						<div className="bg-grey-101 w-full p-2 lg:px-3.5 lg:pt-3 lg:pb-5">
 							<ProductCard
 								product={product}
 								renderSimilars={false}
@@ -59,10 +59,10 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 									? selectedProductsSimilarsFiltered.length > 2
 									: selectedProductsSimilarsFiltered.length > 7
 							}
-							className="similars-gallery group/similars mb-2 grid max-h-[568px] w-full grid-cols-2 gap-2 gap-y-6 data-[scrolling=true]:pr-1 lg:mt-0 lg:mb-3 lg:max-h-[874px] lg:grid-cols-[repeat(auto-fill,minmax(195px,1fr))] lg:gap-3 lg:gap-y-5 lg:data-[scrolling=true]:pr-2"
+							className="group/similars mb-2 grid max-h-screen w-full grid-cols-2 gap-2 gap-y-6 overflow-y-auto data-[scrolling=true]:pr-1 lg:mt-0 lg:mb-3 lg:max-h-none lg:grid-cols-3 lg:gap-3 lg:gap-y-5 lg:data-[scrolling=true]:pr-2"
 						>
 							{selectedProductsSimilarsFiltered.map((similar: Product) => (
-								<div key={similar.id} className="w-full max-w-[178px] lg:max-w-[195px]">
+								<div key={similar.id} className="w-full max-w-48 lg:max-w-48">
 									<ProductCard product={similar} renderSimilars={false} />
 								</div>
 							))}
@@ -128,7 +128,7 @@ export const SimilarsDrawerTrigger = ({ product, renderSimilars }: { product: Pr
 	return (
 		<Button
 			data-active={active ? '' : undefined}
-			className="invisible flex h-[30px] w-full items-center justify-center bg-[#003A70] font-bold text-white data-active:visible lg:h-[34px]"
+			className="bg-info-300 invisible flex h-8 w-full items-center justify-center font-bold text-white data-active:visible lg:h-9"
 			onClick={handleClick}
 		>
 			<Icon id="TableSearch" width={20} height={20} className="text-white" />

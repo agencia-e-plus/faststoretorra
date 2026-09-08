@@ -44,7 +44,7 @@ export const BannerSlider = (props: BannerSliderProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div id={sliderId} className="relative flex">
-				<Slider className="carousel carousel-center col-span-full row-span-full w-full gap-6">
+				<Slider className="col-span-full row-span-full flex w-full snap-x snap-mandatory gap-6 overflow-x-auto">
 					{images.map((image, idx) => (
 						<BannerSliderSlideItem
 							key={`${image.desktop}-${image.mobile}-${idx}`}

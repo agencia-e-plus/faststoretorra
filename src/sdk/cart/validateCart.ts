@@ -4,8 +4,8 @@ import {
 	type IStoreOffer,
 	type ValidateCartMutationMutation,
 	type ValidateCartMutationMutationVariables,
-} from '@faststore/core/api';
-import { sessionStore_unstable as sessionStore } from '@faststore/core/experimental';
+} from 'src/faststore/api';
+import { sessionStore_unstable as sessionStore } from 'src/faststore/experimental';
 
 import type { CartItemProps, CartProps } from '../../hooks/useCart';
 
@@ -23,7 +23,7 @@ function cartToValidateInput(cart: CartProps): IStoreCart {
 	return {
 		order: {
 			orderNumber: cart.id,
-			shouldSplitItem: cart.shouldSplitItem,
+			shouldSplitItem: cart.shouldSplitItem ?? null,
 			acceptedOffer: cart.items.map(
 				({ price, listPrice, seller, quantity, itemOffered }): IStoreOffer => ({
 					price,

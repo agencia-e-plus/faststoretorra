@@ -1,4 +1,4 @@
-import { usePage, isPDP, isPLP, PDPContext, PLPContext } from '@faststore/core';
+import { usePage, isPDP, isPLP, PDPContext, PLPContext } from 'src/faststore/core';
 import type { StoreBreadcrumbList } from '@faststore/api';
 import { EMPTY_BREADCRUMB } from './resolveSearchResultBreadcrumb';
 

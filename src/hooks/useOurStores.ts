@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-import { gql } from '@faststore/core/api';
-import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
+import { OurStoresDocument } from 'src/faststore/api';
+import { useLazyQuery_unstable as useLazyQuery } from 'src/faststore/experimental';
 
 import type { OurStore } from '../sdk/partoo/our-stores/types';
 
@@ -51,57 +51,6 @@ interface GraphQLOurStore {
 	}>;
 	status: string;
 }
-
-const ourStoresQuery = gql(`
-  query OurStores($lat: Float, $lon: Float) {
-    ourStores(lat: $lat, lon: $lon) {
-      name
-      city
-      address2
-      addressFull
-      zipcode
-      region
-      openHours {
-        monday
-        tuesday
-        wednesday
-        thursday
-        friday
-        saturday
-        sunday
-      }
-      specificHours {
-        open {
-          startsAt
-          openHours
-        }
-        close {
-          startsAt
-          openHours
-        }
-      }
-      contacts {
-        email
-        phoneNumbers
-        name
-        fax
-        partooPhoneNumber
-      }
-      dist
-      lat
-      lon
-      neighborhood
-      customFields {
-        id
-        type
-        order
-        name
-        value
-      }
-      status
-    }
-  }
-`);
 
 function mapGraphQLStore(store: GraphQLOurStore): OurStore {
 	return {
@@ -151,23 +100,27 @@ export interface UseOurStoresResult {
 	refetch: (coords?: { lat: number; lon: number }) => void;
 }
 
+type OurStoresQueryVariables = {
+	lat?: number;
+	lon?: number;
+};
+
 export const useOurStores = (): UseOurStoresResult => {
 	const [stores, setStores] = useState<OurStore[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<Error | null>(null);
 
-	const [fetchStores, { data, error: queryError }] = useLazyQuery<OurStoresQueryData>(ourStoresQuery, {
-		fetchPolicy: 'network-only',
-	});
+	const [fetchStores, { data, error: queryError }] = useLazyQuery<OurStoresQueryData, OurStoresQueryVariables>(
+		OurStoresDocument,
+		{},
+	);
 
 	const loadStores = useCallback(
 		(coords?: { lat: number; lon: number }) => {
 			setLoading(true);
 			setError(null);
 
-			void fetchStores({
-				variables: coords ? { lat: coords.lat, lon: coords.lon } : {},
-			});
+			void fetchStores(coords ?? {});
 		},
 		[fetchStores],
 	);

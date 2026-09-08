@@ -14,7 +14,7 @@ const DescriptionSEOBody = ({ content }: { content: string }) => {
 	const sanitized = useMemo(() => stripHtmlClassAttributes(content), [content]);
 
 	return (
-		<div className="relative mx-8 mb-10 flex max-w-[1220px] gap-[30px] px-8 md:mx-auto md:px-4">
+		<div className="relative mx-8 mb-10 flex max-w-7xl gap-8 px-8 md:mx-auto md:px-4">
 			<details className="peer group absolute bottom-0 translate-y-full">
 				<summary className="text-neutral-1 font-lato border-neutral-1 cursor-pointer list-none border px-6 py-2 text-sm">
 					<span className="group-open:hidden">Ver descrição completa</span>
@@ -23,9 +23,9 @@ const DescriptionSEOBody = ({ content }: { content: string }) => {
 			</details>
 			<RichText
 				content={sanitized}
-				className="description text-grey-500 h-[128px] overflow-hidden pb-5 peer-open:h-auto"
+				className="text-grey-500 [&_h2]:text-neutral-0 [&_h3]:text-neutral-0 [&_p]:text-neutral-1 h-32 overflow-hidden pb-5 peer-open:h-auto [&_a]:underline [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:leading-none [&_h2]:font-extrabold [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:leading-none [&_h3]:font-bold [&_p]:mb-3.5"
 			/>
-			<div className="absolute bottom-0 h-10 w-[calc(100%-40px)] bg-linear-to-b from-transparent to-white" />
+			<div className="absolute right-0 bottom-0 left-0 h-10 bg-linear-to-b from-transparent to-white" />
 		</div>
 	);
 };

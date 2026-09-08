@@ -13,7 +13,7 @@ interface DataTable {
 }
 
 const TableHead = ({ head }: { head: string[] }) => (
-	<thead className="bg-[#EDEBEB]">
+	<thead className="bg-neutral-4">
 		<tr>
 			{head.map((column) => (
 				<th
@@ -21,7 +21,7 @@ const TableHead = ({ head }: { head: string[] }) => (
 					className="text-info-100 relative py-2 pr-5 pl-5 text-left text-sm font-bold group-first:pl-3 lg:pr-10 lg:whitespace-nowrap"
 				>
 					{column}
-					<div className="absolute top-1/2 right-0 h-5 w-px -translate-y-1/2 bg-[#BEBEBE] group-last:hidden" />
+					<div className="bg-grey-103 absolute top-1/2 right-0 h-5 w-px -translate-y-1/2 group-last:hidden" />
 				</th>
 			))}
 		</tr>
@@ -34,11 +34,11 @@ const TableBody = ({ body }: { body: (string | ReactNode | undefined)[][] }) => 
 			<tr key={rowIndex} className="group/tr relative">
 				{row.map((cell, cellIndex) => (
 					<td key={cellIndex} className="group">
-						<span className="relative block w-full py-2 pr-5 pl-5 text-sm font-light text-[#767676] group-first:pl-3 lg:pr-10">
+						<span className="text-grey-102 relative block w-full py-2 pr-5 pl-5 text-sm font-light group-first:pl-3 lg:pr-10">
 							{cell}
-							<div className="absolute top-1/2 right-0 h-5 w-px -translate-y-1/2 bg-[#BEBEBE] group-last:hidden" />
+							<div className="bg-grey-103 absolute top-1/2 right-0 h-5 w-px -translate-y-1/2 group-last:hidden" />
 						</span>
-						<div className="absolute bottom-0 left-1/2 h-px w-full max-w-[calc(100%-32px)] -translate-x-1/2 bg-[#BEBEBE] group-last/tr:hidden" />
+						<div className="bg-grey-103 absolute bottom-0 left-1/2 h-px w-full max-w-full -translate-x-1/2 group-last/tr:hidden" />
 					</td>
 				))}
 			</tr>
@@ -115,12 +115,12 @@ export const ProductSkuAndSimilars = () => {
 	if (!dataTables.length) return null;
 
 	return (
-		<div className="mt-11 mb-[60px] flex w-full flex-col items-start gap-5 lg:flex-row lg:justify-center lg:gap-2">
+		<div className="mt-11 mb-16 flex w-full flex-col items-start gap-5 lg:flex-row lg:justify-center lg:gap-2">
 			{dataTables.map((table) => (
-				<div key={table.title} className="flex grow flex-col lg:max-w-[700px]">
+				<div key={table.title} className="flex grow flex-col lg:max-w-2xl">
 					<h2 className="text-info-100 font-inter mb-2 font-bold">{table.title}</h2>
 					<div className="w-full overflow-hidden rounded-md">
-						<table className="w-full border-l-[5px] border-l-[#F27237]">
+						<table className="border-l-primary-400 w-full border-l-4">
 							<TableHead head={table.head} />
 							<TableBody body={table.body} />
 						</table>

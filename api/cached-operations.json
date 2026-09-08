@@ -1,0 +1,17 @@
+[
+  "ClientManyProductsQuery",
+  "ClientProductQuery",
+  "ClientSearchSuggestionsQuery",
+  "ClientShippingSimulationQuery",
+  "ServerProductQuery",
+  "ServerCollectionPageQuery",
+  "OurStores",
+  "MasterdataCouponExists",
+  "OrderFormCoupon",
+  "OrderFormTotals",
+  "GetCrossSellingIds",
+  "GetIntelligentSearchFacets",
+  "GetProductAnalysisCategoryTree",
+  "GetProductAnalysisSearch",
+  "Wishlist"
+]

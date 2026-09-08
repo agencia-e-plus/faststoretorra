@@ -25,20 +25,20 @@ export const SealSearch = ({ onSearch }: SealSearchProps) => {
 	return (
 		<form
 			onSubmit={handleSubmit}
-			className="border-info-100 mx-auto flex h-[46px] max-w-[594px] overflow-hidden rounded-xl border"
+			className="border-info-100 mx-auto flex h-12 max-w-xl overflow-hidden rounded-xl border"
 		>
 			<input
 				id="seal"
 				name="seal"
-				className="text-info-100 placeholder:text-info-100 h-full w-full flex-1 border-none px-4 font-[Inter] text-sm outline-none placeholder:text-[10px] md:placeholder:text-sm"
+				className="text-info-100 placeholder:text-info-100 h-full w-full flex-1 border-none px-4 font-sans text-sm outline-none placeholder:text-xs md:placeholder:text-sm"
 				type="text"
 				placeholder="...digite o nome ou número da condição"
 				value={value}
 				onChange={(event) => handleInput(event.target.value)}
 			/>
-			<button type="submit" className="bg-primary-700 flex min-w-[129px] items-center justify-center gap-3">
+			<button type="submit" className="bg-primary-700 flex min-w-32 items-center justify-center gap-3">
 				<Icon className="text-white" id="MagnifyingGlassProductAnalysis" width={15} height={15} />
-				<span className="font-[Inter] font-bold text-white">Buscar</span>
+				<span className="font-sans font-bold text-white">Buscar</span>
 			</button>
 		</form>
 	);

@@ -28,19 +28,19 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 		<div
 			className={twMerge(
 				'relative flex w-full items-center',
-				isCheckoutLayout2 && 'mt-9 justify-center gap-[14px] max-sm:px-4',
+				isCheckoutLayout2 && 'mt-9 justify-center gap-3 max-sm:px-4',
 				value >= max && isCheckoutLayout2 && 'mt-3!',
 			)}
 		>
 			<div
 				className={twMerge(
-					'relative flex h-[6px] w-full items-center bg-[#e2e2e2]',
-					isCheckoutLayout2 && 'max-sm:max-w-[265px]!',
+					'bg-neutral-4 relative flex h-1.5 w-full items-center',
+					isCheckoutLayout2 && 'max-sm:max-w-64!',
 				)}
 				style={container}
 			>
 				{/* Bar */}
-				<div className="h-full bg-[#1e1f44]" style={{ ...bar, width: left }} />
+				<div className="bg-info-100 h-full" style={{ ...bar, width: left }} />
 
 				{/* Dot */}
 				{variant === 'isCheckoutLayout2' ? (
@@ -55,7 +55,7 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 					</div>
 				) : (
 					<span
-						className="absolute left-0 -translate-x-1/2 rounded-full bg-[#1e1f44]"
+						className="bg-info-100 absolute left-0 -translate-x-1/2 rounded-full"
 						style={{ ...dot, left }}
 					/>
 				)}
@@ -63,7 +63,7 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 				{/* Current value */}
 				{value < max && variant !== 'isCheckoutLayout2' && (
 					<span
-						className='text-neutral-2 data-[checkout="true"]:text-secondary-700 absolute bottom-[calc(100%+8px)] -translate-x-1/2 text-xs data-[checkout="true"]:font-bold data-[position-left="true"]:-translate-x-full'
+						className='text-neutral-2 data-[checkout="true"]:text-secondary-700 absolute bottom-full mb-2 -translate-x-1/2 text-xs data-[checkout="true"]:font-bold data-[position-left="true"]:-translate-x-full'
 						data-checkout={isCheckout}
 						data-position-left={value > max * 0.7}
 						style={{ left }}
@@ -73,7 +73,7 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 				)}
 
 				{!isCheckoutLayout2 && (
-					<span className={twMerge('text-neutral-2 font-lato absolute top-[calc(100%+8px)] right-0 text-xs')}>
+					<span className={twMerge('text-neutral-2 font-lato absolute top-full right-0 mt-2 text-xs')}>
 						{value >= max ? (
 							<span
 								className='data-[checkout="true"]:text-primary-700 font-bold'
@@ -95,7 +95,7 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 				{isCheckoutLayout2 && value >= max && (
 					<span
 						className={twMerge(
-							'text-neutral-2 font-lato absolute top-[calc(100%+3px)] right-0 translate-x-1/2 text-xs',
+							'text-neutral-2 font-lato absolute top-full right-0 mt-1 translate-x-1/2 text-xs',
 						)}
 					>
 						<span className='data-[checkout="true"]:text-primary-700 font-bold' data-checkout={isCheckout}>
@@ -110,7 +110,7 @@ export function ProgressBar({ value, max, currency, locale, styles, variant }: P
 			{isCheckoutLayout2 && value < max && (
 				<span
 					className={twMerge(
-						'text-neutral-2 font-lato top-[calc(100%+8px)] right-0 text-xs',
+						'text-neutral-2 font-lato top-full right-0 mt-2 text-xs',
 						variant === 'isCheckoutLayout2' ? '' : 'absolute',
 					)}
 				>

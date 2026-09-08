@@ -112,16 +112,16 @@ export const Newsletter = (props: NewsletterProps) => {
 	return (
 		<Section {...sectionProps}>
 			<div
-				className="bg-secondary-700 relative mt-13 flex w-full flex-col pt-[100px] lg:pt-[84px]"
+				className="bg-secondary-700 relative mt-13 flex w-full flex-col pt-24 lg:pt-20"
 				style={{
 					clipPath: 'polygon(0 calc((100vw * 100) / 1980),100% 0,100% 100%,0 100%)',
 				}}
 			>
-				<div className="mx-auto -mt-8 flex w-full max-w-[1079px] flex-col items-center justify-between gap-9 px-6 pb-10 lg:mt-3 lg:flex-row-reverse lg:gap-0 lg:px-0">
-					<div className="flex w-full flex-col items-center gap-1 lg:max-w-[420px] lg:items-start">
+				<div className="mx-auto -mt-8 flex w-full max-w-6xl flex-col items-center justify-between gap-9 px-6 pb-10 lg:mt-3 lg:flex-row-reverse lg:gap-0 lg:px-0">
+					<div className="flex w-full flex-col items-center gap-1 lg:max-w-md lg:items-start">
 						<div className="flex flex-col items-center gap-1 lg:flex-row lg:gap-2">
 							<Icon id="Email" width={29} height={20} />
-							<p className="font-lato text-center text-[23px] font-extrabold text-white">
+							<p className="font-lato text-center text-2xl font-extrabold text-white">
 								{newsletter.title ?? 'Cadastre-se em nossa Newsletter'}
 							</p>
 						</div>
@@ -129,11 +129,11 @@ export const Newsletter = (props: NewsletterProps) => {
 							{newsletter.subtitle ?? 'Cadastre-se e receba promoções, novidades e ofertas exclusivas.'}
 						</p>
 						{feedBackMessage !== '' ? (
-							<div className="flex h-[106px] w-full items-center justify-center">
+							<div className="flex h-28 w-full items-center justify-center">
 								<span className="text-lg text-white">{feedBackMessageFormatted}</span>
 							</div>
 						) : (
-							<form onSubmit={onSubmit} className="w-full max-w-[378px] lg:max-w-[440px]">
+							<form onSubmit={onSubmit} className="w-full max-w-sm lg:max-w-md">
 								<div className="relative flex w-full">
 									<div className="relative flex w-full flex-col">
 										<label htmlFor="email" className="font-lato mb-2 ml-3 text-sm text-white">
@@ -144,14 +144,14 @@ export const Newsletter = (props: NewsletterProps) => {
 											<input
 												id="email"
 												ref={emailInputRef}
-												className={`font-lato h-full w-full max-w-[266px] bg-white px-5 text-xs outline-none ${
+												className={`font-lato h-full w-full max-w-xs bg-white px-5 text-xs outline-none ${
 													errors.LGPD || errors.email ? 'border-primary-700 border' : ''
 												}`}
 												placeholder="seuemail@seuemail.com.br"
 											/>
 											<Button
 												type="submit"
-												className="bg-primary-700 hover:bg-primary-500 font-lato h-12 max-h-12 max-w-[112px] px-6 text-center font-bold text-white transition-colors hover:text-white"
+												className="bg-primary-700 hover:bg-primary-500 font-lato h-12 max-h-12 max-w-28 px-6 text-center font-bold text-white transition-colors hover:text-white"
 											>
 												Cadastrar
 											</Button>
@@ -170,7 +170,7 @@ export const Newsletter = (props: NewsletterProps) => {
 										className="peer checked:bg-success-700 relative h-4 w-4 shrink-0 appearance-none bg-white text-white"
 									/>
 									<svg
-										className="pointer-events-none absolute ml-[2px] hidden h-3 w-3 peer-checked:block"
+										className="pointer-events-none absolute ml-0.5 hidden h-3 w-3 peer-checked:block"
 										xmlns="http://www.w3.org/2000/svg"
 										viewBox="0 0 24 24"
 										fill="none"
@@ -184,13 +184,13 @@ export const Newsletter = (props: NewsletterProps) => {
 									</svg>
 									<label
 										htmlFor="LGPD"
-										className="font-lato inline-block max-w-[260px] pl-1 text-xs text-white lg:max-w-full"
+										className="font-lato inline-block max-w-64 pl-1 text-xs text-white lg:max-w-full"
 									>
 										Permito o recebimento por e-mail de promoções e novidades das Lojas Torra
 									</label>
 								</div>
 								{errors.LGPD && (
-									<span className="font-lato inline-block pl-4 text-[11px] leading-3 text-red-500">
+									<span className="font-lato inline-block pl-4 text-xs leading-3 text-red-500">
 										{errors.LGPD}
 									</span>
 								)}
@@ -198,7 +198,7 @@ export const Newsletter = (props: NewsletterProps) => {
 						)}
 					</div>
 
-					<div className="flex w-full flex-col items-center gap-4 lg:max-w-[500px] lg:flex-row">
+					<div className="flex w-full flex-col items-center gap-4 lg:max-w-lg lg:flex-row">
 						<Image
 							src={app.qrCode}
 							width={122}
@@ -212,7 +212,7 @@ export const Newsletter = (props: NewsletterProps) => {
 								<Icon id="Iphone" width={18} height={31} className="text-primary-700" />
 								<span className="font-lato text-2xl font-extrabold text-white">Baixe o App</span>
 							</div>
-							<span className="font-lato mb-[14px] block text-sm text-white">
+							<span className="font-lato mb-3 block text-sm text-white">
 								Disponível para Android e IOs
 							</span>
 							<div className="flex gap-1">

@@ -50,8 +50,8 @@ export const Benefits = (props: BenefitsProps) => {
 		<Section {...sectionProps}>
 			<div id={id} className="bg-neutral-5 relative py-3">
 				<h1 className="text-primary-500 sr-only">Lojas Torra</h1>
-				<div className="mx-2 my-0 lg:mx-auto lg:max-w-[1222px]">
-					<Slider className="carousel carousel-center flex items-center justify-between overflow-x-auto">
+				<div className="mx-2 my-0 lg:mx-auto lg:max-w-7xl">
+					<Slider className="flex snap-x snap-mandatory items-center justify-between overflow-x-auto">
 						{benefits?.map(({ title, label, icon, width, height, link }, index) => {
 							const inner = (
 								<>
@@ -76,7 +76,7 @@ export const Benefits = (props: BenefitsProps) => {
 								<SliderItem
 									key={`${title}-${index}`}
 									index={index}
-									className="carousel-item lg:not-last:border-neutral-4 w-full justify-center lg:flex lg:w-fit lg:items-center lg:px-11 lg:not-last:border-r lg:not-last:border-solid lg:first:pl-0 lg:last:pr-0"
+									className="lg:not-last:border-neutral-4 w-full shrink-0 snap-start justify-center lg:flex lg:w-fit lg:shrink lg:items-center lg:px-11 lg:not-last:border-r lg:not-last:border-solid lg:first:pl-0 lg:last:pr-0"
 								>
 									<div className="flex max-w-full items-center justify-center gap-x-2">
 										{link ? (

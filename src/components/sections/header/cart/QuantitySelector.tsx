@@ -15,12 +15,12 @@ function QuantitySelector({ handleUpdateQuantity, quantity, disabled, loading, v
 	const increment = () => handleUpdateQuantity(quantity + 1);
 
 	return (
-		<div className="border-neutral-4 flex h-8 w-[97px] border">
+		<div className="border-neutral-4 flex h-8 w-24 border">
 			{/* - */}
 			<Button
 				type="button"
 				aria-label={`Diminuir quantidade do produto para ${Math.max(0, quantity - 1)}`}
-				className={twMerge('text-neutral-1 px-[10px] text-sm')}
+				className={twMerge('text-neutral-1 px-2.5 text-sm')}
 				onClick={decrement}
 				disabled={disabled || quantity === 0}
 				loading={loading}
@@ -55,9 +55,9 @@ function QuantitySelector({ handleUpdateQuantity, quantity, disabled, loading, v
 				type="button"
 				aria-label={`Aumentar quantidade do produto para ${quantity + 1} unidades`}
 				className={twMerge(
-					'text-neutral-1 px-[10px]',
+					'text-neutral-1 px-2.5',
 					variant === 'checkout' && 'text-sm font-extrabold',
-					variant === 'checkout2' && 'bg-[#F4F4F4]',
+					variant === 'checkout2' && 'bg-neutral-4',
 				)}
 				onClick={increment}
 				disabled={disabled}

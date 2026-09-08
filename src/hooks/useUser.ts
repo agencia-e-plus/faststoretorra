@@ -1,12 +1,6 @@
-export const useUser = () => {
-	// TODO: Obter dados da API de usuário
+import { useSession_unstable } from '../faststore/experimental';
 
-	return {
-		user: {
-			value: {
-				email: 'teste@teste.com',
-				givenName: 'John',
-			},
-		},
-	};
+export const useUser = () => {
+	const { person } = useSession_unstable();
+	return { user: { value: person } };
 };

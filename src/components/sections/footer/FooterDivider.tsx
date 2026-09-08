@@ -7,6 +7,6 @@ export const FooterDivider = (props: FooterDividerProps) => {
 	return isMobile ? (
 		<div className="w-full border-b border-white" />
 	) : (
-		<div className="border-neutral-4 h-[296px] border-l" />
+		<div className="border-neutral-4 h-72 border-l" />
 	);
 };

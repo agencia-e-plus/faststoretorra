@@ -1,3 +1,5 @@
+'use client';
+
 import { OurStores as OurStoresComponent } from './OurStores';
 import type { OurStoresProps } from './our-stores.types';
 

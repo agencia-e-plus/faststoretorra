@@ -24,10 +24,10 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 	const currentProductGroupID = product.isVariantOf.productGroupID;
 
 	return (
-		<div className="mt-4 min-h-[65px] max-w-[95%] pl-[10px]">
-			<span className="text-grey-800 mb-1 block text-[12px]">Outras opções de cores:</span>
+		<div className="mt-4 min-h-16 max-w-full pl-2.5">
+			<span className="text-grey-800 mb-1 block text-xs">Outras opções de cores:</span>
 			<div className="relative flex items-center" id={id}>
-				<Slider className="carousel flex w-full">
+				<Slider className="flex w-full snap-x snap-mandatory overflow-x-auto">
 					{availableSimilars.map((similar, index) => {
 						const { isVariantOf, image: images, slug } = similar;
 						const { productGroupID } = isVariantOf;
@@ -39,7 +39,7 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 						return (
 							<SliderItem
 								key={similar.id}
-								className="carousel-item shrink-0 overflow-hidden px-2 first:pl-0"
+								className="shrink-0 snap-start overflow-hidden px-2 first:pl-0"
 								index={index}
 							>
 								<a
@@ -65,12 +65,12 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 					})}
 				</Slider>
 
-				<div className="absolute left-[-25px] flex items-center justify-center">
+				<div className="absolute -left-6 flex items-center justify-center">
 					<PrevButton className="p-3 disabled:hidden">
 						<Icon width={12} height={12} id="ChevronLeft" strokeWidth={3} className="text-black" />
 					</PrevButton>
 				</div>
-				<div className="absolute right-[-25px] flex items-center justify-center">
+				<div className="absolute -right-6 flex items-center justify-center">
 					<NextButton className="p-3 disabled:hidden">
 						<Icon width={12} height={12} id="ChevronRight" strokeWidth={3} className="text-black" />
 					</NextButton>

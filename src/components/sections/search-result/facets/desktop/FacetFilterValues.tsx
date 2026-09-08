@@ -53,7 +53,7 @@ function SearchField({
 	onChange: (v: string) => void;
 }) {
 	return (
-		<div className="border-neutral-4 relative mb-4 flex h-9 w-full items-center rounded-full border bg-[#FAFAFA]">
+		<div className="border-neutral-4 bg-neutral-5 relative mb-4 flex h-9 w-full items-center rounded-full border">
 			<input
 				type="search"
 				placeholder={placeholder}
@@ -139,7 +139,7 @@ export function FacetFilterValues({
 								key={domKey}
 								title={label}
 								disabled={isPending}
-								className={`border-grey-200 hover:bg-grey-100 relative flex h-8 min-w-[32px] items-center justify-center border transition-all ${
+								className={`border-grey-200 hover:bg-grey-100 relative flex h-8 min-w-8 items-center justify-center border transition-all ${
 									selected ? 'bg-primary-700 border-0 text-white' : 'text-neutral-1'
 								} ${dimmed ? 'opacity-10' : ''}`}
 								onClick={() => onToggleValue(facetKey, value)}
@@ -170,7 +170,7 @@ export function FacetFilterValues({
 
 			<div className="relative">
 				{filteredValues.length > 10 ? (
-					<details className="peer group/details absolute bottom-[2px] z-1 translate-y-full select-none">
+					<details className="peer group/details absolute bottom-0.5 z-1 translate-y-full select-none">
 						<summary className="text-primary-700 font-lato cursor-pointer list-none text-sm marker:content-none">
 							<span className="block group-open/details:hidden">Ver mais (+)</span>
 							<span className="hidden group-open/details:block">Ver menos (-)</span>
@@ -181,7 +181,7 @@ export function FacetFilterValues({
 				<div
 					className={
 						filteredValues.length > 10
-							? 'h-[366px] overflow-hidden pb-2 transition-all duration-300 peer-open:h-auto'
+							? 'h-96 overflow-hidden pb-2 transition-all duration-300 peer-open:h-auto'
 							: ''
 					}
 				>

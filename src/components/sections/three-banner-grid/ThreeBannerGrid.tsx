@@ -1,4 +1,3 @@
-import styles from '../app-torra-images.module.css';
 import { Section, SectionProps } from '../../ui/Section';
 
 export interface ThreeBannerGridImage {
@@ -26,7 +25,7 @@ export const ThreeBannerGrid = ({
 }: ThreeBannerGridProps) => {
 	return (
 		<Section {...sectionProps}>
-			<div className="mx-auto flex max-w-[1220px] flex-col items-center justify-center gap-4 px-0 pb-4">
+			<div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-4 px-0 pb-4">
 				<div
 					data-main-image-on-left={mainImageOnLeft}
 					className="relative flex w-full flex-col items-center justify-between lg:flex-row lg:data-[main-image-on-left=true]:flex-row-reverse"
@@ -58,7 +57,7 @@ export const ThreeBannerGrid = ({
 						width={ThreeImage.width}
 						height={ThreeImage.height}
 						alt=""
-						className={`relative shrink-0 ${styles.imageZoom}`}
+						className="relative right-0 shrink-0 max-xl:right-0 max-lg:right-0 max-sm:right-0 max-sm:scale-150 max-sm:py-8 max-sm:pb-8 lg:right-auto"
 						loading="lazy"
 						decoding="async"
 					/>

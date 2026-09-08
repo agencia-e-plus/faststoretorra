@@ -16,7 +16,7 @@ export const DashboardHeader = ({ sectionProps }: DashboardHeaderProps) => {
 
 	return (
 		<Section {...sectionProps} className="bg-info-100 w-full">
-			<div className="mx-auto flex max-w-[1366px] items-center px-6 xl:px-0">
+			<div className="mx-auto flex max-w-7xl items-center px-6 xl:px-0">
 				<div className="flex grow justify-center">
 					{logoImage ? (
 						<Logo image={{ ...logoImage, width: LOGO_WIDTH, height: LOGO_HEIGHT }} goToHome />

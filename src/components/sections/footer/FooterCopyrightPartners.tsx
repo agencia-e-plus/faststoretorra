@@ -13,7 +13,7 @@ export interface FooterCopyrightPartnersProps {
 export const FooterCopyrightPartners = (props: FooterCopyrightPartnersProps) => {
 	const { copyrightNotice } = props;
 	return (
-		<div className="bg-neutral-5 mt-[21px] flex w-full flex-col items-center justify-center gap-2 py-4 lg:mt-0 lg:flex-row lg:gap-14">
+		<div className="bg-neutral-5 mt-5 flex w-full flex-col items-center justify-center gap-2 py-4 lg:mt-0 lg:flex-row lg:gap-14">
 			<span className="font-lato text-neutral-1 text-sm">
 				{copyrightNotice?.trim() ? copyrightNotice : DEFAULT_COPYRIGHT}
 			</span>

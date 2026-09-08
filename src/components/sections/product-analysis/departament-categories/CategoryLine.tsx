@@ -61,16 +61,16 @@ export const CategoryLine = ({
 							>
 								<div
 									className={twMerge(
-										'flex w-fit items-center gap-2 rounded-md bg-[#ECECEC] px-[14px] py-[10px]',
-										categorySelected && lastRender !== renderQuantity && '!bg-[#767676]',
+										'bg-neutral-4 flex w-fit items-center gap-2 rounded-md px-3.5 py-2.5',
+										categorySelected && lastRender !== renderQuantity && '!bg-grey-102',
 										categorySelected &&
 											(lastRender === renderQuantity || !categoryHasChildren) &&
-											'!bg-[#F27237]',
+											'!bg-primary-400',
 									)}
 								>
 									<span
 										className={twMerge(
-											'font-inter text-sm whitespace-nowrap text-[#767676]',
+											'font-inter text-grey-102 text-sm whitespace-nowrap',
 											categorySelected && 'text-white',
 										)}
 									>
@@ -80,7 +80,7 @@ export const CategoryLine = ({
 										categorySelected ? (
 											<Icon id="X" className="text-white" width={15} height={15} />
 										) : (
-											<Icon className="text-[#767676]" id="ArrowDown" width={11} height={11} />
+											<Icon className="text-grey-102" id="ArrowDown" width={11} height={11} />
 										)
 									) : null}
 								</div>
@@ -92,17 +92,12 @@ export const CategoryLine = ({
 										.map((childCategory) => (
 											<div
 												key={childCategory.id}
-												className="ml-2 flex w-fit items-center gap-2 rounded-md bg-[#ECECEC] px-[14px] py-[10px]"
+												className="bg-neutral-4 ml-2 flex w-fit items-center gap-2 rounded-md px-3.5 py-2.5"
 											>
-												<span className="font-inter text-sm whitespace-nowrap text-[#767676]">
+												<span className="font-inter text-grey-102 text-sm whitespace-nowrap">
 													<strong>{childCategory.id} -</strong> {childCategory.name}
 												</span>
-												<Icon
-													className="text-[#767676]"
-													id="ArrowDown"
-													width={11}
-													height={11}
-												/>
+												<Icon className="text-grey-102" id="ArrowDown" width={11} height={11} />
 											</div>
 										))
 								: null}

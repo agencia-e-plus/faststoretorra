@@ -1,10 +1,10 @@
-import { useLazyQuery_unstable as useLazyQuery, useQuery_unstable as useQuery } from '@faststore/core/experimental';
+import { useLazyQuery_unstable as useLazyQuery, useQuery_unstable as useQuery } from 'src/faststore/experimental';
 import type {
 	GetProductAnalysisCategoryTreeQuery,
 	GetProductAnalysisCategoryTreeQueryVariables,
 	GetProductAnalysisSearchQuery,
 	GetProductAnalysisSearchQueryVariables,
-} from '@faststore/core/api';
+} from 'src/faststore/api';
 import {
 	GET_PRODUCT_ANALYSIS_CATEGORY_TREE_QUERY,
 	GET_PRODUCT_ANALYSIS_SEARCH_QUERY,

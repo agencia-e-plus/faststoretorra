@@ -2,7 +2,7 @@ import {
 	ClientManyProductsQueryQuery,
 	StoreAggregateOffer as CoreStoreAggregateOffer,
 	StoreBreadcrumbList,
-} from '@faststore/core/api';
+} from 'src/faststore/api';
 import { StoreOffer } from '../../extended-types';
 
 export type RootProduct = ClientManyProductsQueryQuery['search']['products']['edges'][number]['node'];

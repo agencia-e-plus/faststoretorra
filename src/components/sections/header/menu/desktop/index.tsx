@@ -4,7 +4,7 @@ import { Icon } from '../../../../ui/Icon';
 
 export const DesktopMenu = ({ items = [], gaEvent }: MenuProps) => {
 	return (
-		<div className="desktop:flex border-b-neutral-4 group-data-[micro-header=true]/header:border-neutral-4 hidden h-[70px] w-full items-center justify-center gap-0.5 border-b text-sm group-data-[micro-header=true]/header:invisible group-data-[micro-header=true]/header:absolute group-data-[micro-header=true]/header:top-[72px] group-data-[micro-header=true]/header:left-0 group-data-[micro-header=true]/header:z-50 group-data-[micro-header=true]/header:border-b group-data-[micro-header=true]/header:bg-white group-data-[micro-header=true]/header:opacity-0 peer-checked:transition-all peer-checked:duration-400 peer-checked:ease-in-out peer-checked:group-data-[micro-header=true]/header:visible! peer-checked:group-data-[micro-header=true]/header:opacity-100! peer-checked:group-data-[micro-header=true]/header:shadow-2xl">
+		<div className="desktop:flex border-b-neutral-4 group-data-[micro-header=true]/header:border-neutral-4 hidden h-18 w-full items-center justify-center gap-0.5 border-b text-sm group-data-[micro-header=true]/header:invisible group-data-[micro-header=true]/header:absolute group-data-[micro-header=true]/header:top-18 group-data-[micro-header=true]/header:left-0 group-data-[micro-header=true]/header:z-50 group-data-[micro-header=true]/header:border-b group-data-[micro-header=true]/header:bg-white group-data-[micro-header=true]/header:opacity-0 peer-checked:transition-all peer-checked:duration-400 peer-checked:ease-in-out peer-checked:group-data-[micro-header=true]/header:visible! peer-checked:group-data-[micro-header=true]/header:opacity-100! peer-checked:group-data-[micro-header=true]/header:shadow-2xl">
 			{items.map((item, index) => (
 				<DepartmentItem key={item.label?.url ?? item.label?.text ?? `department-${index}`} {...item} />
 			))}
@@ -33,7 +33,7 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 					<path id="Vector" d="M58.5 32.4093 L0.5 30.0 V5.5 L58.5 1.08529 V32.4093Z"></path>
 				</svg>
 
-				<span className="z-10 whitespace-nowrap max-[1331px]:text-xs min-[1332px]:text-sm">{label?.text}</span>
+				<span className="z-10 whitespace-nowrap max-xl:text-xs xl:text-sm">{label?.text}</span>
 
 				{hasChildren && (
 					<Icon
@@ -57,10 +57,10 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 	return (
 		<div
 			data-show-any-way={showAnyWay ? '' : undefined}
-			className="invisible absolute top-full left-0 flex max-h-[calc(100vh-176px-60px)] w-full -translate-y-px justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
+			className="invisible absolute top-full left-0 flex max-h-screen w-full -translate-y-px justify-center bg-white pb-5 opacity-0 shadow-md delay-300 duration-300 group-hover/department-item:visible group-hover/department-item:opacity-100 data-show-any-way:visible data-show-any-way:opacity-100"
 		>
-			<div className="flex w-full max-w-[1150px] flex-col gap-5">
-				<div className="scrollbar flex justify-between gap-5 overflow-auto pr-2">
+			<div className="flex w-full max-w-6xl flex-col gap-5">
+				<div className="[&::-webkit-scrollbar-track]:bg-neutral-4 [&::-webkit-scrollbar-thumb]:bg-neutral-3 flex [scrollbar-width:thin] [scrollbar-color:var(--color-neutral-3)_var(--color-neutral-4)] justify-between gap-5 overflow-auto pr-2 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar]:w-1.5">
 					{children.map((menuItem, index) => {
 						return (
 							<SubCategoryMenu

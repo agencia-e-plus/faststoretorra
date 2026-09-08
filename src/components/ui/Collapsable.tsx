@@ -21,13 +21,12 @@ const Collapsable = ({
 }: CollapsableProps) => {
 	return (
 		<div className={twMerge(className)} {...htmlAttributes}>
-			<details className={`group peer cursor-pointer select-none marker:content-[""] ${detailsClass ?? ''}`}>
+			<details className={`group peer cursor-pointer select-none marker:content-none ${detailsClass ?? ''}`}>
 				<summary className="block">{titleNode}</summary>
 			</details>
 			<div
 				className={twMerge(
-					'grid transition-all duration-300',
-					open ? 'grid-rows-[1fr] peer-open:grid-rows-[0fr]' : 'grid-rows-[0fr] peer-open:grid-rows-[1fr]',
+					'max-h-0 overflow-hidden transition-all duration-300 peer-open:max-h-screen',
 					`${contentClass ?? ''}`,
 				)}
 			>

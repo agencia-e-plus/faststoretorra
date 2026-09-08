@@ -50,7 +50,7 @@ function KitLookPartVariantSelector({ part, selectedSkuId, onSelect }: KitLookPa
 								className={twMerge(
 									'disabled:text-neutral-3 disabled:hover:text-neutral-3 text-neutral-0 bg-grey-100 relative grid place-items-center text-sm',
 									!inStock &&
-										'after:bg-neutral-3 overflow-hidden after:absolute after:top-0 after:right-0 after:h-px after:w-[150%] after:origin-right after:-rotate-45',
+										'after:bg-neutral-3 overflow-hidden after:absolute after:top-0 after:right-0 after:h-px after:w-full after:origin-right after:-rotate-45',
 									'h-9 w-9 border',
 									inStock ? 'border-neutral-4' : 'border-neutral-3',
 									selectedSkuId === null && 'hover:bg-grey-100',
@@ -61,7 +61,7 @@ function KitLookPartVariantSelector({ part, selectedSkuId, onSelect }: KitLookPa
 							>
 								{size}
 								{!inStock && (
-									<div className="bg-grey-500 absolute -top-1 -right-1 rounded-sm p-[2px]">
+									<div className="bg-grey-500 absolute -top-1 -right-1 rounded-sm p-0.5">
 										<Icon id="XMark" height={8} width={8} className="text-white" />
 									</div>
 								)}
@@ -106,12 +106,12 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 
 	return (
 		<div
-			className="border-b-grey-250 group grid grid-cols-[24px_108px_1fr] gap-x-5 gap-y-4 border-b py-4 last:border-none md:grid-rows-[100px_1fr] md:gap-y-0 lg:gap-x-4"
+			className="border-b-grey-250 group grid grid-cols-3 gap-x-5 gap-y-4 border-b py-4 last:border-none md:grid-rows-2 md:gap-y-0 lg:gap-x-4"
 			data-selected={!!selectedSkuId}
 		>
 			<button
 				type="button"
-				className="grid h-6 w-6 place-items-center border border-[#D7D7D7] group-data-[selected=true]:border-none md:row-span-2"
+				className="border-grey-250 grid h-6 w-6 place-items-center border group-data-[selected=true]:border-none md:row-span-2"
 				aria-label="Selecionar"
 				onClick={onSelectClick}
 			>
@@ -154,8 +154,8 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 				</div>
 			)}
 
-			<div className="flex flex-col gap-[10px] pr-2 md:pr-0">
-				<h2 className="font-lato text-neutral-0 line-clamp-2 min-h-[32px] text-sm font-bold">{name}</h2>
+			<div className="flex flex-col gap-2.5 pr-2 md:pr-0">
+				<h2 className="font-lato text-neutral-0 line-clamp-2 min-h-8 text-sm font-bold">{name}</h2>
 
 				<div className="text-s mb-1 flex flex-col">
 					<div className="flex flex-row items-center gap-x-2">
@@ -176,7 +176,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 							Ver descrição do produto
 						</button>
 						<Modal open={descriptionOpen} onClose={() => setDescriptionOpen(false)}>
-							<div className="absolute flex h-full w-full max-w-[700px] flex-col gap-y-3 overflow-y-auto bg-white p-10 min-[440px]:max-h-[70vh]">
+							<div className="absolute flex h-full w-full max-w-2xl flex-col gap-y-3 overflow-y-auto bg-white p-10 sm:max-h-full">
 								<button
 									type="button"
 									onClick={() => setDescriptionOpen(false)}
@@ -200,7 +200,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 			<div className="col-span-2 col-start-2 row-start-2 md:col-span-1 md:col-start-3">
 				<KitLookPartVariantSelector part={part} selectedSkuId={selectedSkuId} onSelect={onSkuSelection} />
 				{sizeAlert && (
-					<div className="bg-danger-700 mt-[15px] w-full py-1 text-center">
+					<div className="bg-danger-700 mt-4 w-full py-1 text-center">
 						<span className="font-lato block text-xs text-white">{sizeAlert}</span>
 					</div>
 				)}
@@ -254,8 +254,12 @@ export const KitLook = ({}: KitLookProps) => {
 	if (!product || parts.length === 0) return null;
 
 	return (
-		<div className="group relative mt-2 flex h-full max-w-[477px] flex-col">
-			<div className={twMerge('scrollbar-thin-rounded mb-4 overflow-auto md:pr-8 lg:max-h-[700px]')}>
+		<div className="group relative mt-2 flex h-full max-w-xl flex-col">
+			<div
+				className={twMerge(
+					'[&::-webkit-scrollbar-track]:bg-neutral-3 [&::-webkit-scrollbar-thumb]:bg-primary-700 mb-4 [scrollbar-width:thin] [scrollbar-color:var(--color-primary)_var(--color-neutral-3)] overflow-auto md:pr-8 lg:max-h-screen [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-track]:rounded',
+				)}
+			>
 				{parts.map((part) => {
 					const partId = getKitLookPartId(part);
 
@@ -270,7 +274,7 @@ export const KitLook = ({}: KitLookProps) => {
 				})}
 			</div>
 
-			<div className="bg-grey-100 border-t-grey-250 text-neutral-0 flex flex-col items-center justify-between gap-x-5 gap-y-2 rounded-[10px] border-t p-5 lg:flex-row">
+			<div className="bg-grey-100 border-t-grey-250 text-neutral-0 flex flex-col items-center justify-between gap-x-5 gap-y-2 rounded-lg border-t p-5 lg:flex-row">
 				<div>
 					<p className="text-sm">Produtos selecionados: {selectedParts.length}</p>
 					<p className="items-end gap-1 text-sm">
@@ -281,7 +285,7 @@ export const KitLook = ({}: KitLookProps) => {
 				<Button
 					type="button"
 					onClick={handleBuyLook}
-					className="bg-success-700 hover:bg-success-600 z-20 h-[41px] max-w-[251px] font-bold text-white"
+					className="bg-success-700 hover:bg-success-600 z-20 h-10 max-w-64 font-bold text-white"
 				>
 					Comprar o Look
 				</Button>

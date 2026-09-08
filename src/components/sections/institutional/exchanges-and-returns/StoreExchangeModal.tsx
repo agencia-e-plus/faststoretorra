@@ -12,16 +12,16 @@ export const StoreExchangeModal = ({ open, onClose }: StoreExchangeModalProps) =
 		<Modal
 			open={open}
 			onClose={onClose}
-			className="font-lato z-[60] pt-[30px] [&_.modal-box]:max-h-[90vh] [&_.modal-box]:w-[calc(100%-1.5rem)] [&_.modal-box]:max-w-[900px] [&_.modal-box]:overflow-hidden [&_.modal-box]:rounded-lg [&_.modal-box]:bg-transparent [&_.modal-box]:shadow-none"
+			className="font-lato z-50 pt-8 [&_[data-modal-box]]:max-h-full [&_[data-modal-box]]:w-full [&_[data-modal-box]]:max-w-4xl [&_[data-modal-box]]:overflow-hidden [&_[data-modal-box]]:rounded-lg [&_[data-modal-box]]:bg-transparent [&_[data-modal-box]]:shadow-none"
 		>
 			<div className="border-primary-700 relative w-full overflow-hidden rounded-lg border-2 bg-white p-6 text-center md:p-6 lg:p-8">
 				<div className="my-auto flex w-full flex-col items-center justify-center px-0 pb-10 text-center">
 					<h2 className="m-0">
-						<strong className="text-primary-700 flex px-8 pt-5 text-[23px]">
+						<strong className="text-primary-700 flex px-8 pt-5 text-2xl">
 							PASSO A PASSO PARA TROCAS NA LOJA FÍSICA
 						</strong>
 					</h2>
-					<p className="my-auto w-full px-0 pb-10 text-center sm:px-[46px]">
+					<p className="my-auto w-full px-0 pb-10 text-center sm:px-12">
 						Você pode fazer a troca de suas peças em qualquer uma de nossas lojas físicas, dentro do prazo
 						de até 30 dias corridos após o recebimento do pedido.
 					</p>
@@ -40,9 +40,9 @@ export const StoreExchangeModal = ({ open, onClose }: StoreExchangeModalProps) =
 							</div>
 						))}
 					</div>
-					<h4 className="m-0 flex pb-8 text-[23px] text-black">Aproveite a sua peça nova.</h4>
+					<h4 className="m-0 flex pb-8 text-2xl text-black">Aproveite a sua peça nova.</h4>
 					<a
-						className={`${actionButtonClassName} w-full max-w-[250px] px-3`}
+						className={`${actionButtonClassName} w-full max-w-64 px-3`}
 						href={FIND_STORE_URL}
 						target="_blank"
 						rel="noopener"
@@ -58,7 +58,7 @@ export const StoreExchangeModal = ({ open, onClose }: StoreExchangeModalProps) =
 				>
 					<Image
 						unoptimized
-						className="rounded-[10px]"
+						className="rounded-lg"
 						src={EXCHANGES_AND_RETURNS_IMAGES.modalClose}
 						alt="Fechar"
 						width={25}

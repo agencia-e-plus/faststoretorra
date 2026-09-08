@@ -12,6 +12,7 @@ import { useScroll } from '../../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart, CartDrawer } from './cart';
 import { MobileMenu } from './menu/mobile';
+import type { LogoProps } from '../../ui/Logo';
 
 export interface HeaderProps {
 	sectionProps: SectionProps;
@@ -21,10 +22,11 @@ export interface HeaderProps {
 	skipLazyLoadingSection?: boolean;
 	/** Autocomplete via Algolia (busca textual). Requer NEXT_PUBLIC_ALGOLIA_* em vtex.env. */
 	useAlgoliaAutocomplete?: boolean;
+	globalConfig?: Pick<LogoProps, 'image' | 'goToHome'>;
 }
 
 export const Header = (props: HeaderProps) => {
-	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
+	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false, globalConfig } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
 	const headerRef = useRef<HTMLElement>(null);
@@ -87,16 +89,16 @@ export const Header = (props: HeaderProps) => {
 				/>
 
 				{/* Top - Mobile & Desktop */}
-				<div className="bg-secondary-700 flex h-fit justify-center overflow-hidden px-4 transition-[max-height] group-data-[micro-header=true]/header:max-h-0 md:max-h-[40px]">
-					<div className="container-center flex w-full justify-between">
+				<div className="bg-secondary-700 flex h-fit justify-center overflow-hidden px-4 transition-all group-data-[micro-header=true]/header:max-h-0 md:max-h-10">
+					<div className="flex w-full max-w-7xl justify-between">
 						<AlertCarousel {...alertCarousel} />
 						<DesktopCustomLinks links={links} />
 					</div>
 				</div>
 
 				{/* Mobile navbar */}
-				<div className="desktop:hidden flex h-[136px] w-full flex-col gap-2 bg-white pr-9 pl-5 group-data-[micro-header=true]/header:h-20">
-					<div className="flex flex-row items-center justify-between py-[18px]">
+				<div className="desktop:hidden flex h-36 w-full flex-col gap-2 bg-white pr-9 pl-5 group-data-[micro-header=true]/header:h-20">
+					<div className="flex flex-row items-center justify-between py-5">
 						<MobileMenu links={links} menuProps={menu} />
 
 						<div className="hidden w-full px-5 group-data-[micro-header=true]/header:flex">
@@ -104,7 +106,7 @@ export const Header = (props: HeaderProps) => {
 						</div>
 
 						<div className="absolute left-1/2 -translate-x-1/2 group-data-[micro-header=true]/header:hidden">
-							<Logo />
+							<Logo globalConfig={globalConfig} />
 						</div>
 
 						<div className="flex items-center gap-4">
@@ -121,8 +123,8 @@ export const Header = (props: HeaderProps) => {
 				</div>
 
 				{/* Desktop - Logo, Search & buttons */}
-				<div className="relative hidden w-full items-center justify-center px-4 py-4 md:flex">
-					<div className="container-center flex h-full items-center justify-between gap-5">
+				<div className="desktop:flex relative hidden w-full items-center justify-center px-4 py-4">
+					<div className="flex h-full w-full max-w-7xl items-center justify-between gap-5">
 						<label
 							htmlFor={menuToggleId}
 							className="hidden shrink-0 cursor-pointer pr-5 group-data-[micro-header=true]/header:block"
@@ -131,7 +133,7 @@ export const Header = (props: HeaderProps) => {
 							<Icon id="Bars3" width={30} height={21} />
 						</label>
 
-						<Logo />
+						<Logo globalConfig={globalConfig} />
 
 						<Searchbar useAlgoliaAutocomplete={useAlgoliaAutocomplete} />
 
@@ -151,7 +153,12 @@ export const Header = (props: HeaderProps) => {
 			</header>
 
 			{/* Espaçador: reserva a altura do header fixo */}
-			<div aria-hidden="true" data-header-spacer="" style={headerHeight ? { height: headerHeight } : undefined} />
+			<div
+				aria-hidden="true"
+				data-header-spacer=""
+				className="md:max-desktop:h-60 desktop:h-44 h-44"
+				style={headerHeight ? { height: headerHeight } : undefined}
+			/>
 		</Section>
 	);
 };

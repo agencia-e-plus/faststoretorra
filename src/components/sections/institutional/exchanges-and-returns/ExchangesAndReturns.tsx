@@ -24,7 +24,7 @@ const ExchangeActionButtons = ({ onOpenStoreModal, className }: ExchangeActionBu
 	return (
 		<div
 			className={twMerge(
-				'bottom-[49px] left-0 z-20 flex w-full max-w-[680px] flex-col items-center justify-center gap-4 rounded-[12px] bg-white/90 px-0 md:flex-row lg:px-6 lg:py-4',
+				'bottom-12 left-0 z-20 flex w-full max-w-2xl flex-col items-center justify-center gap-4 rounded-xl bg-white/90 px-0 md:flex-row lg:px-6 lg:py-4',
 				className,
 			)}
 		>
@@ -43,14 +43,17 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 
 	return (
 		<Section {...sectionProps}>
-			<div id="content" className="font-lato container-center mx-auto w-full px-5 pb-12 lg:px-0">
-				<div className="border-neutral-4 mx-auto mb-8 w-full border-b lg:w-[861px]" />
+			<div
+				id="content"
+				className="font-lato text-neutral-1 [&_a]:text-primary-700 [&_h2]:text-neutral-0 [&_h3]:text-neutral-0 mx-auto w-full max-w-7xl px-5 pb-12 lg:px-0 [&_a]:underline [&_h2]:mt-6 [&_h2]:mb-6 [&_h2]:font-bold [&_h3]:mt-5 [&_h3]:mb-5 [&_p]:text-base [&_ul]:mb-4 [&_ul]:ml-5 [&_ul]:list-disc"
+			>
+				<div className="border-neutral-4 mx-auto mb-8 w-full border-b lg:w-full" />
 				<div className="[&_p:empty]:mt-2 [&_p:empty]:mb-2">
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-5 xl:px-0">
-							<div className="relative mt-[23px] flex w-full flex-col items-center justify-between lg:flex-row lg:items-center">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-5 xl:px-0">
+							<div className="relative mt-6 flex w-full flex-col items-center justify-between lg:flex-row lg:items-center">
 								<div className="flex flex-col items-center lg:items-start">
-									<div className="bottom-[49px] left-0 z-20 w-full max-w-[680px] rounded-[12px] bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
+									<div className="bottom-12 left-0 z-20 w-full max-w-2xl rounded-xl bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
 										<div className={proseClassName}>
 											É possível que um produto comprado fique um pouco maior ou menor do que você
 											desejava. Por isso, oferecemos facilidades para sua troca.
@@ -64,7 +67,7 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 							</div>
 							<div className="relative flex w-full flex-col items-center justify-between lg:flex-row lg:items-center">
 								<div className="flex flex-col items-center lg:items-start">
-									<div className="bottom-[49px] left-0 z-20 w-full max-w-[680px] rounded-[12px] bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
+									<div className="bottom-12 left-0 z-20 w-full max-w-2xl rounded-xl bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
 										<div className={proseClassName}>
 											<h2>
 												<strong className="text-primary-700">POLÍTICA DE TROCAS</strong>
@@ -112,7 +115,7 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 								</div>
 								<Image
 									unoptimized
-									className="h-auto w-full max-w-[654px] rounded-[10px] object-cover"
+									className="h-auto w-full max-w-2xl rounded-lg object-cover"
 									src={EXCHANGES_AND_RETURNS_IMAGES.exchangePolicy}
 									alt="POLÍTICA DE TROCAS"
 									width={654}
@@ -123,7 +126,7 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 						</div>
 					</div>
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-0 lg:pb-9 xl:px-0">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-0 lg:pb-9 xl:px-0">
 							<div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:items-center">
 								<ExchangeActionButtons
 									onOpenStoreModal={() => setIsStoreModalOpen(true)}
@@ -133,10 +136,10 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 						</div>
 					</div>
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-0 xl:px-0">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-0 xl:px-0">
 							<div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:items-center">
 								<div className="flex flex-col items-center lg:items-start">
-									<div className="bottom-[49px] left-0 z-20 w-full rounded-[12px] bg-white/90 px-0 py-4">
+									<div className="bottom-12 left-0 z-20 w-full rounded-xl bg-white/90 px-0 py-4">
 										<div className={proseClassName}>
 											<p className="text-primary-700">
 												<strong>
@@ -175,11 +178,11 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 						</div>
 					</div>
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-0 xl:px-0">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-0 xl:px-0">
 							<div className="relative flex w-full flex-col items-center justify-between lg:flex-row lg:items-center">
 								<Image
 									unoptimized
-									className="h-auto w-full max-w-[654px] rounded-[10px] object-cover"
+									className="h-auto w-full max-w-2xl rounded-lg object-cover"
 									src={EXCHANGES_AND_RETURNS_IMAGES.returnPolicy}
 									alt="POLÍTICA DE DEVOLUÇÕES"
 									width={654}
@@ -187,7 +190,7 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 									sizes="(max-width: 1023px) 100vw, 654px"
 								/>
 								<div className="flex flex-col items-center lg:items-start">
-									<div className="bottom-[49px] left-0 z-20 w-full max-w-[680px] rounded-[12px] bg-white/90 px-0 py-6 lg:px-6 lg:py-4">
+									<div className="bottom-12 left-0 z-20 w-full max-w-2xl rounded-xl bg-white/90 px-0 py-6 lg:px-6 lg:py-4">
 										<div className={proseClassName}>
 											<h2>
 												<strong className="text-primary-700">POLÍTICA DE DEVOLUÇÕES</strong>
@@ -231,10 +234,10 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 						</div>
 					</div>
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-12 xl:px-0">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-12 xl:px-0">
 							<div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:items-center">
 								<div className="flex flex-col items-center lg:items-start">
-									<div className="bottom-[49px] left-0 z-20 w-full rounded-[12px] bg-white/90 px-0 py-4">
+									<div className="bottom-12 left-0 z-20 w-full rounded-xl bg-white/90 px-0 py-4">
 										<div className={proseClassName}>
 											<p className="text-primary-700">
 												<strong>
@@ -274,11 +277,11 @@ export const ExchangesAndReturns = ({ sectionProps }: ExchangesAndReturnsProps) 
 						</div>
 					</div>
 					<div className="flex items-center justify-center">
-						<div className="mx-auto flex w-full max-w-[1220px] flex-col items-center px-5 pb-12 xl:px-0">
+						<div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 pb-12 xl:px-0">
 							<div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:items-center">
 								<ExchangeActionButtons
 									onOpenStoreModal={() => setIsStoreModalOpen(true)}
-									className="z-[60] py-0"
+									className="z-50 py-0"
 								/>
 							</div>
 						</div>

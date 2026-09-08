@@ -137,7 +137,7 @@ export const ProductCard = (props: ProductCardProps) => {
 			: null;
 
 	const rootClassName = [
-		'group/slide h-full w-full rounded-b-[6px] p-0 opacity-100 transition-opacity max-lg:group-data-not-visible/slide:opacity-50',
+		'group/slide h-full w-full rounded-b-md p-0 opacity-100 transition-opacity max-lg:group-data-not-visible/slide:opacity-50',
 		bordered ? 'border-neutral-3 border' : '',
 		typeof passthroughClassName === 'string' ? passthroughClassName : '',
 	]
@@ -181,7 +181,7 @@ export const ProductCard = (props: ProductCardProps) => {
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
 				/>
 				{!modalSimilarsRenderHorizontally ? (
-					<div className="h-[30px] w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-[34px]">
+					<div className="h-8 w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-9">
 						<SimilarsDrawerTrigger product={product} renderSimilars={renderSimilars} />
 					</div>
 				) : null}

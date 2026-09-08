@@ -2,7 +2,7 @@ import { Icon } from '../../../ui/Icon';
 
 export const WishlistLink = () => {
 	return (
-		<div className="dropdown dropdown-center dropdown-hover group">
+		<div className="group relative">
 			<a className="flex px-0 font-normal" href="/wishlist">
 				<span className="sr-only">ver produtos favoritos</span>
 				<Icon
@@ -18,19 +18,10 @@ export const WishlistLink = () => {
 					className="text-primary-700 hidden transition-opacity group-hover:block"
 				/>
 			</a>
-			<ul className="dropdown-content bg-primary-700 font-lato top-7 right-1/2 hidden translate-x-1/2 rounded-lg px-[11px] py-1 text-center text-xs text-white shadow-lg group-hover:block">
-				<div
-					style={{
-						position: 'absolute',
-						top: '-10px',
-						right: '50%',
-						transform: 'translateX(50%)',
-						width: '0',
-						height: '0',
-						borderLeft: '10px solid transparent',
-						borderRight: '10px solid transparent',
-						borderBottom: '10px solid #FF5101',
-					}}
+			<ul className="bg-primary-700 font-lato absolute top-7 right-1/2 hidden translate-x-1/2 rounded-lg px-3 py-1 text-center text-xs text-white shadow-lg group-hover:block">
+				<span
+					aria-hidden="true"
+					className="border-b-primary-700 absolute right-1/2 bottom-full size-0 translate-x-1/2 border-x-8 border-b-8 border-x-transparent"
 				/>
 				<li>
 					<span>Favoritos</span>

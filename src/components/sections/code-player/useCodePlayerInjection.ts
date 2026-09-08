@@ -71,66 +71,25 @@ const injectCss = (elementId: string, item: CodePlayerItem) => {
 	}
 };
 
-const injectJs = (elementId: string, item: CodePlayerItem) => {
-	if (isAlreadyInjected(elementId)) {
-		return;
-	}
+export interface CodePlayerScript {
+	elementId: string;
+	item: CodePlayerItem;
+}
 
-	const src = resolveSrc(item);
-	const content = resolveContent(item);
-
-	const script = document.createElement('script');
-	script.id = elementId;
-
-	if (src) {
-		script.src = src;
-		script.async = true;
-	} else if (content) {
-		script.text = content;
-	} else {
-		return;
-	}
-
-	document.body.appendChild(script);
-	markInjected(elementId);
-};
-
-/**
- * Injeta no DOM os snippets que passam nos matchers.
- * Cada item é aplicado no máximo uma vez por carregamento de página.
- */
-export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
+export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined): CodePlayerScript[] => {
 	const matched = useMatching(items);
+	const indexedItems = matched.map((item, index) => ({ item, index }));
 
 	useEffect(() => {
-		const pendingTimeouts: number[] = [];
-
-		matched.filter(isActiveSnippet).forEach((item, index) => {
-			const elementId = toElementId(item, index);
-
-			if (item.type === 'css') {
+		indexedItems
+			.filter(({ item }) => isActiveSnippet(item) && item.type === 'css')
+			.forEach(({ item, index }) => {
+				const elementId = toElementId(item, index);
 				injectCss(elementId, item);
-				return;
-			}
+			});
+	}, [indexedItems]);
 
-			if (item.type === 'js') {
-				const delay = item.delay ?? 0;
-
-				if (delay > 0) {
-					if (isAlreadyInjected(elementId)) {
-						return;
-					}
-
-					const timeoutId = window.setTimeout(() => injectJs(elementId, item), delay);
-					pendingTimeouts.push(timeoutId);
-				} else {
-					injectJs(elementId, item);
-				}
-			}
-		});
-
-		return () => {
-			pendingTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
-		};
-	}, [matched]);
+	return indexedItems
+		.filter(({ item }) => isActiveSnippet(item) && item.type === 'js')
+		.map(({ item, index }) => ({ elementId: toElementId(item, index), item }));
 };

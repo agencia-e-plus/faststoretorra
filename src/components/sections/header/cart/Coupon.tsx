@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 
-import { useSession_unstable as useSession } from '@faststore/core/experimental';
+import { useSession_unstable as useSession } from 'src/faststore/experimental';
 
 import { useCart } from '../../../../hooks/useCart';
 import {
@@ -172,12 +172,12 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 		orderFormDiscounts && orderFormDiscounts > 0 ? formatPrice(orderFormDiscounts, currency, locale) : null;
 
 	return (
-		<div className="flex items-start gap-[7px] px-4">
+		<div className="flex items-start gap-2 px-4">
 			{!appliedCoupon && (
-				<div className="flex h-[34px] items-center">
+				<div className="flex h-9 items-center">
 					<button
 						type="button"
-						className="btn-ghost font-lato flex h-[20px] w-[153px] items-center gap-[3px] text-left text-sm leading-5 font-bold text-black not-italic underline"
+						className="font-lato flex h-5 w-40 items-center gap-1 bg-transparent text-left text-sm leading-5 font-bold text-black not-italic underline hover:bg-black/5"
 						onClick={() => {
 							setDisplay(true);
 							setError(null);
@@ -191,40 +191,40 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 
 			{appliedCoupon ? (
 				<div className="flex w-full items-center gap-3">
-					<span className="text-sm font-bold text-[#565554]">Cupom:</span>
-					<span className="font-lato ml-2 text-sm leading-5 font-bold text-[#37BC8C] not-italic">
+					<span className="text-neutral-1 text-sm font-bold">Cupom:</span>
+					<span className="font-lato text-success-700 ml-2 text-sm leading-5 font-bold not-italic">
 						{appliedCoupon}
 					</span>
 					<button
 						type="button"
-						className="flex h-[22px] w-[67px] shrink-0 flex-col justify-center rounded-[4px] bg-[#FF5101] text-sm text-white"
+						className="bg-primary-700 flex h-6 w-16 shrink-0 flex-col justify-center rounded text-sm text-white"
 						onClick={handleRemove}
 						disabled={loading}
 					>
 						Remover
 					</button>
-					{formattedDiscount && <span className="ml-auto text-sm text-[#565554]">{formattedDiscount}</span>}
+					{formattedDiscount && <span className="text-neutral-1 ml-auto text-sm">{formattedDiscount}</span>}
 				</div>
 			) : (
 				display && (
 					<div className="flex flex-col">
-						<form className="join flex items-center gap-[7px]" onSubmit={handleSubmit}>
+						<form className="join flex items-center gap-2" onSubmit={handleSubmit}>
 							<input
 								ref={inputRef}
 								name="coupon"
-								className={`input h-[34px] w-[139px] rounded-[4px] focus:outline-none ${error ? 'border border-[#FF0000]' : ''}`}
+								className={`border-neutral-3 h-9 w-36 rounded border focus:outline-none ${error ? 'border-danger-700' : ''}`}
 								type="text"
 								placeholder="Cupom"
 							/>
 							<Button
-								className="font-lato h-[34px] w-[96px] rounded-[4px] bg-[#FF5101] text-center text-sm leading-5 font-bold text-white not-italic"
+								className="font-lato bg-primary-700 h-9 w-24 rounded text-center text-sm leading-5 font-bold text-white not-italic"
 								type="submit"
 								loading={loading}
 							>
 								Aplicar
 							</Button>
 						</form>
-						<div className="min-h-[16px] text-[12px] text-[#FF0000]">
+						<div className="text-danger-700 min-h-4 text-xs">
 							{error === 'login_required' ? (
 								'Faça seu login para validar este cupom'
 							) : error ? (
@@ -238,16 +238,16 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 			)}
 
 			<Modal open={showLoginModal} onClose={() => setShowLoginModal(false)}>
-				<div className="relative flex w-full max-w-[350px] items-center justify-center bg-white py-[15px]">
+				<div className="relative flex w-full max-w-sm items-center justify-center bg-white py-4">
 					<button
 						type="button"
-						className="absolute top-[9px] right-[5px] z-40 flex h-[27px] cursor-pointer items-center justify-end px-[5px] pt-[9px] pb-[6.33px]"
+						className="absolute top-2 right-1 z-40 flex h-7 cursor-pointer items-center justify-end px-1.5 pt-2 pb-1.5"
 						onClick={() => setShowLoginModal(false)}
 					>
-						<Icon id="XMark" height={16} width={16} className="text-[#333333]" />
+						<Icon id="XMark" height={16} width={16} className="text-grey-800" />
 					</button>
-					<div className="relative flex w-full shrink-0 flex-col items-center justify-end gap-[10px]">
-						<div className="relative flex w-full shrink-0 flex-col items-center justify-center gap-[28px]">
+					<div className="relative flex w-full shrink-0 flex-col items-center justify-end gap-2.5">
+						<div className="relative flex w-full shrink-0 flex-col items-center justify-center gap-7">
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
 								width="113"
@@ -273,7 +273,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 									fill="white"
 								/>
 							</svg>
-							<div className="coupon-message flex w-full shrink-0 flex-col items-center gap-[12px]">
+							<div className="[&_h3]:font-sofia [&_h3]:text-primary-700 [&_p]:font-sofia [&_p]:text-neutral-0 [&_p_a]:bg-primary-700 [&_p_a]:font-sofia flex w-full shrink-0 flex-col items-center gap-3 [&_h3]:text-2xl [&_h3]:leading-none [&_h3]:font-black [&_h3]:uppercase [&_h3_span]:contents [&_p]:w-full [&_p]:max-w-xs [&_p]:text-center [&_p]:text-xs [&_p]:leading-normal [&_p]:font-bold [&_p_a]:mx-auto [&_p_a]:block [&_p_a]:w-full [&_p_a]:max-w-52 [&_p_a]:rounded [&_p_a]:p-2 [&_p_a]:text-center [&_p_a]:text-xs [&_p_a]:font-bold [&_p_a]:text-white [&_p_a_span]:contents [&_p_span]:contents [&>div]:contents">
 								<RichText content={couponMessages} />
 							</div>
 						</div>

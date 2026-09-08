@@ -4,7 +4,7 @@ import { getAlgoliaSearchClient, withInsightsParams } from './client';
 import { toAlgoliaFilters } from './filters';
 import { mapSortToAlgoliaIndex } from './sort';
 import type { AlgoliaListingResult, AlgoliaProductHit, AlgoliaSuggestionsResult } from './types';
-import type { IStoreSelectedFacet } from '@faststore/core/api';
+import type { IStoreSelectedFacet } from 'src/faststore/api';
 
 type IndexedSuggestion = {
 	query: string;

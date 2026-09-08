@@ -84,7 +84,7 @@ export const FreeShippingBar = ({ total, currency, locale, variant }: Props) => 
 							<strong
 								className={twMerge(
 									'text-primary-700 text-xl font-bold',
-									isCheckoutLayout2 && 'ml-14 max-sm:text-base sm:ml-[75px]',
+									isCheckoutLayout2 && 'ml-14 max-sm:text-base sm:ml-20',
 								)}
 							>
 								Parabéns<span className="text-info-200">, você ganhou</span> frete grátis!
@@ -98,13 +98,9 @@ export const FreeShippingBar = ({ total, currency, locale, variant }: Props) => 
 			<div
 				className={twMerge(
 					'relative flex w-full flex-col items-end',
-					variant === 'checkout'
-						? 'max-w-[420px]'
-						: isCheckoutLayout2
-							? 'max-w-none pt-0'
-							: 'max-w-[282px] pt-3',
+					variant === 'checkout' ? 'max-w-md' : isCheckoutLayout2 ? 'max-w-none pt-0' : 'max-w-xs pt-3',
 					((remaining > 0 && !isCheckoutLayout2) || variant === 'checkout') &&
-						'before:bg-neutral-3 before:absolute before:top-0 before:left-1/2 before:h-px before:w-[290px] before:-translate-x-1/2',
+						'before:bg-neutral-3 before:absolute before:top-0 before:left-1/2 before:h-px before:w-72 before:-translate-x-1/2',
 				)}
 			>
 				<ProgressBar

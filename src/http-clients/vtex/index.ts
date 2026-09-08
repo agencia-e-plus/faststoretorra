@@ -1,4 +1,4 @@
-import { CrossSellingType } from '@faststore/core/api';
+import { CrossSellingType } from 'src/faststore/api';
 import { HttpClient } from '../index';
 import { BASE_URL } from '../../constants';
 

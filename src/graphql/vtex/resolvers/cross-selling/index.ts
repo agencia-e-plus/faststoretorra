@@ -1,4 +1,4 @@
-import { QueryGetCrossSellingIdsArgs } from '@faststore/core/api';
+import { QueryGetCrossSellingIdsArgs } from 'src/faststore/api';
 import { VtexHttpClient } from '../../../../http-clients/vtex';
 
 export const crossSellingResolver = {

@@ -33,7 +33,7 @@ export const ProductAnalysisForm = () => {
 	return (
 		<form
 			onSubmit={handleSubmit}
-			className="border-info-100 mx-auto flex h-[46px] max-w-[594px] overflow-hidden rounded-xl border"
+			className="border-info-100 mx-auto flex h-12 max-w-xl overflow-hidden rounded-xl border"
 		>
 			<input
 				className="text-info-100 font-inter placeholder:text-info-100 h-full w-full flex-1 border-none px-4 text-sm outline-none"
@@ -45,7 +45,7 @@ export const ProductAnalysisForm = () => {
 			<button
 				type="submit"
 				disabled={isSearching}
-				className="bg-primary-700 flex min-w-[129px] items-center justify-center gap-3 disabled:opacity-70"
+				className="bg-primary-700 flex min-w-32 items-center justify-center gap-3 disabled:opacity-70"
 			>
 				<Icon className="text-white" id="MagnifyingGlassProductAnalysis" width={15} height={15} />
 				<span className="font-inter font-bold text-white">Buscar</span>

@@ -27,12 +27,12 @@ function PDPTimer() {
 
 	return (
 		<div
-			className="bg-primary mb-2 flex h-[53px] max-w-[455px] items-center justify-center gap-1 leading-none text-white md:rounded-md"
+			className="bg-primary mb-2 flex h-14 max-w-xl items-center justify-center gap-1 leading-none text-white md:rounded-md"
 			style={{ backgroundColor: layout?.bgColor, color: layout?.textColor }}
 		>
 			<span className="text-sm leading-none font-bold uppercase">Termina em:</span>{' '}
 			<Icon id="Timer" width={24} height={23} className="text-white" />{' '}
-			<span className="min-w-[70px] text-[17px] leading-none font-bold">
+			<span className="min-w-20 text-lg leading-none font-bold">
 				{hours}:{minutes}:{seconds}
 			</span>
 		</div>

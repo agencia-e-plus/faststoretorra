@@ -80,7 +80,7 @@ export const PaymentMethodsItem = ({ product, config }: PaymentMethodsItemProps)
 
 				{max < matchedInstallments.length && (
 					<li
-						className="cursor-pointer text-left text-sm font-bold text-[#FF5101] underline"
+						className="text-primary-700 cursor-pointer text-left text-sm font-bold underline"
 						onClick={() => setIsOpen(!isOpen)}
 					>
 						{isOpen ? '- Ver menos parcelas' : '+ Ver mais parcelas'}
@@ -100,7 +100,7 @@ export interface PaymentMethodsModalProps {
 export const PaymentMethodsModal = ({ product, configs, open, onClose }: PaymentMethodsModalProps) => {
 	return (
 		<Modal open={open} onClose={onClose}>
-			<div className="w-full max-w-[580px]">
+			<div className="w-full max-w-xl">
 				{/* Header */}
 				<div className="bg-primary-700 flex h-12 w-full items-center px-4 text-white">
 					<span className="ml-auto block text-lg font-bold">Formas s de pagamento</span>

@@ -35,7 +35,7 @@ const VideoLazyLoad = ({ videoKey, alt, disabled }: { videoKey: string; alt: str
 	const [playing, setPlaying] = useState(false);
 
 	return (
-		<div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px]">
+		<div className="relative aspect-video w-full overflow-hidden rounded-lg">
 			{playing ? (
 				<iframe
 					className="h-full w-full"
@@ -62,7 +62,7 @@ const VideoLazyLoad = ({ videoKey, alt, disabled }: { videoKey: string; alt: str
 					/>
 					{!disabled ? (
 						<span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/30">
-							<span className="border-l-primary-700 ml-1 h-0 w-0 border-y-[12px] border-l-[20px] border-y-transparent" />
+							<span className="border-l-primary-700 ml-1 h-0 w-0 border-y-8 border-l-8 border-y-transparent" />
 						</span>
 					) : null}
 				</button>
@@ -88,22 +88,19 @@ export const VideoGrid = ({ sectionProps, backgroundSrc, mainVideoKey, title, vi
 					backgroundSize: 'cover',
 				}}
 			>
-				<div className="mx-auto flex w-full max-w-[1222px] justify-center rounded-[5px] bg-white px-4 pt-4">
-					<div className="flex min-h-full w-full max-w-[930px] flex-col gap-6">
+				<div className="mx-auto flex w-full max-w-7xl justify-center rounded bg-white px-4 pt-4">
+					<div className="flex min-h-full w-full max-w-4xl flex-col gap-6">
 						{mainVideoKey ? <VideoLazyLoad videoKey={mainVideoKey} alt="live lojas torra" /> : null}
 
 						{title ? <h3 className="font-lato text-neutral-0 text-lg font-bold">{title}</h3> : null}
 
-						<div className="grid grid-cols-2 gap-x-8 gap-y-8 overflow-hidden min-[480px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5">
+						<div className="grid grid-cols-2 gap-x-8 gap-y-8 overflow-hidden sm:grid-cols-3 sm:grid-cols-4 md:grid-cols-5">
 							{current.map((video, index) => {
 								const videoDate = new Date(video.date);
 								const upcoming = videoDate > now;
 								const formatted = formatDate(video.date);
 								return (
-									<div
-										key={`${video.videoKey}-${index}`}
-										className="flex max-w-[160px] flex-col gap-[7px]"
-									>
+									<div key={`${video.videoKey}-${index}`} className="flex max-w-40 flex-col gap-2">
 										<VideoLazyLoad
 											videoKey={video.videoKey}
 											alt={video.description}

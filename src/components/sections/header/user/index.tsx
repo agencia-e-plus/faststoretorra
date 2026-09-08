@@ -10,11 +10,7 @@ export const User = ({ isWhite }: UserProps) => {
 	const isLoggedIn = !!user.value?.email;
 
 	return (
-		<div
-			data-logged={isLoggedIn}
-			data-is-white={isWhite}
-			className="dropdown dropdown-center dropdown-hover group hover:text-primary-700"
-		>
+		<div data-logged={isLoggedIn} data-is-white={isWhite} className="group hover:text-primary-700 relative">
 			<div className="lg:p-2">
 				<a
 					className="flex items-center gap-2"
@@ -38,19 +34,10 @@ export const User = ({ isWhite }: UserProps) => {
 						</span>
 					)}
 					{!isLoggedIn && (
-						<ul className="dropdown-content font-lato top-6 right-1/2 hidden translate-x-1/2 rounded-lg bg-white px-5 py-1 text-center text-sm text-[#382F2D] shadow-lg group-hover:block">
-							<div
-								style={{
-									position: 'absolute',
-									top: '-10px',
-									right: '50%',
-									transform: 'translateX(50%)',
-									width: '0',
-									height: '0',
-									borderLeft: '10px solid transparent',
-									borderRight: '10px solid transparent',
-									borderBottom: '10px solid #fff',
-								}}
+						<ul className="font-lato text-neutral-0 absolute top-6 right-1/2 hidden translate-x-1/2 rounded-lg bg-white px-5 py-1 text-center text-sm shadow-lg group-hover:block">
+							<span
+								aria-hidden="true"
+								className="absolute right-1/2 bottom-full size-0 translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-white"
 							/>
 							<li>
 								<span>Login/Cadastrar</span>
@@ -59,19 +46,10 @@ export const User = ({ isWhite }: UserProps) => {
 					)}
 				</a>
 			</div>
-			<ul className="dropdown-content font-lato top-11 right-1/2 w-52 translate-x-1/2 bg-white py-1.5 text-center text-sm text-[#382F2D] shadow-lg group-data-[logged=false]:hidden before:absolute before:bottom-full before:left-0 before:h-4 before:w-full before:bg-transparent max-lg:hidden">
-				<div
-					style={{
-						position: 'absolute',
-						top: '-10px',
-						right: '50%',
-						transform: 'translateX(50%)',
-						width: '0',
-						height: '0',
-						borderLeft: '10px solid transparent',
-						borderRight: '10px solid transparent',
-						borderBottom: '10px solid #fff',
-					}}
+			<ul className="font-lato text-neutral-0 absolute top-11 right-1/2 hidden w-52 translate-x-1/2 bg-white py-1.5 text-center text-sm shadow-lg group-data-[logged=true]:group-focus-within:block group-data-[logged=true]:group-hover:block before:absolute before:bottom-full before:left-0 before:h-4 before:w-full before:bg-transparent max-lg:hidden">
+				<span
+					aria-hidden="true"
+					className="absolute right-1/2 bottom-full size-0 translate-x-1/2 border-x-8 border-b-8 border-x-transparent border-b-white"
 				/>
 				<li>
 					<span className="block px-4 py-2">

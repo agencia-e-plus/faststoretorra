@@ -1,4 +1,3 @@
-import styles from '../app-torra-images.module.css';
 import { RichText } from '../../ui/RichText';
 import { Section, SectionProps } from '../../ui/Section';
 
@@ -27,7 +26,7 @@ export const CallToActionApp = ({
 }: CallToActionAppProps) => {
 	return (
 		<Section {...sectionProps}>
-			<div className="mx-auto flex max-w-[1220px] flex-col items-center justify-center gap-4 px-0 pb-4">
+			<div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-4 px-0 pb-4">
 				<div
 					data-main-image-on-left={mainImageOnLeft}
 					className="relative flex w-full flex-col items-center justify-between lg:flex-row lg:items-start lg:data-[main-image-on-left=true]:flex-row-reverse"
@@ -35,19 +34,15 @@ export const CallToActionApp = ({
 					<div className="flex w-full flex-col items-center lg:items-end">
 						<div className="w-full">
 							{title ? (
-								<h2 className="text-secondary-700 font-lato text-neutral-0 mt-2 px-[15px] pb-4 text-4xl leading-tight font-extrabold lg:mt-[48px] lg:w-full lg:text-[45px]">
+								<h2 className="text-secondary-700 font-lato text-neutral-0 mt-2 px-4 pb-4 text-4xl leading-tight font-extrabold lg:mt-12 lg:w-full lg:text-5xl">
 									<RichText content={title} />
 								</h2>
 							) : null}
 							{description ? (
-								<div
-									className={`w-full max-w-fit px-[15px] py-4 ${
-										mainImageOnLeft ? 'right-0' : 'left-0'
-									}`}
-								>
+								<div className={`w-full max-w-fit px-4 py-4 ${mainImageOnLeft ? 'right-0' : 'left-0'}`}>
 									<RichText
 										content={description}
-										className="text-neutral-1 font-lato [&_h3]:text-primary-700 text-sm leading-[23px] lg:text-base [&_h3]:text-[18px] [&_h3]:font-bold"
+										className="text-neutral-1 font-lato [&_h3]:text-primary-700 text-sm leading-6 lg:text-base [&_h3]:text-lg [&_h3]:font-bold"
 									/>
 								</div>
 							) : null}
@@ -58,7 +53,7 @@ export const CallToActionApp = ({
 						width={mainImage.width}
 						height={mainImage.height}
 						alt=""
-						className={styles.imageCut}
+						className="relative max-sm:scale-90"
 						loading="lazy"
 						decoding="async"
 					/>

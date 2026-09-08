@@ -49,7 +49,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 
 	return (
 		<div
-			className="font-lato grid h-[118px] grid-rows-1 items-center gap-6"
+			className="font-lato grid h-30 grid-rows-1 items-center gap-6"
 			style={{
 				gridTemplateColumns: 'auto 1fr auto',
 			}}

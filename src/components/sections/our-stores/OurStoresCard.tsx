@@ -43,15 +43,15 @@ export const OurStoresCard = ({
 	const phone = contacts[0]?.phone_numbers?.[0];
 
 	return (
-		<div className="shadow-store max-h-max rounded-3xl px-8 py-3.5">
-			<h3 className="text-primary-700 text-heading-3 mb-[2px] min-h-[53px] font-bold">{displayName}</h3>
-			<div className="bg-primary-700 mb-[25px] h-[4px] w-[70px] rounded-xl" />
-			<p className="text-xs text-[#7b7b7b]">{address_full}</p>
-			<p className="mb-[45px] text-xs text-[#7b7b7b]">CEP: {zipcode}</p>
+		<div className="max-h-max rounded-3xl px-8 py-3.5 shadow-lg">
+			<h3 className="text-primary-700 text-heading-3 mb-0.5 min-h-14 font-bold">{displayName}</h3>
+			<div className="bg-primary-700 mb-6 h-1 w-18 rounded-xl" />
+			<p className="text-grey-102 text-xs">{address_full}</p>
+			<p className="text-grey-102 mb-12 text-xs">CEP: {zipcode}</p>
 			<div>
 				<button
 					type="button"
-					className="text-secondary-600 flex cursor-pointer items-center text-[0.9rem] font-semibold"
+					className="text-secondary-600 flex cursor-pointer items-center text-sm font-semibold"
 					onClick={() => setHoursOpen((open) => !open)}
 				>
 					Horário de funcionamento{' '}
@@ -60,10 +60,10 @@ export const OurStoresCard = ({
 						width={21}
 						height={21}
 						strokeWidth={1}
-						className={hoursOpen ? '' : '-scale-y-[1]'}
+						className={hoursOpen ? '' : '-scale-y-100'}
 					/>
 				</button>
-				<div className={`${hoursOpen ? 'block' : 'hidden'} text-[0.8rem] font-semibold text-[#7b7b7b]`}>
+				<div className={`${hoursOpen ? 'block' : 'hidden'} text-grey-102 text-sm font-semibold`}>
 					<p className="flex items-center justify-between">
 						<span>segunda-feira</span>
 						<span>{formatDayHours(open_hours.monday)}</span>
@@ -94,7 +94,7 @@ export const OurStoresCard = ({
 					</p>
 
 					<div>
-						<p className="mt-[20px] text-[0.8rem] text-[#181945]">Horários Específicos</p>
+						<p className="text-info-100 mt-5 text-sm">Horários Específicos</p>
 						{specific_hours.open.map((hour) => (
 							<p key={`open-${hour.starts_at}`} className="flex items-center justify-between">
 								<span>{formatDate(hour.starts_at)}</span>
@@ -112,14 +112,14 @@ export const OurStoresCard = ({
 			</div>
 			{phone ? (
 				<div>
-					<p className="text-[1rem] font-semibold text-[#181945]">Telefone</p>
-					<a href={`tel:+55${phone}`} className="text-[0.75rem] font-semibold text-[#7b7b7b]">
+					<p className="text-info-100 text-base font-semibold">Telefone</p>
+					<a href={`tel:+55${phone}`} className="text-grey-102 text-xs font-semibold">
 						{formatPhone(phone)}
 					</a>
 				</div>
 			) : null}
 			<a
-				className="bg-secondary-700 mt-[15px] mb-[20px] block rounded-full py-4 text-center text-[0.9rem] font-semibold text-white"
+				className="bg-secondary-700 mt-4 mb-5 block rounded-full py-4 text-center text-sm font-semibold text-white"
 				href={`https://maps.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`}
 				target="_blank"
 				rel="noopener noreferrer"

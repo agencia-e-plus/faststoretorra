@@ -43,7 +43,7 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 		<div className="relative flex flex-1 flex-col md:gap-0">
 			<h3
 				className={twMerge(
-					'text-neutral-0 font-lato mt-4 line-clamp-3 h-[50px] text-left leading-none font-bold text-ellipsis',
+					'text-neutral-0 font-lato mt-4 line-clamp-3 h-12 text-left leading-none font-bold text-ellipsis',
 					modalSimilarsRenderHorizontally && 'mt-0!',
 				)}
 			>
@@ -74,7 +74,7 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 						</div>
 					) : null}
 
-					<div className="hidden grid-cols-[auto_auto] items-center justify-start gap-x-3 group-data-[cols-layout=cols-1]/gallery:grid group-data-[similars=true]/similars:hidden">
+					<div className="hidden grid-cols-2 items-center justify-start gap-x-3 group-data-[cols-layout=cols-1]/gallery:grid group-data-[similars=true]/similars:hidden">
 						{renderModalBuy && isMobile ? <ModalBuyTrigger product={product} /> : null}
 						<WishlistButton
 							productID={product.sku}

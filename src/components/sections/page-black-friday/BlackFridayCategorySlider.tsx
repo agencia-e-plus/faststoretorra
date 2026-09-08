@@ -26,26 +26,22 @@ export const BlackFridayCategorySlider = ({
 	}
 
 	return (
-		<div
-			id="category-bkf"
-			className="w-full px-8 py-5 md:px-0"
-			style={{ backgroundImage: 'linear-gradient(190deg, #3A3A3A 0%, #000000 100%)' }}
-		>
-			<div className="font-lato mx-auto flex w-full max-w-[1220px] flex-col items-center gap-8 pt-8 pb-3 text-center md:pb-8">
+		<div id="category-bkf" className="from-neutral-0 w-full bg-linear-to-b to-black px-8 py-5 md:px-0">
+			<div className="font-lato mx-auto flex w-full max-w-7xl flex-col items-center gap-8 pt-8 pb-3 text-center md:pb-8">
 				<RichText content={introTitle} className="text-3xl font-light text-white" />
 				<RichText content={introDescription} className="text-sm font-light text-white md:text-lg" />
 			</div>
 
 			<div
 				id={rootId}
-				className="font-lato relative mx-auto flex w-full max-w-[1220px] flex-col items-center pt-3 pb-8 text-center md:pt-8"
+				className="font-lato relative mx-auto flex w-full max-w-7xl flex-col items-center pt-3 pb-8 text-center md:pt-8"
 			>
-				<Slider className="carousel carousel-center col-span-full row-span-full w-full gap-x-[7px]">
+				<Slider className="col-span-full row-span-full flex w-full snap-x snap-mandatory gap-x-2 overflow-x-auto">
 					{slides.map((slide, index) => (
 						<SliderItem
 							key={`${slide.href}-${index}`}
 							index={index}
-							className="carousel-item group w-[401px] pr-4 lg:pr-0"
+							className="group w-96 shrink-0 snap-start pr-4 lg:pr-0"
 						>
 							<a id={`sliderId::${index}`} href={slide.href}>
 								<picture>
@@ -76,7 +72,7 @@ export const BlackFridayCategorySlider = ({
 					))}
 				</Slider>
 
-				<div className="absolute top-[calc(50%-16px)] left-[10px]">
+				<div className="absolute top-1/2 left-2 -translate-y-1/2">
 					<PrevButton>
 						<Icon
 							className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"
@@ -87,7 +83,7 @@ export const BlackFridayCategorySlider = ({
 						/>
 					</PrevButton>
 				</div>
-				<div className="absolute top-[calc(50%-16px)] right-[10px]">
+				<div className="absolute top-1/2 right-2 -translate-y-1/2">
 					<NextButton>
 						<Icon
 							className="hover:text-neutral-1 text-white transition-all duration-400 ease-in-out"

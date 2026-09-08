@@ -1,4 +1,4 @@
-import type { IStoreSelectedFacet } from '@faststore/core/api';
+import type { IStoreSelectedFacet } from 'src/faststore/api';
 
 /**
  * Facets injetados pelo FastStore / Intelligent Search na URL/state.

@@ -53,7 +53,7 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 	};
 
 	return (
-		<div className="absolute bottom-0 z-40 hidden w-full flex-col gap-4 bg-white/80 px-2 py-4 backdrop-blur-[2px] sm:group-hover/slide:flex">
+		<div className="absolute bottom-0 z-40 hidden w-full flex-col gap-4 bg-white/80 px-2 py-4 backdrop-blur-sm sm:group-hover/slide:flex">
 			{availableSizes.length > 0 ? (
 				<ul className="flex flex-wrap items-center justify-center gap-2 px-2">
 					{availableSizes.map(({ size, skuId }) => {
@@ -66,7 +66,7 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 									disabled={isSelected}
 									onClick={(event) => handleSizeClick(event, skuId)}
 									className={twMerge(
-										'border-neutral-3 text-neutral-1 font-lato hover:border-neutral-1 h-[35px] border bg-transparent p-2 px-2 text-sm font-semibold',
+										'border-neutral-3 text-neutral-1 font-lato hover:border-neutral-1 h-9 border bg-transparent p-2 px-2 text-sm font-semibold',
 										'disabled:bg-primary-700 disabled:cursor-default disabled:border-none disabled:text-white',
 									)}
 								>
@@ -82,7 +82,7 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 				<Button
 					type="button"
 					onClick={handleAddToCart}
-					className="bg-success-700 hover:bg-success-600 font-lato mx-auto h-[33px] w-full max-w-[183px] border-transparent px-3 text-sm font-bold text-white transition-colors"
+					className="bg-success-700 hover:bg-success-600 font-lato mx-auto h-8 w-full max-w-48 border-transparent px-3 text-sm font-bold text-white transition-colors"
 				>
 					Comprar
 				</Button>

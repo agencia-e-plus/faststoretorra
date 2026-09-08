@@ -1,12 +1,17 @@
+'use client';
+
 import { parseSearchState, type SearchState } from '@faststore/sdk';
-import { useRouter } from 'next/router';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
 
 import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 
 /** Parseia `sort`, `facets` e demais params de busca a partir do path atual. */
 export const useSearchParamsFromPath = (defaultSort?: SearchState['sort']) => {
-	const { asPath } = useRouter();
+	const pathname = usePathname() ?? '/';
+	const searchParams = useSearchParams();
+	const serializedSearchParams = searchParams?.toString() ?? '';
+	const asPath = `${pathname}${serializedSearchParams ? `?${serializedSearchParams}` : ''}`;
 
 	return useMemo(() => {
 		const url = new URL(asPath, 'http://localhost');

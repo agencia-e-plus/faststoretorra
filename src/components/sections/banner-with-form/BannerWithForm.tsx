@@ -1,5 +1,7 @@
-import { FormEvent, RefObject, useMemo, useRef, useState } from 'react';
+import { FormEvent, Ref, useMemo, useRef, useState } from 'react';
 
+import { sendGtmEvent } from '../third-party-scripts/gtmEvents';
+import { getMarketingConsent } from '../third-party-scripts/useAnalyticsConsent';
 import { Button } from '../../ui/Button';
 import { Image } from '../../ui/Image';
 import { RichText } from '../../ui/RichText';
@@ -53,7 +55,7 @@ interface FormInputProps {
 	id: string;
 	type: string;
 	placeholder: string;
-	inputRef: RefObject<HTMLInputElement | null>;
+	inputRef: Ref<HTMLInputElement>;
 	error: string;
 }
 
@@ -75,17 +77,12 @@ const FormInput = ({ id, type, placeholder, inputRef, error }: FormInputProps) =
 
 const dispatchLeadEvents = () => {
 	const analyticsWindow = window as Window & {
-		gtag?: (...args: unknown[]) => void;
 		fbq?: (...args: unknown[]) => void;
 		ttq?: { track: (...args: unknown[]) => void };
 	};
 
-	if (typeof analyticsWindow.gtag === 'function') {
-		analyticsWindow.gtag('event', 'generate_lead', {
-			event_category: 'engagement',
-			event_label: 'lead',
-		});
-	}
+	sendGtmEvent('generate_lead', { event_category: 'engagement', event_label: 'lead' });
+	if (!getMarketingConsent()) return;
 
 	if (typeof analyticsWindow.fbq === 'function') {
 		analyticsWindow.fbq('track', 'Lead');
@@ -229,7 +226,7 @@ export const BannerWithForm = ({
 		<Section {...sectionProps}>
 			<div className="w-full md:h-screen" style={{ backgroundColor: backgroundcolor?.text ?? '#ffffff' }}>
 				<div className={`header-bkf w-full ${headerVisibilityClass}`}>
-					<div className="font-lato mx-auto flex w-full max-w-[1220px] justify-between px-5 py-3 md:py-8">
+					<div className="font-lato mx-auto flex w-full max-w-7xl justify-between px-5 py-3 md:py-8">
 						<h1 className="text-primary-700 font-lato text-sm">Black Friday Lojas Torra</h1>
 						<ul className="hidden justify-between justify-center gap-10 text-white md:flex">
 							<li>
@@ -259,7 +256,7 @@ export const BannerWithForm = ({
 						height: '90%',
 					}}
 				>
-					<div className="font-lato mx-auto flex w-full max-w-[1220px] flex-col items-center gap-14 px-16 py-8 md:flex-row md:px-0">
+					<div className="font-lato mx-auto flex w-full max-w-7xl flex-col items-center gap-14 px-16 py-8 md:flex-row md:px-0">
 						<div className="flex w-full flex-col items-center gap-8">
 							<Image
 								src={banner.src}
@@ -269,7 +266,7 @@ export const BannerWithForm = ({
 								unoptimized
 							/>
 						</div>
-						<div className="relative flex w-full flex-col gap-[18px] px-0">
+						<div className="relative flex w-full flex-col gap-5 px-0">
 							<div className="flex w-full flex-col items-center gap-8">
 								{feedBackMessage !== '' ? (
 									<div className="mt-5 flex w-full flex-col items-center justify-center gap-2">
@@ -282,7 +279,7 @@ export const BannerWithForm = ({
 										<Button
 											type="button"
 											onClick={() => setFeedBackMessage('')}
-											className="bg-primary-700 hover:bg-primary-700 font-lato mt-[14px] inline-flex h-11 h-12 max-h-12 w-64 cursor-pointer items-center justify-center gap-2 rounded-xl border-0 py-4 text-center font-bold text-white transition-colors duration-150 ease-in focus:outline-none disabled:cursor-not-allowed"
+											className="bg-primary-700 hover:bg-primary-700 font-lato mt-3 inline-flex h-11 h-12 max-h-12 w-64 cursor-pointer items-center justify-center gap-2 rounded-xl border-0 py-4 text-center font-bold text-white transition-colors duration-150 ease-in focus:outline-none disabled:cursor-not-allowed"
 										>
 											Voltar
 										</Button>
@@ -295,7 +292,7 @@ export const BannerWithForm = ({
 										/>
 										<form
 											onSubmit={onSubmit}
-											className="relative flex w-full flex-col gap-[18px] px-0 md:px-16"
+											className="relative flex w-full flex-col gap-5 px-0 md:px-16"
 										>
 											<FormInput
 												id="nome"
@@ -434,7 +431,7 @@ export const BannerWithForm = ({
 											<Button
 												type="submit"
 												disabled={isLoading}
-												className={`font-lato mt-[14px] inline-flex h-11 h-12 max-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-0 py-4 text-center font-bold text-white transition-colors duration-150 ease-in focus:outline-none disabled:cursor-not-allowed ${
+												className={`font-lato mt-3 inline-flex h-11 h-12 max-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-0 py-4 text-center font-bold text-white transition-colors duration-150 ease-in focus:outline-none disabled:cursor-not-allowed ${
 													isLoading ? 'bg-success-700' : 'bg-primary-700 hover:bg-primary-700'
 												}`}
 											>
