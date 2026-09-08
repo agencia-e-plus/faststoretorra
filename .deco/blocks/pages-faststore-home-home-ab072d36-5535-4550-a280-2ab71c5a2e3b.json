@@ -729,16 +729,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "PRIMAVERA VERÃO",
+      "title": "Calças Amplas",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5855?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        "href": "/5878?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
       },
-      "itemListId": "Primavera verão_home_bottom",
-      "itemListName": "Primavera verãoHome Button",
+      "itemListId": "Calças Amplaso_home_bottom",
+      "itemListName": "Calças Amplas_Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5855",
+        "clusterId": "5878",
         "first": 9,
         "sort": "release_desc"
       },
