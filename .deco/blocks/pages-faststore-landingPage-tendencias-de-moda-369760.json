@@ -23,225 +23,6 @@
       "section": "<p style=\"text-align: center;\"><span style=\"font-size: 14.6667px; color: rgb(0, 0, 0);\">Tudo o que vai ser moda na temporada de Primavera Verão 2026, você encontra aqui! Do look contemporâneo ao urbano, do fashion ao fitness, encontre as tendências de moda que mais combinam com você. Curta a nova estação com muito mais estilo e liberdade para montar os seus looks! Descubra a curadoria de tendências que tem na Torra. Gostou? É da Torra! 🧡</span></p>"
     },
     {
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "items": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/tendencias-de-moda"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "mode": "400x280 | 400x280",
-            "banners": [
-              {
-                "desktop": "https://decoims.com/lojastorra-2/15c5b5e5-0c41-4b7e-acd5-1ca30dc0b949/Listras.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/15c5b5e5-0c41-4b7e-acd5-1ca30dc0b949/Listras.jpg",
-                "alt": "Listras",
-                "gaEvent": {
-                  "promotionName": "listras_lp-tendendciasdemoda"
-                },
-                "href": "/5547?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/14c2352d-92fb-46b9-b345-a41874af6783/Tachas.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/14c2352d-92fb-46b9-b345-a41874af6783/Tachas.jpg",
-                "alt": "Tachas",
-                "gaEvent": {
-                  "promotionName": "tachas_lp-tendendciasdemoda"
-                },
-                "href": "/5548?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/70e81c27-0186-4a40-9dfa-96e7e1d36034/Alfaiataria.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/70e81c27-0186-4a40-9dfa-96e7e1d36034/Alfaiataria.jpg",
-                "alt": "Alfaiataria",
-                "gaEvent": {
-                  "promotionName": "alfaiataria_lp-tendenciasdemoda"
-                },
-                "href": "/5549?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page="
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 3
-            },
-            "arrowControl": {
-              "type": "v2",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "dotsControl": {
-              "type": "v1",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "infinite": true,
-            "brightness": false,
-            "zoom": false,
-            "breathing": false
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": false,
-              "line": false,
-              "uppercase": false,
-              "size": "Médio"
-            },
-            "desktop": {
-              "center": false,
-              "line": false,
-              "uppercase": false,
-              "size": "Médio"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/BannerFullWidth.tsx",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "desktop": {
-        "src": "https://decoims.com/lojastorra-2/a9dcb2c2-9b8e-488e-af7b-1cc3ce66b0a3/1920x150---couro.jpg",
-        "width": 1920
-      },
-      "mobile": {
-        "src": "https://decoims.com/lojastorra-2/b1755a15-9874-45aa-9e08-48de644f90a5/500x150---couro.jpg",
-        "width": 500
-      },
-      "alt": "Tecido com aparência de couro",
-      "href": "https://www.lojastorra.com.br/5550?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-    },
-    {
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "items": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/tendencias-de-moda"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "mode": "285x125 | 350x150",
-            "banners": [
-              {
-                "desktop": "https://decoims.com/lojastorra-2/7074e79b-a1e2-4413-b0a8-93be970052e3/APP---Verde-Militar.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/9eed04b2-60c0-4fb4-a830-3cdaed88e031/APP---Verde-Militar.jpg",
-                "alt": "Verde Militar",
-                "gaEvent": {
-                  "promotionName": "verde-militar_lp-tendencias"
-                },
-                "href": "/5551?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/1cc17fc7-7186-4710-8ef5-3d0bb5567e6a/APP---Tons-Terrosos.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/aa98893a-56ba-48fd-9b43-92a396c88b2f/APP---Tons-Terrosos.jpg",
-                "alt": "Tons Terrosos",
-                "gaEvent": {
-                  "promotionName": "tons-terrosos_lp-tendencias"
-                },
-                "href": "/5552?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/f2f388ac-2450-4c7d-99a1-f0d8e9bd2caf/APP---Vinho_.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/57f1f7e7-6646-42fb-b43b-86407938441d/APP---Vinho_.jpg",
-                "alt": "Vinho",
-                "gaEvent": {
-                  "promotionName": "vinho_lp-tendencias"
-                },
-                "href": "/feminino?filter.category-1=feminino&filter.cor=vinho&sort=price%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/6d1cd05a-d841-4944-b6c5-4469162f7cbd/APP---Cinza.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/52f278e9-bf91-453d-a7ab-c9cd11c5014b/APP---Cinza.jpg",
-                "alt": "Cinza",
-                "href": "/feminino?filter.category-1=feminino&filter.cor=cinza&sort=price%3Adesc&page=1",
-                "gaEvent": {
-                  "promotionName": "cinza_lp-tendencias"
-                }
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 4
-            },
-            "arrowControl": {
-              "type": "v2",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "dotsControl": {
-              "type": "v1",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "infinite": true,
-            "brightness": false,
-            "zoom": false,
-            "breathing": false
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "line": true,
-              "uppercase": true,
-              "size": "Médio"
-            },
-            "desktop": {
-              "center": true,
-              "line": true,
-              "uppercase": true,
-              "size": "Grande"
-            },
-            "title": "Cores da temporada"
-          }
-        }
-      ]
-    },
-    {
       "__resolveType": "site/sections/Paragraph.tsx",
       "sectionProps": {
         "desktop": {
@@ -253,7 +34,7 @@
           "marginBottom": "0px"
         }
       },
-      "section": "<h1 style=\"text-align: center\"><strong><span style=\"color: rgb(0, 0, 0); font-size: 19pt\">+ CURTIDOS DA ESTAÇÃO</span></strong></h1>"
+      "section": "<h1 style=\"text-align: center;\"><span style=\"font-size: 19pt; color: rgb(0, 0, 0);\"><strong>FOR YOU: Encontre seu estilo</strong></span></h1><p></p>"
     },
     {
       "__resolveType": "site/sections/ImageGallery.tsx",
@@ -269,13 +50,13 @@
       },
       "banners": [
         {
-          "srcMobile": "https://decoims.com/lojastorra-2/dc9a5aba-196a-4f66-bdd1-0acd99660899/MAIOR-MOBILE--Jaquetas.jpg",
-          "srcDesktop": "https://decoims.com/lojastorra-2/50e70336-2712-4137-9831-f658945f4057/MAIOR-WEB---jaquetas.jpg",
-          "alt": "Jaquetas",
-          "href": "/feminino/casacos-e-jaquetas?sort=price%3Adesc&page=1",
+          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/a73ad910-2e53-4268-a150-4af649ed31a7-app-fashion.jpg",
+          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/963af4ea-5933-41a6-9111-8e02be37d85b-maior-web-fashion.jpg",
+          "alt": "Fashion",
+          "href": "/5670?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc",
           "gaEvent": {
             "eventType": "both",
-            "promotionName": "jaquetas_lp-tendendcias"
+            "promotionName": "fashion_lp-tendendcias"
           }
         },
         {
@@ -320,8 +101,7 @@
       }
     },
     {
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "skipLazyLoadingSection": true,
+      "__resolveType": "site/sections/ImageGallery.tsx",
       "sectionProps": {
         "desktop": {
           "marginTop": "0px",
@@ -332,113 +112,57 @@
           "marginBottom": "0px"
         }
       },
-      "items": [
+      "banners": [
         {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/tendencias-de-moda"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "mode": "250x350 | 182x255",
-            "banners": [
-              {
-                "desktop": "https://decoims.com/lojastorra-2/60569df1-4e9b-466f-bf52-d197ca26d462/Contempo.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/fdc10313-b247-4776-a760-ed29ec2ba7fe/Contempo.jpg",
-                "alt": "Contemporâneo",
-                "gaEvent": {
-                  "promotionName": "contempo_lp-tendencias"
-                },
-                "href": "/5566?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/a848b009-c5c6-44b6-93d2-f1bd0ab6b088/PEB.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/a848b009-c5c6-44b6-93d2-f1bd0ab6b088/PEB.jpg",
-                "alt": "PeB (Preto e Branco)",
-                "gaEvent": {
-                  "promotionName": "peb_lp-tendencias"
-                },
-                "href": "/feminino?filter.category-1=feminino&filter.cor=preto&filter.cor=branco&filter.cor=off-white&sort=release%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/c9083a91-8bd0-4088-9eec-8201db3b4062/TRENDY.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/c86af9e4-622c-4876-a9e1-4ce93aa258d7/TRENDY.jpg",
-                "alt": "Trendy",
-                "gaEvent": {
-                  "promotionName": "trendy_lp-tendencias"
-                },
-                "href": "/5670?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/70b0047d-041c-411a-8118-0cdfbc77973c/LUV.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/7e428bb0-87f9-4891-ae4c-402972013ea4/LUV.jpg",
-                "alt": "Luv",
-                "href": "/5572?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-                "gaEvent": {
-                  "promotionName": "luv_lp-tendencias"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/139273d3-cba0-4ef4-9014-c780a5834945/REBEL.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/1c85baf9-0dbb-401a-9439-b55f0529ca20/REBEL.jpg",
-                "alt": "Rebel",
-                "href": "/5573?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc",
-                "gaEvent": {
-                  "promotionName": "rebel_lp-tendencias"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/cbcd809b-260a-45ed-98e5-a064a712d9e9/COLLEGE.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/ac1ffecf-d6b2-4209-bb51-8d042af3cd6f/COLLEGE.jpg",
-                "alt": "College",
-                "href": "/5556?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-                "gaEvent": {
-                  "promotionName": "college_lp-tendencias"
-                }
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 6
-            },
-            "arrowControl": {
-              "type": "v2",
-              "hideControls": {
-                "desktop": false
-              }
-            },
-            "dotsControl": {
-              "type": "v1",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "infinite": true,
-            "brightness": false,
-            "zoom": false,
-            "breathing": false
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "line": true,
-              "uppercase": true,
-              "size": "Médio"
-            },
-            "desktop": {
-              "center": true,
-              "line": true,
-              "uppercase": true,
-              "size": "Grande"
-            },
-            "title": "Compre por estilo"
+          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/a73ad910-2e53-4268-a150-4af649ed31a7-app-fashion.jpg",
+          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/963af4ea-5933-41a6-9111-8e02be37d85b-maior-web-fashion.jpg",
+          "alt": "Fashion",
+          "href": "/5670?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc",
+          "gaEvent": {
+            "eventType": "both",
+            "promotionName": "fashion_lp-tendendcias"
+          }
+        },
+        {
+          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/16fb4fa0-5310-46d0-8f57-3a7a0c9c9d3f-menor-mobile-urbano.jpg",
+          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/28a07cbc-f704-42c5-aa39-668646a8898f-menor-web-urbano.jpg",
+          "alt": "Urbano",
+          "href": "/jeans/feminino-jeans?page=1&sort=price%3Adesc",
+          "gaEvent": {
+            "eventType": "both",
+            "promotionName": "jeans_lp-tendencias"
+          }
+        },
+        {
+          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/b35a5f34-d27a-4cab-a9b6-eae05382b432-menor-mobile-contempo.jpg",
+          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/64eeb7c5-e8b5-4b57-bff8-8b474c2434a5-menor-web-contempo.jpg",
+          "alt": "Contempo",
+          "href": "/feminino/cardigans-e-sueteres?sort=price%3Adesc&page=1",
+          "gaEvent": {
+            "eventType": "both",
+            "promotionName": "tricos_lp-tendencias"
+          }
+        },
+        {
+          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/725ea40f-c0e5-45e0-8b4f-7ac332fedfb9-maior-mobile-fitness.jpg",
+          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/30853780-6766-474b-8c9d-35299a0c5661-app-fitness.jpg",
+          "alt": "Vestidos",
+          "href": "/feminino/vestidos-e-macacoes?sort=price%3Adesc&page=1",
+          "gaEvent": {
+            "eventType": "both",
+            "promotionName": "vestidos_lp-tendencias"
           }
         }
-      ]
+      ],
+      "layout": {
+        "borderRadius": {
+          "mobile": "none",
+          "desktop": "none"
+        },
+        "headerAlignment": "center",
+        "mobile": "Asymmetric",
+        "desktop": "Asymmetric"
+      }
     },
     {
       "__resolveType": "site/sections/BannerFullWidth.tsx",
