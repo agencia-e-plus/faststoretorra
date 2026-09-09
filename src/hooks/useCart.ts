@@ -1,9 +1,10 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
-import { Product, getProductPricing, getProductSizes } from '../sdk/vtex/product';
+import { Product, LOW_STOCK_THRESHOLD, getProductPricing, getProductSizes } from '../sdk/vtex/product';
 import { buildCartWithQuantity, validateCartWithPlatform } from '../sdk/cart/validateCart';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
+import { useStockLimitsStore } from './useStockLimitsStore';
 
 export interface CartItemImage {
 	url: string;
@@ -44,6 +45,7 @@ export interface CartItemProps extends SDKCartItem {
 	listPriceWithTaxes: number;
 	seller: { identifier: string };
 	itemOffered: CartItemOffered;
+	availableQuantity?: number;
 }
 
 export type StoreStatus = 'ERROR' | 'INFO' | 'WARNING';
@@ -160,11 +162,15 @@ function setCartSnapshot(cart: CartProps) {
 	}
 }
 
-export const parseProduct = (product: Product, selectedSkuId: string) => {
+export const parseProduct = (product: Product, selectedSkuId: string, availableQuantity?: number) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
 	const { isVariantOf, image, brand, additionalProperty, gtin } = product;
 	const sizes = getProductSizes(product);
 	const foundSize = sizes.find((size) => size.skuId === selectedSkuId) ?? sizes[0];
+	const resolvedQuantity =
+		typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD
+			? availableQuantity
+			: undefined;
 
 	const cartItem: Omit<CartItemProps, 'id'> = {
 		quantity: 1,
@@ -185,6 +191,7 @@ export const parseProduct = (product: Product, selectedSkuId: string) => {
 			isVariantOf,
 			gtin,
 		},
+		availableQuantity: resolvedQuantity,
 	};
 
 	return cartItem;
@@ -210,8 +217,25 @@ export function useCart() {
 	);
 
 	const addItem = useCallback(
-		(product: Product, selectedSkuId: string) => {
-			const cartItem = parseProduct(product, selectedSkuId);
+		(product: Product, selectedSkuId: string, availableQuantity?: number) => {
+			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
+			const sellerId = cartItem.seller.identifier;
+			const max = cartItem.availableQuantity;
+
+			if (typeof max === 'number') {
+				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
+			}
+
+			const current = cartStore.read() as CartProps;
+			const existing = current.items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			);
+			const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
+
+			if (existing && limit != null && existing.quantity >= limit) {
+				return;
+			}
+
 			coreAddItem(cartItem);
 		},
 		[coreAddItem],
@@ -221,7 +245,30 @@ export function useCart() {
 		const current = cartStore.read() as CartProps;
 		const proposed = buildCartWithQuantity(current, id, quantity);
 		const confirmed = await validateCartWithPlatform(proposed);
-		setCartSnapshot(confirmed);
+		const proposedItem = proposed.items.find((item) => item.id === id);
+		const confirmedItem = confirmed.items.find(
+			(item) =>
+				item.id === id ||
+				(proposedItem != null &&
+					item.itemOffered.sku === proposedItem.itemOffered.sku &&
+					item.seller.identifier === proposedItem.seller.identifier),
+		);
+
+		if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
+			useStockLimitsStore
+				.getState()
+				.tightenLimit(confirmedItem.itemOffered.sku, confirmedItem.seller.identifier, confirmedItem.quantity);
+		}
+
+		const limits = useStockLimitsStore.getState();
+		setCartSnapshot({
+			...confirmed,
+			items: confirmed.items.map((item) => ({
+				...item,
+				availableQuantity:
+					limits.getLimit(item.itemOffered.sku, item.seller.identifier) ?? item.availableQuantity,
+			})),
+		});
 	}, []);
 
 	const removeItemConfirmed = useCallback(

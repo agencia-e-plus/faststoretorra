@@ -1,11 +1,12 @@
 import { twMerge } from 'tailwind-merge';
-import { Product, getProductSizes } from '../../../../sdk/vtex/product';
+import { Product, getLowStockMessage, getProductSizes, isLowStock } from '../../../../sdk/vtex/product';
 import { SIZE_ORDER } from '../../../../constants';
 import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { Button } from '../../../ui/Button';
+import { FloatingBalloon } from '../../../ui/FloatingBalloon';
 import { useUI } from '../../../../hooks/useUI';
 import { SizeAlert } from './SizeAlert';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const MAX_ITEMS_QUANTITY = 8;
 
@@ -44,8 +45,20 @@ const SizeItem = ({
 };
 
 export const VariantSelector = ({ product }: VariantSelectorProps) => {
-	const { selectedSkuId, setSelectedSkuId } = usePDPContext();
+	const { selectedSkuId, setSelectedSkuId, availableQuantity } = usePDPContext();
+	const [lowStockTip, setLowStockTip] = useState<string>();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
+
+	useEffect(() => {
+		if (!selectedSkuId) {
+			setLowStockTip(undefined);
+			return;
+		}
+
+		if (typeof availableQuantity !== 'number') return;
+
+		setLowStockTip(isLowStock(availableQuantity) ? getLowStockMessage(availableQuantity) : undefined);
+	}, [availableQuantity, selectedSkuId]);
 	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);
 
@@ -71,28 +84,30 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 				<div className="text-xs [&>*:empty]:h-5">Escolha seu tamanho:</div>
 
 				<div className="group flex flex-col gap-4">
-					<ul
-						data-overflow={overflow ? '' : undefined}
-						className="flex w-full flex-wrap items-center gap-3 overflow-hidden group-has-[input:checked]:h-auto data-overflow:h-9"
-					>
-						{sortedSizes.map(({ size, inStock, skuId }) => {
-							const isSelected = skuId === selectedSkuId;
-							const onSelect = () => {
-								setSelectedSkuId(skuId);
-								setShowSizeAlert(0);
-							};
+					<FloatingBalloon text={lowStockTip ?? ''} open={Boolean(lowStockTip)} placement="bottom" inline>
+						<ul
+							data-overflow={overflow ? '' : undefined}
+							className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden group-has-[input:checked]:h-auto data-overflow:h-9"
+						>
+							{sortedSizes.map(({ size, inStock, skuId }) => {
+								const isSelected = skuId === selectedSkuId;
+								const onSelect = () => {
+									setSelectedSkuId(skuId);
+									setShowSizeAlert(0);
+								};
 
-							return (
-								<SizeItem
-									key={`size-${size}`}
-									size={size}
-									inStock={inStock}
-									isSelected={isSelected}
-									onSelect={onSelect}
-								/>
-							);
-						})}
-					</ul>
+								return (
+									<SizeItem
+										key={`size-${size}`}
+										size={size}
+										inStock={inStock}
+										isSelected={isSelected}
+										onSelect={onSelect}
+									/>
+								);
+							})}
+						</ul>
+					</FloatingBalloon>
 
 					{overflow && (
 						<label className="text-neutral-1 cursor-pointer bg-white text-sm font-extrabold whitespace-nowrap underline select-none">

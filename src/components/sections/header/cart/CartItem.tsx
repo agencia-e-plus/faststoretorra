@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CartItemProps } from '../../../../hooks/useCart';
+import { useItemStockLimit } from '../../../../hooks/useStockLimitsStore';
 import { formatPrice } from '../../../../sdk/format';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
@@ -18,8 +19,11 @@ export interface Props {
 export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem }: Props) => {
 	const [loading, setLoading] = useState(false);
 
-	const { price, listPrice, quantity, itemOffered, id } = item;
+	const { price, listPrice, quantity, itemOffered, id, seller, availableQuantity } = item;
 	const { image: images, name: skuName, isVariantOf, sku } = itemOffered;
+	const sellerId = seller?.identifier ?? '1';
+	const stockLimit = useItemStockLimit(sku, sellerId);
+	const maxQuantity = stockLimit ?? availableQuantity;
 	const { name, skuVariants } = isVariantOf;
 	const { slugsMap = {} } = skuVariants ?? {};
 	const [image] = images;
@@ -49,7 +53,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 
 	return (
 		<div
-			className="font-lato grid h-[118px] grid-rows-1 items-center gap-6"
+			className="font-lato grid min-h-[118px] grid-rows-1 items-center gap-6 overflow-visible"
 			style={{
 				gridTemplateColumns: 'auto 1fr auto',
 			}}
@@ -86,6 +90,7 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 							disabled={loading}
 							loading={loading}
 							quantity={quantity}
+							max={maxQuantity}
 							handleUpdateQuantity={handleUpdateQuantity}
 						/>
 					</div>

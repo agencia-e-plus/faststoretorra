@@ -10,7 +10,7 @@ export interface PDPAddToCartButtonProps extends HTMLAttributes<HTMLButtonElemen
 
 export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonProps) => {
 	const { setShowSizeAlert, setCartVisible } = useUI();
-	const { selectedSkuId, product } = usePDPContext();
+	const { selectedSkuId, product, availableQuantity } = usePDPContext();
 	const { addItem } = useCart();
 
 	const handleAddToCart = () => {
@@ -20,7 +20,7 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 			setShowSizeAlert(Date.now());
 			return;
 		}
-		addItem(product, selectedSkuId);
+		addItem(product, selectedSkuId, availableQuantity);
 		setCartVisible(true);
 	};
 

@@ -2,8 +2,9 @@ import { usePDP } from '@faststore/core';
 import type { ClientProductQueryQuery, ServerProductQueryQuery } from '@faststore/core/api';
 import { create } from 'zustand';
 import { useEffect, useMemo } from 'react';
-import { getProductSizes, type Product } from '../sdk/vtex/product';
+import { getProductPricing, getProductSizes, type Product } from '../sdk/vtex/product';
 import { useProducts } from './useProducts';
+import { useSkuAvailableQuantity } from './useSkuAvailableQuantity';
 
 export interface PDPContext {
 	data?: ServerProductQueryQuery & ClientProductQueryQuery['product'] & { isValidating?: boolean };
@@ -13,6 +14,7 @@ export type PDPContextData = {
 	isLoading: boolean;
 	product?: Product;
 	selectedSkuId?: string;
+	availableQuantity?: number;
 	isUnavailable?: boolean;
 	setSelectedSkuId: (skuId: string) => void;
 };
@@ -47,6 +49,9 @@ export const usePDPContext = (): PDPContextData => {
 		resetSelectedSkuId();
 	}, [productGroupID, resetSelectedSkuId]);
 
+	const sellerId = product ? (getProductPricing(product).defaultOffer?.seller?.identifier ?? '1') : '1';
+	const { availableQuantity } = useSkuAvailableQuantity(selectedSkuId, sellerId);
+
 	const isUnavailable = useMemo(() => {
 		if (isValidating || isLoading) return false;
 
@@ -62,6 +67,7 @@ export const usePDPContext = (): PDPContextData => {
 	return {
 		product,
 		selectedSkuId,
+		availableQuantity,
 		setSelectedSkuId,
 		isUnavailable,
 		isLoading: Boolean(isValidating || isLoading),

@@ -53,6 +53,15 @@ export const getProductPricing = (product: Product) => {
 	};
 };
 
+/** Threshold to show remaining units on the PDP (exclusive). */
+export const LOW_STOCK_THRESHOLD = 10;
+
+export const isLowStock = (quantity?: number): quantity is number =>
+	typeof quantity === 'number' && quantity > 0 && quantity < LOW_STOCK_THRESHOLD;
+
+export const getLowStockMessage = (quantity: number) =>
+	quantity === 1 ? 'Última unidade disponível' : `Restam ${quantity} unidades`;
+
 export type PropertiesDictionary<T extends string> = Record<T, string>;
 export type ReturnType<T extends string> = Record<T, string[]>;
 

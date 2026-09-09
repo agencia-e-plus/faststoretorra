@@ -1,0 +1,7 @@
+extend type Query {
+	"""
+	Quantidade disponível no Checkout para o SKU (probe de estoque baixo).
+	O Intelligent Search desta loja mascara o estoque real.
+	"""
+	skuAvailableQuantity(skuId: String!, sellerId: String!): Int
+}
