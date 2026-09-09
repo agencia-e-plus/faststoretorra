@@ -11,21 +11,26 @@ export interface MobileCustomLinksProps {
  * Tamanhos do menu mobile no site atual (Deco).
  * `width`/`height` do CMS são da barra superior do desktop (~12px) e
  * deixam os ícones desproporcionais no drawer.
+ *
+ * `viewBox` no SVG hospedeiro faz o symbol do sprite escalar de fato
+ * (sem isso, Sale/Blog/pin/telefone ficam no tamanho nativo do viewBox).
  */
-const MOBILE_ICON_SIZES: Partial<Record<AvailableIcons, { width: number; height: number }>> = {
+type MobileIconSize = { width: number; height: number; viewBox?: string };
+
+const MOBILE_ICON_SIZES: Partial<Record<AvailableIcons, MobileIconSize>> = {
 	DownloadApp: { width: 14, height: 25 },
 	TwoCards: { width: 20, height: 20 },
+	Sale: { width: 18, height: 18, viewBox: '0 0 70 70' },
+	BlogWithB: { width: 16, height: 17, viewBox: '0 0 15 16' },
+	FindStoreWhite: { width: 15, height: 20, viewBox: '0 0 9 12' },
+	FaleConosco: { width: 18, height: 20, viewBox: '0 0 11 12' },
 };
 
 const DEFAULT_MOBILE_ICON_SIZE = 20;
 
-function getMobileIconSize(
-	icon: AvailableIcons,
-	mobileWidth?: number,
-	mobileHeight?: number,
-): { width: number; height: number } {
+function getMobileIconSize(icon: AvailableIcons, mobileWidth?: number, mobileHeight?: number): MobileIconSize {
 	if (mobileWidth && mobileHeight) {
-		return { width: mobileWidth, height: mobileHeight };
+		return { width: mobileWidth, height: mobileHeight, viewBox: MOBILE_ICON_SIZES[icon]?.viewBox };
 	}
 
 	return MOBILE_ICON_SIZES[icon] ?? { width: DEFAULT_MOBILE_ICON_SIZE, height: DEFAULT_MOBILE_ICON_SIZE };
@@ -51,7 +56,7 @@ export const MobileCustomLinks = ({ links = [], highlighted = false }: MobileCus
 };
 
 export const MobileCustomLink = ({ url, text, icon, mobileWidth, mobileHeight, openInNewTab }: CustomLinkProps) => {
-	const { width, height } = getMobileIconSize(icon, mobileWidth, mobileHeight);
+	const { width, height, viewBox } = getMobileIconSize(icon, mobileWidth, mobileHeight);
 
 	return (
 		<a
@@ -59,7 +64,9 @@ export const MobileCustomLink = ({ url, text, icon, mobileWidth, mobileHeight, o
 			className="flex w-full items-center gap-2 px-[17px] py-[15px]"
 			target={openInNewTab ? '_blank' : undefined}
 		>
-			<Icon id={icon} height={height} width={width} className="shrink-0 text-white" />
+			<span className="flex w-6 shrink-0 items-center justify-center">
+				<Icon id={icon} height={height} width={width} viewBox={viewBox} className="text-white" />
+			</span>
 			<span className="font-lato text-sm font-bold text-white">{text}</span>
 		</a>
 	);
