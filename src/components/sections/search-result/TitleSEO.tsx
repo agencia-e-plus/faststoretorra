@@ -4,6 +4,7 @@ import { useMatching } from '../../../hooks/useMatching';
 import { type Matchable } from '../../../sdk/matcher';
 import { Icon } from '../../ui/Icon';
 import { RichText } from '../../ui/RichText';
+import { cmsRichTextPlainLength, sanitizeCmsRichText } from '../../ui/sanitizeCmsRichText';
 import { twMerge } from 'tailwind-merge';
 
 /** Entrada de título + texto SEO na PLP (paridade com `TextSEO` em `lojastorra-2/components/ui/TitleSEO.tsx`). */
@@ -50,7 +51,8 @@ export function TitleSEO({ items }: TitleSEOProps) {
 	if (!currentItem) return null;
 
 	const { title, description } = currentItem;
-	const showMoreToggle = Boolean(description && description.length > 200);
+	const sanitizedDescription = description ? sanitizeCmsRichText(description) : '';
+	const showMoreToggle = cmsRichTextPlainLength(sanitizedDescription) > 200;
 
 	return (
 		<div className="container-center relative mt-[20px] mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
@@ -75,14 +77,14 @@ export function TitleSEO({ items }: TitleSEOProps) {
 					</summary>
 				</details>
 			) : null}
-			{description ? (
+			{sanitizedDescription ? (
 				<RichText
 					className={twMerge(
 						'text-grey-700 text-justify text-xs leading-[18px] lg:text-start lg:text-sm',
 						showMoreToggle ? 'h-[52px] overflow-hidden peer-open:h-auto' : 'h-auto',
 						'lg:h-auto',
 					)}
-					content={description}
+					content={sanitizedDescription}
 				/>
 			) : null}
 		</div>

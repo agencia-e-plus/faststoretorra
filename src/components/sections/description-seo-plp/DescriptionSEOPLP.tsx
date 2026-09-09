@@ -3,15 +3,14 @@ import { useMemo } from 'react';
 import { useMatcherContext } from '../../../hooks/useMatching';
 import { filterMatching } from '../../../sdk/matcher';
 import { RichText } from '../../ui/RichText';
+import { sanitizeCmsRichText } from '../../ui/sanitizeCmsRichText';
 import { Section } from '../../ui/Section';
 import type { DescriptionSEOPLPEntry, DescriptionSEOPLPProps } from './description-seo-plp.types';
-
-const stripHtmlClassAttributes = (html: string): string => html.replace(/class=".*?"/g, '');
 
 const EMPTY_ENTRIES: DescriptionSEOPLPEntry[] = [];
 
 const DescriptionSEOBody = ({ content }: { content: string }) => {
-	const sanitized = useMemo(() => stripHtmlClassAttributes(content), [content]);
+	const sanitized = useMemo(() => sanitizeCmsRichText(content), [content]);
 
 	return (
 		<div className="relative mx-8 mb-10 flex max-w-[1220px] gap-[30px] px-8 md:mx-auto md:px-4">
