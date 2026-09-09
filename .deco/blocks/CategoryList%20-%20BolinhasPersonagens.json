@@ -5,7 +5,7 @@
       "title": "Personagens Favoritos",
       "categories": [
         {
-          "alt": "Stitch 1",
+          "alt": "Stitch",
           "href": "/lilo-stitch",
           "gaEvent": {
             "locationID": "lilo-stitch_personagens_1"
