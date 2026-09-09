@@ -2518,6 +2518,9 @@
   .-bottom-1 {
     bottom: calc(var(--spacing) * -1);
   }
+  .-bottom-4 {
+    bottom: calc(var(--spacing) * -4);
+  }
   .bottom-0 {
     bottom: 0px;
   }
@@ -5593,6 +5596,9 @@
   .pb-\[10px\] {
     padding-bottom: 10px;
   }
+  .pb-\[22px\] {
+    padding-bottom: 22px;
+  }
   .pb-\[26px\] {
     padding-bottom: 26px;
   }
@@ -7429,6 +7435,9 @@
     }
     .lg\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
+    }
+    .lg\:mb-14 {
+      margin-bottom: calc(var(--spacing) * 14);
     }
     .lg\:ml-0 {
       margin-left: 0px;

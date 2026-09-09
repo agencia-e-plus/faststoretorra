@@ -459,7 +459,47 @@ function tBannerUnique(sec: Rec): Rec | null {
 
 // TorraBanner "Banner Slider" → the rebuilt BannerSlider carousel (desktop/mobile slides + gaEvent).
 const SLIDER_MODES = new Set(['1920x550 | 570x650', '1920x350 | 570x650', '1920x350 | 720x750']);
-const GA_EVENT_KEYS = ['promotionID', 'promotionName', 'locationID', 'creativeName', 'creativeSlot'];
+const GA_EVENT_KEYS = ['eventType', 'promotionID', 'promotionName', 'locationID', 'creativeName', 'creativeSlot'];
+
+function widgetSrc(v: unknown): string | undefined {
+	const direct = str(v);
+	if (direct) return direct;
+	if (!isRec(v)) return undefined;
+	for (const variant of asArray(v.variants)) {
+		const value = str(variant.value);
+		if (value) return value;
+	}
+	return undefined;
+}
+
+function tBannerNewsCarrousel(sec: Rec): Rec | null {
+	const banners = asArray(sec.banners)
+		.map((b) => {
+			const desktop = widgetSrc(b.src) ?? '';
+			const mobile = widgetSrc(b.srcMobile) ?? desktop;
+			if (!desktop && !mobile) return null;
+			return {
+				desktop,
+				mobile,
+				...(str(b.alt) !== undefined ? { alt: b.alt } : {}),
+				...(str(b.altMobile) !== undefined ? { altMobile: b.altMobile } : {}),
+				...(str(b.href) !== undefined ? { href: b.href } : {}),
+				...(str(b.hrefMobile) !== undefined ? { hrefMobile: b.hrefMobile } : {}),
+				...(typeof b.hiddenDesktop === 'boolean' ? { hiddenDesktop: b.hiddenDesktop } : {}),
+				...(typeof b.hiddenMobile === 'boolean' ? { hiddenMobile: b.hiddenMobile } : {}),
+				...(isRec(b.gaEvent) ? { gaEvent: keep(b.gaEvent, GA_EVENT_KEYS) } : {}),
+			};
+		})
+		.filter((b): b is NonNullable<typeof b> => b !== null);
+	if (!banners.length) return null;
+	return {
+		__resolveType: 'site/sections/BannerNewsCarrousel.tsx',
+		sectionProps: DM,
+		...(str(sec.title) !== undefined ? { title: sec.title } : {}),
+		banners,
+		...(typeof sec.interval === 'number' ? { interval: sec.interval } : {}),
+	};
+}
 function tBannerSlider(sec: Rec): Rec | null {
 	const page = asArray(sec.pages)[0];
 	if (!isRec(page)) return null;
@@ -588,6 +628,7 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	ContactUs: (s) => tContactUs(s),
 	CouponsGallery: (s) => tCouponsGallery(s),
 	BannerFullWidth: (s) => tBannerFullWidth(s),
+	BannerNewsCarrousel: (s) => tBannerNewsCarrousel(s),
 	BannerWithForm: (s) => tBannerWithForm(s),
 	BannerCompreERetire: (s) => tBannerCompreERetire(s),
 	ThreeBannerGrid: (s) => tThreeBannerGrid(s),
