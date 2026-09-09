@@ -34,7 +34,7 @@
           "marginBottom": "0px"
         }
       },
-      "section": "<p style=\"text-align: center;\" data-mce-style=\"text-align: center;\"><a class=\"btn group hover:bg-primary-700 itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-primary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" style=\"color: #fff!important; text-decoration: none;\" href=\"https://decoims.com/lojastorra-2/ab331ced-ddfd-4b70-81a8-63f020183a5b/Torra-Torra-12-vale-brinde_NC_Regulamento_Aditamento.pdf\" target=\"_blank\" rel=\"noopener\" data-mce-style=\"color: #fff!important; text-decoration: none;\" data-mce-href=\"https://decoims.com/lojastorra-2/ab331ced-ddfd-4b70-81a8-63f020183a5b/Torra-Torra-12-vale-brinde_NC_Regulamento_Aditamento.pdf\">Veja o regulamento completo</a></p>"
+      "section": "<p style=\"text-align: center;\"><a class=\"btn group hover:bg-primary-700 itens-center border border-neutral-4 ease-out duration-300 md:w-full bg-primary-700 text-white hover:text-white justify-center px-[45px] py-3 no-underline hover:border-0\" href=\"https://studio.decocms.com/api/lojas-torra/fs/uploads/read?path=Torra+Torra+13+vale-brinde_NC_Regulamento.pdf\">Veja o regulamento completo</a></p>"
     },
     {
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
