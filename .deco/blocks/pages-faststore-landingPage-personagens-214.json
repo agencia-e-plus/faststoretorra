@@ -131,6 +131,9 @@
     {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "BannerNewsCarrousel"
     }
   ],
   "seo": {
