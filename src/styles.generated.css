@@ -3295,6 +3295,9 @@
   .mr-\[25px\] {
     margin-right: 25px;
   }
+  .mr-auto {
+    margin-right: auto;
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }

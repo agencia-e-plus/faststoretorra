@@ -42,12 +42,12 @@ export const ProductShelf = (props: ProductShelfProps) => {
 	return (
 		<Section {...sectionProps} className="flex justify-center px-4">
 			<div className="container-center group/shelf flex flex-col gap-4" id={id}>
-				<div className="flex w-full items-center justify-center lg:justify-between">
-					{title ? <h2 className="text-neutral-0 text-2xl font-extrabold">{title}</h2> : null}
+				<div className="relative flex w-full items-center justify-center">
+					{title ? <h2 className="font-lato text-neutral-0 text-2xl font-extrabold">{title}</h2> : null}
 					{seeMore?.href && seeMore?.description ? (
 						<a
 							href={seeMore.href}
-							className="text-neutral-2 hidden items-center justify-center gap-1 font-bold underline lg:flex"
+							className="text-neutral-2 absolute right-0 hidden items-center justify-center gap-1 font-bold underline lg:flex"
 						>
 							{seeMore.description}
 							<Icon id="ArrowRight" width={8} height={15} className="text-neutral-2 mt-[3px]" />

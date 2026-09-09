@@ -199,6 +199,7 @@ export interface VarianteDoMosaico {
 		mobile?: {
 			/**
 			 * @title Centralizar
+			 * @default true
 			 */
 			center?: boolean;
 			/**
@@ -211,6 +212,7 @@ export interface VarianteDoMosaico {
 			uppercase?: boolean;
 			/**
 			 * @title Tamanho
+			 * @default Grande
 			 */
 			size?: 'Pequeno' | 'Médio' | 'Grande';
 		};
@@ -220,6 +222,7 @@ export interface VarianteDoMosaico {
 		desktop?: {
 			/**
 			 * @title Centralizar
+			 * @default true
 			 */
 			center?: boolean;
 			/**
@@ -232,6 +235,7 @@ export interface VarianteDoMosaico {
 			uppercase?: boolean;
 			/**
 			 * @title Tamanho
+			 * @default Grande
 			 */
 			size?: 'Pequeno' | 'Médio' | 'Grande';
 		};

@@ -1,7 +1,7 @@
 import { twMerge } from 'tailwind-merge';
 
 import type { BannerMosaicSlide, BannerMosaicSliderOptions } from './BannerMosaic';
-import type { BannerMosaicTitleOptions } from './BannerMosaicTitle';
+import type { BannerMosaicTitleOptions, BannerMosaicTitleStyles } from './BannerMosaicTitle';
 import { bannerMosaicDimensionPresets, type BannerMosaicDimensionMode } from './banner-mosaic-dimension-presets';
 
 type MosaicDevice = 'mobile' | 'tablet' | 'desktop';
@@ -96,27 +96,22 @@ export function computeSliderWidth(
 	return matched[0]?.width ?? '100%';
 }
 
+function titleSizeClass(size?: BannerMosaicTitleStyles['size']) {
+	if (size === 'Pequeno') return 'text-sm';
+	if (size === 'Médio') return 'text-base';
+	return 'text-2xl';
+}
+
 export function generateClassNamesForTitle(isMobileLayout: boolean, titleOptions: BannerMosaicTitleOptions) {
-	const { mobile, desktop } = titleOptions ?? {};
+	const styles = (isMobileLayout ? titleOptions?.mobile : titleOptions?.desktop) ?? {};
+	const centered = styles.center !== false;
 
-	const mobileClass = twMerge(
+	return twMerge(
 		'z-10 bg-white px-2 font-lato font-extrabold text-neutral-0',
-		mobile?.center ? 'mx-auto text-start px-2' : 'pr-2 text-center',
-		mobile?.size === 'Pequeno' && 'text-sm',
-		mobile?.size === 'Médio' && 'text-base',
-		mobile?.size === 'Grande' && 'text-2xl',
-		mobile?.uppercase && 'uppercase',
+		centered ? 'mx-auto' : 'mr-auto',
+		titleSizeClass(styles.size),
+		styles.uppercase && 'uppercase',
 	);
-	const desktopClass = twMerge(
-		'z-10 bg-white font-lato font-extrabold text-neutral-0',
-		desktop?.center ? 'mx-auto text-start px-2' : 'pr-2 text-center',
-		desktop?.size === 'Pequeno' && 'text-sm',
-		desktop?.size === 'Médio' && 'text-base',
-		desktop?.size === 'Grande' && 'text-2xl',
-		desktop?.uppercase && 'uppercase',
-	);
-
-	return isMobileLayout ? mobileClass : desktopClass;
 }
 
 export function buildTitleOptions(isMobileLayout: boolean, title?: BannerMosaicTitleOptions) {
