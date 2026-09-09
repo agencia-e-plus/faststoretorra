@@ -28,6 +28,8 @@ import {
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
 import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
+import { useApplySearchState } from '../sdk/search/applySearchState';
+import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
 
 export type Facet = Filter_FacetsFragment;
 export type SelectedFacet = IStoreSelectedFacet;
@@ -40,6 +42,7 @@ const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
 export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoading: true,
 	isLoadingMore: false,
+	isLoadingPrevious: false,
 	availableFacets: [],
 	selectedFacets: [],
 	products: [],
@@ -53,6 +56,11 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	removeAllFacets: () => {},
 	setRangeFacet: () => {},
 	loadNextProducts: () => {},
+	loadPreviousProducts: () => {},
+	hasNextPage: false,
+	hasPreviousPage: false,
+	nextPage: 1,
+	prevPage: 0,
 	searchEngine: 'vtex',
 	enableInfiniteScroll: true,
 	algoliaInsights: null,
@@ -61,6 +69,7 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 export type ContextData = {
 	isLoading: boolean;
 	isLoadingMore: boolean;
+	isLoadingPrevious: boolean;
 	availableFacets: Facet[];
 	selectedFacets: SelectedFacet[];
 	products: Product[];
@@ -74,6 +83,11 @@ export type ContextData = {
 	removeAllFacets: () => void;
 	setRangeFacet: (facetKey: string, min: number, max: number) => void;
 	loadNextProducts: () => void;
+	loadPreviousProducts: () => void;
+	hasNextPage: boolean;
+	hasPreviousPage: boolean;
+	nextPage: number;
+	prevPage: number;
 	searchEngine: SearchEngine;
 	enableInfiniteScroll: boolean;
 	algoliaInsights: AlgoliaInsights | null;
@@ -144,6 +158,9 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const searchState = useSearch();
 	const { state, setState, itemsPerPage, setItemsPerPage } = searchState;
 	const { selectedFacets, page, sort, term } = state;
+	const applySearchState = useApplySearchState();
+	const [fetchPage, setFetchPage] = useState<number | null>(null);
+	const pageToFetch = fetchPage ?? page;
 	const resolvedConfig = useMemo(
 		() =>
 			resolveAutoSearchConfig({
@@ -195,7 +212,6 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 							),
 						}
 					: {}),
-				page: 0,
 			});
 		}
 	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
@@ -231,14 +247,15 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			setFetchedPages({});
 			setFetchedInsightHits({});
 			totalCountRef.current = 0;
+			setFetchPage(null);
 		}
 
 		lastQueryKeyRef.current = queryKey;
 	}, [queryKey]);
 
 	const productSearchProps = useMemo(
-		() => buildProductSearchProps(searchProps, state, itemsPerPage, resolvedConfig),
-		[searchProps, state, itemsPerPage, resolvedConfig],
+		() => buildProductSearchProps(searchProps, { ...state, page: pageToFetch }, itemsPerPage, resolvedConfig),
+		[searchProps, state, pageToFetch, itemsPerPage, resolvedConfig],
 	);
 
 	const facetsVariables = useMemo(() => {
@@ -265,7 +282,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		term: resolvedConfig.term ?? term ?? '',
 		selectedFacets: getFlattenSelectedFacets(resolvedConfig.selectedFacets),
 		sort: resolvedConfig.sort,
-		page,
+		page: pageToFetch,
 		hitsPerPage: itemsPerPage || DEFAULT_ITEMS_PER_PAGE,
 	});
 
@@ -285,20 +302,23 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	useEffect(() => {
 		if (isLoading || !pageProducts.length) return;
 		setFetchedPages((prev) => {
-			if (prev[page]?.length) return prev;
-			return { ...prev, [page]: pageProducts };
+			if (prev[pageToFetch]?.length) return prev;
+			const firstId = pageProducts[0]?.id;
+			const alreadyStored = firstId ? Object.values(prev).some((products) => products[0]?.id === firstId) : false;
+			if (alreadyStored) return prev;
+			return { ...prev, [pageToFetch]: pageProducts };
 		});
-	}, [pageProducts, page, isLoading]);
+	}, [pageProducts, pageToFetch, isLoading]);
 
 	useEffect(() => {
 		if (!useAlgolia || isLoading) return;
 		const hits = pageAlgoliaInsights?.hits;
 		if (!hits?.length) return;
 		setFetchedInsightHits((prev) => {
-			if (prev[page]?.length) return prev;
-			return { ...prev, [page]: hits };
+			if (prev[pageToFetch]?.length) return prev;
+			return { ...prev, [pageToFetch]: hits };
 		});
-	}, [useAlgolia, isLoading, page, pageAlgoliaInsights]);
+	}, [useAlgolia, isLoading, pageToFetch, pageAlgoliaInsights]);
 
 	useEffect(() => {
 		if (totalCount > 0) {
@@ -308,8 +328,24 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const stableTotalCount = totalCount > 0 ? totalCount : totalCountRef.current;
 	const displayedProducts = allProducts;
+	const loadedPageNumbers = useMemo(
+		() =>
+			Object.keys(fetchedPages)
+				.map(Number)
+				.sort((a, b) => a - b),
+		[fetchedPages],
+	);
+	const minLoadedPage = loadedPageNumbers[0] ?? pageToFetch;
+	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? pageToFetch;
+	const totalPages = itemsPerPage > 0 ? Math.ceil(stableTotalCount / itemsPerPage) : 0;
+	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
+	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
+	const nextPage = maxLoadedPage + 1;
+	const prevPage = minLoadedPage - 1;
 	const isInitialLoading = isLoading && displayedProducts.length === 0;
-	const isLoadingMore = isLoading && allProducts.length > 0;
+	const isLoadingMore = isLoading && displayedProducts.length > 0 && pageToFetch > maxLoadedPage;
+	const isLoadingPrevious = isLoading && displayedProducts.length > 0 && pageToFetch < minLoadedPage;
+	const isPaging = isLoadingMore || isLoadingPrevious;
 
 	const algoliaInsights = useMemo((): AlgoliaInsights | null => {
 		if (!useAlgolia) return null;
@@ -324,6 +360,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const toggleFacet = useCallback(
 		(facet: SelectedFacet, unique = false) => {
 			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
+			setFetchPage(null);
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -336,6 +373,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const removeFacet = useCallback(
 		(facet: SelectedFacet) => {
 			const newSelectedFacets = coreRemoveFacet(selectedFacets, facet);
+			setFetchPage(null);
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -346,6 +384,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 
 	const removeAllFacets = useCallback(() => {
+		setFetchPage(null);
 		setState({
 			...state,
 			selectedFacets: defaultSelectedFacets,
@@ -355,6 +394,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const setRangeFacet = useCallback(
 		(facetKey: string, min: number, max: number) => {
+			setFetchPage(null);
 			setState({
 				...state,
 				selectedFacets: coreSetFacet(
@@ -369,11 +409,20 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 
 	const loadNextProducts = useCallback(() => {
-		setState({ ...state, page: page + 1 });
-	}, [setState, state, page]);
+		if (isPaging || !hasNextPage) return;
+		setFetchPage(nextPage);
+		applySearchPageToLocation(nextPage, applySearchState);
+	}, [applySearchState, hasNextPage, isPaging, nextPage]);
+
+	const loadPreviousProducts = useCallback(() => {
+		if (isPaging || !hasPreviousPage || prevPage < 0) return;
+		setFetchPage(prevPage);
+		applySearchPageToLocation(prevPage, applySearchState);
+	}, [applySearchState, hasPreviousPage, isPaging, prevPage]);
 
 	const setSort = useCallback(
 		(next: SearchSort) => {
+			setFetchPage(null);
 			setState({ ...state, sort: next, page: 0 });
 		},
 		[setState, state],
@@ -382,9 +431,10 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	return {
 		isLoading: isInitialLoading,
 		isLoadingMore,
+		isLoadingPrevious,
 		availableFacets,
 		selectedFacets,
-		currentPage: page,
+		currentPage: pageToFetch,
 		products: displayedProducts,
 		totalCount: stableTotalCount,
 		sort: resolvedConfig.sort,
@@ -394,6 +444,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		removeAllFacets,
 		setRangeFacet,
 		loadNextProducts,
+		loadPreviousProducts,
+		hasNextPage,
+		hasPreviousPage,
+		nextPage,
+		prevPage,
 		itemsPerPage,
 		searchEngine,
 		enableInfiniteScroll: true,

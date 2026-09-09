@@ -1,3 +1,5 @@
+import { NextSeo } from 'next-seo';
+import { useRouter } from 'next/router';
 import { useSearchResultContext } from './SearchResultContext';
 import { ProductCard } from '../../common/product-card';
 import { DesktopFacets } from './facets';
@@ -5,12 +7,13 @@ import { GallerySwitcher, useGalleryColsLayout } from './GallerySwitcher';
 import { SortSelectorDesktop } from './sort';
 import { InfiniteScrollMessage } from './infinite-scroll/message';
 import { InfiniteScrollNextButton } from './infinite-scroll/next';
+import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
 import { GalleryLayoutProvider, useGalleryLayout } from './GalleryLayoutContext';
 import { FloatingControls } from './FloatingControls';
 import { useDevice } from '../../../hooks/useDevice';
 import type { FilterSetup } from './filterSetup';
 import { getAlgoliaHitInsight } from '../../../sdk/algolia';
-// import { InfiniteScrollPrevButton } from './infinite-scroll/prev';
+import { getSearchPageHref } from '../../../sdk/search/searchPageUrl';
 
 export interface ProductGalleryProps {
 	filterSetup?: FilterSetup[];
@@ -25,7 +28,22 @@ const ProductGalleryContent = ({
 	renderModalBuy = false,
 	renderSimilars = true,
 }: ProductGalleryProps) => {
-	const { products, totalCount, enableInfiniteScroll, algoliaInsights, searchEngine } = useSearchResultContext();
+	const { asPath } = useRouter();
+	const {
+		products,
+		totalCount,
+		enableInfiniteScroll,
+		algoliaInsights,
+		searchEngine,
+		hasNextPage,
+		hasPreviousPage,
+		nextPage,
+		prevPage,
+	} = useSearchResultContext();
+	const paginationLinkTags = [
+		...(hasPreviousPage ? [{ rel: 'prev' as const, href: getSearchPageHref(asPath, prevPage) }] : []),
+		...(hasNextPage ? [{ rel: 'next' as const, href: getSearchPageHref(asPath, nextPage) }] : []),
+	];
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
 	const { isMobile, isLoading: isDeviceLoading } = useDevice();
@@ -42,6 +60,7 @@ const ProductGalleryContent = ({
 			id="search-result-products"
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
+			{paginationLinkTags.length > 0 ? <NextSeo additionalLinkTags={paginationLinkTags} /> : null}
 			<DesktopFacets filterSetup={filterSetup} />
 			<div className="flex grow flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
@@ -57,6 +76,7 @@ const ProductGalleryContent = ({
 				<div className="border-neutral-3 mb-6 w-full border-b" />
 
 				<div className="flex flex-col items-center gap-6">
+					{enableInfiniteScroll ? <InfiniteScrollPrevButton /> : null}
 					<div
 						className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:data-[cols-layout=cols-3]:grid-cols-3 desktop:data-[cols-layout=cols-4]:grid-cols-4 relative grid grid-cols-2 items-stretch gap-2 gap-y-6 data-[cols-layout=cols-1]:grid-cols-1 data-[mobile-cols=cols-1]:grid-cols-1"
 						data-cols-layout={galleryColsLayout}

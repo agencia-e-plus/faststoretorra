@@ -1,29 +1,31 @@
+import { useRouter } from 'next/router';
 import { useSearchResultContext } from '../SearchResultContext';
 import { Button } from '../../../ui/Button';
+import { getSearchPageHref } from '../../../../sdk/search/searchPageUrl';
 
 export const InfiniteScrollPrevButton = () => {
-	const { isLoading, currentPage } = useSearchResultContext();
-	const anchorLinkSEO = '/feminino?page=2';
+	const { asPath } = useRouter();
+	const { isLoadingMore, isLoadingPrevious, loadPreviousProducts, hasPreviousPage, prevPage } =
+		useSearchResultContext();
+	const href = getSearchPageHref(asPath, prevPage);
+
+	if (!hasPreviousPage) return null;
 
 	return (
 		<Button
 			aria-label="Botão para ver produtos anteriores"
-			loading={isLoading}
-			onClick={async (event) => {
-				const target = event.currentTarget as HTMLElement;
-				target.setAttribute('data-loading', '');
-				try {
-					// await fetchNextPage();
-				} finally {
-					target.removeAttribute('data-loading');
-				}
+			loading={isLoadingPrevious}
+			disabled={isLoadingMore || isLoadingPrevious}
+			onClick={() => {
+				loadPreviousProducts();
 			}}
 			className="bg-primary-700 hover:bg-primary-500 group h-12 w-52 font-semibold text-white transition-colors"
 		>
 			<a
-				href={anchorLinkSEO}
+				href={href}
 				target="_self"
-				title={`Veja a ${currentPage - 1}ª página do nosso catalogo`}
+				rel="prev"
+				title={`Veja a ${prevPage + 1}ª página do nosso catalogo`}
 				className="pointer-events-none"
 				onClick={(e) => e.preventDefault()}
 			>

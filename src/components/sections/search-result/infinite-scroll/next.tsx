@@ -1,5 +1,7 @@
+import { useRouter } from 'next/router';
 import { useSearchResultContext } from '../SearchResultContext';
 import { Button } from '../../../ui/Button';
+import { getSearchPageHref } from '../../../../sdk/search/searchPageUrl';
 
 declare global {
 	interface Window {
@@ -10,16 +12,17 @@ declare global {
 }
 
 export const InfiniteScrollNextButton = () => {
-	const { isLoadingMore, currentPage, loadNextProducts, products, totalCount } = useSearchResultContext();
-	const anchorLinkSEO = '/feminino?page=2';
-	const hasMoreProducts = products.length < totalCount;
+	const { asPath } = useRouter();
+	const { isLoadingMore, isLoadingPrevious, loadNextProducts, hasNextPage, nextPage } = useSearchResultContext();
+	const href = getSearchPageHref(asPath, nextPage);
 
-	if (!hasMoreProducts) return null;
+	if (!hasNextPage) return null;
 
 	return (
 		<Button
 			aria-label="Botão para ver mais produtos"
 			loading={isLoadingMore}
+			disabled={isLoadingMore || isLoadingPrevious}
 			onClick={() => {
 				loadNextProducts();
 
@@ -30,9 +33,10 @@ export const InfiniteScrollNextButton = () => {
 			className="bg-primary-700 hover:bg-primary-500 group h-12 w-52 font-semibold text-white transition-colors"
 		>
 			<a
-				href={anchorLinkSEO}
+				href={href}
 				target="_self"
-				title={`Veja a ${currentPage + 1}ª página do nosso catalogo`}
+				rel="next"
+				title={`Veja a ${nextPage + 1}ª página do nosso catalogo`}
 				className="pointer-events-none"
 				onClick={(e) => e.preventDefault()}
 			>

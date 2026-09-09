@@ -32,6 +32,10 @@ function shouldSuppress(url: string | URL | null | undefined): boolean {
 		// `facets` é a assinatura da serialização de busca do FastStore — só mexemos nesse
 		// caso específico, nunca em outras chamadas de history.
 		if (next.search === '' || !next.searchParams.has('facets')) return false;
+		// Paginação intencional (?page=N, N > 0) não deve ser descartada — o infinite
+		// scroll precisa refletir a página atual na URL e permitir deep-link.
+		const nextPage = Number(next.searchParams.get('page') ?? 0);
+		if (Number.isFinite(nextPage) && nextPage > 0) return false;
 		const { selectedFacets } = parseSearchState(next);
 		return !hasActivePlpFilters(selectedFacets);
 	} catch {
