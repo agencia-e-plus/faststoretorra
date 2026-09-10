@@ -4,7 +4,7 @@ import { create } from 'zustand';
 import { useEffect, useMemo } from 'react';
 import { getProductPricing, getProductSizes, type Product } from '../sdk/vtex/product';
 import { useProducts } from './useProducts';
-import { useSkuAvailableQuantity } from './useSkuAvailableQuantity';
+import { useSkuAvailableQuantities } from './useSkuAvailableQuantity';
 
 export interface PDPContext {
 	data?: ServerProductQueryQuery & ClientProductQueryQuery['product'] & { isValidating?: boolean };
@@ -21,12 +21,18 @@ export type PDPContextData = {
 
 const usePDPSelectedSkuStore = create<{
 	selectedSkuId?: string;
+	productGroupID?: string;
 	setSelectedSkuId: (skuId: string) => void;
-	resetSelectedSkuId: () => void;
+	syncProductGroup: (productGroupID?: string) => void;
 }>((set) => ({
 	selectedSkuId: undefined,
+	productGroupID: undefined,
 	setSelectedSkuId: (skuId) => set({ selectedSkuId: skuId }),
-	resetSelectedSkuId: () => set({ selectedSkuId: undefined }),
+	syncProductGroup: (productGroupID) =>
+		set((state) => {
+			if (!productGroupID || state.productGroupID === productGroupID) return state;
+			return { productGroupID, selectedSkuId: undefined };
+		}),
 }));
 
 export const usePDPContext = (): PDPContextData => {
@@ -43,14 +49,24 @@ export const usePDPContext = (): PDPContextData => {
 
 	const selectedSkuId = usePDPSelectedSkuStore((state) => state.selectedSkuId);
 	const setSelectedSkuId = usePDPSelectedSkuStore((state) => state.setSelectedSkuId);
-	const resetSelectedSkuId = usePDPSelectedSkuStore((state) => state.resetSelectedSkuId);
+	const syncProductGroup = usePDPSelectedSkuStore((state) => state.syncProductGroup);
 
 	useEffect(() => {
-		resetSelectedSkuId();
-	}, [productGroupID, resetSelectedSkuId]);
+		syncProductGroup(productGroupID);
+	}, [productGroupID, syncProductGroup]);
 
 	const sellerId = product ? (getProductPricing(product).defaultOffer?.seller?.identifier ?? '1') : '1';
-	const { availableQuantity } = useSkuAvailableQuantity(selectedSkuId, sellerId);
+	const skuIds = useMemo(
+		() =>
+			product
+				? getProductSizes(product)
+						.map(({ skuId }) => skuId)
+						.filter(Boolean)
+				: [],
+		[product],
+	);
+	const { getQuantity } = useSkuAvailableQuantities(skuIds, sellerId);
+	const availableQuantity = getQuantity(selectedSkuId);
 
 	const isUnavailable = useMemo(() => {
 		if (isValidating || isLoading) return false;

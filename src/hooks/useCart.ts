@@ -131,6 +131,8 @@ function installHydrationGuard() {
 
 installHydrationGuard();
 
+let quantityUpdateQueue: Promise<void> = Promise.resolve();
+
 /** Records the cart the user just wrote, so a racing hydration cannot discard it. */
 const withUserChange =
 	<T extends (...args: any[]) => any>(fn: T) =>
@@ -242,33 +244,58 @@ export function useCart() {
 	);
 
 	const updateItemQuantityConfirmed = useCallback(async (id: string, quantity: number) => {
-		const current = cartStore.read() as CartProps;
-		const proposed = buildCartWithQuantity(current, id, quantity);
-		const confirmed = await validateCartWithPlatform(proposed);
-		const proposedItem = proposed.items.find((item) => item.id === id);
-		const confirmedItem = confirmed.items.find(
-			(item) =>
-				item.id === id ||
-				(proposedItem != null &&
-					item.itemOffered.sku === proposedItem.itemOffered.sku &&
-					item.seller.identifier === proposedItem.seller.identifier),
+		const run = async () => {
+			const current = cartStore.read() as CartProps;
+			const proposed = buildCartWithQuantity(current, id, quantity);
+
+			let confirmed: CartProps;
+			try {
+				confirmed = await validateCartWithPlatform(proposed);
+			} catch (error) {
+				console.error(error);
+				return;
+			}
+
+			if (confirmed.items.length === 0 && proposed.items.length > 0) {
+				confirmed = proposed;
+			}
+
+			const proposedItem = proposed.items.find((item) => item.id === id);
+			const confirmedItem = confirmed.items.find(
+				(item) =>
+					item.id === id ||
+					(proposedItem != null &&
+						item.itemOffered.sku === proposedItem.itemOffered.sku &&
+						item.seller.identifier === proposedItem.seller.identifier),
+			);
+
+			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
+				useStockLimitsStore
+					.getState()
+					.tightenLimit(
+						confirmedItem.itemOffered.sku,
+						confirmedItem.seller.identifier,
+						confirmedItem.quantity,
+					);
+			}
+
+			const limits = useStockLimitsStore.getState();
+			setCartSnapshot({
+				...confirmed,
+				items: confirmed.items.map((item) => ({
+					...item,
+					availableQuantity:
+						limits.getLimit(item.itemOffered.sku, item.seller.identifier) ?? item.availableQuantity,
+				})),
+			});
+		};
+
+		const next = quantityUpdateQueue.then(run, run);
+		quantityUpdateQueue = next.then(
+			() => undefined,
+			() => undefined,
 		);
-
-		if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
-			useStockLimitsStore
-				.getState()
-				.tightenLimit(confirmedItem.itemOffered.sku, confirmedItem.seller.identifier, confirmedItem.quantity);
-		}
-
-		const limits = useStockLimitsStore.getState();
-		setCartSnapshot({
-			...confirmed,
-			items: confirmed.items.map((item) => ({
-				...item,
-				availableQuantity:
-					limits.getLimit(item.itemOffered.sku, item.seller.identifier) ?? item.availableQuantity,
-			})),
-		});
+		await next;
 	}, []);
 
 	const removeItemConfirmed = useCallback(

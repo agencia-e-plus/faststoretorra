@@ -1,7 +1,17 @@
+type SkuAvailableQuantityItem {
+	skuId: String!
+	quantity: Int
+}
+
 extend type Query {
 	"""
 	Quantidade disponível no Checkout para o SKU (probe de estoque baixo).
 	O Intelligent Search desta loja mascara o estoque real.
 	"""
 	skuAvailableQuantity(skuId: String!, sellerId: String!): Int
+
+	"""
+	Estoque de vários SKUs numa única simulação do Checkout.
+	"""
+	skuAvailableQuantities(skuIds: [String!]!, sellerId: String!): [SkuAvailableQuantityItem!]!
 }

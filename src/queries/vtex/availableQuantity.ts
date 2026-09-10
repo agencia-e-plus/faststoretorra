@@ -5,3 +5,12 @@ export const SKU_AVAILABLE_QUANTITY_QUERY = gql(`
 		skuAvailableQuantity(skuId: $skuId, sellerId: $sellerId)
 	}
 `);
+
+export const SKU_AVAILABLE_QUANTITIES_QUERY = gql(`
+	query SkuAvailableQuantitiesQuery($skuIds: [String!]!, $sellerId: String!) {
+		skuAvailableQuantities(skuIds: $skuIds, sellerId: $sellerId) {
+			skuId
+			quantity
+		}
+	}
+`);

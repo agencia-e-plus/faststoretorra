@@ -12,6 +12,7 @@ function getSalesChannel(): string {
 }
 
 interface SimulationItem {
+	id?: string;
 	quantity?: number;
 	availability?: string;
 }
@@ -20,16 +21,24 @@ interface SimulationResponse {
 	items?: SimulationItem[];
 }
 
+export type SkuAvailableQuantityItem = {
+	skuId: string;
+	quantity: number | null;
+};
+
 /**
- * Probes Checkout simulation with `LOW_STOCK_THRESHOLD` units.
+ * Probes Checkout simulation with `LOW_STOCK_THRESHOLD` units per SKU.
  * Intelligent Search hides real inventory (AvailableQuantity = 10000).
  * If Checkout returns fewer units than the probe, that value is the real remaining stock.
  */
-export async function getCheckoutAvailableQuantity(skuId: string, sellerId: string): Promise<number | null> {
-	const sku = skuId.trim();
+export async function getCheckoutAvailableQuantities(
+	skuIds: string[],
+	sellerId: string,
+): Promise<SkuAvailableQuantityItem[]> {
+	const unique = [...new Set(skuIds.map((skuId) => skuId.trim()).filter(Boolean))];
 	const seller = sellerId.trim() || '1';
 
-	if (!sku) return null;
+	if (unique.length === 0) return [];
 
 	const response = await fetch(`${BASE_URL}/api/checkout/pub/orderForms/simulation?sc=${getSalesChannel()}`, {
 		method: 'POST',
@@ -38,17 +47,30 @@ export async function getCheckoutAvailableQuantity(skuId: string, sellerId: stri
 			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
-			items: [{ id: sku, quantity: LOW_STOCK_THRESHOLD, seller }],
+			items: unique.map((id) => ({ id, quantity: LOW_STOCK_THRESHOLD, seller })),
 			country: 'BRA',
 		}),
 	});
 
 	if (!response.ok) {
-		return null;
+		return unique.map((skuId) => ({ skuId, quantity: null }));
 	}
 
 	const data = (await response.json()) as SimulationResponse;
-	const quantity = data.items?.[0]?.quantity;
+	const items = data.items ?? [];
 
-	return typeof quantity === 'number' && Number.isFinite(quantity) ? quantity : null;
+	return unique.map((skuId, index) => {
+		const match = items.find((item) => String(item.id) === skuId) ?? items[index];
+		const quantity = match?.quantity;
+
+		return {
+			skuId,
+			quantity: typeof quantity === 'number' && Number.isFinite(quantity) ? quantity : null,
+		};
+	});
+}
+
+export async function getCheckoutAvailableQuantity(skuId: string, sellerId: string): Promise<number | null> {
+	const [row] = await getCheckoutAvailableQuantities([skuId], sellerId);
+	return row?.quantity ?? null;
 }
