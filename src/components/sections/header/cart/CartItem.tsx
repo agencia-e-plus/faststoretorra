@@ -20,11 +20,11 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 	const [loading, setLoading] = useState(false);
 
 	const { price, listPrice, quantity, itemOffered, id, seller, availableQuantity } = item;
-	const { image: images, name: skuName, isVariantOf, sku } = itemOffered;
+	const { image: images = [], name: skuName, isVariantOf, sku } = itemOffered ?? {};
 	const sellerId = seller?.identifier ?? '1';
-	const stockLimit = useItemStockLimit(sku, sellerId);
+	const stockLimit = useItemStockLimit(sku ?? '', sellerId);
 	const maxQuantity = stockLimit ?? availableQuantity;
-	const { name, skuVariants } = isVariantOf;
+	const { name, skuVariants } = isVariantOf ?? {};
 	const { slugsMap = {} } = skuVariants ?? {};
 	const [image] = images;
 
@@ -63,14 +63,14 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 					width={79}
 					height={118}
 					className="aspect-79/118 h-full object-contain"
-					src={image.url}
-					alt={image.alternateName}
+					src={image?.url}
+					alt={image?.alternateName}
 				/>
 			</Link>
 
 			<div className="flex flex-col gap-1">
 				<Link href={url ?? '#'}>
-					<span className="text-neutral-0 text-sm font-bold">{name}</span>
+					<span className="text-neutral-0 text-sm font-bold">{name ?? skuName}</span>
 				</Link>
 				<span className="text-neutral-1 text-xs font-bold">Tamanho: {skuName}</span>
 				<div className="flex w-full flex-row items-center justify-between">

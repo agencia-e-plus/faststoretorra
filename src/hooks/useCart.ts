@@ -61,20 +61,16 @@ export interface CartProps extends SDKCart<CartItemProps> {
 }
 
 const CART_IDB_KEY = 'fs::cart';
+const LAST_CART_STORAGE_KEY = 'torra::lastCart';
 
 /**
  * The cart store from `@faststore/sdk` persists on IndexedDB and re-hydrates on
  * create / `focus` / `visibilitychange`. A stale or empty IDB payload can overwrite
  * items the user just added.
  *
- * We must NOT call `createCartStore` again for `fs::cart`: the SDK singleton returns
- * the existing store but still attaches another `persisted` + `optimistic` layer.
- * That double sync is especially noisy on iOS (Safari fires visibility/focus often
- * when opening the minicart) and caused empty↔full flicker (Bag icon + ValidateCart loop).
- *
- * Use the core store (`cartStore_unstable`) and guard `set` so empty overwrites from
- * hydrate/sync are ignored without painting the empty state. User-initiated empties
- * are allowed via `allowEmpty` around mutations.
+ * On refresh the in-memory `lastUserCart` is gone, so a ValidateCart that returns
+ * an empty orderForm would persist empty to IDB. Keep the last non-empty cart in
+ * sessionStorage and ignore empty overwrites unless the user cleared the bag.
  */
 interface TorraCart {
 	lastUserCart: CartProps | null;
@@ -93,45 +89,125 @@ const globalScope = globalThis as typeof globalThis & {
 	>;
 };
 
+const itemCount = (cart?: CartProps | null) => cart?.items?.length ?? 0;
+
+const readStoredCart = (): CartProps | null => {
+	if (typeof window === 'undefined') return null;
+
+	try {
+		const raw = window.sessionStorage.getItem(LAST_CART_STORAGE_KEY);
+		if (!raw) return null;
+
+		const parsed = JSON.parse(raw) as CartProps;
+		return itemCount(parsed) > 0 ? parsed : null;
+	} catch {
+		return null;
+	}
+};
+
+const writeStoredCart = (cart: CartProps | null) => {
+	if (typeof window === 'undefined') return;
+
+	try {
+		if (!cart || itemCount(cart) === 0) {
+			window.sessionStorage.removeItem(LAST_CART_STORAGE_KEY);
+			return;
+		}
+
+		window.sessionStorage.setItem(LAST_CART_STORAGE_KEY, JSON.stringify(cart));
+	} catch {
+		/* private mode / quota */
+	}
+};
+
+const rememberCart = (cart: CartProps) => {
+	torraCart.lastUserCart = cart;
+	writeStoredCart(cart);
+};
+
 const torraCart: TorraCart = (globalScope.__torraCart ??= {
 	lastUserCart: null,
 	allowEmpty: false,
 	guardInstalled: false,
 });
 
+if (!torraCart.lastUserCart) {
+	torraCart.lastUserCart = readStoredCart();
+}
+
 // Ensure the core cart singleton exists before we patch it.
 const cartStore = cartStore_unstable;
 
-function installHydrationGuard() {
+function installHydrationGuard(attempt = 0) {
 	if (torraCart.guardInstalled) return;
 
 	const store = globalScope.faststore_sdk_stores?.get(CART_IDB_KEY);
-	if (!store) return;
+	if (!store) {
+		if (typeof window !== 'undefined' && attempt < 40) {
+			window.setTimeout(() => installHydrationGuard(attempt + 1), 50);
+		}
+		return;
+	}
 
 	const originalSet = store.set.bind(store);
 
 	store.set = (value: CartProps) => {
-		const { lastUserCart, allowEmpty } = torraCart;
+		const incomingEmpty = itemCount(value) === 0;
+		const remembered = torraCart.lastUserCart;
 
-		if (!allowEmpty && lastUserCart && lastUserCart.items.length > 0 && value.items.length === 0) {
-			// Stale IDB hydrate/sync would wipe the cart. Ignore when memory is already
-			// correct so we don't paint empty or re-trigger ValidateCart on every iOS focus.
-			const current = store.read();
-			if (current.items.length === 0) {
-				originalSet(lastUserCart);
+		if (!torraCart.allowEmpty && incomingEmpty && itemCount(remembered) > 0) {
+			if (itemCount(store.read()) === 0) {
+				originalSet(remembered as CartProps);
 			}
 			return;
 		}
 
 		originalSet(value);
+
+		if (itemCount(value) > 0) {
+			rememberCart(value);
+			return;
+		}
+
+		if (torraCart.allowEmpty) {
+			torraCart.lastUserCart = value;
+			writeStoredCart(null);
+		}
 	};
 
 	torraCart.guardInstalled = true;
+
+	if (itemCount(store.read()) === 0 && itemCount(torraCart.lastUserCart) > 0) {
+		originalSet(torraCart.lastUserCart as CartProps);
+	}
 }
 
 installHydrationGuard();
 
 let quantityUpdateQueue: Promise<void> = Promise.resolve();
+
+const sameCartItem = (left: CartItemProps, right: CartItemProps) =>
+	left.id === right.id ||
+	(left.itemOffered?.sku === right.itemOffered?.sku && left.seller?.identifier === right.seller?.identifier);
+
+const mergeCartSnapshot = (current: CartProps, incoming: CartProps): CartProps => ({
+	...incoming,
+	items: incoming.items.map((item) => {
+		const previous = current.items.find((candidate) => sameCartItem(candidate, item));
+		if (!previous) return item;
+
+		return {
+			...previous,
+			...item,
+			itemOffered: {
+				...previous.itemOffered,
+				...item.itemOffered,
+				isVariantOf: item.itemOffered?.isVariantOf ?? previous.itemOffered?.isVariantOf,
+			},
+			availableQuantity: item.availableQuantity ?? previous.availableQuantity,
+		};
+	}),
+});
 
 /** Records the cart the user just wrote, so a racing hydration cannot discard it. */
 const withUserChange =
@@ -140,7 +216,13 @@ const withUserChange =
 		torraCart.allowEmpty = true;
 		try {
 			const result = fn(...args);
-			torraCart.lastUserCart = cartStore.read() as CartProps;
+			const next = cartStore.read() as CartProps;
+			if (itemCount(next) > 0) {
+				rememberCart(next);
+			} else {
+				torraCart.lastUserCart = next;
+				writeStoredCart(null);
+			}
 			return result;
 		} finally {
 			torraCart.allowEmpty = false;
@@ -155,10 +237,16 @@ const cartMutations = {
 };
 
 function setCartSnapshot(cart: CartProps) {
-	torraCart.allowEmpty = cart.items.length === 0;
+	const merged = mergeCartSnapshot(cartStore.read() as CartProps, cart);
+	torraCart.allowEmpty = itemCount(merged) === 0;
 	try {
-		cartStore.set(cart);
-		torraCart.lastUserCart = cart;
+		cartStore.set(merged);
+		if (itemCount(merged) > 0) {
+			rememberCart(merged);
+		} else {
+			torraCart.lastUserCart = merged;
+			writeStoredCart(null);
+		}
 	} finally {
 		torraCart.allowEmpty = false;
 	}
