@@ -160,7 +160,7 @@ export const BannerShelf = (props: BannerShelfProps) => {
 							</NextButton>
 						</div>
 
-						<ul className="z-10 flex flex-wrap justify-center gap-2">
+						<ul className="z-10 flex flex-wrap justify-center gap-2 pb-2">
 							{Array.from({ length: pageCount }, (_, pageIdx) => (
 								<Dot
 									index={pageIdx}
