@@ -46,7 +46,7 @@ const BannerPicture = ({ banner }: { banner: BannerShelfBanner }) => {
 			<source media="(max-width: 1023px)" srcSet={banner.srcMobile} />
 			<source media="(min-width: 1024px)" srcSet={srcDesktop} />
 			<img
-				className="h-full w-full object-cover"
+				className="h-auto w-full lg:h-full lg:object-cover"
 				src={srcDesktop}
 				alt={banner.alt ?? ''}
 				loading="lazy"
@@ -55,12 +55,16 @@ const BannerPicture = ({ banner }: { banner: BannerShelfBanner }) => {
 		</picture>
 	);
 
-	if (!banner.href) return <div className="block h-full w-full overflow-hidden">{picture}</div>;
+	/* No desktop o banner é posicionado de forma absoluta para que a altura da linha seja
+	 * ditada pelo carrossel de produtos — a imagem acompanha essa altura com `object-cover`. */
+	const wrapperClass = 'block w-full overflow-hidden lg:absolute lg:inset-0 lg:h-full';
+
+	if (!banner.href) return <div className={wrapperClass}>{picture}</div>;
 
 	return (
 		<BannerLink
 			href={banner.href}
-			className="block h-full w-full overflow-hidden"
+			className={wrapperClass}
 			aria-label={banner.alt || undefined}
 			{...gaDataAttributes(banner.gaEvent)}
 		>
@@ -94,7 +98,7 @@ export const BannerShelf = (props: BannerShelfProps) => {
 						bannerPosition === 'right' && 'lg:flex-row-reverse',
 					)}
 				>
-					<div className="w-full lg:w-1/2 lg:shrink-0">
+					<div className="relative w-full lg:w-1/2 lg:shrink-0">
 						<BannerPicture banner={banner} />
 					</div>
 

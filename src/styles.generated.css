@@ -7825,6 +7825,11 @@
       position: absolute;
     }
   }
+  .lg\:inset-0 {
+    @media (width >= 64rem) {
+      inset: calc(var(--spacing) * 0);
+    }
+  }
   .lg\:top-1 {
     @media (width >= 64rem) {
       top: calc(var(--spacing) * 1);
@@ -8324,6 +8329,11 @@
     @media (width >= 64rem) {
       --tw-border-style: none;
       border-style: none;
+    }
+  }
+  .lg\:object-cover {
+    @media (width >= 64rem) {
+      object-fit: cover;
     }
   }
   .lg\:p-2 {
