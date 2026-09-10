@@ -53,7 +53,7 @@ export const CartBody = ({
 	);
 
 	const localDiscounts = discounts !== 0 ? Math.abs(discounts) : 0;
-	const hasOrderFormTotals = orderFormItemsTotal != null && !isSyncingTotals;
+	const hasOrderFormTotals = orderFormItemsTotal != null && orderFormItemsTotal > 0 && !isSyncingTotals;
 	const displayDiscounts = hasOrderFormTotals ? (orderFormDiscounts ?? 0) : localDiscounts > 0 ? localDiscounts : 0;
 	const netItemsTotal = hasOrderFormTotals ? orderFormItemsTotal - (orderFormDiscounts ?? 0) : subtotal;
 
