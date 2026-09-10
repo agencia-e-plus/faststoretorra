@@ -19,14 +19,50 @@ export interface OrderFormTotals {
 	itemsTotal: number;
 }
 
+export interface OrderFormItem {
+	sku: string;
+	quantity: number;
+	seller: string;
+	price: number;
+	listPrice: number;
+	name: string | null;
+	skuName: string | null;
+	imageUrl: string | null;
+	detailUrl: string | null;
+	productId: string | null;
+	brandName: string | null;
+}
+
+export interface OrderFormSnapshot extends OrderFormTotals {
+	orderFormId: string;
+	items: OrderFormItem[];
+}
+
 export interface ApplyOrderFormCouponResult extends OrderFormTotals {
 	messages: OrderFormCouponMessage[];
 }
 
+interface OrderFormPayloadItem {
+	id?: string | number;
+	productId?: string;
+	name?: string;
+	skuName?: string;
+	quantity?: number;
+	seller?: string | number;
+	price?: number;
+	listPrice?: number;
+	sellingPrice?: number;
+	imageUrl?: string;
+	detailUrl?: string;
+	additionalInfo?: { brandName?: string };
+}
+
 interface OrderFormPayload {
+	orderFormId?: string;
 	marketingData?: { coupon?: string | null } | null;
 	messages?: OrderFormCouponMessage[];
 	totalizers?: OrderFormTotalizer[];
+	items?: OrderFormPayloadItem[];
 }
 
 function couponFromOrderForm(orderForm: { marketingData?: { coupon?: string | null } | null }): string | null {
@@ -36,6 +72,16 @@ function couponFromOrderForm(orderForm: { marketingData?: { coupon?: string | nu
 
 function totalizerValue(totalizers: OrderFormTotalizer[] | undefined, id: string): number {
 	return totalizers?.find((t) => t.id === id)?.value ?? 0;
+}
+
+function toAbsoluteUrl(url?: string | null): string | null {
+	if (!url) return null;
+	if (url.startsWith('//')) return `https:${url}`;
+	return url;
+}
+
+function centsToAmount(value?: number): number {
+	return typeof value === 'number' ? value / 100 : 0;
 }
 
 /** Parses VTEX orderForm totalizers into display-friendly currency values. */
@@ -48,6 +94,32 @@ export function parseOrderFormTotals(orderForm: OrderFormPayload): OrderFormTota
 		coupon: couponFromOrderForm(orderForm),
 		discounts: discountsRaw ? Math.abs(discountsRaw) / 100 : 0,
 		itemsTotal: itemsRaw / 100,
+	};
+}
+
+export function parseOrderFormItems(orderForm: OrderFormPayload): OrderFormItem[] {
+	return (orderForm.items ?? [])
+		.filter((item) => item.id != null && (item.quantity ?? 0) > 0)
+		.map((item) => ({
+			sku: String(item.id),
+			quantity: item.quantity ?? 0,
+			seller: String(item.seller ?? '1'),
+			price: centsToAmount(item.sellingPrice ?? item.price),
+			listPrice: centsToAmount(item.listPrice ?? item.price),
+			name: item.name ?? null,
+			skuName: item.skuName ?? null,
+			imageUrl: toAbsoluteUrl(item.imageUrl),
+			detailUrl: item.detailUrl ?? null,
+			productId: item.productId ?? null,
+			brandName: item.additionalInfo?.brandName ?? null,
+		}));
+}
+
+export function parseOrderFormSnapshot(orderForm: OrderFormPayload, fallbackId: string): OrderFormSnapshot {
+	return {
+		orderFormId: orderForm.orderFormId || fallbackId,
+		...parseOrderFormTotals(orderForm),
+		items: parseOrderFormItems(orderForm),
 	};
 }
 
@@ -89,6 +161,20 @@ export async function getOrderFormTotals(orderFormId: string): Promise<OrderForm
 	}
 
 	return parseOrderFormTotals(orderForm);
+}
+
+/**
+ * Reads items, coupon and totalizers from a VTEX orderForm.
+ * Must run server-side — browser calls to checkout fail CORS from non-store origins.
+ */
+export async function getOrderFormSnapshot(orderFormId: string): Promise<OrderFormSnapshot | null> {
+	const orderForm = await fetchOrderForm(orderFormId);
+
+	if (!orderForm) {
+		return null;
+	}
+
+	return parseOrderFormSnapshot(orderForm, orderFormId);
 }
 
 /**

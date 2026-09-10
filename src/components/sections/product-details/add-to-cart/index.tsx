@@ -11,16 +11,17 @@ export interface PDPAddToCartButtonProps extends HTMLAttributes<HTMLButtonElemen
 export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonProps) => {
 	const { setShowSizeAlert, setCartVisible } = useUI();
 	const { selectedSkuId, product, availableQuantity } = usePDPContext();
-	const { addItem } = useCart();
+	const { addItem, isSyncing } = useCart();
 
-	const handleAddToCart = () => {
-		if (!product) return;
+	const handleAddToCart = async () => {
+		if (!product || isSyncing) return;
 
 		if (!selectedSkuId) {
 			setShowSizeAlert(Date.now());
 			return;
 		}
-		addItem(product, selectedSkuId, availableQuantity);
+
+		await addItem(product, selectedSkuId, availableQuantity);
 		setCartVisible(true);
 	};
 
@@ -31,6 +32,7 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 				className,
 			)}
 			{...props}
+			loading={isSyncing}
 			onClick={handleAddToCart}
 		>
 			<Icon id="Bag" size={22} />

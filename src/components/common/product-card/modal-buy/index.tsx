@@ -131,7 +131,7 @@ const ModalBuySizes = ({
 export const ModalBuy = () => {
 	const { selectedProduct, selectedSkuId, setSelectedSkuId, closeModal } = useModalBuy();
 	const { pixDiscount } = useGlobalConfig();
-	const { addItem } = useCart();
+	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
 	const [hasTriedToBuy, setHasTriedToBuy] = useState(false);
 
@@ -179,13 +179,13 @@ export const ModalBuy = () => {
 		setHasTriedToBuy(false);
 	};
 
-	const handleAddToCart = () => {
+	const handleAddToCart = async () => {
 		if (!selectedSkuId) {
 			setHasTriedToBuy(true);
 			return;
 		}
 
-		addItem(selectedProduct, selectedSkuId);
+		await addItem(selectedProduct, selectedSkuId);
 		setCartVisible(true);
 		handleClose();
 	};
@@ -277,6 +277,7 @@ export const ModalBuy = () => {
 									<Button
 										type="button"
 										disabled={!isAvailable}
+										loading={isSyncing}
 										onClick={handleAddToCart}
 										className="addToShelf bg-success-700 hover:bg-success-600 font-lato mt-3 flex h-[33px] w-full items-center justify-center gap-2 border-transparent text-sm font-bold text-white transition-colors disabled:opacity-50"
 									>

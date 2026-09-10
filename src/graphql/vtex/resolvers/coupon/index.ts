@@ -1,4 +1,9 @@
-import { applyOrderFormCoupon, getOrderFormCoupon, getOrderFormTotals } from '../../../../sdk/vtex/checkout/coupon';
+import {
+	applyOrderFormCoupon,
+	getOrderFormCoupon,
+	getOrderFormSnapshot,
+	getOrderFormTotals,
+} from '../../../../sdk/vtex/checkout/coupon';
 import { masterdataCouponExists } from '../../../../sdk/vtex/masterdata/coupon';
 
 export const couponResolver = {
@@ -11,6 +16,9 @@ export const couponResolver = {
 		},
 		orderFormTotals: async (_: unknown, args: { orderFormId: string }) => {
 			return getOrderFormTotals(args.orderFormId);
+		},
+		orderFormSnapshot: async (_: unknown, args: { orderFormId: string }) => {
+			return getOrderFormSnapshot(args.orderFormId);
 		},
 	},
 	Mutation: {

@@ -22,6 +22,30 @@ export const ORDER_FORM_TOTALS_QUERY = gql(`
   }
 `);
 
+export const ORDER_FORM_SNAPSHOT_QUERY = gql(`
+  query OrderFormSnapshot($orderFormId: String!) {
+    orderFormSnapshot(orderFormId: $orderFormId) {
+      orderFormId
+      coupon
+      discounts
+      itemsTotal
+      items {
+        sku
+        quantity
+        seller
+        price
+        listPrice
+        name
+        skuName
+        imageUrl
+        detailUrl
+        productId
+        brandName
+      }
+    }
+  }
+`);
+
 export const APPLY_ORDER_FORM_COUPON_MUTATION = gql(`
   mutation ApplyOrderFormCoupon($orderFormId: String!, $text: String!) {
     applyOrderFormCoupon(orderFormId: $orderFormId, text: $text) {

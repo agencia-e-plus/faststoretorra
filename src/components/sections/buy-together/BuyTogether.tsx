@@ -53,7 +53,7 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 	const suggestionsKey = useMemo(() => getCrossSellingKey(suggestions), [suggestions]);
 	const currentProductGroupId = product?.isVariantOf?.productGroupID;
 
-	const { addItem } = useCart();
+	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
 	const [slots, setSlots] = useState<BuyTogetherSlotState[]>([]);
 
@@ -135,14 +135,14 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 		);
 	};
 
-	const handleBuyAll = () => {
-		if (!canBuy) return;
+	const handleBuyAll = async () => {
+		if (!canBuy || isSyncing) return;
 
-		slots.forEach((slot) => {
+		for (const slot of slots) {
 			if (slot.selectedSkuId) {
-				addItem(slot.activeProduct, slot.selectedSkuId);
+				await addItem(slot.activeProduct, slot.selectedSkuId);
 			}
-		});
+		}
 
 		setCartVisible(true);
 	};
@@ -224,7 +224,8 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 
 						<Button
 							type="button"
-							disabled={!canBuy}
+							disabled={!canBuy || isSyncing}
+							loading={isSyncing}
 							data-has-two-items-selected={canBuy ? 'true' : 'false'}
 							onClick={handleBuyAll}
 							className={twMerge(

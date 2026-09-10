@@ -2,8 +2,11 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
 import { Product, LOW_STOCK_THRESHOLD, getProductPricing, getProductSizes } from '../sdk/vtex/product';
-import { buildCartWithQuantity, validateCartWithPlatform } from '../sdk/cart/validateCart';
+import { buildCartWithQuantity, getItemId, validateCartWithPlatform } from '../sdk/cart/validateCart';
+import { fetchOrderFormSnapshot, snapshotToCart } from '../sdk/cart/fromOrderForm';
+import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
+import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 import { useStockLimitsStore } from './useStockLimitsStore';
 
 export interface CartItemImage {
@@ -61,25 +64,14 @@ export interface CartProps extends SDKCart<CartItemProps> {
 }
 
 const CART_IDB_KEY = 'fs::cart';
-const LAST_CART_STORAGE_KEY = 'torra::lastCart';
-
-/**
- * The cart store from `@faststore/sdk` persists on IndexedDB and re-hydrates on
- * create / `focus` / `visibilitychange`. A stale or empty IDB payload can overwrite
- * items the user just added.
- *
- * On refresh the in-memory `lastUserCart` is gone, so a ValidateCart that returns
- * an empty orderForm would persist empty to IDB. Keep the last non-empty cart in
- * sessionStorage and ignore empty overwrites unless the user cleared the bag.
- */
-interface TorraCart {
-	lastUserCart: CartProps | null;
-	allowEmpty: boolean;
-	guardInstalled: boolean;
-}
+const STALE_LOCAL_CART_KEY = 'torra::lastCart';
 
 const globalScope = globalThis as typeof globalThis & {
-	__torraCart?: TorraCart;
+	__torraCartVtex?: {
+		applyingAuthoritative: boolean;
+		guardInstalled: boolean;
+		pulledForId: string | null;
+	};
 	faststore_sdk_stores?: Map<
 		string,
 		{
@@ -89,62 +81,54 @@ const globalScope = globalThis as typeof globalThis & {
 	>;
 };
 
-const itemCount = (cart?: CartProps | null) => cart?.items?.length ?? 0;
-
-const readStoredCart = (): CartProps | null => {
-	if (typeof window === 'undefined') return null;
-
-	try {
-		const raw = window.sessionStorage.getItem(LAST_CART_STORAGE_KEY);
-		if (!raw) return null;
-
-		const parsed = JSON.parse(raw) as CartProps;
-		return itemCount(parsed) > 0 ? parsed : null;
-	} catch {
-		return null;
-	}
-};
-
-const writeStoredCart = (cart: CartProps | null) => {
-	if (typeof window === 'undefined') return;
-
-	try {
-		if (!cart || itemCount(cart) === 0) {
-			window.sessionStorage.removeItem(LAST_CART_STORAGE_KEY);
-			return;
-		}
-
-		window.sessionStorage.setItem(LAST_CART_STORAGE_KEY, JSON.stringify(cart));
-	} catch {
-		/* private mode / quota */
-	}
-};
-
-const rememberCart = (cart: CartProps) => {
-	torraCart.lastUserCart = cart;
-	writeStoredCart(cart);
-};
-
-const torraCart: TorraCart = (globalScope.__torraCart ??= {
-	lastUserCart: null,
-	allowEmpty: false,
+const torraCart = (globalScope.__torraCartVtex ??= {
+	applyingAuthoritative: false,
 	guardInstalled: false,
+	pulledForId: null,
 });
 
-if (!torraCart.lastUserCart) {
-	torraCart.lastUserCart = readStoredCart();
-}
-
-// Ensure the core cart singleton exists before we patch it.
 const cartStore = cartStore_unstable;
+const itemCount = (cart?: CartProps | null) => cart?.items?.length ?? 0;
 
-function installHydrationGuard(attempt = 0) {
+const applyTotals = (snapshot: Pick<OrderFormSnapshot, 'coupon' | 'discounts' | 'itemsTotal'> | null) => {
+	const store = useOrderFormTotalsStore.getState();
+
+	if (!snapshot) {
+		store.clearTotals();
+		return;
+	}
+
+	store.setTotals({
+		coupon: snapshot.coupon,
+		discounts: snapshot.discounts,
+		itemsTotal: snapshot.itemsTotal,
+	});
+};
+
+const applyAuthoritativeCart = (
+	cart: CartProps,
+	snapshot: Pick<OrderFormSnapshot, 'coupon' | 'discounts' | 'itemsTotal'> | null,
+) => {
+	torraCart.applyingAuthoritative = true;
+	try {
+		cartStore.set(cart);
+		applyTotals(snapshot);
+	} finally {
+		torraCart.applyingAuthoritative = false;
+	}
+};
+
+/**
+ * The FastStore SDK still validates on every set and can write an empty cart.
+ * Empty bags are accepted only from a VTEX GET snapshot.
+ */
+function installVtexGuard(attempt = 0) {
 	if (torraCart.guardInstalled) return;
 
 	const store = globalScope.faststore_sdk_stores?.get(CART_IDB_KEY);
 	if (!store) {
 		if (typeof window !== 'undefined' && attempt < 40) {
-			window.setTimeout(() => installHydrationGuard(attempt + 1), 50);
+			window.setTimeout(() => installVtexGuard(attempt + 1), 50);
 		}
 		return;
 	}
@@ -152,105 +136,138 @@ function installHydrationGuard(attempt = 0) {
 	const originalSet = store.set.bind(store);
 
 	store.set = (value: CartProps) => {
-		const incomingEmpty = itemCount(value) === 0;
-		const remembered = torraCart.lastUserCart;
-
-		if (!torraCart.allowEmpty && incomingEmpty && itemCount(remembered) > 0) {
-			if (itemCount(store.read()) === 0) {
-				originalSet(remembered as CartProps);
+		if (itemCount(value) === 0 && !torraCart.applyingAuthoritative) {
+			const id = value.id || store.read().id;
+			if (id && torraCart.pulledForId !== id) {
+				void pullFromVtex(id).catch((error) => console.error(error));
 			}
 			return;
 		}
 
 		originalSet(value);
-
-		if (itemCount(value) > 0) {
-			rememberCart(value);
-			return;
-		}
-
-		if (torraCart.allowEmpty) {
-			torraCart.lastUserCart = value;
-			writeStoredCart(null);
-		}
 	};
 
 	torraCart.guardInstalled = true;
-
-	if (itemCount(store.read()) === 0 && itemCount(torraCart.lastUserCart) > 0) {
-		originalSet(torraCart.lastUserCart as CartProps);
-	}
 }
 
-installHydrationGuard();
+let pullInFlight: Promise<CartProps> | null = null;
 
-let quantityUpdateQueue: Promise<void> = Promise.resolve();
+async function pullFromVtex(orderFormId: string): Promise<CartProps> {
+	if (pullInFlight) {
+		await pullInFlight;
+	}
 
-const sameCartItem = (left: CartItemProps, right: CartItemProps) =>
+	const run = (async () => {
+		const current = cartStore.read() as CartProps;
+		const snapshot = await fetchOrderFormSnapshot(orderFormId);
+
+		if (!snapshot) {
+			const empty = { ...current, id: orderFormId, items: [] };
+			torraCart.pulledForId = orderFormId;
+			applyAuthoritativeCart(empty, { coupon: null, discounts: 0, itemsTotal: 0 });
+			return empty;
+		}
+
+		const next = snapshotToCart(snapshot, current);
+		torraCart.pulledForId = snapshot.orderFormId;
+		applyAuthoritativeCart(next, snapshot);
+		return next;
+	})();
+
+	pullInFlight = run;
+	void run.finally(() => {
+		if (pullInFlight === run) pullInFlight = null;
+	});
+
+	return run;
+}
+
+function ensurePulledFromVtex(orderFormId?: string) {
+	if (!orderFormId || torraCart.pulledForId === orderFormId) return;
+
+	torraCart.pulledForId = orderFormId;
+	void pullFromVtex(orderFormId).catch((error) => {
+		torraCart.pulledForId = null;
+		console.error(error);
+	});
+}
+
+if (typeof window !== 'undefined') {
+	try {
+		window.sessionStorage.removeItem(STALE_LOCAL_CART_KEY);
+	} catch {
+		/* private mode */
+	}
+
+	installVtexGuard();
+	ensurePulledFromVtex((cartStore.read() as CartProps).id);
+	cartStore.subscribe(() => {
+		ensurePulledFromVtex((cartStore.read() as CartProps).id);
+	});
+}
+
+let mutationQueue: Promise<void> = Promise.resolve();
+
+const enqueue = <T>(fn: () => Promise<T>): Promise<T> => {
+	const next = mutationQueue.then(fn, fn);
+	mutationQueue = next.then(
+		() => undefined,
+		() => undefined,
+	);
+	return next;
+};
+
+const sameCartItem = (left: CartItemProps, right: Pick<CartItemProps, 'id' | 'itemOffered' | 'seller'>) =>
 	left.id === right.id ||
 	(left.itemOffered?.sku === right.itemOffered?.sku && left.seller?.identifier === right.seller?.identifier);
 
-const mergeCartSnapshot = (current: CartProps, incoming: CartProps): CartProps => ({
-	...incoming,
-	items: incoming.items.map((item) => {
-		const previous = current.items.find((candidate) => sameCartItem(candidate, item));
-		if (!previous) return item;
+async function commitProposed(proposed: CartProps): Promise<CartProps> {
+	useOrderFormTotalsStore.getState().setSyncing(true);
 
-		return {
-			...previous,
-			...item,
-			itemOffered: {
-				...previous.itemOffered,
-				...item.itemOffered,
-				isVariantOf: item.itemOffered?.isVariantOf ?? previous.itemOffered?.isVariantOf,
-			},
-			availableQuantity: item.availableQuantity ?? previous.availableQuantity,
-		};
-	}),
-});
-
-/** Records the cart the user just wrote, so a racing hydration cannot discard it. */
-const withUserChange =
-	<T extends (...args: any[]) => any>(fn: T) =>
-	(...args: Parameters<T>): ReturnType<T> => {
-		torraCart.allowEmpty = true;
-		try {
-			const result = fn(...args);
-			const next = cartStore.read() as CartProps;
-			if (itemCount(next) > 0) {
-				rememberCart(next);
-			} else {
-				torraCart.lastUserCart = next;
-				writeStoredCart(null);
-			}
-			return result;
-		} finally {
-			torraCart.allowEmpty = false;
-		}
-	};
-
-const cartMutations = {
-	addItem: withUserChange(cartStore.addItem),
-	updateItemQuantity: withUserChange(cartStore.updateItemQuantity),
-	removeItem: withUserChange(cartStore.removeItem),
-	emptyCart: withUserChange(cartStore.emptyCart),
-};
-
-function setCartSnapshot(cart: CartProps) {
-	const merged = mergeCartSnapshot(cartStore.read() as CartProps, cart);
-	torraCart.allowEmpty = itemCount(merged) === 0;
 	try {
-		cartStore.set(merged);
-		if (itemCount(merged) > 0) {
-			rememberCart(merged);
-		} else {
-			torraCart.lastUserCart = merged;
-			writeStoredCart(null);
+		const validated = await validateCartWithPlatform(proposed);
+		const id = validated.id;
+
+		if (!id) {
+			applyAuthoritativeCart(validated, null);
+			return validated;
+		}
+
+		try {
+			return await pullFromVtex(id);
+		} catch (error) {
+			console.error(error);
+			applyAuthoritativeCart(validated, null);
+			return validated;
 		}
 	} finally {
-		torraCart.allowEmpty = false;
+		useOrderFormTotalsStore.getState().setSyncing(false);
 	}
 }
+
+const withAddedItem = (cart: CartProps, item: Omit<CartItemProps, 'id'>): CartProps => {
+	const existing = cart.items.find(
+		(candidate) =>
+			candidate.itemOffered.sku === item.itemOffered.sku &&
+			candidate.seller.identifier === item.seller.identifier,
+	);
+
+	if (existing) {
+		return {
+			...cart,
+			items: cart.items.map((candidate) =>
+				sameCartItem(candidate, existing)
+					? { ...candidate, quantity: candidate.quantity + item.quantity }
+					: candidate,
+			),
+		};
+	}
+
+	return {
+		...cart,
+		items: [...cart.items, { ...item, id: getItemId(item) }],
+	};
+};
 
 export const parseProduct = (product: Product, selectedSkuId: string, availableQuantity?: number) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
@@ -289,90 +306,56 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 
 export function useCart() {
 	const cart = useSyncExternalStore(cartStore.subscribe, cartStore.read, cartStore.readInitial) as CartProps;
+	const isSyncing = useOrderFormTotalsStore((state) => state.isSyncing);
 
 	const { getItem, inCart, isEmpty } = cartStore;
-
-	const { addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart } = cartMutations;
 	const { applyCoupon } = useApplyOrderFormCoupon();
 
-	const syncCartWithPlatform = useCallback(async () => {
-		const current = cartStore.read() as CartProps;
-		if (current.items.length === 0) return current;
+	const hydrateFromVtex = useCallback(async () => {
+		return enqueue(async () => {
+			const current = cartStore.read() as CartProps;
+			if (!current.id) return current;
 
-		try {
-			const confirmed = await validateCartWithPlatform(current);
-			if (confirmed.items.length > 0) {
-				setCartSnapshot(confirmed);
-				return confirmed;
+			useOrderFormTotalsStore.getState().setSyncing(true);
+			try {
+				return await pullFromVtex(current.id);
+			} finally {
+				useOrderFormTotalsStore.getState().setSyncing(false);
 			}
-		} catch (error) {
-			console.error(error);
-		}
-
-		return current;
+		});
 	}, []);
 
-	const addCoupon = useCallback(
-		async (code: string) => {
-			const synced = await syncCartWithPlatform();
-			const { id } = synced;
+	const addItem = useCallback(async (product: Product, selectedSkuId: string, availableQuantity?: number) => {
+		const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
+		const sellerId = cartItem.seller.identifier;
+		const max = cartItem.availableQuantity;
 
-			if (!id) throw new Error('Cart ID is not available');
+		if (typeof max === 'number') {
+			useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
+		}
 
-			await applyCoupon(id, code);
-		},
-		[applyCoupon, syncCartWithPlatform],
-	);
+		const current = cartStore.read() as CartProps;
+		const existing = current.items.find(
+			(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+		);
+		const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
 
-	const addItem = useCallback(
-		(product: Product, selectedSkuId: string, availableQuantity?: number) => {
-			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
-			const sellerId = cartItem.seller.identifier;
-			const max = cartItem.availableQuantity;
+		if (existing && limit != null && existing.quantity >= limit) {
+			return current;
+		}
 
-			if (typeof max === 'number') {
-				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
-			}
+		return enqueue(() => commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)));
+	}, []);
 
-			const current = cartStore.read() as CartProps;
-			const existing = current.items.find(
-				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
-			);
-			const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
-
-			if (existing && limit != null && existing.quantity >= limit) {
-				return;
-			}
-
-			coreAddItem(cartItem);
-		},
-		[coreAddItem],
-	);
-
-	const updateItemQuantityConfirmed = useCallback(async (id: string, quantity: number) => {
-		const run = async () => {
+	const updateItemQuantity = useCallback(async (id: string, quantity: number) => {
+		return enqueue(async () => {
 			const current = cartStore.read() as CartProps;
 			const proposed = buildCartWithQuantity(current, id, quantity);
-
-			let confirmed: CartProps;
-			try {
-				confirmed = await validateCartWithPlatform(proposed);
-			} catch (error) {
-				console.error(error);
-				return;
-			}
-
-			if (confirmed.items.length === 0 && proposed.items.length > 0) {
-				confirmed = proposed;
-			}
+			const confirmed = await commitProposed(proposed);
 
 			const proposedItem = proposed.items.find((item) => item.id === id);
-			const confirmedItem = confirmed.items.find(
-				(item) =>
-					item.id === id ||
-					(proposedItem != null &&
-						item.itemOffered.sku === proposedItem.itemOffered.sku &&
-						item.seller.identifier === proposedItem.seller.identifier),
+			const confirmedItem = confirmed.items.find((item) =>
+				proposedItem ? sameCartItem(item, proposedItem) : item.id === id,
 			);
 
 			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
@@ -385,43 +368,51 @@ export function useCart() {
 					);
 			}
 
-			const limits = useStockLimitsStore.getState();
-			setCartSnapshot({
-				...confirmed,
-				items: confirmed.items.map((item) => ({
-					...item,
-					availableQuantity:
-						limits.getLimit(item.itemOffered.sku, item.seller.identifier) ?? item.availableQuantity,
-				})),
-			});
-		};
-
-		const next = quantityUpdateQueue.then(run, run);
-		quantityUpdateQueue = next.then(
-			() => undefined,
-			() => undefined,
-		);
-		await next;
+			return confirmed;
+		});
 	}, []);
 
-	const removeItemConfirmed = useCallback(
+	const removeItem = useCallback(
 		async (id: string) => {
-			await updateItemQuantityConfirmed(id, 0);
+			await updateItemQuantity(id, 0);
 		},
-		[updateItemQuantityConfirmed],
+		[updateItemQuantity],
+	);
+
+	const emptyCart = useCallback(async () => {
+		return enqueue(() => {
+			const current = cartStore.read() as CartProps;
+			return commitProposed({ ...current, items: [] });
+		});
+	}, []);
+
+	const addCoupon = useCallback(
+		async (code: string) => {
+			return enqueue(async () => {
+				const current = cartStore.read() as CartProps;
+				const synced = current.id ? current : await commitProposed(current);
+				const { id } = synced;
+
+				if (!id) throw new Error('Cart ID is not available');
+
+				const result = await applyCoupon(id, code);
+				await pullFromVtex(id);
+				return result;
+			});
+		},
+		[applyCoupon],
 	);
 
 	const state = useMemo(() => {
 		const [total, subtotal, discounts] = cart.items.reduce(
 			(acc, item) => {
-				const [total, subtotal, discounts] = acc;
+				const [totalAcc, subtotalAcc, discountsAcc] = acc;
 				const { listPrice, price, quantity } = item;
 
 				return [
-					// formatting trick
-					total + listPrice * quantity,
-					subtotal + price * quantity,
-					discounts + (price - listPrice) * quantity,
+					totalAcc + listPrice * quantity,
+					subtotalAcc + price * quantity,
+					discountsAcc + (price - listPrice) * quantity,
 				];
 			},
 			[0, 0, 0],
@@ -429,15 +420,24 @@ export function useCart() {
 
 		return {
 			...cart,
-			loading: !cart, // Does not work
+			loading: isSyncing,
+			isSyncing,
 			addCoupon,
-			syncCartWithPlatform,
+			hydrateFromVtex,
 			getItem,
 			addItem,
-			updateItemQuantity,
-			updateItemQuantityConfirmed,
-			removeItem,
-			removeItemConfirmed,
+			updateItemQuantity: async (id: string, quantity: number) => {
+				await updateItemQuantity(id, quantity);
+			},
+			updateItemQuantityConfirmed: async (id: string, quantity: number) => {
+				await updateItemQuantity(id, quantity);
+			},
+			removeItem: async (id: string) => {
+				await removeItem(id);
+			},
+			removeItemConfirmed: async (id: string) => {
+				await removeItem(id);
+			},
 			emptyCart,
 			inCart,
 			isEmpty,
@@ -447,14 +447,13 @@ export function useCart() {
 		};
 	}, [
 		cart,
+		isSyncing,
 		addCoupon,
-		syncCartWithPlatform,
+		hydrateFromVtex,
 		getItem,
 		addItem,
 		updateItemQuantity,
-		updateItemQuantityConfirmed,
 		removeItem,
-		removeItemConfirmed,
 		emptyCart,
 		inCart,
 		isEmpty,

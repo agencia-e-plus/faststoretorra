@@ -1,6 +1,5 @@
 import { useCart } from '../../../../hooks/useCart';
 import { useOrderFormTotalsStore } from '../../../../hooks/useOrderFormTotalsStore';
-import { useSyncOrderFormTotals } from '../../../../hooks/useMasterdataCoupons';
 import { useUI } from '../../../../hooks/useUI';
 import { useShippingStore } from '../../../../hooks/useShippingStore';
 import { formatPrice } from '../../../../sdk/format';
@@ -33,38 +32,18 @@ export const CartBody = ({
 	currency,
 }: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
-	const {
-		items,
-		total,
-		discounts,
-		subtotal,
-		updateItemQuantityConfirmed,
-		removeItemConfirmed,
-		id: cartId,
-	} = useCart();
+	const { items, total, subtotal, updateItemQuantityConfirmed, removeItemConfirmed, isSyncing } = useCart();
 	const shippingPrice = useShippingStore((state) => state.shippingPrice);
 	const orderFormDiscounts = useOrderFormTotalsStore((state) => state.discounts);
 	const orderFormItemsTotal = useOrderFormTotalsStore((state) => state.itemsTotal);
-	const isSyncingTotals = useOrderFormTotalsStore((state) => state.isSyncing);
+	const isSyncingTotals = useOrderFormTotalsStore((state) => state.isSyncing) || isSyncing;
 
-	useSyncOrderFormTotals(
-		cartId,
-		items.length > 0 ? items.map((item) => `${item.id}:${item.quantity}`).join('|') : '',
-	);
-
-	const localDiscounts = discounts !== 0 ? Math.abs(discounts) : 0;
 	const couponDiscount = orderFormDiscounts != null && orderFormDiscounts > 0 ? orderFormDiscounts : 0;
-	const hasOrderFormTotals = orderFormItemsTotal != null && orderFormItemsTotal > 0 && !isSyncingTotals;
-	const displayDiscounts = hasOrderFormTotals
-		? couponDiscount
-		: couponDiscount > 0
-			? couponDiscount
-			: localDiscounts > 0
-				? localDiscounts
-				: 0;
-	const netItemsTotal = hasOrderFormTotals
-		? Math.max(0, orderFormItemsTotal - couponDiscount)
-		: Math.max(0, subtotal - couponDiscount);
+	const displayDiscounts = couponDiscount;
+	const netItemsTotal =
+		orderFormItemsTotal != null
+			? Math.max(0, orderFormItemsTotal - couponDiscount)
+			: Math.max(0, subtotal - couponDiscount);
 
 	const isEmpty = items.length === 0;
 	// Shipping simulation expects the SKU id — cart `item.id` is a composite

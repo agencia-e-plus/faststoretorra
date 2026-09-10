@@ -211,7 +211,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 
 export const KitLook = ({}: KitLookProps) => {
 	const { product } = usePDPContext();
-	const { addItem } = useCart();
+	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
 	const [selectedSkus, setSelectedSkus] = useState<Record<string, string | null>>({});
 	const [alert, setAlert] = useState<string | null>(null);
@@ -239,15 +239,17 @@ export const KitLook = ({}: KitLookProps) => {
 		setAlert(null);
 	};
 
-	const handleBuyLook = () => {
+	const handleBuyLook = async () => {
 		if (selectedParts.length === 0) {
 			setAlert('Selecione ao menos um produto');
 			return;
 		}
 
-		selectedParts.forEach(({ part, selectedSkuId }) => {
-			addItem(part, selectedSkuId);
-		});
+		if (isSyncing) return;
+
+		for (const { part, selectedSkuId } of selectedParts) {
+			await addItem(part, selectedSkuId);
+		}
 		setCartVisible(true);
 	};
 
@@ -280,6 +282,7 @@ export const KitLook = ({}: KitLookProps) => {
 
 				<Button
 					type="button"
+					loading={isSyncing}
 					onClick={handleBuyLook}
 					className="bg-success-700 hover:bg-success-600 z-20 h-[41px] max-w-[251px] font-bold text-white"
 				>

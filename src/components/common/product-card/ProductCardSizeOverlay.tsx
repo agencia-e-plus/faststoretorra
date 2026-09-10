@@ -14,7 +14,7 @@ export interface ProductCardSizeOverlayProps {
 
 export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSizeOverlayProps) => {
 	const sizes = useMemo(() => getProductSizes(product), [product.id]);
-	const { addItem } = useCart();
+	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
 
 	const availableSizes = useMemo(
@@ -43,12 +43,12 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 		setSelectedSkuId(skuId);
 	};
 
-	const handleAddToCart = (event: React.MouseEvent) => {
+	const handleAddToCart = async (event: React.MouseEvent) => {
 		event.preventDefault();
 		event.stopPropagation();
-		if (!selectedSkuId) return;
+		if (!selectedSkuId || isSyncing) return;
 
-		addItem(product, selectedSkuId);
+		await addItem(product, selectedSkuId);
 		setCartVisible(true);
 	};
 
@@ -81,6 +81,7 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 			{selectedSkuId ? (
 				<Button
 					type="button"
+					loading={isSyncing}
 					onClick={handleAddToCart}
 					className="bg-success-700 hover:bg-success-600 font-lato mx-auto h-[33px] w-full max-w-[183px] border-transparent px-3 text-sm font-bold text-white transition-colors"
 				>

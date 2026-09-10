@@ -28,8 +28,8 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 	const { slugsMap = {} } = skuVariants ?? {};
 	const [image] = images;
 
-	const slug = Object.values(slugsMap).find((slug) => slug.endsWith(sku));
-	const url = slug ? `/${slug}/p` : undefined;
+	const slug = Object.values(slugsMap).find((value) => value.endsWith(sku)) ?? Object.values(slugsMap)[0];
+	const url = slug ? `/${slug.replace(/\/p\/?$/, '')}/p` : undefined;
 
 	const isGift = price < 0.01;
 

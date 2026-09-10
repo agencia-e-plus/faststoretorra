@@ -3,11 +3,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useSession_unstable as useSession } from '@faststore/core/experimental';
 
 import { useCart } from '../../../../hooks/useCart';
-import {
-	useApplyOrderFormCoupon,
-	useMasterdataCouponCheck,
-	useOrderFormCoupon,
-} from '../../../../hooks/useMasterdataCoupons';
+import { useMasterdataCouponCheck } from '../../../../hooks/useMasterdataCoupons';
 import { useOrderFormTotalsStore } from '../../../../hooks/useOrderFormTotalsStore';
 import { formatPrice } from '../../../../sdk/format';
 import { Button } from '../../../ui/Button';
@@ -36,13 +32,12 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 	const inputRef = useRef<HTMLInputElement | null>(null);
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-	const { id: cartId, syncCartWithPlatform } = useCart();
+	const { id: cartId, addCoupon } = useCart();
 	const { checkCouponExists } = useMasterdataCouponCheck();
-	const { getCoupon } = useOrderFormCoupon();
-	const { applyCoupon } = useApplyOrderFormCoupon();
 	const session = useSession();
 	const isLoggedIn = Boolean(session?.person?.id);
 	const orderFormDiscounts = useOrderFormTotalsStore((state) => state.discounts);
+	const orderFormCoupon = useOrderFormTotalsStore((state) => state.coupon);
 
 	useEffect(() => {
 		if (display && inputRef.current) {
@@ -58,32 +53,9 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 		};
 	}, []);
 
-	// Hydrate from orderForm (Deco parity: cart.marketingData.coupon). Local state alone resets on reload.
 	useEffect(() => {
-		if (!cartId) {
-			setAppliedCoupon(undefined);
-			return;
-		}
-
-		let cancelled = false;
-
-		void (async () => {
-			try {
-				const coupon = await getCoupon(cartId);
-				if (!cancelled) {
-					setAppliedCoupon(coupon ?? undefined);
-				}
-			} catch {
-				// Keep UI usable if hydrate fails; user can still apply/remove.
-			}
-		})();
-
-		return () => {
-			cancelled = true;
-		};
-		// getCoupon identity can change; cartId is the meaningful dependency.
-		// eslint-disable-next-line react-hooks/exhaustive-deps -- hydrate once per cart
-	}, [cartId]);
+		setAppliedCoupon(orderFormCoupon ?? undefined);
+	}, [orderFormCoupon]);
 
 	const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -123,12 +95,9 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 				return;
 			}
 
-			const synced = await syncCartWithPlatform();
-			const orderFormId = synced.id;
+			if (!cartId) throw new Error('Cart ID is not available');
 
-			if (!orderFormId) throw new Error('Cart ID is not available');
-
-			const result = await applyCoupon(orderFormId, text);
+			const result = await addCoupon(text);
 			const messages = result.messages ?? [];
 			const couponMessage = messages.find(({ code }) => COUPONS_ERRORS.has(code ?? ''));
 
@@ -161,7 +130,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 		try {
 			setLoading(true);
 			if (cartId) {
-				await applyCoupon(cartId, '');
+				await addCoupon('');
 			}
 			setAppliedCoupon(undefined);
 			setError(null);

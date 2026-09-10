@@ -1,0 +1,100 @@
+import { ORDER_FORM_SNAPSHOT_QUERY } from '../../queries/vtex/coupon';
+import type { OrderFormItem, OrderFormSnapshot } from '../vtex/checkout/coupon';
+import type { CartItemOffered, CartItemProps, CartProps } from '../../hooks/useCart';
+import { getItemId } from './validateCart';
+
+function slugMapFromDetailUrl(detailUrl: string | null, sku: string): Record<string, string> {
+	if (!detailUrl) return {};
+
+	const path = detailUrl.replace(/^\//, '').replace(/\/p\/?$/, '');
+	if (!path) return {};
+
+	return { [sku]: path };
+}
+
+function sameSkuSeller(left: CartItemProps, item: OrderFormItem) {
+	return left.itemOffered?.sku === item.sku && left.seller?.identifier === item.seller;
+}
+
+function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProps {
+	const seller = { identifier: item.seller };
+	const previousOffered = previous?.itemOffered;
+	const image = item.imageUrl
+		? [{ url: item.imageUrl, alternateName: item.name ?? item.skuName ?? '' }]
+		: (previousOffered?.image ?? []);
+
+	const itemOffered: CartItemOffered = {
+		sku: item.sku,
+		name: item.skuName ?? item.name ?? '',
+		unitMultiplier: previousOffered?.unitMultiplier ?? 1,
+		gtin: previousOffered?.gtin ?? '',
+		image,
+		brand: { name: item.brandName ?? previousOffered?.brand?.name ?? '' },
+		additionalProperty: previousOffered?.additionalProperty ?? [],
+		isVariantOf: previousOffered?.isVariantOf ?? {
+			productGroupID: item.productId ?? '',
+			name: item.name ?? '',
+			skuVariants: {
+				activeVariations: null,
+				slugsMap: slugMapFromDetailUrl(item.detailUrl, item.sku),
+				availableVariations: null,
+			},
+		},
+	};
+
+	return {
+		id: getItemId({ itemOffered, seller, price: item.price }),
+		quantity: item.quantity,
+		price: item.price,
+		listPrice: item.listPrice,
+		priceWithTaxes: previous?.priceWithTaxes ?? item.price,
+		listPriceWithTaxes: previous?.listPriceWithTaxes ?? item.listPrice,
+		seller,
+		itemOffered,
+		availableQuantity: previous?.availableQuantity,
+	};
+}
+
+export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps): CartProps {
+	return {
+		...current,
+		id: snapshot.orderFormId,
+		items: snapshot.items.map((item) => {
+			const previous = current.items.find((candidate) => sameSkuSeller(candidate, item));
+			return toCartItem(item, previous);
+		}),
+	};
+}
+
+export async function fetchOrderFormSnapshot(orderFormId: string): Promise<OrderFormSnapshot | null> {
+	const operation = ORDER_FORM_SNAPSHOT_QUERY as unknown as {
+		__meta__: { operationName: string; operationHash: string };
+	};
+	const { operationName, operationHash } = operation.__meta__;
+	const params = new URLSearchParams({ operationName, operationHash });
+
+	const response = await fetch(`/api/graphql?${params.toString()}`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({
+			operationName,
+			operationHash,
+			variables: { orderFormId },
+		}),
+	});
+
+	if (!response.ok) {
+		throw new Error(`Failed to fetch orderForm snapshot (${response.status})`);
+	}
+
+	const json = (await response.json()) as {
+		data?: { orderFormSnapshot?: OrderFormSnapshot | null };
+		errors?: Array<{ message?: string }>;
+	};
+
+	if (json.errors?.length) {
+		throw new Error(json.errors[0]?.message ?? 'Failed to fetch orderForm snapshot');
+	}
+
+	return json.data?.orderFormSnapshot ?? null;
+}

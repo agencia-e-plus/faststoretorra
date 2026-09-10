@@ -27,6 +27,34 @@ type OrderFormTotals {
 }
 
 """
+Item do orderForm VTEX, já convertido para unidade monetária.
+"""
+type OrderFormItem {
+	sku: String!
+	quantity: Int!
+	seller: String!
+	price: Float!
+	listPrice: Float!
+	name: String
+	skuName: String
+	imageUrl: String
+	detailUrl: String
+	productId: String
+	brandName: String
+}
+
+"""
+Snapshot autoritativo do orderForm (itens + totalizers + cupom).
+"""
+type OrderFormSnapshot {
+	orderFormId: String!
+	coupon: String
+	discounts: Float!
+	itemsTotal: Float!
+	items: [OrderFormItem!]!
+}
+
+"""
 Resultado da aplicação de cupom no orderForm.
 """
 type ApplyOrderFormCouponResult {
@@ -66,6 +94,11 @@ extend type Query {
 	Totais do orderForm (cupom + totalizers) para exibição no minicart.
 	"""
 	orderFormTotals(orderFormId: String!): OrderFormTotals
+
+	"""
+	Itens e totais atuais do orderForm. Fonte de verdade do minicart.
+	"""
+	orderFormSnapshot(orderFormId: String!): OrderFormSnapshot
 }
 
 extend type Mutation {
