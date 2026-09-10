@@ -47,6 +47,7 @@ import { FAQV2 } from './sections/faq-v2';
 import { BannerFullWidth } from './sections/banner-full-width';
 import { ThreeBannerGrid } from './sections/three-banner-grid';
 import { ImageGallery } from './sections/image-gallery';
+import { VideoGrid } from './sections/video-grid';
 import { CallToActionApp } from './sections/call-to-action-app';
 import { CouponsGallery } from './sections/coupons-gallery';
 import { BannerWithForm } from './sections/banner-with-form';
@@ -101,6 +102,7 @@ export default {
 	BannerFullWidth,
 	ThreeBannerGrid,
 	ImageGallery,
+	VideoGrid,
 	CallToActionApp,
 	CouponsGallery,
 	BannerWithForm,

@@ -63,11 +63,11 @@ const GalleryItem = ({ banner, layout }: { banner: ImageGalleryBanner; layout?: 
 	return (
 		<a
 			href={banner.href}
-			className={twMerge('block overflow-hidden', radiusMobile, radiusDesktop)}
+			className={twMerge('block h-full w-full overflow-hidden', radiusMobile, radiusDesktop)}
 			aria-label={banner.alt}
 			{...gaAttrs}
 		>
-			<picture>
+			<picture className="block h-full w-full">
 				<source media="(max-width: 767px)" srcSet={banner.srcMobile} width={190} height={190} />
 				<source
 					media="(min-width: 768px)"
