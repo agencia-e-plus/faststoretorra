@@ -411,22 +411,48 @@ const tFAQ = (sec: Rec): Rec => ({
 // renders a fixed link set — so only the (empty) section marker is needed.
 const tInstitutionalMenu = (): Rec => ({ __resolveType: 'site/sections/InstitutionalMenu.tsx', sectionProps: DM });
 
-// Deco ProductShelf drives its grid from a `productList` loader (`{ props: { query, count, sort } }`);
-// FastStore's ProductShelf uses the same `searchProps` union as SearchResult.
+// Deco ProductShelf / BannerShelf drive the grid from a `productList` loader
+// (`{ props: { query, collection, ids, count, sort } }`); FastStore uses `searchProps`.
+function productListToSearchProps(products: unknown): Rec {
+	const props = isRec(products) && isRec(products.props) ? products.props : {};
+	const first = typeof props.count === 'number' ? props.count : 12;
+	const sort = mapSort(props.sort);
+	const collection = str(props.collection);
+	if (collection) return { type: 'cluster', clusterId: collection, first, sort };
+	const ids = Array.isArray(props.ids) ? props.ids.map((id) => String(id)) : [];
+	if (ids.length) return { type: 'products', products: ids, first, sort };
+	return { type: 'advanced', term: str(props.query) ?? '', first, sort };
+}
+
 function tProductShelf(sec: Rec): Rec {
-	const props = isRec(sec.products) && isRec(sec.products.props) ? sec.products.props : {};
-	const searchProps = {
-		type: 'advanced',
-		term: str(props.query) ?? '',
-		first: typeof props.count === 'number' ? props.count : 12,
-		sort: mapSort(props.sort),
-	};
 	return {
 		__resolveType: 'site/sections/ProductShelf.tsx',
 		skipLazyLoadingSection: true,
 		sectionProps: DM,
 		...(str(sec.title) !== undefined ? { title: sec.title } : {}),
-		searchProps,
+		searchProps: productListToSearchProps(sec.products),
+	};
+}
+
+function tBannerShelf(sec: Rec): Rec | null {
+	const desktopSrc = widgetSrc(sec.desktopSrc);
+	const mobileSrc = widgetSrc(sec.mobileSrc) ?? desktopSrc;
+	if (!desktopSrc && !mobileSrc) return null;
+	const bg = isRec(sec.backgroundcolor) ? str(sec.backgroundcolor.text) : str(sec.backgroundColor);
+	return {
+		__resolveType: 'site/sections/BannerShelf.tsx',
+		skipLazyLoadingSection: false,
+		sectionProps: DM,
+		desktopSrc: desktopSrc ?? '',
+		mobileSrc: mobileSrc ?? '',
+		searchProps: productListToSearchProps(sec.products),
+		...(str(sec.title) !== undefined ? { title: sec.title } : {}),
+		...(str(sec.alt) !== undefined ? { alt: sec.alt } : {}),
+		...(str(sec.href) !== undefined ? { href: sec.href } : {}),
+		...(str(sec.itemListId) !== undefined ? { itemListId: sec.itemListId } : {}),
+		...(str(sec.itemListName) !== undefined ? { itemListName: sec.itemListName } : {}),
+		...(bg !== undefined ? { backgroundColor: bg } : {}),
+		...(isRec(sec.gaEvent) ? { gaEvent: keep(sec.gaEvent, GA_EVENT_KEYS) } : {}),
 	};
 }
 
@@ -643,6 +669,7 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	MenuArticle: () => tInstitutionalMenu(),
 	SearchStore: (s) => tOurStores(s),
 	ProductShelf: (s) => tProductShelf(s),
+	BannerShelf: (s) => tBannerShelf(s),
 	// mapped-onto-closest
 	BannerSlider: (s) => tBannerSlider(s),
 	BannerUnique: (s) => tBannerUnique(s),

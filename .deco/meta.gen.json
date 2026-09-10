@@ -146,6 +146,10 @@
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 					"namespace": "site"
 				},
+				"site/sections/BannerShelf.tsx": {
+					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+					"namespace": "site"
+				},
 				"site/sections/OurStores.tsx": {
 					"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
 					"namespace": "site"
@@ -872,6 +876,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
 							},
@@ -1243,6 +1251,10 @@
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 										},
 										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+										},
+										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
 										},
@@ -1482,6 +1494,10 @@
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 							},
 							{
+								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+							},
+							{
 								"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
 								"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
 							},
@@ -1713,6 +1729,10 @@
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
+										},
+										{
+											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+											"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
 										},
 										{
 											"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
@@ -1972,6 +1992,10 @@
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
+															},
+															{
+																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+																"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
 															},
 															{
 																"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
@@ -10303,6 +10327,363 @@
 					}
 				}
 			},
+			"c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props": {
+				"type": "object",
+				"properties": {
+					"skipLazyLoadingSection": {
+						"type": "boolean",
+						"nullable": true,
+						"title": "Skip lazy loading",
+						"description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+						"default": false
+					},
+					"sectionProps": {
+						"type": "object",
+						"properties": {
+							"mobile": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens mobile",
+								"description": "Margens da seção para dispositivos móveis"
+							},
+							"desktop": {
+								"type": "object",
+								"properties": {
+									"marginTop": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem superior",
+										"default": "0px"
+									},
+									"marginBottom": {
+										"type": "string",
+										"nullable": true,
+										"title": "Margem inferior",
+										"default": "0px"
+									}
+								},
+								"nullable": true,
+								"title": "Margens desktop",
+								"description": "Margens da seção para dispositivos desktop"
+							}
+						},
+						"nullable": true,
+						"title": "Propriedades da seção"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true,
+						"title": "Título da prateleira"
+					},
+					"desktopSrc": {
+						"type": "string",
+						"title": "Imagem desktop",
+						"format": "image-uri"
+					},
+					"mobileSrc": {
+						"type": "string",
+						"title": "Imagem mobile",
+						"format": "image-uri"
+					},
+					"alt": {
+						"type": "string",
+						"nullable": true,
+						"title": "Texto alternativo"
+					},
+					"href": {
+						"type": "string",
+						"nullable": true,
+						"title": "Link do banner"
+					},
+					"itemListId": {
+						"type": "string",
+						"nullable": true,
+						"title": "ID da lista (analytics)"
+					},
+					"itemListName": {
+						"type": "string",
+						"nullable": true,
+						"title": "Nome da lista (analytics)"
+					},
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true,
+						"title": "Cor do background",
+						"format": "color"
+					},
+					"gaEvent": {
+						"type": "object",
+						"properties": {
+							"eventType": {
+								"type": "string",
+								"enum": ["none", "click", "view", "both"],
+								"nullable": true,
+								"title": "Tipo de evento",
+								"default": "both"
+							},
+							"promotionID": {
+								"type": "string",
+								"nullable": true,
+								"title": "promotion-id"
+							},
+							"promotionName": {
+								"type": "string",
+								"nullable": true,
+								"title": "promotion-name"
+							},
+							"locationID": {
+								"type": "string",
+								"nullable": true,
+								"title": "location-id"
+							},
+							"creativeName": {
+								"type": "string",
+								"nullable": true,
+								"title": "creative-name"
+							},
+							"creativeSlot": {
+								"type": "string",
+								"nullable": true,
+								"title": "creative-slot"
+							}
+						},
+						"nullable": true,
+						"title": "Evento Analytics (opcional)"
+					},
+					"searchProps": {
+						"anyOf": [
+							{
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"const": "advanced",
+										"nullable": true,
+										"default": "advanced",
+										"title": "Type"
+									},
+									"term": {
+										"type": "string",
+										"nullable": true,
+										"title": "Termo de busca (opcional)"
+									},
+									"selectedFacets": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"key": {
+													"type": "string",
+													"nullable": true,
+													"title": "Chave do facet"
+												},
+												"value": {
+													"type": "string",
+													"nullable": true,
+													"title": "Valor do facet"
+												}
+											},
+											"title": "Facet"
+										},
+										"nullable": true,
+										"title": "Filtros base (opcional)",
+										"description": "Filtros base do CMS; chaves já definidas pela URL/PLP têm prioridade. Filtros adicionais da URL são somados por cima."
+									},
+									"first": {
+										"type": "number",
+										"nullable": true,
+										"title": "Produtos por página",
+										"default": 12
+									},
+									"sort": {
+										"type": "string",
+										"enum": [
+											"discount_desc",
+											"name_asc",
+											"name_desc",
+											"orders_desc",
+											"price_asc",
+											"price_desc",
+											"release_desc",
+											"score_desc"
+										],
+										"nullable": true,
+										"title": "Ordenação padrão",
+										"default": "release_desc"
+									}
+								},
+								"title": "Busca avançada",
+								"description": "Padrão. Usa a PLP/VTEX da URL; filtros do CMS complementam chaves não definidas pelo contexto."
+							},
+							{
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"const": "cluster",
+										"nullable": true,
+										"default": "cluster",
+										"title": "Type"
+									},
+									"clusterId": {
+										"type": "string",
+										"nullable": true,
+										"title": "Cluster ID"
+									},
+									"first": {
+										"type": "number",
+										"nullable": true,
+										"title": "Quantidade de produtos",
+										"default": 12
+									},
+									"sort": {
+										"type": "string",
+										"enum": [
+											"discount_desc",
+											"name_asc",
+											"name_desc",
+											"orders_desc",
+											"price_asc",
+											"price_desc",
+											"release_desc",
+											"score_desc"
+										],
+										"nullable": true,
+										"title": "Ordenação dos produtos",
+										"default": "release_desc"
+									}
+								},
+								"title": "ID de coleção",
+								"description": "Catálogo fixo por cluster. Sort e paginação do CMS têm prioridade sobre a VTEX."
+							},
+							{
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"const": "skus",
+										"nullable": true,
+										"default": "skus",
+										"title": "Type"
+									},
+									"skus": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										},
+										"nullable": true,
+										"title": "Skus"
+									},
+									"first": {
+										"type": "number",
+										"nullable": true,
+										"title": "Quantidade de produtos",
+										"default": 12
+									},
+									"sort": {
+										"type": "string",
+										"enum": [
+											"discount_desc",
+											"name_asc",
+											"name_desc",
+											"orders_desc",
+											"price_asc",
+											"price_desc",
+											"release_desc",
+											"score_desc"
+										],
+										"nullable": true,
+										"title": "Ordenação dos produtos",
+										"default": "release_desc"
+									}
+								},
+								"title": "IDs de SKUs",
+								"description": "Catálogo fixo por SKU. Sort e paginação do CMS têm prioridade sobre a VTEX."
+							},
+							{
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"const": "products",
+										"nullable": true,
+										"default": "products",
+										"title": "Type"
+									},
+									"products": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										},
+										"nullable": true,
+										"title": "Lista de IDs de produtos"
+									},
+									"first": {
+										"type": "number",
+										"nullable": true,
+										"title": "Quantidade de produtos",
+										"default": 12
+									},
+									"sort": {
+										"type": "string",
+										"enum": [
+											"discount_desc",
+											"name_asc",
+											"name_desc",
+											"orders_desc",
+											"price_asc",
+											"price_desc",
+											"release_desc",
+											"score_desc"
+										],
+										"nullable": true,
+										"title": "Ordenação dos produtos",
+										"default": "release_desc"
+									}
+								},
+								"title": "IDs de produtos",
+								"description": "Catálogo fixo por produto. Sort e paginação do CMS têm prioridade sobre a VTEX."
+							}
+						],
+						"nullable": true,
+						"title": "SearchProps"
+					}
+				},
+				"required": ["desktopSrc", "mobileSrc"],
+				"title": "Banner Shelf - Lojas Torra",
+				"description": "Prateleira com banner lateral (desktop) ou acima (mobile) e carrossel de produtos."
+			},
+			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=": {
+				"title": "site/sections/BannerShelf.tsx",
+				"type": "object",
+				"allOf": [
+					{
+						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+					}
+				],
+				"required": ["__resolveType"],
+				"properties": {
+					"__resolveType": {
+						"type": "string",
+						"enum": ["site/sections/BannerShelf.tsx"],
+						"default": "site/sections/BannerShelf.tsx"
+					}
+				}
+			},
 			"c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props": {
 				"type": "object",
 				"properties": {
@@ -13579,6 +13960,10 @@
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 					},
 					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+					},
+					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
 					},
@@ -13812,6 +14197,10 @@
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
+								},
+								{
+									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+									"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
 								},
 								{
 									"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",
@@ -14061,6 +14450,10 @@
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRIZWFkZXIudHN4",
 						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
+					},
+					{
+						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
+						"inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
 					},
 					{
 						"$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9PdXJTdG9yZXMudHN4",

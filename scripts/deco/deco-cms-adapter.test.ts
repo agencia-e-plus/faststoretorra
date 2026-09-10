@@ -84,9 +84,11 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 			'BannerSlider',
 			'BannerMosaic',
 			'ProductShelf',
+			'BannerShelf',
 			'BannerSlider',
-			'BannerMosaic',
+			'BannerNewsCarrousel',
 			'KonfidencyReviews',
+			'Newsletter',
 		]);
 		// Every rendered section carries `$componentKey` so RenderSections can resolve it.
 		expect(homePage.sections.every(({ $componentKey, name }) => $componentKey === name)).toBe(true);

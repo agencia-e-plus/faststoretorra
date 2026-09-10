@@ -14,6 +14,7 @@ if (typeof window === 'undefined') {
 import { BannerMosaic } from './sections/banner-mosaic';
 import { BannerNewsCarrousel } from './sections/banner-news-carrousel';
 import { BannerRow } from './sections/banner-row';
+import { BannerShelf } from './sections/banner-shelf';
 import { BannerSlider } from './sections/banner-slider';
 import { CampaignCarouselPLP } from './sections/campaign-carousel-plp';
 import { DescriptionSEOPLP } from './sections/description-seo-plp';
@@ -72,6 +73,7 @@ export default {
 	BannerMosaic,
 	BannerNewsCarrousel,
 	BannerRow,
+	BannerShelf,
 	CampaignCarouselPLP,
 	DescriptionSEOPLP,
 	SuggestionsPLP,

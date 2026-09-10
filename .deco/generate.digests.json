@@ -7,7 +7,7 @@
 			"args": ["--blocks-dir", ".deco/blocks"],
 			"cli": "7.20.7",
 			"deco": "@decocms/blocks@7.20.7 @decocms/blocks-cli@7.20.7",
-			"inputs": "8a7ab6cd7ad924a9bace57e2e5c594235dcc9e2c2d319ed5fe17d4b54c07f050"
+			"inputs": "d272e6ea2661db05e5e6cd4109f94d3b2fa80c402d9e4e393236aed1acad7950"
 		},
 		"loaders": {
 			"v": 2,
@@ -21,7 +21,7 @@
 			"args": ["--sections-dir", "src/sections"],
 			"cli": "7.20.7",
 			"deco": "@decocms/blocks@7.20.7 @decocms/blocks-cli@7.20.7",
-			"inputs": "f15f2d893e770ca5ea2a9ed649563d8e1512888354730a87968b0c0569d1170c"
+			"inputs": "37e673d3c5c1d037781b8768d299a2614ab03293cf2147d82156e01e400c88d9"
 		}
 	}
 }
