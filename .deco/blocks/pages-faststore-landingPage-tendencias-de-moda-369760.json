@@ -165,6 +165,38 @@
       }
     },
     {
+      "__resolveType": "site/sections/BannerShelf.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Seguindo a trend",
+      "banner": {
+        "srcMobile": "https://decoims.com/lojastorra-2/2026/09/a73ad910-2e53-4268-a150-4af649ed31a7-app-fashion.jpg",
+        "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/963af4ea-5933-41a6-9111-8e02be37d85b-maior-web-fashion.jpg",
+        "alt": "Fashion",
+        "href": "/5670?map=productClusterIds",
+        "gaEvent": {
+          "promotionName": "banner_shelf_lp-tendencias"
+        }
+      },
+      "bannerPosition": "left",
+      "itemListId": "banner_shelf_lp-tendencias",
+      "itemListName": "Banner Shelf - Tendências de moda",
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "5670",
+        "first": 12,
+        "sort": "release_desc"
+      }
+    },
+    {
       "__resolveType": "site/sections/BannerFullWidth.tsx",
       "sectionProps": {
         "desktop": {
