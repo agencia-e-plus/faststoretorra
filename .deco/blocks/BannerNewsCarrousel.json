@@ -1,73 +1,80 @@
 {
-	"sectionProps": {
-		"mobile": {
-			"marginTop": "16px",
-			"marginBottom": "0px"
-		},
-		"desktop": {
-			"marginTop": "32px",
-			"marginBottom": "0px"
-		}
-	},
-	"title": "FIQUE POR DENTRO",
-	"banners": [
-		{
-			"alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
-			"desktop": "https://assets.decocache.com/lojastorra-2/5f0cf87c-82e3-4fe8-87a4-7894c1aad2f3/tendencias-natal.jpg",
-			"href": "/tendencias-de-moda",
-			"hiddenMobile": false,
-			"altMobile": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
-			"mobile": "https://assets.decocache.com/lojastorra-2/38eb65a4-e105-4281-b822-e964f5dc290c/tendencias-primavera.jpg",
-			"gaEvent": {
-				"eventType": "both",
-				"promotionName": "tendencias-de-moda_fiquepordentro_home"
-			},
-			"hrefMobile": "/tendencias-de-moda"
-		},
-		{
-			"alt": "Baixe o APP Torra",
-			"desktop": "https://assets.decocache.com/lojastorra-2/0cf0fc18-dd94-449e-8165-5c37de8c2895/1742417334583-6df8c337-f277-439a-9124-9cdbd331d861",
-			"href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
-			"gaEvent": {
-				"eventType": "both",
-				"promotionName": "baixe-o-app_fiquepordentro_home"
-			},
-			"hiddenMobile": false,
-			"altMobile": "Baixe o APP Torra",
-			"hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
-			"mobile": "https://deco-sites-assets.s3.sa-east-1.amazonaws.com/lojastorra-2/25784eed-1fbf-4f12-99f4-53e1aa5a1ae2/app-mobile.jpg"
-		},
-		{
-			"alt": "BLOG TORRA",
-			"desktop": "https://assets.decocache.com/lojastorra-2/3a95e40c-af77-4d25-8219-7f52abb375b2/blog-natal.jpg",
-			"href": "https://blog.lojastorra.com.br/",
-			"mobile": "https://assets.decocache.com/lojastorra-2/3a95e40c-af77-4d25-8219-7f52abb375b2/blog-natal.jpg",
-			"gaEvent": {
-				"eventType": "both",
-				"promotionName": "blog_fiquepordentro_home"
-			}
-		},
-		{
-			"alt": "Fique por dentro de todas as nossas novidades e ofertas exclusivas no WhatsApp ",
-			"desktop": "https://data.decoassets.com/lojastorra-2/aab4fc31-ca76-47c8-be7e-a380d4462ddc/whatsapp.jpg",
-			"href": "https://www.whatsapp.com/channel/0029VaGerW1CBtxKndbTk10d",
-			"mobile": "https://data.decoassets.com/lojastorra-2/aab4fc31-ca76-47c8-be7e-a380d4462ddc/whatsapp.jpg",
-			"gaEvent": {
-				"eventType": "both",
-				"promotionName": "canal-whatsapp_fiquepordentro_home"
-			}
-		},
-		{
-			"alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
-			"href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
-			"gaEvent": {
-				"eventType": "both",
-				"promotionName": "fretegratis_fiquepordentro_home"
-			},
-			"desktop": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg",
-			"mobile": "https://assets.decocache.com/lojastorra-2/f741417c-73be-4434-a690-70ef38484824/frete---199.jpg"
-		}
-	],
-	"__resolveType": "site/sections/BannerNewsCarrousel.tsx",
-	"name": "BannerNewsCarrousel"
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "16px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "32px",
+      "marginBottom": "0px"
+    }
+  },
+  "title": "FIQUE POR DENTRO",
+  "banners": [
+    {
+      "alt": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
+      "desktop": "https://decoims.com/lojastorra-2/2026/09/877f446f-afe7-4f85-b900-b16d1290d304-tendencias-copiar.avif",
+      "href": "/tendencias-de-moda",
+      "hiddenMobile": false,
+      "altMobile": "Tendências de moda: as peças mais desejadas do momento, reunidas em um só lugar pra você",
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/877f446f-afe7-4f85-b900-b16d1290d304-tendencias-copiar.avif",
+      "gaEvent": {
+        "eventType": "both",
+        "promotionName": "tendencias-de-moda_fiquepordentro_home"
+      },
+      "hrefMobile": "/tendencias-de-moda"
+    },
+    {
+      "alt": "Baixe o APP Torra",
+      "desktop": "https://decoims.com/lojastorra-2/2026/09/521921dc-78f5-4dd3-966c-bae97b0759ac-app-mobile.avif",
+      "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+      "gaEvent": {
+        "eventType": "both",
+        "promotionName": "baixe-o-app_fiquepordentro_home"
+      },
+      "hiddenMobile": false,
+      "altMobile": "Baixe o APP Torra",
+      "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/521921dc-78f5-4dd3-966c-bae97b0759ac-app-mobile.avif"
+    },
+    {
+      "alt": "Programa de Afiliados Clube Torra",
+      "desktop": "https://decoims.com/lojastorra-2/2026/09/b35dabc2-8b69-4e99-bfe6-b242da82c1cd-blog-copiar-2.avif",
+      "href": "/clube-torra",
+      "gaEvent": {
+        "eventType": "both",
+        "promotionName": "baixe-o-app_fiquepordentro_home"
+      },
+      "hiddenMobile": false,
+      "altMobile": "Programa de Afiliados Clube Torra",
+      "hrefMobile": "/clube-torra",
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/b35dabc2-8b69-4e99-bfe6-b242da82c1cd-blog-copiar-2.avif"
+    },
+    {
+      "alt": "BLOG TORRA",
+      "desktop": "https://decoims.com/lojastorra-2/2026/09/4259e84c-87a0-410f-bbc3-35c3a8d00df6-blog-copiar.avif",
+      "href": "https://blog.lojastorra.com.br/",
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/4259e84c-87a0-410f-bbc3-35c3a8d00df6-blog-copiar.avif",
+      "gaEvent": {
+        "eventType": "both",
+        "promotionName": "blog_fiquepordentro_home"
+      },
+      "hrefMobile": "https://blog.lojastorra.com.br/",
+      "altMobile": "BLOG TORRA"
+    },
+    {
+      "alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
+      "href": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+      "gaEvent": {
+        "eventType": "both",
+        "promotionName": "fretegratis_fiquepordentro_home"
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/09/75c4dbfb-c33f-4991-b8ae-1c172a818157-frete-199.avif",
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/75c4dbfb-c33f-4991-b8ae-1c172a818157-frete-199.avif",
+      "altMobile": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
+      "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+    }
+  ],
+  "__resolveType": "site/sections/BannerNewsCarrousel.tsx",
+  "name": "BannerNewsCarrousel"
 }
