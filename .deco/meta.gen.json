@@ -320,11 +320,15 @@
 				"description": "Target all users",
 				"icon": "eye",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/always.ts"],
+						"enum": [
+							"website/matchers/always.ts"
+						],
 						"default": "website/matchers/always.ts"
 					}
 				}
@@ -334,11 +338,15 @@
 				"description": "Hide from all users",
 				"icon": "eye-off",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/never.ts"],
+						"enum": [
+							"website/matchers/never.ts"
+						],
 						"default": "website/matchers/never.ts"
 					}
 				}
@@ -348,11 +356,15 @@
 				"description": "Target users based on their device type, such as desktop, tablet, or mobile",
 				"icon": "device-mobile",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/device.ts"],
+						"enum": [
+							"website/matchers/device.ts"
+						],
 						"default": "website/matchers/device.ts"
 					},
 					"mobile": {
@@ -370,11 +382,15 @@
 				"description": "Target users based on specific dates or date ranges, including specific times",
 				"icon": "calendar-event",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/date.ts"],
+						"enum": [
+							"website/matchers/date.ts"
+						],
 						"default": "website/matchers/date.ts"
 					},
 					"start": {
@@ -394,11 +410,15 @@
 				"description": "Target users with precision using recurring schedules",
 				"icon": "refresh",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/cron.ts"],
+						"enum": [
+							"website/matchers/cron.ts"
+						],
 						"default": "website/matchers/cron.ts"
 					},
 					"start": {
@@ -418,11 +438,15 @@
 				"description": "Target users that have a specific cookie",
 				"icon": "cookie",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/cookie.ts"],
+						"enum": [
+							"website/matchers/cookie.ts"
+						],
 						"default": "website/matchers/cookie.ts"
 					},
 					"name": {
@@ -440,11 +464,15 @@
 				"description": "Target users based on the domain or subdomain they are accessing your site from",
 				"icon": "world-www",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/host.ts"],
+						"enum": [
+							"website/matchers/host.ts"
+						],
 						"default": "website/matchers/host.ts"
 					},
 					"host": {
@@ -458,11 +486,15 @@
 				"description": "Target users based on the pathname",
 				"icon": "world-www",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/pathname.ts"],
+						"enum": [
+							"website/matchers/pathname.ts"
+						],
 						"default": "website/matchers/pathname.ts"
 					},
 					"pattern": {
@@ -490,11 +522,15 @@
 				"description": "Match with a specific querystring",
 				"icon": "question-mark",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/queryString.ts"],
+						"enum": [
+							"website/matchers/queryString.ts"
+						],
 						"default": "website/matchers/queryString.ts"
 					},
 					"key": {
@@ -512,11 +548,15 @@
 				"description": "Target a percentage of the total traffic to do an A/B test",
 				"icon": "arrow-split",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/random.ts"],
+						"enum": [
+							"website/matchers/random.ts"
+						],
 						"default": "website/matchers/random.ts"
 					},
 					"traffic": {
@@ -532,11 +572,15 @@
 				"description": "Target users based on their geographical location, such as country, city, or region",
 				"icon": "map-2",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/location.ts"],
+						"enum": [
+							"website/matchers/location.ts"
+						],
 						"default": "website/matchers/location.ts"
 					},
 					"includeLocations": {
@@ -552,19 +596,30 @@
 										"city": {
 											"type": "string",
 											"title": "City",
-											"examples": ["São Paulo"],
+											"examples": [
+												"São Paulo"
+											],
 											"description": "Exact city name (case-insensitive) as returned by Cloudflare's cf-ipcity header."
 										},
 										"regionCode": {
 											"type": "string",
 											"title": "Region Code",
-											"examples": ["SP", "RJ", "MG", "47"],
+											"examples": [
+												"SP",
+												"RJ",
+												"MG",
+												"47"
+											],
 											"description": "Matches Cloudflare's cf-region-code header. Usually the ISO 3166-2 subdivision code (SP, RJ, MG, …); for some regions Cloudflare returns numeric codes (e.g. 47). Use the same value cf-region-code returns for your audience — full region names like \"São Paulo\" are NOT matched."
 										},
 										"country": {
 											"type": "string",
 											"title": "Country",
-											"examples": ["BR", "Brasil", "US"],
+											"examples": [
+												"BR",
+												"Brasil",
+												"US"
+											],
 											"description": "ISO 3166-1 alpha-2 code (BR, US, AR, …) or a full country name (Brasil, United States) — the matcher resolves common aliases."
 										}
 									}
@@ -577,7 +632,9 @@
 											"type": "string",
 											"title": "Area selection",
 											"format": "map",
-											"examples": ["-23.5505,-46.6333,5000"],
+											"examples": [
+												"-23.5505,-46.6333,5000"
+											],
 											"description": "\"latitude,longitude,radius_in_meters\" for haversine-radius matching. Set this for the Map mode."
 										}
 									}
@@ -598,19 +655,30 @@
 										"city": {
 											"type": "string",
 											"title": "City",
-											"examples": ["São Paulo"],
+											"examples": [
+												"São Paulo"
+											],
 											"description": "Exact city name (case-insensitive) as returned by Cloudflare's cf-ipcity header."
 										},
 										"regionCode": {
 											"type": "string",
 											"title": "Region Code",
-											"examples": ["SP", "RJ", "MG", "47"],
+											"examples": [
+												"SP",
+												"RJ",
+												"MG",
+												"47"
+											],
 											"description": "Matches Cloudflare's cf-region-code header. Usually the ISO 3166-2 subdivision code (SP, RJ, MG, …); for some regions Cloudflare returns numeric codes (e.g. 47). Use the same value cf-region-code returns for your audience — full region names like \"São Paulo\" are NOT matched."
 										},
 										"country": {
 											"type": "string",
 											"title": "Country",
-											"examples": ["BR", "Brasil", "US"],
+											"examples": [
+												"BR",
+												"Brasil",
+												"US"
+											],
 											"description": "ISO 3166-1 alpha-2 code (BR, US, AR, …) or a full country name (Brasil, United States) — the matcher resolves common aliases."
 										}
 									}
@@ -623,7 +691,9 @@
 											"type": "string",
 											"title": "Area selection",
 											"format": "map",
-											"examples": ["-23.5505,-46.6333,5000"],
+											"examples": [
+												"-23.5505,-46.6333,5000"
+											],
 											"description": "\"latitude,longitude,radius_in_meters\" for haversine-radius matching. Set this for the Map mode."
 										}
 									}
@@ -638,11 +708,15 @@
 				"description": "Target users based on their web browser or operational system",
 				"icon": "world",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/userAgent.ts"],
+						"enum": [
+							"website/matchers/userAgent.ts"
+						],
 						"default": "website/matchers/userAgent.ts"
 					},
 					"includes": {
@@ -660,17 +734,24 @@
 				"description": "Target users based from where they are accessing your site (development, testing, or production)",
 				"icon": "code",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/environment.ts"],
+						"enum": [
+							"website/matchers/environment.ts"
+						],
 						"default": "website/matchers/environment.ts"
 					},
 					"environment": {
 						"type": "string",
 						"title": "Environment",
-						"enum": ["production", "development"]
+						"enum": [
+							"production",
+							"development"
+						]
 					}
 				}
 			},
@@ -679,17 +760,24 @@
 				"description": "Create more complex conditions by combining multiple matchers",
 				"icon": "plus",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/multi.ts"],
+						"enum": [
+							"website/matchers/multi.ts"
+						],
 						"default": "website/matchers/multi.ts"
 					},
 					"op": {
 						"type": "string",
 						"title": "Operator",
-						"enum": ["and", "or"],
+						"enum": [
+							"and",
+							"or"
+						],
 						"default": "and"
 					},
 					"matchers": {
@@ -706,11 +794,15 @@
 				"description": "Create conditions that target users who do not meet certain criteria",
 				"icon": "minus",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/matchers/negate.ts"],
+						"enum": [
+							"website/matchers/negate.ts"
+						],
 						"default": "website/matchers/negate.ts"
 					},
 					"matcher": {
@@ -722,11 +814,15 @@
 			"d2Vic2l0ZS9zZWN0aW9ucy9SZW5kZXJpbmcvTGF6eS50c3g=": {
 				"title": "website/sections/Rendering/Lazy.tsx",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/sections/Rendering/Lazy.tsx"],
+						"enum": [
+							"website/sections/Rendering/Lazy.tsx"
+						],
 						"default": "website/sections/Rendering/Lazy.tsx"
 					},
 					"section": {
@@ -954,11 +1050,15 @@
 			"d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvLnRzeA==": {
 				"title": "website/sections/Seo/Seo.tsx",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/sections/Seo/Seo.tsx"],
+						"enum": [
+							"website/sections/Seo/Seo.tsx"
+						],
 						"default": "website/sections/Seo/Seo.tsx"
 					},
 					"title": {
@@ -1017,11 +1117,15 @@
 			"d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4": {
 				"title": "website/sections/Seo/SeoV2.tsx",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/sections/Seo/SeoV2.tsx"],
+						"enum": [
+							"website/sections/Seo/SeoV2.tsx"
+						],
 						"default": "website/sections/Seo/SeoV2.tsx"
 					},
 					"title": {
@@ -1080,11 +1184,15 @@
 			"d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw==": {
 				"title": "website/flags/multivariate/section.ts",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/flags/multivariate/section.ts"],
+						"enum": [
+							"website/flags/multivariate/section.ts"
+						],
 						"default": "website/flags/multivariate/section.ts"
 					},
 					"variants": {
@@ -1096,7 +1204,9 @@
 								"rule": {
 									"title": "Rule",
 									"type": "object",
-									"required": ["__resolveType"],
+									"required": [
+										"__resolveType"
+									],
 									"properties": {
 										"__resolveType": {
 											"type": "string"
@@ -1332,11 +1442,15 @@
 			"d2Vic2l0ZS9wYWdlcy9QYWdlLnRzeA==": {
 				"title": "website/pages/Page.tsx",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["website/pages/Page.tsx"],
+						"enum": [
+							"website/pages/Page.tsx"
+						],
 						"default": "website/pages/Page.tsx"
 					},
 					"name": {
@@ -1819,7 +1933,9 @@
 							},
 							{
 								"type": "object",
-								"required": ["__resolveType"],
+								"required": [
+									"__resolveType"
+								],
 								"properties": {
 									"__resolveType": {
 										"type": "string",
@@ -1837,7 +1953,9 @@
 												"rule": {
 													"title": "Rule",
 													"type": "object",
-													"required": ["__resolveType"],
+													"required": [
+														"__resolveType"
+													],
 													"properties": {
 														"__resolveType": {
 															"type": "string"
@@ -2092,7 +2210,9 @@
 			"Resolvable": {
 				"title": "Select from saved",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"additionalProperties": true,
 				"properties": {
 					"__resolveType": {
@@ -2103,7 +2223,9 @@
 			"UmVzb2x2YWJsZQ==": {
 				"title": "Select from saved",
 				"type": "object",
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"additionalProperties": true,
 				"properties": {
 					"__resolveType": {
@@ -2191,7 +2313,11 @@
 											"title": "Banner alt"
 										}
 									},
-									"required": ["content", "bannerSrc", "bannerAlt"],
+									"required": [
+										"content",
+										"bannerSrc",
+										"bannerAlt"
+									],
 									"title": "Seção"
 								},
 								"title": "Seções"
@@ -2206,7 +2332,9 @@
 						"format": "rich-text"
 					}
 				},
-				"required": ["contact"],
+				"required": [
+					"contact"
+				],
 				"title": "About Us - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9BYm91dFVzLnRzeA==": {
@@ -2217,11 +2345,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Fib3V0VXMudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/AboutUs.tsx"],
+						"enum": [
+							"site/sections/AboutUs.tsx"
+						],
 						"default": "site/sections/AboutUs.tsx"
 					}
 				}
@@ -2310,7 +2442,11 @@
 											"title": "Abrir em nova aba"
 										}
 									},
-									"required": ["image", "category", "action"],
+									"required": [
+										"image",
+										"category",
+										"action"
+									],
 									"title": "Link administrativo"
 								},
 								"title": "Links"
@@ -2319,7 +2455,9 @@
 						"title": "Links"
 					}
 				},
-				"required": ["links"],
+				"required": [
+					"links"
+				],
 				"title": "Admin Links - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9BZG1pbkxpbmtzLnRzeA==": {
@@ -2330,11 +2468,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0FkbWluTGlua3MudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/AdminLinks.tsx"],
+						"enum": [
+							"site/sections/AdminLinks.tsx"
+						],
 						"default": "site/sections/AdminLinks.tsx"
 					}
 				}
@@ -2593,7 +2735,12 @@
 											"title": "Texto"
 										}
 									},
-									"required": ["icon", "iconWidth", "iconHeight", "text"],
+									"required": [
+										"icon",
+										"iconWidth",
+										"iconHeight",
+										"text"
+									],
 									"title": "Benefício"
 								},
 								"title": "Benefícios"
@@ -2602,7 +2749,9 @@
 						"title": "Benefícios"
 					}
 				},
-				"required": ["benefits"],
+				"required": [
+					"benefits"
+				],
 				"title": "App Benefits - Lojas Torra",
 				"default": {
 					"sectionProps": {
@@ -2645,11 +2794,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0FwcEJlbmVmaXRzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/AppBenefits.tsx"],
+						"enum": [
+							"site/sections/AppBenefits.tsx"
+						],
 						"default": "site/sections/AppBenefits.tsx"
 					}
 				}
@@ -2724,7 +2877,12 @@
 						"title": "Texto alternativo do banner"
 					}
 				},
-				"required": ["text", "banner", "bannerMobile", "bannerAlt"],
+				"required": [
+					"text",
+					"banner",
+					"bannerMobile",
+					"bannerAlt"
+				],
 				"title": "Banner Compre E Retire - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJDb21wcmVFUmV0aXJlLnRzeA==": {
@@ -2735,11 +2893,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckNvbXByZUVSZXRpcmUudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerCompreERetire.tsx"],
+						"enum": [
+							"site/sections/BannerCompreERetire.tsx"
+						],
 						"default": "site/sections/BannerCompreERetire.tsx"
 					}
 				}
@@ -2807,7 +2969,10 @@
 								"title": "Largura (px)"
 							}
 						},
-						"required": ["src", "width"],
+						"required": [
+							"src",
+							"width"
+						],
 						"title": "Imagem desktop"
 					},
 					"mobile": {
@@ -2823,7 +2988,10 @@
 								"title": "Largura (px)"
 							}
 						},
-						"required": ["src", "width"],
+						"required": [
+							"src",
+							"width"
+						],
 						"title": "Imagem mobile"
 					},
 					"alt": {
@@ -2837,7 +3005,10 @@
 						"title": "Link de destino"
 					}
 				},
-				"required": ["desktop", "mobile"],
+				"required": [
+					"desktop",
+					"mobile"
+				],
 				"title": "Banner Full Width - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJGdWxsV2lkdGgudHN4": {
@@ -2848,11 +3019,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lckZ1bGxXaWR0aC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerFullWidth.tsx"],
+						"enum": [
+							"site/sections/BannerFullWidth.tsx"
+						],
 						"default": "site/sections/BannerFullWidth.tsx"
 					}
 				}
@@ -3287,7 +3462,12 @@
 													"properties": {
 														"type": {
 															"type": "string",
-															"enum": ["v1", "v2", "v3", "v4"],
+															"enum": [
+																"v1",
+																"v2",
+																"v3",
+																"v4"
+															],
 															"nullable": true,
 															"title": "Estilo"
 														},
@@ -3317,7 +3497,10 @@
 													"properties": {
 														"type": {
 															"type": "string",
-															"enum": ["v1", "v2"],
+															"enum": [
+																"v1",
+																"v2"
+															],
 															"nullable": true,
 															"title": "Estilo"
 														},
@@ -3411,7 +3594,11 @@
 														},
 														"size": {
 															"type": "string",
-															"enum": ["Pequeno", "Médio", "Grande"],
+															"enum": [
+																"Pequeno",
+																"Médio",
+																"Grande"
+															],
 															"nullable": true,
 															"title": "Tamanho",
 															"default": "Grande"
@@ -3441,7 +3628,11 @@
 														},
 														"size": {
 															"type": "string",
-															"enum": ["Pequeno", "Médio", "Grande"],
+															"enum": [
+																"Pequeno",
+																"Médio",
+																"Grande"
+															],
 															"nullable": true,
 															"title": "Tamanho",
 															"default": "Grande"
@@ -3481,11 +3672,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lck1vc2FpYy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerMosaic.tsx"],
+						"enum": [
+							"site/sections/BannerMosaic.tsx"
+						],
 						"default": "site/sections/BannerMosaic.tsx"
 					}
 				}
@@ -3610,7 +3805,12 @@
 											"properties": {
 												"eventType": {
 													"type": "string",
-													"enum": ["click", "view", "both", "none"],
+													"enum": [
+														"click",
+														"view",
+														"both",
+														"none"
+													],
 													"nullable": true,
 													"title": "Tipo de evento",
 													"default": "both"
@@ -3765,7 +3965,10 @@
 											"description": "Defina as condições de visibilidade do elemento"
 										}
 									},
-									"required": ["desktop", "mobile"],
+									"required": [
+										"desktop",
+										"mobile"
+									],
 									"title": "Banner",
 									"titleBy": "alt"
 								},
@@ -3794,11 +3997,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lck5ld3NDYXJyb3VzZWwudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerNewsCarrousel.tsx"],
+						"enum": [
+							"site/sections/BannerNewsCarrousel.tsx"
+						],
 						"default": "site/sections/BannerNewsCarrousel.tsx"
 					}
 				}
@@ -4054,7 +4261,10 @@
 											"description": "Defina as condições de visibilidade do elemento"
 										}
 									},
-									"required": ["desktop", "mobile"],
+									"required": [
+										"desktop",
+										"mobile"
+									],
 									"title": "Banner",
 									"titleBy": "alt"
 								},
@@ -4083,11 +4293,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclJvdy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerRow.tsx"],
+						"enum": [
+							"site/sections/BannerRow.tsx"
+						],
 						"default": "site/sections/BannerRow.tsx"
 					}
 				}
@@ -4151,7 +4365,11 @@
 					},
 					"mode": {
 						"type": "string",
-						"enum": ["1920x550 | 570x650", "1920x350 | 570x650", "1920x350 | 720x750"],
+						"enum": [
+							"1920x550 | 570x650",
+							"1920x350 | 570x650",
+							"1920x350 | 720x750"
+						],
 						"nullable": true,
 						"title": "Modo de dimensão",
 						"description": "Define width/height declarados das imagens por breakpoint.",
@@ -4345,7 +4563,11 @@
 											"description": "Defina as condições de visibilidade do elemento"
 										}
 									},
-									"required": ["desktop", "mobile", "alt"],
+									"required": [
+										"desktop",
+										"mobile",
+										"alt"
+									],
 									"title": "Slide"
 								},
 								"title": "Slides"
@@ -4385,11 +4607,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNsaWRlci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerSlider.tsx"],
+						"enum": [
+							"site/sections/BannerSlider.tsx"
+						],
 						"default": "site/sections/BannerSlider.tsx"
 					}
 				}
@@ -4558,7 +4784,11 @@
 														"nullable": true
 													}
 												},
-												"required": ["src", "width", "height"],
+												"required": [
+													"src",
+													"width",
+													"height"
+												],
 												"title": "{{{alt}}}"
 											},
 											"title": "Banners"
@@ -4567,7 +4797,9 @@
 									"title": "Banners"
 								}
 							},
-							"required": ["banners"],
+							"required": [
+								"banners"
+							],
 							"title": "Grupo"
 						},
 						"nullable": true,
@@ -4589,11 +4821,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhCdXR0b24udHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerWithButton.tsx"],
+						"enum": [
+							"site/sections/BannerWithButton.tsx"
+						],
 						"default": "site/sections/BannerWithButton.tsx"
 					}
 				}
@@ -4696,7 +4932,12 @@
 								"title": "Altura (px)"
 							}
 						},
-						"required": ["src", "alt", "width", "height"],
+						"required": [
+							"src",
+							"alt",
+							"width",
+							"height"
+						],
 						"title": "Banner"
 					},
 					"title": {
@@ -4709,7 +4950,10 @@
 						"properties": {
 							"status": {
 								"type": "string",
-								"enum": ["sim", "nao"],
+								"enum": [
+									"sim",
+									"nao"
+								],
 								"nullable": true,
 								"title": "Exibir menu"
 							}
@@ -4718,7 +4962,11 @@
 						"title": "Menu superior"
 					}
 				},
-				"required": ["backgroundSrc", "banner", "title"],
+				"required": [
+					"backgroundSrc",
+					"banner",
+					"title"
+				],
 				"title": "Banner With Form - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9CYW5uZXJXaXRoRm9ybS50c3g=": {
@@ -4729,11 +4977,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lcldpdGhGb3JtLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerWithForm.tsx"],
+						"enum": [
+							"site/sections/BannerWithForm.tsx"
+						],
 						"default": "site/sections/BannerWithForm.tsx"
 					}
 				}
@@ -4814,7 +5066,12 @@
 									"properties": {
 										"icon": {
 											"type": "string",
-											"enum": ["Card", "Discount", "DownloadApp", "FreeShipping"],
+											"enum": [
+												"Card",
+												"Discount",
+												"DownloadApp",
+												"FreeShipping"
+											],
 											"title": "Ícone"
 										},
 										"title": {
@@ -4844,7 +5101,11 @@
 											"title": "URL (opcional; transforma o bloco em link)"
 										}
 									},
-									"required": ["icon", "title", "label"],
+									"required": [
+										"icon",
+										"title",
+										"label"
+									],
 									"title": "Benefício"
 								},
 								"title": "Lista de benefícios"
@@ -4864,11 +5125,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0JlbmVmaXRzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Benefits.tsx"],
+						"enum": [
+							"site/sections/Benefits.tsx"
+						],
 						"default": "site/sections/Benefits.tsx"
 					}
 				}
@@ -4934,11 +5199,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0J1eVRvZ2V0aGVyLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BuyTogether.tsx"],
+						"enum": [
+							"site/sections/BuyTogether.tsx"
+						],
 						"default": "site/sections/BuyTogether.tsx"
 					}
 				}
@@ -5020,7 +5289,11 @@
 								"title": "Abrir em nova aba"
 							}
 						},
-						"required": ["src", "width", "height"],
+						"required": [
+							"src",
+							"width",
+							"height"
+						],
 						"title": "Imagem principal"
 					},
 					"title": {
@@ -5041,7 +5314,9 @@
 						"title": "Imagem principal na esquerda"
 					}
 				},
-				"required": ["mainImage"],
+				"required": [
+					"mainImage"
+				],
 				"title": "Call To Action App - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9DYWxsVG9BY3Rpb25BcHAudHN4": {
@@ -5052,11 +5327,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NhbGxUb0FjdGlvbkFwcC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/CallToActionApp.tsx"],
+						"enum": [
+							"site/sections/CallToActionApp.tsx"
+						],
 						"default": "site/sections/CallToActionApp.tsx"
 					}
 				}
@@ -5120,7 +5399,11 @@
 					},
 					"mode": {
 						"type": "string",
-						"enum": ["1920x550 | 570x650", "1920x350 | 570x650", "1920x350 | 720x750"],
+						"enum": [
+							"1920x550 | 570x650",
+							"1920x350 | 570x650",
+							"1920x350 | 720x750"
+						],
 						"nullable": true,
 						"title": "Modo de dimensão",
 						"description": "Define width/height declarados das imagens por breakpoint.",
@@ -5444,7 +5727,11 @@
 														"description": "Defina as condições de visibilidade do elemento"
 													}
 												},
-												"required": ["desktop", "mobile", "alt"],
+												"required": [
+													"desktop",
+													"mobile",
+													"alt"
+												],
 												"title": "Slide"
 											},
 											"nullable": true,
@@ -5485,11 +5772,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NhbXBhaWduQ2Fyb3VzZWxQTFAudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/CampaignCarouselPLP.tsx"],
+						"enum": [
+							"site/sections/CampaignCarouselPLP.tsx"
+						],
 						"default": "site/sections/CampaignCarouselPLP.tsx"
 					}
 				}
@@ -5749,7 +6040,10 @@
 														"title": "Evento Analytics (opcional)"
 													}
 												},
-												"required": ["src", "href"],
+												"required": [
+													"src",
+													"href"
+												],
 												"title": "Categoria {{{id}}}"
 											},
 											"title": "Categorias"
@@ -5758,7 +6052,10 @@
 									"title": "Categorias"
 								}
 							},
-							"required": ["title", "categories"],
+							"required": [
+								"title",
+								"categories"
+							],
 							"title": "Grupo de categorias"
 						},
 						"nullable": true,
@@ -5783,11 +6080,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NhdGVnb3J5TGlzdC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/CategoryList.tsx"],
+						"enum": [
+							"site/sections/CategoryList.tsx"
+						],
 						"default": "site/sections/CategoryList.tsx"
 					}
 				}
@@ -5939,7 +6240,10 @@
 										},
 										"type": {
 											"type": "string",
-											"enum": ["css", "js"],
+											"enum": [
+												"css",
+												"js"
+											],
 											"nullable": true,
 											"title": "Tipo",
 											"default": "js"
@@ -5990,11 +6294,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NvZGVQbGF5ZXIudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/CodePlayer.tsx"],
+						"enum": [
+							"site/sections/CodePlayer.tsx"
+						],
 						"default": "site/sections/CodePlayer.tsx"
 					}
 				}
@@ -6293,7 +6601,10 @@
 													},
 													"emailType": {
 														"type": "string",
-														"enum": ["Loja Física", "Loja Virtual"],
+														"enum": [
+															"Loja Física",
+															"Loja Virtual"
+														],
 														"nullable": true,
 														"title": "Tipo de e-mail"
 													},
@@ -6311,13 +6622,18 @@
 									"title": "Itens"
 								}
 							},
-							"required": ["label", "items"],
+							"required": [
+								"label",
+								"items"
+							],
 							"title": "Card"
 						},
 						"title": "Cards"
 					}
 				},
-				"required": ["cards"],
+				"required": [
+					"cards"
+				],
 				"title": "Contact Us - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9Db250YWN0VXMudHN4": {
@@ -6328,11 +6644,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NvbnRhY3RVcy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ContactUs.tsx"],
+						"enum": [
+							"site/sections/ContactUs.tsx"
+						],
 						"default": "site/sections/ContactUs.tsx"
 					}
 				}
@@ -6393,7 +6713,9 @@
 						"format": "rich-text"
 					}
 				},
-				"required": ["section"],
+				"required": [
+					"section"
+				],
 				"title": "Container - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9Db250YWluZXIudHN4": {
@@ -6404,11 +6726,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NvbnRhaW5lci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Container.tsx"],
+						"enum": [
+							"site/sections/Container.tsx"
+						],
 						"default": "site/sections/Container.tsx"
 					}
 				}
@@ -6492,7 +6818,10 @@
 													"format": "image-uri"
 												}
 											},
-											"required": ["mobile", "desktop"],
+											"required": [
+												"mobile",
+												"desktop"
+											],
 											"title": "Imagens"
 										},
 										"title": {
@@ -6506,7 +6835,10 @@
 										},
 										"selectLink": {
 											"type": "string",
-											"enum": ["Opção de Link", "Opção de Copiar"],
+											"enum": [
+												"Opção de Link",
+												"Opção de Copiar"
+											],
 											"nullable": true,
 											"title": "Ação do botão",
 											"default": "Opção de Copiar"
@@ -6528,7 +6860,13 @@
 											"title": "Restrições"
 										}
 									},
-									"required": ["images", "title", "description", "coupon", "restrictions"],
+									"required": [
+										"images",
+										"title",
+										"description",
+										"coupon",
+										"restrictions"
+									],
 									"title": "Cupom"
 								},
 								"title": "Lista de cupons"
@@ -6543,7 +6881,9 @@
 						"format": "rich-text"
 					}
 				},
-				"required": ["coupons"],
+				"required": [
+					"coupons"
+				],
 				"title": "Coupons Gallery - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9Db3Vwb25zR2FsbGVyeS50c3g=": {
@@ -6554,11 +6894,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0NvdXBvbnNHYWxsZXJ5LnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/CouponsGallery.tsx"],
+						"enum": [
+							"site/sections/CouponsGallery.tsx"
+						],
 						"default": "site/sections/CouponsGallery.tsx"
 					}
 				}
@@ -6645,7 +6989,10 @@
 											"title": "Altura"
 										}
 									},
-									"required": ["src", "alt"],
+									"required": [
+										"src",
+										"alt"
+									],
 									"title": "Imagem"
 								},
 								"url": {
@@ -6653,13 +7000,19 @@
 									"title": "URL"
 								}
 							},
-							"required": ["image", "url"],
+							"required": [
+								"image",
+								"url"
+							],
 							"title": "Rede social"
 						},
 						"title": "Redes sociais"
 					}
 				},
-				"required": ["text", "socialNetworkImages"],
+				"required": [
+					"text",
+					"socialNetworkImages"
+				],
 				"title": "Dashboard Footer - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9EYXNoYm9hcmRGb290ZXIudHN4": {
@@ -6670,11 +7023,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEZvb3Rlci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/DashboardFooter.tsx"],
+						"enum": [
+							"site/sections/DashboardFooter.tsx"
+						],
 						"default": "site/sections/DashboardFooter.tsx"
 					}
 				}
@@ -6740,11 +7097,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Rhc2hib2FyZEhlYWRlci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/DashboardHeader.tsx"],
+						"enum": [
+							"site/sections/DashboardHeader.tsx"
+						],
 						"default": "site/sections/DashboardHeader.tsx"
 					}
 				}
@@ -6955,11 +7316,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Rlc2NyaXB0aW9uU0VPUExQLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/DescriptionSEOPLP.tsx"],
+						"enum": [
+							"site/sections/DescriptionSEOPLP.tsx"
+						],
 						"default": "site/sections/DescriptionSEOPLP.tsx"
 					}
 				}
@@ -7025,11 +7390,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ExchangesAndReturns.tsx"],
+						"enum": [
+							"site/sections/ExchangesAndReturns.tsx"
+						],
 						"default": "site/sections/ExchangesAndReturns.tsx"
 					}
 				}
@@ -7288,13 +7657,21 @@
 									"format": "rich-text"
 								}
 							},
-							"required": ["question", "answer"],
+							"required": [
+								"question",
+								"answer"
+							],
 							"title": "Pergunta"
 						},
 						"title": "Perguntas"
 					}
 				},
-				"required": ["title", "description", "icon", "questions"],
+				"required": [
+					"title",
+					"description",
+					"icon",
+					"questions"
+				],
 				"title": "FAQ - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9GQVEudHN4": {
@@ -7305,11 +7682,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/FAQ.tsx"],
+						"enum": [
+							"site/sections/FAQ.tsx"
+						],
 						"default": "site/sections/FAQ.tsx"
 					}
 				}
@@ -7526,13 +7907,18 @@
 														"format": "rich-text"
 													}
 												},
-												"required": ["question", "answer"],
+												"required": [
+													"question",
+													"answer"
+												],
 												"title": "Pergunta"
 											},
 											"title": "Perguntas"
 										}
 									},
-									"required": ["questions"],
+									"required": [
+										"questions"
+									],
 									"title": "FAQ por URL"
 								},
 								"description": "Cadastre diferentes FAQs para serem exibidas em diferentes páginas. Use matcherConfig para definir em quais URLs cada FAQ será exibida.",
@@ -7554,11 +7940,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUVYyLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/FAQV2.tsx"],
+						"enum": [
+							"site/sections/FAQV2.tsx"
+						],
 						"default": "site/sections/FAQV2.tsx"
 					}
 				}
@@ -7640,7 +8030,10 @@
 									"title": "URL"
 								}
 							},
-							"required": ["label", "url"],
+							"required": [
+								"label",
+								"url"
+							],
 							"title": "Link"
 						},
 						"nullable": true,
@@ -7660,7 +8053,10 @@
 									"title": "URL"
 								}
 							},
-							"required": ["label", "url"],
+							"required": [
+								"label",
+								"url"
+							],
 							"title": "Link"
 						},
 						"nullable": true,
@@ -7683,7 +8079,10 @@
 											"title": "URL"
 										}
 									},
-									"required": ["label", "url"],
+									"required": [
+										"label",
+										"url"
+									],
 									"title": "Link"
 								},
 								"nullable": true,
@@ -7713,7 +8112,10 @@
 									"title": "URL"
 								}
 							},
-							"required": ["label", "url"],
+							"required": [
+								"label",
+								"url"
+							],
 							"title": "Link"
 						},
 						"nullable": true,
@@ -8179,7 +8581,10 @@
 									"title": "Texto alternativo"
 								}
 							},
-							"required": ["image", "alt"],
+							"required": [
+								"image",
+								"alt"
+							],
 							"title": "Bandeira"
 						},
 						"nullable": true,
@@ -8201,11 +8606,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Zvb3Rlci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Footer.tsx"],
+						"enum": [
+							"site/sections/Footer.tsx"
+						],
 						"default": "site/sections/Footer.tsx"
 					}
 				}
@@ -8388,7 +8797,9 @@
 											"description": "Defina as condições de visibilidade do elemento"
 										}
 									},
-									"required": ["end"],
+									"required": [
+										"end"
+									],
 									"title": "Cronômetro"
 								},
 								"title": "Cronômetros"
@@ -8440,7 +8851,11 @@
 										},
 										"position": {
 											"type": "string",
-											"enum": ["top-left", "bottom-left", "bottom-right"],
+											"enum": [
+												"top-left",
+												"bottom-left",
+												"bottom-right"
+											],
 											"nullable": true,
 											"title": "Posição"
 										},
@@ -8619,7 +9034,10 @@
 													"description": "Altura da imagem"
 												}
 											},
-											"required": ["src", "alt"],
+											"required": [
+												"src",
+												"alt"
+											],
 											"title": "Imagem"
 										},
 										"label": {
@@ -8661,7 +9079,10 @@
 											"description": "Identificador do método de pagamento (não usar a prop id — reservada pelo Content Platform em arrays)"
 										}
 									},
-									"required": ["image", "methodId"],
+									"required": [
+										"image",
+										"methodId"
+									],
 									"title": "Configuração de método de pagamento"
 								},
 								"title": "Configurações de métodos de pagamento"
@@ -8699,7 +9120,10 @@
 										"description": "Altura da imagem"
 									}
 								},
-								"required": ["src", "alt"],
+								"required": [
+									"src",
+									"alt"
+								],
 								"nullable": true,
 								"title": "Imagem"
 							},
@@ -8731,11 +9155,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0dsb2JhbENvbmZpZy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/GlobalConfig.tsx"],
+						"enum": [
+							"site/sections/GlobalConfig.tsx"
+						],
 						"default": "site/sections/GlobalConfig.tsx"
 					}
 				}
@@ -8832,7 +9260,10 @@
 															"description": "Texto alternativo da imagem"
 														}
 													},
-													"required": ["src", "alt"],
+													"required": [
+														"src",
+														"alt"
+													],
 													"nullable": true,
 													"title": "Imagem"
 												},
@@ -8898,7 +9329,10 @@
 															"description": "Texto alternativo da imagem"
 														}
 													},
-													"required": ["src", "alt"],
+													"required": [
+														"src",
+														"alt"
+													],
 													"nullable": true,
 													"title": "Imagem"
 												},
@@ -9177,7 +9611,11 @@
 											"description": "Se marcado, o link aparecerá acima do menu (mobile)"
 										}
 									},
-									"required": ["url", "text", "icon"],
+									"required": [
+										"url",
+										"text",
+										"icon"
+									],
 									"title": "Item"
 								},
 								"title": "Links do header"
@@ -9210,7 +9648,11 @@
 												},
 												"highlightType": {
 													"type": "string",
-													"enum": ["regular", "new", "outlet"],
+													"enum": [
+														"regular",
+														"new",
+														"outlet"
+													],
 													"nullable": true,
 													"title": "Tipo de destaque",
 													"default": "regular"
@@ -9240,7 +9682,11 @@
 															},
 															"highlightType": {
 																"type": "string",
-																"enum": ["regular", "new", "outlet"],
+																"enum": [
+																	"regular",
+																	"new",
+																	"outlet"
+																],
 																"nullable": true,
 																"title": "Tipo de destaque",
 																"default": "regular"
@@ -9270,7 +9716,11 @@
 																		},
 																		"highlightType": {
 																			"type": "string",
-																			"enum": ["regular", "new", "outlet"],
+																			"enum": [
+																				"regular",
+																				"new",
+																				"outlet"
+																			],
 																			"nullable": true,
 																			"title": "Tipo de destaque",
 																			"default": "regular"
@@ -9312,11 +9762,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0hlYWRlci50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Header.tsx"],
+						"enum": [
+							"site/sections/Header.tsx"
+						],
 						"default": "site/sections/Header.tsx"
 					}
 				}
@@ -9442,7 +9896,10 @@
 											"nullable": true
 										}
 									},
-									"required": ["srcMobile", "alt"],
+									"required": [
+										"srcMobile",
+										"alt"
+									],
 									"title": "{{{alt}}}"
 								},
 								"maxItems": 4,
@@ -9461,14 +9918,32 @@
 								"properties": {
 									"mobile": {
 										"type": "string",
-										"enum": ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"],
+										"enum": [
+											"none",
+											"sm",
+											"md",
+											"lg",
+											"xl",
+											"2xl",
+											"3xl",
+											"full"
+										],
 										"nullable": true,
 										"default": "none",
 										"title": "Mobile"
 									},
 									"desktop": {
 										"type": "string",
-										"enum": ["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"],
+										"enum": [
+											"none",
+											"sm",
+											"md",
+											"lg",
+											"xl",
+											"2xl",
+											"3xl",
+											"full"
+										],
 										"nullable": true,
 										"default": "none",
 										"title": "Desktop"
@@ -9479,19 +9954,28 @@
 							},
 							"headerAlignment": {
 								"type": "string",
-								"enum": ["center", "left"],
+								"enum": [
+									"center",
+									"left"
+								],
 								"nullable": true,
 								"title": "Alinhamento do cabeçalho"
 							},
 							"mobile": {
 								"type": "string",
-								"enum": ["Asymmetric", "Symmetrical"],
+								"enum": [
+									"Asymmetric",
+									"Symmetrical"
+								],
 								"nullable": true,
 								"title": "Mobile"
 							},
 							"desktop": {
 								"type": "string",
-								"enum": ["Asymmetric", "Symmetrical"],
+								"enum": [
+									"Asymmetric",
+									"Symmetrical"
+								],
 								"nullable": true,
 								"title": "Desktop"
 							}
@@ -9510,11 +9994,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0ltYWdlR2FsbGVyeS50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ImageGallery.tsx"],
+						"enum": [
+							"site/sections/ImageGallery.tsx"
+						],
 						"default": "site/sections/ImageGallery.tsx"
 					}
 				}
@@ -9789,7 +10277,12 @@
 											"format": "rich-text"
 										}
 									},
-									"required": ["icon", "iconWidth", "iconHeight", "text"],
+									"required": [
+										"icon",
+										"iconWidth",
+										"iconHeight",
+										"text"
+									],
 									"title": "Benefício"
 								},
 								"title": "Benefícios"
@@ -9809,11 +10302,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0luc3RpdHV0aW9uYWxCZW5lZml0cy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/InstitutionalBenefits.tsx"],
+						"enum": [
+							"site/sections/InstitutionalBenefits.tsx"
+						],
 						"default": "site/sections/InstitutionalBenefits.tsx"
 					}
 				}
@@ -9879,11 +10376,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0luc3RpdHV0aW9uYWxNZW51LnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/InstitutionalMenu.tsx"],
+						"enum": [
+							"site/sections/InstitutionalMenu.tsx"
+						],
 						"default": "site/sections/InstitutionalMenu.tsx"
 					}
 				}
@@ -9956,11 +10457,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lSZXZpZXdzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/KonfidencyReviews.tsx"],
+						"enum": [
+							"site/sections/KonfidencyReviews.tsx"
+						],
 						"default": "site/sections/KonfidencyReviews.tsx"
 					}
 				}
@@ -10026,11 +10531,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0tvbmZpZGVuY3lTdG9yZVJldmlld0Nhcm91c2VsLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/KonfidencyStoreReviewCarousel.tsx"],
+						"enum": [
+							"site/sections/KonfidencyStoreReviewCarousel.tsx"
+						],
 						"default": "site/sections/KonfidencyStoreReviewCarousel.tsx"
 					}
 				}
@@ -10097,7 +10606,10 @@
 					},
 					"style": {
 						"type": "string",
-						"enum": ["Dark", "Ligth"],
+						"enum": [
+							"Dark",
+							"Ligth"
+						],
 						"nullable": true,
 						"title": "Estilo dos botões",
 						"default": "Dark"
@@ -10130,7 +10642,12 @@
 											"properties": {
 												"eventType": {
 													"type": "string",
-													"enum": ["click", "view", "both", "none"],
+													"enum": [
+														"click",
+														"view",
+														"both",
+														"none"
+													],
 													"nullable": true,
 													"title": "Tipo de evento"
 												},
@@ -10164,7 +10681,10 @@
 											"title": "Evento Analytics (opcional)"
 										}
 									},
-									"required": ["label", "href"],
+									"required": [
+										"label",
+										"href"
+									],
 									"title": "Link"
 								},
 								"title": "Links"
@@ -10223,7 +10743,12 @@
 											"properties": {
 												"eventType": {
 													"type": "string",
-													"enum": ["click", "view", "both", "none"],
+													"enum": [
+														"click",
+														"view",
+														"both",
+														"none"
+													],
 													"nullable": true,
 													"title": "Tipo de evento"
 												},
@@ -10257,7 +10782,11 @@
 											"title": "Evento Analytics (opcional)"
 										}
 									},
-									"required": ["label", "href", "icon"],
+									"required": [
+										"label",
+										"href",
+										"icon"
+									],
 									"title": "Rede social"
 								},
 								"title": "Redes sociais"
@@ -10277,11 +10806,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0xpbmtUcmVlLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/LinkTree.tsx"],
+						"enum": [
+							"site/sections/LinkTree.tsx"
+						],
 						"default": "site/sections/LinkTree.tsx"
 					}
 				}
@@ -10348,7 +10881,10 @@
 								"title": "Subtítulo"
 							}
 						},
-						"required": ["title", "subtitle"],
+						"required": [
+							"title",
+							"subtitle"
+						],
 						"nullable": true,
 						"title": "Newsletter"
 					},
@@ -10377,7 +10913,11 @@
 										"title": "Texto alternativo"
 									}
 								},
-								"required": ["src", "href", "alt"],
+								"required": [
+									"src",
+									"href",
+									"alt"
+								],
 								"title": "Badge da loja de apps"
 							},
 							"android": {
@@ -10397,11 +10937,19 @@
 										"title": "Texto alternativo"
 									}
 								},
-								"required": ["src", "href", "alt"],
+								"required": [
+									"src",
+									"href",
+									"alt"
+								],
 								"title": "Badge da loja de apps"
 							}
 						},
-						"required": ["qrCode", "ios", "android"],
+						"required": [
+							"qrCode",
+							"ios",
+							"android"
+						],
 						"nullable": true,
 						"title": "App Torra"
 					}
@@ -10416,11 +10964,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL05ld3NsZXR0ZXIudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Newsletter.tsx"],
+						"enum": [
+							"site/sections/Newsletter.tsx"
+						],
 						"default": "site/sections/Newsletter.tsx"
 					}
 				}
@@ -10496,7 +11048,11 @@
 						"title": "Texto alternativo da imagem"
 					}
 				},
-				"required": ["mobile", "desktop", "alt"],
+				"required": [
+					"mobile",
+					"desktop",
+					"alt"
+				],
 				"title": "Our Stores - Lojas Torra",
 				"default": {
 					"sectionProps": {},
@@ -10514,11 +11070,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL091clN0b3Jlcy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/OurStores.tsx"],
+						"enum": [
+							"site/sections/OurStores.tsx"
+						],
 						"default": "site/sections/OurStores.tsx"
 					}
 				}
@@ -10619,7 +11179,13 @@
 											"format": "rich-text"
 										}
 									},
-									"required": ["href", "imageSrc", "imageAlt", "title", "description"],
+									"required": [
+										"href",
+										"imageSrc",
+										"imageAlt",
+										"title",
+										"description"
+									],
 									"title": "Categoria"
 								},
 								"title": "Slides de categorias"
@@ -10660,7 +11226,12 @@
 								"title": "Texto alternativo"
 							}
 						},
-						"required": ["src", "width", "height", "alt"],
+						"required": [
+							"src",
+							"width",
+							"height",
+							"alt"
+						],
 						"nullable": true,
 						"title": "Imagem do app"
 					},
@@ -10691,7 +11262,10 @@
 									"format": "rich-text"
 								}
 							},
-							"required": ["question", "answer"],
+							"required": [
+								"question",
+								"answer"
+							],
 							"title": "Pergunta"
 						},
 						"nullable": true,
@@ -10738,11 +11312,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1BhZ2VCbGFja0ZyaWRheS50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/PageBlackFriday.tsx"],
+						"enum": [
+							"site/sections/PageBlackFriday.tsx"
+						],
 						"default": "site/sections/PageBlackFriday.tsx"
 					}
 				}
@@ -10808,7 +11386,9 @@
 						"format": "rich-text"
 					}
 				},
-				"required": ["section"],
+				"required": [
+					"section"
+				],
 				"title": "Paragraph - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9QYXJhZ3JhcGgudHN4": {
@@ -10819,11 +11399,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1BhcmFncmFwaC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Paragraph.tsx"],
+						"enum": [
+							"site/sections/Paragraph.tsx"
+						],
 						"default": "site/sections/Paragraph.tsx"
 					}
 				}
@@ -10901,11 +11485,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3RBbmFseXNpcy50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ProductAnalysis.tsx"],
+						"enum": [
+							"site/sections/ProductAnalysis.tsx"
+						],
 						"default": "site/sections/ProductAnalysis.tsx"
 					}
 				}
@@ -10993,7 +11581,10 @@
 					},
 					"shippingVariant": {
 						"type": "string",
-						"enum": ["open", "closed"],
+						"enum": [
+							"open",
+							"closed"
+						],
 						"nullable": true,
 						"title": "Variante do simulador de frete",
 						"default": "open"
@@ -11015,11 +11606,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3REZXRhaWxzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ProductDetails.tsx"],
+						"enum": [
+							"site/sections/ProductDetails.tsx"
+						],
 						"default": "site/sections/ProductDetails.tsx"
 					}
 				}
@@ -11322,11 +11917,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1Byb2R1Y3RTaGVsZi50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ProductShelf.tsx"],
+						"enum": [
+							"site/sections/ProductShelf.tsx"
+						],
 						"default": "site/sections/ProductShelf.tsx"
 					}
 				}
@@ -11404,11 +12003,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1NlYWxzRGFzaGJvYXJkLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/SealsDashboard.tsx"],
+						"enum": [
+							"site/sections/SealsDashboard.tsx"
+						],
 						"default": "site/sections/SealsDashboard.tsx"
 					}
 				}
@@ -11472,7 +12075,10 @@
 					},
 					"engine": {
 						"type": "string",
-						"enum": ["algolia", "vtex"],
+						"enum": [
+							"algolia",
+							"vtex"
+						],
 						"nullable": true,
 						"title": "Motor de busca",
 						"description": "Alterna a vitrine entre Algolia e VTEX Intelligent Search. A página /s usa sempre VTEX (paridade com a produção). Em PLPs/LPs, o CMS pode optar por Algolia; nesse caso só relevância/preço têm réplica Algolia."
@@ -11861,7 +12467,10 @@
 											"description": "Texto alternativo da imagem"
 										}
 									},
-									"required": ["src", "alt"],
+									"required": [
+										"src",
+										"alt"
+									],
 									"nullable": true,
 									"title": "Imagem"
 								},
@@ -12091,11 +12700,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1NlYXJjaFJlc3VsdC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/SearchResult.tsx"],
+						"enum": [
+							"site/sections/SearchResult.tsx"
+						],
 						"default": "site/sections/SearchResult.tsx"
 					}
 				}
@@ -12371,7 +12984,9 @@
 											"title": "Abrir em nova aba?"
 										}
 									},
-									"required": ["icon"],
+									"required": [
+										"icon"
+									],
 									"title": "Rede social"
 								},
 								"title": "Redes sociais"
@@ -12380,7 +12995,9 @@
 						"title": "Redes sociais"
 					}
 				},
-				"required": ["socials"],
+				"required": [
+					"socials"
+				],
 				"title": "Social Media - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=": {
@@ -12391,11 +13008,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1NvY2lhbE1lZGlhLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/SocialMedia.tsx"],
+						"enum": [
+							"site/sections/SocialMedia.tsx"
+						],
 						"default": "site/sections/SocialMedia.tsx"
 					}
 				}
@@ -12464,7 +13085,10 @@
 									"title": "URL do item"
 								}
 							},
-							"required": ["label", "url"],
+							"required": [
+								"label",
+								"url"
+							],
 							"title": "Item"
 						},
 						"nullable": true,
@@ -12489,11 +13113,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1N0YXRpY0JyZWFkY3J1bWIudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/StaticBreadcrumb.tsx"],
+						"enum": [
+							"site/sections/StaticBreadcrumb.tsx"
+						],
 						"default": "site/sections/StaticBreadcrumb.tsx"
 					}
 				}
@@ -12772,7 +13400,13 @@
 											"format": "rich-text"
 										}
 									},
-									"required": ["icon", "iconWidth", "iconHeight", "title", "description"],
+									"required": [
+										"icon",
+										"iconWidth",
+										"iconHeight",
+										"title",
+										"description"
+									],
 									"title": "Passo"
 								},
 								"title": "Passos"
@@ -12792,11 +13426,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1N0ZXBzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/Steps.tsx"],
+						"enum": [
+							"site/sections/Steps.tsx"
+						],
 						"default": "site/sections/Steps.tsx"
 					}
 				}
@@ -13021,11 +13659,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1N1Z2dlc3Rpb25zUExQLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/SuggestionsPLP.tsx"],
+						"enum": [
+							"site/sections/SuggestionsPLP.tsx"
+						],
 						"default": "site/sections/SuggestionsPLP.tsx"
 					}
 				}
@@ -13088,7 +13730,9 @@
 						"title": "Textos"
 					}
 				},
-				"required": ["texts"],
+				"required": [
+					"texts"
+				],
 				"title": "Text Row - Lojas Torra",
 				"default": {
 					"sectionProps": {
@@ -13122,11 +13766,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1RleHRSb3cudHN4@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/TextRow.tsx"],
+						"enum": [
+							"site/sections/TextRow.tsx"
+						],
 						"default": "site/sections/TextRow.tsx"
 					}
 				}
@@ -13160,11 +13808,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1RoaXJkUGFydHlTY3JpcHRzLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ThirdPartyScripts.tsx"],
+						"enum": [
+							"site/sections/ThirdPartyScripts.tsx"
+						],
 						"default": "site/sections/ThirdPartyScripts.tsx"
 					}
 				}
@@ -13246,7 +13898,11 @@
 								"title": "Abrir em nova aba"
 							}
 						},
-						"required": ["src", "width", "height"],
+						"required": [
+							"src",
+							"width",
+							"height"
+						],
 						"title": "Primeira imagem"
 					},
 					"TwoImage": {
@@ -13276,7 +13932,11 @@
 								"title": "Abrir em nova aba"
 							}
 						},
-						"required": ["src", "width", "height"],
+						"required": [
+							"src",
+							"width",
+							"height"
+						],
 						"title": "Segunda imagem"
 					},
 					"ThreeImage": {
@@ -13306,7 +13966,11 @@
 								"title": "Abrir em nova aba"
 							}
 						},
-						"required": ["src", "width", "height"],
+						"required": [
+							"src",
+							"width",
+							"height"
+						],
 						"title": "Terceira imagem"
 					},
 					"mainImageOnLeft": {
@@ -13315,7 +13979,11 @@
 						"title": "Imagem principal na esquerda"
 					}
 				},
-				"required": ["OneImage", "TwoImage", "ThreeImage"],
+				"required": [
+					"OneImage",
+					"TwoImage",
+					"ThreeImage"
+				],
 				"title": "Three Banner Grid - Lojas Torra"
 			},
 			"c2l0ZS9zZWN0aW9ucy9UaHJlZUJhbm5lckdyaWQudHN4": {
@@ -13326,11 +13994,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1RocmVlQmFubmVyR3JpZC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/ThreeBannerGrid.tsx"],
+						"enum": [
+							"site/sections/ThreeBannerGrid.tsx"
+						],
 						"default": "site/sections/ThreeBannerGrid.tsx"
 					}
 				}
@@ -13427,7 +14099,12 @@
 											"title": "Descrição"
 										}
 									},
-									"required": ["videoKey", "date", "theme", "description"],
+									"required": [
+										"videoKey",
+										"date",
+										"theme",
+										"description"
+									],
 									"title": "{{{theme}}}"
 								},
 								"title": "Vídeos exibidos no grid"
@@ -13447,11 +14124,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL1ZpZGVvR3JpZC50c3g=@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/VideoGrid.tsx"],
+						"enum": [
+							"site/sections/VideoGrid.tsx"
+						],
 						"default": "site/sections/VideoGrid.tsx"
 					}
 				}
@@ -13574,7 +14255,10 @@
 					},
 					"bannerPosition": {
 						"type": "string",
-						"enum": ["left", "right"],
+						"enum": [
+							"left",
+							"right"
+						],
 						"nullable": true,
 						"title": "Posição do banner (desktop)",
 						"description": "No mobile o banner fica sempre acima do carrossel de produtos.",
@@ -13799,11 +14483,15 @@
 						"$ref": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/sections/BannerShelf.tsx"],
+						"enum": [
+							"site/sections/BannerShelf.tsx"
+						],
 						"default": "site/sections/BannerShelf.tsx"
 					}
 				}
@@ -14290,11 +14978,15 @@
 						"$ref": "#/definitions/c3JjL2FwcHMvc2l0ZS50cw==@Props"
 					}
 				],
-				"required": ["__resolveType"],
+				"required": [
+					"__resolveType"
+				],
 				"properties": {
 					"__resolveType": {
 						"type": "string",
-						"enum": ["site/apps/site.ts"],
+						"enum": [
+							"site/apps/site.ts"
+						],
 						"default": "site/apps/site.ts"
 					}
 				}
