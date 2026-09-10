@@ -60,70 +60,6 @@
           }
         },
         {
-          "srcMobile": "https://decoims.com/lojastorra-2/71be1f5a-9734-40ea-88c2-f680cdcd1906/MENOR-MOBILE---Jeans.jpg",
-          "srcDesktop": "https://decoims.com/lojastorra-2/27950be2-3a9c-4240-94cf-81eb99a27596/MENOR-WEB---Jeans.jpg",
-          "alt": "Jeans",
-          "href": "/jeans/feminino-jeans?page=1&sort=price%3Adesc",
-          "gaEvent": {
-            "eventType": "both",
-            "promotionName": "jeans_lp-tendencias"
-          }
-        },
-        {
-          "srcMobile": "https://decoims.com/lojastorra-2/016a9945-bb15-4fb8-9313-314e532e9b12/MENOR-WEB---Tricos.jpg",
-          "srcDesktop": "https://decoims.com/lojastorra-2/85b22ac7-b9d9-4b16-ac9a-e827de61443f/MENOR-WEB---Tricos.jpg",
-          "alt": "Tricôs",
-          "href": "/feminino/cardigans-e-sueteres?sort=price%3Adesc&page=1",
-          "gaEvent": {
-            "eventType": "both",
-            "promotionName": "tricos_lp-tendencias"
-          }
-        },
-        {
-          "srcMobile": "https://decoims.com/lojastorra-2/7904bc6d-c0a7-4340-b58c-5275e17ab7a3/MAIOR-WEB---Vestidos.jpg",
-          "srcDesktop": "https://decoims.com/lojastorra-2/19255ee6-fca3-4a44-afe3-75d03c9784d9/MAIOR-WEB---Vestidos.jpg",
-          "alt": "Vestidos",
-          "href": "/feminino/vestidos-e-macacoes?sort=price%3Adesc&page=1",
-          "gaEvent": {
-            "eventType": "both",
-            "promotionName": "vestidos_lp-tendencias"
-          }
-        }
-      ],
-      "layout": {
-        "borderRadius": {
-          "mobile": "none",
-          "desktop": "none"
-        },
-        "headerAlignment": "center",
-        "mobile": "Asymmetric",
-        "desktop": "Asymmetric"
-      }
-    },
-    {
-      "__resolveType": "site/sections/ImageGallery.tsx",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "banners": [
-        {
-          "srcMobile": "https://decoims.com/lojastorra-2/2026/09/a73ad910-2e53-4268-a150-4af649ed31a7-app-fashion.jpg",
-          "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/963af4ea-5933-41a6-9111-8e02be37d85b-maior-web-fashion.jpg",
-          "alt": "Fashion",
-          "href": "/5670?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc",
-          "gaEvent": {
-            "eventType": "both",
-            "promotionName": "fashion_lp-tendendcias"
-          }
-        },
-        {
           "srcMobile": "https://decoims.com/lojastorra-2/2026/09/16fb4fa0-5310-46d0-8f57-3a7a0c9c9d3f-menor-mobile-urbano.jpg",
           "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/28a07cbc-f704-42c5-aa39-668646a8898f-menor-web-urbano.jpg",
           "alt": "Urbano",
@@ -137,20 +73,20 @@
           "srcMobile": "https://decoims.com/lojastorra-2/2026/09/b35a5f34-d27a-4cab-a9b6-eae05382b432-menor-mobile-contempo.jpg",
           "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/64eeb7c5-e8b5-4b57-bff8-8b474c2434a5-menor-web-contempo.jpg",
           "alt": "Contempo",
-          "href": "/feminino/cardigans-e-sueteres?sort=price%3Adesc&page=1",
+          "href": "/5566?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
           "gaEvent": {
             "eventType": "both",
-            "promotionName": "tricos_lp-tendencias"
+            "promotionName": "contempo_lp-tendencias"
           }
         },
         {
           "srcMobile": "https://decoims.com/lojastorra-2/2026/09/725ea40f-c0e5-45e0-8b4f-7ac332fedfb9-maior-mobile-fitness.jpg",
           "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/30853780-6766-474b-8c9d-35299a0c5661-app-fitness.jpg",
-          "alt": "Vestidos",
-          "href": "/feminino/vestidos-e-macacoes?sort=price%3Adesc&page=1",
+          "alt": "Fitness",
+          "href": "/esporte/esporte-feminino?page=1",
           "gaEvent": {
             "eventType": "both",
-            "promotionName": "vestidos_lp-tendencias"
+            "promotionName": "fitness_lp-tendencias"
           }
         }
       ],
@@ -163,114 +99,6 @@
         "mobile": "Asymmetric",
         "desktop": "Asymmetric"
       }
-    },
-    {
-      "__resolveType": "site/sections/BannerFullWidth.tsx",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "desktop": {
-        "src": "https://decoims.com/lojastorra-2/5fb486ba-7d00-4620-b109-1c76667174ca/1920x150---couro.jpg",
-        "width": 1920
-      },
-      "mobile": {
-        "src": "https://decoims.com/lojastorra-2/a3465332-2832-4d8d-b494-745e7c726a05/500x150---couro.jpg",
-        "width": 500
-      },
-      "alt": "Calçados da moda",
-      "href": "/calcados/feminino-calcados?filter.category-1=calcados&filter.category-2=feminino-calcados&filter.subcategorias=botas&filter.subcategorias=tenis&filter.subcategorias=mocassins&page=1&sort=name%3Aasc"
-    },
-    {
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "items": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/tendencias-de-moda"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "mode": "400x280 | 400x280",
-            "banners": [
-              {
-                "desktop": "https://decoims.com/lojastorra-2/c3e24f66-2fbb-4380-80b2-450d287a5f0a/tule.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/792d6855-9e1a-498a-8302-4549f43b4241/tule.jpg",
-                "alt": "Tule",
-                "gaEvent": {
-                  "promotionName": "tule_lp-tendendciasdemoda"
-                },
-                "href": "/5793?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/e1e00d62-3344-4262-b4f3-4069d6ef06b9/suede.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/a7303f13-05a5-4a04-b278-9447988e81ca/suede.jpg",
-                "alt": "Suede",
-                "gaEvent": {
-                  "promotionName": "suede_lp-tendendciasdemoda"
-                },
-                "href": "/5799?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 2
-            },
-            "arrowControl": {
-              "type": "v2",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "dotsControl": {
-              "type": "v1",
-              "hideControls": {
-                "desktop": true
-              }
-            },
-            "infinite": true,
-            "brightness": false,
-            "zoom": false,
-            "breathing": false,
-            "center": true
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": false,
-              "line": false,
-              "uppercase": false,
-              "size": "Médio"
-            },
-            "desktop": {
-              "center": false,
-              "line": false,
-              "uppercase": false,
-              "size": "Médio"
-            }
-          }
-        }
-      ]
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
@@ -374,21 +202,6 @@
           }
         }
       ]
-    },
-    {
-      "__resolveType": "site/sections/VideoGrid.tsx",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "mainVideoKey": "Ql1SfuiK3Vk",
-      "videos": []
     },
     {
       "__resolveType": "footer",
