@@ -198,7 +198,7 @@ export function useSyncOrderFormTotals(cartId: string | undefined, itemsSignatur
 
 				const totals = result?.orderFormTotals;
 
-				if (!totals) {
+				if (!totals || (itemsSignature && totals.itemsTotal === 0)) {
 					clearTotals();
 					return;
 				}
