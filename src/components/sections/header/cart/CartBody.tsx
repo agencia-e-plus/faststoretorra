@@ -53,9 +53,18 @@ export const CartBody = ({
 	);
 
 	const localDiscounts = discounts !== 0 ? Math.abs(discounts) : 0;
+	const couponDiscount = orderFormDiscounts != null && orderFormDiscounts > 0 ? orderFormDiscounts : 0;
 	const hasOrderFormTotals = orderFormItemsTotal != null && orderFormItemsTotal > 0 && !isSyncingTotals;
-	const displayDiscounts = hasOrderFormTotals ? (orderFormDiscounts ?? 0) : localDiscounts > 0 ? localDiscounts : 0;
-	const netItemsTotal = hasOrderFormTotals ? orderFormItemsTotal - (orderFormDiscounts ?? 0) : subtotal;
+	const displayDiscounts = hasOrderFormTotals
+		? couponDiscount
+		: couponDiscount > 0
+			? couponDiscount
+			: localDiscounts > 0
+				? localDiscounts
+				: 0;
+	const netItemsTotal = hasOrderFormTotals
+		? Math.max(0, orderFormItemsTotal - couponDiscount)
+		: Math.max(0, subtotal - couponDiscount);
 
 	const isEmpty = items.length === 0;
 	// Shipping simulation expects the SKU id — cart `item.id` is a composite

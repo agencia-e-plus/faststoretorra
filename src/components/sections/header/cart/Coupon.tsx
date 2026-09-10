@@ -36,7 +36,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 	const inputRef = useRef<HTMLInputElement | null>(null);
 	const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-	const { id: cartId } = useCart();
+	const { id: cartId, syncCartWithPlatform } = useCart();
 	const { checkCouponExists } = useMasterdataCouponCheck();
 	const { getCoupon } = useOrderFormCoupon();
 	const { applyCoupon } = useApplyOrderFormCoupon();
@@ -123,9 +123,12 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 				return;
 			}
 
-			if (!cartId) throw new Error('Cart ID is not available');
+			const synced = await syncCartWithPlatform();
+			const orderFormId = synced.id;
 
-			const result = await applyCoupon(cartId, text);
+			if (!orderFormId) throw new Error('Cart ID is not available');
+
+			const result = await applyCoupon(orderFormId, text);
 			const messages = result.messages ?? [];
 			const couponMessage = messages.find(({ code }) => COUPONS_ERRORS.has(code ?? ''));
 

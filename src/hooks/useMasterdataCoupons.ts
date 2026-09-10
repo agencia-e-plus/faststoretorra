@@ -198,8 +198,15 @@ export function useSyncOrderFormTotals(cartId: string | undefined, itemsSignatur
 
 				const totals = result?.orderFormTotals;
 
-				if (!totals || (itemsSignature && totals.itemsTotal === 0)) {
-					clearTotals();
+				if (!totals) {
+					setSyncing(false);
+					return;
+				}
+
+				// Empty/stale orderForm (itemsTotal 0) must not wipe a coupon
+				// that was just applied — keep the last good totals.
+				if (itemsSignature && totals.itemsTotal === 0) {
+					setSyncing(false);
 					return;
 				}
 

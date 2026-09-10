@@ -295,15 +295,33 @@ export function useCart() {
 	const { addItem: coreAddItem, updateItemQuantity, removeItem, emptyCart } = cartMutations;
 	const { applyCoupon } = useApplyOrderFormCoupon();
 
+	const syncCartWithPlatform = useCallback(async () => {
+		const current = cartStore.read() as CartProps;
+		if (current.items.length === 0) return current;
+
+		try {
+			const confirmed = await validateCartWithPlatform(current);
+			if (confirmed.items.length > 0) {
+				setCartSnapshot(confirmed);
+				return confirmed;
+			}
+		} catch (error) {
+			console.error(error);
+		}
+
+		return current;
+	}, []);
+
 	const addCoupon = useCallback(
 		async (code: string) => {
-			const { id } = cart;
+			const synced = await syncCartWithPlatform();
+			const { id } = synced;
 
 			if (!id) throw new Error('Cart ID is not available');
 
 			await applyCoupon(id, code);
 		},
-		[cart, applyCoupon],
+		[applyCoupon, syncCartWithPlatform],
 	);
 
 	const addItem = useCallback(
@@ -413,6 +431,7 @@ export function useCart() {
 			...cart,
 			loading: !cart, // Does not work
 			addCoupon,
+			syncCartWithPlatform,
 			getItem,
 			addItem,
 			updateItemQuantity,
@@ -429,6 +448,7 @@ export function useCart() {
 	}, [
 		cart,
 		addCoupon,
+		syncCartWithPlatform,
 		getItem,
 		addItem,
 		updateItemQuantity,
