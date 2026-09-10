@@ -63,11 +63,11 @@ const GalleryItem = ({ banner, layout }: { banner: ImageGalleryBanner; layout?: 
 	return (
 		<a
 			href={banner.href}
-			className={twMerge('block overflow-hidden', radiusMobile, radiusDesktop)}
+			className={twMerge('block h-full w-full overflow-hidden', radiusMobile, radiusDesktop)}
 			aria-label={banner.alt}
 			{...gaAttrs}
 		>
-			<picture>
+			<picture className="block h-full w-full">
 				<source media="(max-width: 767px)" srcSet={banner.srcMobile} width={190} height={190} />
 				<source
 					media="(min-width: 768px)"
@@ -93,8 +93,10 @@ export const ImageGallery = ({ sectionProps, title, description, banners = [], l
 	const headerAlignment = layout?.headerAlignment ?? 'center';
 	const spanFor = (isDesktop: boolean, index: number) => {
 		const symmetrical = (isDesktop ? layout?.desktop : layout?.mobile) === 'Symmetrical';
-		const base = symmetrical || index === 0 || index === 3 ? 'row-span-3' : 'row-span-2';
-		return isDesktop ? `sm:${base}` : base;
+		const big = symmetrical || index === 0 || index === 3;
+		// Classes escritas por extenso para o Tailwind detectá-las estaticamente.
+		if (isDesktop) return big ? 'sm:row-span-3' : 'sm:row-span-2';
+		return big ? 'row-span-3' : 'row-span-2';
 	};
 
 	return (
