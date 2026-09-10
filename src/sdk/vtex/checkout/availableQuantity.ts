@@ -35,7 +35,9 @@ export async function getCheckoutAvailableQuantities(
 	skuIds: string[],
 	sellerId: string,
 ): Promise<SkuAvailableQuantityItem[]> {
-	const unique = [...new Set(skuIds.map((skuId) => skuId.trim()).filter(Boolean))];
+	const unique = skuIds
+		.map((skuId) => skuId.trim())
+		.filter((skuId, index, list) => Boolean(skuId) && list.indexOf(skuId) === index);
 	const seller = sellerId.trim() || '1';
 
 	if (unique.length === 0) return [];
