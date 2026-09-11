@@ -101,6 +101,22 @@
       }
     },
     {
+      "__resolveType": "site/sections/BannerShelf.tsx",
+      "desktopSrc": "https://decoims.com/lojastorra-2/2026/09/bf2e713d-999f-467b-aebd-a3d2854c0692-web.avif",
+      "mobileSrc": "https://decoims.com/lojastorra-2/2026/09/1e857a04-1cb2-4e14-8df7-f4d9dee498f6-mobile.avif",
+      "href": "https://www.lojastorra.com.br/5886?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "5886",
+        "first": 12,
+        "sort": "release_desc"
+      },
+      "backgroundColor": "#ffffff",
+      "alt": "Seguindo a Trend Estampa Poá",
+      "itemListId": "estampa_poa_banner_shelf",
+      "itemListName": "estampa_poa"
+    },
+    {
       "__resolveType": "site/sections/BannerMosaic.tsx",
       "skipLazyLoadingSection": true,
       "sectionProps": {
