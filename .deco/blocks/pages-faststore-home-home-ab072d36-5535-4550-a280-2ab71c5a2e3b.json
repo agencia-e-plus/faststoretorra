@@ -171,75 +171,95 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-31T11:59:00.000Z",
-                "end": "2026-09-08T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/00f56715-913f-4e42-b044-56b82f421be0-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/b7b7f101-c7e6-4203-8cc6-f5ef6c9f466d-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/4be28e03-c166-4d4b-8aeb-69fe39afbc75-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/a801e4b6-a670-4b12-8bd4-622c9237b6be-570x650px-mobile.jpg",
           "alt": "Novidades a partir de R$ 29,99",
-          "href": "/5855?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "href": "/5899?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Camisetas Masc. até 40%off_rotativo2",
+            "promotionName": "Essenciais da Estação a partir de 19,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-31T11:59:00.000Z",
-                "end": "2026-09-08T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/af1fa694-46f7-4815-a842-6e533a143c6b-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/d46a49e1-30d3-46f2-9e27-00da1eeff010-570x650px-mobile.jpg",
-          "alt": "Camisetas Masc. até 40%off",
-          "href": "/5869?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/50caae89-503c-4e98-8e0a-63a1ad61e189-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/bee24e49-562e-4bfb-8bc0-668b34b68950-570x650px-mobile.jpg",
+          "alt": "Essenciais da Estação a partir de 19,99",
+          "href": "/5897?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Camisetas Masc. até 40%off_rotativo2",
+            "promotionName": "Calçados Fem, Masc e Inf  a partir de R$29,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-31T11:59:00.000Z",
-                "end": "2026-09-08T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/1a875e32-f5f4-4b7a-8d10-1dec4a0f56af-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/6276351a-e2f5-4b7a-85e6-689e4be461d0-570x650px-mob.jpg",
-          "alt": "All Jeans para toda a família a partir de R$39,99",
-          "href": "/jeans?page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/08b96796-9fbe-4f1d-9300-95b8ab7dcc48-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/485754a2-cc7e-45e9-a2b4-1a78abbdfe8d-570x650px-mobile.jpg",
+          "alt": "Calçados Fem, Masc e Inf  a partir de R$29,99",
+          "href": "/calcados"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Vestidos a partir de 39,99_rotativo3",
+            "promotionName": "L3P2 de Personagens Adultos_rotativo",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-31T11:59:00.000Z",
-                "end": "2026-09-08T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/a7e4b835-a77e-4d7a-80ec-63af494106fb-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/23d3202f-b114-4c66-8356-269ec49d126e-570x650px-mobile.jpg",
-          "alt": "Vestidos a partir de 39,99",
-          "href": "/feminino/vestidos-e-macacoes?page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/b3cef7df-998f-4c55-ad7d-27231fa82e1d-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/8b821ecb-ae51-4018-91c0-bfcfa7da7609-570x650px-mobile.jpg",
+          "alt": "L3P2 de Personagens Adultos",
+          "href": "/5895?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=discount%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "batman_rotativo",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/eae040e0-050f-4e93-b890-a1fca7c28863-1920x550px.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/819240ee-4a8c-4e83-a918-ef436ffaa9cd-570x650px.jpg",
+          "alt": "Batman Day a partir de R$19,99",
+          "href": "/batman"
         }
       ],
       "interval": 0,
