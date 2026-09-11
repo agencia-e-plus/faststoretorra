@@ -751,7 +751,17 @@
       "__resolveType": "site/sections/ProductShelf.tsx"
     },
     {
-      "__resolveType": "BannerShelf - Home"
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "BannerShelf - Home"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
     },
     {
       "skipLazyLoadingSection": true,
