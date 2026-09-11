@@ -32,7 +32,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-09-14T12:00:00.000Z",
-                "end": "2026-09-21T12:00:00.000Z"
+                "end": "2026-09-16T12:00:00.000Z"
               }
             ]
           },
@@ -160,6 +160,26 @@
           "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/afefc06b-6403-489e-b6aa-056ee9df69dc___4a4f2becdf94d60e5d865d0c7b7e3d5d.jpg",
           "alt": "SPACE",
           "href": "/hello-kitty"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia das criancas_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/d5e1be0b-ceb3-4c16-aa3e-80c9d4bb9067-1920x550_brinde_desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/6670effa-e903-441a-938e-75ef446bc7bc-570_650_brinde_app.jpg",
+          "alt": "Dia das Crianças",
+          "href": "/dia-das-criancas"
         },
         {
           "target": false,
