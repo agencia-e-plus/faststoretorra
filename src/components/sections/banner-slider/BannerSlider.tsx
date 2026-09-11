@@ -6,7 +6,11 @@ import { SliderJS } from '../../ui/slider/SliderJS';
 import { BannerSliderControls } from './BannerSliderControls';
 import { BannerSliderDots } from './BannerSliderDots';
 import { BannerSliderSlideItem } from './BannerSliderSlideItem';
-import type { BannerSliderDimensionMode } from './banner-slider-dimension-presets';
+import {
+	bannerSliderAspectRatioClass,
+	dimensionPresets,
+	type BannerSliderDimensionMode,
+} from './banner-slider-dimension-presets';
 import type { BannerSliderSlide } from './banner-slider.types';
 import { resolveSlides } from './resolve-slides';
 import { useMatching } from '../../../hooks/useMatching';
@@ -28,7 +32,14 @@ export type { BannerSliderDimensionMode } from './banner-slider-dimension-preset
 export type { BannerSliderSlideGaEvent, BannerSliderSlide } from './banner-slider.types';
 
 export const BannerSlider = (props: BannerSliderProps) => {
-	const { sectionProps, mode, banners: bannersProp, interval = 0, infinite = false, preload = false } = props;
+	const {
+		sectionProps,
+		mode = '1920x550 | 570x650',
+		banners: bannersProp,
+		interval = 0,
+		infinite = false,
+		preload = false,
+	} = props;
 	const banners = useMatching(bannersProp);
 	const sliderId = `torra-banner-slider-${useId().replace(/:/g, '')}`;
 	const images = resolveSlides(mode, banners, preload);
@@ -40,11 +51,17 @@ export const BannerSlider = (props: BannerSliderProps) => {
 	const shouldRenderControls = images.length > 1;
 	const shouldRenderDots = images.length > 1;
 	const intervalMs = interval > 0 ? interval * 1000 : undefined;
+	const preset = dimensionPresets[mode];
 
 	return (
 		<Section {...sectionProps}>
-			<div id={sliderId} className="relative flex">
-				<Slider className="carousel carousel-center col-span-full row-span-full w-full gap-6">
+			<style
+				dangerouslySetInnerHTML={{
+					__html: `#${sliderId}{aspect-ratio:${preset.mobile.width}/${preset.mobile.height};width:100%}@media (min-width:768px){#${sliderId}{aspect-ratio:${preset.desktop.width}/${preset.desktop.height}}}`,
+				}}
+			/>
+			<div id={sliderId} className={`relative w-full overflow-hidden ${bannerSliderAspectRatioClass[mode]}`}>
+				<Slider className="carousel carousel-center h-full w-full">
 					{images.map((image, idx) => (
 						<BannerSliderSlideItem
 							key={`${image.desktop}-${image.mobile}-${idx}`}

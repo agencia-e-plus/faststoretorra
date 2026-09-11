@@ -1,10 +1,10 @@
 import { useId } from 'react';
+import { twMerge } from 'tailwind-merge';
 import { Banner, BannerProps } from '../../../ui/Banner';
 import { Slider, PrevButton, NextButton, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 
 import { Icon } from '../../../ui/Icon';
-import { useDevice } from '../../../../hooks/useDevice';
 
 interface BannersConfig {
 	width: number;
@@ -18,38 +18,44 @@ export interface AlertCarouselProps {
 	desktop: BannersConfig;
 }
 
-export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
-	const { isMobile } = useDevice();
-	const id = useId();
+const alertImageStyle = { height: '100%', width: 'auto', maxHeight: '100%' } as const;
 
-	const { items = [], width, height } = isMobile ? mobile : desktop;
+interface AlertCarouselTrackProps {
+	id: string;
+	config: BannersConfig;
+	intervalMs: number;
+	className?: string;
+}
 
+const AlertCarouselTrack = ({ id, config, intervalMs, className }: AlertCarouselTrackProps) => {
+	const { items = [], width, height } = config;
 	const showArrows = items.length > 1;
 
 	return (
-		<div id={id} className="mx-auto flex justify-center lg:justify-between">
-			<div className="relative flex w-full max-w-[737px] gap-4">
-				{/* ArrowLeft */}
+		<div id={id} className={twMerge('mx-auto flex h-full justify-center lg:justify-between', className)}>
+			<div className="relative flex h-full w-full max-w-[737px] items-center gap-4">
 				{showArrows && (
 					<PrevButton className="data-disabled:opacity-50">
 						<Icon id="ArrowLeft" width={8} height={17} className="text-white" />
 					</PrevButton>
 				)}
 
-				{/* Slider */}
-				<Slider className="carousel carousel-center gap-6">
+				<Slider className="carousel carousel-center h-full gap-6">
 					{items.map(({ image, link }, index) => (
 						<SliderItem
 							key={link?.url ?? index}
 							index={index}
-							className="carousel-item w-full items-center justify-center"
+							className="carousel-item h-full w-full items-center justify-center"
 						>
-							<Banner image={{ ...image, width, height }} link={link} />
+							<Banner
+								image={{ ...image, width, height, style: alertImageStyle }}
+								link={link}
+								className="flex h-full items-center"
+							/>
 						</SliderItem>
 					))}
 				</Slider>
 
-				{/* ArrowRight */}
 				{showArrows && (
 					<NextButton className="data-disabled:opacity-50">
 						<Icon id="ArrowRight" width={8} height={17} className="text-white" />
@@ -57,10 +63,29 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 				)}
 			</div>
 
-			{/* Slider */}
-			<SliderJS rootId={id} interval={carouselInterval * 1e3} />
+			<SliderJS rootId={id} interval={intervalMs} />
 		</div>
 	);
 };
 
-// Reconstrói o schema do Banner para remover as propriedades de width e height
+export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
+	const id = useId().replace(/:/g, '');
+	const intervalMs = carouselInterval * 1e3;
+
+	return (
+		<>
+			<AlertCarouselTrack
+				id={`${id}-mobile`}
+				config={mobile}
+				intervalMs={intervalMs}
+				className="desktop:hidden"
+			/>
+			<AlertCarouselTrack
+				id={`${id}-desktop`}
+				config={desktop}
+				intervalMs={intervalMs}
+				className="desktop:flex hidden"
+			/>
+		</>
+	);
+};

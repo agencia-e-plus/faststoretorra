@@ -11,7 +11,7 @@ export interface BannerSliderSlideItemProps {
 export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps) => {
 	const gaAttrs = gaDataAttributes(image.gaEvent);
 	const picture = (
-		<picture className="block w-full">
+		<picture className="block h-full w-full">
 			<source
 				srcSet={image.desktop}
 				media="(min-width: 768px)"
@@ -19,7 +19,7 @@ export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps
 				height={image.layout.desktop.height}
 			/>
 			<img
-				className="w-full"
+				className="h-full w-full object-cover"
 				src={image.mobile}
 				alt={image.alt}
 				width={image.layout.mobile.width}
@@ -32,20 +32,20 @@ export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps
 	);
 
 	return (
-		<SliderItem index={idx} className="carousel-item w-full">
-			<div className="relative h-auto min-w-screen overflow-y-hidden">
+		<SliderItem index={idx} className="carousel-item h-full w-full">
+			<div className="relative h-full min-w-screen overflow-hidden">
 				{image.href ? (
 					<BannerLink
 						href={image.href}
 						openInNewTab={image.target}
 						aria-label={image.alt}
-						className="block w-full"
+						className="block h-full w-full"
 						{...gaAttrs}
 					>
 						{picture}
 					</BannerLink>
 				) : (
-					<div className="block w-full" {...gaAttrs}>
+					<div className="block h-full w-full" {...gaAttrs}>
 						{picture}
 					</div>
 				)}

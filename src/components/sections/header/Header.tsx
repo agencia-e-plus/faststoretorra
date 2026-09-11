@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId } from 'react';
 import { Logo } from '../../ui/Logo';
 import { Section, SectionProps } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
@@ -27,43 +27,6 @@ export const Header = (props: HeaderProps) => {
 	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
-	const headerRef = useRef<HTMLElement>(null);
-	/**
-	 * O header é `fixed`, então não ocupa espaço no fluxo. O espaçador abaixo reserva
-	 * a altura do header (medida no estado normal, sem micro header) para que a primeira
-	 * section da página não fique escondida atrás dele.
-	 */
-	const [headerHeight, setHeaderHeight] = useState<number>();
-
-	useEffect(() => {
-		const element = headerRef.current;
-
-		if (!element) return;
-
-		const syncHeight = () => {
-			/**
-			 * Com o micro header ativo o header encolhe: a altura medida não serve para o
-			 * espaçador. Mantemos a última altura medida no estado normal, para que o
-			 * conteúdo da página não suba/desça ao rolar.
-			 *
-			 * O guard lê o `data-micro-header` do DOM (e não o state via closure) porque o
-			 * callback do ResizeObserver dispara durante a transição de `max-height`, antes
-			 * do React recriar o efeito — com o valor do closure ele escreveria a altura do
-			 * micro header no espaçador (salto de layout / CLS na home).
-			 */
-			if (element.closest('[data-micro-header="true"]')) return;
-
-			const height = element.getBoundingClientRect().height;
-			setHeaderHeight((prev) => (prev === height ? prev : height));
-		};
-
-		syncHeight();
-
-		const observer = new ResizeObserver(syncHeight);
-		observer.observe(element);
-
-		return () => observer.disconnect();
-	}, [showMicroHeader]);
 
 	return (
 		<Section
@@ -71,11 +34,19 @@ export const Header = (props: HeaderProps) => {
 			className="group/header border-primary-500 z-header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			<header
-				ref={headerRef}
-				id="header"
-				className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg"
-			>
+			{/* CSS no HTML do header: o bundle Tailwind chega tarde e o spacer/hero colapsavam no 1º frame. */}
+			<style
+				dangerouslySetInnerHTML={{
+					__html: `
+[data-header-spacer]{display:block;height:168px}
+@media (min-width:768px){[data-header-spacer]{height:248px}}
+@media (min-width:1220px){[data-header-spacer]{height:182px}}
+[data-section]{margin-top:var(--section-mt-mobile,0px);margin-bottom:var(--section-mb-mobile,0px)}
+@media (min-width:1220px){[data-section]{margin-top:var(--section-mt-desktop,0px);margin-bottom:var(--section-mb-desktop,0px)}}
+`.trim(),
+				}}
+			/>
+			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
 				</span>
@@ -87,7 +58,7 @@ export const Header = (props: HeaderProps) => {
 				/>
 
 				{/* Top - Mobile & Desktop */}
-				<div className="bg-secondary-700 flex h-fit justify-center overflow-hidden px-4 transition-[max-height] group-data-[micro-header=true]/header:max-h-0 md:max-h-[40px]">
+				<div className="bg-secondary-700 flex h-8 justify-center overflow-hidden px-4 transition-[max-height] group-data-[micro-header=true]/header:max-h-0 md:h-10">
 					<div className="container-center flex w-full justify-between">
 						<AlertCarousel {...alertCarousel} />
 						<DesktopCustomLinks links={links} />
@@ -121,7 +92,7 @@ export const Header = (props: HeaderProps) => {
 				</div>
 
 				{/* Desktop - Logo, Search & buttons */}
-				<div className="relative hidden w-full items-center justify-center px-4 py-4 md:flex">
+				<div className="relative hidden h-[72px] w-full items-center justify-center px-4 md:flex">
 					<div className="container-center flex h-full items-center justify-between gap-5">
 						<label
 							htmlFor={menuToggleId}
@@ -150,8 +121,8 @@ export const Header = (props: HeaderProps) => {
 				<CartDrawer />
 			</header>
 
-			{/* Espaçador: reserva a altura do header fixo */}
-			<div aria-hidden="true" data-header-spacer="" style={headerHeight ? { height: headerHeight } : undefined} />
+			{/* Altura reservada no CSS (tailwind.css) para o primeiro paint — sem medição no cliente. */}
+			<div aria-hidden="true" data-header-spacer="" />
 		</Section>
 	);
 };

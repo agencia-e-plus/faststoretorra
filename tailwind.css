@@ -993,32 +993,44 @@ body {
 /*
  * Espaçador do header fixo (src/components/sections/header/Header.tsx).
  *
- * Altura reservada antes da hidratação, derivada da composição do próprio header:
- * - < 768px: barra de avisos (1 linha de texto, ~35px) + navbar mobile `h-[136px]` = 171px
- * - >= 768px: barra de avisos `md:max-h-[40px]` + navbar mobile (`desktop:hidden`, 136px)
- *   + linha desktop `md:flex` (py-4 + conteúdo, ~67px) = 243px
- * - >= 1220px: barra de avisos 40px + linha desktop ~67px + menu desktop ~70px = 177px
+ * Alinhado às alturas CSS do header (sem medição no cliente):
+ * - < 768px: alerta `h-8` (32px) + navbar mobile `h-[136px]` = 168px
+ * - >= 768px: alerta `md:h-10` (40px) + navbar mobile (`desktop:hidden`, 136px)
+ *   + linha desktop `h-[72px]` = 248px
+ * - >= 1220px: alerta 40px + linha desktop 72px + menu `h-[70px]` = 182px
  *
- * As media queries são escritas à mão e em ordem crescente de largura de propósito:
- * as variantes geradas pelo Tailwind emitem o grupo `desktop:` (1220px) ANTES do `md:`
- * (768px), então `desktop:h-[...]` perderia para `md:h-[...]` no desktop.
- *
- * Estes valores são só o fallback de primeiro paint: após a hidratação o ResizeObserver
- * do Header aplica a altura real medida via `style`, que vence estas regras.
+ * Media queries à mão e em ordem crescente: o Tailwind emite `desktop:` (1220px)
+ * antes de `md:` (768px), então `desktop:h-[...]` perderia para `md:h-[...]`.
  */
 [data-header-spacer] {
-	--header-spacer-h: 171px;
+	--header-spacer-h: 168px;
 	height: var(--header-spacer-h);
 }
 
 @media (min-width: 768px) {
 	[data-header-spacer] {
-		--header-spacer-h: 243px;
+		--header-spacer-h: 248px;
 	}
 }
 
 @media (min-width: 1220px) {
 	[data-header-spacer] {
-		--header-spacer-h: 177px;
+		--header-spacer-h: 182px;
+	}
+}
+
+/*
+ * Margens da Section sem useDevice: o primeiro paint já usa o breakpoint certo
+ * (1220px = `--breakpoint-desktop`), evitando CLS na hidratação.
+ */
+[data-section] {
+	margin-top: var(--section-mt-mobile, 0px);
+	margin-bottom: var(--section-mb-mobile, 0px);
+}
+
+@media (min-width: 1220px) {
+	[data-section] {
+		margin-top: var(--section-mt-desktop, 0px);
+		margin-bottom: var(--section-mb-desktop, 0px);
 	}
 }
