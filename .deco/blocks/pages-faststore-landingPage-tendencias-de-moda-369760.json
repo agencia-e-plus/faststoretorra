@@ -189,7 +189,15 @@
           }
         }
       ],
-      "skipLazyLoadingSection": true
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "40px"
+        },
+        "mobile": {
+          "marginTop": "20px"
+        }
+      }
     },
     {
       "__resolveType": "site/sections/BannerFullWidth.tsx",
