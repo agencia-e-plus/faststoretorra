@@ -108,13 +108,14 @@
       "searchProps": {
         "type": "cluster",
         "clusterId": "5886",
-        "first": 12,
+        "first": 8,
         "sort": "release_desc"
       },
       "backgroundColor": "#ffffff",
       "alt": "Seguindo a Trend Estampa Poá",
       "itemListId": "estampa_poa_banner_shelf",
-      "itemListName": "estampa_poa"
+      "itemListName": "estampa_poa",
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
