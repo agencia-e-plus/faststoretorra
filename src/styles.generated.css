@@ -1,5 +1,4 @@
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -3956,6 +3955,9 @@
   }
   .min-h-\[65px\] {
     min-height: 65px;
+  }
+  .min-h-\[79px\] {
+    min-height: 79px;
   }
   .min-h-\[90px\] {
     min-height: 90px;

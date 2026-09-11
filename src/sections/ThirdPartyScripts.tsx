@@ -10,7 +10,7 @@ import { ThirdPartyScripts } from '../components/sections/third-party-scripts';
 
 /**
  * @title Third Party Scripts - Lojas Torra
- * @description Injeta o Google Tag Manager na thread principal, sem Partytown.
+ * @description Reserva o dataLayer no parse e baixa o GTM só depois do load/idle, para não competir com o LCP.
  */
 export interface Props {
 	/**

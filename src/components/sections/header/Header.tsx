@@ -8,6 +8,7 @@ import { MenuProps } from './menu';
 import { DesktopMenu } from './menu/desktop';
 import { Searchbar } from './search-bar';
 import { User } from './user';
+import { CRITICAL_LAYOUT_CSS } from '../../../fonts/critical-layout-css';
 import { useScroll } from '../../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart, CartDrawer } from './cart';
@@ -34,18 +35,8 @@ export const Header = (props: HeaderProps) => {
 			className="group/header border-primary-500 z-header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			{/* CSS no HTML do header: o bundle Tailwind chega tarde e o spacer/hero colapsavam no 1º frame. */}
-			<style
-				dangerouslySetInnerHTML={{
-					__html: `
-[data-header-spacer]{display:block;height:168px}
-@media (min-width:768px){[data-header-spacer]{height:248px}}
-@media (min-width:1220px){[data-header-spacer]{height:182px}}
-[data-section]{margin-top:var(--section-mt-mobile,0px);margin-bottom:var(--section-mb-mobile,0px)}
-@media (min-width:1220px){[data-section]{margin-top:var(--section-mt-desktop,0px);margin-bottom:var(--section-mb-desktop,0px)}}
-`.trim(),
-				}}
-			/>
+			{/* Backup se o CSS crítico do head ainda não tiver sido parseado. */}
+			<style dangerouslySetInnerHTML={{ __html: CRITICAL_LAYOUT_CSS }} />
 			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu

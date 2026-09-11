@@ -1204,7 +1204,7 @@
 					"matcherConfig": {},
 					"type": "js",
 					"active": true,
-					"delay": 0,
+					"delay": 3500,
 					"name": "Smart banner",
 					"htmlId": "smart-banner",
 					"content": "!function(e,n,t,s,a,c,r,o,p){e.AppsFlyerSdkObject=\"AF\",e.AF=e.AF||function(){(e.AF.q=e.AF.q||[]).push([Date.now()].concat(Array.prototype.slice.call(arguments)))},e.AF.id=e.AF.id||r,e.AF.plugins={},o=n.createElement(t),p=n.getElementsByTagName(t)[0],o.async=1,o.src=\"https://websdk.appsflyer.com?\"+(c.length>0?\"st=\"+c.split(\",\").sort().join(\",\")+\"&\":\"\")+(r.length>0?\"af_id=\"+r:\"\"),p.parentNode.insertBefore(o,p)}(window,document,\"script\",0,\"AF\",\"banners\",{banners:{key:\"badf34f2-ed16-4ac2-9d1f-955a23dcb861\"}}),AF(\"banners\",\"showBanner\");"
@@ -1213,7 +1213,7 @@
 					"matcherConfig": {},
 					"type": "js",
 					"active": true,
-					"delay": 0,
+					"delay": 3500,
 					"name": "Konfidency",
 					"htmlId": "konfidency",
 					"src": "//reviews.konfidency.com.br/lojastorra/loader.js"
@@ -1222,7 +1222,7 @@
 					"matcherConfig": {},
 					"type": "js",
 					"active": true,
-					"delay": 0,
+					"delay": 3500,
 					"name": "Sizebay",
 					"htmlId": "sizebay-vfr-v4",
 					"src": "//static.sizebay.technology/2853/prescript.js"

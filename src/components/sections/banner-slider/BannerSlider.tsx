@@ -62,7 +62,11 @@ export const BannerSlider = (props: BannerSliderProps) => {
 					__html: `#${sliderId}{aspect-ratio:${preset.mobile.width}/${preset.mobile.height};width:100%}@media (min-width:768px){#${sliderId}{aspect-ratio:${preset.desktop.width}/${preset.desktop.height}}}`,
 				}}
 			/>
-			<div id={sliderId} className={`relative w-full overflow-hidden ${bannerSliderAspectRatioClass[mode]}`}>
+			<div
+				id={sliderId}
+				data-banner-slider={mode}
+				className={`relative w-full overflow-hidden ${bannerSliderAspectRatioClass[mode]}`}
+			>
 				<Slider className="carousel carousel-center h-full w-full">
 					{images.map((image, idx) => (
 						<BannerSliderSlideItem

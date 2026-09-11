@@ -98,8 +98,9 @@ module.exports = {
 	},
 
 	analytics: {
-		// https://developers.google.com/tag-platform/tag-manager/web#standard_web_page_installation,
-		// gtmContainerId: 'GTM-PGVW3R29',
+		// Desliga o GTM padrão do starter (GTM-PGHZ95N). O container da loja
+		// (GTM-PGVW3R29) entra atrasado via a seção ThirdPartyScripts.
+		gtmContainerId: null,
 	},
 
 	experimental: {
