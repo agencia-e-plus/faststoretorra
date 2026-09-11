@@ -348,7 +348,7 @@
                 "urlRegex": "/"
               },
               {
-                "end": "2026-09-14T11:59:00.000Z",
+                "end": "2026-09-16T11:59:00.000Z",
                 "matcherType": "date",
                 "start": "2026-09-08T11:59:00.000Z"
               }
@@ -437,9 +437,9 @@
                 "urlRegex": "/"
               },
               {
-                "start": "2026-08-31T03:00:00.000Z",
+                "start": "2026-09-16T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-08T11:59:00.000Z"
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
@@ -447,47 +447,47 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "Conjuntos a partir de R$24,99_home_retangulo1",
+                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/dc07e865-d0ef-490f-b1a9-0d36252e1b18-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/e447fb4c-9386-489c-b2b7-8f9703941e7c-web-1.jpg",
-                "alt": "Conjuntos a partir de R$24,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
+                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
+                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Vestidos a partir de R$14,99_home_retangulo2",
+                  "promotionName": "Camisetas Infantil - 1° 19,99 > 2° 9,99_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/805829f7-a9a8-4813-9e25-2fc143613d7d-web-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/4867e88d-c9ff-42de-8880-8835e3b0351d-web-2.jpg",
-                "alt": "Vestidos a partir de R$14,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=jardineiras&filter.subcategorias=macacoes&filter.subcategorias=vestidos&filter.subcategorias=salopetes&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/4c5a5a2f-cf38-4ebd-bb60-d3e44e8554a6-web-1-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/89fdc60e-1db4-44ec-a97c-93b5ced921c1-web-1-copiar-2.jpg",
+                "alt": "Camisetas Infantil - 1° 19,99 > 2° 9,99",
+                "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Camisetinhas a partir de R$9,99_home_retangulo3",
+                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/243151ba-ff95-4b88-bea3-8e837316ad01-web-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/ee864494-dd05-4359-9f28-064c76d9b5cf-web-3.jpg",
-                "alt": "Camisetinhas a partir de R$9,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=blusas&filter.subcategorias=camisetas&filter.subcategorias=regatas&filter.subcategorias=polos&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/b6f25c0e-e6cc-4fac-863a-10f9d36a6412-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/27eee838-d196-4d55-8e6d-d22ea25e847a-web-1.jpg",
+                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
+                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Bodies - 3 por 29,99_home_retangulo4",
+                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/08/3098f793-16f3-492c-9096-d9b3a2252a66-web-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/08/97df6730-c465-4e03-856e-a1bfff3af78c-web-4.jpg",
-                "alt": "Bodies - 3 por 29,99",
-                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/eec5e2b6-7115-4642-bad7-497c8aab4d18-web-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/76dfae68-8e5d-473f-8266-f7378441c0cd-web-1-copiar-4.jpg",
+                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
+                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               }
             ],
             "itemsPerDevice": {
@@ -515,7 +515,7 @@
               "center": true,
               "size": "Grande"
             },
-            "title": "ESTILO PROS PEQUENOS"
+            "title": "DIA DAS CRIANÇAS"
           }
         }
       ],
