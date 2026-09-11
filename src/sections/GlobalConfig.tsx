@@ -13,6 +13,12 @@ import { GlobalConfig } from '../components/sections/global-config';
  */
 export interface Props {
 	/**
+	 * @title Skip lazy loading
+	 * @description Sem isso o FastStore reserva 100vh e o placeholder some no hydrate — CLS ~1.0 no topo da home.
+	 * @default true
+	 */
+	skipLazyLoadingSection?: boolean;
+	/**
 	 * @title Frete grátis
 	 * @description Valor mínimo para ativar o frete grátis
 	 */

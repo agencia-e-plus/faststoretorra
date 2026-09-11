@@ -1191,6 +1191,7 @@
 			},
 			"pixDiscount": 0,
 			"freeShippingTarget": 199.99,
+			"skipLazyLoadingSection": true,
 			"__resolveType": "site/sections/GlobalConfig.tsx"
 		},
 		{
@@ -1228,6 +1229,7 @@
 					"src": "//static.sizebay.technology/2853/prescript.js"
 				}
 			],
+			"skipLazyLoadingSection": true,
 			"__resolveType": "site/sections/CodePlayer.tsx"
 		},
 		{

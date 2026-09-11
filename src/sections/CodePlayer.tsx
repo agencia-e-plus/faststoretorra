@@ -14,6 +14,12 @@ import { CodePlayer } from '../components/sections/code-player';
  */
 export interface Props {
 	/**
+	 * @title Skip lazy loading
+	 * @description Sem isso o FastStore reserva 100vh no topo (seção invisível) e o placeholder some no hydrate.
+	 * @default true
+	 */
+	skipLazyLoadingSection?: boolean;
+	/**
 	 * @title Snippets
 	 */
 	items?: SnippetDeCodigo[];

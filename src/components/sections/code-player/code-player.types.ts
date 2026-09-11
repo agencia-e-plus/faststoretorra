@@ -23,4 +23,5 @@ export interface CodePlayerItem extends Matchable {
 
 export interface CodePlayerProps {
 	items?: CodePlayerItem[];
+	skipLazyLoadingSection?: boolean;
 }

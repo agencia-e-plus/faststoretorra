@@ -33,5 +33,5 @@ export const GlobalConfig = (props: GlobalConfigProps) => {
 		});
 	}, [props, setState]);
 
-	return <div data-global-config className="hidden" />;
+	return null;
 };

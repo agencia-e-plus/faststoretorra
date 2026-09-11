@@ -6,6 +6,7 @@ import { PaymentMethodConfig } from '../components/sections/product-details/paym
 import { InstitutionalLink } from '../components/sections/institutional/menu/InstitutionalMenu';
 
 export interface GlobalConfigProps {
+	skipLazyLoadingSection?: boolean;
 	freeShippingTarget?: number | string;
 	timers?: ProductCardTimer[];
 	seals?: ProductCardSeal[];
