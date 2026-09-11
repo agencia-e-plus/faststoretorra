@@ -122,7 +122,17 @@
       "items": [
         {
           "titleOptions": {
-            "title": "Do Feed para o Look"
+            "title": "Do Feed para o Look",
+            "mobile": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio"
+            },
+            "desktop": {
+              "line": true,
+              "uppercase": true,
+              "size": "Grande"
+            }
           },
           "sliderOptions": {
             "banners": [
@@ -168,7 +178,13 @@
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
                 "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
               }
-            ]
+            ],
+            "infinite": true,
+            "itemsPerDevice": {
+              "desktop": 7,
+              "tablet": 5,
+              "mobile": 3
+            }
           }
         }
       ]
