@@ -79,7 +79,8 @@ export interface Props {
 	infinite?: boolean;
 	/**
 	 * @title Priorizar primeiro slide (LCP)
-	 * @default false
+	 * @description Eager + fetchpriority=high + preload no head. Mantenha ligado no slider above-the-fold.
+	 * @default true
 	 */
 	preload?: boolean;
 }

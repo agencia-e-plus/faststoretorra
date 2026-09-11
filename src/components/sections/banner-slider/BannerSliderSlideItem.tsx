@@ -1,5 +1,6 @@
 import { BannerLink } from '../../ui/BannerLink';
 import { SliderItem } from '../../ui/slider';
+import { BannerSliderPicture } from './BannerSliderPicture';
 import { gaDataAttributes } from './ga-data-attributes';
 import type { ResolvedSlide } from './resolve-slides';
 
@@ -10,26 +11,7 @@ export interface BannerSliderSlideItemProps {
 
 export const BannerSliderSlideItem = ({ image, idx }: BannerSliderSlideItemProps) => {
 	const gaAttrs = gaDataAttributes(image.gaEvent);
-	const picture = (
-		<picture className="block h-full w-full">
-			<source
-				srcSet={image.desktop}
-				media="(min-width: 768px)"
-				width={image.layout.desktop.width}
-				height={image.layout.desktop.height}
-			/>
-			<img
-				className="h-full w-full object-cover"
-				src={image.mobile}
-				alt={image.alt}
-				width={image.layout.mobile.width}
-				height={image.layout.mobile.height}
-				loading={image.loading}
-				fetchPriority={image.fetchPriority}
-				decoding="async"
-			/>
-		</picture>
-	);
+	const picture = <BannerSliderPicture image={image} />;
 
 	return (
 		<SliderItem index={idx} className="carousel-item h-full w-full">

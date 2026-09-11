@@ -6,8 +6,10 @@ export type ResolvedSlide = BannerSliderSlide & {
 		desktop: { width: number; height: number };
 		mobile: { width: number; height: number };
 	};
-	fetchPriority: 'high' | 'low';
+	fetchPriority: 'high' | 'low' | 'auto';
 	loading: 'eager' | 'lazy';
+	/** Slides after the first omit `src` until they enter the carousel viewport. */
+	deferSrc: boolean;
 };
 
 export function resolveSlides(
@@ -19,16 +21,24 @@ export function resolveSlides(
 
 	return banners.map((banner, idx) => {
 		const isFirst = idx === 0;
-		const fetchPriority = isFirst && preload ? ('high' as const) : ('low' as const);
-		const loading = isFirst && preload ? ('eager' as const) : ('lazy' as const);
 		return {
 			...banner,
-			fetchPriority,
-			loading,
+			fetchPriority: isFirst ? (preload ? 'high' : 'auto') : 'low',
+			loading: isFirst ? 'eager' : 'lazy',
+			deferSrc: !isFirst,
 			layout: {
 				desktop: { width: preset.desktop.width, height: preset.desktop.height },
 				mobile: { width: preset.mobile.width, height: preset.mobile.height },
 			},
 		};
 	});
+}
+
+export function resourceOrigin(url: string | undefined): string | undefined {
+	if (!url || url.startsWith('/') || url.startsWith('data:')) return undefined;
+	try {
+		return new URL(url).origin;
+	} catch {
+		return undefined;
+	}
 }

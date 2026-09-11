@@ -5,6 +5,7 @@ import { Slider } from '../../ui/slider';
 import { SliderJS } from '../../ui/slider/SliderJS';
 import { BannerSliderControls } from './BannerSliderControls';
 import { BannerSliderDots } from './BannerSliderDots';
+import { BannerSliderLcpHints } from './BannerSliderLcpHints';
 import { BannerSliderSlideItem } from './BannerSliderSlideItem';
 import {
 	bannerSliderAspectRatioClass,
@@ -38,7 +39,7 @@ export const BannerSlider = (props: BannerSliderProps) => {
 		banners: bannersProp,
 		interval = 0,
 		infinite = false,
-		preload = false,
+		preload = true,
 	} = props;
 	const banners = useMatching(bannersProp);
 	const sliderId = `torra-banner-slider-${useId().replace(/:/g, '')}`;
@@ -55,6 +56,7 @@ export const BannerSlider = (props: BannerSliderProps) => {
 
 	return (
 		<Section {...sectionProps}>
+			{preload && images[0] ? <BannerSliderLcpHints slide={images[0]} /> : null}
 			<style
 				dangerouslySetInnerHTML={{
 					__html: `#${sliderId}{aspect-ratio:${preset.mobile.width}/${preset.mobile.height};width:100%}@media (min-width:768px){#${sliderId}{aspect-ratio:${preset.desktop.width}/${preset.desktop.height}}}`,
