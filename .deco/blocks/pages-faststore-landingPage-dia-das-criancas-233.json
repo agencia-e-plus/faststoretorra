@@ -187,6 +187,124 @@
       ]
     },
     {
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-16T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "mode": "285x125 | 350x150",
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "type": "v2"
+            },
+            "dotsControl": {
+              "type": "v1"
+            },
+            "zoom": true,
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/41593736-bde8-4269-8bc9-a44ed4522761-app-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/693af636-7861-4dc5-86fd-e6a188b43914-app-1.jpg",
+                "alt": "Casa",
+                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "casa_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2e360d11-0924-4ad2-9aff-a7715b757166-app-1-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/d3025e35-c4be-4a86-8c5f-0faddf37d999-app-1-copiar.jpg",
+                "alt": "Personagens",
+                "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "Personagens_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/8fdaf1a1-9209-4c2c-92c9-cb7e5250793d-app-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/1edab775-e7e3-44c7-be88-b7aedc6fb67e-app-3.jpg",
+                "alt": "Moda íntima",
+                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "Moda íntima_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/57c85c20-9f33-49fd-9eee-a208f513d3ac-app-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/785903f2-d0fe-4071-94c0-5dc2a88a38b4-app-2.jpg",
+                "alt": "Calçados",
+                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "calçados_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "titleOptions": {
+            "title": "CONHEÇA TAMBÉM",
+            "mobile": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio"
+            },
+            "desktop": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio"
+            }
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [],
       "floatingControls": true,
