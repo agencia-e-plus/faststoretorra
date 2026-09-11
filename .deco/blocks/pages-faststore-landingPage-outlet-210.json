@@ -28,141 +28,30 @@
       }
     },
     {
-      "__resolveType": "site/sections/SearchResult.tsx",
-      "skipLazyLoadingSection": true,
-      "filterSetup": [
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "mode": "1920x350 | 570x650",
+      "groups": [
         {
-          "label": "productClusterNames",
-          "configs": [
-            {
-              "matcherConfig": {
-                "matchers": [
-                  {
-                    "matcherType": "url",
-                    "urlRegex": "/outlet"
-                  }
-                ]
-              },
-              "hide": true
-            }
-          ]
-        },
-        {
-          "label": "Subcategorias",
-          "configs": [
-            {
-              "hide": true,
-              "matcherConfig": {
-                "matchers": [
-                  {
-                    "matcherType": "url",
-                    "urlRegex": "/outlet"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Categoria",
-          "configs": [
-            {
-              "hide": true,
-              "matcherConfig": {
-                "matchers": [
-                  {
-                    "matcherType": "url",
-                    "urlRegex": "/outlet"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "floatingControls": true,
-      "renderModalBuy": true,
-      "renderModalSimilars": true,
-      "searchProps": {
-        "type": "cluster",
-        "clusterId": "165",
-        "first": 36,
-        "sort": "release_desc"
-      },
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        }
-      },
-      "titlesSEOPLPs": [
-        {
-          "title": "Outlet",
-          "label": "Outlet",
           "matcherConfig": {
             "matchers": [
               {
-                "matcherType": "url",
-                "urlRegex": "/outlet"
+                "start": "2026-09-14T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-21T12:00:00.000Z"
               }
             ]
-          }
-        }
-      ],
-      "notFoundBanners": [
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/3c835c35-3994-4427-b767-2544f25aa736/1742417279760-69919d4c-095b-45e0-8c1d-cd8c93c930ce.jpg",
-            "alt": "Feminino"
           },
-          "link": {
-            "url": "/feminino"
-          },
-          "label": "Feminino"
-        },
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/cf93a679-cbed-4288-97f9-b5fb4837dd71/1742417281315-9d796a91-b80f-474b-9d1b-c9dd019e773c.jpg",
-            "alt": "masculino"
-          },
-          "link": {
-            "url": "/masculino"
-          },
-          "label": "Masculino"
-        },
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/4870add0-6340-4763-ad94-7dbc5ec62f39/1742417282819-3dc2aba9-a71d-4262-8600-5bbd2854c92a.jpg",
-            "alt": "infantil"
-          },
-          "link": {
-            "url": "/infantil"
-          },
-          "label": "Infantil"
-        },
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/2c32757c-4936-4838-adb7-7bc1951c2d6f/1742417284126-3d698360-adf9-4835-b1fe-3cc11577178a.jpg",
-            "alt": "plus size"
-          },
-          "link": {
-            "url": "/plus-size"
-          },
-          "label": "Plus Size"
-        },
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/2af5a635-1739-48cc-b7ff-260420c34b6d/1742417285748-876643a3-b01a-41bb-b691-58686bf5024b.jpg",
-            "alt": "moda intima"
-          },
-          "link": {
-            "url": "/moda-intima"
-          },
-          "label": "Moda Íntima"
+          "images": [
+            {
+              "mobile": "https://decoims.com/lojastorra-2/2026/09/d8f36eed-d727-4288-b251-9a28f51abc35-570x650px-mobile.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/09/4b1943fa-8beb-4ccc-b2f5-3735ae0e834c-1920x350px-full_middle.jpg",
+              "alt": "Semana do Cliente - Outlet até50% off com: +10% na 2° peça; +15% na 3° peça",
+              "href": "/outlet",
+              "gaEvent": {
+                "promotionName": "semanadocliente_outlet"
+              }
+            }
+          ]
         }
       ]
     },
@@ -276,6 +165,12 @@
     {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx"
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx"
     }
   ],
   "seo": {
