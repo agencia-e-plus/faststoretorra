@@ -137,9 +137,16 @@ function installVtexGuard(attempt = 0) {
 
 	store.set = (value: CartProps) => {
 		if (itemCount(value) === 0 && !torraCart.applyingAuthoritative) {
-			const id = value.id || store.read().id;
-			if (id && torraCart.pulledForId !== id) {
-				void pullFromVtex(id).catch((error) => console.error(error));
+			const current = store.read();
+
+			// validateCart on an empty bag mints a new orderForm id. Applying
+			// that id retriggers validate → infinite empty orderForms.
+			if (itemCount(current) === 0) {
+				return;
+			}
+
+			if (current.id && torraCart.pulledForId !== current.id) {
+				void pullFromVtex(current.id).catch((error) => console.error(error));
 			}
 			return;
 		}
@@ -160,16 +167,19 @@ async function pullFromVtex(orderFormId: string): Promise<CartProps> {
 	const run = (async () => {
 		const current = cartStore.read() as CartProps;
 		const snapshot = await fetchOrderFormSnapshot(orderFormId);
+		torraCart.pulledForId = snapshot?.orderFormId || orderFormId;
 
-		if (!snapshot) {
-			const empty = { ...current, id: orderFormId, items: [] };
-			torraCart.pulledForId = orderFormId;
-			applyAuthoritativeCart(empty, { coupon: null, discounts: 0, itemsTotal: 0 });
+		if (!snapshot || snapshot.items.length === 0) {
+			if (itemCount(current) === 0) {
+				return current;
+			}
+
+			const empty = { ...current, id: current.id || orderFormId, items: [] };
+			applyAuthoritativeCart(empty, snapshot ?? { coupon: null, discounts: 0, itemsTotal: 0 });
 			return empty;
 		}
 
 		const next = snapshotToCart(snapshot, current);
-		torraCart.pulledForId = snapshot.orderFormId;
 		applyAuthoritativeCart(next, snapshot);
 		return next;
 	})();
@@ -184,6 +194,7 @@ async function pullFromVtex(orderFormId: string): Promise<CartProps> {
 
 function ensurePulledFromVtex(orderFormId?: string) {
 	if (!orderFormId || torraCart.pulledForId === orderFormId) return;
+	if (itemCount(cartStore.read() as CartProps) === 0) return;
 
 	torraCart.pulledForId = orderFormId;
 	void pullFromVtex(orderFormId).catch((error) => {
@@ -226,20 +237,36 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 
 	try {
 		const validated = await validateCartWithPlatform(proposed);
-		const id = validated.id;
+		const current = cartStore.read() as CartProps;
 
-		if (!id) {
+		if (proposed.items.length > 0 && validated.items.length === 0) {
+			return current;
+		}
+
+		if (validated.items.length > 0) {
+			if (validated.id) {
+				try {
+					const fromVtex = await pullFromVtex(validated.id);
+					if (fromVtex.items.length > 0) return fromVtex;
+				} catch (error) {
+					console.error(error);
+				}
+			}
+
 			applyAuthoritativeCart(validated, null);
 			return validated;
 		}
 
-		try {
-			return await pullFromVtex(id);
-		} catch (error) {
-			console.error(error);
-			applyAuthoritativeCart(validated, null);
-			return validated;
+		if (validated.id) {
+			try {
+				return await pullFromVtex(validated.id);
+			} catch (error) {
+				console.error(error);
+			}
 		}
+
+		applyAuthoritativeCart(validated, null);
+		return validated;
 	} finally {
 		useOrderFormTotalsStore.getState().setSyncing(false);
 	}

@@ -21,8 +21,10 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 			return;
 		}
 
-		await addItem(product, selectedSkuId, availableQuantity);
-		setCartVisible(true);
+		const next = await addItem(product, selectedSkuId, availableQuantity);
+		if (next.items.length > 0) {
+			setCartVisible(true);
+		}
 	};
 
 	return (
