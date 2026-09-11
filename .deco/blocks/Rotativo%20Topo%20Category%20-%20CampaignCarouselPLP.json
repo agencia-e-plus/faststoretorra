@@ -57,30 +57,40 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "liquida60off_dpto-infantil"
+            "promotionName": "body12,99_dpto-infantil"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+          "alt": "Body por R$12,99",
+          "href": "https://www.lojastorra.com.br/5794?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-10T03:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-16T12:00:00.000Z"
+              }
+            ]
+          }
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia das criancas_dpto-infantil"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "end": "2026-08-10T11:50:00.000Z"
+                "end": "2026-10-13T02:59:00.000Z",
+                "start": "2026-09-16T12:00:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/45fcd634-ae58-48ad-a449-0fcc7f800b71/1920x350px--full_middle-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/a58e4418-005f-4bf5-ac11-d7899d6dc89c/570x650px-mobile-copiar-3.jpg",
-          "alt": "Liquida Infantil até 60% off",
-          "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.genero=menina&filter.genero=menino"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-infantil"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/0a0299d0-78af-42d0-8a40-a7d95841f469/1920x350px--full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/9473997f-bfcf-4154-b017-2ade6e296af5/570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "https://www.lojastorra.com.br/5794?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/86b223fe-69a1-4561-9ebd-626e58b7dbd3-1920x350_brinde_desk-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/44a2ad32-2241-4544-ac4a-29757fe68179-570_650_brinde_app.jpg",
+          "alt": "Dia das Criancas",
+          "href": "/dia-das-criancas"
         }
       ],
       "preload": true,
