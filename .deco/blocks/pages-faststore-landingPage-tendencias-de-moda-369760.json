@@ -23,6 +23,23 @@
       "section": "<p style=\"text-align: center;\"><span style=\"font-size: 14.6667px; color: rgb(0, 0, 0);\">Tudo o que vai ser moda na temporada de Primavera Verão 2026, você encontra aqui! Do look contemporâneo ao urbano, do fashion ao fitness, encontre as tendências de moda que mais combinam com você. Curta a nova estação com muito mais estilo e liberdade para montar os seus looks! Descubra a curadoria de tendências que tem na Torra. Gostou? É da Torra! 🧡</span></p>"
     },
     {
+      "__resolveType": "site/sections/BannerShelf.tsx",
+      "desktopSrc": "https://decoims.com/lojastorra-2/2026/09/bf2e713d-999f-467b-aebd-a3d2854c0692-web.avif",
+      "mobileSrc": "https://decoims.com/lojastorra-2/2026/09/1e857a04-1cb2-4e14-8df7-f4d9dee498f6-mobile.avif",
+      "href": "https://www.lojastorra.com.br/5886?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "5886",
+        "first": 8,
+        "sort": "release_desc"
+      },
+      "backgroundColor": "#ffffff",
+      "alt": "Seguindo a Trend Estampa Poá",
+      "itemListId": "estampa_poa_banner_shelf",
+      "itemListName": "estampa_poa",
+      "skipLazyLoadingSection": true
+    },
+    {
       "__resolveType": "site/sections/Paragraph.tsx",
       "sectionProps": {
         "desktop": {
@@ -101,21 +118,15 @@
       }
     },
     {
-      "__resolveType": "site/sections/BannerShelf.tsx",
-      "desktopSrc": "https://decoims.com/lojastorra-2/2026/09/bf2e713d-999f-467b-aebd-a3d2854c0692-web.avif",
-      "mobileSrc": "https://decoims.com/lojastorra-2/2026/09/1e857a04-1cb2-4e14-8df7-f4d9dee498f6-mobile.avif",
-      "href": "https://www.lojastorra.com.br/5886?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
-      "searchProps": {
-        "type": "cluster",
-        "clusterId": "5886",
-        "first": 8,
-        "sort": "release_desc"
+      "__resolveType": "site/sections/BannerFullWidth.tsx",
+      "desktop": {
+        "src": "https://decoims.com/lojastorra-2/2026/09/60072493-682a-45a5-af26-73df34622af8-vestido-desk.avif"
       },
-      "backgroundColor": "#ffffff",
-      "alt": "Seguindo a Trend Estampa Poá",
-      "itemListId": "estampa_poa_banner_shelf",
-      "itemListName": "estampa_poa",
-      "skipLazyLoadingSection": true
+      "mobile": {
+        "src": "https://decoims.com/lojastorra-2/2026/09/b3a6b1ef-a8e2-48fc-8bd5-ea26e226e668-vestido.avif"
+      },
+      "alt": "Vestidos da Estação",
+      "href": "/tendencias-de-moda"
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
@@ -144,37 +155,37 @@
             "mode": "250x350 | 182x255",
             "banners": [
               {
-                "desktop": "https://decoims.com/lojastorra-2/153248fc-0d8b-4581-b63f-3a30f8874ef6/tendencias.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/b5c66d0a-019a-43fc-9068-0b5899bf9762/tendencias.jpg",
-                "alt": "Tendências de Outono Inverno",
-                "href": "https://blog.lojastorra.com.br/tendencia-outono-inverno/",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/11b51479-6b49-4940-aad5-4a89f9139249-image_blog_01.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/11b51479-6b49-4940-aad5-4a89f9139249-image_blog_01.avif",
+                "alt": "Tendências Primavera Verão 2026",
+                "href": "https://blog.lojastorra.com.br/moda-primavera-verao-2026/",
                 "gaEvent": {
                   "promotionName": "blog-tendencias-outono-inverno_lp-tendencias"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/1e9c5d69-37ed-48b4-81a0-6fcb3e7228e0/cores.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/675592c1-1b5f-425e-ac8d-7e06a0dab2f5/cores.jpg",
-                "alt": "Cores do inverno",
-                "href": "https://blog.lojastorra.com.br/cores-do-inverno/",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2ca0482c-17ef-44cb-83a2-75edd69613cf-image_blog_02.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/2ca0482c-17ef-44cb-83a2-75edd69613cf-image_blog_02.avif",
+                "alt": "Tons Pastel",
+                "href": "https://blog.lojastorra.com.br/tendencia-tons-pastel/",
                 "gaEvent": {
                   "promotionName": "blog-cores-inverno_lp-tendencias"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/c11a1626-b3dc-46ef-8ff6-7bc9ad8f9bdb/puffer.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/21f544c6-45ba-4c55-af89-fe1a5884753a/puffer.jpg",
-                "alt": "Como usar puffer",
-                "href": "https://blog.lojastorra.com.br/como-usar-jaqueta-puffer-feminina/",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/367482fe-b401-4b3e-a0a2-8bd583f5c677-image_blog_03.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/367482fe-b401-4b3e-a0a2-8bd583f5c677-image_blog_03.avif",
+                "alt": "Roupas de Calor",
+                "href": "https://blog.lojastorra.com.br/roupas-de-calor/",
                 "gaEvent": {
                   "promotionName": "blog-como-usar-puffer_lp-tendencias"
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/65cbe6b8-ec88-44d7-945a-d904a4f859ca/bota.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/65cbe6b8-ec88-44d7-945a-d904a4f859ca/bota.jpg",
-                "alt": "Como usar bota feminina",
-                "href": "https://blog.lojastorra.com.br/como-usar-bota-feminina/",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/5398f90f-618b-4fa5-a946-6260529e8069-image_blog_04.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/5398f90f-618b-4fa5-a946-6260529e8069-image_blog_04.avif",
+                "alt": "Melhores Modelos de Vestidos",
+                "href": "https://blog.lojastorra.com.br/melhores-modelos-de-vestidos/",
                 "gaEvent": {
                   "promotionName": "blog-como-usar-bota_lp-tendencias"
                 }
