@@ -118,6 +118,62 @@
       }
     },
     {
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "titleOptions": {
+            "title": "Do Feed para o Look"
+          },
+          "sliderOptions": {
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/ea8db7e0-0958-46d5-b6d1-342017c398f2-calca.avif",
+                "alt": "Calças",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/ea8db7e0-0958-46d5-b6d1-342017c398f2-calca.avif",
+                "href": "/5878?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "alt": "Renda",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/21b375d4-1d08-449a-8fb4-cdc15231037c-renda.avif",
+                "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/BannerFullWidth.tsx",
       "desktop": {
         "src": "https://decoims.com/lojastorra-2/2026/09/60072493-682a-45a5-af26-73df34622af8-vestido-desk.avif"
@@ -126,7 +182,15 @@
         "src": "https://decoims.com/lojastorra-2/2026/09/b3a6b1ef-a8e2-48fc-8bd5-ea26e226e668-vestido.avif"
       },
       "alt": "Vestidos da Estação",
-      "href": "/tendencias-de-moda"
+      "href": "/tendencias-de-moda",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "40px"
+        },
+        "mobile": {
+          "marginTop": "20px"
+        }
+      }
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
