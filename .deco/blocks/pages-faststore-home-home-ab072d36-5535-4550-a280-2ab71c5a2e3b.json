@@ -694,21 +694,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Moleca a partir de 49,99_home-middle2"
+            "promotionName": "Calçados Fem, Masc e Inf  a partir de R$29,99_home-middle2"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-31T11:59:00.000Z",
+                "start": "2026-09-14T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-08T11:59:00.000Z"
+                "end": "2026-09-16T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/59676978-c97d-4620-86de-d8d637775d6a-1920x350px-full_middle-moleca.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/bf8c2c4a-ad19-4b26-b5fc-37bf40006a6b-570x650px-mobile-moleca.jpg",
-          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=moleca&page=1",
-          "alt": "Moleca a partir de 49,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/1108157a-d7c0-47ca-8456-3af4d269d311-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/2028cb37-1211-4353-a992-4bf70fa01e14-570x650px-mobile.jpg",
+          "href": "/calcados",
+          "alt": "Calçados Fem, Masc e Inf  a partir de R$29,99"
         },
         {
           "target": false,
@@ -807,7 +807,7 @@
               {
                 "start": "2026-09-08T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-08T11:59:00.000Z"
+                "end": "2026-09-16T11:59:00.000Z"
               }
             ]
           },
@@ -838,21 +838,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Renove seu Lar a partir de R$15,99_home-full"
+            "promotionName": "ollie_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-10T11:59:00.000Z",
+                "start": "2026-09-16T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-08-24T11:59:00.000Z"
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/10aee479-8728-4efa-bc1a-4e08ecae7135-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/10360e38-5f90-46d4-9ab7-e0b2891e1240-570x650px-mobile.gif",
-          "alt": "Renove seu Lar a partir de R$15,99",
-          "href": "/casa"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/6e4149f0-9d57-4e6a-bcd1-af64e348d699-1920x350px-full_middle-ollie.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/ddd93ad3-aeb8-4b64-9ace-709be66b8dd2-570x650px-mobile-ollie.jpg",
+          "alt": "Calçados Oliie a partir de R$99,99",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=ollie&page=1"
         }
       ],
       "interval": 0,
