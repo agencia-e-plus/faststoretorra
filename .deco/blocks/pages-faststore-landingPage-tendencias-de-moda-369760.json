@@ -216,11 +216,11 @@
       "sectionProps": {
         "desktop": {
           "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginBottom": "40px"
         },
         "mobile": {
           "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginBottom": "20px"
         }
       },
       "items": [
