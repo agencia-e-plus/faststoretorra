@@ -815,26 +815,55 @@
           "marginBottom": "0px"
         }
       },
-      "mode": "1920x550 | 570x650",
+      "mode": "1920x350 | 570x650",
       "banners": [
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Esporte - 2° peça com 20%Off_home-full"
+            "promotionName": "ollie_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-08T11:59:00.000Z",
+                "start": "2026-09-16T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-16T11:59:00.000Z"
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/ff99c1d5-e5e5-4c7b-a420-8ed1ccd72969-1920x350px.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eee2f132-cf4c-4b10-87c3-787a5056f60e-570x650px-mob.jpg",
-          "alt": "Esporte - 2° peça com 20%Off",
-          "href": "/esporte"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/6e4149f0-9d57-4e6a-bcd1-af64e348d699-1920x350px-full_middle-ollie.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/ddd93ad3-aeb8-4b64-9ace-709be66b8dd2-570x650px-mobile-ollie.jpg",
+          "alt": "Calçados Oliie a partir de R$99,99",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=ollie&page=1"
+        },
+        {
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "Esporte - 2° peça com 20%Off_home-full"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-08T11:59:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-09-16T11:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/ff99c1d5-e5e5-4c7b-a420-8ed1ccd72969-1920x350px.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eee2f132-cf4c-4b10-87c3-787a5056f60e-570x650px-mob.jpg",
+                "alt": "Esporte - 2° peça com 20%Off",
+                "href": "/esporte"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         },
         {
           "target": false,
@@ -854,25 +883,6 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/08/d01a0e8d-31fc-4a2a-9397-f62e319c2e0f-570x650px-mobile.jpg",
           "alt": "Leve 3Pague 2 Lingerie",
           "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "ollie_home-full"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-09-21T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/6e4149f0-9d57-4e6a-bcd1-af64e348d699-1920x350px-full_middle-ollie.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/ddd93ad3-aeb8-4b64-9ace-709be66b8dd2-570x650px-mobile-ollie.jpg",
-          "alt": "Calçados Oliie a partir de R$99,99",
-          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.brand=ollie&page=1"
         }
       ],
       "interval": 0,
