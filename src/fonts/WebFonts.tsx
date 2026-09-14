@@ -18,6 +18,8 @@ function WebFonts() {
 				}}
 			/>
 			<style dangerouslySetInnerHTML={{ __html: CRITICAL_LAYOUT_CSS }} />
+			<link rel="preconnect" href="https://torrafaststore.vtexassets.com" crossOrigin="" />
+			<link rel="dns-prefetch" href="https://torrafaststore.vtexassets.com" />
 			<link rel="preconnect" href="https://decoims.com" crossOrigin="" />
 			<link rel="dns-prefetch" href="https://decoims.com" />
 			<link rel="preconnect" href="https://fonts.googleapis.com" />

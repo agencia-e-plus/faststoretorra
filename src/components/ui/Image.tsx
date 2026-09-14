@@ -15,6 +15,8 @@ export const Image = forwardRef<HTMLImageElement, Props>(
 				ref={ref}
 				{...props}
 				alt={alt}
+				priority={priority}
+				fetchPriority={fetchPriority}
 				loading={loading ?? (eager ? 'eager' : undefined)}
 				style={{ height: 'auto', ...style }}
 			/>

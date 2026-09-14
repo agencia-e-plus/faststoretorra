@@ -119,10 +119,17 @@ export const ProductCard = (props: ProductCardProps) => {
 
 	const activeTimer = resolvedTimers[0];
 
-	const { width: imgW, height: imgH, loading: imgLoading, ...restImgProps } = imgProps ?? {};
+	const {
+		width: imgW,
+		height: imgH,
+		loading: imgLoading,
+		fetchPriority: imgFetchPriority,
+		...restImgProps
+	} = imgProps ?? {};
 	const imageWidth = typeof imgW === 'number' ? imgW : DEFAULT_IMAGE_WIDTH;
 	const imageHeight = typeof imgH === 'number' ? imgH : DEFAULT_IMAGE_HEIGHT;
 	const imageLoading = imgLoading ?? (preload ? 'eager' : 'lazy');
+	const imageFetchPriority = imgFetchPriority ?? (preload ? 'high' : 'auto');
 
 	const showOffBadge = showDiscountBadge !== false && hasDiscount;
 
@@ -169,6 +176,7 @@ export const ProductCard = (props: ProductCardProps) => {
 					imageWidth={imageWidth}
 					imageHeight={imageHeight}
 					imageLoading={imageLoading}
+					imageFetchPriority={imageFetchPriority}
 					restImgProps={restImgProps}
 					topLeftSeals={topLeftSeals}
 					bottomLeftSeals={bottomLeftSeals}

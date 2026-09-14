@@ -23,7 +23,8 @@ export interface ProductCardMediaProps {
 	imageWidth: number;
 	imageHeight: number;
 	imageLoading: ImageProps['loading'];
-	restImgProps: Omit<Partial<ImageProps>, 'width' | 'height' | 'loading' | 'alt' | 'src'>;
+	imageFetchPriority?: ImageProps['fetchPriority'];
+	restImgProps: Omit<Partial<ImageProps>, 'width' | 'height' | 'loading' | 'alt' | 'src' | 'fetchPriority'>;
 	topLeftSeals: ProductCardSeal[];
 	bottomLeftSeals: ProductCardSeal[];
 	bottomRightSeals: ProductCardSeal[];
@@ -45,6 +46,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		imageWidth,
 		imageHeight,
 		imageLoading,
+		imageFetchPriority = 'auto',
 		restImgProps,
 		topLeftSeals,
 		bottomLeftSeals,
@@ -124,6 +126,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				width={imageWidth}
 				height={imageHeight}
 				loading={imageLoading}
+				fetchPriority={imageFetchPriority}
 				className={twMerge(imageFillClassName, imgClassName)}
 				style={{ ...imgStyle, ...imageFillStyle }}
 			/>
@@ -135,6 +138,8 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					alt={back.alternateName ?? displayName}
 					width={imageWidth}
 					height={imageHeight}
+					loading="lazy"
+					fetchPriority="low"
 					className={twMerge(
 						imageFillClassName,
 						'max-md:animate-blink opacity-0 transition-opacity md:group-hover/slide:opacity-100',

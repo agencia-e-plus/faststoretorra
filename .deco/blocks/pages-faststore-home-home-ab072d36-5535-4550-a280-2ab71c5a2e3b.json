@@ -679,7 +679,7 @@
       "__resolveType": "site/sections/BannerMosaic.tsx"
     },
     {
-      "skipLazyLoadingSection": true,
+      "skipLazyLoadingSection": false,
       "sectionProps": {
         "mobile": {
           "marginTop": "15px",
@@ -782,6 +782,7 @@
         "first": 9,
         "sort": "release_desc"
       },
+      "skipLazyLoadingSection": false,
       "seals": [],
       "timers": [],
       "backgroundColors": {
@@ -804,7 +805,7 @@
       ]
     },
     {
-      "skipLazyLoadingSection": true,
+      "skipLazyLoadingSection": false,
       "sectionProps": {
         "mobile": {
           "marginTop": "16px",
