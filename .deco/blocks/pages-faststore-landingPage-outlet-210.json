@@ -43,13 +43,32 @@
           },
           "images": [
             {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/d8f36eed-d727-4288-b251-9a28f51abc35-570x650px-mobile.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/4b1943fa-8beb-4ccc-b2f5-3735ae0e834c-1920x350px-full_middle.jpg",
-              "alt": "Semana do Cliente - Outlet até50% off com: +10% na 2° peça; +15% na 3° peça",
-              "href": "/outlet",
+              "mobile": "https://decoims.com/lojastorra-2/2026/09/0c91c315-1828-430e-87b8-ff2c872de6a4-570x650px-mobile.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/09/713a689d-5ddd-49db-b72c-a97091def20f-1920x550px-copiar-2.jpg",
+              "alt": "Todo inverno últimas peças desconto progressivo",
+              "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
               "gaEvent": {
-                "promotionName": "semanadocliente_outlet"
+                "promotionName": "invernoultimaspeças_outlet"
               }
+            },
+            {
+              "__resolveType": "website/flags/multivariate.ts",
+              "variants": [
+                {
+                  "value": {
+                    "mobile": "https://decoims.com/lojastorra-2/2026/09/d8f36eed-d727-4288-b251-9a28f51abc35-570x650px-mobile.jpg",
+                    "desktop": "https://decoims.com/lojastorra-2/2026/09/4b1943fa-8beb-4ccc-b2f5-3735ae0e834c-1920x350px-full_middle.jpg",
+                    "alt": "Semana do Cliente - Outlet até50% off com: +10% na 2° peça; +15% na 3° peça",
+                    "href": "/outlet",
+                    "gaEvent": {
+                      "promotionName": "semanadocliente_outlet"
+                    }
+                  },
+                  "rule": {
+                    "__resolveType": "website/matchers/never.ts"
+                  }
+                }
+              ]
             }
           ]
         }
