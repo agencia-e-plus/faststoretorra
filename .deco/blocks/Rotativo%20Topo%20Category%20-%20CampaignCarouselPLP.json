@@ -62,7 +62,7 @@
           "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
           "alt": "Body por R$12,99",
-          "href": "https://www.lojastorra.com.br/5794?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
           "matcherConfig": {
             "matchers": [
               {
@@ -439,10 +439,10 @@
           "gaEvent": {
             "promotionName": "body12,99_dpto-bebe-infantil-menino"
           },
-          "desktop": "https://decoims.com/lojastorra-2/6477fbd9-404e-4ee1-aca2-a7cd4327981a/1920x350px--full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/a3c85de9-263c-439c-b7cd-804c73d9cf8c/570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
           "alt": "Body por R$12,99",
-          "href": "https://www.lojastorra.com.br/5794?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": false,
@@ -464,10 +464,10 @@
           "gaEvent": {
             "promotionName": "body12,99_dpto-bebe-infantil-menina"
           },
-          "desktop": "https://decoims.com/lojastorra-2/5aadcd6f-3960-4400-9af1-c38e90ae31ea/1920x350px--full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/3c22a947-b3f0-4c10-9ff8-ca0fcceab3ac/570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
           "alt": "Body por R$12,99",
-          "href": "https://www.lojastorra.com.br/5794?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": false,
