@@ -159,9 +159,15 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 					classNames={builtTitle.classNames}
 					line={builtTitle.line}
 				/>
+				{/* `w-full` é obrigatório: este div é flex item de um container `flex-col`, e o `mx-auto`
+				    remove o `align-items: stretch`, fazendo-o encolher para caber no conteúdo. Como os
+				    slides têm largura em PORCENTAGEM deste mesmo div, antes das imagens carregarem ele
+				    colapsa (~24px), cada item vira 25% de 24px e tudo cresce em degraus conforme as
+				    imagens chegam — era a maior fonte de CLS da home. Com largura definida a
+				    porcentagem resolve desde o primeiro paint; o layout final é idêntico. */}
 				<div
 					id={mosaicId}
-					className="group/mosaic relative mx-auto flex max-w-[100vw] flex-col pb-4"
+					className="group/mosaic relative mx-auto flex w-full max-w-[100vw] flex-col pb-4"
 					data-has-invisible={hasInvisible ? 'true' : 'false'}
 				>
 					<Slider
