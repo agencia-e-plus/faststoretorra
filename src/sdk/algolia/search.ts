@@ -28,7 +28,7 @@ export const searchAlgoliaSuggestions = async ({
 	count?: number;
 	hideUnavailable?: boolean;
 }): Promise<AlgoliaSuggestionsResult | null> => {
-	const client = getAlgoliaSearchClient();
+	const client = await getAlgoliaSearchClient();
 	if (!client || !query.trim()) return null;
 
 	const productsIndex = getAlgoliaProductsIndex();
@@ -85,7 +85,7 @@ export const searchAlgoliaListing = async ({
 	hitsPerPage?: number;
 	hideUnavailable?: boolean;
 }): Promise<AlgoliaListingResult | null> => {
-	const client = getAlgoliaSearchClient();
+	const client = await getAlgoliaSearchClient();
 	if (!client) return null;
 
 	const indexName = mapSortToAlgoliaIndex(sort);
