@@ -20,12 +20,15 @@ import { Benefits } from './sections/benefits';
 import { GlobalConfig } from './sections/global-config';
 import { Footer } from './sections/footer';
 import { Header } from './sections/header';
-import { ProductShelf } from './sections/product-shelf';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { Newsletter } from './sections/newsletter';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
+import { Loader } from './ui/Loader';
 
+const ProductShelf = dynamic(() => import('./sections/product-shelf').then((module) => module.ProductShelf), {
+	loading: () => <Loader />,
+});
 const BannerRow = dynamic(() => import('./sections/banner-row').then((module) => module.BannerRow));
 const BannerShelf = dynamic(() => import('./sections/banner-shelf').then((module) => module.BannerShelf));
 const CampaignCarouselPLP = dynamic(() =>

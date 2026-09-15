@@ -122,6 +122,38 @@ Validation:
 
 Public preview measurement remains pending. Reverting this single component change disables the experiment.
 
+## Experiment 4: closed drawer portal timing — discarded
+
+Instrumented startup found 32 drawer removal occurrences: the 17 closed drawers, including their nested subtrees, are moved to `document.body` after hydration. The local experiment kept closed SSR markup in place until first use and retained each portal afterward. It reduced startup removal occurrences to zero on mobile and desktop.
+
+That result did not meet the behavior contract. The first implementation inserted an already-open portal and skipped the first CSS opening transition (zero translated frames versus 19 in the control). A revision established the new portal's closed style before opening through React state, preserving the existing animation. It then made mobile interaction slower: a retained paired 4× CPU diagnostic measured first-menu click duration **208 → 472 ms**, first-submenu **40 → 96 ms**, and keyboard menu reopening **176 → 320 ms**. Desktop cart opening was faster in that sample, but it did not offset the mobile regression. These are local Event Timing observations, not field INP estimates.
+
+Menu/submenu content, accordion state across reopening, keyboard menu behavior and cart button actions matched in the probes. Cart Escape remained nonfunctional in both control and candidate; it is a pre-existing issue, not a passed close check. No drawer source change is retained. Startup scores must not be improved by transferring excessive work into the first real navigation interaction.
+
+## Experiment 5: carousel layout reads before state writes
+
+The startup profile maps a forced-layout caller to `SliderJS.goToItem`. Its type guard read `offsetLeft` immediately after writing the step label; the final target calculation read geometry after changing slide/dot/arrow attributes. The change checks `instanceof HTMLElement` and calculates the same target before those writes. Current active-state styles were inspected: PDP thumbnail borders belong to separate dots, and arrow visibility does not change the slider's position. Scrolling options, indices, paging and event listeners stay the same.
+
+Production build/type checking passed in 68.7 s. A paired local geometry diagnostic covered homepage, `/infantil` and an available PDP at 412 px and 1440 px. All 26 controllers present in both fixed-time samples matched across 84 actions, including next/previous, second/last dots, visible items and disabled arrows. A follow-up waited explicitly for the asynchronous product shelf and confirmed matching controls on both devices. Slider-item `offsetLeft` reads fell from 101 to zero in the route sample and from 15/13 to zero in the shelf checks. No page errors occurred.
+
+The diagnostic records native scroll options but executes them instantly in both versions to compare target geometry; it is not an animation or performance benchmark. The candidate shelf had not loaded at the first fixed timeout, so that initial absence is retained and the explicit readiness follow-up is reported separately. Fewer synchronous geometry reads are confirmed; a Google TBT improvement is not yet established.
+
+## Experiment 6: split the already-lazy product shelf
+
+`ProductShelf`, `BannerNewsCarrousel` and `Newsletter` are already represented by FastStore viewport placeholders in the actual homepage SSR. Their modules nevertheless remained in the eager custom registry. The first attempt split all three with explicit `next/dynamic` imports, preserving named components, registry keys, default SSR support and existing viewport/TTI conditions.
+
+That three-entry production build/type check passed in 70.5 s and removed 47,916 raw / 12,654 gzip bytes from initial JavaScript. Its complete asynchronous chunks total 16,599 gzip bytes when eventually requested. SSR, settled content and form validation matched, but a cold-browser fast-scroll check with 150 ms latency, 204,800 B/s download and 4× CPU exposed a regression. Core removed the newsletter's 823 px placeholder before its module arrived, leaving a 202 ms empty interval. The control replaced the placeholder and content in the same update. The added collapse/expansion produced observed layout-shift entries of 1.0 and 0.704, versus the control's single 0.295 transition. These are local scripted-scroll diagnostics, not homepage PSI CLS scores. The default-null three-entry attempt is discarded.
+
+The smaller revision keeps `BannerNewsCarrousel` and `Newsletter` eager. Only `ProductShelf` is split, with its existing `<Loader />` as the module-loading fallback. The shelf already renders that exact loader while its product query resolves; this avoids copying Core's private placeholder height or adding visibility/CSS coupling.
+
+The revised production build/type check passed in 71.1 s. Compared with the Slider-only build, initial modern JavaScript changes from **1,017,821 to 981,288 raw bytes** and **290,887 to 280,265 gzip bytes**, a reduction of 36,533 raw / 10,622 gzip bytes (3.65%). Gzip uses the same level-9 Python method as earlier estimates. Its three async chunks total 12,313 gzip bytes when requested; the extra chunk overhead is retained in the accounting.
+
+HTML remains 436,559 raw bytes with 57,112 inline CSS bytes. Page/global CMS props are identical, and the entire HTML matches after normalizing only Next asset URLs, build ID and `generated-at` metadata. All six SSR placeholders remain identical.
+
+The same cold fast-scroll diagnostic now replaces the shelf placeholder with its Loader in the same mutation-observer update in both builds: zero empty interval, identical final product links and no page errors. This preserves the loading state; it does not claim faster product-query completion. Local mobile/desktop checks render the same nine product links, five news links/images and newsletter text, default checkbox state and empty/invalid-email validation messages. No newsletter request is submitted.
+
+Aligned homepage screenshots at 412×823 and 1440×900, waiting for visible image decoding in both versions, have **zero differing pixels**. The mobile no-JavaScript capture also has zero differing pixels and identical text, links and placeholders. These are viewport comparisons: mobile body height differs by 33 px at the fixed post-form capture while asynchronous product/widget states are still active; full-page geometry is not claimed identical. Category and PDP smoke checks return 200, matching titles/headings and product links, with no page errors. The public timing effect remains to be measured.
+
 ## Skill trial feedback
 
 - The skill correctly prevented transferring Elux's fonts/sprite/configuration recipe to an already different foundation.
@@ -132,3 +164,5 @@ Public preview measurement remains pending. Reverting this single component chan
 - Cross-manager lockfiles need an actual frozen install with the deployment manager: Bun's alias export passed Bun and failed Yarn until normalized.
 - Installation hooks should also be checked with only the files available in a dependency build layer; a clean full checkout alone did not expose the added hook's dependency on `scripts/`.
 - A green deployment is not delivery evidence: the first successful CSS preview lacked the forwarding patch and still blocked on external CSS. The skill's emitted-output check caught that before reporting an inlining improvement. Cached partial patches also require idempotent application tests; numbering alone did not fix ambiguous context in the pre-existing password patch.
+- Drawer/portal timing needs first-open animation and input-latency checks as well as SSR/settled screenshots. The trial caught an omitted opening transition and then rejected a revision that preserved animation but worsened mobile interaction latency.
+- A section already lazy in the CMS is not automatically safe to split with a null module fallback. Core removes its viewport placeholder before a new chunk arrives; fast scrolling exposed a brief empty section and large extra shifts despite identical SSR and settled screenshots. Preserve its actual loading UI or keep small static sections eager.
