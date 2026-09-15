@@ -1,22 +1,15 @@
-import type { SearchClient } from 'algoliasearch/lite';
+import algoliasearch, { type SearchClient } from 'algoliasearch/lite';
 import { getAlgoliaApplicationId, getAlgoliaSearchApiKey, isAlgoliaConfigured } from './config';
 import { getAlgoliaUserTokenFromDocument } from './userToken';
 
-let clientPromise: Promise<SearchClient> | null = null;
+let client: SearchClient | null = null;
 
-export const getAlgoliaSearchClient = async (): Promise<SearchClient | null> => {
+export const getAlgoliaSearchClient = (): SearchClient | null => {
 	if (!isAlgoliaConfigured()) return null;
-	if (clientPromise) return clientPromise;
+	if (client) return client;
 
-	const applicationId = getAlgoliaApplicationId();
-	const searchApiKey = getAlgoliaSearchApiKey();
-	clientPromise = import('algoliasearch/lite')
-		.then(({ default: algoliasearch }) => algoliasearch(applicationId, searchApiKey))
-		.catch((error) => {
-			clientPromise = null;
-			throw error;
-		});
-	return clientPromise;
+	client = algoliasearch(getAlgoliaApplicationId(), getAlgoliaSearchApiKey());
+	return client;
 };
 
 export type AlgoliaSearchParams = Record<string, unknown>;
