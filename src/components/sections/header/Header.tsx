@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import { Logo } from '../../ui/Logo';
 import { Section, SectionProps } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
@@ -23,7 +23,7 @@ export interface HeaderProps {
 	useAlgoliaAutocomplete?: boolean;
 }
 
-export const Header = (props: HeaderProps) => {
+export const Header = memo((props: HeaderProps) => {
 	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
@@ -113,4 +113,4 @@ export const Header = (props: HeaderProps) => {
 			<div aria-hidden="true" data-header-spacer="" />
 		</Section>
 	);
-};
+});

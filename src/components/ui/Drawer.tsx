@@ -1,6 +1,8 @@
-import { HTMLAttributes, useEffect, useId, useRef, useState } from 'react';
+import { createContext, HTMLAttributes, useContext, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
+
+const DrawerPortalContext = createContext(false);
 
 export interface DrawerProps extends HTMLAttributes<HTMLDivElement> {
 	uniqueID?: string;
@@ -28,6 +30,7 @@ export function Drawer({
 	...props
 }: DrawerProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
+	const insideDrawerPortal = useContext(DrawerPortalContext);
 	const [mounted, setMounted] = useState(false);
 
 	useEffect(() => {
@@ -47,6 +50,10 @@ export function Drawer({
 			removeEventListener('keydown', handler);
 		};
 	}, [onClose]);
+
+	if (asPortal && insideDrawerPortal && !mounted && !open) {
+		return null;
+	}
 
 	const component = (
 		<div
@@ -81,7 +88,10 @@ export function Drawer({
 
 	// SSR / primeiro paint: markup na árvore. Portal só no cliente (evita document no server).
 	if (asPortal && mounted) {
-		return createPortal(component, document.body);
+		return createPortal(
+			<DrawerPortalContext.Provider value={true}>{component}</DrawerPortalContext.Provider>,
+			document.body,
+		);
 	}
 
 	return component;

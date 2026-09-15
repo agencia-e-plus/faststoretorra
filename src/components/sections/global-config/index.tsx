@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useGlobalConfig, type GlobalConfigProps } from '../../../hooks/useGlobalConfig';
 import type { PaymentMethodConfig } from '../product-details/payment-methods';
 import { parseMoneyValue } from '../../../sdk/format';
@@ -21,8 +21,8 @@ function normalizePaymentMethodsConfigs(
 	});
 }
 
-export const GlobalConfig = (props: GlobalConfigProps) => {
-	const { setState } = useGlobalConfig();
+export const GlobalConfig = memo((props: GlobalConfigProps) => {
+	const setState = useGlobalConfig((state) => state.setState);
 
 	useEffect(() => {
 		setState({
@@ -34,4 +34,4 @@ export const GlobalConfig = (props: GlobalConfigProps) => {
 	}, [props, setState]);
 
 	return null;
-};
+});
