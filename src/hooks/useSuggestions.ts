@@ -12,7 +12,7 @@ export type UseSuggestionsOptions = {
 	algolia?: boolean;
 };
 
-const useIntelligentSearchSuggestions = (searchTerm: string) => {
+export const useIntelligentSearchSuggestions = (searchTerm: string) => {
 	const { data, error } = useSuggestions_unstable(searchTerm) as {
 		data: ClientSearchSuggestionsQueryQuery;
 		error: Error | null;
