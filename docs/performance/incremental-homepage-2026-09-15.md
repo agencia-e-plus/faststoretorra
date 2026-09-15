@@ -101,6 +101,22 @@ Validation:
 
 The added HTML is paid on each document response; reusable complete stylesheets remain available and cacheable. Disabling `experimental.optimizeCss` and rebuilding returns the prior delivery mode; the optimizer can remain as a semantics-preserving CSS generation option.
 
+## Experiment 3: early responsive hero discovery
+
+Hypothesis: the existing first-slide image preload is discovered late because it is rendered in the body after the large header. Move the same links through Pages Router `next/head`, preserving their URLs, mutually exclusive mobile/desktop media queries, priority, image markup and campaign matching. Predict earlier image requests without fetching both responsive assets; unchanged request timing or a different selected image would weaken or disprove the hypothesis.
+
+The source change is confined to `BannerSliderLcpHints.tsx`. In the CSS-only production HTML the mobile/desktop preloads appear at offsets 271,667 / 271,852. The candidate emits them in the head at offsets 2,748 / 2,948. HTML changes by +45 raw / +105 same-settings gzip bytes. The full image URLs and priority/media conditions remain identical.
+
+Validation:
+
+- Production build and type checking passed in 68.6 s; source formatting passed.
+- Isolated Chromium with 150 ms request latency, 204,800 B/s download, 96,000 B/s upload and 4× CPU slowdown requested exactly the selected first-slide image per viewport. Mobile remains 570×650 rendered at 412×469.8125; desktop remains 1920×550 rendered at 1440×412.5. No page errors occurred.
+- The initial paired diagnostic observed mobile image request start 360.1 → 174.4 ms and desktop 337.6 → 176.1 ms. Local observed LCP was 2,540 → 2,448 ms mobile and 3,128 → 2,964 ms desktop. A retained second CSS-only control observed starts of 352.7 / 338.6 ms and LCP of 2,656 / 3,140 ms, with one initial hero request on each device. These local samples validate discovery behavior; they are neither Google PSI scores nor evidence of a stable timing improvement by themselves.
+- Aligned mobile (412×823), desktop (1440×900) and no-JavaScript mobile viewport captures each have **0 differing pixels**, with no masks or thresholds.
+- Client navigation to `/institucional/quem-somos` removes the image hints; returning home restores exactly the two responsive head hints. No body preload duplicates remain.
+
+Public preview measurement remains pending. Reverting this single component change disables the experiment.
+
 ## Skill trial feedback
 
 - The skill correctly prevented transferring Elux's fonts/sprite/configuration recipe to an already different foundation.
