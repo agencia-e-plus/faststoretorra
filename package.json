@@ -10,7 +10,7 @@
 		"start:faststore": "faststore dev",
 		"start:tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --watch --optimize",
 		"start": "faststore start",
-		"build": "node scripts/deco/build-runtime.ts && faststore build",
+		"build": "patch-package --error-on-fail && node scripts/deco/build-runtime.ts && faststore build",
 		"test": "faststore test",
 		"test:deco-cms": "bun run deco:runtime && bun test scripts/deco/*.test.ts",
 		"deco:import": "bun scripts/deco/import-faststore-cms.ts",
@@ -21,7 +21,7 @@
 		"icons": "bun scripts/generate-icons.ts",
 		"prepub": "bun run tailwind && bun run icons && bun run deco:runtime && bun fmt",
 		"fmt": "prettier --write .",
-		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package"
+		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail"
 	},
 	"dependencies": {
 		"@faststore/cli": "4.4.0",

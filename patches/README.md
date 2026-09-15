@@ -1,6 +1,6 @@
 # FastStore patches
 
-`@faststore+core+4.4.0.patch` is tied to Core 4.4.0. The existing password-preview hunk is unchanged by the performance work.
+The patches are tied to Core 4.4.0 and use patch-package's supported numbered sequence. `001+password-preview` preserves the existing password-preview logic; its unchanged context now includes the method and development-mode condition so an already-applied patch cannot match its own inserted `return false` branch. `002+critical-css` contains only the opt-in configuration forwarding below.
 
 ## Optional Pages Router critical CSS forwarding
 
@@ -17,5 +17,7 @@ Tailwind's existing `--optimize` pass is required before extraction: the unoptim
 Bun 1.4.0 exports this alias with a `beasties@npm:…` key, which Yarn 1.22.22 frozen installation rejects because the requested package is `critters`. `scripts/normalize-yarn-aliases.cjs` corrects direct alias keys from the manifest during `postinstall`; it leaves a valid Yarn lockfile unchanged. The hook runs that normalizer only when its source file is available, so an isolated dependency layer containing the manifest, committed lockfile and patches can still install. It does not suppress normalization errors or patch failures. Clean Bun installation and Yarn frozen installation plus `postinstall` are checked separately.
 
 Remove this forwarding hunk when an upstream FastStore version forwards the option through a supported configuration path, or remove the experiment and alias if it is not retained. Recheck the installed Next postprocessor, patch application, build output, full/no-JavaScript styling, client navigation and preview behavior whenever upgrading FastStore/Next/Beasties.
+
+The project build command applies the patches with `--error-on-fail` before FastStore generates `.faststore/`. A successful remote dependency install did not deliver the forwarding hunk in the first preview; applying only in `postinstall` was insufficient. The CLI copies its installed Core template during generation, so build-time application makes that prerequisite explicit without editing generated files or CI/deployment rules. Pristine Core, Core with the old password-only patch, and Core with both previous hunks were each checked with two consecutive applications; each retains exactly one password declaration and one CSS-forwarding entry.
 
 Evidence, limitations and experiment decisions are tracked in [the performance record](../docs/performance/incremental-homepage-2026-09-15.md).
