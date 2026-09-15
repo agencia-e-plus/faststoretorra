@@ -21,7 +21,7 @@
 		"icons": "bun scripts/generate-icons.ts",
 		"prepub": "bun run tailwind && bun run icons && bun run deco:runtime && bun fmt",
 		"fmt": "prettier --write .",
-		"postinstall": "node scripts/normalize-yarn-aliases.cjs && patch-package"
+		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package"
 	},
 	"dependencies": {
 		"@faststore/cli": "4.4.0",
