@@ -232,6 +232,18 @@ All 23 mobile/desktop interaction states match: the header shrinks on scrolling 
 
 A local browser-only Next data fixture also replaces one CMS header link label during a non-shallow homepage query navigation. The existing header DOM node remains mounted while the changed label appears, then restores the original label on returning to the unmodified homepage, in both builds without errors. This validates changed props as well as unchanged-prop bailouts. An earlier cross-route fixture remounted the header and is retained only as route-change coverage; it does not prove an in-place update. No source or CMS content is changed by either fixture.
 
+### Public measurements after the drawer and header changes
+
+The preview for `af2d2e6` at `https://sfj-0cc4136--torrafaststore.preview.vtex.app/` returned:
+
+| Google PSI mobile run                                                                                                                    | Performance |   FCP |   LCP |      TBT |     CLS | Navigation/error qualification                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ----: | ----: | -------: | ------: | ------------------------------------------------------------------- |
+| [Drawer + header 1](https://pagespeed.web.dev/analysis/https-sfj-0cc4136--torrafaststore-preview-vtex-app/ggn5sodejo?form_factor=mobile) |          70 | 2.9 s | 3.0 s |   754 ms | 0.02401 | One homepage document; five console errors, including four timeouts |
+| [Drawer + header 2](https://pagespeed.web.dev/analysis/https-sfj-0cc4136--torrafaststore-preview-vtex-app/e3vppsdm5q?form_factor=mobile) |          71 | 2.9 s | 3.0 s |   755 ms | 0.01501 | One homepage document; no console errors                            |
+| [Drawer + header 3](https://pagespeed.web.dev/analysis/https-sfj-0cc4136--torrafaststore-preview-vtex-app/oxkb8zkry1?form_factor=mobile) |          57 | 2.9 s | 4.1 s | 1,192 ms | 0.01596 | One homepage document; no console errors                            |
+
+All three have no report-level runtime errors or warnings and are retained. Their reported median is **70, range 57–71**, compared with the complete four-run control median **45, range 37–51**. All four controls have one homepage document request and no console errors. The first candidate sample includes network failures, and all samples still have substantial TBT. These combined-change results do not isolate either the drawer or memo timing effect, and the target above 90 remains unmet.
+
 ## Experiment 10: banner route prefetch — discarded
 
 A fresh no-input homepage requested seven Next page-data resources. A broad local opt-out for banner links reduced that to one: 329,012 → 19,053 encoded bytes in the paired local samples. Internal links retained native Pages Router hover/touch prefetch, SPA navigation, destinations and promotion attributes. The installed Next 16.2.11 implementation checks `prefetch={false}` for viewport prefetch while its mouse/touch handlers still request data.
@@ -253,6 +265,16 @@ The production build/type check passed in 69.4 s. In **two fresh browser context
 The `/infantil` and available PDP checks return 200 with identical server product data, visible product links, prices, headings and titles. The PDP's initial product query count also falls from two to one with an equal response. The empty cart text/state matches. A separate real visible-input search for `calça` returns identical variables, five suggestion products, four terms and matching rendered results, without page or console errors. The first broad probe addressed a hidden search input and left its value empty; it is retained as a no-op, not counted as the search pass. Cart checkout submission and authenticated sessions are outside these checks.
 
 Homepage HTML remains 437,201 raw bytes with 57,112 inline CSS bytes, and matches exactly after normalizing only generated time, build ID and Next asset URLs. Initial JavaScript changes by +2 raw / −5 same-settings gzip bytes; byte savings are not the rationale. This experiment removes duplicate query work caused by a representation mismatch. A Google PSI timing gain is not yet established.
+
+## Experiment 12: load the optional Algolia SDK on use
+
+The Algolia lite SDK was part of the initial custom bundle even though the current homepage uses VTEX search. The two project callers of `getAlgoliaSearchClient` already return promises. The client now loads `algoliasearch/lite` through one cached import promise, and those callers await it. Configuration guards, credentials, client reuse and request semantics stay in place. A failed initialization clears the promise so a later call can retry; ordinary search errors keep the existing client. The installed dependency remains 4.24.0.
+
+The production build/type check passed in 70.3 s. Initial modern JavaScript changes from **982,385 → 968,989 raw bytes** and **280,433 → 276,551 same-settings gzip bytes**, saving 13,396 raw / 3,882 gzip bytes. The separate SDK chunk is 13,682 raw / 4,462 gzip bytes, so a visitor who needs it eventually pays about 580 extra compressed bytes overall plus its first-load roundtrip. This measured net saving is smaller than the original source-module estimate. No material Google score gain is assumed from these bytes.
+
+The actual homepage requests neither the SDK chunk nor an Algolia endpoint in a fresh eight-second no-input check, with no browser errors. Homepage HTML and inline CSS remain 437,201 / 57,112 raw bytes, and the full HTML matches after normalizing only build metadata and Next asset URLs. A visible-input VTEX search for `calça` has equal variables, response data and rendered results before and after, without page or console errors.
+
+An isolated browser fixture bundles the real project client/search source with fake configured credentials and intercepts every Algolia request. Both versions produce exactly equal requests and results for suggestions and a sorted, paginated, filtered listing, including click analytics, user token, hit IDs and facets. Eight concurrent calls resolve to the same client. A synthetic HTTP 400 reaches the caller and subsequent searches retain the same client. A separate injected first-constructor failure produces one rejected construction shared by eight callers, then one successful construction shared by the retry. This tests initialization-error recovery, not a real CDN chunk outage. With configuration absent, client, listing and suggestion calls return null and request no SDK chunk. No live Algolia request, CMS change, consent change or analytics-loader change is part of these fixtures.
 
 ## Analytics worker compatibility probes — discarded
 
