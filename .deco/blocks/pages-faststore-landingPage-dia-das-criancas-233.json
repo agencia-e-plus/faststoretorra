@@ -187,135 +187,105 @@
       ]
     },
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
         {
-          "value": {
-            "__resolveType": "site/sections/BannerMosaic.tsx",
-            "items": [
+          "matcherConfig": {
+            "matchers": [
               {
+                "start": "2026-09-16T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "mode": "285x125 | 350x150",
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "type": "v2"
+            },
+            "dotsControl": {
+              "type": "v1"
+            },
+            "zoom": true,
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/0b9bc566-f586-43a2-92f3-971fd2afaf9f-app-1-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/e63ec9f1-2596-4258-b0d0-afd5d9e60579-app-1-copiar-2.jpg",
+                "alt": "Conjuntos a partir de R$19,99",
+                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
+                "gaEvent": {
+                  "promotionName": "Conjuntos a partir de R$19,99_lp-criancas"
+                },
                 "matcherConfig": {
                   "matchers": [
                     {
-                      "start": "2026-09-16T12:00:00.000Z",
+                      "start": "2026-09-16T03:00:00.000Z",
                       "matcherType": "date",
-                      "end": "2026-10-13T02:59:00.000Z"
+                      "end": "2026-10-12T03:00:00.000Z"
                     }
                   ]
                 },
-                "sliderOptions": {
-                  "mode": "285x125 | 350x150",
-                  "itemsPerDevice": {
-                    "mobile": 1,
-                    "tablet": 3,
-                    "desktop": 4
-                  },
-                  "arrowControl": {
-                    "type": "v2"
-                  },
-                  "dotsControl": {
-                    "type": "v1"
-                  },
-                  "zoom": true,
-                  "banners": [
+                "description": "",
+                "title": ""
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/403f03be-0d5c-4dd0-8cdf-12654a78069c-app-1-copiar-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/533dcecc-b577-4f24-a86d-ee614a0b4249-app-1-copiar-3.jpg",
+                "alt": "Vestidos a partir de R$19,99",
+                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=vestidos&page=1",
+                "gaEvent": {
+                  "promotionName": "Vestidos a partir de R$19,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
                     {
-                      "desktop": "https://decoims.com/lojastorra-2/2026/09/41593736-bde8-4269-8bc9-a44ed4522761-app-1.jpg",
-                      "mobile": "https://decoims.com/lojastorra-2/2026/09/693af636-7861-4dc5-86fd-e6a188b43914-app-1.jpg",
-                      "alt": "Casa",
-                      "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-                      "gaEvent": {
-                        "promotionName": "casa_lp-criancas"
-                      },
-                      "matcherConfig": {
-                        "matchers": [
-                          {
-                            "start": "2026-09-16T03:00:00.000Z",
-                            "matcherType": "date",
-                            "end": "2026-10-12T03:00:00.000Z"
-                          }
-                        ]
-                      },
-                      "description": "/casa/infantil",
-                      "title": "Casa Infantil"
-                    },
-                    {
-                      "desktop": "https://decoims.com/lojastorra-2/2026/09/2e360d11-0924-4ad2-9aff-a7715b757166-app-1-copiar.jpg",
-                      "mobile": "https://decoims.com/lojastorra-2/2026/09/d3025e35-c4be-4a86-8c5f-0faddf37d999-app-1-copiar.jpg",
-                      "alt": "Personagens",
-                      "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-                      "gaEvent": {
-                        "promotionName": "Personagens_lp-criancas"
-                      },
-                      "matcherConfig": {
-                        "matchers": [
-                          {
-                            "start": "2026-09-16T03:00:00.000Z",
-                            "matcherType": "date",
-                            "end": "2026-10-12T03:00:00.000Z"
-                          }
-                        ]
-                      },
-                      "description": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=infantil-personagens&page=1",
-                      "title": "Personagens"
-                    },
-                    {
-                      "desktop": "https://decoims.com/lojastorra-2/2026/09/8fdaf1a1-9209-4c2c-92c9-cb7e5250793d-app-3.jpg",
-                      "mobile": "https://decoims.com/lojastorra-2/2026/09/1edab775-e7e3-44c7-be88-b7aedc6fb67e-app-3.jpg",
-                      "alt": "Moda íntima",
-                      "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-                      "gaEvent": {
-                        "promotionName": "Moda íntima_lp-criancas"
-                      },
-                      "matcherConfig": {
-                        "matchers": [
-                          {
-                            "start": "2026-09-16T03:00:00.000Z",
-                            "matcherType": "date",
-                            "end": "2026-10-12T03:00:00.000Z"
-                          }
-                        ]
-                      },
-                      "description": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.genero=menina&filter.genero=menino&page=1",
-                      "title": "Moda íntima pijamas"
-                    },
-                    {
-                      "desktop": "https://decoims.com/lojastorra-2/2026/09/57c85c20-9f33-49fd-9eee-a208f513d3ac-app-2.jpg",
-                      "mobile": "https://decoims.com/lojastorra-2/2026/09/785903f2-d0fe-4071-94c0-5dc2a88a38b4-app-2.jpg",
-                      "alt": "Calçados",
-                      "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1",
-                      "gaEvent": {
-                        "promotionName": "calçados_lp-criancas"
-                      },
-                      "matcherConfig": {
-                        "matchers": [
-                          {
-                            "start": "2026-09-16T03:00:00.000Z",
-                            "matcherType": "date",
-                            "end": "2026-10-12T03:00:00.000Z"
-                          }
-                        ]
-                      }
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
                     }
                   ]
                 },
-                "titleOptions": {
-                  "title": "CONHEÇA TAMBÉM",
-                  "mobile": {
-                    "line": true,
-                    "uppercase": true,
-                    "size": "Médio"
-                  },
-                  "desktop": {
-                    "line": true,
-                    "uppercase": true,
-                    "size": "Médio"
-                  }
+                "description": "",
+                "title": ""
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9623f384-cef2-43d9-941c-cd20dbb068e7-app-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/bc7f3bce-0c5f-45f1-a601-04ab72c0c126-app-1-copiar-4.jpg",
+                "alt": "Jeans a partir de R$39,99",
+                "href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=menina&filter.genero=menino&page=1",
+                "gaEvent": {
+                  "promotionName": "Jeans a partir de R$39,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-12T03:00:00.000Z"
+                    }
+                  ]
                 }
               }
             ]
           },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
+          "titleOptions": {
+            "title": "CONHEÇA TAMBÉM",
+            "mobile": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio"
+            },
+            "desktop": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio"
+            }
           }
         }
       ]
