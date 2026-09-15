@@ -244,6 +244,8 @@ export const ProductDetailsInfo = ({
 			>
 				<span style={{ marginRight: '8px', display: 'inline-flex', verticalAlign: 'middle' }}>
 					<svg
+						aria-hidden="true"
+						focusable="false"
 						xmlns="http://www.w3.org/2000/svg"
 						width="18"
 						height="18"

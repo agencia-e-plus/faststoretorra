@@ -125,11 +125,12 @@ export const ProductShelf = (props: ProductShelfProps) => {
 				<div className="grid h-fit w-full place-items-center">
 					<ul className="z-10 flex flex-wrap justify-center gap-2">
 						{Array.from({ length: pageCount }, (_, pageIdx) => (
-							<Dot
-								index={pageIdx}
-								key={pageIdx}
-								className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
-							/>
+							<li key={pageIdx} className="flex">
+								<Dot
+									index={pageIdx}
+									className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
+								/>
+							</li>
 						))}
 					</ul>
 				</div>

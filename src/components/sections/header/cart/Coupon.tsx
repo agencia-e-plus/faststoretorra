@@ -221,6 +221,8 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 					<div className="relative flex w-full shrink-0 flex-col items-center justify-end gap-[10px]">
 						<div className="relative flex w-full shrink-0 flex-col items-center justify-center gap-[28px]">
 							<svg
+								aria-hidden="true"
+								focusable="false"
 								xmlns="http://www.w3.org/2000/svg"
 								width="113"
 								height="53"

@@ -91,19 +91,22 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 								/>
 							</SliderItem>
 						))}
+					</Slider>
 
-						<ul className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-x-1 lg:bottom-9">
-							{images.map((_, index) => (
+					{/* Fora do <Slider> (que é um <ul>): um <ul> não pode ser filho direto de outro <ul>.
+					    O posicionamento não muda — o offset parent continua sendo a div.relative acima. */}
+					<ul className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-x-1 lg:bottom-9">
+						{images.map((_, index) => (
+							<li key={index} className="flex">
 								<Dot
-									key={index}
 									index={index}
 									className="group group-data-active:bg-primary-700 h-1.5 w-4 rounded bg-white transition-all group-data-active:w-9"
 								>
 									<div className="group-data-active:bg-primary-700 h-full w-full rounded" />
 								</Dot>
-							))}
-						</ul>
-					</Slider>
+							</li>
+						))}
+					</ul>
 
 					<PrevButton className="absolute top-[45%] left-0 grid h-10 w-10 place-content-center transition-opacity disabled:opacity-50 lg:-left-12">
 						<Icon height={24} width={15} id="ChevronLeft" className="text-neutral-2" />

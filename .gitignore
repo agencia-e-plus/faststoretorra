@@ -49,3 +49,11 @@ algolia.local
 lighthouserc.js
 
 lt.log
+
+#MD
+*.md
+
+#Claude
+./claude
+./cursor
+

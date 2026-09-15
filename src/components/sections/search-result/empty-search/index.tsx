@@ -157,11 +157,12 @@ export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 							<div className="absolute bottom-0 left-1/2 grid h-1 w-full -translate-x-1/2 place-items-center">
 								<ul className="carousel z-10 flex flex-wrap justify-center gap-2">
 									{Array.from({ length: pageCount }, (_, i) => (
-										<Dot
-											key={i}
-											index={i}
-											className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
-										/>
+										<li key={i} className="carousel-item flex">
+											<Dot
+												index={i}
+												className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
+											/>
+										</li>
 									))}
 								</ul>
 							</div>
