@@ -65,6 +65,8 @@ A [second control sample](https://pagespeed.web.dev/analysis/https-torrafaststor
 
 A [third control sample](https://pagespeed.web.dev/analysis/https-torrafaststore-vtex-app/oxusfd7tr8?form_factor=mobile) scored **51**, FCP 2.9 s, LCP 7.8 s, TBT 517 ms, CLS 0.022 and Speed Index 7.3 s. The same deployed build and page/global CMS content were verified immediately before measurement. The three valid control scores therefore have **median 43, range 37–51**; one favorable registry sample is insufficient to establish a stable improvement.
 
+A later [fourth control sample](https://pagespeed.web.dev/analysis/https-torrafaststore-vtex-app/f5w5tz69id?form_factor=mobile), with the same build and CMS content reverified, scored **47**: FCP 2.916 s, LCP 9.003 s, TBT 633.5 ms and CLS 0.02174. It has one main document request, zero console errors and no report-level warnings. All four control scores have **median 45, range 37–51**; the earlier three-sample comparisons above remain historical. The reports also record CPU benchmark indices ranging approximately 497–1,036 despite matching test settings, another reason to retain repeated samples and avoid equating score changes with a single source edit.
+
 Independent applied-throttling DevTools control: LCP 3,850 ms = TTFB 263 + resource load delay 522 + resource duration 2,243 + render delay 822 ms. The four blocking stylesheets include a largest sheet completing at 3,427 ms. These observed timings are separate from PSI's simulated 9.2 s LCP. Google reports 1,738 ms first-party CPU and substantial GTM/pixel CPU; tracking is preserved in this experiment.
 
 To disable: revert only the registry import changes. No CMS or runtime configuration rollback is needed.
@@ -219,6 +221,16 @@ All 26 mobile/desktop interaction states match the control, including final draw
 Normal first-open and reopen animations run in both builds, starting offscreen and ending fully open. In one quiet 4× CPU pair, the first open frame was 92.8 → 98.3 ms for the root menu and 18.7 → 20.2 ms for its submenu. These are instrumented frame observations, not INP or a proven latency improvement. Independent fixed-time screenshots retain differences from carousel/animation states. A separate static attribution pass, with transitions disabled equally and carousels aligned, has **zero differing pixels** for mobile home/menu/submenu/cart and desktop home/cart; normal animation behavior was checked separately.
 
 Startup drawer removals fall from **32 to 17** in both viewport probes and the paired applied-throttling trace. Across that trace's full observation window, long tasks fall from eight totaling 664 ms to six totaling 462 ms. This is one local 4× CPU / 150 ms / 200 KBps diagnostic with no competing local browser or build; it is not Google PSI or isolated component CPU. Removal markers do not cover the candidate's later addition-only phase, so their containing task durations are not used as a component CPU saving. The verified reduction is the 15 redundant subtree mounts/moves, with preserved interaction behavior.
+
+## Experiment 9: skip unchanged header props
+
+A Fiber commit diagnostic on the drawer candidate observed three `Header` renders over 15 seconds. The second and third received new props objects whose individual values were unchanged. Applying React's default `memo` comparison to the existing `Header` component reduces this to **one render and zero unchanged-prop renders** in the paired count diagnostic. This is a render-count result, not a CPU or Google score measurement; independent child commits continue.
+
+The production build/type check passed in 70.0 s. Initial JavaScript adds 12 raw / 10 estimated gzip bytes; initial HTML and inline CSS byte counts are unchanged, and normalized SSR is identical. The local candidate is build `JT-l-ecohBkGVE5E1ZU8t`, snapshot `header-memo-app`.
+
+All 23 mobile/desktop interaction states match: the header shrinks on scrolling down, remains compact at 100 px and expands at the top; menu/submenu/cart state still updates; typing, clearing and submitting search work; the logo returns to the homepage. No console or hydration errors occurred. Static visual comparisons give zero differing pixels for mobile home/menu/submenu/cart and desktop home/cart with matching carousel/animation state. No custom comparator, context change, timer or tracking change is introduced.
+
+A local browser-only Next data fixture also replaces one CMS header link label during a non-shallow homepage query navigation. The existing header DOM node remains mounted while the changed label appears, then restores the original label on returning to the unmodified homepage, in both builds without errors. This validates changed props as well as unchanged-prop bailouts. An earlier cross-route fixture remounted the header and is retained only as route-change coverage; it does not prove an in-place update. No source or CMS content is changed by either fixture.
 
 ## Analytics worker compatibility probes — discarded
 
