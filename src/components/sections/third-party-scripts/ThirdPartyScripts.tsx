@@ -19,18 +19,24 @@ export function gtmDelayedLoaderScript(containerId: string): string {
 export const ThirdPartyScripts = ({ gtmContainerId = DEFAULT_GTM_CONTAINER_ID }: ThirdPartyScriptsProps) => {
 	if (!isValidGtmContainerId(gtmContainerId)) return null;
 
-	return (
-		<>
-			<script dangerouslySetInnerHTML={{ __html: gtmDelayedLoaderScript(gtmContainerId) }} />
-			<noscript>
-				<iframe
-					src={`https://www.googletagmanager.com/ns.html?id=${gtmContainerId}`}
-					height="0"
-					width="0"
-					style={{ display: 'none', visibility: 'hidden' }}
-					title="Google Tag Manager"
-				/>
-			</noscript>
-		</>
-	);
+	// ⚠️ EXPERIMENTO TEMPORÁRIO — NÃO MERGEAR ⚠️
+	// GTM desligado para medir o teto de ganho de performance sem os ~38 vendors do container.
+	// Reverter com: git checkout -- src/components/sections/third-party-scripts/ThirdPartyScripts.tsx
+	return null;
+
+	/* eslint-disable no-unreachable */
+	// return (
+	// 	<>
+	// 		<script dangerouslySetInnerHTML={{ __html: gtmDelayedLoaderScript(gtmContainerId) }} />
+	// 		<noscript>
+	// 			<iframe
+	// 				src={`https://www.googletagmanager.com/ns.html?id=${gtmContainerId}`}
+	// 				height="0"
+	// 				width="0"
+	// 				style={{ display: 'none', visibility: 'hidden' }}
+	// 				title="Google Tag Manager"
+	// 			/>
+	// 		</noscript>
+	// 	</>
+	// );
 };
