@@ -9,6 +9,13 @@ export interface Props {
 	goToCallback?: (goTo: (index: number) => void) => void;
 	/** When set, each dot maps to a "page" of this many slides (mosaic). */
 	dotPageStride?: number;
+	/**
+	 * Quando `false`, nenhum observer/timer é instalado. Serve para tracks que existem no DOM mas
+	 * estão escondidas por CSS (ex.: o alert-carousel renderiza mobile e desktop e o breakpoint
+	 * decide qual aparece) — sem isso a track invisível mantém um IntersectionObserver e um
+	 * setInterval rodando para sempre sobre uma subárvore `display:none`.
+	 */
+	enabled?: boolean;
 }
 
 const ATTRIBUTES = {
@@ -315,11 +322,12 @@ export const SliderJS = ({
 	oneByOne = false,
 	goToCallback,
 	dotPageStride,
+	enabled = true,
 }: Props) => {
-	useEffect(
-		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }),
-		[rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride],
-	);
+	useEffect(() => {
+		if (!enabled) return undefined;
+		return setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride });
+	}, [rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride, enabled]);
 
 	return <div className="hidden" data-slider-controller-js={rootId} />;
 };

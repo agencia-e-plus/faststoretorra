@@ -22,7 +22,7 @@ const V1Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' 
 					<Dot index={i} className="group cursor-pointer rounded focus:outline-none">
 						<div
 							id={`${mosaicId}--${i}`}
-							className="bg-neutral-3 group-data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12"
+							className="bg-neutral-3 group-data-active:bg-primary-700 h-[4.87px] w-4 rounded transition-colors duration-300 group-data-active:w-12"
 						/>
 					</Dot>
 				</li>
@@ -39,7 +39,7 @@ const V2Dots = ({ mosaicId, pageCount }: Pick<BannerMosaicDotsProps, 'mosaicId' 
 					<Dot index={i} className="group cursor-pointer rounded focus:outline-none">
 						<div
 							id={`${mosaicId}--${i}`}
-							className="bg-neutral-3 h-[4.87px] w-4 rounded duration-300 group-data-active:w-12"
+							className="bg-neutral-3 h-[4.87px] w-4 rounded transition-colors duration-300 group-data-active:w-12"
 						/>
 					</Dot>
 				</li>

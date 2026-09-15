@@ -160,7 +160,7 @@ export const EmptySearch = ({ notFoundBanners }: EmptySearchProps) => {
 										<li key={i} className="carousel-item flex">
 											<Dot
 												index={i}
-												className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded duration-300 data-active:w-12"
+												className="bg-neutral-3 data-active:bg-primary-700 h-[4.87px] w-4 rounded transition-colors duration-300 data-active:w-12"
 											/>
 										</li>
 									))}

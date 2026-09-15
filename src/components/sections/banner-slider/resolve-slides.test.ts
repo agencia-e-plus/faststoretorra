@@ -10,10 +10,12 @@ const slide = (id: string): BannerSliderSlide => ({
 });
 
 describe('resolveSlides', () => {
-	test('marks only the first slide as eager and defers the rest', () => {
+	test('keeps every slide lazy when preload is off', () => {
+		// Sem `preload` o slider não é o herói da página: nenhum slide dele pode disputar banda
+		// com a imagem do LCP, nem mesmo o primeiro.
 		const [first, second] = resolveSlides('1920x550 | 570x650', [slide('a'), slide('b')], false);
 
-		expect(first?.loading).toBe('eager');
+		expect(first?.loading).toBe('lazy');
 		expect(first?.fetchPriority).toBe('auto');
 		expect(first?.deferSrc).toBe(false);
 		expect(second?.loading).toBe('lazy');
@@ -21,11 +23,15 @@ describe('resolveSlides', () => {
 		expect(second?.deferSrc).toBe(true);
 	});
 
-	test('raises fetch priority on the first slide when preload is on', () => {
-		const [first] = resolveSlides('1920x550 | 570x650', [slide('a')], true);
+	test('marks only the first slide as eager when preload is on', () => {
+		const [first, second] = resolveSlides('1920x550 | 570x650', [slide('a'), slide('b')], true);
+
 		expect(first?.fetchPriority).toBe('high');
 		expect(first?.loading).toBe('eager');
 		expect(first?.deferSrc).toBe(false);
+		expect(second?.loading).toBe('lazy');
+		expect(second?.fetchPriority).toBe('low');
+		expect(second?.deferSrc).toBe(true);
 	});
 });
 

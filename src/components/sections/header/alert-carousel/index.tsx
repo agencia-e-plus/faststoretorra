@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { Banner, BannerProps } from '../../../ui/Banner';
 import { Slider, PrevButton, NextButton, SliderItem } from '../../../ui/slider';
@@ -20,14 +20,38 @@ export interface AlertCarouselProps {
 
 const alertImageStyle = { height: '100%', width: 'auto', maxHeight: '100%' } as const;
 
+/** Mesmo valor de `--breakpoint-desktop` em tailwind.css. */
+const DESKTOP_MEDIA_QUERY = '(min-width: 1220px)';
+
+/**
+ * Qual das duas tracks está realmente visível. Começa em `null` para o primeiro render do cliente
+ * bater com o do servidor; só depois do mount uma das tracks é habilitada.
+ */
+function useIsDesktopViewport() {
+	const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+
+	useEffect(() => {
+		const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+		const sync = () => setIsDesktop(mediaQuery.matches);
+
+		sync();
+		mediaQuery.addEventListener('change', sync);
+		return () => mediaQuery.removeEventListener('change', sync);
+	}, []);
+
+	return isDesktop;
+}
+
 interface AlertCarouselTrackProps {
 	id: string;
 	config: BannersConfig;
 	intervalMs: number;
 	className?: string;
+	/** `false` na track escondida pelo CSS: o markup continua no SSR, só o autoplay não roda. */
+	enabled: boolean;
 }
 
-const AlertCarouselTrack = ({ id, config, intervalMs, className }: AlertCarouselTrackProps) => {
+const AlertCarouselTrack = ({ id, config, intervalMs, className, enabled }: AlertCarouselTrackProps) => {
 	const { items = [], width, height } = config;
 	const showArrows = items.length > 1;
 
@@ -63,7 +87,7 @@ const AlertCarouselTrack = ({ id, config, intervalMs, className }: AlertCarousel
 				)}
 			</div>
 
-			<SliderJS rootId={id} interval={intervalMs} />
+			<SliderJS rootId={id} interval={intervalMs} enabled={enabled} />
 		</div>
 	);
 };
@@ -71,6 +95,7 @@ const AlertCarouselTrack = ({ id, config, intervalMs, className }: AlertCarousel
 export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
 	const id = useId().replace(/:/g, '');
 	const intervalMs = carouselInterval * 1e3;
+	const isDesktop = useIsDesktopViewport();
 
 	return (
 		<>
@@ -79,12 +104,14 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 				config={mobile}
 				intervalMs={intervalMs}
 				className="desktop:hidden"
+				enabled={isDesktop === false}
 			/>
 			<AlertCarouselTrack
 				id={`${id}-desktop`}
 				config={desktop}
 				intervalMs={intervalMs}
 				className="desktop:flex hidden"
+				enabled={isDesktop === true}
 			/>
 		</>
 	);
