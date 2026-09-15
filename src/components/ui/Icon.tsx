@@ -1,5 +1,7 @@
 import type { SVGProps } from 'react';
-import { icons, type AvailableIcons } from './IconTypes';
+import { extraIcons, icons, type AvailableIcons } from './IconTypes';
+
+const extraIconNames = new Set<string>(extraIcons);
 
 export type { AvailableIcons } from './IconTypes';
 
@@ -18,9 +20,11 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
 }
 
 export const Icon = ({ id, strokeWidth = 16, size, width, height, ...otherProps }: IconProps) => {
+	const spritePath = extraIconNames.has(id) ? '/sprites-extra.svg' : '/sprites-ui.svg';
+
 	return (
 		<svg {...otherProps} width={width ?? size} height={height ?? size} strokeWidth={strokeWidth}>
-			<use href={`/sprites.svg#${id}`} />
+			<use href={`${spritePath}#${id}`} />
 		</svg>
 	);
 };
