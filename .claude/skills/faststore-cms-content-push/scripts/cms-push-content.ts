@@ -82,11 +82,9 @@ const AUTH_URL = `https://vtexid.vtex.com.br/api/vtexid/apptoken/login?an=${ACCO
 // loads) and the `PublishByReleases` request (fired when you publish/save).
 const HASHES = {
 	initializationDataAndContent:
-		process.env.VTEX_CMS_HASH_INIT ||
-		'74571e356cee55a4084ebaf9335a59e1d700c0f25de4b556820fd2959448765f',
+		process.env.VTEX_CMS_HASH_INIT || '74571e356cee55a4084ebaf9335a59e1d700c0f25de4b556820fd2959448765f',
 	publishByReleases:
-		process.env.VTEX_CMS_HASH_PUBLISH ||
-		'71b61575b97541db1619d22546a0817b6b659c4fb1f35bbb2dcab111c9b23405',
+		process.env.VTEX_CMS_HASH_PUBLISH || '71b61575b97541db1619d22546a0817b6b659c4fb1f35bbb2dcab111c9b23405',
 };
 
 // ── Types ───────────────────────────────────────────────────
@@ -134,7 +132,9 @@ async function getAuthToken(): Promise<string> {
 		return exchangeToken(appKey, appToken);
 	}
 
-	throw new Error('Missing VTEX_APP_KEY and VTEX_APP_TOKEN. Set them as env vars or in a .env file at the project root.');
+	throw new Error(
+		'Missing VTEX_APP_KEY and VTEX_APP_TOKEN. Set them as env vars or in a .env file at the project root.',
+	);
 }
 
 async function exchangeToken(appKey: string, appToken: string): Promise<string> {
@@ -274,7 +274,9 @@ async function main() {
 
 		const { versionId, currentSections } = await getDocumentVersion(token, def.contentType, docId);
 		console.log(`  📌 Version: ${versionId}`);
-		console.log(`  📋 Current sections (${currentSections.length}): ${currentSections.map((s) => s.name).join(', ')}`);
+		console.log(
+			`  📋 Current sections (${currentSections.length}): ${currentSections.map((s) => s.name).join(', ')}`,
+		);
 
 		const currentNames = currentSections.map((s) => s.name);
 		const desiredNames = def.sections.map((s) => s.name);
