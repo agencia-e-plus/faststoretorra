@@ -104,6 +104,7 @@ module.exports = {
 	},
 
 	experimental: {
+		optimizeCss: true,
 		nodeVersion: 24,
 		cypressVersion: 12,
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
