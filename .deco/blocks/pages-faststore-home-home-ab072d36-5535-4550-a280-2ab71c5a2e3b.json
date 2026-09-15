@@ -489,14 +489,14 @@
               },
               {
                 "gaEvent": {
-                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
+                  "promotionName": "Conjuntinhos a partir de R$19,99_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/b6f25c0e-e6cc-4fac-863a-10f9d36a6412-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/27eee838-d196-4d55-8e6d-d22ea25e847a-web-1.jpg",
-                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/cf7003fe-60c9-45aa-8387-4ea7a6b39ef7-web-1-copiar-6.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/5e6467fa-82b5-48fd-a12a-a87d1d5e31c3-web-1-copiar-6.jpg",
+                "alt": "Conjuntinhos a partir de R$19,99",
+                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1"
               },
               {
                 "gaEvent": {
