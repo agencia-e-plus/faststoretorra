@@ -1,3 +1,5 @@
+import dynamic from 'next/dynamic';
+
 if (typeof window === 'undefined') {
 	// This runs before FastStore imports its Content Platform client. The adapter patches
 	// ClientCP.prototype, so page content is served from `.deco/blocks` instead of the remote
@@ -13,56 +15,71 @@ if (typeof window === 'undefined') {
 
 import { BannerMosaic } from './sections/banner-mosaic';
 import { BannerNewsCarrousel } from './sections/banner-news-carrousel';
-import { BannerRow } from './sections/banner-row';
-import { BannerShelf } from './sections/banner-shelf';
 import { BannerSlider } from './sections/banner-slider';
-import { CampaignCarouselPLP } from './sections/campaign-carousel-plp';
-import { DescriptionSEOPLP } from './sections/description-seo-plp';
-import { SuggestionsPLP } from './sections/suggestions-plp';
 import { Benefits } from './sections/benefits';
 import { GlobalConfig } from './sections/global-config';
 import { Footer } from './sections/footer';
 import { Header } from './sections/header';
 import { ProductShelf } from './sections/product-shelf';
-import { SearchResult } from './sections/search-result';
-import { ProductDetails } from './sections/product-details';
-import { BuyTogether } from './sections/buy-together';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
-import { KonfidencyStoreReviewCarousel } from './sections/konfidency-store-review-carousel';
-import { InstitutionalMenu } from './sections/institutional/menu';
-import { StaticBreadcrumb } from './sections/breadcrumb';
-import { AboutUs } from './sections/institutional/about-us';
 import { Newsletter } from './sections/newsletter';
-import { ContactUs } from './sections/institutional/contact-us';
-import { ExchangesAndReturns } from './sections/institutional/exchanges-and-returns';
-import { BannerCompreERetire } from './sections/banner-compre-e-retire';
-import { Paragraph } from './sections/paragraph';
-import { Container } from './sections/container';
-import { CategoryList } from './sections/category-list';
-import { OurStores } from './sections/our-stores';
-import { Steps } from './sections/steps';
-import { InstitutionalBenefits } from './sections/institutional-benefits';
-import { FAQ } from './sections/faq';
-import { FAQV2 } from './sections/faq-v2';
-import { BannerFullWidth } from './sections/banner-full-width';
-import { ThreeBannerGrid } from './sections/three-banner-grid';
-import { ImageGallery } from './sections/image-gallery';
-import { VideoGrid } from './sections/video-grid';
-import { CallToActionApp } from './sections/call-to-action-app';
-import { CouponsGallery } from './sections/coupons-gallery';
-import { BannerWithForm } from './sections/banner-with-form';
-import { PageBlackFriday } from './sections/page-black-friday';
-import { LinkTree } from './sections/link-tree';
-import { TextRow } from './sections/text-row';
-import { AppBenefits } from './sections/app-benefits';
-import { AdminLinks } from './sections/admin-links';
-import { SealsDashboard } from './sections/seals-dashboard';
-import { DashboardHeader } from './sections/dashboard-header';
-import { DashboardFooter } from './sections/dashboard-footer';
-import { ProductAnalysis } from './sections/product-analysis';
-import { NoIndex } from './sections/no-index';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
+
+const BannerRow = dynamic(() => import('./sections/banner-row').then((module) => module.BannerRow));
+const BannerShelf = dynamic(() => import('./sections/banner-shelf').then((module) => module.BannerShelf));
+const CampaignCarouselPLP = dynamic(() =>
+	import('./sections/campaign-carousel-plp').then((module) => module.CampaignCarouselPLP),
+);
+const DescriptionSEOPLP = dynamic(() =>
+	import('./sections/description-seo-plp').then((module) => module.DescriptionSEOPLP),
+);
+const SuggestionsPLP = dynamic(() => import('./sections/suggestions-plp').then((module) => module.SuggestionsPLP));
+const SearchResult = dynamic(() => import('./sections/search-result').then((module) => module.SearchResult));
+const ProductDetails = dynamic(() => import('./sections/product-details').then((module) => module.ProductDetails));
+const BuyTogether = dynamic(() => import('./sections/buy-together').then((module) => module.BuyTogether));
+const KonfidencyStoreReviewCarousel = dynamic(() =>
+	import('./sections/konfidency-store-review-carousel').then((module) => module.KonfidencyStoreReviewCarousel),
+);
+const InstitutionalMenu = dynamic(() =>
+	import('./sections/institutional/menu').then((module) => module.InstitutionalMenu),
+);
+const StaticBreadcrumb = dynamic(() => import('./sections/breadcrumb').then((module) => module.StaticBreadcrumb));
+const AboutUs = dynamic(() => import('./sections/institutional/about-us').then((module) => module.AboutUs));
+const ContactUs = dynamic(() => import('./sections/institutional/contact-us').then((module) => module.ContactUs));
+const ExchangesAndReturns = dynamic(() =>
+	import('./sections/institutional/exchanges-and-returns').then((module) => module.ExchangesAndReturns),
+);
+const BannerCompreERetire = dynamic(() =>
+	import('./sections/banner-compre-e-retire').then((module) => module.BannerCompreERetire),
+);
+const Paragraph = dynamic(() => import('./sections/paragraph').then((module) => module.Paragraph));
+const Container = dynamic(() => import('./sections/container').then((module) => module.Container));
+const CategoryList = dynamic(() => import('./sections/category-list').then((module) => module.CategoryList));
+const OurStores = dynamic(() => import('./sections/our-stores').then((module) => module.OurStores));
+const Steps = dynamic(() => import('./sections/steps').then((module) => module.Steps));
+const InstitutionalBenefits = dynamic(() =>
+	import('./sections/institutional-benefits').then((module) => module.InstitutionalBenefits),
+);
+const FAQ = dynamic(() => import('./sections/faq').then((module) => module.FAQ));
+const FAQV2 = dynamic(() => import('./sections/faq-v2').then((module) => module.FAQV2));
+const BannerFullWidth = dynamic(() => import('./sections/banner-full-width').then((module) => module.BannerFullWidth));
+const ThreeBannerGrid = dynamic(() => import('./sections/three-banner-grid').then((module) => module.ThreeBannerGrid));
+const ImageGallery = dynamic(() => import('./sections/image-gallery').then((module) => module.ImageGallery));
+const VideoGrid = dynamic(() => import('./sections/video-grid').then((module) => module.VideoGrid));
+const CallToActionApp = dynamic(() => import('./sections/call-to-action-app').then((module) => module.CallToActionApp));
+const CouponsGallery = dynamic(() => import('./sections/coupons-gallery').then((module) => module.CouponsGallery));
+const BannerWithForm = dynamic(() => import('./sections/banner-with-form').then((module) => module.BannerWithForm));
+const PageBlackFriday = dynamic(() => import('./sections/page-black-friday').then((module) => module.PageBlackFriday));
+const LinkTree = dynamic(() => import('./sections/link-tree').then((module) => module.LinkTree));
+const TextRow = dynamic(() => import('./sections/text-row').then((module) => module.TextRow));
+const AppBenefits = dynamic(() => import('./sections/app-benefits').then((module) => module.AppBenefits));
+const AdminLinks = dynamic(() => import('./sections/admin-links').then((module) => module.AdminLinks));
+const SealsDashboard = dynamic(() => import('./sections/seals-dashboard').then((module) => module.SealsDashboard));
+const DashboardHeader = dynamic(() => import('./sections/dashboard-header').then((module) => module.DashboardHeader));
+const DashboardFooter = dynamic(() => import('./sections/dashboard-footer').then((module) => module.DashboardFooter));
+const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then((module) => module.ProductAnalysis));
+const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
 
 // Exports all sections
 
