@@ -102,7 +102,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					<div ref={galleryRef} className="w-full">
+					<div ref={galleryRef}>
 						{showSkeleton && !hasProducts ? (
 							<div
 								className="a-skeleton container-center mb-10 min-h-[50vh] w-full rounded"
