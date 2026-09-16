@@ -63,26 +63,39 @@ export const getLowStockMessage = (quantity: number) =>
 	quantity === 1 ? 'Última unidade disponível' : `Restam ${quantity} unidades`;
 
 export type PropertiesDictionary<T extends string> = Record<T, string>;
-export type ReturnType<T extends string> = Record<T, string[]>;
+export type ProductPropertiesResult<T extends string> = Record<T, string[]>;
 
-export const getProductProperties = <T extends string>(product: Product, dictionary: PropertiesDictionary<T>) => {
-	const { customProperties = [] } = product;
+const normalizePropertyValues = (values: unknown): string[] => {
+	if (Array.isArray(values)) {
+		return values.filter((value): value is string => typeof value === 'string' && value.length > 0);
+	}
 
-	const result = Object.entries(dictionary).reduce(
-		(acc, [key, originalKey]) => {
-			const foundProperty = customProperties.find(({ name }) => {
-				return name.toLowerCase() === (originalKey as string).toLowerCase();
-			});
+	if (typeof values === 'string' && values.length > 0) {
+		return [values];
+	}
 
-			if (!foundProperty) return acc;
+	return [];
+};
 
-			return {
-				...acc,
-				[key]: foundProperty.values,
-			};
-		},
-		{} as Record<T, string[]>,
-	);
+export const getProductProperties = <T extends string>(
+	product: Product | undefined,
+	dictionary: PropertiesDictionary<T>,
+): ProductPropertiesResult<T> => {
+	const customProperties = Array.isArray(product?.customProperties) ? product.customProperties : [];
+
+	const result = {} as ProductPropertiesResult<T>;
+
+	for (const key of Object.keys(dictionary) as T[]) {
+		result[key] = [];
+	}
+
+	for (const [key, originalKey] of Object.entries(dictionary) as [T, string][]) {
+		const foundProperty = customProperties.find(({ name }) => {
+			return typeof name === 'string' && name.toLowerCase() === originalKey.toLowerCase();
+		});
+
+		result[key] = normalizePropertyValues(foundProperty?.values);
+	}
 
 	return result;
 };

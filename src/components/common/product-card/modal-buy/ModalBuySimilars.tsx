@@ -31,8 +31,7 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 					{availableSimilars.map((similar, index) => {
 						const { isVariantOf, image: images, slug } = similar;
 						const { productGroupID } = isVariantOf;
-						const { colors } = getProductProperties(similar, { colors: 'Cor' });
-						const [color] = colors;
+						const [color] = getProductProperties(similar, { colors: 'Cor' }).colors;
 						const [image] = images;
 						const isCurrentProduct = productGroupID === currentProductGroupID;
 
