@@ -1880,28 +1880,7 @@
           }
         ]
       },
-      "images": [
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "biotipo_dpto-jeans-plus-size-fem"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/09c689fe-7904-4221-b7d1-9bdbb67e22e6/1920x550px---plus-biotipo.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/094c43e5-b528-4d9b-9836-f5d879798c90/570x650px-mobile-biotipo-plus.jpg",
-          "alt": "Biotipo a partir de 139,99",
-          "href": "https://www.lojastorra.com.br/plus-size?sort=release%3Adesc&filter.brand=biotipo&filter.category-1=plus-size&filter.genero=feminino&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "sawary_dpto-jeans-plus-size-fem"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/6237dfd8-63e3-4d62-ab36-28e0ba6ce51e/1920x550px---plus-sawary.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/1f27bdb4-b565-42d7-8a63-7acf525bb7a2/570x650px-mobile-sawary-plus.jpg",
-          "alt": "Sawary a partir de 139,99",
-          "href": "https://www.lojastorra.com.br/plus-size?sort=release%3Adesc&filter.category-1=plus-size&filter.brand=sawary&page=1"
-        }
-      ],
+      "images": [],
       "preload": false,
       "interval": 8,
       "label": "/jeans/feminino-plus-size-jeans"
