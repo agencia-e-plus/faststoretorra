@@ -1,6 +1,7 @@
 import { twMerge } from 'tailwind-merge';
 import { sendAnalyticsEvent } from '@faststore/sdk';
-import { getCategoriesFromBreadcrumb, mapProductToAnalyticsItem } from '../../../sdk/analytics';
+import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
+import { useViewItem } from '../../../sdk/analytics/useViewItem';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useMatching } from '../../../hooks/useMatching';
@@ -63,25 +64,10 @@ export const ProductDetailsInfo = ({
 
 	const isKitLook = isKitLookProduct(product);
 
-	const handleLoad = () => {
-		sendAnalyticsEvent({
-			name: 'view_item',
-			params: {
-				currency: 'BRL',
-				value: price,
-				items: [
-					mapProductToAnalyticsItem({
-						product,
-						index: 0,
-						categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
-					}),
-				],
-			},
-		});
-	};
+	useViewItem(product, breadcrumbList);
 
 	return (
-		<div className="flex max-w-[392px] flex-col lg:w-[392px]" onLoad={handleLoad}>
+		<div className="flex max-w-[392px] flex-col lg:w-[392px]">
 			{/* <PDPTimer /> */}
 			<div className="flex items-center">
 				{/* Seals & Name */}
