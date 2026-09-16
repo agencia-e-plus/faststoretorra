@@ -116,6 +116,9 @@ export const SearchResult = (props: SearchResultProps) => {
 								floatingControls={floatingControls}
 								renderModalBuy={renderModalBuy}
 								renderSimilars={renderModalSimilars}
+								itemListId={listId}
+								itemListName={listName}
+								categories={categories}
 							/>
 						) : null}
 					</div>

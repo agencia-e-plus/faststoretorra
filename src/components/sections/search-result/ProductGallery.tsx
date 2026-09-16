@@ -20,6 +20,9 @@ export interface ProductGalleryProps {
 	floatingControls?: boolean;
 	renderModalBuy?: boolean;
 	renderSimilars?: boolean;
+	itemListId?: string;
+	itemListName?: string;
+	categories?: string[];
 }
 
 const ProductGalleryContent = ({
@@ -27,6 +30,9 @@ const ProductGalleryContent = ({
 	floatingControls = true,
 	renderModalBuy = false,
 	renderSimilars = true,
+	itemListId = '',
+	itemListName = '',
+	categories = [],
 }: ProductGalleryProps) => {
 	const { asPath } = useRouter();
 	const {
@@ -91,9 +97,15 @@ const ProductGalleryContent = ({
 							>
 								<ProductCard
 									product={product}
+									index={index}
 									preload={index === 0}
 									renderSimilars={renderSimilars}
 									renderModalBuy={renderModalBuy}
+									selectItemList={
+										itemListId || itemListName
+											? { id: itemListId, name: itemListName, categories }
+											: undefined
+									}
 									algoliaHit={getAlgoliaHitInsight(algoliaInsights, index)}
 								/>
 							</div>

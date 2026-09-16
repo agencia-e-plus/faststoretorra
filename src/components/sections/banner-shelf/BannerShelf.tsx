@@ -159,6 +159,11 @@ export const BannerShelf = (props: BannerShelfProps) => {
 									>
 										<ProductCard
 											product={product}
+											index={index}
+											selectItemList={{
+												id: itemListId ?? 'banner_shelf',
+												name: itemListName ?? title ?? 'Banner Shelf',
+											}}
 											onWishlistAdd={() => {
 												const { price } = getProductPricing(product);
 												sendAnalyticsEvent({

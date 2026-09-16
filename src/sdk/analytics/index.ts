@@ -80,6 +80,37 @@ export const mapProductToAnalyticsItem = ({
 	return obj;
 };
 
+export const sendSelectItemEvent = ({
+	product,
+	index = 0,
+	item_list_id = '',
+	item_list_name = '',
+	categories = [],
+}: {
+	product: Product;
+	index?: number;
+	item_list_id?: string;
+	item_list_name?: string;
+	categories?: string[];
+}) => {
+	sendAnalyticsEvent({
+		name: 'select_item',
+		params: {
+			item_list_id,
+			item_list_name,
+			items: [
+				mapProductToAnalyticsItem({
+					product,
+					index,
+					item_list_id,
+					item_list_name,
+					categories,
+				}),
+			],
+		},
+	});
+};
+
 export const sendViewItemListEvent = ({
 	products,
 	listId,
