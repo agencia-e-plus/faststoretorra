@@ -85,12 +85,17 @@ export const sendViewItemListEvent = ({
 	listId,
 	listName,
 	categories,
+	startIndex = 0,
 }: {
 	products: Product[];
 	listId: string;
 	listName: string;
 	categories: string[];
+	/** Posição inicial no grid (ex.: páginas do infinite scroll já enviadas). */
+	startIndex?: number;
 }) => {
+	if (products.length === 0) return;
+
 	sendAnalyticsEvent({
 		name: 'view_item_list',
 		params: {
@@ -99,7 +104,7 @@ export const sendViewItemListEvent = ({
 			items: products.map((product, index) =>
 				mapProductToAnalyticsItem({
 					product,
-					index,
+					index: startIndex + index,
 					item_list_id: listId,
 					item_list_name: listName,
 					categories,
