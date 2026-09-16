@@ -8,6 +8,7 @@ import { Image } from '../../ui/Image';
 import { ModalBuyTrigger } from './modal-buy';
 import { ProductCardSizeOverlay } from './ProductCardSizeOverlay';
 import { SealBadge, type ProductCardSeal } from './seal';
+import type { ProductCardSelectItemList } from './selectItemList';
 
 export interface ProductCardImageSource {
 	url?: string | null;
@@ -34,6 +35,8 @@ export interface ProductCardMediaProps {
 	renderModalBuy?: boolean;
 	isMobile?: boolean;
 	modalSimilarsRenderHorizontally?: boolean;
+	selectItemList?: ProductCardSelectItemList;
+	index?: number;
 }
 
 export const ProductCardMedia = (props: ProductCardMediaProps) => {
@@ -57,6 +60,8 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 		renderModalBuy = false,
 		isMobile = false,
 		modalSimilarsRenderHorizontally = false,
+		selectItemList,
+		index,
 	} = props;
 
 	const { className: imgClassName, style: imgStyle, ...otherImgProps } = restImgProps;
@@ -115,7 +120,9 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					productGroupID={product.isVariantOf.productGroupID}
 					onProductAdded={onWishlistAdd}
 				/>
-				{renderModalBuy && isMobile ? <ModalBuyTrigger product={product} /> : null}
+				{renderModalBuy && isMobile ? (
+					<ModalBuyTrigger product={product} selectItemList={selectItemList} index={index} />
+				) : null}
 			</div>
 
 			<Image
@@ -149,7 +156,12 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				/>
 			) : null}
 
-			<ProductCardSizeOverlay product={product} isAvailable={isAvailable} />
+			<ProductCardSizeOverlay
+				product={product}
+				isAvailable={isAvailable}
+				selectItemList={selectItemList}
+				index={index}
+			/>
 		</div>
 	);
 };

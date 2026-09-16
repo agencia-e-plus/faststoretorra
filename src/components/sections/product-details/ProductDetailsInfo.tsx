@@ -1,9 +1,10 @@
 import { twMerge } from 'tailwind-merge';
+import { usePDP } from '@faststore/core';
 import { sendAnalyticsEvent } from '@faststore/sdk';
 import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
 import { useViewItem } from '../../../sdk/analytics/useViewItem';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
-import { usePDPContext } from '../../../hooks/usePDPContext';
+import { usePDPContext, type PDPContext } from '../../../hooks/usePDPContext';
 import { useMatching } from '../../../hooks/useMatching';
 import { getProductPricing } from '../../../sdk/vtex/product';
 import { Icon } from '../../ui/Icon';
@@ -46,9 +47,12 @@ export const ProductDetailsInfo = ({
 	renderOnlyShipping,
 }: ProductDetailsInfoProps) => {
 	const { product, isUnavailable } = usePDPContext();
+	const { data: pdpData } = usePDP() as PDPContext;
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
+
+	useViewItem(product, breadcrumbList, pdpData?.product?.sku, Boolean(pdpData?.product));
 
 	if (!product) return null;
 
@@ -63,8 +67,6 @@ export const ProductDetailsInfo = ({
 		additionalProperty.find((property) => property.name.toLowerCase() === 'link appsflyer') ?? {};
 
 	const isKitLook = isKitLookProduct(product);
-
-	useViewItem(product, breadcrumbList);
 
 	return (
 		<div className="flex max-w-[392px] flex-col lg:w-[392px]">

@@ -4,6 +4,7 @@ import { twMerge } from 'tailwind-merge';
 import WishlistButton from '../wishlist/WishlistButton';
 import { Icon } from '../../ui/Icon';
 import { ModalBuyTrigger } from './modal-buy';
+import type { ProductCardSelectItemList } from './selectItemList';
 
 export interface ProductCardInstallmentLine {
 	billingDuration: number;
@@ -22,6 +23,8 @@ export interface ProductCardBodyProps {
 	isMobile?: boolean;
 	onWishlistAdd?: () => void;
 	modalSimilarsRenderHorizontally?: boolean;
+	selectItemList?: ProductCardSelectItemList;
+	index?: number;
 }
 
 export const ProductCardBody = (props: ProductCardBodyProps) => {
@@ -37,6 +40,8 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 		isMobile = false,
 		onWishlistAdd,
 		modalSimilarsRenderHorizontally = false,
+		selectItemList,
+		index,
 	} = props;
 
 	return (
@@ -75,7 +80,9 @@ export const ProductCardBody = (props: ProductCardBodyProps) => {
 					) : null}
 
 					<div className="hidden grid-cols-[auto_auto] items-center justify-start gap-x-3 group-data-[cols-layout=cols-1]/gallery:grid group-data-[similars=true]/similars:hidden">
-						{renderModalBuy && isMobile ? <ModalBuyTrigger product={product} /> : null}
+						{renderModalBuy && isMobile ? (
+							<ModalBuyTrigger product={product} selectItemList={selectItemList} index={index} />
+						) : null}
 						<WishlistButton
 							productID={product.sku}
 							productGroupID={product.isVariantOf.productGroupID}

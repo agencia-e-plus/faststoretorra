@@ -5,14 +5,23 @@ import { SIZE_ORDER } from '../../../constants';
 import { useCart } from '../../../hooks/useCart';
 import { useUI } from '../../../hooks/useUI';
 import { Product, getProductSizes } from '../../../sdk/vtex/product';
+import type { AddToCartAnalyticsContext } from '../../../sdk/analytics';
 import { Button } from '../../ui/Button';
+import type { ProductCardSelectItemList } from './selectItemList';
 
 export interface ProductCardSizeOverlayProps {
 	product: Product;
 	isAvailable: boolean;
+	selectItemList?: ProductCardSelectItemList;
+	index?: number;
 }
 
-export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSizeOverlayProps) => {
+export const ProductCardSizeOverlay = ({
+	product,
+	isAvailable,
+	selectItemList,
+	index,
+}: ProductCardSizeOverlayProps) => {
 	const sizes = useMemo(() => getProductSizes(product), [product.id]);
 	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
@@ -48,7 +57,16 @@ export const ProductCardSizeOverlay = ({ product, isAvailable }: ProductCardSize
 		event.stopPropagation();
 		if (!selectedSkuId || isSyncing) return;
 
-		await addItem(product, selectedSkuId);
+		const analytics: AddToCartAnalyticsContext | undefined = selectItemList
+			? {
+					index,
+					item_list_id: selectItemList.id,
+					item_list_name: selectItemList.name,
+					categories: selectItemList.categories,
+				}
+			: undefined;
+
+		await addItem(product, selectedSkuId, undefined, analytics);
 		setCartVisible(true);
 	};
 

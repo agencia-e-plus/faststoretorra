@@ -1,34 +1,58 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { sendAnalyticsEvent } from '@faststore/sdk';
 
 import type { StoreBreadcrumbList } from '@faststore/core/api';
 
 import type { Product } from '../vtex/product';
-import { getProductPricing } from '../vtex/product';
+import { getProductPricing, getProductSizes } from '../vtex/product';
 import { getCategoriesFromBreadcrumb, mapProductToAnalyticsItem } from './index';
-import { sendAnalyticsEvent } from '@faststore/sdk';
 
-const recentViewItems = new Map<string, number>();
-const VIEW_ITEM_DEDUPE_MS = 2000;
+/** Uma vez por productGroupID (sobrevive remount do Strict Mode). */
+const sentViewItemByGroup = new Set<string>();
 
-function shouldSkipViewItem(key: string): boolean {
-	const last = recentViewItems.get(key);
-	const now = Date.now();
-	if (last != null && now - last < VIEW_ITEM_DEDUPE_MS) return true;
-	recentViewItems.set(key, now);
-	return false;
+function productWithSku(product: Product, sku: string): Product {
+	if (product.sku === sku) return product;
+
+	const size = getProductSizes(product).find(({ skuId }) => skuId === sku);
+
+	return {
+		...product,
+		sku,
+		name: size?.size ?? product.name,
+	};
 }
 
 /**
- * Dispara `view_item` uma vez por SKU na PDP. Evita `onLoad` no container — no React
+ * Dispara `view_item` uma vez por produto na PDP. Evita `onLoad` no container — no React
  * repete a cada imagem filha carregada (mesmo problema corrigido em `useViewItemList`).
+ *
+ * @param canonicalSku SKU da rota/SSR (`usePDP().data.product.sku`) — evita disparo duplo quando
+ * `useProducts` devolve outro representante do grupo antes de estabilizar.
  */
-export function useViewItem(product: Product | undefined, breadcrumbList?: StoreBreadcrumbList): void {
-	const viewItemKey = product ? `${product.isVariantOf.productGroupID}_${product.sku}` : undefined;
+export function useViewItem(
+	product: Product | undefined,
+	breadcrumbList?: StoreBreadcrumbList,
+	canonicalSku?: string,
+	waitForCanonicalSku = false,
+): void {
+	const productGroupID = product?.isVariantOf?.productGroupID;
+	const skuForEvent = canonicalSku ?? product?.sku;
+
+	const productRef = useRef(product);
+	const breadcrumbRef = useRef(breadcrumbList);
+	productRef.current = product;
+	breadcrumbRef.current = breadcrumbList;
 
 	useEffect(() => {
-		if (!product || !viewItemKey || shouldSkipViewItem(viewItemKey)) return;
+		const currentProduct = productRef.current;
+		if (!currentProduct || !productGroupID || !skuForEvent) return;
+		if (waitForCanonicalSku && !canonicalSku) return;
 
-		const { price } = getProductPricing(product);
+		if (sentViewItemByGroup.has(productGroupID)) return;
+		sentViewItemByGroup.add(productGroupID);
+
+		const analyticsProduct = productWithSku(currentProduct, skuForEvent);
+		const { price } = getProductPricing(analyticsProduct);
 
 		sendAnalyticsEvent({
 			name: 'view_item',
@@ -37,12 +61,15 @@ export function useViewItem(product: Product | undefined, breadcrumbList?: Store
 				value: price,
 				items: [
 					mapProductToAnalyticsItem({
-						product,
+						product: analyticsProduct,
 						index: 0,
-						categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
+						categories: getCategoriesFromBreadcrumb({
+							breadcrumbList: breadcrumbRef.current,
+							cutLastLevel: true,
+						}),
 					}),
 				],
 			},
 		});
-	}, [product, viewItemKey, breadcrumbList]);
+	}, [productGroupID, skuForEvent, canonicalSku, waitForCanonicalSku]);
 }

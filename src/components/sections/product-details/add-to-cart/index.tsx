@@ -5,12 +5,15 @@ import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../../ui/Icon';
 import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { useCart } from '../../../../hooks/useCart';
+import { useBreadcrumb } from '../../../../hooks/useBreadcrumb';
+import { getCategoriesFromBreadcrumb } from '../../../../sdk/analytics';
 
 export interface PDPAddToCartButtonProps extends HTMLAttributes<HTMLButtonElement> {}
 
 export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonProps) => {
 	const { setShowSizeAlert, setCartVisible } = useUI();
 	const { selectedSkuId, product, availableQuantity } = usePDPContext();
+	const breadcrumbList = useBreadcrumb();
 	const { addItem, isSyncing } = useCart();
 
 	const handleAddToCart = async () => {
@@ -21,7 +24,14 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 			return;
 		}
 
-		const next = await addItem(product, selectedSkuId, availableQuantity);
+		const next = await addItem(product, selectedSkuId, availableQuantity, {
+			categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
+			view: {
+				id: 'product_details',
+				name: 'Página de Produto',
+				pageType: 'PDP',
+			},
+		});
 		if (next.items.length > 0) {
 			setCartVisible(true);
 		}

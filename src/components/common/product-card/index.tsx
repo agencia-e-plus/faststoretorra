@@ -14,12 +14,9 @@ import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import { sendSelectItemEvent } from '../../../sdk/analytics';
 import Link from 'next/link';
 
-/** Contexto da lista (GA4 `select_item`) — omitir em cards fora de vitrine/PLP. */
-export interface ProductCardSelectItemList {
-	id: string;
-	name: string;
-	categories?: string[];
-}
+import type { ProductCardSelectItemList } from './selectItemList';
+
+export type { ProductCardSelectItemList } from './selectItemList';
 
 /**
  * A moldura precisa ser exatamente 4:5, o formato do catálogo (1080x1350). Uma proporção
@@ -211,6 +208,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					renderModalBuy={renderModalBuy}
 					isMobile={isMobileViewport}
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
+					selectItemList={selectItemList}
+					index={index}
 				/>
 				{!modalSimilarsRenderHorizontally ? (
 					<div className="h-[30px] w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-[34px]">
@@ -230,6 +229,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					isMobile={isMobileViewport}
 					onWishlistAdd={onWishlistAdd}
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
+					selectItemList={selectItemList}
+					index={index}
 				/>
 				{activeTimer && !modalSimilarsRenderHorizontally ? (
 					<ProductCardTimerBar timer={activeTimer} />
