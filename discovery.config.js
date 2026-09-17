@@ -62,11 +62,11 @@ module.exports = {
 	},
 
 	// Production URLs
-	storeUrl: 'https://www.lojastorra.com.br',
-	secureSubdomain: 'https://www.lojastorra.com.br/',
-	checkoutUrl: 'https://www.lojastorra.com.br/checkout',
-	loginUrl: 'https://www.lojastorra.com.br/api/io/login',
-	accountUrl: 'https://www.lojastorra.com.br/api/io/account',
+	storeUrl: 'https://www.torratorra.com.br',
+	secureSubdomain: 'https://www.torratorra.com.br/',
+	checkoutUrl: 'https://www.torratorra.com.br/checkout',
+	loginUrl: 'https://www.torratorra.com.br/api/io/login',
+	accountUrl: 'https://www.torratorra.com.br/api/io/account',
 
 	previewRedirects: {
 		home: '/',
