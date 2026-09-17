@@ -798,6 +798,25 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/9ea340a9-49e5-426c-aa18-75d36a1611a6-570x650px-mobile.jpg",
           "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
           "alt": "Todo Inverno até 50% Off + 10% na 2° peça"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "outlet_home-middle1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-18T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-21T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/992a4d97-ede8-4766-829f-30e7b57ff47e-1920x350px_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/1c2e70d0-ee73-46bd-ab57-c06a7b63e0db-570x650px-mobile.jpg",
+          "href": "/outlet",
+          "alt": "OuTLET"
         }
       ],
       "interval": 0,
