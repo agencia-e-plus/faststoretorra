@@ -6,13 +6,13 @@ describe('getSearchPageHref', () => {
 		expect(getSearchPageHref('/feminino?sort=release_desc', 0)).toBe('/feminino?sort=release_desc');
 	});
 
-	test('sets the 0-indexed page query param', () => {
-		expect(getSearchPageHref('/feminino', 1)).toBe('/feminino?page=1');
-		expect(getSearchPageHref('/feminino?sort=release_desc', 2)).toBe('/feminino?sort=release_desc&page=2');
+	test('sets the 1-based page query param (VTEX)', () => {
+		expect(getSearchPageHref('/feminino', 1)).toBe('/feminino?page=2');
+		expect(getSearchPageHref('/feminino?sort=release_desc', 2)).toBe('/feminino?sort=release_desc&page=3');
 	});
 
 	test('replaces an existing page param', () => {
-		expect(getSearchPageHref('/feminino?page=3', 1)).toBe('/feminino?page=1');
+		expect(getSearchPageHref('/feminino?page=3', 1)).toBe('/feminino?page=2');
 		expect(getSearchPageHref('/feminino?page=3', 0)).toBe('/feminino');
 	});
 });
@@ -25,7 +25,7 @@ describe('applySearchPageToLocation', () => {
 			(url) => applied.push(`${url.pathname}${url.search}`),
 			'https://loja.test/feminino',
 		);
-		expect(applied).toEqual(['/feminino?page=2']);
+		expect(applied).toEqual(['/feminino?page=3']);
 	});
 
 	test('removes the page param when returning to the first page', () => {

@@ -10,6 +10,7 @@ import type { Filter_FacetsFragment } from '@faststore/core/api';
 import { useFacets } from './useFacets';
 import { useProducts } from './useProducts';
 import { useAlgoliaListing } from './useAlgoliaListing';
+import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Product } from '../sdk/vtex/product';
 import {
@@ -29,6 +30,7 @@ import {
 import type { AlgoliaInsights } from '../sdk/algolia';
 import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
 import { useApplySearchState } from '../sdk/search/applySearchState';
+import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
 
 export type Facet = Filter_FacetsFragment;
@@ -136,6 +138,7 @@ const resolvePageKind = (pageContext: ReturnType<typeof usePage>): 'search' | 'p
 };
 
 export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngine?: SearchEngine) => {
+	const { asPath } = useRouter();
 	const pageContext = usePage();
 	const pageKind = resolvePageKind(pageContext);
 	const searchEngine = resolveSearchEngine(searchProps, pageKind, sectionEngine);
@@ -215,6 +218,17 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			});
 		}
 	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
+
+	const pageFromUrl = useMemo(() => {
+		const url = new URL(asPath, 'http://localhost');
+		return urlPageParamToSdkPage(url.searchParams.get('page'));
+	}, [asPath]);
+
+	useEffect(() => {
+		if (page === pageFromUrl) return;
+		setFetchPage(null);
+		setState({ page: pageFromUrl });
+	}, [page, pageFromUrl, setState]);
 
 	const queryKey = useMemo(
 		() =>

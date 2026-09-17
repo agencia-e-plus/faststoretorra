@@ -11,7 +11,12 @@ import { ProductCardMedia } from './ProductCardMedia';
 import { ProductCardTimerBar } from './timer';
 import { SimilarsDrawerTrigger } from './similars-drawer';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
+import { sendSelectItemEvent } from '../../../sdk/analytics';
 import Link from 'next/link';
+
+import type { ProductCardSelectItemList } from './selectItemList';
+
+export type { ProductCardSelectItemList } from './selectItemList';
 
 /**
  * A moldura precisa ser exatamente 4:5, o formato do catálogo (1080x1350). Uma proporção
@@ -47,6 +52,8 @@ export interface ProductCardProps {
 	modalSimilarsRenderHorizontally?: boolean;
 	renderModalBuy?: boolean;
 	onWishlistAdd?: () => void;
+	/** Lista de origem para `select_item` no clique do card. */
+	selectItemList?: ProductCardSelectItemList;
 	/** Insights Algolia (Sourei/GTM data-insights-*). */
 	algoliaHit?: AlgoliaHitInsight;
 	/** Atributos extras do grid (ex.: data-af-*). */
@@ -60,7 +67,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		imgProps,
 		showDiscountBadge = true,
 		bordered,
-		index: _index,
+		index,
 		aspectRatio: _aspectRatio,
 		enableCompareCheckbox: _enableCompareCheckbox,
 		compareLabel: _compareLabel,
@@ -75,6 +82,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		modalSimilarsRenderHorizontally = false,
 		renderModalBuy = false,
 		onWishlistAdd,
+		selectItemList,
 		algoliaHit,
 		...rootHtmlProps
 	} = props;
@@ -143,6 +151,18 @@ export const ProductCard = (props: ProductCardProps) => {
 				}
 			: null;
 
+	const handleSelectItem = () => {
+		if (!selectItemList) return;
+
+		sendSelectItemEvent({
+			product,
+			index: index ?? 0,
+			item_list_id: selectItemList.id,
+			item_list_name: selectItemList.name,
+			categories: selectItemList.categories ?? [],
+		});
+	};
+
 	const rootClassName = [
 		'group/slide h-full w-full rounded-b-[6px] p-0 opacity-100 transition-opacity max-lg:group-data-not-visible/slide:opacity-50',
 		bordered ? 'border-neutral-3 border' : '',
@@ -155,6 +175,7 @@ export const ProductCard = (props: ProductCardProps) => {
 		<div {...rootHtmlProps} className={rootClassName} id={`product-card-${product.id}`}>
 			<Link
 				href={href}
+				onClick={handleSelectItem}
 				className={twMerge(
 					'flex h-full flex-col overflow-hidden group-data-[cols-layout=cols-1]/gallery:flex-row',
 					modalSimilarsRenderHorizontally && 'flex-row!',
@@ -187,6 +208,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					renderModalBuy={renderModalBuy}
 					isMobile={isMobileViewport}
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
+					selectItemList={selectItemList}
+					index={index}
 				/>
 				{!modalSimilarsRenderHorizontally ? (
 					<div className="h-[30px] w-full group-data-[cols-layout=cols-1]/gallery:hidden lg:h-[34px]">
@@ -206,6 +229,8 @@ export const ProductCard = (props: ProductCardProps) => {
 					isMobile={isMobileViewport}
 					onWishlistAdd={onWishlistAdd}
 					modalSimilarsRenderHorizontally={modalSimilarsRenderHorizontally}
+					selectItemList={selectItemList}
+					index={index}
 				/>
 				{activeTimer && !modalSimilarsRenderHorizontally ? (
 					<ProductCardTimerBar timer={activeTimer} />

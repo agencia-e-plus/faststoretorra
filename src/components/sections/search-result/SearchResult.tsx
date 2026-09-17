@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { NextSeo } from 'next-seo';
+import { useRouter } from 'next/router';
 import slugify from 'slugify';
 import { Section, SectionProps } from '../../ui/Section';
 import { useSearchResultContext } from './SearchResultContext';
 import { SearchResultSearchProps } from '../../../sdk/vtex/search';
 import { TitleSEO, type TextSEO } from './TitleSEO';
-import { getCategoriesFromBreadcrumb, sendViewItemListEvent } from '../../../sdk/analytics';
+import { getCategoriesFromBreadcrumb } from '../../../sdk/analytics';
+import { useViewItemList } from '../../../sdk/analytics/useViewItemList';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, type NotFoundBannerItem } from './empty-search';
@@ -47,11 +49,31 @@ export const SearchResult = (props: SearchResultProps) => {
 		filterSetup,
 		searchProps,
 	} = props;
-	const { isLoading, totalCount, products, selectedFacets } = useSearchResultContext();
+	const { asPath } = useRouter();
+	const { isLoading, totalCount, products, selectedFacets, sort } = useSearchResultContext();
 	const breadcrumbList = resolveSearchResultBreadcrumb(useBreadcrumb(), searchProps);
 	const [showSkeleton, setShowSkeleton] = useState(true);
+	const galleryRef = useRef<HTMLDivElement>(null);
 	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
 	const listId = slugify(listName, { lower: true });
+	const categories = useMemo(() => getCategoriesFromBreadcrumb({ breadcrumbList }), [breadcrumbList]);
+	const listingKey = useMemo(
+		() =>
+			[
+				asPath,
+				sort,
+				...selectedFacets.map((facet) => `${facet.key}:${facet.value}`).sort((a, b) => a.localeCompare(b)),
+			].join('|'),
+		[asPath, sort, selectedFacets],
+	);
+	useViewItemList(galleryRef, {
+		products,
+		listId,
+		listName,
+		categories,
+		listingKey,
+		isLoading,
+	});
 	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
 	const hasBreadcrumb = (breadcrumbList?.itemListElement?.length ?? 0) > 0;
 	const hasProducts = totalCount > 0 || products.length > 0;
@@ -65,18 +87,7 @@ export const SearchResult = (props: SearchResultProps) => {
 			{hasFilters ? <NextSeo noindex nofollow /> : null}
 			{renderModalBuy ? <ModalBuy /> : null}
 			{renderModalSimilars ? <ModalSimilars /> : null}
-			<Section
-				{...sectionProps}
-				className="z-normal flex w-full justify-center"
-				onLoad={() =>
-					sendViewItemListEvent({
-						products,
-						listId,
-						listName,
-						categories: getCategoriesFromBreadcrumb({ breadcrumbList }),
-					})
-				}
-			>
+			<Section {...sectionProps} className="z-normal flex w-full justify-center">
 				<div className="flex w-full flex-col items-center gap-6">
 					{hasBreadcrumb ? (
 						<div className="border-neutral-5 container-center mt-3 w-full px-5 py-3 lg:px-0 lg:py-4">
@@ -86,21 +97,26 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					{showSkeleton && !hasProducts ? (
-						<div
-							className="a-skeleton container-center mb-10 min-h-[50vh] w-full rounded"
-							aria-busy="true"
-							aria-label="Carregando produtos"
-						/>
-					) : null}
-					{hasProducts ? (
-						<ProductGallery
-							filterSetup={filterSetup}
-							floatingControls={floatingControls}
-							renderModalBuy={renderModalBuy}
-							renderSimilars={renderModalSimilars}
-						/>
-					) : null}
+					<div ref={galleryRef}>
+						{showSkeleton && !hasProducts ? (
+							<div
+								className="a-skeleton container-center mb-10 min-h-[50vh] w-full rounded"
+								aria-busy="true"
+								aria-label="Carregando produtos"
+							/>
+						) : null}
+						{hasProducts ? (
+							<ProductGallery
+								filterSetup={filterSetup}
+								floatingControls={floatingControls}
+								renderModalBuy={renderModalBuy}
+								renderSimilars={renderModalSimilars}
+								itemListId={listId}
+								itemListName={listName}
+								categories={categories}
+							/>
+						) : null}
+					</div>
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>

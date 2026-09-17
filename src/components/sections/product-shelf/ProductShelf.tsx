@@ -67,6 +67,11 @@ export const ProductShelf = (props: ProductShelfProps) => {
 									>
 										<ProductCard
 											product={product}
+											index={index}
+											selectItemList={{
+												id: itemListId ?? 'product_shelf',
+												name: itemListName ?? title ?? 'Prateleira de Produtos',
+											}}
 											onWishlistAdd={() => {
 												const { price } = getProductPricing(product);
 												sendAnalyticsEvent({

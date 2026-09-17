@@ -8,6 +8,7 @@ import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 import { useStockLimitsStore } from './useStockLimitsStore';
+import { type AddToCartAnalyticsContext, sendAddToCartEvent, sendRemoveFromCartEvent } from '../sdk/analytics';
 
 export interface CartItemImage {
 	url: string;
@@ -352,31 +353,59 @@ export function useCart() {
 		});
 	}, []);
 
-	const addItem = useCallback(async (product: Product, selectedSkuId: string, availableQuantity?: number) => {
-		const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
-		const sellerId = cartItem.seller.identifier;
-		const max = cartItem.availableQuantity;
+	const addItem = useCallback(
+		async (
+			product: Product,
+			selectedSkuId: string,
+			availableQuantity?: number,
+			analytics?: AddToCartAnalyticsContext,
+		) => {
+			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
+			const sellerId = cartItem.seller.identifier;
+			const max = cartItem.availableQuantity;
 
-		if (typeof max === 'number') {
-			useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
-		}
+			if (typeof max === 'number') {
+				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
+			}
 
-		const current = cartStore.read() as CartProps;
-		const existing = current.items.find(
-			(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
-		);
-		const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
+			const current = cartStore.read() as CartProps;
+			const existing = current.items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			);
+			const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
 
-		if (existing && limit != null && existing.quantity >= limit) {
-			return current;
-		}
+			if (existing && limit != null && existing.quantity >= limit) {
+				return current;
+			}
 
-		return enqueue(() => commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)));
-	}, []);
+			const quantityBefore = existing?.quantity ?? 0;
+
+			const result = await enqueue(() => commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)));
+
+			const confirmedItem = result.items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			);
+			const quantityAdded = (confirmedItem?.quantity ?? 0) - quantityBefore;
+
+			if (quantityAdded > 0) {
+				sendAddToCartEvent({
+					product,
+					selectedSkuId,
+					quantity: quantityAdded,
+					...analytics,
+				});
+			}
+
+			return result;
+		},
+		[],
+	);
 
 	const updateItemQuantity = useCallback(async (id: string, quantity: number) => {
 		return enqueue(async () => {
 			const current = cartStore.read() as CartProps;
+			const existingItem = current.items.find((item) => item.id === id);
+			const quantityBefore = existingItem?.quantity ?? 0;
 			const proposed = buildCartWithQuantity(current, id, quantity);
 			const confirmed = await commitProposed(proposed);
 
@@ -384,6 +413,16 @@ export function useCart() {
 			const confirmedItem = confirmed.items.find((item) =>
 				proposedItem ? sameCartItem(item, proposedItem) : item.id === id,
 			);
+
+			const quantityAfter = confirmedItem?.quantity ?? 0;
+			const quantityRemoved = quantityBefore - quantityAfter;
+
+			if (quantityRemoved > 0 && existingItem) {
+				sendRemoveFromCartEvent({
+					item: existingItem,
+					quantity: quantityRemoved,
+				});
+			}
 
 			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
 				useStockLimitsStore

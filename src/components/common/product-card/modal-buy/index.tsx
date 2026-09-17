@@ -19,6 +19,7 @@ import { NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
 import { ModalBuySimilars } from './ModalBuySimilars';
 import { createCatalogImageLoader } from '../../../../utils/catalogImage';
+import type { ProductCardSelectItemList } from '../selectItemList';
 
 const IMAGE_WIDTH = 163;
 const IMAGE_HEIGHT = 203;
@@ -129,7 +130,7 @@ const ModalBuySizes = ({
 };
 
 export const ModalBuy = () => {
-	const { selectedProduct, selectedSkuId, setSelectedSkuId, closeModal } = useModalBuy();
+	const { selectedProduct, selectedSkuId, setSelectedSkuId, closeModal, addToCartAnalytics } = useModalBuy();
 	const { pixDiscount } = useGlobalConfig();
 	const { addItem, isSyncing } = useCart();
 	const { setCartVisible } = useUI();
@@ -185,7 +186,7 @@ export const ModalBuy = () => {
 			return;
 		}
 
-		await addItem(selectedProduct, selectedSkuId);
+		await addItem(selectedProduct, selectedSkuId, undefined, addToCartAnalytics ?? undefined);
 		setCartVisible(true);
 		handleClose();
 	};
@@ -313,15 +314,27 @@ export const ModalBuy = () => {
 
 export interface ModalBuyTriggerProps {
 	product: Product;
+	selectItemList?: ProductCardSelectItemList;
+	index?: number;
 }
 
-export const ModalBuyTrigger = ({ product }: ModalBuyTriggerProps) => {
+export const ModalBuyTrigger = ({ product, selectItemList, index }: ModalBuyTriggerProps) => {
 	const { openProduct } = useModalBuy();
 
 	const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
 		event.preventDefault();
 		event.stopPropagation();
-		openProduct(product);
+		openProduct(
+			product,
+			selectItemList
+				? {
+						index,
+						item_list_id: selectItemList.id,
+						item_list_name: selectItemList.name,
+						categories: selectItemList.categories,
+					}
+				: undefined,
+		);
 	};
 
 	return (

@@ -14,13 +14,12 @@ export const Similars = ({ product }: SimilarsProps) => {
 	const id = useId();
 	const { products: similars, isLoading } = useCrossSellingProducts('similars', product);
 
+	if (similars.length <= 1) return null;
+
 	const { isVariantOf } = product;
-	const { colors } = getProductProperties(product, { colors: 'Cor' });
-	const [currentColor] = colors;
+	const [currentColor] = getProductProperties(product, { colors: 'Cor' }).colors;
 
 	const currentProductGroupID = isVariantOf.productGroupID;
-
-	if (similars.length <= 1) return null;
 
 	return (
 		<div data-show-skeleton={isLoading} className="my-8 md:max-w-[440px]">
@@ -33,8 +32,7 @@ export const Similars = ({ product }: SimilarsProps) => {
 					{similars.map((similar, index) => {
 						const { isVariantOf, image: images, name, slug } = similar;
 						const { productGroupID } = isVariantOf;
-						const { colors } = getProductProperties(similar, { colors: 'Cor' });
-						const [color] = colors;
+						const [color] = getProductProperties(similar, { colors: 'Cor' }).colors;
 
 						const [image] = images;
 

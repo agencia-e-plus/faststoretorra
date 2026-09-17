@@ -615,23 +615,6 @@
 					"matcherConfig": {
 						"matchers": [
 							{
-								"matcherType": "cluster",
-								"id": "5234"
-							}
-						]
-					},
-					"label": "Leve 5 Pague 4",
-					"bgColor": "#ff4e00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
 								"matcherType": "date",
 								"start": "2026-04-08T13:00:00Z",
 								"end": "2027-04-08T13:00:00Z"
@@ -654,213 +637,13 @@
 					"matcherConfig": {
 						"matchers": [
 							{
+								"id": "5728",
 								"matcherType": "cluster",
-								"id": "5061"
+								"value": "5559"
 							}
 						]
 					},
-					"label": "3ª Peça Grátis",
-					"bgColor": "#ff4e00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-03-23T12:00:00Z",
-								"end": "2026-04-07T12:00:00Z"
-							}
-						]
-					},
-					"label": "Especial Lar",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-03-23T12:00:00Z",
-								"end": "2026-03-30T12:00:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5635"
-							}
-						]
-					},
-					"label": "Leve 4 | Pague 3",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-03-23T12:00:00Z",
-								"end": "2026-03-30T12:00:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5651"
-							}
-						]
-					},
-					"label": "Leve 4 | Pague 3",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-04-06T12:00:00Z",
-								"end": "2026-05-11T12:00:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5584"
-							}
-						]
-					},
-					"label": "3ª Peça Grátis",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-04-06T12:00:00Z",
-								"end": "2026-05-11T12:00:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5579"
-							}
-						]
-					},
-					"label": "2ª peça R$19,99",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-04-06T12:00:00Z",
-								"end": "2026-05-11T12:00:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5580"
-							}
-						]
-					},
-					"label": "2ª peça R$29,99",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "cluster",
-								"id": "5432"
-							}
-						]
-					},
-					"label": "2ª peça R$29,99",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "cluster",
-								"id": "5631"
-							}
-						]
-					},
-					"label": "2ª peça R$7,99",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "cluster",
-								"id": "5632"
-							}
-						]
-					},
-					"label": "2ª peça R$12,99",
-					"bgColor": "#f53d00",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-05-04T12:00:00Z",
-								"end": "2026-05-06T02:59:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5728"
-							}
-						]
-					},
-					"label": "2ª peça 20%OFF",
+					"label": "3 por R$19,99",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -945,17 +728,36 @@
 					"matcherConfig": {
 						"matchers": [
 							{
-								"matcherType": "date",
-								"start": "2026-05-11T12:00:00Z",
-								"end": "2026-06-15T02:59:00Z"
-							},
-							{
+								"id": "5781",
 								"matcherType": "cluster",
-								"id": "5736"
+								"value": "5859"
 							}
 						]
 					},
-					"label": "2ª peça R$9,99",
+					"label": "2ª Peça 25% OFF",
+					"bgColor": "#f53d00",
+					"bgTransparent": false,
+					"color": "#ffffff",
+					"position": "top-left",
+					"showInShelf": true,
+					"showInPDP": true
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"id": "5781",
+								"matcherType": "cluster",
+								"value": "5898"
+							},
+							{
+								"start": "2026-09-11T12:00:00.000Z",
+								"matcherType": "date",
+								"end": "2026-09-21T11:50:00.000Z"
+							}
+						]
+					},
+					"label": "2ª Peça 20% OFF",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -968,20 +770,17 @@
 						"matchers": [
 							{
 								"matcherType": "date",
-								"start": "2026-05-11T12:00:00Z",
-								"end": "2026-06-15T02:59:00Z"
+								"start": "2026-08-10T12:00:00.000Z",
+								"end": "2027-01-01T02:59:00.000Z"
 							},
 							{
+								"id": "165",
 								"matcherType": "cluster",
-								"id": "5735"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5737"
+								"value": "5848"
 							}
 						]
 					},
-					"label": "2ª peça R$19,99",
+					"label": "Leve 3 | Pague 2",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -994,16 +793,17 @@
 						"matchers": [
 							{
 								"matcherType": "date",
-								"start": "2026-05-11T12:00:00Z",
-								"end": "2026-06-15T02:59:00Z"
+								"start": "2026-08-03T12:00:00.000Z",
+								"end": "2026-11-02T02:59:00.000Z"
 							},
 							{
+								"id": "165",
 								"matcherType": "cluster",
-								"id": "5738"
+								"value": "201"
 							}
 						]
 					},
-					"label": "2ª peça R$29,99",
+					"label": "3 por R$29,99",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -1016,16 +816,17 @@
 						"matchers": [
 							{
 								"matcherType": "date",
-								"start": "2026-05-11T12:00:00Z",
-								"end": "2026-06-15T02:59:00Z"
+								"start": "2026-09-14T12:00:00.000Z",
+								"end": "2026-09-21T02:59:00.000Z"
 							},
 							{
+								"id": "165",
 								"matcherType": "cluster",
-								"id": "5739"
+								"value": "165"
 							}
 						]
 					},
-					"label": "2ª peça R$9,99",
+					"label": "2ª 10% | 3ª 15%",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -1038,38 +839,17 @@
 						"matchers": [
 							{
 								"matcherType": "date",
-								"start": "2026-06-05T12:00:00Z",
-								"end": "2026-06-08T02:59:00Z"
+								"start": "2026-09-16T12:00:00.000Z",
+								"end": "2026-09-21T02:59:00.000Z"
 							},
 							{
+								"id": "165",
 								"matcherType": "cluster",
-								"id": "5772"
+								"value": "5895"
 							}
 						]
 					},
-					"label": "Oferta Especial",
-					"bgColor": "#e81111",
-					"bgTransparent": false,
-					"color": "#ffffff",
-					"position": "top-left",
-					"showInShelf": true,
-					"showInPDP": true
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-06-15T12:00:00Z",
-								"end": "2026-06-22T02:59:00Z"
-							},
-							{
-								"matcherType": "cluster",
-								"id": "5781"
-							}
-						]
-					},
-					"label": "2ª Peça 50% OFF",
+					"label": "Leve 3 | Pague 2",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -1082,16 +862,78 @@
 						"matchers": [
 							{
 								"matcherType": "date",
-								"start": "2026-06-15T12:00:00Z",
-								"end": "2026-06-22T02:59:00Z"
+								"start": "2026-09-16T12:00:00.000Z",
+								"end": "2026-10-12T02:59:00.000Z"
 							},
 							{
+								"id": "165",
 								"matcherType": "cluster",
-								"id": "165"
+								"value": "5831"
 							}
 						]
 					},
-					"label": "10% OFF na 2ª Peça",
+					"label": "2ª por R$19,99",
+					"bgColor": "#f53d00",
+					"bgTransparent": false,
+					"color": "#ffffff",
+					"position": "top-left",
+					"showInShelf": true,
+					"showInPDP": true
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "date",
+								"start": "2026-09-16T12:00:00.000Z",
+								"end": "2026-10-12T02:59:00.000Z"
+							},
+							{
+								"id": "165",
+								"matcherType": "cluster",
+								"value": "5830"
+							},
+							{
+								"id": "165",
+								"matcherType": "cluster",
+								"value": "5829"
+							},
+							{
+								"id": "165",
+								"matcherType": "cluster",
+								"value": "5894"
+							},
+							{
+								"id": "165",
+								"matcherType": "cluster",
+								"value": "5893"
+							}
+						]
+					},
+					"label": "2ª por R$9,99",
+					"bgColor": "#f53d00",
+					"bgTransparent": false,
+					"color": "#ffffff",
+					"position": "top-left",
+					"showInShelf": true,
+					"showInPDP": true
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "date",
+								"start": "2026-09-16T12:00:00.000Z",
+								"end": "2026-10-12T02:59:00.000Z"
+							},
+							{
+								"id": "165",
+								"matcherType": "cluster",
+								"value": "5832"
+							}
+						]
+					},
+					"label": "Leve 4 | Pague 3",
 					"bgColor": "#f53d00",
 					"bgTransparent": false,
 					"color": "#ffffff",
@@ -1113,45 +955,6 @@
 					"max": 10,
 					"methodId": "Pix",
 					"label": "PIX"
-				},
-				{
-					"image": {
-						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/312d8c29-8d03-43d4-8f36-b76b65f5c674___f7e4b6a2a248d1c817b610d5d160f1ad.png",
-						"alt": "Boleto",
-						"width": 43,
-						"height": 28
-					},
-					"active": true,
-					"installmentText": "**R$ {{billingIncrement}}**",
-					"max": 10,
-					"methodId": "Boleto",
-					"label": "Boleto"
-				},
-				{
-					"image": {
-						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/3d81c2c5-36ab-47c9-9bd9-280957380a37___47b4a302e89e1883d63e3db15f0b45e2.png",
-						"alt": "Ame",
-						"width": 43,
-						"height": 28
-					},
-					"active": true,
-					"installmentText": "**5% Cashback**",
-					"max": 10,
-					"methodId": "Ame",
-					"label": "Ame"
-				},
-				{
-					"image": {
-						"src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/44a7ee5e-d6cb-4e06-a7bb-36e774bc92a1___0160085c9883b21e6bd1b797d36b936f.png",
-						"alt": "Pic Pay",
-						"width": 43,
-						"height": 28
-					},
-					"active": true,
-					"installmentText": "**R$ {{billingIncrement}}**",
-					"max": 10,
-					"methodId": "Pic Pay",
-					"label": "Pic Pay"
 				},
 				{
 					"image": {

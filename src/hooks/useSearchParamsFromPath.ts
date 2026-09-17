@@ -2,6 +2,7 @@ import { parseSearchState, type SearchState } from '@faststore/sdk';
 import { useRouter } from 'next/router';
 import { useMemo } from 'react';
 
+import { applyOneBasedUrlPageToSdkSearchParams } from '../sdk/search/pageParam';
 import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 
 /** Parseia `sort`, `facets` e demais params de busca a partir do path atual. */
@@ -23,6 +24,8 @@ export const useSearchParamsFromPath = (defaultSort?: SearchState['sort']) => {
 		if (defaultSort && !url.searchParams.has('sort')) {
 			url.searchParams.set('sort', defaultSort);
 		}
+
+		applyOneBasedUrlPageToSdkSearchParams(url);
 
 		return parseSearchState(url);
 	}, [asPath, defaultSort]);
