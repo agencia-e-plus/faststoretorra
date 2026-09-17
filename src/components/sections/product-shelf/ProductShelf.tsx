@@ -1,9 +1,8 @@
-import { sendAnalyticsEvent } from '@faststore/sdk';
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 
 import { useProducts } from '../../../hooks/useProducts';
-import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
-import { getProductPricing } from '../../../sdk/vtex/product';
+import { sendAddToWishlistEvent } from '../../../sdk/analytics';
+import { useShelfItemList } from '../../../sdk/analytics/useShelfItemList';
 import { SearchProps } from '../../../sdk/vtex/search';
 import { Icon } from '../../ui/Icon';
 import { Section, SectionProps } from '../../ui/Section';
@@ -33,6 +32,14 @@ export const ProductShelf = (props: ProductShelfProps) => {
 	const { products } = useProducts(searchProps);
 	const { isMobile } = useDevice();
 	const id = useId();
+	const shelfRef = useRef<HTMLDivElement>(null);
+	const itemList = useShelfItemList(shelfRef, products, {
+		id: itemListId,
+		name: itemListName,
+		title,
+		fallbackId: 'product_shelf',
+		fallbackName: 'Prateleira de Produtos',
+	});
 
 	if (products.length === 0) return <Loader />;
 
@@ -41,7 +48,7 @@ export const ProductShelf = (props: ProductShelfProps) => {
 
 	return (
 		<Section {...sectionProps} className="flex justify-center px-4">
-			<div className="container-center group/shelf flex flex-col gap-4" id={id}>
+			<div className="container-center group/shelf flex flex-col gap-4" id={id} ref={shelfRef}>
 				<div className="relative flex w-full items-center justify-center">
 					{title ? <h2 className="font-lato text-neutral-0 text-2xl font-extrabold">{title}</h2> : null}
 					{seeMore?.href && seeMore?.description ? (
@@ -68,32 +75,15 @@ export const ProductShelf = (props: ProductShelfProps) => {
 										<ProductCard
 											product={product}
 											index={index}
-											selectItemList={{
-												id: itemListId ?? 'product_shelf',
-												name: itemListName ?? title ?? 'Prateleira de Produtos',
-											}}
-											onWishlistAdd={() => {
-												const { price } = getProductPricing(product);
-												sendAnalyticsEvent({
-													name: 'add_to_wishlist',
-													params: {
-														items: [
-															mapProductToAnalyticsItem({
-																product,
-																item_list_id: itemListId,
-																item_list_name: itemListName,
-															}),
-														],
-														value: price,
-														// @ts-ignore
-														view: {
-															id: itemListId ?? 'product_shelf',
-															name: itemListName ?? title ?? 'Prateleira de Produtos',
-															pageType: 'showcase',
-														},
-													},
-												});
-											}}
+											selectItemList={itemList}
+											onWishlistAdd={() =>
+												sendAddToWishlistEvent({
+													product,
+													index,
+													item_list_id: itemList.id,
+													item_list_name: itemList.name,
+												})
+											}
 										/>
 									</SliderItem>
 								))}

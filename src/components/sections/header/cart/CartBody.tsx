@@ -13,6 +13,9 @@ import { FreeShippingBar } from './FreeShippingBar';
 import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
 import { Loader } from '../../../ui/Loader';
 import { twMerge } from 'tailwind-merge';
+import { installViewCartTracking } from '../../../../sdk/analytics/viewCart';
+
+installViewCartTracking();
 
 export interface CartBodyProps {
 	loading?: boolean;
@@ -184,18 +187,6 @@ export const CartBody = ({
 										data-deco="buy-button"
 										className="btn-block bg-success-700 hover:bg-success-600 h-[48px] text-white"
 										disabled={loading || isEmpty}
-										onClick={() => {
-											// sendEvent({
-											// 	name: 'begin_checkout',
-											// 	params: {
-											// 		currency,
-											// 		value: total - discounts,
-											// 		items: items
-											// 			.map((_, index) => itemToAnalyticsItem(index))
-											// 			.filter((x): x is AnalyticsItem => Boolean(x)),
-											// 	},
-											// });
-										}}
 									>
 										Fechar pedido
 									</Button>

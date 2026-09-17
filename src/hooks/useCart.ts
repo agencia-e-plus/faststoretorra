@@ -8,7 +8,7 @@ import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 import { useStockLimitsStore } from './useStockLimitsStore';
-import { type AddToCartAnalyticsContext, sendAddToCartEvent, sendRemoveFromCartEvent } from '../sdk/analytics';
+import { type AddToCartAnalyticsContext, sendAddToCartEvent, sendCartItemDeltaEvent } from '../sdk/analytics';
 
 export interface CartItemImage {
 	url: string;
@@ -22,6 +22,8 @@ export interface CartItemOffered {
 	gtin: string;
 	image: CartItemImage[];
 	brand: { name: string };
+	/** Categorias do produto (orderForm), para os eventos de carrinho. */
+	categories?: string[];
 
 	isVariantOf: {
 		productGroupID: string;
@@ -160,7 +162,11 @@ function installVtexGuard(attempt = 0) {
 
 let pullInFlight: Promise<CartProps> | null = null;
 
-async function pullFromVtex(orderFormId: string): Promise<CartProps> {
+/**
+ * @param hint carrinho proposto/validado — linhas recém-adicionadas ainda não estão no store,
+ * então herdam dele os dados do produto (`isVariantOf`, imagens) em vez do nome cru do orderForm.
+ */
+async function pullFromVtex(orderFormId: string, hint?: CartProps): Promise<CartProps> {
 	if (pullInFlight) {
 		await pullInFlight;
 	}
@@ -180,7 +186,7 @@ async function pullFromVtex(orderFormId: string): Promise<CartProps> {
 			return empty;
 		}
 
-		const next = snapshotToCart(snapshot, current);
+		const next = snapshotToCart(snapshot, current, hint);
 		applyAuthoritativeCart(next, snapshot);
 		return next;
 	})();
@@ -247,7 +253,7 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 		if (validated.items.length > 0) {
 			if (validated.id) {
 				try {
-					const fromVtex = await pullFromVtex(validated.id);
+					const fromVtex = await pullFromVtex(validated.id, proposed);
 					if (fromVtex.items.length > 0) return fromVtex;
 				} catch (error) {
 					console.error(error);
@@ -415,13 +421,11 @@ export function useCart() {
 			);
 
 			const quantityAfter = confirmedItem?.quantity ?? 0;
-			const quantityRemoved = quantityBefore - quantityAfter;
+			const delta = quantityAfter - quantityBefore;
+			const analyticsItem = delta > 0 ? confirmedItem : existingItem;
 
-			if (quantityRemoved > 0 && existingItem) {
-				sendRemoveFromCartEvent({
-					item: existingItem,
-					quantity: quantityRemoved,
-				});
+			if (delta !== 0 && analyticsItem) {
+				sendCartItemDeltaEvent({ item: analyticsItem, delta });
 			}
 
 			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {

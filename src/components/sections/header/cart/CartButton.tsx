@@ -13,11 +13,8 @@ export const CartButton = ({ countSameItems = false }: Props) => {
 
 	const quantity = countSameItems ? items.reduce((acc, item) => acc + item.quantity, 0) : items.length;
 
+	// `view_cart` é disparado por installViewCartTracking (sdk/analytics/viewCart.ts).
 	const onClick = () => {
-		// sendEvent({
-		// 	name: 'view_cart',
-		// 	params: { currency, value: total, items },
-		// });
 		closeAll();
 		setCartVisible(true);
 	};

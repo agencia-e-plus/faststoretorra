@@ -1,9 +1,8 @@
-import { sendAnalyticsEvent } from '@faststore/sdk';
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 
 import { useProducts } from '../../../hooks/useProducts';
-import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
-import { getProductPricing } from '../../../sdk/vtex/product';
+import { gaDataAttributes, sendAddToWishlistEvent } from '../../../sdk/analytics';
+import { useShelfItemList } from '../../../sdk/analytics/useShelfItemList';
 import { SearchProps } from '../../../sdk/vtex/search';
 import { ProductCard } from '../../common/product-card';
 import { BannerLink } from '../../ui/BannerLink';
@@ -15,19 +14,6 @@ import { SliderJS } from '../../ui/slider/SliderJS';
 
 const DESKTOP_BANNER = { width: 604, height: 589 };
 const MOBILE_BANNER = { width: 414, height: 370 };
-
-function bannerGaAttributes(ga?: GAEvent): Record<string, string> {
-	if (!ga) return {};
-
-	const out: Record<string, string> = {};
-	if (ga.eventType) out['data-ga-event-type'] = ga.eventType;
-	if (ga.promotionID) out['data-ga-promotion-id'] = ga.promotionID;
-	if (ga.promotionName) out['data-ga-promotion-name'] = ga.promotionName;
-	if (ga.locationID) out['data-ga-location-id'] = ga.locationID;
-	if (ga.creativeName) out['data-ga-creative-name'] = ga.creativeName;
-	if (ga.creativeSlot) out['data-ga-creative-slot'] = ga.creativeSlot;
-	return out;
-}
 
 export interface BannerShelfProps {
 	sectionProps: SectionProps;
@@ -51,7 +37,7 @@ const BannerShelfImage = ({
 	href,
 	gaEvent,
 }: Pick<BannerShelfProps, 'desktopSrc' | 'mobileSrc' | 'alt' | 'href' | 'gaEvent'>) => {
-	const gaAttrs = bannerGaAttributes(gaEvent);
+	const gaAttrs = gaDataAttributes(gaEvent);
 	const picture = (
 		<picture>
 			<source
@@ -112,6 +98,14 @@ export const BannerShelf = (props: BannerShelfProps) => {
 	} = props;
 	const { products, isLoading } = useProducts(searchProps);
 	const id = `torra-banner-shelf-${useId().replace(/:/g, '')}`;
+	const shelfRef = useRef<HTMLDivElement>(null);
+	const itemList = useShelfItemList(shelfRef, products, {
+		id: itemListId,
+		name: itemListName,
+		title,
+		fallbackId: 'banner_shelf',
+		fallbackName: 'Banner Shelf',
+	});
 
 	if (isLoading) {
 		return (
@@ -148,6 +142,7 @@ export const BannerShelf = (props: BannerShelfProps) => {
 
 						<div
 							id={id}
+							ref={shelfRef}
 							className="relative grid translate-x-[9px] grid-cols-[48px_1fr_48px] bg-white px-[10px] py-[10px] lg:translate-x-0 lg:px-1 lg:py-0"
 						>
 							<Slider className="carousel col-span-full row-start-2 row-end-5 items-start gap-x-[9px]">
@@ -160,32 +155,15 @@ export const BannerShelf = (props: BannerShelfProps) => {
 										<ProductCard
 											product={product}
 											index={index}
-											selectItemList={{
-												id: itemListId ?? 'banner_shelf',
-												name: itemListName ?? title ?? 'Banner Shelf',
-											}}
-											onWishlistAdd={() => {
-												const { price } = getProductPricing(product);
-												sendAnalyticsEvent({
-													name: 'add_to_wishlist',
-													params: {
-														items: [
-															mapProductToAnalyticsItem({
-																product,
-																item_list_id: itemListId,
-																item_list_name: itemListName,
-															}),
-														],
-														value: price,
-														// @ts-ignore
-														view: {
-															id: itemListId ?? 'banner_shelf',
-															name: itemListName ?? title ?? 'Banner Shelf',
-															pageType: 'showcase',
-														},
-													},
-												});
-											}}
+											selectItemList={itemList}
+											onWishlistAdd={() =>
+												sendAddToWishlistEvent({
+													product,
+													index,
+													item_list_id: itemList.id,
+													item_list_name: itemList.name,
+												})
+											}
 										/>
 									</SliderItem>
 								))}

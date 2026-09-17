@@ -31,6 +31,21 @@
 			"runtimeExecutable": "node",
 			"runtimeArgs": [".playwright-mcp/static-server.js"],
 			"port": 4599
+		},
+		{
+			"name": "faststore-3100",
+			"runtimeExecutable": "bash",
+			"runtimeArgs": [
+				"-c",
+				"bun run deco:runtime && npx concurrently 'npx faststore dev . noop 3100' 'bun run start:tailwind'"
+			],
+			"port": 3100
+		},
+		{
+			"name": "faststore-serve-3100",
+			"runtimeExecutable": "bash",
+			"runtimeArgs": ["-c", "cd .faststore && npx next start -p 3100"],
+			"port": 3100
 		}
 	]
 }

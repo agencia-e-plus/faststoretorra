@@ -26,11 +26,6 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 
 		const next = await addItem(product, selectedSkuId, availableQuantity, {
 			categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
-			view: {
-				id: 'product_details',
-				name: 'Página de Produto',
-				pageType: 'PDP',
-			},
 		});
 		if (next.items.length > 0) {
 			setCartVisible(true);

@@ -1,0 +1,9 @@
+[      15ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/feminino:0
+[     110ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR/feminino.json:0
+[     120ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/api/graphql?operationName=ValidateSession&operationHash=8c3a5999496e227f167e9dc79697e6c478d48a9e:0
+[     126ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR/feminino.json:0
+[     134ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR/feminino.json:0
+[     313ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR/app-torra.json?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe+o+App+-+Home+Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr&slug=app-torra:0
+[     316ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR.json:0
+[     346ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://www.googletagmanager.com/gtm.js?id=GTM-PGVW3R29:0
+[    5218ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:60284/_next/data/1zbCVAewKHHxZfD5qQ3Hj/pt-BR/institucional/politica-de-entrega.json?slug=institucional&slug=politica-de-entrega:0

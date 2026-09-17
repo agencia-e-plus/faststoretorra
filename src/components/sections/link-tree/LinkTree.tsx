@@ -1,3 +1,4 @@
+import { gaDataAttributes } from '../../../sdk/analytics/promotion';
 import { Section, SectionProps } from '../../ui/Section';
 
 const PONTOS_WHITE_SRC = 'https://decoims.com/lojastorra-2/3e866920-f9ee-43a6-abc9-0f58d5870a58/pontos.svg';
@@ -28,19 +29,6 @@ export interface LinkTreeProps {
 	avatar?: string;
 	titleRedes?: string;
 	social?: LinkTreeSocial[];
-}
-
-function linkTreeGaAttributes(ga?: GAEvent): Record<string, string> {
-	if (!ga) return {};
-
-	const out: Record<string, string> = {};
-	if (ga.eventType) out['data-ga-event-type'] = ga.eventType;
-	if (ga.promotionID) out['data-ga-promotion-id'] = ga.promotionID;
-	if (ga.promotionName) out['data-ga-promotion-name'] = ga.promotionName;
-	if (ga.locationID) out['data-ga-location-id'] = ga.locationID;
-	if (ga.creativeName) out['data-ga-creative-name'] = ga.creativeName;
-	if (ga.creativeSlot) out['data-ga-creative-slot'] = ga.creativeSlot;
-	return out;
 }
 
 export const LinkTree = ({
@@ -77,7 +65,7 @@ export const LinkTree = ({
 				<main className="w-full max-w-[400px]">
 					<ul className="flex flex-col items-center justify-center gap-4">
 						{links?.map((link) => {
-							const gaAttrs = linkTreeGaAttributes(link.gaEvent);
+							const gaAttrs = gaDataAttributes(link.gaEvent);
 
 							return (
 								<li key={link.href} className="links w-full">
@@ -123,7 +111,7 @@ export const LinkTree = ({
 					<h3 className="text-neutral-1 text-1xl text-center leading-none lg:text-2xl">{titleRedes}</h3>
 					<ul className="bottom-[49px] flex w-full max-w-[680px] flex-row justify-center rounded-[12px] bg-white/90 px-0 py-0 lg:px-6 lg:py-4">
 						{social?.map((item) => {
-							const gaAttrs = linkTreeGaAttributes(item.gaEvent);
+							const gaAttrs = gaDataAttributes(item.gaEvent);
 
 							return (
 								<li key={item.href} className="mb-6 p-3 ease-out">

@@ -1,7 +1,6 @@
 import { twMerge } from 'tailwind-merge';
 import { usePDP } from '@faststore/core';
-import { sendAnalyticsEvent } from '@faststore/sdk';
-import { mapProductToAnalyticsItem } from '../../../sdk/analytics';
+import { getCategoriesFromBreadcrumb, sendAddToWishlistEvent } from '../../../sdk/analytics';
 import { useViewItem } from '../../../sdk/analytics/useViewItem';
 import { useGlobalConfig } from '../../../hooks/useGlobalConfig';
 import { usePDPContext, type PDPContext } from '../../../hooks/usePDPContext';
@@ -46,7 +45,7 @@ export const ProductDetailsInfo = ({
 	shippingVariant,
 	renderOnlyShipping,
 }: ProductDetailsInfoProps) => {
-	const { product, isUnavailable } = usePDPContext();
+	const { product, isUnavailable, selectedSkuId } = usePDPContext();
 	const { data: pdpData } = usePDP() as PDPContext;
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
@@ -108,21 +107,13 @@ export const ProductDetailsInfo = ({
 					<WishlistButton
 						productID={product.sku}
 						productGroupID={product.isVariantOf.productGroupID}
-						onProductAdded={() => {
-							sendAnalyticsEvent({
-								name: 'add_to_wishlist',
-								params: {
-									items: [mapProductToAnalyticsItem({ product })],
-									value: price,
-									// @ts-ignore
-									view: {
-										id: 'product_details',
-										name: 'Página de Produto',
-										pageType: 'PDP',
-									},
-								},
-							});
-						}}
+						onProductAdded={() =>
+							sendAddToWishlistEvent({
+								product,
+								selectedSkuId: selectedSkuId ?? undefined,
+								categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
+							})
+						}
 					/>
 				</div>
 			</div>
