@@ -50,10 +50,9 @@ lighthouserc.js
 
 lt.log
 
-#MD
-*.md
+# Nao ignorar *.md: a regra anterior bloqueava CLAUDE.md, AGENTS.md, docs/ e as
+# skills em .claude/, entao a documentacao do projeto se perdia em clones novos.
 
-#Claude
-./claude
+#Cursor
 ./cursor
 
