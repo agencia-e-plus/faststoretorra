@@ -281,21 +281,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "polosleve3pague2_dpto-masculino"
+            "promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-masculino"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-07-20T11:59:00.000Z",
-                "end": "2026-08-10T02:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-29T02:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/b6a65378-4a25-4aa7-9061-c08a57adc006/1920x350px---polos-1.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/76a00a27-d1d8-490c-a20b-2a5182644a1a/570x650ox---polos-1.jpg",
-          "alt": "Dia dos pais polos leve 3 pague 2",
-          "href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
+          "alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
+          "href": "/5906?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
@@ -1184,21 +1184,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "polospaisl3p2_dpto-camisetas-masculino"
+            "promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-camisetas-masculino"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-07-20T11:59:00.000Z",
-                "end": "2026-08-10T02:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T12:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/7ba45599-69f4-4494-b2c3-c30f4e6c387b/1920x350px---polos-1.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/39da11f5-e514-4c9e-ab3d-5bb3c4ac445d/570x650ox---polos-1.jpg",
-          "alt": "Dia dos pais polos leve 3 pague 2",
-          "href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
+          "alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
+          "href": "/5906?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         }
       ],
       "preload": false,
