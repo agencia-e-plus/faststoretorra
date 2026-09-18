@@ -56,6 +56,51 @@ export const getProductPricing = (product: Product) => {
 /** Threshold to show remaining units on the PDP (exclusive). */
 export const LOW_STOCK_THRESHOLD = 10;
 
+/** Valor do catálogo/IS quando a VTEX não expõe estoque real (paridade Deco `inventoryLevel: 10000`). */
+export const CATALOG_STOCK_SENTINEL = 10_000;
+
+const getOfferQuantityForSeller = (
+	offers: StoreOffer[] | undefined,
+	sellerId: string,
+): number | undefined => {
+	if (!offers?.length) return undefined;
+
+	const offer =
+		offers.find(({ seller }) => seller.identifier === sellerId) ??
+		offers.find(({ availability }) => availability === 'https://schema.org/InStock') ??
+		offers[0];
+
+	const quantity = offer?.quantity;
+	if (typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0) {
+		return undefined;
+	}
+
+	if (quantity >= CATALOG_STOCK_SENTINEL) return undefined;
+
+	return quantity;
+};
+
+/** Estoque publicado no catálogo para o SKU (mesma fonte que o Deco na PDP — não simulação checkout). */
+export const getSkuCatalogQuantity = (
+	product: Product | undefined,
+	skuId: string | undefined,
+	sellerId = '1',
+): number | undefined => {
+	if (!product || !skuId) return undefined;
+
+	const variants = product.isVariantOf?.skuVariants?.allVariantProducts ?? [];
+	const variant = variants.find(({ productID }) => productID === skuId);
+	const fromVariant = getOfferQuantityForSeller(variant?.offers?.offers, sellerId);
+
+	if (fromVariant != null) return fromVariant;
+
+	if (product.sku === skuId || product.id === skuId) {
+		return getOfferQuantityForSeller(product.offers?.offers, sellerId);
+	}
+
+	return undefined;
+};
+
 export const isLowStock = (quantity?: number): quantity is number =>
 	typeof quantity === 'number' && quantity > 0 && quantity < LOW_STOCK_THRESHOLD;
 
@@ -100,19 +145,103 @@ export const getProductProperties = <T extends string>(
 	return result;
 };
 
+const SIZE_SPEC_NAME = 'Tamanho';
+
+type SkuVariantProduct = NonNullable<
+	NonNullable<NonNullable<Product['isVariantOf']>['skuVariants']>['allVariantProducts']
+>[number];
+
+const getTamanhoFromSlugsMap = (
+	productID: string,
+	slugsMap: Record<string, string> | undefined,
+): string | undefined => {
+	if (!slugsMap) return undefined;
+
+	const prefix = `${SIZE_SPEC_NAME}-`;
+
+	for (const [key, slug] of Object.entries(slugsMap)) {
+		if (!key.startsWith(prefix)) continue;
+		if (slug.endsWith(`-${productID}`) || slug.endsWith(productID)) {
+			return key.slice(prefix.length);
+		}
+	}
+
+	return undefined;
+};
+
+const getVariantTamanho = (
+	variant: SkuVariantProduct,
+	options: {
+		slugsMap?: Record<string, string>;
+		availableTamanhos: string[];
+		variantCount: number;
+	},
+): string | undefined => {
+	const fromSpecification = variant.additionalProperty?.find(
+		(property) =>
+			property.name === SIZE_SPEC_NAME &&
+			property.valueReference === 'SPECIFICATION' &&
+			typeof property.value === 'string' &&
+			property.value.length > 0,
+	)?.value;
+
+	if (fromSpecification) return fromSpecification;
+
+	const customTamanho = variant.customProperties?.find(
+		(property) => typeof property.name === 'string' && property.name.toLowerCase() === SIZE_SPEC_NAME.toLowerCase(),
+	);
+
+	const customValues = normalizePropertyValues(customTamanho?.values);
+	if (customValues.length === 1) return customValues[0];
+
+	const fromSlugsMap = getTamanhoFromSlugsMap(variant.productID, options.slugsMap);
+	if (fromSlugsMap) return fromSlugsMap;
+
+	const { name } = variant;
+	if (name && name.toLowerCase() !== 'un') return name;
+
+	if (options.variantCount === 1 && options.availableTamanhos.length === 1) {
+		return options.availableTamanhos[0];
+	}
+
+	return undefined;
+};
+
+const isSkuVariantInStock = (variant: SkuVariantProduct) =>
+	variant.offers?.offers?.some(
+		({ availability, quantity }) =>
+			availability === 'https://schema.org/InStock' || (quantity ?? 0) > 0,
+	) ?? false;
+
+/** Lista tamanhos para seletor de SKU (paridade com Deco `useProductSpecs` / spec Tamanho). */
 export const getProductSizes = (product: Product) => {
 	const { isVariantOf } = product;
 	const { skuVariants } = isVariantOf ?? {};
 	const allSizes = skuVariants?.allVariantProducts ?? [];
-	const availableSizes = (skuVariants?.allVariantsByName ?? []) as { Tamanho?: string[] };
+	const slugsMap = skuVariants?.slugsMap as Record<string, string> | undefined;
+	const availableTamanhos = normalizePropertyValues(
+		(skuVariants?.allVariantsByName as { Tamanho?: unknown } | undefined)?.Tamanho,
+	);
 
-	return allSizes.map(({ name, productID }) => {
-		const { Tamanho: sizes = [] } = availableSizes;
+	const sizes = allSizes.map((variant) => {
+		const { name, productID } = variant;
+		const size =
+			getVariantTamanho(variant, {
+				slugsMap,
+				availableTamanhos,
+				variantCount: allSizes.length,
+			}) ?? name;
+
+		const hasOffers = Boolean(variant.offers?.offers?.length);
+		const inStock = hasOffers ? isSkuVariantInStock(variant) : availableTamanhos.includes(size);
 
 		return {
-			size: name,
+			size,
 			skuId: productID,
-			inStock: sizes.includes(name),
+			inStock,
 		};
 	});
+
+	const withoutPlaceholderUn = sizes.filter(({ size }) => size.toLowerCase() !== 'un');
+	return withoutPlaceholderUn.length > 0 ? withoutPlaceholderUn : sizes;
 };

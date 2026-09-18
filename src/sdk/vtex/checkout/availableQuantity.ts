@@ -29,7 +29,7 @@ export type SkuAvailableQuantityItem = {
 /**
  * Probes Checkout simulation with `LOW_STOCK_THRESHOLD` units per SKU.
  * Intelligent Search hides real inventory (AvailableQuantity = 10000).
- * If Checkout returns fewer units than the probe, that value is the real remaining stock.
+ * If Checkout returns fewer units than the probe, that value is used as cart cap (PDP usa catálogo).
  */
 export async function getCheckoutAvailableQuantities(
 	skuIds: string[],
@@ -61,14 +61,20 @@ export async function getCheckoutAvailableQuantities(
 	const data = (await response.json()) as SimulationResponse;
 	const items = data.items ?? [];
 
-	return unique.map((skuId, index) => {
-		const match = items.find((item) => String(item.id) === skuId) ?? items[index];
+	return unique.map((skuId) => {
+		const match = items.find((item) => String(item.id) === skuId);
 		const quantity = match?.quantity;
 
-		return {
-			skuId,
-			quantity: typeof quantity === 'number' && Number.isFinite(quantity) ? quantity : null,
-		};
+		if (typeof quantity !== 'number' || !Number.isFinite(quantity)) {
+			return { skuId, quantity: null };
+		}
+
+		// Só expõe estoque baixo quando o checkout não consegue atender o probe completo.
+		if (quantity >= LOW_STOCK_THRESHOLD) {
+			return { skuId, quantity: null };
+		}
+
+		return { skuId, quantity };
 	});
 }
 
