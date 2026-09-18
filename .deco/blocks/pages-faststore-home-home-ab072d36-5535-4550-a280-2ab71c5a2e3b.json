@@ -408,9 +408,9 @@
                 "urlRegex": "/"
               },
               {
-                "end": "2026-09-16T11:59:00.000Z",
+                "start": "2026-09-21T11:59:00.000Z",
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z"
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
@@ -418,47 +418,47 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "3 Bodies por R$29,99_home_retangulo1",
+                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/ac26aa71-8825-4608-b7be-796ac26f1ebc-web-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/92cfbbac-3165-4da3-99f2-4c3973c139b5-web-4.jpg",
-                "alt": "3 Bodies por R$29,99",
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/eec5e2b6-7115-4642-bad7-497c8aab4d18-web-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/76dfae68-8e5d-473f-8266-f7378441c0cd-web-1-copiar-4.jpg",
+                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
+                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
+                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
+                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": " Vestidinhos a partir de R$19,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/881f5dbc-2f40-4cab-b478-44b7b80e818e-web-1-copiar-vestidos.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/896ed97b-72c9-4bc6-82e3-f5dad07f81b9-web-1-copiar-vestidos.jpg",
+                "alt": " Vestidinhos a partir de R$19,99",
+                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=vestidos&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Bodies > 3 por 29,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/6acd9532-81c2-4a13-8cad-379a11e0dd5f-web-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/9d02154d-3c2f-4e43-b51f-cff9c351f649-web-1-copiar-4.jpg",
+                "alt": "Bodies > 3 por 29,99",
                 "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Calçados com até 30%off_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/62ea66cd-58ed-4eb3-a8fc-f90bd09129e0-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/cfdb4c7c-aeb4-48be-9f72-0c76a9363634-web-1.jpg",
-                "alt": "Calçados com até 40%off",
-                "href": "/calcados"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Renove seu quarto - a partir de 15% Off_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/6c4e3af9-ec5f-4c38-af27-575999dc83e8-web-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/6c4e3af9-ec5f-4c38-af27-575999dc83e8-web-2.jpg",
-                "alt": "Renove seu quarto - a partir de 15% Off",
-                "href": "/5871?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": " Banho - 25%Off na 2° peça_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/4ed0aef0-76da-4f83-ac86-2c96be8532ac-web-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/fd52c85b-d71a-4a89-ae99-ac6caf9d6753-web-3.jpg",
-                "alt": " Banho - 25%Off na 2° peça",
-                "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
               }
             ],
             "itemsPerDevice": {
@@ -486,7 +486,7 @@
               "center": true,
               "size": "Grande"
             },
-            "title": "OFERTAS DA SEMANA"
+            "title": "DIA DAS CRIANÇAS"
           }
         },
         {
