@@ -1,12 +1,21 @@
+'use client';
+
+import { useSession_unstable as useSession } from '@faststore/core/experimental';
+
 export const useUser = () => {
-	// TODO: Obter dados da API de usuário
+	const session = useSession();
+	const person = session?.person;
+	const isLoggedIn = Boolean(person?.id);
 
 	return {
+		isLoggedIn,
 		user: {
-			value: {
-				email: 'teste@teste.com',
-				givenName: 'John',
-			},
+			value: isLoggedIn
+				? {
+						email: person?.email ?? undefined,
+						givenName: person?.givenName ?? undefined,
+					}
+				: undefined,
 		},
 	};
 };
