@@ -6,8 +6,7 @@ export interface UserProps {
 	isWhite?: boolean;
 }
 export const User = ({ isWhite }: UserProps) => {
-	const { user } = useUser();
-	const isLoggedIn = !!user.value?.email;
+	const { user, isLoggedIn } = useUser();
 
 	return (
 		<div

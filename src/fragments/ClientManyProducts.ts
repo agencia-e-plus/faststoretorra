@@ -17,6 +17,22 @@ export const fragment = gql(`
 				edges {
 					node {
 						...ProductSummary_product
+						isVariantOf {
+							skuVariants {
+								allVariantProducts {
+									productID
+									offers {
+										offers {
+											availability
+											quantity
+											seller {
+												identifier
+											}
+										}
+									}
+								}
+							}
+						}
 						offers {
 							lowPrice
 							lowPriceWithTaxes

@@ -194,6 +194,26 @@
 				{
 					"target": false,
 					"gaEvent": {
+						"promotionName": "lp-dia-das-criancas_rotativo1",
+						"locationID": "Top_Full_Banner"
+					},
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "date",
+								"start": "2026-09-16T11:59:00.000Z",
+								"end": "2026-09-21T11:59:00.000Z"
+							}
+						]
+					},
+					"desktop": "https://decoims.com/lojastorra-2/2026/09/b4b43494-4a4f-480b-8743-42d10a0c7ab1-1920x550_brinde_desk.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/2026/09/47e71320-85cb-4c19-b636-b2dae3722efb-570_650_brinde_app.jpg",
+					"alt": "Dia das Crianças",
+					"href": "/dia-das-criancas"
+				},
+				{
+					"target": false,
+					"gaEvent": {
 						"promotionName": "Camiseta Infantil 1ª por R$19,99 e 2ª por R$9,99_rotativo1",
 						"locationID": "Top_Full_Banner"
 					},
@@ -767,6 +787,25 @@
 					"mobile": "https://decoims.com/lojastorra-2/2026/09/9ea340a9-49e5-426c-aa18-75d36a1611a6-570x650px-mobile.jpg",
 					"href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
 					"alt": "Todo Inverno até 50% Off + 10% na 2° peça"
+				},
+				{
+					"target": false,
+					"gaEvent": {
+						"promotionName": "outlet_home-middle1"
+					},
+					"matcherConfig": {
+						"matchers": [
+							{
+								"start": "2026-09-18T11:59:00.000Z",
+								"matcherType": "date",
+								"end": "2026-09-21T11:59:00.000Z"
+							}
+						]
+					},
+					"desktop": "https://decoims.com/lojastorra-2/2026/09/992a4d97-ede8-4766-829f-30e7b57ff47e-1920x350px_.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/2026/09/1c2e70d0-ee73-46bd-ab57-c06a7b63e0db-570x650px-mobile.jpg",
+					"href": "/outlet",
+					"alt": "OuTLET"
 				}
 			],
 			"interval": 0,
