@@ -773,21 +773,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Todo Inverno até 50% Off + 10% na 2° peça_home-middle1"
+            "promotionName": "Conjuntinhos a partir de R$19,99_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-08T11:59:00.000Z",
+                "start": "2026-09-21T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-09-14T11:59:00.000Z"
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/c27a00a9-1a5c-45e2-aaea-28020a6ba492-1920x550px-copiar-2.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/9ea340a9-49e5-426c-aa18-75d36a1611a6-570x650px-mobile.jpg",
-          "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-          "alt": "Todo Inverno até 50% Off + 10% na 2° peça"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/fb75ca7e-c37d-43ac-9938-6e20a2c6531c-1920x350_brinde_desk-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/10e9b007-2ce3-4b25-bcc8-97842820e6b8-570_650_brinde_app.jpg",
+          "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1",
+          "alt": "Conjuntinhos a partir de R$19,99"
         },
         {
           "target": false,
@@ -928,21 +928,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "L3P2 Lingerie_home-full"
+            "promotionName": " Toalha Personagem R$49,99 > por R$39,99_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-08-24T11:59:00.000Z",
+                "start": "2026-09-21T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-08-31T11:59:00.000Z"
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/08/1ff553bf-42a1-465c-89cc-e87d8de97f9c-1920x350px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/08/d01a0e8d-31fc-4a2a-9397-f62e319c2e0f-570x650px-mobile.jpg",
-          "alt": "Leve 3Pague 2 Lingerie",
-          "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/33447845-0a94-4f9b-adb0-ae4cd2a86f6a-1920x350px-full_middle-copiar-3.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/d43da6b3-5c1c-4bc5-991f-f11560c1b400-570x650px-mobile-copiar-3.jpg",
+          "alt": " Toalha Personagem R$49,99 > 2° peça por R$39,99",
+          "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "interval": 0,
