@@ -165,7 +165,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/esporte/esporte-feminino?page=1$"
+            "urlRegex": "/esporte/esporte-feminino$"
           }
         ]
       },
@@ -173,24 +173,33 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "esporte-fem_esporte-e-fitness-fem_rotativo1"
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
           },
-          "desktop": "https://decoims.com/lojastorra-2/9d36d2fa-6735-48d8-8418-6a49eb8ac900/1920x350px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/d711814e-56a1-417a-8a35-66e5141a3fed/570x650px-mob.jpg",
-          "alt": "Monte seu look - itens a partir de R$59,99",
-          "href": "/5264?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-21T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-28T12:00:00.000Z"
+              }
+            ]
+          }
         }
       ],
       "preload": false,
       "interval": 8,
-      "label": "/esporte/esporte-feminino?page=1"
+      "label": "/esporte/esporte-feminino"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/esporte/esporte-masculino?page=1$"
+            "urlRegex": "/esporte/esporte-masculino$"
           }
         ]
       },
@@ -198,17 +207,26 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "esporte-masc_esporte-e-fitness-masc_rotativo1"
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
           },
-          "desktop": "https://decoims.com/lojastorra-2/05c7d2d6-c332-49a1-877e-e8cdfb20b9f0/1920x350px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/ef1360d4-26f8-4380-a9e1-ca7d71f39832/570x650px-mob.jpg",
-          "alt": "Monte seu look - itens a partir de R$59,99",
-          "href": "/esporte/esporte-masculino?page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-21T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-28T12:00:00.000Z"
+              }
+            ]
+          }
         }
       ],
       "preload": false,
       "interval": 8,
-      "label": "/esporte/esporte-masculino?page=1"
+      "label": "/esporte/esporte-masculino"
     },
     {
       "matcherConfig": {
@@ -1664,21 +1682,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Esporte 25% OFF_dpto-esporte"
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_dpto-esporte"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-11T18:00:00.000Z",
-                "end": "2026-08-31T11:59:00.000Z"
+                "start": "2026-09-21T18:00:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/4b005e41-db9c-4894-9cf7-87a812a648ef/1920x350px--full_middle-esporte.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/186ceff5-78b5-4b1c-8b28-b6d04f98568b/570x650px-mobile-esporte.jpg",
-          "alt": "Liquida Esporte com até 50%off",
-          "href": "/5845?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": false,
