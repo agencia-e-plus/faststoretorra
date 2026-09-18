@@ -59,8 +59,13 @@ export const LOW_STOCK_THRESHOLD = 10;
 /** Valor do catálogo/IS quando a VTEX não expõe estoque real (paridade Deco `inventoryLevel: 10000`). */
 export const CATALOG_STOCK_SENTINEL = 10_000;
 
+/** Campos mínimos de oferta usados para estoque (variantes trazem só esses campos no fragment). */
+type OfferStockInfo = Pick<StoreOffer, 'availability' | 'quantity'> & {
+	seller: Pick<StoreOffer['seller'], 'identifier'>;
+};
+
 const getOfferQuantityForSeller = (
-	offers: StoreOffer[] | undefined,
+	offers: OfferStockInfo[] | undefined | null,
 	sellerId: string,
 ): number | undefined => {
 	if (!offers?.length) return undefined;
@@ -147,9 +152,16 @@ export const getProductProperties = <T extends string>(
 
 const SIZE_SPEC_NAME = 'Tamanho';
 
+/**
+ * `additionalProperty`/`customProperties` só vêm preenchidos se o fragment consultar esses campos
+ * em `allVariantProducts`; tipados como opcionais para os fallbacks (slugsMap/name) cobrirem a ausência.
+ */
 type SkuVariantProduct = NonNullable<
 	NonNullable<NonNullable<Product['isVariantOf']>['skuVariants']>['allVariantProducts']
->[number];
+>[number] & {
+	additionalProperty?: { name: string; value: string; valueReference: string }[] | null;
+	customProperties?: { name: string; values: unknown }[] | null;
+};
 
 const getTamanhoFromSlugsMap = (
 	productID: string,
@@ -209,8 +221,7 @@ const getVariantTamanho = (
 
 const isSkuVariantInStock = (variant: SkuVariantProduct) =>
 	variant.offers?.offers?.some(
-		({ availability, quantity }) =>
-			availability === 'https://schema.org/InStock' || (quantity ?? 0) > 0,
+		({ availability, quantity }) => availability === 'https://schema.org/InStock' || (quantity ?? 0) > 0,
 	) ?? false;
 
 /** Lista tamanhos para seletor de SKU (paridade com Deco `useProductSpecs` / spec Tamanho). */
