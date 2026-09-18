@@ -24,122 +24,142 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Semana do Cliente - Outlet até50% off com: +10% na 2° peça; +15% na 3° peça_rotativo1",
+            "promotionName": "lp-dia-das-criancas_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-14T12:00:00.000Z",
-                "end": "2026-09-16T12:00:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/b112254d-3486-4fb5-a5d9-6581988fd6de-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/62c4dc8a-5855-4ad4-ba2f-470628ff05e0-570x650px-mobile.jpg",
-          "alt": "Semana do Cliente - Outlet até50% off com: +10% na 2° peça; +15% na 3° peça",
-          "href": "/outlet"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/9ada1030-6698-402e-8ddb-166b4ca3e7da-1920x550_brinde_desk2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/20ace020-ad3a-4158-9126-236bec255ac4-570_650_brinde_app2.jpg",
+          "alt": "Dia das Crianças",
+          "href": "/dia-das-criancas"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Outlet_rotativo5",
+            "promotionName": "Camiseta Infantil 1ª por R$19,99 e 2ª por R$9,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-14T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/cfe05a6f-87b6-40b5-9757-d222fa085be2-1920x550px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/af5ed50d-276c-42ba-bd56-5e839f77b60a-570x650px-mobile.jpg",
-          "alt": "Outlet até 50% off",
-          "href": "/outlet"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/be7df2a0-ba1a-4874-94df-133d2aa63038-1920x550_camiseta_desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/9510bb0e-be4c-4a4b-9787-ba81b4f97c34-570_650_camiseta_app.jpg",
+          "alt": "Camiseta Infantil 1ª por R$19,99 e 2ª por R$9,99",
+          "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Novidades - Fem +  TG + Calçados a partir de R$29,99_rotativo1",
+            "promotionName": "Chegou! a partir de R$13,99_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-16T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/f09e3764-2a51-4598-8851-9613ac460fb7-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/c235d7d9-d79d-4348-b43d-9f63510a8d44-570x650px-mobile.jpg",
-          "alt": "Novidades - Fem +  TG + Calçados a partir de R$29,99",
-          "href": "/5888?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/3c12249d-f24c-4c12-8352-88b35657930e-1920x550px-copiar-3.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/5f243827-07b6-45ac-9768-aecd8e880620-570x650px-mobile-copiar.jpg",
+          "alt": "Chegou! a partir de R$13,99",
+          "href": "/5902?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Novidades - Masc +  TG + Calçados a partir de R$29,99_rotativo2",
+            "promotionName": "All Jeans a partir de R$ 39,99_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-16T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/309d3df5-1596-48fb-995a-f50fcbe89115-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/4b3b4dd5-4a22-4726-919a-4999f5c7bc13-570x650px-mobile.jpg",
-          "alt": "Novidades - Masc +  TG + Calçados a partir de R$29,99",
-          "href": "/5889?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/3c12249d-f24c-4c12-8352-88b35657930e-1920x550px-copiar-3.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/5f243827-07b6-45ac-9768-aecd8e880620-570x650px-mobile-copiar.jpg",
+          "alt": "All Jeans a partir de R$ 39,99",
+          "href": "/jeans"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Lookinhos da Estação a partir de R$11,99_rotativo3",
+            "promotionName": "Tênis a partir de R$79,99_rotativo5",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-16T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/9a0605b4-1c8c-4a0d-92bf-a4262e1ea857-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/666a6b67-baa4-4b70-90c6-84008165450c-570x650px-mobile.jpg",
-          "alt": "Lookinhos da Estação a partir de R$11,99",
-          "href": "/5887?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/5aba074f-fb80-4c8b-a0ec-979ccdd9a1dd-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/2882f3f8-f4fd-442d-bb8d-138f0eda91d5-570x650px-mobile.jpg",
+          "alt": "Tênis a partir de R$79,99",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=feminino&filter.subcategorias=tenis&filter.genero=masculino&page=1"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Calçados Fem, Masc e Inf a partir R$ 29,99_rotativo4",
+            "promotionName": "Sandálias e Rasteiras a partir de R$29,99_rotativo6",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-08T11:59:00.000Z",
-                "end": "2026-09-16T11:59:00.000Z"
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/de3996fc-b2fc-4877-9379-321b5ca82d70-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/88dfb712-c746-43e0-a63c-2275c0a625d3-570x650px-mobile.jpg",
-          "alt": "Calçados Fem, Masc e Inf a partir R$ 29,99",
-          "href": "/calcados"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/dc843d30-9f29-4420-a0bc-e44e32d0e741-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/4fb0d9df-b194-4bdc-b510-a46cff23f464-570x650px-mobile.jpg",
+          "alt": "Sandálias e Rasteiras a partir de R$29,99",
+          "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.subcategorias=rasteirinhas&filter.subcategorias=sandalias&filter.genero=feminino&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Tudo para o seu quarto - 2° 20% Off_rotativo7",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/79f92a9c-afe6-4235-bc63-f38f61e98b94-1920x550px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/3e5ba0a3-07e2-440d-8797-c98c12a43dc8-570x650px-mobile.jpg",
+          "alt": "Tudo para o seu quarto - 2° 20% Off",
+          "href": "/5898?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
@@ -160,36 +180,6 @@
           "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/afefc06b-6403-489e-b6aa-056ee9df69dc___4a4f2becdf94d60e5d865d0c7b7e3d5d.jpg",
           "alt": "SPACE",
           "href": "/hello-kitty"
-        },
-        {
-          "__resolveType": "website/flags/multivariate.ts",
-          "variants": [
-            {
-              "value": {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "dia das criancas_rotativo1",
-                  "locationID": "Top_Full_Banner"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "matcherType": "date",
-                      "start": "2026-09-16T11:59:00.000Z",
-                      "end": "2026-09-21T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/94f6616f-8448-4897-89b4-16547e99f12b-1920x550_brinde_desk.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/6bf1e5e9-3541-47fe-be98-dd61dc1237d9-570_650_brinde_app.jpg",
-                "alt": "Dia das Crianças",
-                "href": "/dia-das-criancas"
-              },
-              "rule": {
-                "__resolveType": "website/matchers/never.ts"
-              }
-            }
-          ]
         },
         {
           "target": false,
