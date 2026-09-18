@@ -184,7 +184,17 @@
             ]
           }
         }
-      ]
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "40px",
+          "marginBottom": "30px"
+        },
+        "mobile": {
+          "marginTop": "40px",
+          "marginBottom": "30px"
+        }
+      }
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
@@ -204,7 +214,7 @@
             "itemsPerDevice": {
               "mobile": 1,
               "tablet": 3,
-              "desktop": 4
+              "desktop": 3
             },
             "arrowControl": {
               "type": "v2"
@@ -272,7 +282,8 @@
                   ]
                 }
               }
-            ]
+            ],
+            "center": true
           },
           "titleOptions": {
             "title": "CONHEÇA TAMBÉM",
@@ -289,17 +300,6 @@
           }
         }
       ]
-    },
-    {
-      "__resolveType": "site/sections/BannerFullWidth.tsx",
-      "desktop": {
-        "src": "https://decoims.com/lojastorra-2/2026/09/ead58404-5447-4fe6-bb14-e362ea85136c-1920x150px_.jpg"
-      },
-      "mobile": {
-        "src": "https://decoims.com/lojastorra-2/2026/09/222ee1c9-1bfb-49f6-8152-1947089d1b20-500x150px_.jpg"
-      },
-      "alt": "Ofertas Imperdíveis - itens a partir de R$9,99",
-      "href": "/5901?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
