@@ -24,20 +24,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "liquida60off_dpto-feminino_rotativo1"
+            "promotionName": " Blusas e Regatas Femininasl3p2_dpto-feminino_rotativo1"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "end": "2026-08-10T11:50:00.000Z"
+                "end": "2026-09-28T12:00:00.000Z",
+                "start": "2026-09-21T12:00:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/d06919f4-c878-4195-bb70-3153c780907e/1920x350px--full_middle-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/63711944-e048-463e-a9e9-5f5a205d2c45/570x650px-mobile-copiar.jpg",
-          "alt": "Liquida Feminino descontos com até 60%off",
-          "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.genero=feminino"
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/ee415587-de00-4a66-980d-074819b1249f-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/8db3636c-a613-4748-9ae6-e678361a40f2-570x650px-mobile.jpg",
+          "alt": " Blusas e Regatas Femininas Leve 3 Pague 2",
+          "href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": true,
@@ -145,15 +146,15 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-04-07T14:59:00.000Z",
-                "end": "2026-05-11T02:59:00.000Z"
+                "start": "2026-09-21T12:00:00.000Z",
+                "end": "2026-09-28T12:00:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/076128cd-cad0-4858-813e-378ddd9576b1/1920x350px--fem.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/bbd143e4-8cce-45a8-a9ca-b142ca7541a3/570x650px--fem.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/da5f7769-3568-4958-90a2-e7be9e2adb1f-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/2851e197-1a0a-4854-b86f-81b254b466e3-570x650px-mobile.jpg",
           "alt": "Blusas leve 3 pague 2 em lista selecionada",
-          "href": "/5775?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": false,
