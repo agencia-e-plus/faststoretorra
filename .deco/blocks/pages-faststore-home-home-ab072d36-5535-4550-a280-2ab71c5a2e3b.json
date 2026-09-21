@@ -831,7 +831,7 @@
       "title": "Calçados Infantis",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5909"
+        "href": "/5909?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
       "itemListId": "Calçados Infantis_home_bottom",
       "itemListName": "Calçados Infantis_Home Button",
