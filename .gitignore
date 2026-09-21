@@ -33,6 +33,9 @@ yarn-error.log*
 # local env files
 .env*.local
 .env
+# Secrets — NEVER commit. Production secrets live in FastStore WebOps Settings.
+vtex.env
+*.env
 
 # Algolia credential notes / dumps (use vtex.env instead)
 /algolia
