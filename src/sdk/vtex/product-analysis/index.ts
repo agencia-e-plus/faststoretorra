@@ -1,5 +1,6 @@
 import { api, session, storeUrl } from '../../../../discovery.config';
 import { BASE_URL } from '../../../constants';
+import { fetchWithTimeout } from '../../../http-clients/fetchWithTimeout';
 import type { AnalysisCategory, AnalysisPropertyValue, AnalysisSearchResult } from './types';
 
 interface VtexSearchProduct {
@@ -32,7 +33,7 @@ const fetchProductSearch = async (productId: string): Promise<VtexSearchProduct 
 	});
 
 	const url = `${BASE_URL}/api/io/_v/api/intelligent-search/product_search/?${params.toString()}`;
-	const response = await fetch(url, { headers: getHeaders() });
+	const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
 	if (!response.ok) {
 		throw new Error(`Product search failed (${response.status})`);
@@ -100,7 +101,7 @@ const parseCategoriesIds = (product: VtexSearchProduct): string[][] => {
 
 export const fetchProductAnalysisCategoryTree = async (categoryLevels = 3): Promise<AnalysisCategory[]> => {
 	const url = `${BASE_URL}/api/catalog_system/pub/category/tree/${categoryLevels}`;
-	const response = await fetch(url, { headers: getHeaders() });
+	const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
 	if (!response.ok) {
 		throw new Error(`Category tree request failed (${response.status})`);
@@ -111,7 +112,7 @@ export const fetchProductAnalysisCategoryTree = async (categoryLevels = 3): Prom
 
 export const fetchProductAnalysisSimilarProductIds = async (productId: string): Promise<string[]> => {
 	const url = `${BASE_URL}/api/catalog_system/pub/products/crossselling/similars/${productId}`;
-	const response = await fetch(url, { headers: getHeaders() });
+	const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
 	if (!response.ok) {
 		return [];

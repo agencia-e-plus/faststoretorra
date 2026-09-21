@@ -1,5 +1,6 @@
 import { BASE_URL } from '../../constants';
 import { HttpClient } from '../index';
+import { fetchWithTimeout } from '../fetchWithTimeout';
 
 export type MasterDataMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 
@@ -44,7 +45,7 @@ export class VtexMasterDataHttpClient extends HttpClient {
 				headers['REST-Range'] = `resources=${from}-${to}`;
 			}
 
-			const response = await globalThis.fetch(`${BASE_URL}${url}`, {
+			const response = await fetchWithTimeout(`${BASE_URL}${url}`, {
 				method,
 				headers,
 				body: config?.data != null ? JSON.stringify(config.data) : undefined,

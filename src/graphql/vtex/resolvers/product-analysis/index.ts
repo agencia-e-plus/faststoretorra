@@ -1,5 +1,6 @@
 import { fetchProductAnalysisCategoryTree, searchProductAnalysisData } from '../../../../sdk/vtex/product-analysis';
 import type { AnalysisSearchResult } from '../../../../sdk/vtex/product-analysis/types';
+import { resolveOrFallback } from '../resolveOrFallback';
 
 type CategoryTreeArgs = {
 	categoryLevels?: number;
@@ -25,11 +26,15 @@ const mapSearchResult = (result: AnalysisSearchResult) => ({
 export const productAnalysisResolver = {
 	Query: {
 		productAnalysisCategoryTree: async (_: unknown, { categoryLevels = 3 }: CategoryTreeArgs) => {
-			return fetchProductAnalysisCategoryTree(categoryLevels);
+			return resolveOrFallback('productAnalysisCategoryTree', [], () =>
+				fetchProductAnalysisCategoryTree(categoryLevels),
+			);
 		},
 		productAnalysisSearch: async (_: unknown, { productId }: SearchArgs) => {
-			const result = await searchProductAnalysisData(productId);
-			return result ? mapSearchResult(result) : null;
+			return resolveOrFallback('productAnalysisSearch', null, async () => {
+				const result = await searchProductAnalysisData(productId);
+				return result ? mapSearchResult(result) : null;
+			});
 		},
 	},
 };

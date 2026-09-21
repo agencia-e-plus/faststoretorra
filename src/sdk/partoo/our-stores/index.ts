@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from '../../../http-clients/fetchWithTimeout';
 import type { OurStore } from './types';
 
 const API_BASE_URL = 'https://api.partoo.co/v2';
@@ -29,7 +30,7 @@ interface PartooBusiness {
 const getApiToken = () => process.env.PARTOO_API_TOKEN ?? 'e816afbdd38aa323fe74cb987f69211c0b5acf9b6a32b28a';
 
 async function makeRequest(url: string): Promise<unknown> {
-	const response = await fetch(url, {
+	const response = await fetchWithTimeout(url, {
 		headers: {
 			'x-APIKey': getApiToken(),
 		},
