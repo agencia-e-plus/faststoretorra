@@ -491,37 +491,7 @@
       "__resolveType": "BannerMosaic - GrandesMarcas_home"
     },
     {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        }
-      },
-      "title": "Calçados Infantis",
-      "seeMore": {
-        "description": "Ver tudo",
-        "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
-      },
-      "itemListId": "Calçados Infantis_home_bottom",
-      "itemListName": "Calçados Infantis_Home Button",
-      "searchProps": {
-        "type": "advanced",
-        "term": "calçado+infantil",
-        "first": 9,
-        "sort": "release_desc"
-      },
-      "skipLazyLoadingSection": false,
-      "seals": [],
-      "timers": [],
-      "backgroundColors": {
-        "backgroundColor": "#37bc8c",
-        "hoverBackgroundColor": "#1A9C6D"
-      },
-      "__resolveType": "site/sections/ProductShelf.tsx"
+      "__resolveType": "DiaDasCriancas"
     },
     {
       "__resolveType": "website/flags/multivariate/section.ts",
