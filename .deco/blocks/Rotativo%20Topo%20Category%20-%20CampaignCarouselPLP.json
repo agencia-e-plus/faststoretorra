@@ -295,7 +295,7 @@
           "desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
           "alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
-          "href": "/5906?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "href": "/5906?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
