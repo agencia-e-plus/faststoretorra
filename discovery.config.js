@@ -104,7 +104,9 @@ module.exports = {
 	},
 
 	experimental: {
-		optimizeCss: true,
+		// Beasties (critical CSS) roda de forma síncrona em TODO render SSR/ISR e travava o
+		// event loop em produção com PLPs de ~1.7MB (502/504 em massa). Manter desligado.
+		optimizeCss: false,
 		nodeVersion: 24,
 		cypressVersion: 12,
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);

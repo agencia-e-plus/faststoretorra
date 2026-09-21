@@ -185,6 +185,47 @@ function noIndexSectionsFor(settings: Record<string, unknown>): FastStoreSection
 	return [{ $componentKey: NO_INDEX_COMPONENT, data: { skipLazyLoadingSection: true }, name: NO_INDEX_COMPONENT }];
 }
 
+// Sections whose props carry a list of URL-matched entries of which the client renders at
+// most one. The `DescriptionSEOPLP - Category` block holds every category's SEO text
+// (~750KB); shipping all of them on every PLP bloated each page to ~1.7MB of HTML and made
+// uncached PLP renders slow enough to time out in production.
+const URL_MATCHED_LIST_PROPS: Record<string, string> = {
+	DescriptionSEOPLP: 'descriptionsSEOPLPs',
+};
+
+// Same test the client runs (src/sdk/matcher/url.ts + filterMatching): an entry survives when
+// every matcher is a URL matcher that matches the path. Entries with any non-URL matcher, or a
+// regex that fails to compile, are kept so the client still decides them exactly as before.
+function keepForPath(entry: unknown, path: string): boolean {
+	if (!isRecord(entry)) return false;
+	const matchers = isRecord(entry.matcherConfig) ? entry.matcherConfig.matchers : undefined;
+	if (!Array.isArray(matchers)) return true;
+	return matchers.every((matcher) => {
+		if (!isRecord(matcher) || matcher.matcherType !== 'url') return true;
+		if (typeof matcher.urlRegex !== 'string' || !matcher.urlRegex) return true;
+		try {
+			return new RegExp(matcher.urlRegex).test(path);
+		} catch {
+			return true;
+		}
+	});
+}
+
+// PLP content is one memoized template shared by every category URL, so the per-URL trim is
+// applied to a copy at request time, from the slug FastStore passes along with the entry id.
+function trimUrlMatchedLists(page: PageContent, slug: string): PageContent {
+	const path = slug.startsWith('/') ? slug : `/${slug}`;
+	let changed = false;
+	const sections = page.sections.map((section) => {
+		const listProp = URL_MATCHED_LIST_PROPS[section.$componentKey];
+		const list = listProp ? section.data[listProp] : undefined;
+		if (!listProp || !Array.isArray(list)) return section;
+		changed = true;
+		return { ...section, data: { ...section.data, [listProp]: list.filter((entry) => keepForPath(entry, path)) } };
+	});
+	return changed ? { ...page, sections } : page;
+}
+
 const state = {
 	clientCalls: 0,
 	resolvedDocuments: 0,
@@ -658,7 +699,7 @@ function patchClientCP(handler: DecoCmsHandler): void {
 		state.clientCalls++;
 		const page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
 		if (!page) throw notFound(`entry ${params.entryId}`);
-		return page;
+		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
 
 	const getEntryBySlug = async (params: EntryPathParams): Promise<PageContent> => {
@@ -667,7 +708,7 @@ function patchClientCP(handler: DecoCmsHandler): void {
 			? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
 			: null;
 		if (!page) throw notFound(`slug ${params.slug}`);
-		return page;
+		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
 
 	prototype.listEntries = listEntries;
