@@ -27,7 +27,7 @@
           "marginBottom": "16px"
         }
       },
-      "engine": "algolia",
+      "engine": "vtex",
       "seals": [],
       "timers": [],
       "titlesSEOPLPs": [],
@@ -236,7 +236,11 @@
           "label": "Category 4"
         }
       ],
-      "__resolveType": "site/sections/SearchResult.tsx"
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "searchProps": {
+        "first": 36,
+        "sort": "release_desc"
+      }
     },
     {
       "__resolveType": "footer",
