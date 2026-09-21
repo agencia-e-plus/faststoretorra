@@ -56,3 +56,8 @@ lt.log
 #Cursor
 ./cursor
 
+
+# Pastas locais de debug / prompt coding (nao versionar)
+/.playwright-mcp
+/.vscode
+/docs
