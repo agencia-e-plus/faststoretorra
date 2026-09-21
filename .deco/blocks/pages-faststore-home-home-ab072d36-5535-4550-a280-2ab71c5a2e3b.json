@@ -51,8 +51,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-16T11:59:00.000Z",
-                "end": "2026-09-21T11:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
@@ -71,8 +71,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-16T11:59:00.000Z",
-                "end": "2026-09-21T11:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
@@ -96,8 +96,8 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/3c12249d-f24c-4c12-8352-88b35657930e-1920x550px-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/5f243827-07b6-45ac-9768-aecd8e880620-570x650px-mobile-copiar.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/88495e64-ff5c-4203-8be4-813e00fa5899-1920x550px-copiar-5.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/9aadff12-07c8-40df-8565-4e59ca1cfbb4-570x650px-mobile.jpg",
           "alt": "All Jeans a partir de R$ 39,99",
           "href": "/jeans"
         },
@@ -111,8 +111,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-16T11:59:00.000Z",
-                "end": "2026-09-21T11:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
@@ -131,8 +131,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-16T11:59:00.000Z",
-                "end": "2026-09-21T11:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
@@ -151,8 +151,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-16T11:59:00.000Z",
-                "end": "2026-09-21T11:59:00.000Z"
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
               }
             ]
           },
