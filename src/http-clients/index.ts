@@ -1,3 +1,5 @@
+import { fetchWithTimeout } from './fetchWithTimeout';
+
 interface PostData extends Record<string, unknown> {}
 
 interface MethodBaseProps {
@@ -29,7 +31,7 @@ export class HttpClient {
 		const finalUrl = `${this.baseUrl}${url}`;
 
 		try {
-			const response = await fetch(finalUrl, {
+			const response = await fetchWithTimeout(finalUrl, {
 				...options,
 				headers: { ...this.defaultHeaders, ...options?.headers },
 			});

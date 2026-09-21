@@ -1,5 +1,6 @@
 import { session } from '../../../../discovery.config';
 import { BASE_URL } from '../../../constants';
+import { fetchWithTimeout } from '../../../http-clients/fetchWithTimeout';
 import { LOW_STOCK_THRESHOLD } from '../product';
 
 function getSalesChannel(): string {
@@ -42,17 +43,20 @@ export async function getCheckoutAvailableQuantities(
 
 	if (unique.length === 0) return [];
 
-	const response = await fetch(`${BASE_URL}/api/checkout/pub/orderForms/simulation?sc=${getSalesChannel()}`, {
-		method: 'POST',
-		headers: {
-			Accept: 'application/json',
-			'Content-Type': 'application/json',
+	const response = await fetchWithTimeout(
+		`${BASE_URL}/api/checkout/pub/orderForms/simulation?sc=${getSalesChannel()}`,
+		{
+			method: 'POST',
+			headers: {
+				Accept: 'application/json',
+				'Content-Type': 'application/json',
+			},
+			body: JSON.stringify({
+				items: unique.map((id) => ({ id, quantity: LOW_STOCK_THRESHOLD, seller })),
+				country: 'BRA',
+			}),
 		},
-		body: JSON.stringify({
-			items: unique.map((id) => ({ id, quantity: LOW_STOCK_THRESHOLD, seller })),
-			country: 'BRA',
-		}),
-	});
+	);
 
 	if (!response.ok) {
 		return unique.map((skuId) => ({ skuId, quantity: null }));

@@ -5,20 +5,23 @@ import {
 	getOrderFormTotals,
 } from '../../../../sdk/vtex/checkout/coupon';
 import { masterdataCouponExists } from '../../../../sdk/vtex/masterdata/coupon';
+import { resolveOrFallback } from '../resolveOrFallback';
 
 export const couponResolver = {
 	Query: {
+		// A stalled Master Data / Checkout upstream degrades the coupon read to a safe
+		// default instead of breaking the cart page; the apply mutation still surfaces errors.
 		masterdataCouponExists: async (_: unknown, args: { name: string }): Promise<boolean> => {
-			return masterdataCouponExists(args.name);
+			return resolveOrFallback('masterdataCouponExists', false, () => masterdataCouponExists(args.name));
 		},
 		orderFormCoupon: async (_: unknown, args: { orderFormId: string }): Promise<string | null> => {
-			return getOrderFormCoupon(args.orderFormId);
+			return resolveOrFallback('orderFormCoupon', null, () => getOrderFormCoupon(args.orderFormId));
 		},
 		orderFormTotals: async (_: unknown, args: { orderFormId: string }) => {
-			return getOrderFormTotals(args.orderFormId);
+			return resolveOrFallback('orderFormTotals', null, () => getOrderFormTotals(args.orderFormId));
 		},
 		orderFormSnapshot: async (_: unknown, args: { orderFormId: string }) => {
-			return getOrderFormSnapshot(args.orderFormId);
+			return resolveOrFallback('orderFormSnapshot', null, () => getOrderFormSnapshot(args.orderFormId));
 		},
 	},
 	Mutation: {

@@ -1,5 +1,6 @@
 import { api, session, storeUrl } from '../../../discovery.config';
 import { BASE_URL } from '../../constants';
+import { fetchWithTimeout } from '../fetchWithTimeout';
 import type { IntelligentSearchFacetsResult } from '../../sdk/vtex/search/types';
 
 const POLICY_KEY = 'trade-policy';
@@ -155,7 +156,7 @@ export class VtexIntelligentSearchHttpClient {
 			.join('/');
 
 		const url = `${this.baseUrl}/facets/${pathname}?${params.toString()}`;
-		const response = await fetch(url, { headers: this.getHeaders() });
+		const response = await fetchWithTimeout(url, { headers: this.getHeaders() });
 
 		if (!response.ok) {
 			const body = await response.text();
