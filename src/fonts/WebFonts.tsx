@@ -18,10 +18,10 @@ function WebFonts() {
 				}}
 			/>
 			<style dangerouslySetInnerHTML={{ __html: CRITICAL_LAYOUT_CSS }} />
-			<link rel="preconnect" href="https://torrafaststore.vtexassets.com" crossOrigin="" />
-			<link rel="dns-prefetch" href="https://torrafaststore.vtexassets.com" />
+			{/* O preconnect para `{storeId}.vtexassets.com` já sai do `_document` do core; repetir aqui
+			    só consumia uma das ~4 origens que o browser prioriza. `dns-prefetch` ao lado de um
+			    `preconnect` para o mesmo host também é redundante — o preconnect já resolve o DNS. */}
 			<link rel="preconnect" href="https://decoims.com" crossOrigin="" />
-			<link rel="dns-prefetch" href="https://decoims.com" />
 			<link rel="preconnect" href="https://fonts.googleapis.com" />
 			<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 			<link rel="preload" as="style" href={LATO_STYLESHEET} />

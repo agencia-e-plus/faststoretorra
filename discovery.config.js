@@ -45,7 +45,7 @@ module.exports = {
 			symbol: 'R$',
 		},
 		locale: 'pt-BR',
-		channel: '{"salesChannel":1,"regionId":""}',
+		channel: '{"salesChannel":"1","regionId":""}',
 		country: 'BRA',
 		deliveryMode: null,
 		addressType: null,
@@ -104,6 +104,7 @@ module.exports = {
 	},
 
 	experimental: {
+		optimizeCss: true,
 		nodeVersion: 24,
 		cypressVersion: 12,
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);

@@ -4,7 +4,7 @@ Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com
 
 - **Frontend**: componentes React e CSS gerado a partir de `tailwind.css`.
 - **CMS**: seções descritas por schemas nos componentes; o arquivo `cms/faststore/sections.json` é gerado para o fluxo FastStore.
-- **Ícones**: SVGs em `icons/` viram sprite em `public/sprites.svg` e tipos em `src/components/ui/IconTypes.ts`.
+- **Ícones**: SVGs em `icons/` viram sprites em `public/` e tipos em `src/components/ui/IconTypes.ts`, consumidos pelo componente `Icon`.
 
 ---
 
@@ -76,8 +76,14 @@ bun run icons
 
 O script `scripts/generate-icons.ts`:
 
-- Lê os `.svg` em `icons/`, monta `<symbol id="…">` e grava **`public/sprites.svg`**.
-- Gera **`src/components/ui/IconTypes.ts`** (`icons` + tipo `AvailableIcons`).
+- Lê os `.svg` em `icons/` e monta `<symbol id="…">`, preservando os atributos e o desenho de cada arquivo.
+- Grava **`public/sprites-ui.svg`** com os nomes encontrados como literais em `src/components/` e `.deco/blocks/`, e **`public/sprites-extra.svg`** com os demais. Símbolos que compartilham IDs ou referências SVG ficam juntos.
+- Mantém **`public/sprites.svg`** com o catálogo completo para compatibilidade com páginas em cache e referências diretas existentes.
+- Gera **`src/components/ui/IconTypes.ts`** (`icons`, tipo `AvailableIcons` e lista `extraIcons`).
+
+Use `<Icon id="NomeDoIcone" />`: o componente escolhe o sprite automaticamente, mantendo todos os nomes disponíveis, inclusive valores dinâmicos ou vindos do CMS. Rode `bun run icons` novamente ao adicionar SVGs ou alterar os ícones usados nos componentes e no conteúdo local. Não edite os sprites ou tipos gerados manualmente.
+
+Os SVGs ficam diretamente em `public/` para serem copiados pelo FastStore CLI, cujo filtro de arquivos públicos também verifica os nomes das pastas.
 
 Cada SVG deve ser um documento `<svg>…</svg>` válido; a abertura vira `<symbol id="NomeDoArquivo">`.
 

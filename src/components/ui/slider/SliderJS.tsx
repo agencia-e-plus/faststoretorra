@@ -9,6 +9,13 @@ export interface Props {
 	goToCallback?: (goTo: (index: number) => void) => void;
 	/** When set, each dot maps to a "page" of this many slides (mosaic). */
 	dotPageStride?: number;
+	/**
+	 * Quando `false`, nenhum observer/timer é instalado. Serve para tracks que existem no DOM mas
+	 * estão escondidas por CSS (ex.: o alert-carousel renderiza mobile e desktop e o breakpoint
+	 * decide qual aparece) — sem isso a track invisível mantém um IntersectionObserver e um
+	 * setInterval rodando para sempre sobre uma subárvore `display:none`.
+	 */
+	enabled?: boolean;
 }
 
 const ATTRIBUTES = {
@@ -45,10 +52,7 @@ const intersectionX = (element: DOMRect, container: DOMRect): number => {
 	return element.width;
 };
 
-// as any are ok in typeguard functions
-const isHTMLElement = (x: Element): x is HTMLElement =>
-	// deno-lint-ignore no-explicit-any
-	typeof (x as any).offsetLeft === 'number';
+const isHTMLElement = (x: Element): x is HTMLElement => x instanceof HTMLElement;
 
 const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }: Props) => {
 	const root = document.getElementById(rootId);
@@ -150,13 +154,17 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	const goToItem = (index: number) => {
 		const item = items.item(index);
 
-		if (step) step.textContent = String(index + 1);
-
 		if (!isHTMLElement(item)) {
 			console.warn(`Element at index ${index} is not an html element. Skipping carousel`);
 
 			return;
 		}
+
+		const sliderEl = slider as HTMLElement;
+		const targetLeft =
+			sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
+
+		if (step) step.textContent = String(index + 1);
 
 		currentIndex = index;
 		items.forEach((element) => element.removeAttribute('data-active'));
@@ -169,10 +177,6 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 			setDisabled(prevButtons, !infinite && currentIndex === 0);
 			setDisabled(nextButtons, !infinite && currentIndex === items.length - 1);
 		}
-
-		const sliderEl = slider as HTMLElement;
-		const targetLeft =
-			sliderEl.scrollLeft + item.getBoundingClientRect().left - sliderEl.getBoundingClientRect().left;
 
 		slider.scrollTo({
 			top: 0,
@@ -315,11 +319,12 @@ export const SliderJS = ({
 	oneByOne = false,
 	goToCallback,
 	dotPageStride,
+	enabled = true,
 }: Props) => {
-	useEffect(
-		() => setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride }),
-		[rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride],
-	);
+	useEffect(() => {
+		if (!enabled) return undefined;
+		return setup({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride });
+	}, [rootId, scroll, interval, infinite, oneByOne, goToCallback, dotPageStride, enabled]);
 
 	return <div className="hidden" data-slider-controller-js={rootId} />;
 };

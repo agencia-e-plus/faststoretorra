@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { memo, useId } from 'react';
 import { Logo } from '../../ui/Logo';
 import { Section, SectionProps } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
@@ -8,7 +8,6 @@ import { MenuProps } from './menu';
 import { DesktopMenu } from './menu/desktop';
 import { Searchbar } from './search-bar';
 import { User } from './user';
-import { CRITICAL_LAYOUT_CSS } from '../../../fonts/critical-layout-css';
 import { useScroll } from '../../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart, CartDrawer } from './cart';
@@ -24,7 +23,7 @@ export interface HeaderProps {
 	useAlgoliaAutocomplete?: boolean;
 }
 
-export const Header = (props: HeaderProps) => {
+export const Header = memo((props: HeaderProps) => {
 	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
@@ -35,8 +34,6 @@ export const Header = (props: HeaderProps) => {
 			className="group/header border-primary-500 z-header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
-			{/* Backup se o CSS crítico do head ainda não tiver sido parseado. */}
-			<style dangerouslySetInnerHTML={{ __html: CRITICAL_LAYOUT_CSS }} />
 			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
@@ -116,4 +113,4 @@ export const Header = (props: HeaderProps) => {
 			<div aria-hidden="true" data-header-spacer="" />
 		</Section>
 	);
-};
+});

@@ -8,6 +8,7 @@ import { SearchResultSearchProps } from '../../../sdk/vtex/search';
 import { TitleSEO, type TextSEO } from './TitleSEO';
 import { getCategoriesFromBreadcrumb } from '../../../sdk/analytics';
 import { useViewItemList } from '../../../sdk/analytics/useViewItemList';
+import { SEARCH_RESULTS_LIST, getSearchTermFromPath, useSearchEvent } from '../../../sdk/analytics/useSearchEvent';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { ProductGallery } from './ProductGallery';
 import { EmptySearch, type NotFoundBannerItem } from './empty-search';
@@ -54,20 +55,19 @@ export const SearchResult = (props: SearchResultProps) => {
 	const breadcrumbList = resolveSearchResultBreadcrumb(useBreadcrumb(), searchProps);
 	const [showSkeleton, setShowSkeleton] = useState(true);
 	const galleryRef = useRef<HTMLDivElement>(null);
-	const listName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
-	const listId = slugify(listName, { lower: true });
-	const categories = useMemo(
-		() => getCategoriesFromBreadcrumb({ breadcrumbList }),
-		[breadcrumbList],
-	);
+	const searchTerm = useMemo(() => getSearchTermFromPath(asPath), [asPath]);
+	const isSearchPage = searchTerm !== null;
+	const breadcrumbListName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
+	const listName = isSearchPage ? SEARCH_RESULTS_LIST.name : breadcrumbListName;
+	const listId = isSearchPage ? SEARCH_RESULTS_LIST.id : slugify(breadcrumbListName, { lower: true });
+	useSearchEvent(searchTerm);
+	const categories = useMemo(() => getCategoriesFromBreadcrumb({ breadcrumbList }), [breadcrumbList]);
 	const listingKey = useMemo(
 		() =>
 			[
 				asPath,
 				sort,
-				...selectedFacets
-					.map((facet) => `${facet.key}:${facet.value}`)
-					.sort((a, b) => a.localeCompare(b)),
+				...selectedFacets.map((facet) => `${facet.key}:${facet.value}`).sort((a, b) => a.localeCompare(b)),
 			].join('|'),
 		[asPath, sort, selectedFacets],
 	);

@@ -49,3 +49,10 @@ algolia.local
 lighthouserc.js
 
 lt.log
+
+# Nao ignorar *.md: a regra anterior bloqueava CLAUDE.md, AGENTS.md, docs/ e as
+# skills em .claude/, entao a documentacao do projeto se perdia em clones novos.
+
+#Cursor
+./cursor
+

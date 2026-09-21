@@ -31,15 +31,19 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 		image,
 		brand: { name: item.brandName ?? previousOffered?.brand?.name ?? '' },
 		additionalProperty: previousOffered?.additionalProperty ?? [],
-		isVariantOf: previousOffered?.isVariantOf ?? {
-			productGroupID: item.productId ?? '',
-			name: item.name ?? '',
-			skuVariants: {
-				activeVariations: null,
-				slugsMap: slugMapFromDetailUrl(item.detailUrl, item.sku),
-				availableVariations: null,
-			},
-		},
+		categories: item.categories?.length ? item.categories : previousOffered?.categories,
+		// Carrinhos antigos guardaram `isVariantOf.name` com o tamanho — o nome limpo do orderForm corrige.
+		isVariantOf: previousOffered?.isVariantOf
+			? { ...previousOffered.isVariantOf, name: item.productName ?? previousOffered.isVariantOf.name }
+			: {
+					productGroupID: item.productId ?? '',
+					name: item.productName ?? item.name ?? '',
+					skuVariants: {
+						activeVariations: null,
+						slugsMap: slugMapFromDetailUrl(item.detailUrl, item.sku),
+						availableVariations: null,
+					},
+				},
 	};
 
 	return {
@@ -55,12 +59,14 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 	};
 }
 
-export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps): CartProps {
+export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps, hint?: CartProps): CartProps {
 	return {
 		...current,
 		id: snapshot.orderFormId,
 		items: snapshot.items.map((item) => {
-			const previous = current.items.find((candidate) => sameSkuSeller(candidate, item));
+			const previous =
+				current.items.find((candidate) => sameSkuSeller(candidate, item)) ??
+				hint?.items.find((candidate) => sameSkuSeller(candidate, item));
 			return toCartItem(item, previous);
 		}),
 	};

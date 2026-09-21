@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { useCrossSellingProducts } from '../../../hooks/useCrossSellingProducts';
 import { useCart } from '../../../hooks/useCart';
 import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useUI } from '../../../hooks/useUI';
 import { formatPrice } from '../../../sdk/format';
+import { useViewItemList } from '../../../sdk/analytics/useViewItemList';
 import { Product, getProductPricing, getProductSizes } from '../../../sdk/vtex/product';
 import { Button } from '../../ui/Button';
 import { Icon } from '../../ui/Icon';
@@ -35,6 +36,8 @@ const getSlotPrice = (slot: BuyTogetherSlotState) => {
 	return price;
 };
 
+const BUY_TOGETHER_LIST = { item_list_id: 'buy_together', item_list_name: 'Compre Junto' };
+
 const getCrossSellingKey = (products: Product[]) =>
 	products.map((item) => item.isVariantOf?.productGroupID ?? item.id).join(',');
 
@@ -58,6 +61,17 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 	const [slots, setSlots] = useState<BuyTogetherSlotState[]>([]);
 
 	const isLoading = isPdpLoading || isShowTogetherLoading || isSuggestionsLoading;
+	const sectionRef = useRef<HTMLDivElement>(null);
+	// Slot 0 é o próprio produto da PDP — só as sugestões compõem a lista.
+	const suggestedProducts = useMemo(() => slots.slice(1).map((slot) => slot.activeProduct), [slots]);
+
+	useViewItemList(sectionRef, {
+		products: suggestedProducts,
+		listId: BUY_TOGETHER_LIST.item_list_id,
+		listName: BUY_TOGETHER_LIST.item_list_name,
+		listingKey: currentProductGroupId ?? '',
+		isLoading,
+	});
 
 	useEffect(() => {
 		if (!product) {
@@ -138,9 +152,12 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 	const handleBuyAll = async () => {
 		if (!canBuy || isSyncing) return;
 
-		for (const slot of slots) {
+		for (let slotIndex = 0; slotIndex < slots.length; slotIndex += 1) {
+			const slot = slots[slotIndex];
 			if (slot.selectedSkuId) {
-				await addItem(slot.activeProduct, slot.selectedSkuId);
+				// Slot 0 (produto da PDP) herda a lista do `select_item` de origem.
+				const analytics = slotIndex === 0 ? undefined : { ...BUY_TOGETHER_LIST, index: slotIndex - 1 };
+				await addItem(slot.activeProduct, slot.selectedSkuId, undefined, analytics);
 			}
 		}
 
@@ -155,7 +172,7 @@ export const BuyTogether = ({ sectionProps }: BuyTogetherProps) => {
 
 	return (
 		<Section {...sectionProps}>
-			<div className="mx-auto flex w-full max-w-[1220px] flex-col gap-6 px-4 md:px-0">
+			<div ref={sectionRef} className="mx-auto flex w-full max-w-[1220px] flex-col gap-6 px-4 md:px-0">
 				<div className="flex flex-col items-center gap-y-1 max-sm:items-start lg:items-start">
 					<h2 className="text-neutral-0 text-2xl font-bold">Aproveite e compre junto</h2>
 					<span className="text-neutral-1">Para completar selecione o seu tamanho</span>

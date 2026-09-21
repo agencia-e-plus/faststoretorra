@@ -41,6 +41,8 @@ export const ORDER_FORM_SNAPSHOT_QUERY = gql(`
         detailUrl
         productId
         brandName
+        productName
+        categories
       }
     }
   }

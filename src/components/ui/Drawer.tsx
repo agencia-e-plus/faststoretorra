@@ -1,6 +1,8 @@
-import { HTMLAttributes, useEffect, useId, useRef, useState } from 'react';
+import { createContext, HTMLAttributes, useContext, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
+
+const DrawerPortalContext = createContext(false);
 
 export interface DrawerProps extends HTMLAttributes<HTMLDivElement> {
 	uniqueID?: string;
@@ -28,6 +30,7 @@ export function Drawer({
 	...props
 }: DrawerProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
+	const insideDrawerPortal = useContext(DrawerPortalContext);
 	const [mounted, setMounted] = useState(false);
 
 	useEffect(() => {
@@ -48,12 +51,20 @@ export function Drawer({
 		};
 	}, [onClose]);
 
+	if (asPortal && insideDrawerPortal && !mounted && !open) {
+		return null;
+	}
+
 	const component = (
 		<div
 			data-drawer-open={open ? '' : undefined}
 			className={twMerge('drawer', portalZLevel, openMode === 'rtl' ? 'drawer-end' : undefined, className)}
 			{...props}
 		>
+			{/* Estado do drawer via CSS (`.drawer-toggle`). Não é um controle para o usuário — quem
+			    abre/fecha são o gatilho externo e o `.drawer-overlay`. Fica fora da árvore de
+			    acessibilidade (`aria-hidden` + `tabIndex={-1}`) para não ser anunciado como um
+			    checkbox sem rótulo. O `<label htmlFor>` do overlay continua funcionando normalmente. */}
 			<input
 				id={uniqueID}
 				type="checkbox"
@@ -65,6 +76,8 @@ export function Drawer({
 					}
 				}}
 				ref={inputRef}
+				aria-hidden="true"
+				tabIndex={-1}
 			/>
 			<div className={twMerge('drawer-side', sideClassName)}>
 				{backdrop && <label htmlFor={uniqueID} aria-label="close sidebar" className="drawer-overlay"></label>}
@@ -75,7 +88,10 @@ export function Drawer({
 
 	// SSR / primeiro paint: markup na árvore. Portal só no cliente (evita document no server).
 	if (asPortal && mounted) {
-		return createPortal(component, document.body);
+		return createPortal(
+			<DrawerPortalContext.Provider value={true}>{component}</DrawerPortalContext.Provider>,
+			document.body,
+		);
 	}
 
 	return component;

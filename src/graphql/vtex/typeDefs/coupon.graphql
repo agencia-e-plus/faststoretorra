@@ -41,6 +41,14 @@ type OrderFormItem {
 	detailUrl: String
 	productId: String
 	brandName: String
+	"""
+	Nome do produto sem o sufixo do SKU (tamanho).
+	"""
+	productName: String
+	"""
+	Categorias do produto, da raiz para a folha.
+	"""
+	categories: [String!]!
 }
 
 """

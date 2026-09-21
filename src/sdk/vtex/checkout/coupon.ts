@@ -1,4 +1,5 @@
 import { BASE_URL } from '../../../constants';
+import { stripSkuSuffix } from '../../analytics/item';
 
 export interface OrderFormCouponMessage {
 	code?: string | null;
@@ -31,6 +32,10 @@ export interface OrderFormItem {
 	detailUrl: string | null;
 	productId: string | null;
 	brandName: string | null;
+	/** Nome do produto sem o sufixo do SKU (tamanho). */
+	productName: string | null;
+	/** Árvore de categorias do produto, da raiz para a folha. */
+	categories: string[];
 }
 
 export interface OrderFormSnapshot extends OrderFormTotals {
@@ -55,6 +60,10 @@ interface OrderFormPayloadItem {
 	imageUrl?: string;
 	detailUrl?: string;
 	additionalInfo?: { brandName?: string };
+	/** Ex.: "/1/12/33/" */
+	productCategoryIds?: string;
+	/** Ex.: { "1": "Calçados", "12": "Masculino Calçados", "33": "Tênis" } */
+	productCategories?: Record<string, string>;
 }
 
 interface OrderFormPayload {
@@ -97,6 +106,13 @@ export function parseOrderFormTotals(orderForm: OrderFormPayload): OrderFormTota
 	};
 }
 
+function categoriesFromOrderFormItem(item: OrderFormPayloadItem): string[] {
+	const names = item.productCategories ?? {};
+	const ids = (item.productCategoryIds ?? '').split('/').filter(Boolean);
+
+	return ids.map((id) => names[id]).filter((name): name is string => Boolean(name?.trim()));
+}
+
 export function parseOrderFormItems(orderForm: OrderFormPayload): OrderFormItem[] {
 	return (orderForm.items ?? [])
 		.filter((item) => item.id != null && (item.quantity ?? 0) > 0)
@@ -112,6 +128,8 @@ export function parseOrderFormItems(orderForm: OrderFormPayload): OrderFormItem[
 			detailUrl: item.detailUrl ?? null,
 			productId: item.productId ?? null,
 			brandName: item.additionalInfo?.brandName ?? null,
+			productName: stripSkuSuffix(item.name, item.skuName),
+			categories: categoriesFromOrderFormItem(item),
 		}));
 }
 

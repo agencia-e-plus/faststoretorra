@@ -24,7 +24,11 @@ export function resolveSlides(
 		return {
 			...banner,
 			fetchPriority: isFirst ? (preload ? 'high' : 'auto') : 'low',
-			loading: isFirst ? 'eager' : 'lazy',
+			// Só o slider marcado como `preload` (o herói) carrega eager. Sem o `preload &&`, o
+			// primeiro slide de QUALQUER slider da página disputa banda com a imagem do LCP —
+			// o que passou a acontecer quando o slider abaixo da dobra voltou a ser renderizado
+			// no servidor.
+			loading: isFirst && preload ? 'eager' : 'lazy',
 			deferSrc: !isFirst,
 			layout: {
 				desktop: { width: preset.desktop.width, height: preset.desktop.height },

@@ -1,0 +1,479 @@
+- generic [active] [ref=f47e1]:
+      - generic [ref=f47e2]:
+            - generic [ref=f47e4]:
+                  - generic [ref=f47e5]: Abrir menu
+                  - generic [ref=f47e7]:
+                        - generic [ref=f47e9]:
+                              - button "Previous item" [ref=f47e10] [cursor=pointer]
+                              - list [ref=f47e13]:
+                                    - listitem [ref=f47e14]:
+                                          - link [ref=f47e15] [cursor=pointer]:
+                                                - /url: /app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr
+                                                - img "Cupom APP10" [ref=f47e16]
+                                    - listitem [ref=f47e17]:
+                                          - link [ref=f47e18] [cursor=pointer]:
+                                                - /url: /institucional/politica-de-entrega
+                                                - img "Entrega turbo" [ref=f47e19]
+                              - button "Next item" [disabled] [ref=f47e20] [cursor=pointer]
+                        - generic [ref=f47e23]:
+                              - link "Clube de Afiliados" [ref=f47e24] [cursor=pointer]:
+                                    - /url: https://www.lojastorra.com.br/clube-torra
+                              - link "Blog" [ref=f47e28] [cursor=pointer]:
+                                    - /url: https://blog.lojastorra.com.br
+                              - link "Encontre uma loja" [ref=f47e32] [cursor=pointer]:
+                                    - /url: /encontre-uma-loja
+                              - link "Cartão Torra" [ref=f47e36] [cursor=pointer]:
+                                    - /url: https://fideliza.cartaotorra.com.br
+                              - link "Fale Conosco" [ref=f47e40] [cursor=pointer]:
+                                    - /url: /institucional/fale-conosco
+                  - generic [ref=f47e45]:
+                        - link [ref=f47e46] [cursor=pointer]:
+                              - /url: /
+                              - img "Logo - Lojas Torra" [ref=f47e47]
+                        - generic [ref=f47e49]:
+                              - textbox "Buscar por produto" [ref=f47e50]:
+                                    - /placeholder: O que você procura hoje?
+                              - button "Buscar" [ref=f47e51] [cursor=pointer]
+                        - generic [ref=f47e54]:
+                              - link "ver produtos favoritos" [ref=f47e56] [cursor=pointer]:
+                                    - /url: /wishlist
+                              - link "botão de login" [ref=f47e62] [cursor=pointer]:
+                                    - /url: /_secure/account#/profile
+                              - button "1" [ref=f47e65] [cursor=pointer]
+                  - generic [ref=f47e70]:
+                        - link "Novidades" [ref=f47e72] [cursor=pointer]:
+                              - /url: /novidades
+                        - link "Feminino" [ref=f47e77] [cursor=pointer]:
+                              - /url: /feminino
+                        - link "Masculino" [ref=f47e84] [cursor=pointer]:
+                              - /url: /masculino
+                        - link "Infantil" [ref=f47e91] [cursor=pointer]:
+                              - /url: /infantil
+                        - link "Plus Size" [ref=f47e98] [cursor=pointer]:
+                              - /url: /plus-size
+                        - link "Calçados" [ref=f47e105] [cursor=pointer]:
+                              - /url: /calcados
+                        - link "Casa" [ref=f47e112] [cursor=pointer]:
+                              - /url: /casa
+                        - link "Jeans" [ref=f47e119] [cursor=pointer]:
+                              - /url: /jeans
+                        - link "Básicos" [ref=f47e126] [cursor=pointer]:
+                              - /url: /basicos
+                        - link "Esporte" [ref=f47e133] [cursor=pointer]:
+                              - /url: /esporte
+                        - link "Relógios" [ref=f47e140] [cursor=pointer]:
+                              - /url: /relogios
+                        - link "Beleza" [ref=f47e147] [cursor=pointer]:
+                              - /url: /beleza
+                        - link "Moda Íntima" [ref=f47e154] [cursor=pointer]:
+                              - /url: /moda-intima
+                        - link "Personagens" [ref=f47e161] [cursor=pointer]:
+                              - /url: /personagens
+                        - link "Outlet" [ref=f47e168] [cursor=pointer]:
+                              - /url: /outlet
+            - generic [ref=f47e174]:
+                  - list [ref=f47e176]:
+                        - listitem [ref=f47e177]:
+                              - link "Home" [ref=f47e178] [cursor=pointer]:
+                                    - /url: /
+                        - listitem [ref=f47e181]:
+                              - link "Feminino" [ref=f47e182] [cursor=pointer]:
+                                    - /url: /feminino/
+                        - listitem [ref=f47e185]:
+                              - link "Blusas" [ref=f47e186] [cursor=pointer]:
+                                    - /url: /feminino/blusas/
+                        - listitem [ref=f47e189]:
+                              - link "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom" [ref=f47e190] [cursor=pointer]:
+                                    - /url: /blusa-polo-cropped-moletinho-bordado-new-jersey-marrom-16621000900514-478536/p
+                  - generic [ref=f47e191]:
+                        - generic [ref=f47e194]:
+                              - generic [ref=f47e195]:
+                                    - button "Previous item" [ref=f47e196] [cursor=pointer]
+                                    - generic [ref=f47e199]:
+                                          - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e202] [cursor=pointer]
+                                          - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e205] [cursor=pointer]
+                                          - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e208] [cursor=pointer]
+                                          - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e211] [cursor=pointer]
+                                    - button "Next item" [ref=f47e212] [cursor=pointer]
+                              - generic [ref=f47e215]:
+                                    - list [ref=f47e216]:
+                                          - listitem [ref=f47e217]:
+                                                - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e219]
+                                          - listitem [ref=f47e220]:
+                                                - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e222]
+                                          - listitem [ref=f47e223]:
+                                                - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e225]
+                                          - listitem [ref=f47e226]:
+                                                - img "Cropped-Molet-260192-Gola-N-Jersey-Pg---Marrom" [ref=f47e228]
+                                          - list [ref=f47e229]
+                                    - button "Previous item" [ref=f47e238] [cursor=pointer]
+                                    - button "Next item" [ref=f47e241] [cursor=pointer]
+                                    - generic [ref=f47e244]: Passe o mouse sobre a imagem para dar zoom
+                        - generic [ref=f47e249]:
+                              - generic [ref=f47e250]:
+                                    - heading "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom" [level=1] [ref=f47e251]
+                                    - button "Adicionar à lista de desejos" [ref=f47e254] [cursor=pointer]
+                              - generic [ref=f47e261]:
+                                    - generic [ref=f47e262]:
+                                          - strong [ref=f47e263]: 'Código:'
+                                          - text: '7900381865454'
+                                    - generic [ref=f47e264] [cursor=pointer]
+                              - generic [ref=f47e265]:
+                                    - paragraph [ref=f47e267]: R$ 49,99
+                                    - generic [ref=f47e268]:
+                                          - paragraph [ref=f47e273]:
+                                                - text: Parcele em até
+                                                - strong [ref=f47e274]: 3x
+                                                - text: de
+                                                - strong [ref=f47e275]: R$ 16,66
+                                          - generic [ref=f47e276]: Formas de pagamento
+                              - generic [ref=f47e280]:
+                                    - generic [ref=f47e281]:
+                                          - text: 'Cor:'
+                                          - strong [ref=f47e282]: Bege
+                                    - list [ref=f47e284]:
+                                          - listitem [ref=f47e285]:
+                                                - link "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom Bege":
+                                                      - /url: /blusa-polo-cropped-moletinho-bordado-new-jersey-marrom-16621000900514-478536/p
+                                                      - img "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom"
+                                                      - paragraph: Bege
+                                          - listitem [ref=f47e286]:
+                                                - link [ref=f47e287] [cursor=pointer]:
+                                                      - /url: /camisa-polo-cropped-moletinho-bordado-new-jersey--vies-bege--16621000900503-409655/p
+                                                      - img "Blusa Polo Cropped Moletinho Bordado New Jersey Bege" [ref=f47e288]
+                                                      - paragraph [ref=f47e289]: Bege
+                              - generic [ref=f47e292]:
+                                    - generic [ref=f47e293]: 'Escolha seu tamanho:'
+                                    - generic [ref=f47e295]:
+                                          - list [ref=f47e296]:
+                                                - listitem [ref=f47e297]:
+                                                      - button "PP" [ref=f47e298] [cursor=pointer]
+                                                - listitem [ref=f47e299]:
+                                                      - button "P" [ref=f47e300] [cursor=pointer]
+                                                - listitem [ref=f47e301]:
+                                                      - button "M" [ref=f47e302] [cursor=pointer]
+                                                - listitem [ref=f47e303]:
+                                                      - button "G" [ref=f47e304] [cursor=pointer]
+                                                - listitem [ref=f47e305]:
+                                                      - button "GG" [ref=f47e306] [cursor=pointer]
+                                          - status: Restam 4 unidades
+                              - button "Comprar" [ref=f47e307] [cursor=pointer]
+                              - generic [ref=f47e310]:
+                                    - generic [ref=f47e311]:
+                                          - generic [ref=f47e312]: Calcule o frete
+                                          - generic [ref=f47e314]:
+                                                - textbox "Simular entrega, digite seu CEP" [ref=f47e316]:
+                                                      - /placeholder: Digite seu CEP
+                                                - button "Simular" [ref=f47e317] [cursor=pointer]
+                                    - link "Não sei meu CEP" [ref=f47e319] [cursor=pointer]:
+                                          - /url: https://buscacepinter.correios.com.br/app/endereco/index.php
+                              - generic [ref=f47e320]:
+                                    - heading [level=2] [ref=f47e322]:
+                                          - strong [ref=f47e323]: Descrição do Produto
+                                    - generic [ref=f47e325]:
+                                          - paragraph [ref=f47e326]:
+                                                - strong [ref=f47e327]: Características
+                                                - strong [ref=f47e328]: 'Modelagem:'
+                                                - text: Cropped
+                                                - strong [ref=f47e329]: 'Composição:'
+                                                - text: 50% Algodão, 50% Poliéster
+                                                - strong [ref=f47e330]: 'Cor:'
+                                                - text: Bege
+                                                - strong [ref=f47e331]: 'Marca:'
+                                                - text: Girl TalkProduto Original
+                                          - paragraph [ref=f47e332]:
+                                                - strong [ref=f47e333]: 'Mais detalhes:'
+                                                - text: Blusa feminina confeccionada em moletinho macio e confortável. A peça apresenta modelagem cropped moderna e cheia de estilo, decote polo com abertura em V e mangas curtas com viés destacado. Traz também um charmoso bordado frontal com a inscrição "New Jersey", que faz referência ao conhecido estado norte-americano Nova Jérsei, além de contar com acabamento refinado em costura no tom.
+                                          - paragraph [ref=f47e334]:
+                                                - strong [ref=f47e335]: Modelo veste peça tamanho 36/P
+                                                - strong [ref=f47e336]: 'Medidas do Modelo:'
+                                                - text: 'Altura: 1,79Busto: 84cmCintura: 73cmQuadril: 90cmManequim: 36/P'
+                                          - paragraph [ref=f47e337]:
+                                                - strong [ref=f47e338]: 'Instruções de lavagem:'
+                                                - text: Lavar com temperatura máxima de 40°CNão usar alvejante a base de cloroProibido usar secadoraSecar pendurada sem torcerPassar com temperatura máxima de 110°CNão lavar a seco
+                                          - paragraph
+                                          - paragraph [ref=f47e339]: O tom das cores dos produtos nas fotos podem sofrer variações em decorrência do flash.
+                                    - button "Ver mais" [ref=f47e340] [cursor=pointer]
+            - generic [ref=f47e346]:
+                  - generic [ref=f47e347]:
+                        - heading "Aproveite e compre junto" [level=2] [ref=f47e348]
+                        - generic [ref=f47e349]: Para completar selecione o seu tamanho
+                  - generic [ref=f47e350]:
+                        - listitem [ref=f47e351]:
+                              - list [ref=f47e352]:
+                                    - listitem [ref=f47e353]:
+                                          - generic [ref=f47e354]:
+                                                - generic [ref=f47e355]:
+                                                      - img "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom" [ref=f47e356]
+                                                      - generic [ref=f47e357]:
+                                                            - list [ref=f47e358]:
+                                                                  - listitem [ref=f47e359]:
+                                                                        - button "PP" [disabled] [ref=f47e360]
+                                                                  - listitem [ref=f47e361]:
+                                                                        - button "P" [ref=f47e362] [cursor=pointer]
+                                                                  - listitem [ref=f47e363]:
+                                                                        - button "M" [ref=f47e364] [cursor=pointer]
+                                                                  - listitem [ref=f47e365]:
+                                                                        - button "G" [ref=f47e366] [cursor=pointer]
+                                                                  - listitem [ref=f47e367]:
+                                                                        - button "GG" [ref=f47e368] [cursor=pointer]
+                                                            - generic [ref=f47e369]: Escolha uma opção antes de comprar
+                                                - heading "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom" [level=4] [ref=f47e370]
+                                                - generic [ref=f47e371]: R$ 49,99
+                        - listitem [ref=f47e375]:
+                              - list [ref=f47e376]:
+                                    - listitem [ref=f47e377]:
+                                          - generic [ref=f47e378]:
+                                                - generic [ref=f47e379]:
+                                                      - img "Short Feminino Moletinho Estampa Frontal New Jersey Marrom" [ref=f47e380]
+                                                      - generic [ref=f47e381]:
+                                                            - list [ref=f47e382]:
+                                                                  - listitem [ref=f47e383]:
+                                                                        - button "PP" [disabled] [ref=f47e384]
+                                                                  - listitem [ref=f47e385]:
+                                                                        - button "P" [ref=f47e386] [cursor=pointer]
+                                                                  - listitem [ref=f47e387]:
+                                                                        - button "M" [ref=f47e388] [cursor=pointer]
+                                                                  - listitem [ref=f47e389]:
+                                                                        - button "G" [ref=f47e390] [cursor=pointer]
+                                                                  - listitem [ref=f47e391]:
+                                                                        - button "GG" [ref=f47e392] [cursor=pointer]
+                                                            - generic [ref=f47e393]: Escolha uma opção antes de comprar
+                                                - heading "Short Feminino Moletinho Estampa Frontal New Jersey Marrom" [level=4] [ref=f47e394]
+                                                - generic [ref=f47e395]: R$ 49,99
+                        - generic [ref=f47e399]:
+                              - generic [ref=f47e400]: Compre tudo por
+                              - strong [ref=f47e401]: R$ 99,98
+                              - button "Comprar tudo" [disabled] [ref=f47e402] [cursor=pointer]
+                              - generic [ref=f47e403]: Escolha uma opção antes de comprar
+            - generic [ref=f47e410]:
+                  - generic [ref=f47e411]:
+                        - img "Logo - Lojas Torra" [ref=f47e412]
+                        - generic [ref=f47e414]:
+                              - paragraph [ref=f47e415]:
+                                    - strong [ref=f47e416]: 'Lojas Torra: a moda do preço baixo'
+                              - paragraph
+                              - paragraph [ref=f47e417]: A Torra é uma rede varejista que conta com 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo.
+                              - paragraph [ref=f47e418]: Fundada há 33 anos no coração do Brás, a empresa foi criada com o sonho de transformar
+                              - paragraph [ref=f47e419]: o varejo popular, tornando-se a verdadeira moda do preço baixo!
+                  - generic [ref=f47e421]:
+                        - generic [ref=f47e423]:
+                              - generic [ref=f47e424]: Sobre a Torra
+                              - link "Quem Somos" [ref=f47e427] [cursor=pointer]:
+                                    - /url: /institucional/quem-somos
+                              - link "Nossas Lojas" [ref=f47e428] [cursor=pointer]:
+                                    - /url: /encontre-uma-loja
+                              - link "Trabalhe Conosco" [ref=f47e429] [cursor=pointer]:
+                                    - /url: https://lojastorra.gupy.io/
+                              - link "Política de Privacidade" [ref=f47e430] [cursor=pointer]:
+                                    - /url: /institucional/politica-de-privacidade
+                              - link "Código de Ética & Conduta" [ref=f47e431] [cursor=pointer]:
+                                    - /url: https://torratorra.vteximg.com.br/arquivos/codigo-de-etica-e-conduta-torra.pdf
+                              - link "Novos Fornecedores" [ref=f47e432] [cursor=pointer]:
+                                    - /url: https://l.lojastorra.com.br/novos-fornecedores/
+                              - link "Agendamento de Fornecedores" [ref=f47e433] [cursor=pointer]:
+                                    - /url: https://fornecedor.torratorra.com.br:4100/
+                              - link "Relatório de Transparência" [ref=f47e434] [cursor=pointer]:
+                                    - /url: /relatorio-de-transparencia
+                              - link "Termo de Uso" [ref=f47e435] [cursor=pointer]:
+                                    - /url: /termo-de-uso
+                        - generic [ref=f47e437]:
+                              - generic [ref=f47e438]: Ajuda
+                              - link "Minha Conta" [ref=f47e442] [cursor=pointer]:
+                                    - /url: /_secure/account#/
+                              - link "Meus Pedidos" [ref=f47e443] [cursor=pointer]:
+                                    - /url: /_secure/account#/orders
+                              - link "Política de Pagamento" [ref=f47e444] [cursor=pointer]:
+                                    - /url: /institucional/politica-de-pagamento
+                              - link "Política de Entrega" [ref=f47e445] [cursor=pointer]:
+                                    - /url: /institucional/politica-de-entrega
+                              - link "Regulamentos Promocionais" [ref=f47e446] [cursor=pointer]:
+                                    - /url: /institucional/regulamentos-promocionais
+                              - link "Trocas e Devoluções" [ref=f47e447] [cursor=pointer]:
+                                    - /url: /institucional/trocas-e-devolucoes
+                              - link "Fale Conosco" [ref=f47e448] [cursor=pointer]:
+                                    - /url: /institucional/fale-conosco
+                              - link "Clique e Retire" [ref=f47e449] [cursor=pointer]:
+                                    - /url: /clique-e-retire
+                        - generic [ref=f47e451]:
+                              - generic [ref=f47e452]: Cartão Torra
+                              - generic [ref=f47e456]:
+                                    - list [ref=f47e457]:
+                                          - listitem [ref=f47e458]:
+                                                - link "APP Cartão Torra" [ref=f47e459] [cursor=pointer]:
+                                                      - /url: https://cartaotorra.com.br/
+                                          - listitem [ref=f47e460]:
+                                                - link "2ª via de fatura" [ref=f47e461] [cursor=pointer]:
+                                                      - /url: https://fideliza.cartaotorra.com.br/
+                                          - listitem [ref=f47e462]:
+                                                - link "Faça seu cartão" [ref=f47e463] [cursor=pointer]:
+                                                      - /url: https://www.cartaotorra.com.br/cartao-torra/faca-seu-cartao/
+                                    - generic [ref=f47e464]:
+                                          - heading [level=3] [ref=f47e465]:
+                                                - strong [ref=f47e466]: 'Benefícios:'
+                                          - paragraph
+                                          - paragraph [ref=f47e467]:
+                                                - text: '-'
+                                                - strong [ref=f47e468]: Até 10x sem juros
+                                                - text: em toda Loja Virtual
+                                          - paragraph [ref=f47e469]:
+                                                - text: '-'
+                                                - strong [ref=f47e470]: 10% de desconto
+                                                - text: na primeira compra
+                                          - paragraph [ref=f47e471]:
+                                                - text: '-'
+                                                - strong [ref=f47e472]: Até 40 dias
+                                                - text: para começar a pagar
+                        - generic [ref=f47e474]:
+                              - generic [ref=f47e475]:
+                                    - generic [ref=f47e476]: Coleções especiais
+                                    - link "Baixe o app" [ref=f47e480] [cursor=pointer]:
+                                          - /url: /app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr
+                                    - link "Clube de Afiliados" [ref=f47e481] [cursor=pointer]:
+                                          - /url: /clube-torra
+                                    - link "Black Friday" [ref=f47e482] [cursor=pointer]:
+                                          - /url: /black-friday-lojas-torra
+                                    - link "Cupons Torra" [ref=f47e483] [cursor=pointer]:
+                                          - /url: /cupons-torra
+                                    - link "Promoção de Natal" [ref=f47e484] [cursor=pointer]:
+                                          - /url: https://l.lojastorra.com.br/promocao-natal/
+                              - generic [ref=f47e485]:
+                                    - generic [ref=f47e486]: Certificados
+                                    - link "23986 avaliações reais 23986 avaliações reais" [ref=f47e495] [cursor=pointer]:
+                                          - /url: javascript:;
+                                          - generic [ref=f47e496]:
+                                                - img "23986 avaliações reais" [ref=f47e498]
+                                                - generic [ref=f47e499]: 23986 avaliações reais
+                        - generic [ref=f47e501]:
+                              - link "Encontrar uma loja" [ref=f47e502] [cursor=pointer]:
+                                    - /url: https://www.lojastorra.com.br/encontre-uma-loja
+                              - generic [ref=f47e507]:
+                                    - generic [ref=f47e508]: SAC
+                                    - generic [ref=f47e513]:
+                                          - paragraph [ref=f47e514]:
+                                                - strong [ref=f47e515]: Contato
+                                          - paragraph [ref=f47e516]: (11) 4020-9766
+                                          - paragraph [ref=f47e517]: lojavirtual@lojastorra.com.br
+                                          - paragraph
+                                          - paragraph [ref=f47e518]: Seg. à Sex. das 8h às 17h
+                                          - paragraph [ref=f47e519]: Exceto Feriados
+                  - generic [ref=f47e520]:
+                        - generic [ref=f47e521]:
+                              - generic [ref=f47e522]: FORMAS DE PAGAMENTO
+                              - generic [ref=f47e523]:
+                                    - img "Dinners Club" [ref=f47e524]
+                                    - img "Hipercard" [ref=f47e525]
+                                    - img "American Express" [ref=f47e526]
+                                    - img "Elo" [ref=f47e527]
+                                    - img "MasterCard" [ref=f47e528]
+                                    - img "Visa" [ref=f47e529]
+                                    - img "Torra" [ref=f47e530]
+                                    - img "Pix" [ref=f47e531]
+                        - generic [ref=f47e532]:
+                              - generic [ref=f47e533]: REDES SOCIAIS
+                              - generic [ref=f47e534]:
+                                    - link "Facebook" [ref=f47e535] [cursor=pointer]:
+                                          - /url: https://pt-br.facebook.com/LojasTorra
+                                    - link "Instagram" [ref=f47e539] [cursor=pointer]:
+                                          - /url: https://www.instagram.com/lojastorra
+                                    - link "Tiktok" [ref=f47e543] [cursor=pointer]:
+                                          - /url: https://www.tiktok.com/@lojastorra
+                                    - link "Youtube" [ref=f47e547] [cursor=pointer]:
+                                          - /url: https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg
+                                    - link "Linkedin" [ref=f47e551] [cursor=pointer]:
+                                          - /url: https://br.linkedin.com/company/lojastorra
+                                    - link "Blog" [ref=f47e555] [cursor=pointer]:
+                                          - /url: https://blog.lojastorra.com.br
+                  - generic [ref=f47e559]:
+                        - generic [ref=f47e560]: 'Magazine Torra Torra LTDA | CNPJ: 22.685.030/0001-11'
+                        - generic [ref=f47e561]:
+                              - link [ref=f47e562] [cursor=pointer]:
+                                    - /url: https://www.agenciaeplus.com.br/
+                              - link [ref=f47e565] [cursor=pointer]:
+                                    - /url: https://www.vtex.com/pt-br/
+      - alert [ref=f47e568]
+      - generic:
+            - checkbox "close sidebar"
+      - generic:
+            - checkbox "close sidebar" [checked]
+            - generic [ref=f47e569]:
+                  - generic "close sidebar" [ref=f47e570] [cursor=pointer]
+                  - generic [ref=f47e571]:
+                        - generic [ref=f47e572]:
+                              - generic [ref=f47e573]:
+                                    - generic [ref=f47e574]: Minha Sacola
+                                    - button "1" [ref=f47e575] [cursor=pointer]
+                              - button "Fechar carrinho" [ref=f47e580] [cursor=pointer]
+                        - generic [ref=f47e586]:
+                              - generic [ref=f47e588]:
+                                    - strong [ref=f47e590]: Faltam R$ 150,00 para ganhar frete grátis!
+                                    - generic [ref=f47e591]: '*Apenas para fretes nas regiões Sul e Sudeste'
+                              - generic [ref=f47e594]:
+                                    - generic [ref=f47e597]: R$ 49,99
+                                    - generic [ref=f47e598]: R$ 199,99
+                        - list [ref=f47e599]:
+                              - listitem [ref=f47e600]:
+                                    - generic [ref=f47e601]:
+                                          - link [ref=f47e602] [cursor=pointer]:
+                                                - /url: /blusa-polo-cropped-moletinho-bordado-new-jersey-marrom-16621000900514/p
+                                                - img "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom M" [ref=f47e603]
+                                          - generic [ref=f47e604]:
+                                                - link "Blusa Polo Cropped Moletinho Bordado New Jersey Marrom M" [ref=f47e605] [cursor=pointer]:
+                                                      - /url: /blusa-polo-cropped-moletinho-bordado-new-jersey-marrom-16621000900514/p
+                                                - generic [ref=f47e606]: 'Tamanho: M'
+                                                - generic [ref=f47e607]:
+                                                      - generic [ref=f47e608]: R$ 49,99
+                                                      - generic [ref=f47e611]:
+                                                            - button "Diminuir quantidade do produto para 0" [ref=f47e612] [cursor=pointer]
+                                                            - spinbutton [ref=f47e615]: '1'
+                                                            - button "Aumentar quantidade do produto para 2 unidades" [ref=f47e617] [cursor=pointer]
+                                          - button "remover item do carrinho" [ref=f47e620] [cursor=pointer]
+                        - generic [ref=f47e627]:
+                              - textbox "Simular entrega, digite seu CEP" [ref=f47e629]:
+                                    - /placeholder: Insira o seu CEP
+                              - button "Calcular" [ref=f47e630] [cursor=pointer]
+                        - contentinfo [ref=f47e631]:
+                              - generic [ref=f47e632]:
+                                    - button "Cupom de desconto:" [ref=f47e635]
+                                    - generic [ref=f47e638]:
+                                          - generic [ref=f47e639]: 'Valor da compra:'
+                                          - generic [ref=f47e640]: R$ 49,99
+                              - generic [ref=f47e642]:
+                                    - generic [ref=f47e643]: Subtotal
+                                    - generic [ref=f47e644]: R$ 49,99
+                              - generic [ref=f47e645]:
+                                    - link [ref=f47e646] [cursor=pointer]:
+                                          - /url: /checkout
+                                          - button "Fechar pedido" [ref=f47e647]
+                                    - button "Continuar comprando" [ref=f47e648] [cursor=pointer]
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - generic:
+            - checkbox
+      - text: 'Valide este cupom Você está tentando usar um cupom específico Por favor, realize seu login e tente novamente: Login / Cadastrar'

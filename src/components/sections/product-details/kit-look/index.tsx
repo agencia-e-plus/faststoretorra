@@ -248,7 +248,11 @@ export const KitLook = ({}: KitLookProps) => {
 		if (isSyncing) return;
 
 		for (const { part, selectedSkuId } of selectedParts) {
-			await addItem(part, selectedSkuId);
+			await addItem(part, selectedSkuId, undefined, {
+				item_list_id: 'kit_look',
+				item_list_name: 'Compre o Look',
+				index: parts.indexOf(part),
+			});
 		}
 		setCartVisible(true);
 	};

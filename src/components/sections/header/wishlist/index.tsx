@@ -19,20 +19,23 @@ export const WishlistLink = () => {
 				/>
 			</a>
 			<ul className="dropdown-content bg-primary-700 font-lato top-7 right-1/2 hidden translate-x-1/2 rounded-lg px-[11px] py-1 text-center text-xs text-white shadow-lg group-hover:block">
-				<div
-					style={{
-						position: 'absolute',
-						top: '-10px',
-						right: '50%',
-						transform: 'translateX(50%)',
-						width: '0',
-						height: '0',
-						borderLeft: '10px solid transparent',
-						borderRight: '10px solid transparent',
-						borderBottom: '10px solid #FF5101',
-					}}
-				/>
 				<li>
+					{/* Seta decorativa do tooltip. Fica dentro do <li> porque um <ul> só pode ter <li>
+					    como filho direto; o <li> é `static`, então o offset parent continua sendo o <ul>. */}
+					<div
+						aria-hidden="true"
+						style={{
+							position: 'absolute',
+							top: '-10px',
+							right: '50%',
+							transform: 'translateX(50%)',
+							width: '0',
+							height: '0',
+							borderLeft: '10px solid transparent',
+							borderRight: '10px solid transparent',
+							borderBottom: '10px solid #FF5101',
+						}}
+					/>
 					<span>Favoritos</span>
 				</li>
 			</ul>

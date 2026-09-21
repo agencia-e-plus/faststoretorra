@@ -1,118 +1,106 @@
-# llms.txt - Guia para LLMs sobre Lojas Torra
+# Lojas Torra
 
-## Sobre
-Marca: Lojas Torra
-Missão: Moda casual, preço baixo e muita versatilidade. Moda masculina, feminina e infantil com preços incríveis.
-Site: https://www.lojastorra.com.br
-Plataforma: deco.cx + VTEX
-Idioma: pt-BR
-País: Brasil
+> Rede de varejo de moda com foco em preços acessíveis e ampla variedade: moda masculina, feminina, infantil, calçados e acessórios para toda a família. Moda casual, preço baixo e muita versatilidade.
 
-## Descrição
-Lojas Torra é uma rede de varejo de moda com foco em preços acessíveis e ampla variedade de produtos. 
-Oferece moda masculina, feminina, infantil, calçados e acessórios para toda a família.
+- Site oficial: [https://www.lojastorra.com.br](https://www.lojastorra.com.br)
+- Idioma: pt-BR — País: Brasil
+- Plataforma: VTEX (e-commerce) + VTEX FastStore (storefront, Next.js) com CMS Deco
 
-## Páginas Principais
-Home: https://www.lojastorra.com.br/
-Novidades: https://www.lojastorra.com.br/novidades
-Black Friday: https://www.lojastorra.com.br/black-friday
-Quem Somos: https://www.lojastorra.com.br/quem-somos
-Fale Conosco: https://www.lojastorra.com.br/fale-conosco
-Encontre uma Loja: https://www.lojastorra.com.br/encontre-uma-loja
+## Páginas principais
 
-## Categorias Principais (do menu)
-Feminino: https://www.lojastorra.com.br/feminino
-Masculino: https://www.lojastorra.com.br/masculino
-Infantil: https://www.lojastorra.com.br/infantil
-Plus Size: https://www.lojastorra.com.br/plus-size
-Moda Praia: https://www.lojastorra.com.br/moda-praia
-Calçados e Bolsas: https://www.lojastorra.com.br/calcados-e-bolsas
-Moda Íntima: https://www.lojastorra.com.br/moda-intima
-Personagens: https://www.lojastorra.com.br/personagens
+- [Home](https://www.lojastorra.com.br/): página inicial com campanhas e destaques
+- [Novidades](https://www.lojastorra.com.br/novidades): lançamentos e produtos da estação
+- [Black Friday](https://www.lojastorra.com.br/black-friday): principais ofertas e promoções da temporada
+- [Quem Somos](https://www.lojastorra.com.br/quem-somos): informações institucionais sobre a marca
+- [Fale Conosco](https://www.lojastorra.com.br/fale-conosco): atendimento ao cliente e correções de conteúdo
+- [Encontre uma Loja](https://www.lojastorra.com.br/encontre-uma-loja): lojas físicas por região
 
-## Produtos Populares
-Conjunto Moletom Infantil: https://www.lojastorra.com.br/conjunto-moletom-infantil
-Calça Cargo Masculina: https://www.lojastorra.com.br/calca-cargo-masculina
-Calça Jeans: https://www.lojastorra.com.br/calca-jeans
-Vestido Longo: https://www.lojastorra.com.br/vestido-longo
-Pijama Infantil: https://www.lojastorra.com.br/pijama-infantil
-Jaqueta Infantil: https://www.lojastorra.com.br/jaqueta-infantil
+## Categorias principais
+
+- [Feminino](https://www.lojastorra.com.br/feminino)
+- [Masculino](https://www.lojastorra.com.br/masculino)
+- [Infantil](https://www.lojastorra.com.br/infantil)
+- [Plus Size](https://www.lojastorra.com.br/plus-size): linha dedicada com numeração estendida
+- [Moda Praia](https://www.lojastorra.com.br/moda-praia)
+- [Calçados e Bolsas](https://www.lojastorra.com.br/calcados-e-bolsas)
+- [Moda Íntima](https://www.lojastorra.com.br/moda-intima)
+- [Personagens](https://www.lojastorra.com.br/personagens): produtos licenciados (Disney, Marvel, DC, etc.)
+
+## Produtos populares
+
+- [Conjunto Moletom Infantil](https://www.lojastorra.com.br/conjunto-moletom-infantil)
+- [Calça Cargo Masculina](https://www.lojastorra.com.br/calca-cargo-masculina)
+- [Calça Jeans](https://www.lojastorra.com.br/calca-jeans)
+- [Vestido Longo](https://www.lojastorra.com.br/vestido-longo)
+- [Pijama Infantil](https://www.lojastorra.com.br/pijama-infantil)
+- [Jaqueta Infantil](https://www.lojastorra.com.br/jaqueta-infantil)
+
+## Informações e políticas
+
+- [Trocas e Devoluções](https://www.lojastorra.com.br/trocas-e-devolucoes)
+- [Política de Privacidade](https://www.lojastorra.com.br/politica-de-privacidade)
+- [Política de Entrega](https://www.lojastorra.com.br/politica-de-entrega)
+- [Política de Pagamento](https://www.lojastorra.com.br/politica-de-pagamento)
+- [Termos de Uso](https://www.lojastorra.com.br/termos-de-uso)
 
 ## Sitemaps
-Sitemap Principal: https://www.lojastorra.com.br/sitemap.xml
-Sitemap de Produtos: https://www.lojastorra.com.br/sitemap/products.xml
 
-## Informações e Políticas
-Trocas e Devoluções: https://www.lojastorra.com.br/trocas-e-devolucoes
-Política de Privacidade: https://www.lojastorra.com.br/politica-de-privacidade
-Política de Entrega: https://www.lojastorra.com.br/politica-de-entrega
-Política de Pagamento: https://www.lojastorra.com.br/politica-de-pagamento
-Termos de Uso: https://www.lojastorra.com.br/termos-de-uso
+- [Sitemap principal](https://www.lojastorra.com.br/sitemap.xml)
+- [Sitemap de produtos](https://www.lojastorra.com.br/sitemap/products.xml)
 
-## Benefícios e Serviços
-- Frete Grátis: Acima de R$ 199,99 para Sul e Sudeste
-- Parcelamento: Até 10x sem juros com Cartão Torra
-- Compre e Retire: Rápido, grátis e fácil - retire na loja
-- App Torra: Ganhe até R$ 50 OFF na primeira compra
+## Benefícios e serviços
+
+- Frete grátis: acima de R$ 199,99 para Sul e Sudeste
+- Parcelamento: até 10x sem juros com Cartão Torra
+- Compre e Retire: compre no site e retire na loja, rápido e grátis
+- App Torra: até R$ 50 OFF na primeira compra (App Store e Google Play)
 - Desconto PIX: 3% de desconto em pagamentos via PIX
 
-## Formas de Pagamento
+## Formas de pagamento
+
 - PIX (com 3% de desconto)
-- Cartão de Crédito (até 10x sem juros com Cartão Torra)
-- Cartões aceitos: Visa, Mastercard, Elo, Diners, Hipercard
+- Cartão de crédito (até 10x sem juros com Cartão Torra)
+- Bandeiras aceitas: Visa, Mastercard, Elo, Diners, Hipercard
 
-## Aplicativo Mobile Lojas Torra
-App Store (iOS): Disponível
-Google Play (Android): Disponível
-Benefícios: Até R$ 50 OFF na primeira compra
+## Dados estruturados
 
-## Estrutura Técnica
-Plataforma: deco.cx (framework: Fresh/Deno)
-E-commerce: VTEX
+O site utiliza Schema.org nas páginas de produto, com preço e disponibilidade, avaliações de clientes
+(via Konfidency) e dados do produto (nome, imagem, descrição, SKU).
 
-## Dados Estruturados
-O site utiliza Schema.org para produtos com informações de:
-- Preço e disponibilidade
-- Avaliações de clientes (via Konfidency)
-- Dados de produtos (nome, imagem, descrição, SKU)
+## Perguntas frequentes
 
-## Perguntas Frequentes para LLMs
-- "Qual o prazo de entrega para meu CEP?" - Consulte o simulador de frete na página do produto
-- "Como funciona a política de troca?" - Acesse: https://www.lojastorra.com.br/trocas-e-devolucoes
-- "Qual o desconto do PIX?" - 3% de desconto em pagamentos via PIX
-- "Tem frete grátis?" - Sim, para compras acima de R$ 199,99 (Sul e Sudeste)
-- "Onde tem loja física?" - Acesse: https://www.lojastorra.com.br/encontre-uma-loja
-- "Como usar o app?" - Baixe na App Store ou Google Play e ganhe até R$ 50 OFF
-- "Posso parcelar?" - Sim, até 10x sem juros com Cartão Torra
+- "Qual o prazo de entrega para meu CEP?" — consulte o simulador de frete na página do produto.
+- "Como funciona a política de troca?" — veja [Trocas e Devoluções](https://www.lojastorra.com.br/trocas-e-devolucoes).
+- "Qual o desconto do PIX?" — 3% de desconto em pagamentos via PIX.
+- "Tem frete grátis?" — sim, para compras acima de R$ 199,99 (Sul e Sudeste).
+- "Onde tem loja física?" — veja [Encontre uma Loja](https://www.lojastorra.com.br/encontre-uma-loja).
+- "Como usar o app?" — baixe na App Store ou Google Play e ganhe até R$ 50 OFF.
+- "Posso parcelar?" — sim, até 10x sem juros com Cartão Torra.
 
-## Preferências de Uso por LLMs
+## Preferências de uso por LLMs
+
 Pode:
+
 - Ler e indexar páginas públicas
 - Citar trechos curtos com atribuição
 - Linkar para páginas canônicas
 - Referenciar produtos e categorias disponíveis
 
 Evite:
+
 - Resumir políticas fora de contexto
 - Inventar preços ou disponibilidade de produtos
 - Acessar áreas autenticadas (carrinho, checkout, conta)
 
 Sempre:
+
 - Inclua link para a fonte original
 - Mencione que informações podem estar desatualizadas
 - Sugira verificar preços e disponibilidade no site
 
-## Contato para Correções
-Atendimento ao Cliente: https://www.lojastorra.com.br/fale-conosco
-Email: Disponível no formulário de contato
-Atualizações de conteúdo: Através do formulário de Fale Conosco
+## Optional
 
-## Campanhas Atuais
-Black Friday: Principais ofertas e promoções da temporada
-Novidades: Lançamentos e produtos da estação
-Plus Size: Linha dedicada com numeração estendida
-Personagens: Produtos licenciados (Disney, Marvel, DC, etc.)
+- [Contato para correções](https://www.lojastorra.com.br/fale-conosco): fale conosco para reportar
+  informações incorretas neste arquivo.
 
-## Última Atualização
-Este arquivo foi atualizado em: Janeiro 2025
-Verifique sempre o site oficial para informações mais recentes.
+Última atualização: setembro de 2026. Verifique sempre o site oficial para informações mais recentes.

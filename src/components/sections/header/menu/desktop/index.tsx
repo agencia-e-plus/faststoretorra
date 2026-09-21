@@ -24,7 +24,10 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 				href={label?.url}
 				className="group text-neutral-0 font-lato data-[highlight-type=outlet]:text-primary-700 relative flex h-8 items-center justify-center gap-2 overflow-hidden px-2 text-sm transition-all ease-in-out hover:text-white data-[highlight-type=new]:font-bold data-[highlight-type=outlet]:font-bold data-[highlight-type=outlet]:hover:text-white"
 			>
+				{/* Forma decorativa de destaque do item — o nome acessível do link vem do <span> abaixo. */}
 				<svg
+					aria-hidden="true"
+					focusable="false"
 					className="group-hover:fill-primary-700 group-data-[highlight-type=outlet]:stroke-primary-700 group-data-[highlight-type=outlet]:hover:fill-primary-700 absolute inset-0 h-full w-full fill-none group-data-[highlight-type=outlet]:bg-white"
 					viewBox="0 0 59 33"
 					xmlns="http://www.w3.org/2000/svg"
