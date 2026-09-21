@@ -102,76 +102,116 @@
       "href": "/3429?PS=35&map=productClusterIds&page=1&sort=release%3Adesc"
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "casa_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "casa_categ-infantil_banner-row"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/infantil$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/ca60917b-61ec-471d-b840-18fff1aa7903/Casa-Infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/ec22b996-ba80-4d0f-9721-129bd3d29e5e/Casa-Infantil.jpg",
+            "alt": "/infantil - Casa ",
+            "href": "/casa/infantil"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/ca60917b-61ec-471d-b840-18fff1aa7903/Casa-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/ec22b996-ba80-4d0f-9721-129bd3d29e5e/Casa-Infantil.jpg",
-      "alt": "/infantil - Casa ",
-      "href": "/casa/infantil"
+        }
+      ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "calcados_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "calcados_categ-infantil_banner-row"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/infantil$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/d14ed3c2-62c0-4b81-be93-4d479c51a11f/Calcados-Infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/6f293eee-b293-450b-a746-5c26f9df822d/Calcados-Infantil.jpg",
+            "alt": "/infantil - Calçados",
+            "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/d14ed3c2-62c0-4b81-be93-4d479c51a11f/Calcados-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/6f293eee-b293-450b-a746-5c26f9df822d/Calcados-Infantil.jpg",
-      "alt": "/infantil - Calçados",
-      "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
+        }
+      ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "moda-intima_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "moda-intima_categ-infantil_banner-row"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/infantil$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/aa89ed13-1331-49a9-ad24-97751477ac29/Moda-intima-Infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/57c711d6-7944-413b-8ca8-dc122bfce3e4/Moda-intima-Infantil.jpg",
+            "alt": "/infantil - Moda íntima",
+            "href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.genero=menina&filter.genero=menino&page=1"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/aa89ed13-1331-49a9-ad24-97751477ac29/Moda-intima-Infantil.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/57c711d6-7944-413b-8ca8-dc122bfce3e4/Moda-intima-Infantil.jpg",
-      "alt": "/infantil - Moda íntima",
-      "href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.genero=menina&filter.genero=menino&page=1"
+        }
+      ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "personagens_categ-infantil_banner-row"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "personagens_categ-infantil_banner-row"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/infantil$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/cab8b6e3-4cce-4e61-a8f9-fed34a9857f0/Personagens.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/cea5ecd0-c8d8-495a-a5c1-82619bf8d77f/Personagens.jpg",
+            "alt": "/infantil - personagens",
+            "href": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=infantil-personagens&page=1"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/cab8b6e3-4cce-4e61-a8f9-fed34a9857f0/Personagens.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/cea5ecd0-c8d8-495a-a5c1-82619bf8d77f/Personagens.jpg",
-      "alt": "/infantil - personagens",
-      "href": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=infantil-personagens&page=1"
+        }
+      ]
     },
     {
       "target": false,
