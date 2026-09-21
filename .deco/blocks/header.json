@@ -3551,7 +3551,7 @@
       }
     ]
   },
-  "useAlgoliaAutocomplete": true,
+  "useAlgoliaAutocomplete": false,
   "logo": {
     "image": {
       "alt": "Logo - Lojas Torra",
