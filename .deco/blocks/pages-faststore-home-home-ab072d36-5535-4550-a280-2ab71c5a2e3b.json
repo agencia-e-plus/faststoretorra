@@ -831,16 +831,15 @@
       "title": "Calçados Infantis",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menina&filter.genero=menino&page=1"
+        "href": "/5909"
       },
       "itemListId": "Calçados Infantis_home_bottom",
       "itemListName": "Calçados Infantis_Home Button",
       "searchProps": {
-        "type": "advanced",
-        "term": "calçado+infantil",
+        "type": "cluster",
+        "clusterId": "5909",
         "first": 9,
-        "sort": "release_desc",
-        "selectedFacets": []
+        "sort": "release_desc"
       },
       "skipLazyLoadingSection": false,
       "seals": [],
