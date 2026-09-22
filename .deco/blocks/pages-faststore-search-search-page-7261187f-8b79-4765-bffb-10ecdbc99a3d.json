@@ -45,6 +45,16 @@
           "configs": [
             {
               "matcherConfig": {},
+              "startOpen": false,
+              "hide": true
+            }
+          ],
+          "label": "Tendências"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
               "hide": true
             }
           ],
