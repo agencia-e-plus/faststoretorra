@@ -63,3 +63,9 @@ lt.log
 /.playwright-mcp
 /.vscode
 /docs
+
+# Skills / agents de prompt coding: mantidos apenas localmente por enquanto.
+# ATENCAO: estes arquivos ERAM versionados (221 arquivos, 27 skills). Ao puxar o commit
+# que os removeu do indice, o Git APAGA .claude/ da copia local de quem ja tinha o repo.
+# Faca backup da sua pasta .claude antes de dar pull, se tiver algo so seu la.
+/.claude
