@@ -98,6 +98,44 @@
       "__resolveType": "BannerRow - Categories"
     },
     {
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa$"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "mode": "293x394 | 367x493",
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
+                "alt": "Cama a partir de R$24,99",
+                "href": "/casa/cama?sort=release_desc"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
+                "alt": "Banho a partir de R$9,99 ",
+                "href": "https://www.lojastorra.com.br/casa/banho"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
+                "alt": "Decoração a partir de R$9,99",
+                "href": "/casa?sort=release%3Adesc&filter.category-1=casa&filter.category-2=cortinas&filter.category-2=decoracao&filter.category-2=mesa&filter.category-2=tapetes&page=1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "SearchResult - Category"
     },
     {
