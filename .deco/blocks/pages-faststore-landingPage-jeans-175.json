@@ -26,11 +26,11 @@
       },
       "sectionProps": {
         "desktop": {
-          "marginTop": "0px",
+          "marginTop": "32px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "0px",
+          "marginTop": "16px",
           "marginBottom": "0px"
         }
       },
