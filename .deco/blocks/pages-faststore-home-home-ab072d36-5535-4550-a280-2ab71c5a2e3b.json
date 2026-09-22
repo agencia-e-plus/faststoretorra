@@ -104,6 +104,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Vestidos a partir de R$ 39,99_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-16T11:59:00.000Z",
+                "end": "2026-09-21T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/49644d3a-ad7d-4bee-964a-298585ffc18d-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/b5d0349c-a48e-4eaf-b6d2-7b3c6650a7d6-570x650px-mobile.jpg",
+          "alt": "Vestidos a partir de R$ 39,99",
+          "href": "/feminino/vestidos-e-macacoes?page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Tênis a partir de R$79,99_rotativo5",
             "locationID": "Top_Full_Banner"
           },
