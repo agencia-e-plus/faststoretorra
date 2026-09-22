@@ -45,6 +45,30 @@
               "hide": true
             }
           ]
+        },
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Material",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Gola/Decote",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
         }
       ],
       "floatingControls": true,
