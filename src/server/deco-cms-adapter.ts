@@ -1,6 +1,7 @@
 import { parseDraftPointer, resolveDraftDecofile } from './deco-draft';
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
 import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
+import skipLazySchemaDefaults from './skip-lazy.generated.json';
 
 type ResolvedSection = {
 	component: string;
@@ -254,66 +255,21 @@ function sectionName(component: string): string {
 	return match?.[1] ?? component;
 }
 
-type DecoMetaFile = {
-	schema?: {
-		definitions?: Record<string, { properties?: Record<string, { default?: unknown } | undefined> } | undefined>;
-	};
-};
-
 /**
- * Sections whose schema declares `skipLazyLoadingSection.default === true`.
- * Used when the Deco block omits the prop (common after import / legacy content)
- * so RenderSections still SSR instead of wrapping in ViewportObserver.
- * Explicit `false` in content always wins.
+ * Sections rendered on the server (never wrapped in FastStore's ViewportObserver) when the Deco
+ * block omits `skipLazyLoadingSection` — common after import / legacy content. Explicit `false`
+ * in content always wins.
  *
- * Read from the generated `.deco/meta.gen.json` — the same schema Deco infers
- * from each `src/sections/*.tsx` `Props`. Definition keys are `base64(<source
- * path>)@Props`, so the section name is decoded from the key.
+ * The schema half (`skipLazyLoadingSection.default === true` in `.deco/meta.gen.json`) is
+ * computed by scripts/deco/build-runtime.ts and imported here so it ships inside the bundle.
+ * Reading meta.gen.json from disk at runtime silently failed on WebOps (the file is not traced
+ * into the build), turning every section lazy: PLP grids, SEO text and FAQ were client-only.
+ *
+ * `ProductDetails` is the PDP's main, above-the-fold section (price, buy button, description);
+ * lazy-loading it left the PDP HTML without the product until hydration + intersection/TTI.
  */
-function loadSkipLazyDefaults(): ReadonlySet<string> {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const fs = require('node:fs') as typeof import('node:fs');
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const path = require('node:path') as typeof import('node:path');
-	const cwd = process.cwd();
-	const roots = [cwd.split(`${path.sep}.faststore`)[0]];
-	let dir = cwd;
-	for (let depth = 0; depth < 8; depth++) {
-		roots.push(dir);
-		const parent = path.dirname(dir);
-		if (parent === dir) break;
-		dir = parent;
-	}
-	for (const root of roots) {
-		if (root.includes(`${path.sep}.faststore${path.sep}`)) continue;
-		const candidate = path.join(root, '.deco', 'meta.gen.json');
-		try {
-			if (!fs.statSync(candidate).isFile()) continue;
-			const meta = JSON.parse(fs.readFileSync(candidate, 'utf8')) as DecoMetaFile;
-			const definitions = meta.schema?.definitions ?? {};
-			const defaults = new Set<string>();
-			for (const [key, definition] of Object.entries(definitions)) {
-				if (!key.endsWith('@Props')) continue;
-				if (definition?.properties?.skipLazyLoadingSection?.default !== true) continue;
-				let source: string;
-				try {
-					source = Buffer.from(key.slice(0, -'@Props'.length), 'base64').toString('utf8');
-				} catch {
-					continue;
-				}
-				const name = /(?:^|\/)([^/]+)\.tsx?$/.exec(source)?.[1];
-				if (name) defaults.add(name);
-			}
-			return defaults;
-		} catch {
-			// try next root
-		}
-	}
-	console.warn('[deco-cms] could not load .deco/meta.gen.json; skipLazy schema defaults disabled');
-	return new Set();
-}
-
-const SKIP_LAZY_BY_SCHEMA_DEFAULT = loadSkipLazyDefaults();
+const ALWAYS_SSR_SECTIONS = ['ProductDetails'];
+const SKIP_LAZY_BY_SCHEMA_DEFAULT: ReadonlySet<string> = new Set([...skipLazySchemaDefaults, ...ALWAYS_SSR_SECTIONS]);
 
 /** Apply schema defaults that FastStore reads from section `data` (not Deco resolve). */
 function applySectionDataDefaults(name: string, data: Record<string, unknown>): Record<string, unknown> {

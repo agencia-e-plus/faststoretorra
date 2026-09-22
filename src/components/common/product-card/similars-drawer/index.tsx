@@ -111,7 +111,8 @@ export const ModalSimilars = () => {
 };
 
 export const SimilarsDrawerTrigger = ({ product, renderSimilars }: { product: Product; renderSimilars: boolean }) => {
-	const { products: similars } = useCrossSellingProducts('similars', product);
+	// The button is only ever shown when `renderSimilars` is on; skip the fetch otherwise.
+	const { products: similars } = useCrossSellingProducts('similars', product, renderSimilars);
 	const { openProduct } = useModalSimilars();
 
 	const active = renderSimilars && similars.length > 1;

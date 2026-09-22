@@ -4,7 +4,7 @@ import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
 import { useProducts } from './useProducts';
 import { GET_CROSS_SELLING_IDS_QUERY } from '../queries/vtex/cross-selling';
 
-export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?: Product) => {
+export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?: Product, enabled = true) => {
 	const productGroupID = product?.isVariantOf?.productGroupID;
 
 	const { data, isLoading } = useQuery<GetCrossSellingIdsQuery, GetCrossSellingIdsQueryVariables>(
@@ -14,7 +14,7 @@ export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?:
 			productId: productGroupID ?? '',
 		},
 		{
-			doNotRun: !productGroupID,
+			doNotRun: !enabled || !productGroupID,
 		},
 	);
 
@@ -23,8 +23,11 @@ export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?:
 	return { ids: isLoading ? [] : getCrossSellingIds };
 };
 
-export const useCrossSellingProducts = (crossSellingType: CrossSellingType, product?: Product) => {
-	const { ids } = useCrossSellingIds(crossSellingType, product);
+// `enabled: false` skips both requests (ids -> products): with no ids, `useProducts` skips the
+// products query on its own. Product cards mount one of these per card, so an invisible trigger
+// must not fetch.
+export const useCrossSellingProducts = (crossSellingType: CrossSellingType, product?: Product, enabled = true) => {
+	const { ids } = useCrossSellingIds(crossSellingType, product, enabled);
 
 	const { products, isLoading } = useProducts({
 		type: 'products',

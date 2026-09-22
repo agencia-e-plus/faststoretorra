@@ -165,6 +165,40 @@ async function buildRedirects(blocks: Record<string, unknown>): Promise<void> {
 	);
 }
 
+const metaSource = path.join(projectRoot, '.deco/meta.gen.json');
+const skipLazyOutfile = path.join(projectRoot, 'src/server/skip-lazy.generated.json');
+
+// Sections whose schema declares `skipLazyLoadingSection.default === true`, baked into a JSON
+// the adapter imports. It used to read `.deco/meta.gen.json` from disk at runtime, but that file
+// is not traced into the production bundle, so on WebOps every section silently fell back to
+// lazy (client-only) rendering — PLP grids, SEO text and FAQ were missing from the HTML.
+// Definition keys are `base64(<source path>)@Props`; the section name is the source file stem.
+async function buildSkipLazyDefaults(): Promise<void> {
+	let names: string[] = [];
+	try {
+		const meta = JSON.parse(await readFile(metaSource, 'utf8')) as {
+			schema?: { definitions?: Record<string, { properties?: Record<string, { default?: unknown }> }> };
+		};
+		const found = new Set<string>();
+		for (const [key, definition] of Object.entries(meta.schema?.definitions ?? {})) {
+			if (!key.endsWith('@Props')) continue;
+			if (definition?.properties?.skipLazyLoadingSection?.default !== true) continue;
+			const source = Buffer.from(key.slice(0, -'@Props'.length), 'base64').toString('utf8');
+			const name = /(?:^|\/)([^/]+)\.tsx?$/.exec(source)?.[1];
+			if (name) found.add(name);
+		}
+		names = Array.from(found).sort();
+	} catch {
+		console.warn(
+			`deco runtime: no ${path.relative(projectRoot, metaSource)} found; skipLazy schema defaults empty.`,
+		);
+	}
+	await writeFile(skipLazyOutfile, `${JSON.stringify(names, null, '\t')}\n`);
+	console.log(
+		`deco runtime: wrote ${names.length} skipLazy schema default(s) to ${path.relative(projectRoot, skipLazyOutfile)}`,
+	);
+}
+
 async function main(): Promise<void> {
 	await mkdir(path.dirname(outfile), { recursive: true });
 	const blocksDir = path.join(projectRoot, '.deco/blocks');
@@ -214,6 +248,7 @@ async function main(): Promise<void> {
 	);
 
 	await buildRedirects(blocks);
+	await buildSkipLazyDefaults();
 }
 
 void main();

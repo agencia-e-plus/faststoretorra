@@ -1,3 +1,0 @@
-- Paginação (plp)
-- Busca avançada (shelf e plp)
-- Métodos de pagamento
