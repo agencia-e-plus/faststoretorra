@@ -30,7 +30,7 @@
             "desktop": "https://decoims.com/lojastorra-2/2026/09/0b9bc566-f586-43a2-92f3-971fd2afaf9f-app-1-copiar-2.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/09/e63ec9f1-2596-4258-b0d0-afd5d9e60579-app-1-copiar-2.jpg",
             "alt": "Conjuntos a partir de R$19,99",
-            "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=conjuntos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=score_desc&page=0",
+            "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=conjuntos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
             "gaEvent": {
               "promotionName": "Conjuntos a partir de R$19,99_lp-criancas"
             },
