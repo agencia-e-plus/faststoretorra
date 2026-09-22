@@ -3040,6 +3040,15 @@
     {
       "configs": [
         {
+          "matcherConfig": {},
+          "hide": true
+        }
+      ],
+      "label": "Tendências"
+    },
+    {
+      "configs": [
+        {
           "matcherConfig": {
             "matchers": [
               {
