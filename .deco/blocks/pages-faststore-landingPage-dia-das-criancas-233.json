@@ -53,7 +53,24 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "configs": [
+            {
+              "hide": true
+            }
+          ],
+          "label": "Subcategorias"
+        },
+        {
+          "label": "Tendências",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
