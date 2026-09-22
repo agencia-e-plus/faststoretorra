@@ -1,163 +1,163 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Jeans",
-	"path": "/jeans",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "advanced",
-				"selectedFacets": [
-					{
-						"key": "c",
-						"value": "jeans"
-					}
-				],
-				"first": 36,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": "Roupas Jeans Masculinas, Femininas e Infantis",
-					"description": "<p></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						},
-						{
-							"href": "*",
-							"title": "Tênis preto"
-						},
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
-			"descriptionsSEOPLPs": [
-				{
-					"description": "<h2>Jeans Masculino: conforto e versatilidade para homens modernos</h2><p>Nossa coleção de <a href=\"https://www.lojastorra.com.br/jeans/masculino/\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/jeans/masculino/\">jeans masculinos</a> foi selecionada para oferecer conforto e estilo para homens de todos os manequins. Desde os clássicos jeans retos até os modernos jeans slim fit que modelam bem o corpo, temos opções para todos os homens. Explore nossa variedade de texturas, cortes e detalhes para encontrar o jeans perfeito que se adapte ao seu estilo pessoal.</p><p>Combinando durabilidade e moda,<strong> nossos jeans masculinos são perfeitos para quem quer levar qualidade e assim economizar na hora das compras</strong>!</p><h2>Jeans Feminino: estilo e atemporalidade para mulheres clássicas e modernas</h2><p>Para as mulheres que adoram a versatilidade e o estilo atemporal, nossa coleção de jeans femininos oferece uma ampla gama de opções. São jeans skinny que abraçam suas curvas e calças flare que estão sempre na moda, nossa coleção de <a href=\"https://www.lojastorra.com.br/jeans/feminino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/jeans/feminino\">jeans femininos</a> foi pensada para atender a todas as preferências. Escolha o modelo que mais atende às suas necessidades e garanta as melhores ofertas da internet.</p><h2>Jeans Infantil: durabilidade e resistência</h2><p>Aqui na Loja Torra, as crianças não ficam fora da moda. Nós também temos uma linha encantadora de jeans infantis. Nossas peças são confortáveis, duráveis e cheias de estilo. Com<strong> opções que vão desde shorts jeans até calças e jaquetas jeans</strong>, garantimos que seus pequenos estarão na moda e confortáveis ao mesmo tempo.</p><p>Escolha entre uma variedade de estilos e tamanhos para meninos e meninas, básicos ou estampados, em textura jeans ou em cores variadas.</p><p>Seja uma única peça básica ou uma preferência pessoa, o jeans faz parte da nossa vida. É por isso que montamos essa seção especial para você escolher o seu com mais praticidade. Navegue pela nossa coleção e encontre as peças perfeitas para você e sua família.</p><h2>Jeans Plus Size: calças, jaquetas e muito mais!</h2><p>Também contamos com uma linha completa de jeans em tamanhos maiores. Visite a seção especial plus size e confira os modelos especialmente selecionados pela nossa equipe para entregar conforto e estilo para todos os manequins.</p><p>Aqui na Lojas Torra você pode fazer uma renovação completa no seu guarda-roupa. Confira a nossa seção de calçados, <a href=\"https://www.lojastorra.com.br/moda-intima\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/moda-intima\">moda íntima</a>, básicos,<strong> itens e acessórios para a sua casa e muito mais</strong>. Tudo isso por preços imperdíveis para você aproveitar a visita e comprar tudo o que precisa em um pedido só.</p><p>Conte com a Lojas Torra para ter sempre qualidade e preço baixo em tudo o que você precisa para levar uma vida prazerosa e cheia de estilo. Baixe o nosso APP e tenha ainda mais praticidade para realizar todos os seus desejos!</p>",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/jeans"
-							}
-						]
-					}
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": "Jeans",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Jeans",
+  "path": "/jeans",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "advanced",
+        "selectedFacets": [
+          {
+            "key": "c",
+            "value": "jeans"
+          }
+        ],
+        "first": 36,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": "Roupas Jeans Masculinas, Femininas e Infantis",
+          "description": "<p></p>"
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+      "descriptionsSEOPLPs": [
+        {
+          "description": "<h2>Jeans Masculino: conforto e versatilidade para homens modernos</h2><p>Nossa coleção de <a href=\"https://www.lojastorra.com.br/jeans/masculino/\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/jeans/masculino/\">jeans masculinos</a> foi selecionada para oferecer conforto e estilo para homens de todos os manequins. Desde os clássicos jeans retos até os modernos jeans slim fit que modelam bem o corpo, temos opções para todos os homens. Explore nossa variedade de texturas, cortes e detalhes para encontrar o jeans perfeito que se adapte ao seu estilo pessoal.</p><p>Combinando durabilidade e moda,<strong> nossos jeans masculinos são perfeitos para quem quer levar qualidade e assim economizar na hora das compras</strong>!</p><h2>Jeans Feminino: estilo e atemporalidade para mulheres clássicas e modernas</h2><p>Para as mulheres que adoram a versatilidade e o estilo atemporal, nossa coleção de jeans femininos oferece uma ampla gama de opções. São jeans skinny que abraçam suas curvas e calças flare que estão sempre na moda, nossa coleção de <a href=\"https://www.lojastorra.com.br/jeans/feminino\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/jeans/feminino\">jeans femininos</a> foi pensada para atender a todas as preferências. Escolha o modelo que mais atende às suas necessidades e garanta as melhores ofertas da internet.</p><h2>Jeans Infantil: durabilidade e resistência</h2><p>Aqui na Loja Torra, as crianças não ficam fora da moda. Nós também temos uma linha encantadora de jeans infantis. Nossas peças são confortáveis, duráveis e cheias de estilo. Com<strong> opções que vão desde shorts jeans até calças e jaquetas jeans</strong>, garantimos que seus pequenos estarão na moda e confortáveis ao mesmo tempo.</p><p>Escolha entre uma variedade de estilos e tamanhos para meninos e meninas, básicos ou estampados, em textura jeans ou em cores variadas.</p><p>Seja uma única peça básica ou uma preferência pessoa, o jeans faz parte da nossa vida. É por isso que montamos essa seção especial para você escolher o seu com mais praticidade. Navegue pela nossa coleção e encontre as peças perfeitas para você e sua família.</p><h2>Jeans Plus Size: calças, jaquetas e muito mais!</h2><p>Também contamos com uma linha completa de jeans em tamanhos maiores. Visite a seção especial plus size e confira os modelos especialmente selecionados pela nossa equipe para entregar conforto e estilo para todos os manequins.</p><p>Aqui na Lojas Torra você pode fazer uma renovação completa no seu guarda-roupa. Confira a nossa seção de calçados, <a href=\"https://www.lojastorra.com.br/moda-intima\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/moda-intima\">moda íntima</a>, básicos,<strong> itens e acessórios para a sua casa e muito mais</strong>. Tudo isso por preços imperdíveis para você aproveitar a visita e comprar tudo o que precisa em um pedido só.</p><p>Conte com a Lojas Torra para ter sempre qualidade e preço baixo em tudo o que você precisa para levar uma vida prazerosa e cheia de estilo. Baixe o nosso APP e tenha ainda mais praticidade para realizar todos os seus desejos!</p>",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans"
+              }
+            ]
+          }
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Jeans",
+    "description": ""
+  }
 }
