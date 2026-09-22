@@ -467,7 +467,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/881f5dbc-2f40-4cab-b478-44b7b80e818e-web-1-copiar-vestidos.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/896ed97b-72c9-4bc6-82e3-f5dad07f81b9-web-1-copiar-vestidos.jpg",
                 "alt": " Vestidinhos a partir de R$19,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=vestidos&page=1"
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=score_desc&page=0"
               },
               {
                 "gaEvent": {
