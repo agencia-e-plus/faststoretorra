@@ -9,7 +9,32 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Cintura",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Tendências",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
