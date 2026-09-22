@@ -1838,57 +1838,67 @@
       "label": "/jeans/masculino-jeans/calcas"
     },
     {
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/jeans/feminino-jeans$"
-          }
-        ]
-      },
-      "images": [
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionID": "jeansl3p2_dpto-jeans-feminino"
-          },
-          "matcherConfig": {
-            "matchers": [
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/jeans/feminino-jeans$"
+                }
+              ]
+            },
+            "images": [
               {
-                "matcherType": "date",
-                "end": "2026-06-15T11:59:00.000Z"
+                "target": false,
+                "gaEvent": {
+                  "promotionID": "jeansl3p2_dpto-jeans-feminino"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "end": "2026-06-15T11:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/8f93d82c-5507-488d-b184-6235bff22c09/1920x350px--fem.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/8bda7bee-81b7-4296-b796-b119e1a529e4/570x650px-mobile-fem.jpg",
+                "alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
+                "href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=feminino"
+              },
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "biotipo_dpto/jeans/feminino-jeans"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/36694092-308d-43f5-b048-4bf4c1327857/1920x550px---copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/bbeca3e1-4734-47db-890e-b6d28adc66c1/570x650px-mobile-copiar.jpg",
+                "alt": "Biotipo Tam 36 ao 50 a partir de 139,99",
+                "href": "https://www.lojastorra.com.br/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=biotipo&page=1"
+              },
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "sawary_dpto/jeans/feminino-jeans"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/a0a73ae0-3755-46d2-a36e-46144d525b54/1920x550px-_.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/ef71262e-0993-404f-97a2-81e9fa753dba/570x650px-mobile.jpg",
+                "alt": "Sawary Tam 34 ao 54 a partir de 139,99",
+                "href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=sawary&page=1"
               }
-            ]
+            ],
+            "preload": false,
+            "interval": 8,
+            "label": "/jeans/feminino-jeans"
           },
-          "desktop": "https://decoims.com/lojastorra-2/8f93d82c-5507-488d-b184-6235bff22c09/1920x350px--fem.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/8bda7bee-81b7-4296-b796-b119e1a529e4/570x650px-mobile-fem.jpg",
-          "alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
-          "href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=feminino"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "biotipo_dpto/jeans/feminino-jeans"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/36694092-308d-43f5-b048-4bf4c1327857/1920x550px---copiar-4.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/bbeca3e1-4734-47db-890e-b6d28adc66c1/570x650px-mobile-copiar.jpg",
-          "alt": "Biotipo Tam 36 ao 50 a partir de 139,99",
-          "href": "https://www.lojastorra.com.br/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=biotipo&page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "sawary_dpto/jeans/feminino-jeans"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/a0a73ae0-3755-46d2-a36e-46144d525b54/1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/ef71262e-0993-404f-97a2-81e9fa753dba/570x650px-mobile.jpg",
-          "alt": "Sawary Tam 34 ao 54 a partir de 139,99",
-          "href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=sawary&page=1"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
         }
-      ],
-      "preload": false,
-      "interval": 8,
-      "label": "/jeans/feminino-jeans"
+      ]
     },
     {
       "matcherConfig": {
