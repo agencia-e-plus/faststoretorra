@@ -59,11 +59,42 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 	};
 }
 
+/**
+ * VTEX splits one SKU into several orderForm lines when a promotion can't spread evenly across
+ * units (e.g. "Leve 3 Pague 2": 1 × 19,99 + 2 × 20,00). The FastStore `validateCart` resolver
+ * joins those lines back into one (weighted average price), so we must do the same — otherwise
+ * the store flips between 1 and 2 lines sharing the same item id, and React renders a ghost row.
+ */
+function joinSplitItems(items: OrderFormItem[]): OrderFormItem[] {
+	const joined = new Map<string, OrderFormItem>();
+
+	for (const item of items) {
+		const key = `${item.sku}::${item.seller}`;
+		const existing = joined.get(key);
+
+		if (!existing) {
+			joined.set(key, { ...item });
+			continue;
+		}
+
+		const quantity = existing.quantity + item.quantity;
+
+		joined.set(key, {
+			...existing,
+			quantity,
+			price: (existing.price * existing.quantity + item.price * item.quantity) / quantity,
+			listPrice: (existing.listPrice * existing.quantity + item.listPrice * item.quantity) / quantity,
+		});
+	}
+
+	return [...joined.values()];
+}
+
 export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps, hint?: CartProps): CartProps {
 	return {
 		...current,
 		id: snapshot.orderFormId,
-		items: snapshot.items.map((item) => {
+		items: joinSplitItems(snapshot.items).map((item) => {
 			const previous =
 				current.items.find((candidate) => sameSkuSeller(candidate, item)) ??
 				hint?.items.find((candidate) => sameSkuSeller(candidate, item));
