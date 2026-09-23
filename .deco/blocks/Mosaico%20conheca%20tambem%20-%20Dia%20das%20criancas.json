@@ -12,10 +12,6 @@
           {
             "matcherType": "url",
             "urlRegex": "/dia-das-criancas$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
           }
         ]
       },
@@ -107,7 +103,8 @@
           "uppercase": true,
           "size": "Médio"
         }
-      }
+      },
+      "name": "Dia das crianças"
     }
   ],
   "name": "Mosaico conheca tambem - Dia das criancas"

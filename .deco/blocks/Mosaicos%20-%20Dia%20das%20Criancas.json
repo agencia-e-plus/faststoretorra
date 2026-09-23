@@ -12,10 +12,6 @@
           {
             "matcherType": "url",
             "urlRegex": "/dia-das-criancas$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
           }
         ]
       },
@@ -143,7 +139,8 @@
             }
           }
         ]
-      }
+      },
+      "name": "Dia das crianças"
     }
   ],
   "sectionProps": {
