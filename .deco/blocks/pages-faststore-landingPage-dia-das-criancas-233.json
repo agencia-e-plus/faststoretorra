@@ -124,13 +124,14 @@
               "alt": "Regulamento Brinde Dia das Crianças",
               "href": "/regulamento-dia-das-criancas"
             }
-          ]
+          ],
+          "label": "Regulamento brinde"
         }
       ],
       "mode": "1920x350 | 570x650",
       "sectionProps": {
         "desktop": {
-          "marginTop": "0px",
+          "marginTop": "32px",
           "marginBottom": "0px"
         },
         "mobile": {
