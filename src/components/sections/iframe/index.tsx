@@ -1,2 +1,5 @@
-export { Iframe } from './Iframe';
-export type { IframeProps } from './Iframe';
+import { Iframe as IframeComponent, type IframeProps } from './Iframe';
+
+export const Iframe = (props: IframeProps) => {
+	return <IframeComponent {...props} />;
+};
