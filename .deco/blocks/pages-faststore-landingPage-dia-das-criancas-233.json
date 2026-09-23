@@ -176,8 +176,8 @@
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginTop": "16px",
+          "marginBottom": "32px"
         }
       }
     },
