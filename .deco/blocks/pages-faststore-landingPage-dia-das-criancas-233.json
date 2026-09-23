@@ -31,7 +31,8 @@
               "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
             }
           ],
-          "label": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil"
+          "label": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+          "interval": 0
         }
       ],
       "mode": "1920x350 | 570x650",
