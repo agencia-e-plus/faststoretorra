@@ -109,6 +109,17 @@
             }
           }
         ]
+      },
+      "titleOptions": {
+        "title": "TENDÊNCIAS DA ESTAÇÃO",
+        "mobile": {
+          "line": true,
+          "size": "Médio"
+        },
+        "desktop": {
+          "line": true,
+          "size": "Médio"
+        }
       }
     }
   ]
