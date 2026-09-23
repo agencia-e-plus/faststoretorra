@@ -81,15 +81,7 @@
       "Courier New", monospace;
     --color-red-400: oklch(70.4% .191 22.216);
     --color-red-500: oklch(63.7% .237 25.331);
-    --color-orange-50: oklch(98% .016 73.684);
-    --color-orange-100: oklch(95.4% .038 75.164);
-    --color-amber-50: oklch(98.7% .022 95.277);
-    --color-amber-100: oklch(96.2% .059 95.617);
-    --color-yellow-50: oklch(98.7% .026 102.212);
     --color-blue-600: #181945;
-    --color-stone-50: oklch(98.5% .001 106.423);
-    --color-stone-100: oklch(97% .001 106.424);
-    --color-stone-200: oklch(92.3% .003 48.717);
     --color-black: #000;
     --color-white: #fff;
     --spacing: .25rem;
@@ -115,12 +107,6 @@
     --text-5xl--line-height: 1;
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
-    --text-7xl: 4.5rem;
-    --text-7xl--line-height: 1;
-    --text-8xl: 6rem;
-    --text-8xl--line-height: 1;
-    --text-9xl: 8rem;
-    --text-9xl--line-height: 1;
     --font-weight-light: 300;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
@@ -140,7 +126,6 @@
     --ease-out: cubic-bezier(0, 0, .2, 1);
     --ease-in-out: cubic-bezier(.4, 0, .2, 1);
     --animate-spin: spin 1s linear infinite;
-    --animate-bounce: bounce 1s infinite;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
@@ -11244,17 +11229,5 @@ html, body {
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes bounce {
-  0%, 100% {
-    animation-timing-function: cubic-bezier(.8, 0, 1, 1);
-    transform: translateY(-25%);
-  }
-
-  50% {
-    animation-timing-function: cubic-bezier(0, 0, .2, 1);
-    transform: none;
   }
 }

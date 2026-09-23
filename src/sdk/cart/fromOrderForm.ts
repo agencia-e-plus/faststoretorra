@@ -87,7 +87,7 @@ function joinSplitItems(items: OrderFormItem[]): OrderFormItem[] {
 		});
 	}
 
-	return [...joined.values()];
+	return Array.from(joined.values());
 }
 
 export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps, hint?: CartProps): CartProps {
