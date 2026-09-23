@@ -43,7 +43,14 @@
           ]
         },
         {
-          "label": "Categoria"
+          "label": "Categoria",
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": []
+              }
+            }
+          ]
         },
         {
           "label": "Subcategorias"
