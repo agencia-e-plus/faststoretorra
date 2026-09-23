@@ -467,6 +467,96 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/881f5dbc-2f40-4cab-b478-44b7b80e818e-web-1-copiar-vestidos.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/896ed97b-72c9-4bc6-82e3-f5dad07f81b9-web-1-copiar-vestidos.jpg",
                 "alt": " Vestidinhos a partir de R$19,99",
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Bodies > 3 por 29,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/6acd9532-81c2-4a13-8cad-379a11e0dd5f-web-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/9d02154d-3c2f-4e43-b51f-cff9c351f649-web-1-copiar-4.jpg",
+                "alt": "Bodies > 3 por 29,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 2,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "hideControls": {},
+              "type": "v3"
+            },
+            "dotsControl": {
+              "hideControls": {}
+            },
+            "mode": "293x394 | 367x493",
+            "infinite": true,
+            "zoom": true
+          },
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            },
+            "title": "DIA DAS CRIANÇAS"
+          },
+          "name": "28/09"
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/"
+              },
+              {
+                "start": "2026-09-28T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-10-05T11:59:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "banners": [
+              {
+                "gaEvent": {
+                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/7c75903e-cbe7-405d-91dd-f3dc2dd437e9-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/170a17d1-d748-4c58-82e1-93a88c27bfe6-web-1.jpg",
+                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
+                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
+                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
+                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": " Vestidinhos a partir de R$19,99_home_retangulo",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/881f5dbc-2f40-4cab-b478-44b7b80e818e-web-1-copiar-vestidos.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/896ed97b-72c9-4bc6-82e3-f5dad07f81b9-web-1-copiar-vestidos.jpg",
+                "alt": " Vestidinhos a partir de R$19,99",
                 "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=score_desc&page=0"
               },
               {
@@ -507,7 +597,8 @@
               "size": "Grande"
             },
             "title": "DIA DAS CRIANÇAS"
-          }
+          },
+          "name": "28/09 a 05/09"
         },
         {
           "matcherConfig": {
