@@ -72,7 +72,7 @@
         ],
         "infinite": true,
         "itemsPerDevice": {
-          "tablet": 3,
+          "tablet": 6,
           "desktop": 6,
           "mobile": 2
         },
