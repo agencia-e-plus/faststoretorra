@@ -17,7 +17,7 @@ export const User = ({ isWhite }: UserProps) => {
 			<div className="lg:p-2">
 				<a
 					className="flex items-center gap-2"
-					href={isLoggedIn ? '/_secure/account#/profile' : '/login'}
+					href={isLoggedIn ? '/minha-conta' : '/entrar'}
 					aria-label="botão de login"
 				>
 					<Icon
@@ -88,12 +88,12 @@ export const User = ({ isWhite }: UserProps) => {
 					</span>
 				</li>
 				<li className="hover:underline">
-					<a className="block px-4 py-2" href="/_secure/account#/orders">
+					<a className="block px-4 py-2" href="/meus-pedidos">
 						Meus pedidos
 					</a>
 				</li>
 				<li className="hover:underline">
-					<a className="block px-4 py-2" href="/_secure/account#/profile">
+					<a className="block px-4 py-2" href="/minha-conta">
 						Minha conta
 					</a>
 				</li>
