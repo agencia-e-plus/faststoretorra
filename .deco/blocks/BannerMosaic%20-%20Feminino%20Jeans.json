@@ -112,5 +112,6 @@
       }
     }
   ],
-  "name": "BannerMosaic - Feminino Jeans"
+  "name": "BannerMosaic - Feminino Jeans",
+  "skipLazyLoadingSection": true
 }
