@@ -5,7 +5,7 @@
 	"sections": [
 		{
 			"__resolveType": "site/sections/Iframe.tsx",
-			"src": "/orders",
+			"src": "/account#/orders",
 			"iframeTitle": "Meus pedidos Lojas Torra",
 			"useQueryParams": true,
 			"height": 1000
