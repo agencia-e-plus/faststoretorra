@@ -5,7 +5,7 @@
 	"sections": [
 		{
 			"__resolveType": "site/sections/Iframe.tsx",
-			"src": "/account",
+			"src": "/account#/profile",
 			"iframeTitle": "Login Lojas Torra",
 			"useQueryParams": true,
 			"height": 500
