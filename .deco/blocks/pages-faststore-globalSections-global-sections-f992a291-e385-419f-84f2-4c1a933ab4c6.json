@@ -1040,6 +1040,29 @@
           "position": "top-left",
           "showInShelf": true,
           "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-23T12:00:00.000Z",
+                "end": "2026-10-12T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5910"
+              }
+            ]
+          },
+          "label": "2º com 25%",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
         }
       ],
       "paymentMethodsConfigs": [
