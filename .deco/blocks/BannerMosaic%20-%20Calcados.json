@@ -1,0 +1,76 @@
+{
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "16px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  },
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "sliderOptions": {
+        "mode": "400x280 | 400x280",
+        "banners": [
+          {
+            "alt": "Calçados Feminino a partir 49,99",
+            "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=feminino&page=1",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/5a130eb5-41de-40bc-a40d-ece3f02f0ade-calcados-femininos.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/2c0336e5-efc2-4395-83db-13373c94ecb9-calcados-femininos.jpg"
+          },
+          {
+            "alt": "Calçados Infantis a partir 29,00",
+            "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/751cedcc-9590-40db-beba-48a84a4102fc-infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/ea34d564-833d-4ea7-aca7-09d879360af0-infantil.jpg"
+          },
+          {
+            "alt": "Calçados Masculinos a partir 99,99",
+            "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=masculino&page=1",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/5d7f94b9-4db1-45e1-b552-376763dfddf3-masc.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/15b1cae6-75b2-4f99-baba-c0d034701aa9/masc.jpg"
+          }
+        ],
+        "infinite": true,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 3
+        },
+        "arrowControl": {
+          "type": "v4"
+        },
+        "dotsControl": {
+          "type": "v1",
+          "hideControls": {
+            "desktop": true
+          }
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        }
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados$"
+          }
+        ]
+      }
+    }
+  ],
+  "name": "BannerMosaic - Calcados"
+}

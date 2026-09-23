@@ -1,0 +1,85 @@
+{
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    }
+  },
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "alt": "Novas Modelagens ",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=balloon&modelo=pantalona&modelo=flare&modelo=reta&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/64eeab79-0aab-4c41-8a8b-a0408882c9a5-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/90271ab5-a373-4c5b-818a-f1ea49957ec0-image.avif",
+            "gaEvent": {
+              "promotionName": "Novas Modelagens _jeans_fem_retangulo1"
+            }
+          },
+          {
+            "alt": "Wide Leg Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=wide-leg&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/b625d37a-1c37-447d-9c9b-e432d049629c-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/962047f4-3612-40a1-af57-65e1397e7248-image.avif",
+            "gaEvent": {
+              "promotionName": "Wide_leg_Dpto_jeans_fem_retangulo1"
+            }
+          },
+          {
+            "alt": "Cargo Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cargo&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/12f19781-0661-4296-922c-436b7d76245a-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/31b40f54-fc50-43a9-957f-0e0d18935344-image.avif",
+            "gaEvent": {
+              "promotionName": "Cargo_Dpto_jeans_feminino_retangulo2"
+            }
+          }
+        ],
+        "infinite": true,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 3
+        },
+        "arrowControl": {
+          "type": "v4"
+        },
+        "dotsControl": {
+          "type": "v1",
+          "hideControls": {
+            "desktop": true
+          }
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        }
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/feminino-jeans$"
+          }
+        ]
+      }
+    }
+  ],
+  "name": "BannerMosaic - Feminino Jeans"
+}
