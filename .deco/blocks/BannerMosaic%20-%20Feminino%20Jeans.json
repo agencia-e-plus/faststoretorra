@@ -41,6 +41,33 @@
             "gaEvent": {
               "promotionName": "Cargo_Dpto_jeans_feminino_retangulo2"
             }
+          },
+          {
+            "alt": "Skinny e Cigarrete Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cigarrete&modelo=skinny&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/ae1dfd99-00f4-4947-877e-307a0031721b-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/cc5c3cfd-09cd-441b-8d7e-508649372a01-image.avif",
+            "gaEvent": {
+              "promotionName": "Skinny e Cigarrete Dep Jeans Feminino_retangulo3"
+            }
+          },
+          {
+            "alt": "Mom Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=mom&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/954cf6c9-696e-4531-bd9e-fce593fbeb94-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/a1d926ba-0769-491a-b63f-49804eec6c60-image.avif",
+            "gaEvent": {
+              "promotionName": "Mom_Dpto_Jeans_Feminino_retangulo4"
+            }
+          },
+          {
+            "alt": "Flare jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=flare&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/0ed564cb-1f1e-483d-9ed0-ec7932942de2-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/59b36570-d967-4235-9f87-f0011f8e11d4-image.avif",
+            "gaEvent": {
+              "promotionName": "Flare jeans Feminino_dpto_retangulo5"
+            }
           }
         ],
         "infinite": true,
