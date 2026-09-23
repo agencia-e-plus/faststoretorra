@@ -17,7 +17,7 @@ export const User = ({ isWhite }: UserProps) => {
 			<div className="lg:p-2">
 				<a
 					className="flex items-center gap-2"
-					href={'/minha-conta'}
+					href={isLoggedIn ? '/minha-conta' : '/entrar'}
 					aria-label="botão de login"
 				>
 					<Icon
