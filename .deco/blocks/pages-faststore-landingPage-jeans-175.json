@@ -19,7 +19,7 @@
           ]
         },
         {
-          "label": "Subcategorias",
+          "label": "Subcategoria",
           "configs": [
             {
               "hide": true
@@ -33,6 +33,20 @@
               "hide": true
             }
           ]
+        },
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "startOpen": true
+            }
+          ]
+        },
+        {
+          "label": "Categoria"
+        },
+        {
+          "label": "Subcategorias"
         }
       ],
       "floatingControls": true,
