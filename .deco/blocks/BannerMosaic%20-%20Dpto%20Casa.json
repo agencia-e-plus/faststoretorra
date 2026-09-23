@@ -272,6 +272,80 @@
           "uppercase": true
         }
       }
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "285x125 | 350x150",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/95eb3b57-091f-4303-8220-19ed707762b5/solteiro.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/95eb3b57-091f-4303-8220-19ed707762b5/solteiro.jpg",
+            "alt": "Solteiro",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=solteiro&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Solteiro_dpto-cama"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/295a081a-efeb-44d8-821c-2f156c3c997a/casal.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/295a081a-efeb-44d8-821c-2f156c3c997a/casal.jpg",
+            "alt": "Casal",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=casal&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Casal_dpto-cama"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/7e248ab6-a530-4b9f-9f76-f831003bbcc0/queen.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/7e248ab6-a530-4b9f-9f76-f831003bbcc0/queen.jpg",
+            "alt": "Queen",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=queen&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Queen_dpto-cama"
+            },
+            "title": ""
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/16bfbc5a-ea92-48a6-9dfd-c1cffacfe7c7/king.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/16bfbc5a-ea92-48a6-9dfd-c1cffacfe7c7/king.jpg",
+            "alt": "King",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=king&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "King_dpto-cama"
+            }
+          }
+        ],
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "interval": 8,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v3"
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "line": true,
+          "uppercase": true
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true
+        }
+      }
     }
   ],
   "sectionProps": {
