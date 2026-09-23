@@ -276,7 +276,10 @@
       "title": "Chinelos Havaianas para Toda Família | Lojas Torra",
       "canonical": "/havaianas",
       "description": "Explore nossa seleção de chinelos Havaianas femininos, masculinos e infantis. Design único, conforto e durabilidade para todos os momentos!",
-      "jsonLDs": []
+      "jsonLDs": [],
+      "titleTemplate": "Chinelos Havaianas para Toda Família | Lojas Torra",
+      "descriptionTemplate": "Explore nossa seleção de chinelos Havaianas femininos, masculinos e infantis. Design único, conforto e durabilidade para todos os momentos!",
+      "type": "/havaianas"
     },
     {
       "__resolveType": "footer",
