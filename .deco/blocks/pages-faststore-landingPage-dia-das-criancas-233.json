@@ -55,51 +55,61 @@
       }
     },
     {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
         {
-          "matcherConfig": {
-            "matchers": [
+          "value": {
+            "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+            "groups": [
               {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-16T11:59:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-10-13T02:59:00.000Z"
+                    }
+                  ]
+                },
+                "images": [
+                  {
+                    "mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
+                    "desktop": "https://decoims.com/lojastorra-2/2026/09/85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.jpg",
+                    "gaEvent": {
+                      "promotionName": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil_lp-dia-das-crianças"
+                    },
+                    "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+                    "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+                  },
+                  {
+                    "mobile": "https://decoims.com/lojastorra-2/2026/09/1c31e06c-8e55-4c21-904c-f0290a7fecd3-570_650_brinde_app.jpg",
+                    "desktop": "https://decoims.com/lojastorra-2/2026/09/b722e048-bbea-48d2-89dd-2523e212c8d9-1920x550_brinde_desk-copiar-2.jpg",
+                    "gaEvent": {
+                      "promotionName": "regulamento brinde_lp-dia-das-crianças"
+                    },
+                    "alt": "Regulamento Brinde Dia das Crianças",
+                    "href": "/regulamento-dia-das-criancas"
+                  }
+                ]
               }
-            ]
-          },
-          "images": [
-            {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.jpg",
-              "gaEvent": {
-                "promotionName": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil_lp-dia-das-crianças"
+            ],
+            "mode": "1920x350 | 570x650",
+            "sectionProps": {
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
               },
-              "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
-              "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-            },
-            {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/1c31e06c-8e55-4c21-904c-f0290a7fecd3-570_650_brinde_app.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/b722e048-bbea-48d2-89dd-2523e212c8d9-1920x550_brinde_desk-copiar-2.jpg",
-              "gaEvent": {
-                "promotionName": "regulamento brinde_lp-dia-das-crianças"
-              },
-              "alt": "Regulamento Brinde Dia das Crianças",
-              "href": "/regulamento-dia-das-criancas"
+              "mobile": {
+                "marginTop": "16px",
+                "marginBottom": "32px"
+              }
             }
-          ]
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
         }
-      ],
-      "mode": "1920x350 | 570x650",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "32px"
-        }
-      }
+      ]
     },
     {
       "__resolveType": "Mosaicos - Dia das Criancas"
