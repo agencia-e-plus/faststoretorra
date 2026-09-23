@@ -1,4 +1,4 @@
-# Lojas Torra — VTEX FastStore 
+# Lojas Torra — VTEX FastStore
 
 Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`).
 
