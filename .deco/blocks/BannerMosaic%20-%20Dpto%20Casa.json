@@ -50,7 +50,8 @@
             }
           }
         ]
-      }
+      },
+      "name": "/casa$"
     },
     {
       "matcherConfig": {
@@ -123,7 +124,8 @@
           "line": true,
           "uppercase": true
         }
-      }
+      },
+      "name": "/casa/cama$"
     },
     {
       "matcherConfig": {
@@ -197,7 +199,8 @@
           "line": true,
           "uppercase": true
         }
-      }
+      },
+      "name": "/casa/banho$"
     },
     {
       "matcherConfig": {
@@ -271,7 +274,8 @@
           "line": true,
           "uppercase": true
         }
-      }
+      },
+      "name": "/casa/infantil$"
     },
     {
       "matcherConfig": {
@@ -345,7 +349,8 @@
           "line": true,
           "uppercase": true
         }
-      }
+      },
+      "name": "/casa/cama$"
     }
   ],
   "sectionProps": {
