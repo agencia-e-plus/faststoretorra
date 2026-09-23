@@ -3,10 +3,10 @@
   "name": "BannerNewsCarrousel - Personagens",
   "sectionProps": {
     "mobile": {
-      "marginTop": "16px"
+      "marginTop": "10px"
     },
     "desktop": {
-      "marginTop": "16px"
+      "marginTop": "10px"
     }
   },
   "banners": [
