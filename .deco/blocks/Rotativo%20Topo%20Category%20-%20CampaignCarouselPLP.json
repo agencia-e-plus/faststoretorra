@@ -75,23 +75,33 @@
           }
         },
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "dia das criancas_dpto-infantil"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z",
-                "start": "2026-09-16T12:00:00.000Z"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "dia das criancas_dpto-infantil"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "end": "2026-10-13T02:59:00.000Z",
+                      "start": "2026-09-16T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/008d9d88-939c-4400-a500-d30a1006548d-1920x350_brinde_desk-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/3b4ab104-876b-43bc-afc5-81a479d6d206-570_650_brinde_app.jpg",
+                "alt": "Dia das Criancas",
+                "href": "/dia-das-criancas"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
               }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/008d9d88-939c-4400-a500-d30a1006548d-1920x350_brinde_desk-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/3b4ab104-876b-43bc-afc5-81a479d6d206-570_650_brinde_app.jpg",
-          "alt": "Dia das Criancas",
-          "href": "/dia-das-criancas"
+            }
+          ]
         },
         {
           "target": false,
