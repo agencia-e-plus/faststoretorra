@@ -8,6 +8,44 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-16T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "images": [
+            {
+              "mobile": "https://decoims.com/lojastorra-2/2026/09/1c31e06c-8e55-4c21-904c-f0290a7fecd3-570_650_brinde_app.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/09/b722e048-bbea-48d2-89dd-2523e212c8d9-1920x550_brinde_desk-copiar-2.jpg",
+              "gaEvent": {
+                "promotionName": "regulamento brinde_lp-dia-das-crianças"
+              },
+              "alt": "Regulamento Brinde Dia das Crianças",
+              "href": "/regulamento-dia-das-criancas"
+            }
+          ]
+        }
+      ],
+      "mode": "1920x350 | 570x650",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "32px"
+        }
+      }
+    },
+    {
       "__resolveType": "Mosaicos - Dia das Criancas"
     },
     {
@@ -140,44 +178,6 @@
         "mobile": {
           "marginTop": "0px",
           "marginBottom": "0px"
-        }
-      }
-    },
-    {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
-              }
-            ]
-          },
-          "images": [
-            {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/1c31e06c-8e55-4c21-904c-f0290a7fecd3-570_650_brinde_app.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/b722e048-bbea-48d2-89dd-2523e212c8d9-1920x550_brinde_desk-copiar-2.jpg",
-              "gaEvent": {
-                "promotionName": "regulamento brinde_lp-dia-das-crianças"
-              },
-              "alt": "Regulamento Brinde Dia das Crianças",
-              "href": "/regulamento-dia-das-criancas"
-            }
-          ]
-        }
-      ],
-      "mode": "1920x350 | 570x650",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "32px"
         }
       }
     },
