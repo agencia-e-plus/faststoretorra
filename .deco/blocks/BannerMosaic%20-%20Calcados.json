@@ -69,7 +69,8 @@
             "urlRegex": "/calcados$"
           }
         ]
-      }
+      },
+      "name": "/calcados$"
     }
   ],
   "name": "BannerMosaic - Calcados"
