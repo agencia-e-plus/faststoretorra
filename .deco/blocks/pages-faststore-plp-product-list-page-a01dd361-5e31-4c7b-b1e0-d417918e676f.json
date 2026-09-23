@@ -804,7 +804,7 @@
     "template": {},
     "productGallery": {
       "itemsPerPage": 24,
-      "sortBySelection": "score_desc"
+      "sortBySelection": "release_desc"
     }
   },
   "__cms": {
