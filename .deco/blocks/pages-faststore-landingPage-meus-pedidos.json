@@ -1,0 +1,20 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Meus pedidos",
+	"path": "/meus-pedidos",
+	"sections": [
+		{
+			"__resolveType": "site/sections/Iframe.tsx",
+			"src": "/orders",
+			"iframeTitle": "Meus pedidos Lojas Torra",
+			"useQueryParams": true,
+			"height": 1000
+		}
+	],
+	"__settings": {
+		"seo": {
+			"title": "Meus pedidos",
+			"noIndexing": true
+		}
+	}
+}

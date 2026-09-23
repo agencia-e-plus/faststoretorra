@@ -83,6 +83,7 @@ const DashboardHeader = dynamic(() => import('./sections/dashboard-header').then
 const DashboardFooter = dynamic(() => import('./sections/dashboard-footer').then((module) => module.DashboardFooter));
 const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then((module) => module.ProductAnalysis));
 const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
+const Iframe = dynamic(() => import('./sections/iframe').then((module) => module.Iframe));
 
 // Exports all sections
 
@@ -138,5 +139,6 @@ export default {
 	DashboardFooter,
 	ProductAnalysis,
 	NoIndex,
+	Iframe,
 	ThirdPartyScripts,
 };
