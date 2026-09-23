@@ -223,6 +223,80 @@
               "uppercase": true
             }
           }
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/casa/banho$"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "mode": "293x394 | 367x493",
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
+                "alt": "Banho 2°Peça com 25%",
+                "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "Banho 2°Peça com 25% _dpto-banho"
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
+                "alt": "Infantill  por 39,99",
+                "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "gaEvent": {
+                  "promotionName": "Infantil 2°Peça por 39,99_dpto-banho"
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2d475f37-dd14-4190-a7b0-fc7c62d75191/karsten.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2d475f37-dd14-4190-a7b0-fc7c62d75191/karsten.jpg",
+                "alt": "Karsten",
+                "href": "/karsten",
+                "gaEvent": {
+                  "promotionName": "Acessórios a partir de 24,99_dpto-casa"
+                },
+                "title": ""
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/31f93577-d0c3-454b-97be-dae2dbe76c78-buddemeyer.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/31f93577-d0c3-454b-97be-dae2dbe76c78-buddemeyer.avif",
+                "alt": "Buddemeyer",
+                "href": "/buddemeyer",
+                "gaEvent": {
+                  "promotionName": "Mantas e Cobertas a partir de R$39,99_dpto-casa"
+                }
+              }
+            ],
+            "infinite": true,
+            "zoom": true,
+            "center": true,
+            "interval": 8,
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "type": "v3"
+            }
+          },
+          "titleOptions": {
+            "mobile": {
+              "line": true,
+              "uppercase": true
+            },
+            "desktop": {
+              "line": true,
+              "uppercase": true
+            }
+          }
         }
       ],
       "sectionProps": {
