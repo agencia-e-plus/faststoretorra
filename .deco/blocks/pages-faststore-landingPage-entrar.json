@@ -8,7 +8,7 @@
 			"src": "/api/io/login",
 			"iframeTitle": "Login Lojas Torra",
 			"useQueryParams": true,
-			"height": 900
+			"height": 500
 		}
 	],
 	"__settings": {

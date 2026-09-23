@@ -8,7 +8,7 @@
 			"src": "/account#/orders",
 			"iframeTitle": "Meus pedidos Lojas Torra",
 			"useQueryParams": true,
-			"height": 1000
+			"height": 500
 		}
 	],
 	"__settings": {

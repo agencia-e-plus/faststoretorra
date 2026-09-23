@@ -8,7 +8,7 @@
 			"src": "/account#/profile",
 			"iframeTitle": "Minha conta Lojas Torra",
 			"useQueryParams": true,
-			"height": 1000
+			"height": 500
 		}
 	],
 	"__settings": {
