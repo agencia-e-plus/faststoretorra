@@ -22,7 +22,15 @@
           "label": "Subcategoria",
           "configs": [
             {
-              "hide": true
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/jeans"
+                  }
+                ]
+              }
             }
           ]
         },
