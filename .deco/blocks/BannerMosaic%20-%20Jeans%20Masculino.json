@@ -1,0 +1,78 @@
+{
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/masculino-jeans"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/94c29a52-0367-47e9-83fc-428c23b9a1ad-novas_modelagens.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/c501b1fd-a45b-4e5a-8837-dad3998913f2-novas_modelagens.avif",
+            "alt": "Jeans Novas Modelagens - A partir de R$ 99,99",
+            "href": "/jeans/masculino-jeans?category-1=jeans&category-2=masculino-jeans&fuzzy=0&operator=and&modelo=paper-bag&modelo=baggy&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0&filter.category-1=jeans&filter.category-2=masculino-jeans&filter.modelo=baggy&filter.modelo=paper-bag&filter.modelo=balloon"
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/e01044b4-ec7b-4612-95d5-3b93631d4f56-slim_skinny.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/314ebe98-64ba-471e-a59b-3b508600ffd3-slim_skinny.avif",
+            "alt": "Calça Jeans Slim e Skinny - A partir de R$ 79,99",
+            "href": "/jeans/masculino-jeans?category-1=jeans&category-2=masculino-jeans&fuzzy=0&operator=and&modelo=slim&modelo=skinny&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0"
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/7cb1fe50-b755-4ebb-9567-eeb2a83aac8a-reta.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/d5a3ea14-9a90-4eef-958f-bad3fb7cc95d-reta.avif",
+            "alt": "Calça Jeans Reta - A partir de R$ 69,99",
+            "href": "/jeans/masculino-jeans?category-1=jeans&category-2=masculino-jeans&fuzzy=0&operator=and&modelo=reta&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0"
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/b487731c-e631-43f4-942d-d592a07a72ae-cargo.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/ffcf4960-fca5-4b6c-816b-f09bf9c4c72b-cargo.avif",
+            "alt": "Calça Jeans Cargo - A partir de 109,99",
+            "href": "/jeans/masculino-jeans?category-1=jeans&category-2=masculino-jeans&fuzzy=0&operator=and&modelo=cargo&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0"
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/96151227-54f7-47a0-9733-89f77335f939-jogger.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/dcb7c507-157e-47cf-8be1-4bf5bbe40ca1-jogger.avif",
+            "alt": "Calça Jeans Jogger - A partir de 99,99",
+            "href": "/jeans/masculino-jeans?category-1=jeans&category-2=masculino-jeans&fuzzy=0&operator=and&modelo=jogger&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0"
+          }
+        ],
+        "mode": "293x394 | 367x493",
+        "itemsPerDevice": {
+          "desktop": 5,
+          "tablet": 5,
+          "mobile": 2
+        },
+        "arrowControl": {
+          "hideControls": {
+            "desktop": true
+          },
+          "type": "v1"
+        },
+        "dotsControl": {
+          "type": "v1",
+          "hideControls": {
+            "desktop": true
+          }
+        },
+        "breathing": true
+      }
+    }
+  ],
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "16px"
+    },
+    "desktop": {
+      "marginTop": "32px"
+    }
+  },
+  "name": "BannerMosaic - Jeans Masculino",
+  "skipLazyLoadingSection": true
+}
