@@ -92,6 +92,25 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/3b4ab104-876b-43bc-afc5-81a479d6d206-570_650_brinde_app.jpg",
           "alt": "Dia das Criancas",
           "href": "/dia-das-criancas"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil_dpto-infantil"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-10-13T02:59:00.000Z",
+                "start": "2026-09-16T12:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
+          "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+          "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         }
       ],
       "preload": true,
