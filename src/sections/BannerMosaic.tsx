@@ -62,7 +62,7 @@ export interface Props {
 	items?: VarianteDoMosaico[];
 }
 /**
- * @title {{{name}}}
+ * @title {{{name}}} {{{matcherConfig.matchers.0.urlRegex}}}
  * @description Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).
  */
 export interface VarianteDoMosaico {
@@ -327,7 +327,7 @@ export interface Categoria {
 	id?: string;
 }
 /**
- * @title Banner
+ * @title {{{alt}}} {{{title}}} {{{href}}}
  */
 export interface Banner {
 	/**
