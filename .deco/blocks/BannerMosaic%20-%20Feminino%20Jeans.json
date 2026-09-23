@@ -77,14 +77,18 @@
           "mobile": 2
         },
         "arrowControl": {
-          "type": "v4"
+          "type": "v4",
+          "hideControls": {
+            "desktop": true
+          }
         },
         "dotsControl": {
           "type": "v1",
           "hideControls": {
             "desktop": true
           }
-        }
+        },
+        "center": true
       },
       "titleOptions": {
         "mobile": {
