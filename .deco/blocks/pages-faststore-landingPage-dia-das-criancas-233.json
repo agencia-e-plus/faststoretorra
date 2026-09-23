@@ -30,7 +30,9 @@
               "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
               "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
             }
-          ]
+          ],
+          "interval": 5,
+          "preload": true
         }
       ],
       "mode": "1920x350 | 570x650",
@@ -43,7 +45,8 @@
           "marginTop": "16px",
           "marginBottom": "32px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "Mosaicos - Dia das Criancas"
