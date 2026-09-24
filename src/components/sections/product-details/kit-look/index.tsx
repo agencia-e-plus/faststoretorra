@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { Product, getProductPricing, getProductSizes } from '../../../../sdk/vtex/product';
 import { formatPrice } from '../../../../sdk/format';
+import { productLink } from '../../../../sdk/productLink';
 import { SIZE_ORDER } from '../../../../constants';
 import { useCart } from '../../../../hooks/useCart';
 import { useUI } from '../../../../hooks/useUI';
@@ -89,7 +90,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 	const { price, listPrice, bestInstallment } = getProductPricing(part);
 	const { billingDuration, billingIncrement } = bestInstallment ?? {};
 	const imageUrl = image?.[0]?.url;
-	const href = slug ? `/${slug}/p` : undefined;
+	const href = slug ? productLink(part) : undefined;
 
 	const onSelectClick = () => {
 		if (selectedSkuId) {

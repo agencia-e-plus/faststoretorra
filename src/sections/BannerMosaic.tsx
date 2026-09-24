@@ -62,10 +62,15 @@ export interface Props {
 	items?: VarianteDoMosaico[];
 }
 /**
- * @title Variante do mosaico
+ * @title {{{name}}}
  * @description Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).
  */
 export interface VarianteDoMosaico {
+	/**
+	 * @title Nome de identificação
+	 * @description Só para uso interno no CMS (não aparece no site). Descreva onde/quando essa variante é exibida, ex: "Home - Black Friday" ou "Categoria Feminino - padrão".
+	 */
+	name?: string;
 	/**
 	 * @title Configuração de exibição (matcher)
 	 * @description Defina as condições de visibilidade do elemento

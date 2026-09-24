@@ -1,0 +1,15 @@
+import { gql } from '@faststore/core/api';
+
+export const fragment = gql(`
+	fragment ClientSearchSuggestions on Query {
+		search(first: 5, term: $term, selectedFacets: $selectedFacets) {
+			suggestions {
+				products {
+					seo {
+						canonical
+					}
+				}
+			}
+		}
+	}
+`);

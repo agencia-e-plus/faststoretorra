@@ -1,0 +1,126 @@
+{
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "name": "BannerMosaic - Feminino",
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "16px"
+    },
+    "desktop": {
+      "marginTop": "16px"
+    }
+  },
+  "items": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "150x205 | 160x215",
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 8
+        },
+        "arrowControl": {
+          "hideControls": {
+            "desktop": true
+          },
+          "type": "v2"
+        },
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/f75f9b59-0524-456a-8553-9db670799ded-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/2c8a25ea-8f74-4e8a-8602-fe3946ee427c-image.avif",
+            "alt": "Poa",
+            "href": "/5886?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "poa_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/10f06f55-a4bd-42c3-ae25-99afb7f6875c-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/129728cb-b63c-4fd0-9907-93d5cb8879a9-image.avif",
+            "alt": "Polo",
+            "href": "/feminino?category-1=feminino&fuzzy=0&operator=and&subcategorias=polos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "polos_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/31a7537c-74ae-4032-9f06-ab546c400e19-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/a1de9cbb-6b7b-4906-9298-3c2c039cdd7b-image.avif",
+            "alt": "Listras/ Listrado",
+            "href": "/5874?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Listras/ Listrado_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/ed8517f1-d5b1-4d30-8d9b-a92cb0816aea-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/2e5a5551-2a8a-41c7-8d6c-03b57f83b770-image.avif",
+            "alt": "Renda",
+            "href": "/5875?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Renda_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/762bb683-0d3f-41ce-bafe-d93a11e9c135-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/6ffa307d-30ec-4d8d-aee9-57bc471304fe-image.avif",
+            "alt": "Frente-Unica",
+            "href": "/5876?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Frente-Unica_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/ee25c0f0-27d5-4e26-b03b-410a6f145fc6-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/f8d9c691-374d-4443-a01a-9891d10a37bd-image.avif",
+            "alt": "Calças Amplas",
+            "href": "/5878?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Calças Amplas_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/23f4fb90-c86f-4cf6-8566-408d53bc2355-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/93113a29-5628-4ca1-ad52-a65928e8c21e-image.avif",
+            "alt": "Tricôs de Verão",
+            "href": "/5879?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Tricôs de Verão_dpto-feminino_retangulo"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/8d90582b-a06d-42e4-9a8b-bfb8b514f6f5-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/4204a0ac-3985-445d-82ff-a9ebea9cbc58-image.avif",
+            "alt": "Tachas",
+            "href": "/5885?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Tachas_dpto-feminino_retangulo"
+            }
+          }
+        ]
+      },
+      "titleOptions": {
+        "title": "TENDÊNCIAS DA ESTAÇÃO",
+        "mobile": {
+          "line": true,
+          "size": "Médio"
+        },
+        "desktop": {
+          "line": true,
+          "size": "Médio"
+        }
+      }
+    }
+  ]
+}

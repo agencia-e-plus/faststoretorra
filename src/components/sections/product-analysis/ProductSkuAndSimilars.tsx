@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { useProductsQuery } from '../../../hooks/useProducts';
 import { parseSearchProps } from '../../../sdk/vtex/search';
+import { productLink } from '../../../sdk/productLink';
 import { getProductPricing, type Product } from '../../../sdk/vtex/product';
 import { Icon } from '../../ui/Icon';
 import { useProductAnalysisStore } from './product-analysis-state';
@@ -62,7 +63,7 @@ const buildSimilarRows = (similars: Product[]) => {
 		const { isAvailable } = getProductPricing(similar);
 		const productGroupId = similar.isVariantOf?.productGroupID ?? similar.id;
 		const productName = similar.isVariantOf?.name ?? similar.name;
-		const productUrl = `/${similar.slug}/p`;
+		const productUrl = productLink(similar);
 
 		return [
 			productGroupId,

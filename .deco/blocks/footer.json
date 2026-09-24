@@ -51,11 +51,11 @@
   "help": [
     {
       "label": "Minha Conta",
-      "url": "/_secure/account#/"
+      "url": "/minha-conta"
     },
     {
       "label": "Meus Pedidos",
-      "url": "/_secure/account#/orders"
+      "url": "/meus-pedidos"
     },
     {
       "label": "Política de Pagamento",

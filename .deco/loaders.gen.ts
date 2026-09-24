@@ -7,4 +7,5 @@
 // (never cached/deduped). Custom-wired entries should be excluded via
 // --exclude and added manually in setup.ts.
 
-export const siteLoaders: Record<string, (props: any, request?: Request) => Promise<any>> = {};
+export const siteLoaders: Record<string, (props: any, request?: Request) => Promise<any>> = {
+};

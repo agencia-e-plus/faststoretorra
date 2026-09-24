@@ -137,6 +137,16 @@ export const getMinDeliveryPrice = (slas: ShippingSla[]): number | null => {
 	}, deliveries[0].price ?? 0);
 };
 
+export const getMinCartDeliveryPrice = (logisticsInfo: Array<{ slas: ShippingSla[] }>): number | null => {
+	if (!logisticsInfo.length) return null;
+
+	return logisticsInfo.reduce<number | null>((total, info) => {
+		const itemPrice = getMinDeliveryPrice(info.slas);
+
+		return total == null || itemPrice == null ? null : total + itemPrice;
+	}, 0);
+};
+
 export const validatePostalCode = (postalCode: string) => {
 	if (!postalCode) return 'Insira um CEP';
 	if (postalCode.length !== 9) return 'O CEP deve conter 8 dígitos';

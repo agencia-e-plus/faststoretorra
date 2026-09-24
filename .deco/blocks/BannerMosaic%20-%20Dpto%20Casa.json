@@ -1,0 +1,365 @@
+{
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
+            "alt": "Cama a partir de R$24,99",
+            "href": "/casa/cama?sort=release_desc",
+            "gaEvent": {
+              "promotionName": "Cama a partir de R$24,99_dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
+            "alt": "Banho a partir de R$9,99 ",
+            "href": "https://www.lojastorra.com.br/casa/banho",
+            "gaEvent": {
+              "promotionName": "Banho a partir de R$9,99 _dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
+            "alt": "Decoração a partir de R$9,99",
+            "href": "/casa/decoracao",
+            "gaEvent": {
+              "promotionName": "Decoração a partir de R$9,99_dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/1e8808a8-6384-4c4e-bf80-b94a1e26d0da/WEB-3-copiar-3.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/1e8808a8-6384-4c4e-bf80-b94a1e26d0da/WEB-3-copiar-3.jpg",
+            "alt": "Infantil a partir de R$19,99",
+            "href": "/casa/infantil",
+            "gaEvent": {
+              "promotionName": "Decoração a partir de R$9,99_dpto-casa"
+            }
+          }
+        ]
+      },
+      "name": "/casa$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/d16d25e7-8967-4ff2-a853-fb2e242e512b/avulsos.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/d16d25e7-8967-4ff2-a853-fb2e242e512b/avulsos.jpg",
+            "alt": "Avulsos a partir de R$7,99 ",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=lencois&subcategorias=fronhas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Avulsos a partir de R$7,99 _dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/34f8b82e-84f0-4200-9303-9a6586b29dc0/jogo-de-cama.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/34f8b82e-84f0-4200-9303-9a6586b29dc0/jogo-de-cama.jpg",
+            "alt": "Jogos de Cama a partir de R$24,99",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=jogos-de-cama&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Jogos de Cama a partir de R$24,99_dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/8521a8a5-7b41-4f8d-a811-75d2e9fa7a1a/acessorios.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/8521a8a5-7b41-4f8d-a811-75d2e9fa7a1a/acessorios.jpg",
+            "alt": "Acessórios a partir de 24,99",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=porta-travesseiros&subcategorias=protetores-de-colchao&subcategorias=travesseiros&subcategorias=capas-de-colchao&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Acessórios a partir de 24,99_dpto-casa"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
+            "alt": "Mantas e Cobertas a partir de R$39,99",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=coberdrons&subcategorias=colchas&subcategorias=mantas&subcategorias=edredons&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Mantas e Cobertas a partir de R$39,99_dpto-casa"
+            }
+          }
+        ],
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "interval": 8,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v3"
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "line": true,
+          "uppercase": true
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true
+        }
+      },
+      "name": "/casa/cama$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/banho$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
+            "alt": "Banho 2°Peça com 25%",
+            "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+            "gaEvent": {
+              "promotionName": "Banho 2°Peça com 25% _dpto-banho"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
+            "alt": "Infantill  por 39,99",
+            "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+            "gaEvent": {
+              "promotionName": "Infantil 2°Peça por 39,99_dpto-banho"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2d475f37-dd14-4190-a7b0-fc7c62d75191/karsten.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2d475f37-dd14-4190-a7b0-fc7c62d75191/karsten.jpg",
+            "alt": "Karsten",
+            "href": "/karsten",
+            "gaEvent": {
+              "promotionName": "Acessórios a partir de 24,99_dpto-casa"
+            },
+            "title": ""
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/31f93577-d0c3-454b-97be-dae2dbe76c78-buddemeyer.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/31f93577-d0c3-454b-97be-dae2dbe76c78-buddemeyer.avif",
+            "alt": "Buddemeyer",
+            "href": "/buddemeyer",
+            "gaEvent": {
+              "promotionName": "Mantas e Cobertas a partir de R$39,99_dpto-casa"
+            }
+          }
+        ],
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "interval": 8,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v3"
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "line": true,
+          "uppercase": true
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true
+        }
+      },
+      "name": "/casa/banho$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/infantil$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/b382a7c5-fb43-4e0c-af83-f78f0f511803/1INFANTIL.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/bda39997-18fd-4e76-9128-17bd8421ead4/1INFANTIL.jpg",
+            "alt": "unicórnio",
+            "href": "/s?q=unicórnio&fuzzy=0&operator=and&category-2=decoracao&category-2=banho&category-2=infantil&category-2=cama&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "unicórnio_dpto-casa-infantil"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
+            "alt": "dinossauro",
+            "href": "/s?q=dinossauro&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&category-2=infantil&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "dinossauro_dpto-casa-infantil"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
+            "alt": "Mickey e Minnie",
+            "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&personagem=mickey&personagem=minnie&category-2=decoracao&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Mickey e Minnie_dpto-casa-infantil"
+            },
+            "title": ""
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
+            "alt": "Stitch",
+            "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&personagem=stitch&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Stitch_dpto-casa-infantil"
+            }
+          }
+        ],
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "interval": 8,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v3"
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "line": true,
+          "uppercase": true
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true
+        }
+      },
+      "name": "/casa/infantil$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "285x125 | 350x150",
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/95eb3b57-091f-4303-8220-19ed707762b5/solteiro.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/95eb3b57-091f-4303-8220-19ed707762b5/solteiro.jpg",
+            "alt": "Solteiro",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=solteiro&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Solteiro_dpto-cama"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/295a081a-efeb-44d8-821c-2f156c3c997a/casal.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/295a081a-efeb-44d8-821c-2f156c3c997a/casal.jpg",
+            "alt": "Casal",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=casal&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Casal_dpto-cama"
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/7e248ab6-a530-4b9f-9f76-f831003bbcc0/queen.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/7e248ab6-a530-4b9f-9f76-f831003bbcc0/queen.jpg",
+            "alt": "Queen",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=queen&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Queen_dpto-cama"
+            },
+            "title": ""
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/16bfbc5a-ea92-48a6-9dfd-c1cffacfe7c7/king.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/16bfbc5a-ea92-48a6-9dfd-c1cffacfe7c7/king.jpg",
+            "alt": "King",
+            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&tamanho=king&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Ctamanho&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "King_dpto-cama"
+            }
+          }
+        ],
+        "infinite": true,
+        "zoom": true,
+        "center": true,
+        "interval": 8,
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v3"
+        }
+      },
+      "titleOptions": {
+        "mobile": {
+          "line": true,
+          "uppercase": true
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true
+        }
+      },
+      "name": "/casa/cama$"
+    }
+  ],
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "16px"
+    },
+    "desktop": {
+      "marginTop": "32px"
+    }
+  },
+  "name": "BannerMosaic - Dpto Casa"
+}

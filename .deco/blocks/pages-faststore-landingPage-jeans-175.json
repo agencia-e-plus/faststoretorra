@@ -9,7 +9,61 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Cintura",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Subcategoria",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/jeans"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tendências",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "startOpen": true
+            }
+          ]
+        },
+        {
+          "label": "Categoria",
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": []
+              }
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias"
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,

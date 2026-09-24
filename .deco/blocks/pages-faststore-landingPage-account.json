@@ -1,0 +1,20 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Minha conta",
+	"path": "/minha-conta",
+	"sections": [
+		{
+			"__resolveType": "site/sections/Iframe.tsx",
+			"src": "/account#/profile",
+			"iframeTitle": "Minha conta Lojas Torra",
+			"useQueryParams": true,
+			"height": 500
+		}
+	],
+	"__settings": {
+		"seo": {
+			"title": "Minha conta",
+			"noIndexing": true
+		}
+	}
+}

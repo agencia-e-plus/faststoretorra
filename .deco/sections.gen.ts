@@ -12,17 +12,18 @@
 //   export function LoadingFallback → skeleton shown while section loads
 
 export interface SectionMetaEntry {
-	eager?: boolean;
-	neverDefer?: boolean;
-	cache?: string;
-	layout?: boolean;
-	sync?: boolean;
-	clientOnly?: boolean;
-	seo?: boolean;
-	hasLoadingFallback?: boolean;
+  eager?: boolean;
+  neverDefer?: boolean;
+  cache?: string;
+  layout?: boolean;
+  sync?: boolean;
+  clientOnly?: boolean;
+  seo?: boolean;
+  hasLoadingFallback?: boolean;
 }
 
-export const sectionMeta: Record<string, SectionMetaEntry> = {};
+export const sectionMeta: Record<string, SectionMetaEntry> = {
+};
 
 export const syncComponents: Record<string, any> = {};
 
