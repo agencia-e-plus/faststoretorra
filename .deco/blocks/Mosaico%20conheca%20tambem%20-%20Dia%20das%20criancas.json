@@ -1,153 +1,154 @@
 {
-	"__resolveType": "site/sections/BannerMosaic.tsx",
-	"items": [
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"start": "2026-09-16T12:00:00.000Z",
-						"matcherType": "date",
-						"end": "2026-10-13T02:59:00.000Z"
-					}
-				]
-			},
-			"sliderOptions": {
-				"mode": "285x125 | 350x150",
-				"itemsPerDevice": {
-					"mobile": 1,
-					"tablet": 3,
-					"desktop": 3
-				},
-				"arrowControl": {
-					"type": "v2"
-				},
-				"dotsControl": {
-					"type": "v1"
-				},
-				"zoom": true,
-				"banners": [
-					{
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/0b9bc566-f586-43a2-92f3-971fd2afaf9f-app-1-copiar-2.jpg",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/e63ec9f1-2596-4258-b0d0-afd5d9e60579-app-1-copiar-2.jpg",
-						"alt": "Conjuntos a partir de R$19,99",
-						"href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=conjuntos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-						"gaEvent": {
-							"promotionName": "Conjuntos a partir de R$19,99_lp-criancas"
-						},
-						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
-						},
-						"description": "",
-						"title": ""
-					},
-					{
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/403f03be-0d5c-4dd0-8cdf-12654a78069c-app-1-copiar-3.jpg",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/533dcecc-b577-4f24-a86d-ee614a0b4249-app-1-copiar-3.jpg",
-						"alt": "Vestidos a partir de R$19,99",
-						"href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-						"gaEvent": {
-							"promotionName": "Vestidos a partir de R$19,99_lp-criancas"
-						},
-						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
-						},
-						"description": "",
-						"title": ""
-					},
-					{
-						"__resolveType": "website/flags/multivariate.ts",
-						"variants": [
-							{
-								"value": {
-									"desktop": "https://decoims.com/lojastorra-2/2026/09/9623f384-cef2-43d9-941c-cd20dbb068e7-app-1-copiar-4.jpg",
-									"mobile": "https://decoims.com/lojastorra-2/2026/09/bc7f3bce-0c5f-45f1-a601-04ab72c0c126-app-1-copiar-4.jpg",
-									"alt": "Jeans a partir de R$39,99",
-									"href": "/jeans?genero=menina&genero=menino&facets=genero&sort=release_desc",
-									"gaEvent": {
-										"promotionName": "Jeans a partir de R$39,99_lp-criancas"
-									},
-									"matcherConfig": {
-										"matchers": [
-											{
-												"start": "2026-09-16T03:00:00.000Z",
-												"matcherType": "date",
-												"end": "2026-10-12T03:00:00.000Z"
-											}
-										]
-									}
-								},
-								"rule": {
-									"__resolveType": "website/matchers/never.ts"
-								}
-							}
-						]
-					},
-					{
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/114d7ca6-df9f-4011-8aea-18bab258635e-app-2-copiar.jpg",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/d548e0ec-9910-43ef-bfd2-95166acca69e-app-2-copiar.jpg",
-						"alt": "Calçados a partir de R$29,99",
-						"href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
-						"gaEvent": {
-							"promotionName": "Calçados a partir de R$29,99_lp-criancas"
-						},
-						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
-						}
-					},
-					{
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/e7b2ce76-8aac-4ef9-b883-9c95166ee5a2-app-1-copiar-5.jpg",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/4755eb05-be16-4d4b-8693-ae4b39f04520-app-1-copiar-5.jpg",
-						"alt": "Lar Infantil a partir de R$19,99",
-						"href": "/casa/infantil",
-						"gaEvent": {
-							"promotionName": "Lar Infantil a partir de R$19,99_lp-criancas"
-						},
-						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
-						}
-					}
-				],
-				"center": true
-			},
-			"titleOptions": {
-				"title": "CONHEÇA TAMBÉM",
-				"mobile": {
-					"line": true,
-					"uppercase": true,
-					"size": "Médio"
-				},
-				"desktop": {
-					"line": true,
-					"uppercase": true,
-					"size": "Médio"
-				}
-			},
-			"name": "Dia das crianças"
-		}
-	],
-	"name": "Mosaico conheca tambem - Dia das criancas"
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-09-16T12:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-10-13T02:59:00.000Z"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "285x125 | 350x150",
+        "itemsPerDevice": {
+          "mobile": 1,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v2"
+        },
+        "dotsControl": {
+          "type": "v1"
+        },
+        "zoom": true,
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/0b9bc566-f586-43a2-92f3-971fd2afaf9f-app-1-copiar-2.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/e63ec9f1-2596-4258-b0d0-afd5d9e60579-app-1-copiar-2.jpg",
+            "alt": "Conjuntos a partir de R$19,99",
+            "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=conjuntos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Conjuntos a partir de R$19,99_lp-criancas"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-09-16T03:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-10-12T03:00:00.000Z"
+                }
+              ]
+            },
+            "description": "",
+            "title": ""
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/403f03be-0d5c-4dd0-8cdf-12654a78069c-app-1-copiar-3.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/533dcecc-b577-4f24-a86d-ee614a0b4249-app-1-copiar-3.jpg",
+            "alt": "Vestidos a partir de R$19,99",
+            "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Vestidos a partir de R$19,99_lp-criancas"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-09-16T03:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-10-12T03:00:00.000Z"
+                }
+              ]
+            },
+            "description": "",
+            "title": ""
+          },
+          {
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/2026/09/9623f384-cef2-43d9-941c-cd20dbb068e7-app-1-copiar-4.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/09/bc7f3bce-0c5f-45f1-a601-04ab72c0c126-app-1-copiar-4.jpg",
+                  "alt": "Jeans a partir de R$39,99",
+                  "href": "/jeans?genero=menina&genero=menino&facets=genero&sort=release_desc",
+                  "gaEvent": {
+                    "promotionName": "Jeans a partir de R$39,99_lp-criancas"
+                  },
+                  "matcherConfig": {
+                    "matchers": [
+                      {
+                        "start": "2026-09-16T03:00:00.000Z",
+                        "matcherType": "date",
+                        "end": "2026-10-12T03:00:00.000Z"
+                      }
+                    ]
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/114d7ca6-df9f-4011-8aea-18bab258635e-app-2-copiar.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/d548e0ec-9910-43ef-bfd2-95166acca69e-app-2-copiar.jpg",
+            "alt": "Calçados a partir de R$29,99",
+            "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
+            "gaEvent": {
+              "promotionName": "Calçados a partir de R$29,99_lp-criancas"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-09-16T03:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-10-12T03:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/e7b2ce76-8aac-4ef9-b883-9c95166ee5a2-app-1-copiar-5.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/4755eb05-be16-4d4b-8693-ae4b39f04520-app-1-copiar-5.jpg",
+            "alt": "Lar Infantil a partir de R$19,99",
+            "href": "/casa/infantil",
+            "gaEvent": {
+              "promotionName": "Lar Infantil a partir de R$19,99_lp-criancas"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-09-16T03:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-10-12T03:00:00.000Z"
+                }
+              ]
+            }
+          }
+        ],
+        "center": true
+      },
+      "titleOptions": {
+        "title": "CONHEÇA TAMBÉM",
+        "mobile": {
+          "line": true,
+          "uppercase": true,
+          "size": "Médio"
+        },
+        "desktop": {
+          "line": true,
+          "uppercase": true,
+          "size": "Médio"
+        }
+      },
+      "name": "Dia das crianças"
+    }
+  ],
+  "name": "Mosaico conheca tambem - Dia das criancas",
+  "skipLazyLoadingSection": true
 }
