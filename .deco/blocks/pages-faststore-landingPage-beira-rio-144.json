@@ -266,7 +266,9 @@
 		}
 	],
 	"seo": {
-		"title": "Beira Rio",
-		"description": ""
+		"title": "Calçados Beira Rio - Tênis, Sandálias, Chinelos e mais",
+		"description": "Na Lojas Torra você encontra os calçados Beira Rio com preço baixo. Sandália, tênis, rasteirinha, mocassim e muito mais aguardando por você. Confira!",
+		"type": "/beira-rio",
+		"canonical": "/beira-rio"
 	}
 }

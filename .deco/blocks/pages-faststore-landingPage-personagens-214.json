@@ -1,143 +1,145 @@
 {
-  "__resolveType": "website/pages/Page.tsx",
-  "name": "Personagens",
-  "path": "/personagens",
-  "sections": [
-    {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
-      "__resolveType": "BannerNewsCarrousel - Personagens"
-    },
-    {
-      "__resolveType": "CategoryList - BolinhasPersonagens"
-    },
-    {
-      "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
-      "floatingControls": true,
-      "renderModalBuy": true,
-      "renderModalSimilars": true,
-      "searchProps": {
-        "type": "advanced",
-        "selectedFacets": [
-          {
-            "key": "c",
-            "value": "421"
-          }
-        ],
-        "first": 24,
-        "sort": "release_desc"
-      },
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "titlesSEOPLPs": [
-        {
-          "matcherConfig": {},
-          "title": "Roupas de Personagens",
-          "description": "<p></p>"
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/SuggestionsPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/feminino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Cropped Preto"
-            },
-            {
-              "href": "*",
-              "title": "Vestido Azul"
-            },
-            {
-              "href": "*",
-              "title": "Calça preta"
-            },
-            {
-              "href": "*",
-              "title": "Saia Jeans"
-            },
-            {
-              "href": "*",
-              "title": "Bolsa Rosa"
-            },
-            {
-              "href": "*",
-              "title": "Sapato Branco"
-            }
-          ]
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/masculino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            },
-            {
-              "href": "*",
-              "title": "Tênis preto"
-            },
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            }
-          ]
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      }
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    }
-  ],
-  "seo": {
-    "title": "Personagens",
-    "description": ""
-  }
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Personagens",
+	"path": "/personagens",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "BannerNewsCarrousel - Personagens"
+		},
+		{
+			"__resolveType": "CategoryList - BolinhasPersonagens"
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "advanced",
+				"selectedFacets": [
+					{
+						"key": "c",
+						"value": "421"
+					}
+				],
+				"first": 24,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas de Personagens",
+					"description": "<p></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"title": "Roupas e Acessórios de Personagens para Toda Família",
+		"description": "Descubra roupas e acessórios oficiais dos personagens mais amados para crianças, adolescentes e adultos. Estilo e personalidade em cada peça!",
+		"type": "/personagens",
+		"canonical": "/personagens"
+	}
 }

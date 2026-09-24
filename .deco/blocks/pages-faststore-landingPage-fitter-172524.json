@@ -192,7 +192,9 @@
 		}
 	],
 	"seo": {
-		"title": "Fitter",
-		"description": ""
+		"title": "Moda Fitter: Roupas Fitness na Black Friday da Torra",
+		"description": "Descubra roupas fitness Fitter: leggings, shorts, camisetas para treinos com qualidade e design moderno. Aproveite preços da Black Friday!",
+		"type": "/fitter",
+		"canonical": "/fitter"
 	}
 }
