@@ -1,0 +1,140 @@
+{
+	"__resolveType": "site/sections/BannerMosaic.tsx",
+	"items": [
+		{
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/masculino$"
+					}
+				]
+			},
+			"sliderOptions": {
+				"mode": "293x394 | 367x493",
+				"itemsPerDevice": {
+					"mobile": 2,
+					"tablet": 3,
+					"desktop": 5
+				},
+				"arrowControl": {
+					"type": "v2"
+				},
+				"dotsControl": {
+					"type": "v1"
+				},
+				"zoom": true,
+				"banners": [
+					{
+						"desktop": "https://decoims.com/lojastorra-2/2026/09/2df52171-4dca-4077-97c7-2a0aee337760-1.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2026/09/b692b951-e839-478d-a981-37c0fd50822b-1.jpg",
+						"alt": "Polo",
+						"href": "/masculino/polos?page=1",
+						"gaEvent": {
+							"promotionName": "Polos-masculinas_dpto-masculino"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"start": "2026-09-16T03:00:00.000Z",
+									"matcherType": "date",
+									"end": "2026-10-12T03:00:00.000Z"
+								}
+							]
+						}
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/2026/09/590432d1-20fd-40f1-90ee-8f163e853161-2.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2026/09/2a1f2e62-0e28-42d7-bcf1-3a240c3b1089-2.jpg",
+						"alt": "Tricôs de Verão",
+						"href": "/5882?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+						"gaEvent": {
+							"promotionName": "Tricôs de Verão_dpto-masculino"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"start": "2026-09-16T03:00:00.000Z",
+									"matcherType": "date",
+									"end": "2026-10-12T03:00:00.000Z"
+								}
+							]
+						}
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/2026/09/e2928332-6aa5-48f2-b8c9-8d017e2fdcee-4.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2026/09/b95b5ee6-2a4f-4978-ba93-7fd157066284-4.jpg",
+						"alt": "Modelagem Box",
+						"href": "/5884?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+						"gaEvent": {
+							"promotionName": "Tricôs de Verão_dpto-masculino"
+						},
+						"matcherConfig": {
+							"matchers": []
+						}
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/2026/09/f4436a4f-b7da-4afd-b60f-d425b615bc80-6.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2026/09/3c22d872-1d7d-44c1-906e-e4e2c34892d7-6.jpg",
+						"alt": "Calças e Bermudas Amplas",
+						"href": "/5883?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+						"gaEvent": {
+							"promotionName": "Calças e Bermudas Amplas_dpto-masculino"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"start": "2026-09-16T03:00:00.000Z",
+									"matcherType": "date",
+									"end": "2026-10-12T03:00:00.000Z"
+								}
+							]
+						}
+					},
+					{
+						"desktop": "https://decoims.com/lojastorra-2/2026/09/852f74c3-9746-4b0a-b20f-201520248d42-3.jpg",
+						"mobile": "https://decoims.com/lojastorra-2/2026/09/20e1764b-b21c-4822-a4bd-f1d43e5f6093-3.jpg",
+						"alt": "Calçados",
+						"href": "/calcados/masculino-calcados",
+						"gaEvent": {
+							"promotionName": "Calças e Bermudas Amplas_dpto-masculino"
+						},
+						"matcherConfig": {
+							"matchers": [
+								{
+									"start": "2026-09-16T03:00:00.000Z",
+									"matcherType": "date",
+									"end": "2026-10-12T03:00:00.000Z"
+								}
+							]
+						}
+					}
+				]
+			},
+			"titleOptions": {
+				"title": "TENDÊNCIAS DA ESTAÇÃO",
+				"mobile": {
+					"line": true,
+					"uppercase": true,
+					"size": "Médio"
+				},
+				"desktop": {
+					"line": true,
+					"uppercase": true,
+					"size": "Médio"
+				}
+			}
+		}
+	],
+	"sectionProps": {
+		"desktop": {
+			"marginTop": "40px",
+			"marginBottom": "30px"
+		},
+		"mobile": {
+			"marginTop": "40px",
+			"marginBottom": "30px"
+		}
+	},
+	"name": "Mosaico - Tendencias Masculino"
+}

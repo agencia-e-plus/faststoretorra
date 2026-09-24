@@ -4,7 +4,7 @@ import { useShippingSimulation } from '../../../../hooks/useShippingSimulation';
 import { useShippingStore } from '../../../../hooks/useShippingStore';
 import {
 	formatPostalCodeInput,
-	getMinDeliveryPrice,
+	getMinCartDeliveryPrice,
 	validatePostalCode,
 } from '../../product-details/shipping-simulator/utils';
 import type { ShippingTexts } from '../../product-details/shipping-simulator/types';
@@ -59,12 +59,18 @@ export const ShippingSimulationMinicart = ({ items, texts }: Props) => {
 					})),
 				});
 
-				const simulationSlas =
-					result?.shipping?.logisticsInfo
-						?.flatMap((info) => info?.slas ?? [])
-						.filter((sla): sla is ShippingSla => sla != null) ?? [];
-
-				const minPrice = getMinDeliveryPrice(simulationSlas);
+				const logisticsInfo = result?.shipping?.logisticsInfo ?? [];
+				const simulationSlas = logisticsInfo
+					.flatMap((info) => info?.slas ?? [])
+					.filter((sla): sla is ShippingSla => sla != null);
+				const minPrice =
+					logisticsInfo.length === items.length
+						? getMinCartDeliveryPrice(
+								logisticsInfo.map((info) => ({
+									slas: (info?.slas ?? []).filter((sla): sla is ShippingSla => sla != null),
+								})),
+							)
+						: null;
 
 				if (!simulationSlas.length || minPrice == null) {
 					clearSimulation();

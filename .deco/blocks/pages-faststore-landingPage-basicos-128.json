@@ -1,169 +1,195 @@
 {
-  "__resolveType": "website/pages/Page.tsx",
-  "name": "Básicos",
-  "path": "/basicos",
-  "sections": [
-    {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
-      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
-      "hideHome": false,
-      "items": [
-        {
-          "label": "Básicos",
-          "url": "/basicos"
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "32px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "16px"
-        }
-      }
-    },
-    {
-      "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [
-        {
-          "label": "Subcategorias",
-          "configs": [
-            {
-              "hide": true
-            }
-          ]
-        },
-        {
-          "label": "Tendências",
-          "configs": [
-            {
-              "hide": true
-            }
-          ]
-        }
-      ],
-      "floatingControls": true,
-      "renderModalBuy": true,
-      "renderModalSimilars": true,
-      "searchProps": {
-        "type": "cluster",
-        "clusterId": "2729",
-        "first": 36,
-        "sort": "release_desc"
-      },
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "titlesSEOPLPs": [
-        {
-          "matcherConfig": {},
-          "title": "Roupas Básicas para o Dia a Dia",
-          "description": "<p>Confira nossas opções de moda básica feminina e masculina. Modelos com cores variadas e essenciais para o seu dia-a-dia. Collors by Torra</p>"
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/SuggestionsPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/feminino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Cropped Preto"
-            },
-            {
-              "href": "*",
-              "title": "Vestido Azul"
-            },
-            {
-              "href": "*",
-              "title": "Calça preta"
-            },
-            {
-              "href": "*",
-              "title": "Saia Jeans"
-            },
-            {
-              "href": "*",
-              "title": "Bolsa Rosa"
-            },
-            {
-              "href": "*",
-              "title": "Sapato Branco"
-            }
-          ]
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/masculino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            },
-            {
-              "href": "*",
-              "title": "Tênis preto"
-            },
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            }
-          ]
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      }
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    }
-  ],
-  "seo": {
-    "title": "Básicos",
-    "description": ""
-  }
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Básicos",
+	"path": "/basicos",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
+			"hideHome": false,
+			"items": [
+				{
+					"label": "Básicos",
+					"url": "/basicos"
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "32px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "16px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [
+				{
+					"label": "Subcategorias",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Tendências",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Departamento",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Material",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Gola/Decote",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "2729",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas Básicas para o Dia a Dia",
+					"description": "<p>Confira nossas opções de moda básica feminina e masculina. Modelos com cores variadas e essenciais para o seu dia-a-dia. Collors by Torra</p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"title": "Roupas Básicas Femininas, Masculinas, Plus Size e Infantis",
+		"description": "Explore nossa coleção de roupas básicas para toda a família. Conforto, estilo e variedade em blusas, camisetas, calças e mais!",
+		"type": "/basicos",
+		"canonical": "/basicos"
+	}
 }

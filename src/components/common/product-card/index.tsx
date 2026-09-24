@@ -6,6 +6,7 @@ import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
 import { type Product, getProductPricing } from '../../../sdk/vtex/product';
 import type { AlgoliaHitInsight } from '../../../sdk/algolia';
+import { productLink } from '../../../sdk/productLink';
 import { ProductCardBody } from './ProductCardBody';
 import { ProductCardMedia } from './ProductCardMedia';
 import { ProductCardTimerBar } from './timer';
@@ -123,7 +124,7 @@ export const ProductCard = (props: ProductCardProps) => {
 	const front = images[0];
 	const back = images[1];
 	const displayName = product.isVariantOf.name ?? product.name;
-	const href = `/${product.slug}/p`;
+	const href = productLink(product);
 
 	const activeTimer = resolvedTimers[0];
 

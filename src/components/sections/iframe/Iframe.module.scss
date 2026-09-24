@@ -1,0 +1,30 @@
+@layer components {
+	.wrapper {
+		position: relative;
+		width: 100%;
+	}
+
+	.frame {
+		display: block;
+		max-width: 100%;
+		border: 0;
+	}
+
+	.loader {
+		position: absolute;
+		top: 80px;
+		left: calc(50% - 16px);
+		width: 32px;
+		height: 32px;
+		border: 2px solid #ddd;
+		border-top-color: #555;
+		border-radius: 50%;
+		animation: spin 0.8s linear infinite;
+	}
+
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+}

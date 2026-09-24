@@ -266,7 +266,9 @@
 		}
 	],
 	"seo": {
-		"title": "LOL Surprise",
-		"description": ""
+		"title": "Encontre roupas infantis da Boneca Lol nas Lojas Torra",
+		"description": "A febre do momento são as bonecas LOL! Acesse a Lojas Torra e surpreenda a sua menina com essas roupas infantis temáticas super especiais e confortáveis.",
+		"type": "/lol-surprise",
+		"canonical": "/lol-surprise"
 	}
 }

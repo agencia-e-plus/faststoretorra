@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { useCrossSellingProducts } from '../../../../hooks/useCrossSellingProducts';
+import { productLink } from '../../../../sdk/productLink';
 import { Product, getProductProperties } from '../../../../sdk/vtex/product';
 import { Image } from '../../../ui/Image';
 import { Icon } from '../../../ui/Icon';
@@ -30,7 +31,7 @@ export const Similars = ({ product }: SimilarsProps) => {
 			<div className="relative flex items-center" id={id}>
 				<Slider className="carousel flex w-full gap-2">
 					{similars.map((similar, index) => {
-						const { isVariantOf, image: images, name, slug } = similar;
+						const { isVariantOf, image: images } = similar;
 						const { productGroupID } = isVariantOf;
 						const [color] = getProductProperties(similar, { colors: 'Cor' }).colors;
 
@@ -41,7 +42,7 @@ export const Similars = ({ product }: SimilarsProps) => {
 						return (
 							<SliderItem className="carousel-item shrink-0 overflow-hidden" index={index}>
 								<a
-									href={`/${slug}/p`}
+									href={productLink(similar)}
 									data-selected={isCurrentProduct ? '' : undefined}
 									className="flex flex-col items-center data-selected:pointer-events-none"
 								>

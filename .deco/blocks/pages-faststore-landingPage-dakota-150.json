@@ -266,7 +266,9 @@
 		}
 	],
 	"seo": {
-		"title": "Dakota",
-		"description": ""
+		"title": "Calçados Dakota - Botas, Tênis, Sandálias e mais",
+		"description": "Os calçados da Dakota estão na Lojas Torra. Da bota, coturno e tênis do inverno até a sandália e rasteirinha do verão, você encontra por aqui. Confira!",
+		"type": "/dakota",
+		"canonical": "/dakota"
 	}
 }

@@ -8,6 +8,7 @@ import { FooterDesktopNav } from './FooterDesktopNav';
 import { type FooterLink } from './FooterLink';
 import { FooterMobileNav } from './FooterMobileNav';
 import { FooterPaymentSocialRow } from './FooterPaymentSocialRow';
+import { HiBotScript } from './HiBotScript';
 import { type PaymentMethod } from './PaymentMethod';
 import { type SocialLink } from './SocialLink';
 
@@ -52,6 +53,7 @@ export const Footer = (props: FooterProps) => {
 
 	return (
 		<Section {...sectionProps} className="flex flex-col">
+			<HiBotScript />
 			<footer className="flex w-full flex-col">
 				<FooterBrandStrip seo={seo} />
 				<div className="bg-neutral-5 w-full">

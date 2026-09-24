@@ -266,7 +266,9 @@
 		}
 	],
 	"seo": {
-		"title": "Marvel",
-		"description": ""
+		"title": "Seção Infantil Marvel – Roupas Temáticas Por Preços Baixos",
+		"description": "Coleção pra quem ama os Heróis da Marvel. Tem roupa oficial, acessório, decoração e moda íntima para fãs do público feminino, infantil e adulto. Confira!",
+		"type": "/marvel",
+		"canonical": "/marvel"
 	}
 }

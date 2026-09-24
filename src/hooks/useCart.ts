@@ -243,8 +243,15 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 	useOrderFormTotalsStore.getState().setSyncing(true);
 
 	try {
-		const validated = await validateCartWithPlatform(proposed);
+		let validated = await validateCartWithPlatform(proposed);
 		const current = cartStore.read() as CartProps;
+
+		// On the first add, VTEX can create an empty orderForm before processing
+		// the proposed item. Retry against that new orderForm so the first click
+		// is not lost.
+		if (proposed.items.length > 0 && !proposed.id && validated.items.length === 0 && validated.id) {
+			validated = await validateCartWithPlatform({ ...proposed, id: validated.id });
+		}
 
 		if (proposed.items.length > 0 && validated.items.length === 0) {
 			return current;

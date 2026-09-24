@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { type Matchable } from '../../../sdk/matcher';
 import type { BannerSliderSlideGaEvent } from '../banner-slider/banner-slider.types';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
@@ -74,6 +75,7 @@ const EMPTY_BANNERS: BannerMosaicSlide[] = [];
 
 export const BannerMosaic = (props: BannerMosaicProps) => {
 	const { sectionProps, items = [] } = props;
+	const hasPlpFilter = usePlpQueryHasFilter();
 	const matchedItems = useMatching(items);
 	const [firstItem] = matchedItems;
 	const bannersSource = firstItem?.sliderOptions?.banners ?? EMPTY_BANNERS;
@@ -100,7 +102,7 @@ export const BannerMosaic = (props: BannerMosaicProps) => {
 	const mosaicId = `torra-banner-mosaic-${mosaicReactId}`;
 
 	const sliderOptions = firstItem?.sliderOptions;
-	if (!sliderOptions) {
+	if (hasPlpFilter || !sliderOptions) {
 		return null;
 	}
 

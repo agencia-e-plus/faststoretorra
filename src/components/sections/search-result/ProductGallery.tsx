@@ -25,6 +25,51 @@ export interface ProductGalleryProps {
 	categories?: string[];
 }
 
+const GALLERY_SKELETON_COUNT = 8;
+/** Mesma moldura 4:5 do ProductCard (DEFAULT 320×400). */
+const SKELETON_IMAGE_ASPECT = '320 / 400';
+
+const ProductCardSkeleton = () => (
+	<div
+		className="desktop:col-auto flex h-full w-full min-w-0 group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
+		aria-hidden
+	>
+		<div className="flex h-full w-full flex-col overflow-hidden rounded-b-[6px]">
+			<div
+				className="bg-neutral-3 relative w-full overflow-hidden"
+				style={{ aspectRatio: SKELETON_IMAGE_ASPECT }}
+			>
+				<div className="a-skeleton absolute inset-0" />
+				<div className="absolute top-[10px] right-[15px] z-10">
+					<div className="a-skeleton h-[34px] w-[34px] rounded-full" />
+				</div>
+				<div className="absolute bottom-0 z-10 flex w-full flex-col items-center gap-2 bg-white/80 px-2 py-4">
+					<div className="flex items-center justify-center gap-2">
+						<div className="a-skeleton h-[35px] w-[35px] rounded-sm" />
+						<div className="a-skeleton h-[35px] w-[35px] rounded-sm" />
+						<div className="a-skeleton h-[35px] w-[35px] rounded-sm" />
+					</div>
+					<div className="a-skeleton h-3.5 w-32 rounded" />
+				</div>
+			</div>
+			<div className="a-skeleton h-[30px] w-full lg:h-[34px]" />
+			<div className="relative flex flex-1 flex-col">
+				<div className="mt-4 flex h-[50px] flex-col justify-start gap-2">
+					<div className="a-skeleton h-4 w-full rounded" />
+					<div className="a-skeleton h-4 w-[85%] rounded" />
+				</div>
+				<div className="mt-1 flex flex-col gap-1.5">
+					<div className="a-skeleton h-5 w-[72px] rounded" />
+					<div className="flex items-center gap-2">
+						<div className="a-skeleton h-[15px] w-[21px] shrink-0 rounded-sm" />
+						<div className="a-skeleton h-3.5 w-40 rounded" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+);
+
 const ProductGalleryContent = ({
 	filterSetup,
 	floatingControls = true,
@@ -38,6 +83,7 @@ const ProductGalleryContent = ({
 	const {
 		products,
 		totalCount,
+		isLoading,
 		enableInfiniteScroll,
 		algoliaInsights,
 		searchEngine,
@@ -59,20 +105,27 @@ const ProductGalleryContent = ({
 	const galleryMobileCols = isMobileViewport ? mobileColsLayout : 'cols-2';
 	const isMobileListLayout = isMobileViewport && mobileColsLayout === 'cols-1';
 	const galleryColsLayout = isMobileListLayout ? 'cols-1' : colsLayout;
+	const showGridSkeleton = products.length === 0 && (isLoading || totalCount > 0);
 
 	return (
 		<div
-			className="container-center flex w-full flex-row gap-8 max-lg:px-2"
+			className="flex w-full flex-row gap-8 max-lg:px-2"
 			id="search-result-products"
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
 			{paginationLinkTags.length > 0 ? <NextSeo additionalLinkTags={paginationLinkTags} /> : null}
 			<DesktopFacets filterSetup={filterSetup} />
-			<div className="flex grow flex-col">
+			<div className="flex min-w-0 flex-1 flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 					<div className="flex w-full justify-between px-2 lg:px-0">
 						<span className="text-neutral-0 font-lato text-sm">
-							<strong>{totalCount}</strong> produtos encontrados
+							{showGridSkeleton ? (
+								<span className="a-skeleton inline-block h-4 w-40 rounded align-middle" aria-hidden />
+							) : (
+								<>
+									<strong>{totalCount}</strong> produtos encontrados
+								</>
+							)}
 						</span>
 						<GallerySwitcher colsQuantity={colsQuantity} onChange={setGalleryColsQuantity} />
 					</div>
@@ -81,38 +134,44 @@ const ProductGalleryContent = ({
 
 				<div className="border-neutral-3 mb-6 w-full border-b" />
 
-				<div className="flex flex-col items-center gap-6">
-					{enableInfiniteScroll ? <InfiniteScrollPrevButton /> : null}
+				<div className="flex w-full flex-col items-center gap-6">
+					{enableInfiniteScroll && !showGridSkeleton ? <InfiniteScrollPrevButton /> : null}
 					<div
-						className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:data-[cols-layout=cols-3]:grid-cols-3 desktop:data-[cols-layout=cols-4]:grid-cols-4 relative grid grid-cols-2 items-stretch gap-2 gap-y-6 data-[cols-layout=cols-1]:grid-cols-1 data-[mobile-cols=cols-1]:grid-cols-1"
+						className="group/gallery search-result-gallery desktop:gap-3 desktop:gap-y-5 desktop:data-[cols-layout=cols-3]:grid-cols-3 desktop:data-[cols-layout=cols-4]:grid-cols-4 relative grid w-full grid-cols-2 items-stretch gap-2 gap-y-6 data-[cols-layout=cols-1]:grid-cols-1 data-[mobile-cols=cols-1]:grid-cols-1"
 						data-cols-layout={galleryColsLayout}
 						data-mobile-cols={galleryMobileCols}
 						data-mosaico-mobile={galleryMosaicoMobile ? 'true' : 'false'}
 						data-search-engine={searchEngine}
+						aria-busy={showGridSkeleton || undefined}
+						aria-label={showGridSkeleton ? 'Carregando produtos' : undefined}
 					>
-						{products.map((product, index) => (
-							<div
-								key={product.id}
-								className="desktop:col-auto flex h-full group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
-							>
-								<ProductCard
-									product={product}
-									index={index}
-									preload={index === 0}
-									renderSimilars={renderSimilars}
-									renderModalBuy={renderModalBuy}
-									selectItemList={
-										itemListId || itemListName
-											? { id: itemListId, name: itemListName, categories }
-											: undefined
-									}
-									algoliaHit={getAlgoliaHitInsight(algoliaInsights, index)}
-								/>
-							</div>
-						))}
+						{showGridSkeleton
+							? Array.from({ length: GALLERY_SKELETON_COUNT }, (_, index) => (
+									<ProductCardSkeleton key={`gallery-skeleton-${index}`} />
+								))
+							: products.map((product, index) => (
+									<div
+										key={product.id}
+										className="desktop:col-auto flex h-full group-data-[mosaico-mobile=true]/gallery:nth-[3n]:col-span-2"
+									>
+										<ProductCard
+											product={product}
+											index={index}
+											preload={index === 0}
+											renderSimilars={renderSimilars}
+											renderModalBuy={renderModalBuy}
+											selectItemList={
+												itemListId || itemListName
+													? { id: itemListId, name: itemListName, categories }
+													: undefined
+											}
+											algoliaHit={getAlgoliaHitInsight(algoliaInsights, index)}
+										/>
+									</div>
+								))}
 					</div>
 
-					{enableInfiniteScroll ? (
+					{enableInfiniteScroll && !showGridSkeleton ? (
 						<>
 							<InfiniteScrollMessage />
 							<InfiniteScrollNextButton />

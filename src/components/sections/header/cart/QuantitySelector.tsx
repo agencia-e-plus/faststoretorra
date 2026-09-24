@@ -71,7 +71,7 @@ function QuantitySelector({ handleUpdateQuantity, quantity, max, disabled, loadi
 				text={MAX_QUANTITY_TIP}
 				open={atMax && showMaxTip}
 				showOnHover={atMax}
-				placement="left"
+				placement="bottomLeft"
 				onPointerDown={(event) => {
 					if (!atMax || event.pointerType === 'mouse') return;
 					setShowMaxTip((open) => !open);

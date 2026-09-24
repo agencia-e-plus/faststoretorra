@@ -12,7 +12,7 @@ import { twMerge } from 'tailwind-merge';
 
 import styles from './FloatingBalloon.module.scss';
 
-export type FloatingBalloonPlacement = 'top' | 'bottom' | 'left';
+export type FloatingBalloonPlacement = 'top' | 'bottom' | 'bottomLeft' | 'left';
 
 interface Props {
 	text: string;
@@ -31,6 +31,12 @@ const GAP = 10;
 
 const getBalloonStyle = (rect: DOMRect, placement: FloatingBalloonPlacement): CSSProperties => {
 	switch (placement) {
+		case 'bottomLeft':
+			return {
+				top: rect.bottom + GAP,
+				left: rect.left + rect.width / 2,
+				transform: 'translate(-70%, 0)',
+			};
 		case 'bottom':
 			return {
 				top: rect.bottom + GAP,
