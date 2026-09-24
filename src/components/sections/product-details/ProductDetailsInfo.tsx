@@ -50,6 +50,7 @@ export const ProductDetailsInfo = ({
 	const breadcrumbList = useBreadcrumb();
 	const { seals, pixDiscount } = useGlobalConfig();
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
+	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
 
 	useViewItem(product, breadcrumbList, pdpData?.product?.sku, Boolean(pdpData?.product));
 
@@ -58,8 +59,6 @@ export const ProductDetailsInfo = ({
 	const { isVariantOf, gtin, additionalProperty } = product;
 	const { name, productGroupID } = isVariantOf;
 	const { price, listPrice, bestInstallment } = getProductPricing(product);
-
-	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
 
 	const { value: appsFlyerLink } =
 		additionalProperty.find((property) => property.name.toLowerCase() === 'link appsflyer') ?? {};
