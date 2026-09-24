@@ -1,2517 +1,2527 @@
 {
-	"sectionProps": {
-		"mobile": {
-			"marginTop": "0px",
-			"marginBottom": "16px"
-		},
-		"desktop": {
-			"marginTop": "0px",
-			"marginBottom": "32px"
-		}
-	},
-	"mode": "1920x350 | 570x650",
-	"groups": [
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": " Blusas e Regatas Femininasl3p2_dpto-feminino_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-09-28T12:00:00.000Z",
-								"start": "2026-09-21T12:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/ee415587-de00-4a66-980d-074819b1249f-1920x550px-copiar-2.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/8db3636c-a613-4748-9ae6-e678361a40f2-570x650px-mobile.jpg",
-					"alt": " Blusas e Regatas Femininas Leve 3 Pague 2",
-					"href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": true,
-			"interval": 8,
-			"label": "/feminino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "body12,99_dpto-infantil"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-					"alt": "Body por R$12,99",
-					"href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"start": "2026-09-10T03:00:00.000Z",
-								"matcherType": "date",
-								"end": "2026-09-16T12:00:00.000Z"
-							}
-						]
-					}
-				},
-				{
-					"__resolveType": "website/flags/multivariate.ts",
-					"variants": [
-						{
-							"value": {
-								"target": false,
-								"gaEvent": {
-									"promotionName": "dia das criancas_dpto-infantil"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"end": "2026-10-13T02:59:00.000Z",
-											"start": "2026-09-16T12:00:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/2026/09/008d9d88-939c-4400-a500-d30a1006548d-1920x350_brinde_desk-copiar.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/2026/09/3b4ab104-876b-43bc-afc5-81a479d6d206-570_650_brinde_app.jpg",
-								"alt": "Dia das Criancas",
-								"href": "/dia-das-criancas"
-							},
-							"rule": {
-								"__resolveType": "website/matchers/never.ts"
-							}
-						}
-					]
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil_dpto-infantil"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-10-13T02:59:00.000Z",
-								"start": "2026-09-16T12:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
-					"alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
-					"href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": true,
-			"interval": 8,
-			"label": "/infantil"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/5599$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-08-10T11:50:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/ce109322-c31a-4ff0-b733-3ee310175f53/1920x150px.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/562d5b46-f3ae-4378-a13f-5ba60957f4a2/500x250px.jpg",
-					"alt": "Inverno: feminino, masculino e infantil..."
-				}
-			],
-			"preload": true,
-			"interval": 8,
-			"label": "Coleção de Inverno 5599"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/blusas"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "blusasl3p2_dpto-fem-blusas"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-09-21T12:00:00.000Z",
-								"end": "2026-09-28T12:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/da5f7769-3568-4958-90a2-e7be9e2adb1f-1920x550px-copiar-2.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/2851e197-1a0a-4854-b86f-81b254b466e3-570x650px-mobile.jpg",
-					"alt": "Blusas leve 3 pague 2 em lista selecionada",
-					"href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/blusas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/esporte/esporte-feminino$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
-					"alt": "L3P2 1 - Esporte Fem, Masc, TG",
-					"href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"start": "2026-09-21T12:00:00.000Z",
-								"matcherType": "date",
-								"end": "2026-09-28T12:00:00.000Z"
-							}
-						]
-					}
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/esporte/esporte-feminino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/esporte/esporte-masculino$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
-					"alt": "L3P2 1 - Esporte Fem, Masc, TG",
-					"href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-					"matcherConfig": {
-						"matchers": [
-							{
-								"start": "2026-09-21T12:00:00.000Z",
-								"matcherType": "date",
-								"end": "2026-09-28T12:00:00.000Z"
-							}
-						]
-					}
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/esporte/esporte-masculino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/feminino/calcinhas$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "calcinhas_dpto-moda-intima-feminino-calcinhas_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/ff46ded1-2a5b-4420-878d-9c52acc1db0f/1742418643474-1a4b93a3-b200-4a02-9c8e-30ee847c8297.avif",
-					"mobile": "https://decoims.com/lojastorra-2/4afa1da1-23bd-404a-8e6a-4b9155acbaf6/1742418642134-2c4153cd-e0b8-4bf0-beb2-ef8b302d3fba.avif",
-					"alt": "CALCINHAS",
-					"href": "/3280?PS=35&map=productClusterIds&sort=orders%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima/feminino/calcinhas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/feminino/sutias$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima/feminino/sutias"
-		},
-		{
-			"__resolveType": "website/flags/multivariate.ts",
-			"variants": [
-				{
-					"value": {
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "url",
-									"urlRegex": "/masculino$"
-								}
-							]
-						},
-						"images": [
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-masculino"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"start": "2026-09-21T11:59:00.000Z",
-											"end": "2026-09-28T11:59:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
-								"alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
-								"href": "/5906?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-							},
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionName": "liquida60off_rotativo1"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"end": "2026-08-10T11:50:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/eb2ba4a6-a330-44fb-b757-708c74558194/1920x350px--full_middle-copiar-2.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/59d2a85c-12f5-482e-80f3-559c33ff4d36/570x650px-mobile-copiar-2.jpg",
-								"alt": "Liquida masculino descontos com até 60%off",
-								"href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.genero=masculino"
-							}
-						],
-						"preload": true,
-						"interval": 8,
-						"label": "/masculino"
-					},
-					"rule": {
-						"__resolveType": "website/matchers/never.ts"
-					}
-				}
-			]
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/polos$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "polosleve3pague2_dpto-masculino-polo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-07-20T11:59:00.000Z",
-								"end": "2026-08-10T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2f80d953-f289-4695-a0d7-63a221e7ef7a/1920x350px---polos-1.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/74cddeed-aa0a-4d7f-8b30-ed643dca8b1a/570x650ox---polos-1.jpg",
-					"alt": "Dia dos pais polos leve 3 pague 2",
-					"href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				}
-			],
-			"preload": true,
-			"interval": 8,
-			"label": "/masculino/polos"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados$"
-					}
-				]
-			},
-			"images": [
-				{
-					"__resolveType": "website/flags/multivariate.ts",
-					"variants": [
-						{
-							"value": {
-								"target": false,
-								"gaEvent": {
-									"promotionName": "liquida60off_dpto-calçados"
-								},
-								"desktop": "https://decoims.com/lojastorra-2/4b91fe1e-a50f-46a1-ae2a-165fb14414e3/1920x350px--full_middle-copiar-10.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/e2390117-5df4-4794-b899-d00c50a60204/570x650px-mobile-copiar-10.jpg",
-								"alt": "Liquida Calçados até 60% Off",
-								"href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=calcados"
-							},
-							"rule": {
-								"__resolveType": "website/matchers/never.ts"
-							}
-						}
-					]
-				},
-				{
-					"__resolveType": "website/flags/multivariate.ts",
-					"variants": [
-						{
-							"value": {
-								"target": false,
-								"gaEvent": {
-									"promotionName": "grandes-marcas_dpto-calcados_rotativo1"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"start": "2025-11-27T13:00:00.000Z",
-											"end": "2026-12-01T11:58:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/2026/08/485b2dcc-f870-4f85-802f-0cb7f351774c-1920x550px-copiar.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/2026/08/88ef6730-1dad-480a-bc5f-a637f3402cbe-570x650px-mobile.jpg",
-								"alt": "Grandes Marcas Calçados - itens a partir de R$59,99",
-								"href": "https://www.lojastorra.com.br/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-							},
-							"rule": {
-								"__resolveType": "website/matchers/never.ts"
-							}
-						}
-					]
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/infantil-menino-moda-intima$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "duckmeiasbebe_moda-intima-menino"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/5aae3742-7446-4b4e-8b73-da42aa747d10/1920x350px--full_middle-menino.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/bd2e027e-4801-434d-b618-b88ed19d814a/570x650px-mobile---menino.jpg",
-					"alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
-					"href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menino"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima/infantil-menino-moda-intima"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menino--0---3-anos-$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "body12,99_dpto-bebe-infantil-menino"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-					"alt": "Body por R$12,99",
-					"href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menino--0---3-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menina--0---3-anos-$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "body12,99_dpto-bebe-infantil-menina"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-					"alt": "Body por R$12,99",
-					"href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menina--0---3-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "Moda íntima L3P2_dpto-modaintima"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-09-14T11:59:00.000Z",
-								"end": "2026-10-26T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/6db6520e-1126-49b8-a17d-0181c58433c9/1920x350px--full_middle_moda_intima.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/80be3e00-d0c8-4a6e-a9c0-677a8ffa1181/570x650px-mobile_moda_intima.jpg",
-					"alt": "Moda íntima L3P2",
-					"href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "kits-e-combos_camapanhalingerie_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-02-18T11:59:00.000Z",
-								"end": "2026-03-03T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/595725b4-b0bb-456b-ba97-96c32b1aec08/1920x550px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/66420116-6fc7-43cd-8ce5-c398433eb8a9/570x650px-mob.jpg",
-					"alt": "Kits e Combos",
-					"href": "/kits-e-combos"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "pijamas_dpto-modaintima_rotativo2"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-02-18T11:59:00.000Z",
-								"end": "2026-06-03T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/4aa9dfda-18a5-4aca-96f9-1da267a479f6/1920x550px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/895d2ce4-2f4f-4fa3-bc30-fe30016badf3/570x650px-mob_.jpg",
-					"alt": " Pijamas a partir 29,99",
-					"href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.subcategorias=pijamas&filter.subcategorias=camisolas&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima"
-		},
-		{
-			"__resolveType": "website/flags/multivariate.ts",
-			"variants": [
-				{
-					"value": {
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "url",
-									"urlRegex": "/moda-intima/infantil-menina-moda-intima$"
-								}
-							]
-						},
-						"images": [
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionName": "duckmeiasbebe_modaintima-menina"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"start": "2025-09-22T03:00:00.000Z",
-											"end": "2026-10-13T02:59:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/ac3a4653-f884-436d-b903-8850137f9223/1920x350px--full_middle-geral.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/edd71715-6ad7-497d-a2c4-209140d7dab0/570x650px-mobile---menina.jpg",
-								"alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
-								"href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menina"
-							}
-						],
-						"preload": false,
-						"interval": 8,
-						"label": "/moda-intima/infantil-menina-moda-intima"
-					},
-					"rule": {
-						"__resolveType": "website/matchers/never.ts"
-					}
-				}
-			]
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/feminino$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "lingerie-l4p3_dep-moda-intima-fem_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-03-23T16:37:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/61091bcf-cef0-47b2-bd9a-7ef2e58edcd3/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/482013ec-3090-4992-960a-e309e02bdf15/570x650px-mob.jpg",
-					"alt": "Lingerie Leve 4 Pague 3",
-					"href": "/5525?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima/feminino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/masculino$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "cuecas-boxer_dpto-moda-intima-masculino_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-03-04T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/46df5447-d4cd-442a-943a-1255bf04bf67/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2dce6d11-9e6b-4e62-b0f2-7a4162ffe3be/720x750px.jpg",
-					"alt": "Cuecas Leve 4 Pague 3",
-					"href": "/3267?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 5,
-			"label": "/moda-intima/masculino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/masculino/cuecas$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "cuecas-boxer_dpto-moda-intima-masculino-cuecas_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-03-04T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/0a93a90d-3603-44b2-ac85-1af321f2c720/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/3edd7402-35b0-45d2-9c4c-b0eda59bf0ab/720x750px.jpg",
-					"alt": "Cuecas Boxer",
-					"href": "/3267?PS=36&map=productClusterIds&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 5,
-			"label": "/moda-intima/masculino/cuecas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "liquida50%off_dpto-casa"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-08-10T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/f83bb22c-4901-4a45-88c8-92842a44206b/1920x350px--full_middle-copiar-9.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/5d12a26c-2331-4c3e-ad1e-cf7265bbc9dc/570x650px-mobile-copiar-9.jpg",
-					"alt": "Liquida Inverno Lar até 50% Off",
-					"href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=casa"
-				}
-			],
-			"preload": false,
-			"interval": 7,
-			"label": "/casa"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/mesa$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "pano-de-copa-3-por-25,99_dep-casa-mesa_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-08-31T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/c18eafc4-e60a-48ce-8538-21e4be4dfb28/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/680c2fbd-0642-4852-8331-b314d4327066/570x650px-mob.jpg",
-					"alt": "Pano de copa - 3 por R$19,99",
-					"href": "/pano-de-copa-45cm-x-65cm-dohler-com-estampa-e-cores-sortidas-45521000095157/p"
-				}
-			],
-			"preload": false,
-			"interval": 7,
-			"label": "/casa/mesa"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/cama/cobertores-e-mantas$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-04-17T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/af141c2c-16eb-4c6a-a455-e2f5ba7c41da/1742418663133-bc53bfc6-be62-49e1-a278-dbdd971fbde6.avif",
-					"mobile": "https://decoims.com/lojastorra-2/b76d0c4b-f305-439b-ad19-bd5b6f069722/1742418661266-308caa6b-c366-49e7-8a20-af12db594526.avif",
-					"alt": "Para aquecer",
-					"href": "/2495?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=price%3Aasc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/cama/cobertores-e-mantas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/banho$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/banho"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/banho/toalhas$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "toalha-banho-pixel_dpto-casa-banho-toalhas_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/dca1d570-7cb8-42a1-a55c-6005677f859d/1920x350px-Cuecas-Boxer-copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/0a158c4a-575f-4bb1-8ee6-02cb52d2651e/720x750---Toalha-Pixel.jpg",
-					"alt": "Toalha de Banho Pixel",
-					"href": "/3759?PS=35&map=productClusterIds&sort=release%3Adesc&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "leve-mais-por-menos_dpto-casa-banho-toalhas_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/5078e4b4-30ad-437d-9704-5f3b8eb2a417/1920x350px.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/75265f0a-a9db-4c0f-b471-0cb4e4cd5fed/720x750.jpg",
-					"alt": "Banho - Leve mais por menos - 30% Off na segunda peça.",
-					"href": "/4626?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/banho/toalhas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/infantil$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
-					"alt": "Toalhas de personagens a partir de R$39,99",
-					"href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "mundo-unicornio_dpto-casa-infantil_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-03-01T16:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/49532471-c8b0-4ee7-8636-9e04786d3220/1742418665724-6683b8c4-9f44-4542-b6a9-14d0e1e09057.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/8b83c942-ba0d-4c57-8c48-9ba2265bfb9c/1742418664445-1ae424ba-90fa-4ae9-98f5-7c2bf239c9fd.jpg",
-					"alt": "Mundo unicórnio",
-					"href": "/s?q=unic%C3%B3rnio&filter.category-2=decoracao&filter.category-2=banho&filter.category-2=cama&filter.category-2=infantil&sort=release%3Adesc"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "mundo-dinossauro_dpto-casa-infantil_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-01-13T13:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/f67c8f95-b060-4695-a47d-7feb02abdd90/1742418668483-f7eb6dc8-3216-447a-8cc0-9512f6585342.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/d9f7a19c-6b03-4d31-accd-038964014394/1742418667088-b1efe62c-818d-4d96-91f5-e0d1b05a9d9f.jpg",
-					"alt": "Mundo dinossauro",
-					"href": "/s?q=dinossauro&filter.category-2=infantil&filter.category-2=cama&filter.category-2=banho&filter.category-2=decoracao&sort=release%3Adesc"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/infantil"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/cama-bkp$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "cama-ate-24_dpto-cama_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/d8421636-7f8a-4dbf-886f-83bc514a7e1f/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/c5d28412-3197-408f-bab8-59a93a9b17e5/570x650px-mob.jpg",
-					"alt": "Cama até R$24,99",
-					"href": "/5428?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/cama$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/decoracao$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/8411b3b3-e36d-41af-b452-71fd492960d8/1742418682035-84b88357-7199-4deb-9476-3a35eddfde75.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/e81b7ed1-7a6c-43b9-904b-5749a2f3e32f/1742418680495-c33bb333-0a8e-4817-9c37-34290cb115e0.jpg",
-					"alt": "Tudo para sua Decoração no estilo Romântico - a partir: R$ 29,99",
-					"href": "/3775?sort=release%3Adesc&filter.productClusterIds=3775&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/c329ee3c-a93f-42e1-bf79-4528c9f7e779/1742418685360-3e0c64d2-088c-4570-94ed-47b548994a2e.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/4cacfd3f-20c6-42bf-a41e-c14a024aa5da/1742418683881-32d2ea15-c62f-4477-b909-a3dbd363069f.jpg",
-					"alt": "Tudo para sua Decoração no estilo Moderno - a partir: R$ 29,99",
-					"href": "/3773?sort=release%3Adesc&filter.productClusterIds=3773&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/a3c853a2-7d18-4fc6-af7c-acd2c3ad137e/1742418688425-818b9dff-8ffe-4c70-97a1-fb9b4ec8695e.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/9efb0f95-218a-41a4-b183-601d143cd7d8/1742418686931-491f7993-f84b-4b36-b173-2124fe85378a.jpg",
-					"alt": "Tudo para sua Étnico no estilo Étnico - a partir: R$ 29,99",
-					"href": "/3751?sort=release%3Adesc&filter.productClusterIds=3751&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/decoracao$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/tapetes"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "Tapetes a partir de 49,99_categ-casa-tapetes_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-03-26T13:15:00.000Z",
-								"end": "2026-04-08T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/7931d3e3-3352-409f-aca0-32407672f8a4/1920x350px--full_middle_tapetes.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/1ad49eb1-08ed-4415-a16e-4af84deeae37/570x650px-mobile-tapetes.jpg",
-					"alt": "Tapetes a partir de 49,99 ",
-					"href": "/5642?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/tapetes$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/sueteres-e-tricos$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "trico-masc_categ-masculino-sueteres-e-tricos_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-04-05T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/cc2b7048-2819-4031-b2a5-908147911b15/1742418700449-7f4209ee-addb-418c-99b9-c6b3f4dba57b.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/ae876c37-18b3-46d2-9f68-4a7b329443b7/1742418698951-7087a908-d2df-42e9-9b2d-bfa5c3947df5.jpg",
-					"alt": "Tricô Regular - 1ª Peça R$69,99 e a 2ª por R$39,99",
-					"href": "/3739?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "trico-masc-plus-size_categ-masculino-sueteres-e-tricos_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-04-05T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/f4b1735c-7873-4bca-baff-15d843919781/1742418703437-988e4321-adb0-49b2-8bfd-78d5ddf12e2c.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/6ecb8d74-4bfe-4f3a-a1f9-d77a37386001/1742418701976-dec59ed9-c9ff-4ab6-a024-344c372c2a01.jpg",
-					"alt": "Tricô Plus Size - 1ª Peça R$69,99 e a 2ª por R$39,99",
-					"href": "/3738?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/sueteres-e-tricos$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/bebes--0---3-anos--jeans$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "dia-das-criancas_categ-jeans-bebe_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2025-09-22T03:00:00.000Z",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/8930599a-a0e0-484c-8e75-81cd5f47480e/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/765228ed-4843-4bc6-9016-639af8729f7f/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/bebes--0---3-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/infantil--4--8-anos--jeans$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "dia-das-criancas_categ-jeans-infantil_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2025-09-22T03:00:00.000Z",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/cd946c0c-def8-40d9-aab1-e9109c91572e/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/07766217-974c-4967-9434-f36cce5c61b7/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/infantil--4--8-anos--jeans?page=1"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/juvenil---10---16-anos--jeans$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "dia-das-criancas_categ-jeans-juvenil_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2025-09-22T03:00:00.000Z",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2752e53d-6dda-4a54-a6a1-705560e81a3d/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/ba91ba80-06be-4d3d-b9a7-c94485f683b4/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das Cranças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/juvenil---10---16-anos--jeans"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/camisetas"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-camisetas-masculino"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-09-21T11:59:00.000Z",
-								"end": "2026-09-28T12:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
-					"alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
-					"href": "/5906?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/camisetas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/esporte-e-fitness$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "desperte-sua-melhor-versao_dpto-feminino-esporte-e-fitness_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2cf8c0bd-8549-4cf8-8c31-d41d730a8c96/1742418716292-85bc42a9-a47d-44b0-a8f6-7646ca983f63.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/9d57d386-bc70-47b3-a9be-da484ca5795f/1742418714735-eef7a617-9a36-473a-bcd4-36474613df83.jpg",
-					"alt": "Desperte sua melhor versão | Fitness Feminino a partir de R$19,99",
-					"href": "/4033?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/esporte-e-fitness"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/esporte-e-fitness$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "desperte-sua-melhor-versao_dpto-masculino-esporte-e-fitness_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-08-25T03:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/476c82e9-b5ee-44ff-b2a5-9fb980175e21/1742418719221-ff4b95df-b0a7-4680-815d-57bb58766d85.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/fafab84b-55e0-4067-97b1-71120a21da58/1742418717746-c974f89e-3da5-4f49-b96b-5e28e7ddde0d.jpg",
-					"alt": "Desperte sua melhor versão | Fitness Masculino a partir de R$29,99",
-					"href": "/4034?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/esporte-e-fitness"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/mesa/pano-de-copa$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/mesa/pano-de-copa$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/decoracao/almofadas$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "almofadas_categ-casa-decoracao-almofadas_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-11-12T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/da8ff0a9-436d-4615-98bb-acefac50db02/1920x350px--almofadas.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/80d801d9-5099-4965-a127-84c0fd62e684/720x750---almofadas.jpg",
-					"alt": "Almofadas L4P3",
-					"href": "/3790?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/decoracao/almofadas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/decoracao/capas-para-almofadas$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "capas-para-almofadas_categ-casa-decoracao-capas-para-almofadas_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2024-11-12T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/265175d7-fb36-4026-9070-c705edc9c706/1920x350px--capas-para-almofadas.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/b65e3681-cec0-4e94-8472-dd64b4c49c1f/720x750---capas-para-almofadas.jpg",
-					"alt": "Capas para Almofadas L4P3",
-					"href": "/3663?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/decoracao/capas-para-almofadas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/cama/fronhas$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "fronhas-e-porta-travesseiros_categ-casa-cama-fronhas_rotativo"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/faa446fb-9d0e-41f8-b474-44ccc8b19bb6/1920x350px--fronhas-e-porta-travesseiros.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/5b229bd5-870d-4d88-a55e-06910597cff9/720x750---fronhas-e-porta-travesseiros.jpg",
-					"alt": "Fronhas e Porta Travesseiros L4P3",
-					"href": "/3691?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/cama/fronhas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/calcas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/calcas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/shorts-e-bermudas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/shorts-e-bermudas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/surf-e-praia$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/surf-e-praia"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/calcas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/calcas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/shorts-e-bermudas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/shorts-e-bermudas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/4327$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"desktop": "https://decoims.com/lojastorra-2/7e229eea-b4f9-4071-83d5-6aa6d80f6592/1920x330.png",
-					"mobile": "https://decoims.com/lojastorra-2/5e4cdd3c-8f78-4ae5-ad1d-eb513290c128/720x650px.jpg",
-					"alt": "Poliamida Fitness"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/esportes-fitness-para-elas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/feminino/chinelos-feminino$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/feminino/chinelos-feminino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/masculino/chinelos-e-sandalias$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/masculino/chinelos-e-sandalias"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/meninas--4---8-anos-$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/meninas--4---8-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/meninos--4---8-anos-$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/meninos--4---8-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/juvenil-feminino--10---16-anos-$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "dia-das-criancas_dpto-juvenil-menina_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2e4939e8-69dc-42e5-9889-75ce539738aa/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/cfc5b8b2-a2ac-4884-8433-131145526b09/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/juvenil-feminino--10---16-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/juvenil-masculino--10---16-anos-$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "dia-das-criancas_dpto-juvenil-menina_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2025-09-22T03:00:00.000Z",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2e4939e8-69dc-42e5-9889-75ce539738aa/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/cfc5b8b2-a2ac-4884-8433-131145526b09/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/juvenil-masculino--10---16-anos-"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/feminino-calcados$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/feminino-calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/masculino-calcados$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/masculino-calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/meninas-calcados$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/6864b2fd-f6f3-4684-9c13-4cc21513f946/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/c2699d79-905d-4496-be5a-2de40a493121/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das Cranças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/meninas-calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/meninos-calcados$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/1ca6b766-f15f-40b2-a5b7-4dcaec9797d3/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/1d404fcf-9ae6-48e7-bf59-4ac8f896c07d/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/meninos-calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/esporte$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "L3P2 1 - Esporte Fem, Masc, TG_dpto-esporte"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-09-21T12:00:00.000Z",
-								"end": "2026-09-28T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
-					"alt": "L3P2 1 - Esporte Fem, Masc, TG",
-					"href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/esporte$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/casa/cortinas$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "Cortinas a partir de 29,99_dep-casa_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-04-08T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/2ae0fb55-fbb5-4a8b-89cf-8edfca9c57c2/1920x350px--full_middle_cortinas.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/ba756e6c-8203-4808-b582-8e1d83628402/570x650px-mobile-cortinas.jpg",
-					"alt": "Cortinas a partir de 29,99",
-					"href": "/5649?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/casa/cortinas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/masculino-jeans$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "jeansl3p2_dpto-jeans-masculino"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-05-15T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/d45c7442-e381-4a14-aa41-f7d2fd08253d/1920x350px--masc.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/68c09450-62d0-4cba-ad36-6e5219c9a099/570x650px-mobile-masc.jpg",
-					"alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
-					"href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=masculino"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/masculino-jeans"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/masculino-jeans/bermudas-bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "jeans_dep-jeans-masc_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-01-27T11:59:00.000Z",
-								"end": "2025-01-01T03:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/1ea47b8f-24a4-4335-a41f-31d2aa6cc692/1920x350px--copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/6e440858-2bff-43f9-bc32-3b292bb960cb/570x650px-mob-copiar.jpg",
-					"alt": "Jeans masculino - 2 peças por R$149,99",
-					"href": "/5523?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/masculino-jeans/bermudas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/masculino-jeans/calcas-bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "jeans_dep-jeans-masc_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-01-27T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/1ea47b8f-24a4-4335-a41f-31d2aa6cc692/1920x350px--copiar.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/96777f35-219d-4414-9cb1-f659df0f59a7/570x650px-mob-copiar.jpg",
-					"alt": "Jeans masculino - 2 peças por R$149,99",
-					"href": "/5523?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/masculino-jeans/calcas"
-		},
-		{
-			"__resolveType": "website/flags/multivariate.ts",
-			"variants": [
-				{
-					"value": {
-						"matcherConfig": {
-							"matchers": [
-								{
-									"matcherType": "url",
-									"urlRegex": "/jeans/feminino-jeans$"
-								}
-							]
-						},
-						"images": [
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionID": "jeansl3p2_dpto-jeans-feminino"
-								},
-								"matcherConfig": {
-									"matchers": [
-										{
-											"matcherType": "date",
-											"end": "2026-06-15T11:59:00.000Z"
-										}
-									]
-								},
-								"desktop": "https://decoims.com/lojastorra-2/8f93d82c-5507-488d-b184-6235bff22c09/1920x350px--fem.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/8bda7bee-81b7-4296-b796-b119e1a529e4/570x650px-mobile-fem.jpg",
-								"alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
-								"href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=feminino"
-							},
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionName": "biotipo_dpto/jeans/feminino-jeans"
-								},
-								"desktop": "https://decoims.com/lojastorra-2/36694092-308d-43f5-b048-4bf4c1327857/1920x550px---copiar-4.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/bbeca3e1-4734-47db-890e-b6d28adc66c1/570x650px-mobile-copiar.jpg",
-								"alt": "Biotipo Tam 36 ao 50 a partir de 139,99",
-								"href": "https://www.lojastorra.com.br/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=biotipo&page=1"
-							},
-							{
-								"target": false,
-								"gaEvent": {
-									"promotionName": "sawary_dpto/jeans/feminino-jeans"
-								},
-								"desktop": "https://decoims.com/lojastorra-2/a0a73ae0-3755-46d2-a36e-46144d525b54/1920x550px-_.jpg",
-								"mobile": "https://decoims.com/lojastorra-2/ef71262e-0993-404f-97a2-81e9fa753dba/570x650px-mobile.jpg",
-								"alt": "Sawary Tam 34 ao 54 a partir de 139,99",
-								"href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=sawary&page=1"
-							}
-						],
-						"preload": false,
-						"interval": 8,
-						"label": "/jeans/feminino-jeans"
-					},
-					"rule": {
-						"__resolveType": "website/matchers/never.ts"
-					}
-				}
-			]
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/feminino-plus-size-jeans$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/feminino-plus-size-jeans"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "polosleve3pague2_dpto-plus-size"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-07-20T11:59:00.000Z",
-								"end": "2026-08-10T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/fdcac947-ea9c-4d20-92c5-1c238e168230/1920x350px---polos-1.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/53a06b35-1f21-4f68-9f69-9012edb0ce32/570x650ox---polos-1.jpg",
-					"alt": "Dia dos pais polos leve 3 pague 2",
-					"href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "liquida50%off_dpto-plus-size"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-08-10T11:50:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/7998f1a0-d912-476f-b6ea-f0ce3b7138ca/1920x350px--full_middle-copiar-6.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/d29643bb-2661-4f34-a2a8-acd5cd67e523/570x650px-mobile-copiar-6.jpg",
-					"alt": "Liquida Plus Size descontos com até 50%off",
-					"href": "/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=plus-size"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/feminino-jeans/shorts-e-bermudas-bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-01-27T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/411e72e4-ae23-4eb3-b13d-a5f5f837e919/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/cb048858-506a-4fca-a0cd-02bc885c3bdb/570x650px-mob.jpg",
-					"alt": "Jeans feminino - 2 peças por R$149,99",
-					"href": "/5518?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/feminino-jeans/shorts-e-bermudas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/feminino-jeans/calcas-bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-01-27T11:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/411e72e4-ae23-4eb3-b13d-a5f5f837e919/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/cb048858-506a-4fca-a0cd-02bc885c3bdb/570x650px-mob.jpg",
-					"alt": "Jeans feminino - 2 peças por R$149,99",
-					"href": "/5518?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/feminino-jeans/calcas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/masculino/camisas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/masculino/camisas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/relogios$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/relogios"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/masculino-plus-size-jeans$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/jeans/masculino-plus-size-jeans$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/calcados/bebes-calcados$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2025-10-13T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/a92171b8-cb8c-4b43-9467-d5de11429e08/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/d3193390-2f46-4ad7-8e8a-af6d77319a77/570x250px---Faixa-com-Brinde.png",
-					"alt": "Dia das Crianças",
-					"href": "/dia-das-criancas"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/calcados/bebes-calcados"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menina--0---3-anos-/bodies$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "body-bebe_dep-body_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/0bd06751-02b7-4678-afe0-e9b20c07989e/1920x350px--copiarmasculino-ma.png",
-					"mobile": "https://decoims.com/lojastorra-2/8f141d9f-f14d-4714-be23-07bbbc55014e/720x750px--copiarmasculino-ma.png",
-					"alt": "Body bebê",
-					"href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menina--0---3-anos-/bodies$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menino--0---3-anos-/bodies$bkp"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "body-bebe_dep-body_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/0bd06751-02b7-4678-afe0-e9b20c07989e/1920x350px--copiarmasculino-ma.png",
-					"mobile": "https://decoims.com/lojastorra-2/8f141d9f-f14d-4714-be23-07bbbc55014e/720x750px--copiarmasculino-ma.png",
-					"alt": "Body bebê",
-					"href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menino--0---3-anos-/bodies$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/camisas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/camisas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/saias$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/saias$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/shorts-e-bermudas$"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/shorts-e-bermudas$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size/feminino-plus-size"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "liquida50off_rotativo"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-08-10T11:50:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/11f690c5-e1a1-456b-83fb-422fe5ba1a57/1920x350px--full_middle-copiar-4.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/191669bd-6d22-4121-98e3-498bd2d6c1ba/570x650px-mobile-copiar-4.jpg",
-					"alt": "Plus Size Feminino liquida descontos com até 50%off",
-					"href": "/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=plus-size&filter.genero=feminino"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size/feminino-plus-size"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size/feminino-plus-size/blusas"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "blusas-plus_dpto-plus-feminino_rotativo1"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-04-07T15:30:00.000Z",
-								"end": "2026-05-11T02:59:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/14b344f8-929e-4be1-9c45-7ff1f628be5b/1920x350px--full_middle_dep_plus_size.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/e4e7197d-1cd2-48f0-b680-25430da2fda8/570x650px-mobile_plus_size.jpg",
-					"alt": "Blusas Plus Feminino 2ª por R$ 29,99",
-					"href": "/5580?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size/feminino-plus-size/blusas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size/masculino-plus-size$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "polosleve3pague2_dpto-plus-size-masculino-plus-size"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"start": "2026-07-20T11:59:00.000Z",
-								"end": "2026-08-10T11:50:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/b508e868-5c64-4ebf-b60d-340ac7b874cb/1920x350px---polos-1.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/628d6948-2aa6-4e0a-b08e-bab6d59bdcdf/570x650ox---polos-1.jpg",
-					"alt": "Polos Leve 3 pague 2 em lista selecionada ",
-					"href": "/5776?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				},
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "jeansl3p2_dpto-plus-size-masculino-plus-size"
-					},
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "date",
-								"end": "2026-05-15T03:00:00.000Z"
-							}
-						]
-					},
-					"desktop": "https://decoims.com/lojastorra-2/cf359298-f57e-408a-9a2f-01f6edfec9df/1920x350px--masc.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/b1806785-7d7d-4701-bfb3-51753019d8d1/570x650px-mobile-masc.jpg",
-					"alt": "Jeans Leve 3 pague 2 em lista selecionada ",
-					"href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=masculino&page=1"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size/masculino-plus-size$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size/masculino-plus-size/masculino"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size/masculino-plus-size/masculino"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/plus-size/masculino-plus-size/camisetas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/plus-size/masculino-plus-size/camisetas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/feminino/moda-praia$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "monte-seu-biquini_dep-praia-fem_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/b5ac3a65-c08b-44a7-9549-3fa505c1d74d/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/3b8ded14-e265-436c-9066-fcd1ebc95ff4/570x650px-mob.jpg",
-					"alt": "Monte seu biquini",
-					"href": "/biquini"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/feminino/moda-praia$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/moda-intima/feminino-plus-size-moda-intima$"
-					}
-				]
-			},
-			"images": [
-				{
-					"target": false,
-					"gaEvent": {
-						"promotionName": "lingerie-l4p3_dep-moda-intima-plus-size_rotativo1"
-					},
-					"desktop": "https://decoims.com/lojastorra-2/ccf9188c-7837-4c42-ba65-041f95091aa1/1920x350px-.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/84484bc9-dee4-42d2-b2b5-9f459e260b11/570x650px-mob.jpg",
-					"alt": "Lingerie Leve 4 Pague 3",
-					"href": "/5525?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
-				}
-			],
-			"preload": false,
-			"interval": 8,
-			"label": "/moda-intima/feminino-plus-size-moda-intima$"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/meninas--4---8-anos-/blusas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/meninas--4---8-anos-/blusas-e-regatas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menina--0---3-anos-/blusas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menina--0---3-anos-/blusas-e-regatas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/juvenil-feminino--10---16-anos-/blusas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/juvenil-feminino--10---16-anos-/blusas-e-regatas"
-		},
-		{
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
-					}
-				]
-			},
-			"images": [],
-			"preload": false,
-			"interval": 8,
-			"label": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
-		}
-	],
-	"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-	"name": "Rotativo Topo Category - CampaignCarouselPLP",
-	"skipLazyLoadingSection": true
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "0px",
+      "marginBottom": "16px"
+    },
+    "desktop": {
+      "marginTop": "0px",
+      "marginBottom": "32px"
+    }
+  },
+  "mode": "1920x350 | 570x650",
+  "groups": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": " Blusas e Regatas Femininasl3p2_dpto-feminino_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-09-28T12:00:00.000Z",
+                "start": "2026-09-21T12:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/ee415587-de00-4a66-980d-074819b1249f-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/8db3636c-a613-4748-9ae6-e678361a40f2-570x650px-mobile.jpg",
+          "alt": " Blusas e Regatas Femininas Leve 3 Pague 2",
+          "href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": true,
+      "interval": 8,
+      "label": "/feminino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "body12,99_dpto-infantil"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+          "alt": "Body por R$12,99",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-10T03:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-16T12:00:00.000Z"
+              }
+            ]
+          }
+        },
+        {
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "dia das criancas_dpto-infantil"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "end": "2026-10-13T02:59:00.000Z",
+                      "start": "2026-09-16T12:00:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/008d9d88-939c-4400-a500-d30a1006548d-1920x350_brinde_desk-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/3b4ab104-876b-43bc-afc5-81a479d6d206-570_650_brinde_app.jpg",
+                "alt": "Dia das Criancas",
+                "href": "/dia-das-criancas"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil_dpto-infantil"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-10-13T02:59:00.000Z",
+                "start": "2026-09-16T12:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
+          "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+          "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": true,
+      "interval": 8,
+      "label": "/infantil"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/5599$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-08-10T11:50:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/ce109322-c31a-4ff0-b733-3ee310175f53/1920x150px.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/562d5b46-f3ae-4378-a13f-5ba60957f4a2/500x250px.jpg",
+          "alt": "Inverno: feminino, masculino e infantil..."
+        }
+      ],
+      "preload": true,
+      "interval": 8,
+      "label": "Coleção de Inverno 5599"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/blusas"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "blusasl3p2_dpto-fem-blusas"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-21T12:00:00.000Z",
+                "end": "2026-09-28T12:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/da5f7769-3568-4958-90a2-e7be9e2adb1f-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/2851e197-1a0a-4854-b86f-81b254b466e3-570x650px-mobile.jpg",
+          "alt": "Blusas leve 3 pague 2 em lista selecionada",
+          "href": "/5905?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/blusas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/esporte/esporte-feminino$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-21T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-28T12:00:00.000Z"
+              }
+            ]
+          }
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/esporte/esporte-feminino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/esporte/esporte-masculino$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_esporte-e-fitness-fem_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-09-21T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2026-09-28T12:00:00.000Z"
+              }
+            ]
+          }
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/esporte/esporte-masculino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/feminino/calcinhas$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "calcinhas_dpto-moda-intima-feminino-calcinhas_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/ff46ded1-2a5b-4420-878d-9c52acc1db0f/1742418643474-1a4b93a3-b200-4a02-9c8e-30ee847c8297.avif",
+          "mobile": "https://decoims.com/lojastorra-2/4afa1da1-23bd-404a-8e6a-4b9155acbaf6/1742418642134-2c4153cd-e0b8-4bf0-beb2-ef8b302d3fba.avif",
+          "alt": "CALCINHAS",
+          "href": "/3280?PS=35&map=productClusterIds&sort=orders%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/moda-intima/feminino/calcinhas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/feminino/sutias$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/moda-intima/feminino/sutias"
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/masculino$"
+                }
+              ]
+            },
+            "images": [
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-masculino"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "start": "2026-09-21T11:59:00.000Z",
+                      "end": "2026-09-28T11:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
+                "alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
+                "href": "/5906?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "liquida60off_rotativo1"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "end": "2026-08-10T11:50:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/eb2ba4a6-a330-44fb-b757-708c74558194/1920x350px--full_middle-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/59d2a85c-12f5-482e-80f3-559c33ff4d36/570x650px-mobile-copiar-2.jpg",
+                "alt": "Liquida masculino descontos com até 60%off",
+                "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.genero=masculino"
+              }
+            ],
+            "preload": true,
+            "interval": 8,
+            "label": "/masculino"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/polos$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "polosleve3pague2_dpto-masculino-polo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-07-20T11:59:00.000Z",
+                "end": "2026-08-10T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2f80d953-f289-4695-a0d7-63a221e7ef7a/1920x350px---polos-1.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/74cddeed-aa0a-4d7f-8b30-ed643dca8b1a/570x650ox---polos-1.jpg",
+          "alt": "Dia dos pais polos leve 3 pague 2",
+          "href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        }
+      ],
+      "preload": true,
+      "interval": 8,
+      "label": "/masculino/polos"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "liquida60off_dpto-calçados"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/4b91fe1e-a50f-46a1-ae2a-165fb14414e3/1920x350px--full_middle-copiar-10.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/e2390117-5df4-4794-b899-d00c50a60204/570x650px-mobile-copiar-10.jpg",
+                "alt": "Liquida Calçados até 60% Off",
+                "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=calcados"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
+        },
+        {
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "grandes-marcas_dpto-calcados_rotativo1"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "start": "2025-11-27T13:00:00.000Z",
+                      "end": "2026-12-01T11:58:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/485b2dcc-f870-4f85-802f-0cb7f351774c-1920x550px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/88ef6730-1dad-480a-bc5f-a637f3402cbe-570x650px-mobile.jpg",
+                "alt": "Grandes Marcas Calçados - itens a partir de R$59,99",
+                "href": "https://www.lojastorra.com.br/5509?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/infantil-menino-moda-intima$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "duckmeiasbebe_moda-intima-menino"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/5aae3742-7446-4b4e-8b73-da42aa747d10/1920x350px--full_middle-menino.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/bd2e027e-4801-434d-b618-b88ed19d814a/570x650px-mobile---menino.jpg",
+          "alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
+          "href": "https://www.lojastorra.com.br/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menino"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/moda-intima/infantil-menino-moda-intima"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menino--0---3-anos-$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "body12,99_dpto-bebe-infantil-menino"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+          "alt": "Body por R$12,99",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menino--0---3-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menina--0---3-anos-$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "body12,99_dpto-bebe-infantil-menina"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+          "alt": "Body por R$12,99",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menina--0---3-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Moda íntima L3P2_dpto-modaintima"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-14T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/6db6520e-1126-49b8-a17d-0181c58433c9/1920x350px--full_middle_moda_intima.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/80be3e00-d0c8-4a6e-a9c0-677a8ffa1181/570x650px-mobile_moda_intima.jpg",
+          "alt": "Moda íntima L3P2",
+          "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "kits-e-combos_camapanhalingerie_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-02-18T11:59:00.000Z",
+                "end": "2026-03-03T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/595725b4-b0bb-456b-ba97-96c32b1aec08/1920x550px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/66420116-6fc7-43cd-8ce5-c398433eb8a9/570x650px-mob.jpg",
+          "alt": "Kits e Combos",
+          "href": "/kits-e-combos"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "pijamas_dpto-modaintima_rotativo2"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-02-18T11:59:00.000Z",
+                "end": "2026-06-03T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/4aa9dfda-18a5-4aca-96f9-1da267a479f6/1920x550px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/895d2ce4-2f4f-4fa3-bc30-fe30016badf3/570x650px-mob_.jpg",
+          "alt": " Pijamas a partir 29,99",
+          "href": "/moda-intima?sort=release%3Adesc&filter.category-1=moda-intima&filter.subcategorias=pijamas&filter.subcategorias=camisolas&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/moda-intima"
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/moda-intima/infantil-menina-moda-intima$"
+                }
+              ]
+            },
+            "images": [
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "duckmeiasbebe_modaintima-menina"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "start": "2025-09-22T03:00:00.000Z",
+                      "end": "2026-10-13T02:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/ac3a4653-f884-436d-b903-8850137f9223/1920x350px--full_middle-geral.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/edd71715-6ad7-497d-a2c4-209140d7dab0/570x650px-mobile---menina.jpg",
+                "alt": "Enxoval bebê da Duck Meias a partir de R$19,99",
+                "href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.brand=duck-meias&filter.genero=menina"
+              }
+            ],
+            "preload": false,
+            "interval": 8,
+            "label": "/moda-intima/infantil-menina-moda-intima"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/feminino$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "lingerie-l4p3_dep-moda-intima-fem_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-03-23T16:37:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/61091bcf-cef0-47b2-bd9a-7ef2e58edcd3/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/482013ec-3090-4992-960a-e309e02bdf15/570x650px-mob.jpg",
+          "alt": "Lingerie Leve 4 Pague 3",
+          "href": "/5525?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/moda-intima/feminino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/masculino$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "cuecas-boxer_dpto-moda-intima-masculino_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-03-04T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/46df5447-d4cd-442a-943a-1255bf04bf67/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2dce6d11-9e6b-4e62-b0f2-7a4162ffe3be/720x750px.jpg",
+          "alt": "Cuecas Leve 4 Pague 3",
+          "href": "/3267?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 5,
+      "label": "/moda-intima/masculino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/moda-intima/masculino/cuecas$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "cuecas-boxer_dpto-moda-intima-masculino-cuecas_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-03-04T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/0a93a90d-3603-44b2-ac85-1af321f2c720/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/3edd7402-35b0-45d2-9c4c-b0eda59bf0ab/720x750px.jpg",
+          "alt": "Cuecas Boxer",
+          "href": "/3267?PS=36&map=productClusterIds&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 5,
+      "label": "/moda-intima/masculino/cuecas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "liquida50%off_dpto-casa"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-08-10T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/f83bb22c-4901-4a45-88c8-92842a44206b/1920x350px--full_middle-copiar-9.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/5d12a26c-2331-4c3e-ad1e-cf7265bbc9dc/570x650px-mobile-copiar-9.jpg",
+          "alt": "Liquida Inverno Lar até 50% Off",
+          "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=casa"
+        }
+      ],
+      "preload": false,
+      "interval": 7,
+      "label": "/casa"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/mesa$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "pano-de-copa-3-por-25,99_dep-casa-mesa_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-08-31T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/c18eafc4-e60a-48ce-8538-21e4be4dfb28/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/680c2fbd-0642-4852-8331-b314d4327066/570x650px-mob.jpg",
+          "alt": "Pano de copa - 3 por R$19,99",
+          "href": "/pano-de-copa-45cm-x-65cm-dohler-com-estampa-e-cores-sortidas-45521000095157/p"
+        }
+      ],
+      "preload": false,
+      "interval": 7,
+      "label": "/casa/mesa"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama/cobertores-e-mantas$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-04-17T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/af141c2c-16eb-4c6a-a455-e2f5ba7c41da/1742418663133-bc53bfc6-be62-49e1-a278-dbdd971fbde6.avif",
+          "mobile": "https://decoims.com/lojastorra-2/b76d0c4b-f305-439b-ad19-bd5b6f069722/1742418661266-308caa6b-c366-49e7-8a20-af12db594526.avif",
+          "alt": "Para aquecer",
+          "href": "/2495?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=price%3Aasc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/cama/cobertores-e-mantas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/banho$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/banho"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/banho/toalhas$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "toalha-banho-pixel_dpto-casa-banho-toalhas_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/dca1d570-7cb8-42a1-a55c-6005677f859d/1920x350px-Cuecas-Boxer-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/0a158c4a-575f-4bb1-8ee6-02cb52d2651e/720x750---Toalha-Pixel.jpg",
+          "alt": "Toalha de Banho Pixel",
+          "href": "/3759?PS=35&map=productClusterIds&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "leve-mais-por-menos_dpto-casa-banho-toalhas_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/5078e4b4-30ad-437d-9704-5f3b8eb2a417/1920x350px.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/75265f0a-a9db-4c0f-b471-0cb4e4cd5fed/720x750.jpg",
+          "alt": "Banho - Leve mais por menos - 30% Off na segunda peça.",
+          "href": "/4626?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/banho/toalhas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/infantil$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
+          "alt": "Toalhas de personagens a partir de R$39,99",
+          "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "mundo-unicornio_dpto-casa-infantil_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-03-01T16:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/49532471-c8b0-4ee7-8636-9e04786d3220/1742418665724-6683b8c4-9f44-4542-b6a9-14d0e1e09057.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/8b83c942-ba0d-4c57-8c48-9ba2265bfb9c/1742418664445-1ae424ba-90fa-4ae9-98f5-7c2bf239c9fd.jpg",
+          "alt": "Mundo unicórnio",
+          "href": "/s?q=unic%C3%B3rnio&filter.category-2=decoracao&filter.category-2=banho&filter.category-2=cama&filter.category-2=infantil&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "mundo-dinossauro_dpto-casa-infantil_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-01-13T13:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/f67c8f95-b060-4695-a47d-7feb02abdd90/1742418668483-f7eb6dc8-3216-447a-8cc0-9512f6585342.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/d9f7a19c-6b03-4d31-accd-038964014394/1742418667088-b1efe62c-818d-4d96-91f5-e0d1b05a9d9f.jpg",
+          "alt": "Mundo dinossauro",
+          "href": "/s?q=dinossauro&filter.category-2=infantil&filter.category-2=cama&filter.category-2=banho&filter.category-2=decoracao&sort=release%3Adesc"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/infantil"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama-bkp$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "cama-ate-24_dpto-cama_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/d8421636-7f8a-4dbf-886f-83bc514a7e1f/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/c5d28412-3197-408f-bab8-59a93a9b17e5/570x650px-mob.jpg",
+          "alt": "Cama até R$24,99",
+          "href": "/5428?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/cama$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/decoracao$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/8411b3b3-e36d-41af-b452-71fd492960d8/1742418682035-84b88357-7199-4deb-9476-3a35eddfde75.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/e81b7ed1-7a6c-43b9-904b-5749a2f3e32f/1742418680495-c33bb333-0a8e-4817-9c37-34290cb115e0.jpg",
+          "alt": "Tudo para sua Decoração no estilo Romântico - a partir: R$ 29,99",
+          "href": "/3775?sort=release%3Adesc&filter.productClusterIds=3775&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/c329ee3c-a93f-42e1-bf79-4528c9f7e779/1742418685360-3e0c64d2-088c-4570-94ed-47b548994a2e.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/4cacfd3f-20c6-42bf-a41e-c14a024aa5da/1742418683881-32d2ea15-c62f-4477-b909-a3dbd363069f.jpg",
+          "alt": "Tudo para sua Decoração no estilo Moderno - a partir: R$ 29,99",
+          "href": "/3773?sort=release%3Adesc&filter.productClusterIds=3773&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "estilo-etnico_categ-casa-decoracao_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/a3c853a2-7d18-4fc6-af7c-acd2c3ad137e/1742418688425-818b9dff-8ffe-4c70-97a1-fb9b4ec8695e.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/9efb0f95-218a-41a4-b183-601d143cd7d8/1742418686931-491f7993-f84b-4b36-b173-2124fe85378a.jpg",
+          "alt": "Tudo para sua Étnico no estilo Étnico - a partir: R$ 29,99",
+          "href": "/3751?sort=release%3Adesc&filter.productClusterIds=3751&filter.category-2=decoracao&filter.category-2=tapetes&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/decoracao$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/tapetes"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Tapetes a partir de 49,99_categ-casa-tapetes_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-03-26T13:15:00.000Z",
+                "end": "2026-04-08T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/7931d3e3-3352-409f-aca0-32407672f8a4/1920x350px--full_middle_tapetes.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/1ad49eb1-08ed-4415-a16e-4af84deeae37/570x650px-mobile-tapetes.jpg",
+          "alt": "Tapetes a partir de 49,99 ",
+          "href": "/5642?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/tapetes$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/sueteres-e-tricos$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "trico-masc_categ-masculino-sueteres-e-tricos_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-04-05T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/cc2b7048-2819-4031-b2a5-908147911b15/1742418700449-7f4209ee-addb-418c-99b9-c6b3f4dba57b.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/ae876c37-18b3-46d2-9f68-4a7b329443b7/1742418698951-7087a908-d2df-42e9-9b2d-bfa5c3947df5.jpg",
+          "alt": "Tricô Regular - 1ª Peça R$69,99 e a 2ª por R$39,99",
+          "href": "/3739?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "trico-masc-plus-size_categ-masculino-sueteres-e-tricos_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-04-05T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/f4b1735c-7873-4bca-baff-15d843919781/1742418703437-988e4321-adb0-49b2-8bfd-78d5ddf12e2c.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/6ecb8d74-4bfe-4f3a-a1f9-d77a37386001/1742418701976-dec59ed9-c9ff-4ab6-a024-344c372c2a01.jpg",
+          "alt": "Tricô Plus Size - 1ª Peça R$69,99 e a 2ª por R$39,99",
+          "href": "/3738?PS=35&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/sueteres-e-tricos$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/bebes--0---3-anos--jeans$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia-das-criancas_categ-jeans-bebe_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2025-09-22T03:00:00.000Z",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/8930599a-a0e0-484c-8e75-81cd5f47480e/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/765228ed-4843-4bc6-9016-639af8729f7f/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/bebes--0---3-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/infantil--4--8-anos--jeans$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia-das-criancas_categ-jeans-infantil_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2025-09-22T03:00:00.000Z",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/cd946c0c-def8-40d9-aab1-e9109c91572e/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/07766217-974c-4967-9434-f36cce5c61b7/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/infantil--4--8-anos--jeans?page=1"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/juvenil---10---16-anos--jeans$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia-das-criancas_categ-jeans-juvenil_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2025-09-22T03:00:00.000Z",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2752e53d-6dda-4a54-a6a1-705560e81a3d/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/ba91ba80-06be-4d3d-b9a7-c94485f683b4/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das Cranças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/juvenil---10---16-anos--jeans"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/camisetas"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Camisetas e Polos Masculinas polos leve 3 pague 2_dpto-camisetas-masculino"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-21T11:59:00.000Z",
+                "end": "2026-09-28T12:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/cf270b0d-28dc-41f4-b321-f9197cf0be64-1920x550px-copiar-2.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/da2cce28-4912-43de-b155-2283520a16a2-570x650px-mobile.jpg",
+          "alt": "Camisetas e Polos Masculinas polos leve 3 pague 2",
+          "href": "/5906?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/camisetas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/esporte-e-fitness$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "desperte-sua-melhor-versao_dpto-feminino-esporte-e-fitness_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2cf8c0bd-8549-4cf8-8c31-d41d730a8c96/1742418716292-85bc42a9-a47d-44b0-a8f6-7646ca983f63.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/9d57d386-bc70-47b3-a9be-da484ca5795f/1742418714735-eef7a617-9a36-473a-bcd4-36474613df83.jpg",
+          "alt": "Desperte sua melhor versão | Fitness Feminino a partir de R$19,99",
+          "href": "/4033?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/esporte-e-fitness"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/esporte-e-fitness$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "desperte-sua-melhor-versao_dpto-masculino-esporte-e-fitness_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-08-25T03:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/476c82e9-b5ee-44ff-b2a5-9fb980175e21/1742418719221-ff4b95df-b0a7-4680-815d-57bb58766d85.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/fafab84b-55e0-4067-97b1-71120a21da58/1742418717746-c974f89e-3da5-4f49-b96b-5e28e7ddde0d.jpg",
+          "alt": "Desperte sua melhor versão | Fitness Masculino a partir de R$29,99",
+          "href": "/4034?PS=30&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/esporte-e-fitness"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/mesa/pano-de-copa$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/mesa/pano-de-copa$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/decoracao/almofadas$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "almofadas_categ-casa-decoracao-almofadas_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-11-12T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/da8ff0a9-436d-4615-98bb-acefac50db02/1920x350px--almofadas.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/80d801d9-5099-4965-a127-84c0fd62e684/720x750---almofadas.jpg",
+          "alt": "Almofadas L4P3",
+          "href": "/3790?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/decoracao/almofadas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/decoracao/capas-para-almofadas$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "capas-para-almofadas_categ-casa-decoracao-capas-para-almofadas_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2024-11-12T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/265175d7-fb36-4026-9070-c705edc9c706/1920x350px--capas-para-almofadas.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/b65e3681-cec0-4e94-8472-dd64b4c49c1f/720x750---capas-para-almofadas.jpg",
+          "alt": "Capas para Almofadas L4P3",
+          "href": "/3663?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/decoracao/capas-para-almofadas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cama/fronhas$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "fronhas-e-porta-travesseiros_categ-casa-cama-fronhas_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/faa446fb-9d0e-41f8-b474-44ccc8b19bb6/1920x350px--fronhas-e-porta-travesseiros.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/5b229bd5-870d-4d88-a55e-06910597cff9/720x750---fronhas-e-porta-travesseiros.jpg",
+          "alt": "Fronhas e Porta Travesseiros L4P3",
+          "href": "/3691?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/cama/fronhas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/calcas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/calcas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/shorts-e-bermudas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/shorts-e-bermudas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/surf-e-praia$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/surf-e-praia"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/calcas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/calcas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/shorts-e-bermudas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/shorts-e-bermudas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/4327$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "desktop": "https://decoims.com/lojastorra-2/7e229eea-b4f9-4071-83d5-6aa6d80f6592/1920x330.png",
+          "mobile": "https://decoims.com/lojastorra-2/5e4cdd3c-8f78-4ae5-ad1d-eb513290c128/720x650px.jpg",
+          "alt": "Poliamida Fitness"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/esportes-fitness-para-elas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/feminino/chinelos-feminino$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/feminino/chinelos-feminino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/masculino/chinelos-e-sandalias$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/masculino/chinelos-e-sandalias"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/meninas--4---8-anos-$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/meninas--4---8-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/meninos--4---8-anos-$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/meninos--4---8-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/juvenil-feminino--10---16-anos-$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia-das-criancas_dpto-juvenil-menina_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2e4939e8-69dc-42e5-9889-75ce539738aa/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/cfc5b8b2-a2ac-4884-8433-131145526b09/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/juvenil-feminino--10---16-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/juvenil-masculino--10---16-anos-$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "dia-das-criancas_dpto-juvenil-menina_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2025-09-22T03:00:00.000Z",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2e4939e8-69dc-42e5-9889-75ce539738aa/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/cfc5b8b2-a2ac-4884-8433-131145526b09/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/juvenil-masculino--10---16-anos-"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/feminino-calcados$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/feminino-calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/masculino-calcados$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/masculino-calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninas-calcados$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/6864b2fd-f6f3-4684-9c13-4cc21513f946/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/c2699d79-905d-4496-be5a-2de40a493121/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das Cranças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/meninas-calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninos-calcados$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/1ca6b766-f15f-40b2-a5b7-4dcaec9797d3/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/1d404fcf-9ae6-48e7-bf59-4ac8f896c07d/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/meninos-calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/esporte$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "L3P2 1 - Esporte Fem, Masc, TG_dpto-esporte"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-21T12:00:00.000Z",
+                "end": "2026-09-28T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/09/791854ac-60ed-41bb-a34c-eba5b1a991bf-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
+          "alt": "L3P2 1 - Esporte Fem, Masc, TG",
+          "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/esporte$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/cortinas$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cortinas a partir de 29,99_dep-casa_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-04-08T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2ae0fb55-fbb5-4a8b-89cf-8edfca9c57c2/1920x350px--full_middle_cortinas.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/ba756e6c-8203-4808-b582-8e1d83628402/570x650px-mobile-cortinas.jpg",
+          "alt": "Cortinas a partir de 29,99",
+          "href": "/5649?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/casa/cortinas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/masculino-jeans$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "jeansl3p2_dpto-jeans-masculino"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-05-15T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/d45c7442-e381-4a14-aa41-f7d2fd08253d/1920x350px--masc.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/68c09450-62d0-4cba-ad36-6e5219c9a099/570x650px-mobile-masc.jpg",
+          "alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
+          "href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=masculino"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/masculino-jeans"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/masculino-jeans/bermudas-bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "jeans_dep-jeans-masc_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-01-27T11:59:00.000Z",
+                "end": "2025-01-01T03:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/1ea47b8f-24a4-4335-a41f-31d2aa6cc692/1920x350px--copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/6e440858-2bff-43f9-bc32-3b292bb960cb/570x650px-mob-copiar.jpg",
+          "alt": "Jeans masculino - 2 peças por R$149,99",
+          "href": "/5523?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/masculino-jeans/bermudas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/masculino-jeans/calcas-bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "jeans_dep-jeans-masc_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-01-27T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/1ea47b8f-24a4-4335-a41f-31d2aa6cc692/1920x350px--copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/96777f35-219d-4414-9cb1-f659df0f59a7/570x650px-mob-copiar.jpg",
+          "alt": "Jeans masculino - 2 peças por R$149,99",
+          "href": "/5523?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/masculino-jeans/calcas"
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/jeans/feminino-jeans$"
+                }
+              ]
+            },
+            "images": [
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionID": "jeansl3p2_dpto-jeans-feminino"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "end": "2026-06-15T11:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/8f93d82c-5507-488d-b184-6235bff22c09/1920x350px--fem.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/8bda7bee-81b7-4296-b796-b119e1a529e4/570x650px-mobile-fem.jpg",
+                "alt": "Oferta especial jeans leve 3 pague 2 em lista selecionada! ",
+                "href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=feminino"
+              },
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "biotipo_dpto/jeans/feminino-jeans"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/36694092-308d-43f5-b048-4bf4c1327857/1920x550px---copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/bbeca3e1-4734-47db-890e-b6d28adc66c1/570x650px-mobile-copiar.jpg",
+                "alt": "Biotipo Tam 36 ao 50 a partir de 139,99",
+                "href": "https://www.lojastorra.com.br/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=biotipo&page=1"
+              },
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "sawary_dpto/jeans/feminino-jeans"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/a0a73ae0-3755-46d2-a36e-46144d525b54/1920x550px-_.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/ef71262e-0993-404f-97a2-81e9fa753dba/570x650px-mobile.jpg",
+                "alt": "Sawary Tam 34 ao 54 a partir de 139,99",
+                "href": "/jeans?sort=release%3Adesc&filter.c=jeans&filter.genero=feminino&filter.brand=sawary&page=1"
+              }
+            ],
+            "preload": false,
+            "interval": 8,
+            "label": "/jeans/feminino-jeans"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/feminino-plus-size-jeans$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/feminino-plus-size-jeans"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "polosleve3pague2_dpto-plus-size"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-07-20T11:59:00.000Z",
+                "end": "2026-08-10T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/fdcac947-ea9c-4d20-92c5-1c238e168230/1920x350px---polos-1.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/53a06b35-1f21-4f68-9f69-9012edb0ce32/570x650ox---polos-1.jpg",
+          "alt": "Dia dos pais polos leve 3 pague 2",
+          "href": "https://www.lojastorra.com.br/5769?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "liquida50%off_dpto-plus-size"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-08-10T11:50:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/7998f1a0-d912-476f-b6ea-f0ce3b7138ca/1920x350px--full_middle-copiar-6.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/d29643bb-2661-4f34-a2a8-acd5cd67e523/570x650px-mobile-copiar-6.jpg",
+          "alt": "Liquida Plus Size descontos com até 50%off",
+          "href": "/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=plus-size"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/feminino-jeans/shorts-e-bermudas-bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-01-27T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/411e72e4-ae23-4eb3-b13d-a5f5f837e919/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/cb048858-506a-4fca-a0cd-02bc885c3bdb/570x650px-mob.jpg",
+          "alt": "Jeans feminino - 2 peças por R$149,99",
+          "href": "/5518?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/feminino-jeans/shorts-e-bermudas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/feminino-jeans/calcas-bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-01-27T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/411e72e4-ae23-4eb3-b13d-a5f5f837e919/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/cb048858-506a-4fca-a0cd-02bc885c3bdb/570x650px-mob.jpg",
+          "alt": "Jeans feminino - 2 peças por R$149,99",
+          "href": "/5518?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/feminino-jeans/calcas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/masculino/camisas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/masculino/camisas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/relogios$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/relogios"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/masculino-plus-size-jeans$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/jeans/masculino-plus-size-jeans$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/bebes-calcados$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2025-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/a92171b8-cb8c-4b43-9467-d5de11429e08/1920X150PX---Faixa-Com-brinde---SITE-E-APP.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/d3193390-2f46-4ad7-8e8a-af6d77319a77/570x250px---Faixa-com-Brinde.png",
+          "alt": "Dia das Crianças",
+          "href": "/dia-das-criancas"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/calcados/bebes-calcados"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menina--0---3-anos-/bodies$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "body-bebe_dep-body_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/0bd06751-02b7-4678-afe0-e9b20c07989e/1920x350px--copiarmasculino-ma.png",
+          "mobile": "https://decoims.com/lojastorra-2/8f141d9f-f14d-4714-be23-07bbbc55014e/720x750px--copiarmasculino-ma.png",
+          "alt": "Body bebê",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menina--0---3-anos-/bodies$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menino--0---3-anos-/bodies$bkp"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "body-bebe_dep-body_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/0bd06751-02b7-4678-afe0-e9b20c07989e/1920x350px--copiarmasculino-ma.png",
+          "mobile": "https://decoims.com/lojastorra-2/8f141d9f-f14d-4714-be23-07bbbc55014e/720x750px--copiarmasculino-ma.png",
+          "alt": "Body bebê",
+          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menino--0---3-anos-/bodies$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/camisas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/camisas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/saias$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/saias$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/shorts-e-bermudas$"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/shorts-e-bermudas$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size/feminino-plus-size"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "liquida50off_rotativo"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-08-10T11:50:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/11f690c5-e1a1-456b-83fb-422fe5ba1a57/1920x350px--full_middle-copiar-4.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/191669bd-6d22-4121-98e3-498bd2d6c1ba/570x650px-mobile-copiar-4.jpg",
+          "alt": "Plus Size Feminino liquida descontos com até 50%off",
+          "href": "/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=plus-size&filter.genero=feminino"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size/feminino-plus-size"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size/feminino-plus-size/blusas"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "blusas-plus_dpto-plus-feminino_rotativo1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-04-07T15:30:00.000Z",
+                "end": "2026-05-11T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/14b344f8-929e-4be1-9c45-7ff1f628be5b/1920x350px--full_middle_dep_plus_size.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/e4e7197d-1cd2-48f0-b680-25430da2fda8/570x650px-mobile_plus_size.jpg",
+          "alt": "Blusas Plus Feminino 2ª por R$ 29,99",
+          "href": "/5580?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size/feminino-plus-size/blusas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size/masculino-plus-size$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "polosleve3pague2_dpto-plus-size-masculino-plus-size"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-07-20T11:59:00.000Z",
+                "end": "2026-08-10T11:50:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/b508e868-5c64-4ebf-b60d-340ac7b874cb/1920x350px---polos-1.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/628d6948-2aa6-4e0a-b08e-bab6d59bdcdf/570x650ox---polos-1.jpg",
+          "alt": "Polos Leve 3 pague 2 em lista selecionada ",
+          "href": "/5776?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "jeansl3p2_dpto-plus-size-masculino-plus-size"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "end": "2026-05-15T03:00:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/cf359298-f57e-408a-9a2f-01f6edfec9df/1920x350px--masc.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/b1806785-7d7d-4701-bfb3-51753019d8d1/570x650px-mobile-masc.jpg",
+          "alt": "Jeans Leve 3 pague 2 em lista selecionada ",
+          "href": "/5773?sort=release%3Adesc&filter.productClusterIds=5773&filter.genero=masculino&page=1"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size/masculino-plus-size$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size/masculino-plus-size/masculino"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size/masculino-plus-size/masculino"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/plus-size/masculino-plus-size/camisetas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/plus-size/masculino-plus-size/camisetas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/feminino/moda-praia$"
+          }
+        ]
+      },
+      "images": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "monte-seu-biquini_dep-praia-fem_rotativo1"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/b5ac3a65-c08b-44a7-9549-3fa505c1d74d/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/3b8ded14-e265-436c-9066-fcd1ebc95ff4/570x650px-mob.jpg",
+          "alt": "Monte seu biquini",
+          "href": "/biquini"
+        }
+      ],
+      "preload": false,
+      "interval": 8,
+      "label": "/feminino/moda-praia$"
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/moda-intima/feminino-plus-size-moda-intima$"
+                }
+              ]
+            },
+            "images": [
+              {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "lingerie-l4p3_dep-moda-intima-plus-size_rotativo1"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/ccf9188c-7837-4c42-ba65-041f95091aa1/1920x350px-.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/84484bc9-dee4-42d2-b2b5-9f459e260b11/570x650px-mob.jpg",
+                "alt": "Lingerie Leve 4 Pague 3",
+                "href": "/5525?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+              }
+            ],
+            "preload": false,
+            "interval": 8,
+            "label": "/moda-intima/feminino-plus-size-moda-intima$"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/meninas--4---8-anos-/blusas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/meninas--4---8-anos-/blusas-e-regatas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/meninos--4---8-anos-/camisetas-e-regatas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menina--0---3-anos-/blusas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menina--0---3-anos-/blusas-e-regatas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/bebe-menino--0---3-anos-/camisetas-e-regatas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/juvenil-feminino--10---16-anos-/blusas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/juvenil-feminino--10---16-anos-/blusas-e-regatas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
+          }
+        ]
+      },
+      "images": [],
+      "preload": false,
+      "interval": 8,
+      "label": "/infantil/juvenil-masculino--10---16-anos-/camisetas-e-regatas"
+    }
+  ],
+  "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+  "name": "Rotativo Topo Category - CampaignCarouselPLP",
+  "skipLazyLoadingSection": true
 }
