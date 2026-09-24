@@ -128,12 +128,12 @@ export interface PaymentMethodsProps {
 }
 export const PaymentMethods = ({ product }: PaymentMethodsProps) => {
 	const { paymentMethodsConfigs } = useGlobalConfig();
+	const [open, setOpen] = useState(false);
+
 	if (paymentMethodsConfigs.length === 0) return null;
 
 	const { installments = [] } = getProductPricing(product);
 	if (installments.length === 0) return null;
-
-	const [open, setOpen] = useState(false);
 
 	return (
 		<div className="ml-auto">

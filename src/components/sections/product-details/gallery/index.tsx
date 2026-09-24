@@ -22,10 +22,9 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
 	const hasDiscount = discountPercent > 0;
+	useDevice();
 
 	if (images.length === 0) return null;
-
-	const { isMobile } = useDevice();
 
 	return (
 		<div id={galleryRootId} className="contents">
