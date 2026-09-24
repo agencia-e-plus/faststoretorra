@@ -1,3 +1,4 @@
+import { ProductCardTimer } from '../../../common/product-card/timer';
 import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
 import { useMatching } from '../../../../hooks/useMatching';
 import { useTimer } from '../../../../hooks/useTimer';
@@ -12,6 +13,10 @@ function PDPTimer() {
 
 	if (!timer) return null;
 
+	return <PDPTimerCountdown key={`${timer.start}-${timer.end}`} timer={timer} />;
+}
+
+function PDPTimerCountdown({ timer }: { timer: ProductCardTimer }) {
 	const { start, end, layout } = timer;
 
 	const startDate = (start ? new Date(start) : new Date()).getTime();
