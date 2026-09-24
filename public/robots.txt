@@ -1,14 +1,62 @@
 # =============================================================
 # Lojas Torra — robots.txt  |  VTEX FastStore
-# Revisão SAIO — validação de parâmetros para migração
+# Revisão SAIO v2 — blindagem de PDP / Google Merchant Center
 # =============================================================
+
+# =============================================
+# CRAWLERS DO MERCHANT CENTER / ADS
+# Acesso irrestrito — exigência do Merchant para
+# validação de landing page e de imagem.
+# =============================================
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: AdsBot-Google-Mobile-Apps
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+
+# =============================================
+# REGRAS GERAIS
+# =============================================
 
 User-agent: *
 
+# --- Blindagem explícita da PDP (sufixo /p) -----------------
+# Em robots.txt vence a regra de caminho MAIS LONGA; em empate
+# vence o Allow. Estas linhas neutralizam qualquer Disallow de
+# parâmetro abaixo caso ele vaze para uma PDP.
+Allow: /*/p
+Allow: /*/p?
+Allow: /*/p?*sort=
+Allow: /*/p?*order=
+Allow: /*/p?*orderby=
+Allow: /*/p?*map=
+Allow: /*/p?*fq=
+Allow: /*/p?*facets=
+Allow: /*/p?*filter.
+Allow: /*/p?*filtro=
+Allow: /*/p?*q=
+Allow: /*/p?*O=
+Allow: /*/p?*PS=
+Allow: /*/p?*workspace=
+
 # --- Backend / APIs ---
-# ATENÇÃO: /api/graphql é usado pela hidratação client-side do
-Disallow: /api/
+# /api/graphql e /api/io são usados na hidratação client-side.
+# Bloqueá-los quebra a renderização da PDP para o Googlebot
+# mobile e derruba a verificação de qualidade do Merchant.
 Allow: /api/graphql
+Allow: /api/io/
+Disallow: /api/
 Disallow: /graphql/
 Disallow: /_v/
 
@@ -35,32 +83,7 @@ Disallow: /no-cache/
 Disallow: /proxy/
 
 # =============================================
-# PARÂMETROS DE TRACKING (duplicidade de conteúdo)
-# Sem "?" inicial: cobre ?param= e &param=
-# =============================================
-Disallow: /*utm_source=
-Disallow: /*utm_medium=
-Disallow: /*utm_campaign=
-Disallow: /*utm_content=
-Disallow: /*utm_term=
-Disallow: /*utm_id=
-Disallow: /*utm_source_platform=
-Disallow: /*utmi_cp=
-Disallow: /*utmi_p=
-Disallow: /*utmi_pc=
-Disallow: /*gclid=
-Disallow: /*fbclid=
-Disallow: /*srsltid=
-Disallow: /*gbraid=
-Disallow: /*wbraid=
-Disallow: /*msclkid=
-Disallow: /*li_fat_id=
-Disallow: /*ttclid=
-Disallow: /*epik=
-Disallow: /*igshid=
-
-# =============================================
-# BUSCA — FastStore (/s) + legado VTEX
+# BUSCA INTERNA — FastStore (/s) + legado VTEX
 # =============================================
 Disallow: /s?
 Disallow: /s/
@@ -75,6 +98,8 @@ Disallow: /*ft=
 
 # =============================================
 # VTEX INTELLIGENT SEARCH — explosão de facetas
+# Parâmetros estruturalmente impossíveis em PDP,
+# mas já cobertos pelo bloco Allow acima.
 # =============================================
 Disallow: /*facets=
 Disallow: /*fuzzy=
@@ -101,9 +126,7 @@ Disallow: /*order=
 Disallow: /*orderby=
 Disallow: /*O=
 Disallow: /*PS=
-Disallow: /*sc=
 Disallow: /*workspace=
-
 
 # =============================================
 # CAMINHOS DE COMMERCE
@@ -116,7 +139,22 @@ Disallow: /frete/
 Disallow: /recompra/
 Disallow: /private/
 Disallow: /Sistema/
-Disallow: /prodimages/
 
-# =============================================
+# =============================================================
+# REMOVIDO NESTA REVISÃO — NÃO REINSERIR
+# -------------------------------------------------------------
+# Disallow: /*skuId=      -> presente no link do feed (variante)
+# Disallow: /*sc=         -> sales channel, presente no feed
+# Disallow: /*utm_*=      -> presente no link/link_template
+# Disallow: /*gclid=      -> URL final do clique pago
+# Disallow: /*srsltid=    -> anexado pelo próprio Google Shopping
+# Disallow: /*fbclid= /*msclkid= /*ttclid= /*epik= /*igshid=
+# Disallow: /*li_fat_id= /*gbraid= /*wbraid= /*utmi_*=
+# Disallow: /arquivos/    -> assets/imagens de produto
+# Disallow: /prodimages/  -> imagens de produto (Googlebot-Image)
+#
+# Todos acima podem ocorrer em URL de PDP. Tratar duplicidade
+# via rel=canonical apontando para a URL limpa da PDP.
+# =============================================================
+
 Sitemap: https://www.lojastorra.com.br/sitemap.xml
