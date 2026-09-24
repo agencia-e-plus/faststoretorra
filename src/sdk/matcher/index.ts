@@ -50,10 +50,7 @@ function isScopeMatcher(matcher: MatcherProps): boolean {
  * `matcherConfig.matchers`, mas o `.every()` puro quebrava selos com vários
  * clusters no mesmo item — só um “refletia” no site.
  */
-export function matchesMatcherConfig(
-	matcherConfig: MatcherConfig | undefined,
-	context: MatcherContext,
-): boolean {
+export function matchesMatcherConfig(matcherConfig: MatcherConfig | undefined, context: MatcherContext): boolean {
 	const matchers = (matcherConfig?.matchers ?? []).filter(
 		(matcher): matcher is MatcherProps => matcher != null && Boolean(matcher.matcherType),
 	);

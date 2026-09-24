@@ -28,15 +28,9 @@ describe('matchesMatcherConfig — paridade Deco (AND entre eixos, OR no escopo)
 			],
 		};
 
-		expect(
-			matchesMatcherConfig(config, baseContext({ product: productWithClusters('5907') })),
-		).toBe(true);
-		expect(
-			matchesMatcherConfig(config, baseContext({ product: productWithClusters('5908') })),
-		).toBe(true);
-		expect(
-			matchesMatcherConfig(config, baseContext({ product: productWithClusters('9999') })),
-		).toBe(false);
+		expect(matchesMatcherConfig(config, baseContext({ product: productWithClusters('5907') }))).toBe(true);
+		expect(matchesMatcherConfig(config, baseContext({ product: productWithClusters('5908') }))).toBe(true);
+		expect(matchesMatcherConfig(config, baseContext({ product: productWithClusters('9999') }))).toBe(false);
 	});
 
 	test('período fora da janela bloqueia mesmo com cluster correto (AND entre eixos)', () => {
@@ -51,9 +45,7 @@ describe('matchesMatcherConfig — paridade Deco (AND entre eixos, OR no escopo)
 			],
 		};
 
-		expect(
-			matchesMatcherConfig(config, baseContext({ product: productWithClusters('5907') })),
-		).toBe(false);
+		expect(matchesMatcherConfig(config, baseContext({ product: productWithClusters('5907') }))).toBe(false);
 	});
 
 	test('filterMatching devolve todos os selos cujos clusters batem', () => {

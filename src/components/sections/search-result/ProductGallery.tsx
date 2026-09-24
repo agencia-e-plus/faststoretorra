@@ -35,7 +35,10 @@ const ProductCardSkeleton = () => (
 		aria-hidden
 	>
 		<div className="flex h-full w-full flex-col overflow-hidden rounded-b-[6px]">
-			<div className="bg-neutral-3 relative w-full overflow-hidden" style={{ aspectRatio: SKELETON_IMAGE_ASPECT }}>
+			<div
+				className="bg-neutral-3 relative w-full overflow-hidden"
+				style={{ aspectRatio: SKELETON_IMAGE_ASPECT }}
+			>
 				<div className="a-skeleton absolute inset-0" />
 				<div className="absolute top-[10px] right-[15px] z-10">
 					<div className="a-skeleton h-[34px] w-[34px] rounded-full" />

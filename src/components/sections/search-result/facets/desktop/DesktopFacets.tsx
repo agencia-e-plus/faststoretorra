@@ -43,7 +43,10 @@ const DesktopFacetsSkeleton = ({ variant }: { variant: 'sidebar' | 'drawer' }) =
 					</div>
 				</div>
 				{Array.from({ length: FACETS_SKELETON_ROWS }, (_, index) => (
-					<li key={`facet-skeleton-${index}`} className="border-neutral-3 flex flex-col border-b last:border-none">
+					<li
+						key={`facet-skeleton-${index}`}
+						className="border-neutral-3 flex flex-col border-b last:border-none"
+					>
 						<div className="flex items-center justify-between px-1.5 py-4">
 							<div className="a-skeleton h-4 w-24 rounded" />
 							<div className="a-skeleton h-2 w-4 rounded" />
@@ -99,15 +102,8 @@ export const DesktopFacets = ({
 	variant = 'sidebar',
 	onClose,
 }: DesktopFacetsProps) => {
-	const {
-		availableFacets,
-		selectedFacets,
-		toggleFacet,
-		removeFacet,
-		removeAllFacets,
-		setRangeFacet,
-		isLoading,
-	} = useSearchResultContext();
+	const { availableFacets, selectedFacets, toggleFacet, removeFacet, removeAllFacets, setRangeFacet, isLoading } =
+		useSearchResultContext();
 	const currentPath = useClientPathname();
 	/** Preferência do usuário ao abrir/fechar accordion — evita o `open={false}` forçar fechar no re-render após aplicar filtro. */
 	const [userOpenState, setUserOpenState] = useState<Record<string, boolean>>({});
