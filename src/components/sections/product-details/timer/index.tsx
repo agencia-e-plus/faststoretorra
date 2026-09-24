@@ -12,6 +12,10 @@ function PDPTimer() {
 
 	if (!timer) return null;
 
+	return <PDPTimerCountdown key={`${timer.start}-${timer.end}`} timer={timer} />;
+}
+
+function PDPTimerCountdown({ timer }: { timer: TimerItem }) {
 	const { start, end, layout } = timer;
 
 	const startDate = (start ? new Date(start) : new Date()).getTime();
@@ -38,5 +42,7 @@ function PDPTimer() {
 		</div>
 	);
 }
+
+type TimerItem = NonNullable<ReturnType<typeof useGlobalConfig>['timers']>[number];
 
 export default PDPTimer;
