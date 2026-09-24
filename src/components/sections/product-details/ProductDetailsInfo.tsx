@@ -245,6 +245,9 @@ export const ProductDetailsInfo = ({
 				PROVE COM I.A.
 			</button>
 
+			{/* Sizebay */}
+			<div id="sizebay-container"></div>
+
 			{/* Add to Cart */}
 			{!isUnavailable && <PDPAddToCartButton />}
 
