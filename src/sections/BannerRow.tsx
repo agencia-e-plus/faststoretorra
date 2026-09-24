@@ -10,7 +10,7 @@ import { BannerRow } from '../components/sections/banner-row';
 
 /**
  * @title Banner Row - Lojas Torra
- * @description Linha de banners ("Conheça também") para PLP: cada item pode ter matcher de URL e o bloco é ocultado quando há filtro na URL (filter.).
+ * @description Linha de banners ("Conheça também") para PLP: cada item pode ter matcher de URL e o bloco é ocultado quando há filtro ativo no FastStore.
  */
 export interface Props {
 	/**

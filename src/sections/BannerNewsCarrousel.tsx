@@ -10,7 +10,7 @@ import { BannerNewsCarrousel } from '../components/sections/banner-news-carrouse
 
 /**
  * @title Banner News Carrousel - Lojas Torra
- * @description Carrossel de banners "Fique por dentro": 3 tiles no desktop, 1 no mobile; oculto na PLP quando há filtro na URL (filter.).
+ * @description Carrossel de banners "Fique por dentro": 3 tiles no desktop, 1 no mobile; oculto na PLP quando há filtro ativo no FastStore.
  */
 export interface Props {
 	/**

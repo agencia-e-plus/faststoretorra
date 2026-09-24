@@ -1,4 +1,5 @@
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { Section } from '../../ui/Section';
 import type { SuggestionsPLPGroup, SuggestionsPLPProps } from './suggestions-plp.types';
 
@@ -6,11 +7,12 @@ const EMPTY_GROUPS: SuggestionsPLPGroup[] = [];
 
 export const SuggestionsPLP = (props: SuggestionsPLPProps) => {
 	const { sectionProps, groups: groupsProp } = props;
+	const hasPlpFilter = usePlpQueryHasFilter();
 	const groupsStable = groupsProp ?? EMPTY_GROUPS;
 	const matchedGroups = useMatching(groupsStable);
 	const [group] = matchedGroups;
 
-	if (!group?.suggestions?.length) {
+	if (hasPlpFilter || !group?.suggestions?.length) {
 		return null;
 	}
 

@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { Icon } from '../../ui/Icon';
 import { Section } from '../../ui/Section';
 import { NextButton, PrevButton, Slider } from '../../ui/slider';
@@ -9,25 +10,6 @@ import { BannerRowSlideItem } from './BannerRowSlideItem';
 import type { BannerRowItem, BannerRowProps } from './banner-row.types';
 
 const EMPTY_ITEMS: BannerRowItem[] = [];
-
-/**
- * Mostra `false` enquanto não há filtro na URL da PLP. Quando o usuário aplica
- * um filtro (`?filter.`), a linha "Conheça também" é ocultada — mesmo
- * comportamento do BannerRow original da Deco.
- */
-const usePlpQueryHasFilter = (): boolean => {
-	const [hasFilter, setHasFilter] = useState(false);
-
-	useEffect(() => {
-		const read = () => typeof window !== 'undefined' && window.location.search.includes('filter.');
-		setHasFilter(read());
-		const onPop = () => setHasFilter(read());
-		window.addEventListener('popstate', onPop);
-		return () => window.removeEventListener('popstate', onPop);
-	}, []);
-
-	return hasFilter;
-};
 
 const BannerRowControls = () => (
 	<>

@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 
 import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { Icon } from '../../ui/Icon';
 import { Section } from '../../ui/Section';
 import { Dot, NextButton, PrevButton, Slider } from '../../ui/slider';
@@ -10,23 +11,6 @@ import { BannerNewsCarrouselSlideItem } from './BannerNewsCarrouselSlideItem';
 import type { BannerNewsCarrouselBanner, BannerNewsCarrouselProps } from './banner-news-carrousel.types';
 
 const EMPTY_BANNERS: BannerNewsCarrouselBanner[] = [];
-
-/**
- * Na Deco o loader esvaziava os banners quando a URL da PLP tinha `filter.`.
- */
-const usePlpQueryHasFilter = (): boolean => {
-	const [hasFilter, setHasFilter] = useState(false);
-
-	useEffect(() => {
-		const read = () => typeof window !== 'undefined' && window.location.search.includes('filter.');
-		setHasFilter(read());
-		const onPop = () => setHasFilter(read());
-		window.addEventListener('popstate', onPop);
-		return () => window.removeEventListener('popstate', onPop);
-	}, []);
-
-	return hasFilter;
-};
 
 const BannerNewsCarrouselControls = ({ sliderId, length }: { sliderId: string; length: number }) => (
 	<>

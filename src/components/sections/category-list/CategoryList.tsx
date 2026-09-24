@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
 import { BannerLink } from '../../ui/BannerLink';
 import { Icon } from '../../ui/Icon';
@@ -10,20 +11,6 @@ import { SliderJS } from '../../ui/slider/SliderJS';
 import type { CategoryListProps } from './category-list.types';
 
 const EMPTY_GROUPS: CategoryListProps['groups'] = [];
-
-const usePlpQueryHasFilter = (): boolean => {
-	const [hasFilter, setHasFilter] = useState(false);
-
-	useEffect(() => {
-		const read = () => typeof window !== 'undefined' && window.location.search.includes('filter.');
-		setHasFilter(read());
-		const onPop = () => setHasFilter(read());
-		window.addEventListener('popstate', onPop);
-		return () => window.removeEventListener('popstate', onPop);
-	}, []);
-
-	return hasFilter;
-};
 
 export const CategoryList = (props: CategoryListProps) => {
 	const { sectionProps, groups: groupsProp, interval = 0 } = props;

@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { type Matchable } from '../../../sdk/matcher';
 import { Icon } from '../../ui/Icon';
 import { RichText } from '../../ui/RichText';
@@ -22,31 +23,29 @@ export interface TitleSEOProps {
 
 const EMPTY_ITEMS: TextSEO[] = [];
 
-function useClientLocation(): { pathname: string; search: string } | null {
-	const [loc, setLoc] = useState<{ pathname: string; search: string } | null>(null);
+function useClientPathname(): string | null {
+	const [pathname, setPathname] = useState<string | null>(null);
 
 	useEffect(() => {
-		const read = () => {
-			setLoc({ pathname: window.location.pathname, search: window.location.search });
-		};
+		const read = () => setPathname(window.location.pathname);
 		read();
 		window.addEventListener('popstate', read);
 		return () => window.removeEventListener('popstate', read);
 	}, []);
 
-	return loc;
+	return pathname;
 }
 
 export function TitleSEO({ items }: TitleSEOProps) {
 	const list = items ?? EMPTY_ITEMS;
 	const matched = useMatching(list);
-	const location = useClientLocation();
+	const pathname = useClientPathname();
+	const hasPlpFilter = usePlpQueryHasFilter();
 
 	const currentItem = useMemo(() => {
-		if (!location || matched.length === 0) return undefined;
-		if (location.search.includes('filter.')) return undefined;
-		return matched.find((item) => item.label === location.pathname) ?? matched[0];
-	}, [location, matched]);
+		if (hasPlpFilter || !pathname || matched.length === 0) return undefined;
+		return matched.find((item) => item.label === pathname) ?? matched[0];
+	}, [hasPlpFilter, pathname, matched]);
 
 	if (!currentItem) return null;
 

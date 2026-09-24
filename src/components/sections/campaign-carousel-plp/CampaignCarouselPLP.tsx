@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 
 import { useMatcherContext } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { filterMatching } from '../../../sdk/matcher';
 import { BannerSliderSlideItem } from '../banner-slider/BannerSliderSlideItem';
 import type { BannerSliderSlide } from '../banner-slider/banner-slider.types';
@@ -13,20 +14,6 @@ import type { CampaignCarouselPLPGroup, CampaignCarouselPLPProps } from './campa
 
 const EMPTY_GROUPS: CampaignCarouselPLPGroup[] = [];
 const EMPTY_SLIDES: BannerSliderSlide[] = [];
-
-const usePlpQueryHasFilter = (): boolean => {
-	const [hasFilter, setHasFilter] = useState(false);
-
-	useEffect(() => {
-		const read = () => typeof window !== 'undefined' && window.location.search.includes('filter.');
-		setHasFilter(read());
-		const onPop = () => setHasFilter(read());
-		window.addEventListener('popstate', onPop);
-		return () => window.removeEventListener('popstate', onPop);
-	}, []);
-
-	return hasFilter;
-};
 
 const CampaignCarouselPLPControls = () => (
 	<>

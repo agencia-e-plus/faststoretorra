@@ -10,7 +10,7 @@ import { CategoryList } from '../components/sections/category-list';
 
 /**
  * @title Category List - Lojas Torra
- * @description Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro na URL (filter.).
+ * @description Carrossel de categorias com imagem e rótulo. Exibe o primeiro grupo que casa com matchers; oculto quando há filtro ativo no FastStore.
  */
 export interface Props {
 	/**
