@@ -58,7 +58,6 @@ export const ProductDetailsInfo = ({
 	const { isVariantOf, gtin, additionalProperty } = product;
 	const { name, productGroupID } = isVariantOf;
 	const { price, listPrice, bestInstallment } = getProductPricing(product);
-	const { billingDuration, billingIncrement } = bestInstallment;
 
 	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
 
@@ -142,7 +141,7 @@ export const ProductDetailsInfo = ({
 			</div>
 
 			{/* Pricing */}
-			{price > 0 && (
+			{!isUnavailable && price > 0 && (
 				<div>
 					{/* De/Por */}
 					<div className="mb-2 flex flex-col gap-y-2">
@@ -161,15 +160,17 @@ export const ProductDetailsInfo = ({
 					{/* Payment Methods */}
 					<div className="flex items-center gap-1">
 						{/* Installments */}
-						<div className="flex items-center gap-1">
-							<Icon id="ProductCard" width={20} height={15} />
-							<div className="text-neutral-1 text-sm">
-								<p>
-									Parcele em até <strong>{billingDuration}x</strong> de{' '}
-									<strong>{formatPrice(billingIncrement)}</strong>
-								</p>
+						{bestInstallment && (
+							<div className="flex items-center gap-1">
+								<Icon id="ProductCard" width={20} height={15} />
+								<div className="text-neutral-1 text-sm">
+									<p>
+										Parcele em até <strong>{bestInstallment.billingDuration}x</strong> de{' '}
+										<strong>{formatPrice(bestInstallment.billingIncrement)}</strong>
+									</p>
+								</div>
 							</div>
-						</div>
+						)}
 
 						<PaymentMethods product={product} />
 					</div>
