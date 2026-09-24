@@ -1,5 +1,6 @@
 import { parseDraftPointer, resolveDraftDecofile } from './deco-draft';
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
+import { testUrlPattern } from '../sdk/matcher/url';
 import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
 import skipLazySchemaDefaults from './skip-lazy.generated.json';
 
@@ -213,8 +214,10 @@ function keepForPath(entry: unknown, path: string): boolean {
 	if (!urlMatchers.length) return true;
 
 	return urlMatchers.some((matcher) => {
+		// Paridade com o client (`src/sdk/matcher/url.ts`). Regex inválida
+		// mantém o entry (o client decide), como antes.
 		try {
-			return new RegExp(matcher.urlRegex as string).test(path);
+			return testUrlPattern(matcher.urlRegex as string, path);
 		} catch {
 			return true;
 		}

@@ -281,6 +281,7 @@ export interface PadraoDeURLRegex {
 	matcherType?: 'url';
 	/**
 	 * @title Regex da URL
+	 * @description Pathname completo. Use `/infantil` ou `/infantil$` para a PLP exata; `/casa/infantil` não casa com `/infantil`. Prefixo Deco (matchAll): comece com `^` (ex.: `^/casa`).
 	 */
 	urlRegex?: string;
 }
@@ -427,6 +428,7 @@ export interface PadraoDeURLRegex1 {
 	matcherType?: 'url';
 	/**
 	 * @title Regex da URL
+	 * @description Pathname completo. Use `/infantil` ou `/infantil$` para a PLP exata; `/casa/infantil` não casa com `/infantil`. Prefixo Deco (matchAll): comece com `^` (ex.: `^/casa`).
 	 */
 	urlRegex?: string;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { filterMatching, matchesMatcherConfig, type MatcherContext } from './index';
+import { normalizeUrlPattern, testUrlPattern } from './url';
 
 const baseContext = (overrides: Partial<MatcherContext> = {}): MatcherContext => ({
 	currentUrl: '/',
@@ -13,6 +14,38 @@ const productWithClusters = (...ids: string[]) =>
 		additionalProperty: ids.map((id) => ({ name: 'cluster', propertyID: id, value: `cluster-${id}` })),
 		isVariantOf: { productGroupID: '1', name: 'Test' },
 	}) as MatcherContext['product'];
+
+describe('urlMatcher — pathname completo (paridade CanonicalMatcher Deco)', () => {
+	test('normalizeUrlPattern ancora ^ e $ quando o CMS omite', () => {
+		expect(normalizeUrlPattern('/infantil')).toBe('^/infantil$');
+		expect(normalizeUrlPattern('/infantil$')).toBe('^/infantil$');
+		expect(normalizeUrlPattern('^/casa')).toBe('^/casa');
+		expect(normalizeUrlPattern('.*feminino$')).toBe('^.*feminino$');
+	});
+
+	test('/infantil$ NÃO casa /casa/infantil (bug mosaico / carrossel PLP)', () => {
+		expect(testUrlPattern('/infantil$', '/casa/infantil')).toBe(false);
+		expect(testUrlPattern('/infantil$', '/infantil')).toBe(true);
+		expect(testUrlPattern('/casa/infantil$', '/casa/infantil')).toBe(true);
+		expect(testUrlPattern('/casa/infantil$', '/casa/infantil/cama')).toBe(false);
+	});
+
+	test('filterMatching no carrossel: grupo /infantil não vaza em /casa/infantil', () => {
+		const groups = [
+			{
+				label: '/infantil',
+				matcherConfig: { matchers: [{ matcherType: 'url' as const, urlRegex: '/infantil$' }] },
+			},
+			{
+				label: '/casa/infantil',
+				matcherConfig: { matchers: [{ matcherType: 'url' as const, urlRegex: '/casa/infantil$' }] },
+			},
+		];
+
+		const matched = filterMatching(groups, baseContext({ currentUrl: '/casa/infantil' }));
+		expect(matched.map((g) => g.label)).toEqual(['/casa/infantil']);
+	});
+});
 
 describe('matchesMatcherConfig — paridade Deco (AND entre eixos, OR no escopo)', () => {
 	test('selo com dois clusters no mesmo item casa com produto em qualquer um deles', () => {

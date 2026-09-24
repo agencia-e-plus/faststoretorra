@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { useMatcherContext } from '../../../hooks/useMatching';
 import { filterMatching } from '../../../sdk/matcher';
+import { normalizeUrlPattern } from '../../../sdk/matcher/url';
 import { RichText } from '../../ui/RichText';
 import { sanitizeCmsRichText } from '../../ui/sanitizeCmsRichText';
 import { Section } from '../../ui/Section';
@@ -32,8 +33,8 @@ const DescriptionSEOBody = ({ content }: { content: string }) => {
 /**
  * How much of the current pathname an entry's URL matchers cover.
  *
- * The CMS regexes are not anchored at the start (`/feminino$`), so a broad
- * category entry also matches a deeper URL (`/acessorios/feminino`). Ranking by
+ * `urlMatcher` already anchors patterns to the full pathname, but prefix regexes
+ * (`^/casa`) can still overlap a deeper entry (`/casa/infantil$`). Ranking by
  * the length of the matched slice makes the most specific entry win instead of
  * whichever one happens to come first in the list.
  */
@@ -44,7 +45,7 @@ const urlSpecificity = (entry: DescriptionSEOPLPEntry, currentUrl: string): numb
 		if (matcher.matcherType !== 'url' || !matcher.urlRegex) return score;
 
 		try {
-			const matchedSlice = new RegExp(matcher.urlRegex).exec(currentUrl)?.[0];
+			const matchedSlice = new RegExp(normalizeUrlPattern(matcher.urlRegex)).exec(currentUrl)?.[0];
 			return Math.max(score, matchedSlice?.length ?? 0);
 		} catch {
 			return score;
