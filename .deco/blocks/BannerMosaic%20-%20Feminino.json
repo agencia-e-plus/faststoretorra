@@ -17,7 +17,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/feminino$"
+            "urlRegex": "/.*feminino$"
           }
         ]
       },
