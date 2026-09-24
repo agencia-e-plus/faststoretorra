@@ -3,10 +3,12 @@
   "name": "BannerMosaic - Feminino",
   "sectionProps": {
     "mobile": {
-      "marginTop": "16px"
+      "marginTop": "16px",
+      "marginBottom": "0px"
     },
     "desktop": {
-      "marginTop": "16px"
+      "marginTop": "16px",
+      "marginBottom": "0px"
     }
   },
   "items": [
@@ -120,7 +122,9 @@
           "line": true,
           "size": "Médio"
         }
-      }
+      },
+      "name": "TENDÊNCIAS DA ESTAÇÃO"
     }
-  ]
+  ],
+  "skipLazyLoadingSection": true
 }
