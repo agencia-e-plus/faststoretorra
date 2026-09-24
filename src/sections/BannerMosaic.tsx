@@ -63,7 +63,7 @@ export interface Props {
 }
 /**
  * @title {{{name}}}
- * @description Matchers definem onde esta variante vale. A primeira variante da lista que passar no filtro é exibida. Coloque URLs específicas antes do fallback (variante sem matcherConfig = sempre visível).
+ * @description Matchers definem onde esta variante vale. Todas as variantes cujo matcher passar no filtro são exibidas, na ordem do CMS (ex.: vitrine de categorias + guia de tamanhos na mesma URL). Variante sem matcherConfig = sempre visível.
  */
 export interface VarianteDoMosaico {
 	/**
