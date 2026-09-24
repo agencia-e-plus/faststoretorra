@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { buildItem as buildGaItem, stripSkuSuffix } from './item';
+import { buildItem as buildGaItem, resolveProductCategories, stripSkuSuffix } from './item';
 import { resolvePromotion } from './promotion';
 import { compact, round2, sumValue } from './utils';
 
@@ -107,5 +107,36 @@ describe('resolvePromotion', () => {
 			location_id: 'Top_Full_Banner',
 			creative_name: 'Outlet até 50% off',
 		});
+	});
+});
+
+describe('resolveProductCategories', () => {
+	const breadcrumbList = {
+		itemListElement: [
+			{ name: 'Calça Sarja Masculina Jogger', position: 4 },
+			{ name: 'Masculino Jeans', position: 2 },
+			{ name: 'Jeans', position: 1 },
+			{ name: 'Calças', position: 3 },
+		],
+	};
+
+	test('usa a árvore do próprio produto, sem o nome do produto', () => {
+		expect(resolveProductCategories({ breadcrumbList }, ['Dia das Crianças'])).toEqual([
+			'Jeans',
+			'Masculino Jeans',
+			'Calças',
+		]);
+	});
+
+	test('mapeia para item_category / item_category2 / item_category3', () => {
+		const item = buildItem({ ...base, categories: resolveProductCategories({ breadcrumbList }) });
+		expect(item.item_category).toBe('Jeans');
+		expect(item.item_category2).toBe('Masculino Jeans');
+		expect(item.item_category3).toBe('Calças');
+	});
+
+	test('sem breadcrumb no produto cai no fallback', () => {
+		expect(resolveProductCategories({}, ['Infantil'])).toEqual(['Infantil']);
+		expect(resolveProductCategories(undefined)).toEqual([]);
 	});
 });

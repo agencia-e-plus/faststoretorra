@@ -11,9 +11,9 @@ export interface StoreAggregateOffer extends CoreStoreAggregateOffer {
 	offers: StoreOffer[];
 }
 
-export interface Product extends RootProduct {
+export interface Product extends Omit<RootProduct, 'breadcrumbList'> {
 	offers: StoreAggregateOffer;
-	/** Presente na PDP (`ServerProductQuery`); opcional em listagens. */
+	/** Árvore principal de categorias + nome do produto (último nível). Opcional: nem toda origem o traz. */
 	breadcrumbList?: StoreBreadcrumbList;
 }
 

@@ -2,7 +2,7 @@ import { sendAnalyticsEvent, type Item, type UnknownEvent } from '@faststore/sdk
 
 import { type Product, getProductPricing, getProductSizes } from '../vtex/product';
 import { readListAttribution, saveListAttribution } from './attribution';
-import { buildItem, type ListContext } from './item';
+import { buildItem, resolveProductCategories, type ListContext } from './item';
 import type { Promotion } from './promotion';
 import { CURRENCY, compact, sumValue } from './utils';
 
@@ -64,7 +64,8 @@ export const mapProductToAnalyticsItem = ({
 		price,
 		listPrice,
 		quantity,
-		categories,
+		// A hierarquia do próprio produto vence o `categories` do chamador (breadcrumb da página).
+		categories: resolveProductCategories(product, categories),
 		...list,
 	});
 };
@@ -135,12 +136,26 @@ export const sendAddToCartEvent = ({
 	sendAnalyticsEvent({ name: 'add_to_cart', params: compact(moneyParams(items)) });
 };
 
-/** Mudança de quantidade confirmada no carrinho: delta > 0 → add_to_cart, < 0 → remove_from_cart. */
-export const sendCartItemDeltaEvent = ({ item, delta }: { item: AnalyticsCartItem; delta: number }) => {
+/**
+ * Mudança de quantidade confirmada no carrinho: delta > 0 → add_to_cart, < 0 → remove_from_cart.
+ * `index` = posição da linha no carrinho (mesmo índice do `view_cart`); a atribuição de lista
+ * do `select_item`, quando existe, traz o próprio `index` e vence.
+ */
+export const sendCartItemDeltaEvent = ({
+	item,
+	delta,
+	index,
+}: {
+	item: AnalyticsCartItem;
+	delta: number;
+	index?: number;
+}) => {
 	if (!delta) return;
 
 	const quantity = Math.abs(delta);
-	const list = delta > 0 ? withAttribution(item.itemOffered.isVariantOf.productGroupID, {}) : {};
+	const position: ListContext = typeof index === 'number' && index >= 0 ? { index } : {};
+	const attributed = delta > 0 ? readListAttribution(item.itemOffered.isVariantOf.productGroupID) : undefined;
+	const list = attributed ? { ...position, ...compact(attributed) } : position;
 	const items = [mapCartItemToAnalyticsItem({ item, quantity, ...list })];
 
 	sendAnalyticsEvent({
@@ -149,8 +164,15 @@ export const sendCartItemDeltaEvent = ({ item, delta }: { item: AnalyticsCartIte
 	});
 };
 
-export const sendRemoveFromCartEvent = ({ item, quantity }: { item: AnalyticsCartItem; quantity?: number }) =>
-	sendCartItemDeltaEvent({ item, delta: -(quantity ?? item.quantity) });
+export const sendRemoveFromCartEvent = ({
+	item,
+	quantity,
+	index,
+}: {
+	item: AnalyticsCartItem;
+	quantity?: number;
+	index?: number;
+}) => sendCartItemDeltaEvent({ item, delta: -(quantity ?? item.quantity), index });
 
 export const sendViewCartEvent = (cartItems: AnalyticsCartItem[]) => {
 	if (cartItems.length === 0) return;
