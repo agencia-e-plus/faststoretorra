@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchResultContext } from '../../SearchResultContext';
 import type { Facet, SelectedFacet } from '../../../../../hooks/usePLPContext';
 import { Icon } from '../../../../ui/Icon';
@@ -28,6 +28,42 @@ export type DesktopFacetsProps = {
 	matchersFilters?: MatcherFilters[];
 	variant?: 'sidebar' | 'drawer';
 	onClose?: () => void;
+};
+
+const FACETS_SKELETON_ROWS = 5;
+
+const DesktopFacetsSkeleton = ({ variant }: { variant: 'sidebar' | 'drawer' }) => {
+	const panel = (
+		<div className="p-2" aria-hidden aria-busy="true">
+			<ul className="flex flex-col pr-2">
+				<div className="border-neutral-3 relative flex flex-col border-b pb-4">
+					<div className="flex items-center gap-2">
+						<div className="a-skeleton h-4 w-4 shrink-0 rounded" />
+						<div className="a-skeleton h-5 w-28 rounded" />
+					</div>
+				</div>
+				{Array.from({ length: FACETS_SKELETON_ROWS }, (_, index) => (
+					<li key={`facet-skeleton-${index}`} className="border-neutral-3 flex flex-col border-b last:border-none">
+						<div className="flex items-center justify-between px-1.5 py-4">
+							<div className="a-skeleton h-4 w-24 rounded" />
+							<div className="a-skeleton h-2 w-4 rounded" />
+						</div>
+						{index === 0 ? (
+							<div className="flex flex-col gap-2 pb-4 pl-1.5">
+								<div className="a-skeleton h-3.5 w-full rounded" />
+								<div className="a-skeleton h-3.5 w-4/5 rounded" />
+								<div className="a-skeleton h-3.5 w-3/5 rounded" />
+							</div>
+						) : null}
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+
+	if (variant === 'drawer') return panel;
+
+	return <aside className="desktop:block hidden w-min min-w-[253px]">{panel}</aside>;
 };
 
 function FacetRangeBlock({
@@ -63,9 +99,18 @@ export const DesktopFacets = ({
 	variant = 'sidebar',
 	onClose,
 }: DesktopFacetsProps) => {
-	const { availableFacets, selectedFacets, toggleFacet, removeFacet, removeAllFacets, setRangeFacet } =
-		useSearchResultContext();
+	const {
+		availableFacets,
+		selectedFacets,
+		toggleFacet,
+		removeFacet,
+		removeAllFacets,
+		setRangeFacet,
+		isLoading,
+	} = useSearchResultContext();
 	const currentPath = useClientPathname();
+	/** Preferência do usuário ao abrir/fechar accordion — evita o `open={false}` forçar fechar no re-render após aplicar filtro. */
+	const [userOpenState, setUserOpenState] = useState<Record<string, boolean>>({});
 
 	const visibleFacets = useMemo(() => {
 		const sorted = sortFacetsByFilterSetup(availableFacets, filterSetup);
@@ -94,6 +139,7 @@ export const DesktopFacets = ({
 		for (const sf of selectedFacets) {
 			if (sf.key === 'available' || isHiddenStorefrontFacet(sf)) continue;
 			const facet = byKey.get(sf.key);
+			// Departamento = contexto da PLP (category-1); chip não ajuda a limpar sem sair da página.
 			if (!facet || facet.label === 'Departamento') continue;
 			const meta = facet.values.find((v) => v.value === sf.value);
 			if (!meta) continue;
@@ -109,10 +155,6 @@ export const DesktopFacets = ({
 		return acc.filter((c) => c.category !== 'available');
 	}, [availableFacets, selectedFacets]);
 
-	// if (isLoading) {
-	// 	return <div>Carregando...</div>;
-	// }
-
 	const onToggleBoolean = (key: string, value: string) => toggleFacet({ key, value });
 
 	const onRemoveChip = (facet: SelectedFacet) => removeFacet(facet);
@@ -120,6 +162,7 @@ export const DesktopFacets = ({
 	const onClearAll = () => removeAllFacets();
 
 	if (visibleFacets.length === 0 && selectedLabels.length === 0) {
+		if (isLoading) return <DesktopFacetsSkeleton variant={variant} />;
 		return null;
 	}
 
@@ -186,7 +229,8 @@ export const DesktopFacets = ({
 						hasSelectedValues,
 					});
 
-					const isFacetOpen = filterSetup?.length ? setupState.startOpen : index === 0 || hasSelectedValues;
+					const defaultOpen = filterSetup?.length ? setupState.startOpen : index === 0 || hasSelectedValues;
+					const isFacetOpen = userOpenState[facet.key] ?? defaultOpen;
 
 					const title = facetSectionTitle(facet.label);
 
@@ -195,7 +239,17 @@ export const DesktopFacets = ({
 							key={`${facet.__typename}-${facet.key}`}
 							className="border-neutral-3 flex flex-col border-b last:border-none"
 						>
-							<details className="group" open={isFacetOpen}>
+							<details
+								className="group"
+								open={isFacetOpen}
+								onToggle={(event) => {
+									const nextOpen = event.currentTarget.open;
+									setUserOpenState((prev) => {
+										if (prev[facet.key] === nextOpen) return prev;
+										return { ...prev, [facet.key]: nextOpen };
+									});
+								}}
+							>
 								<summary className="flex cursor-pointer items-center justify-between px-1.5">
 									<span className="text-neutral-0 font-lato block py-4 font-semibold">{title}</span>
 									<Icon
