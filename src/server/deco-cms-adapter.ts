@@ -194,23 +194,29 @@ const URL_MATCHED_LIST_PROPS: Record<string, string> = {
 	DescriptionSEOPLP: 'descriptionsSEOPLPs',
 };
 
-// Same test the client runs (src/sdk/matcher/url.ts + filterMatching): an entry survives when
-// every matcher is a URL matcher that matches the path. Entries with any non-URL matcher, or a
-// regex that fails to compile, are kept so the client still decides them exactly as before.
-function keepForPath(entry: unknown, path: string): boolean {
-	if (!isRecord(entry)) return false;
-	const matchers = isRecord(entry.matcherConfig) ? entry.matcherConfig.matchers : undefined;
-	if (!Array.isArray(matchers)) return true;
-	return matchers.every((matcher) => {
-		if (!isRecord(matcher) || matcher.matcherType !== 'url') return true;
-		if (typeof matcher.urlRegex !== 'string' || !matcher.urlRegex) return true;
-		try {
-			return new RegExp(matcher.urlRegex).test(path);
-		} catch {
-			return true;
-		}
-	});
-}
+// Same test the client runs (src/sdk/matcher + filterMatching): an entry survives when
+	// it has no URL matchers, or at least one URL matcher matches the path (OR within type —
+	// AND with other matcher types is left to the client). Entries with a regex that fails to
+	// compile are kept so the client still decides them exactly as before.
+	function keepForPath(entry: unknown, path: string): boolean {
+		if (!isRecord(entry)) return false;
+		const matchers = isRecord(entry.matcherConfig) ? entry.matcherConfig.matchers : undefined;
+		if (!Array.isArray(matchers)) return true;
+
+		const urlMatchers = matchers.filter(
+			(matcher): matcher is Record<string, unknown> =>
+				isRecord(matcher) && matcher.matcherType === 'url' && typeof matcher.urlRegex === 'string' && !!matcher.urlRegex,
+		);
+		if (!urlMatchers.length) return true;
+
+		return urlMatchers.some((matcher) => {
+			try {
+				return new RegExp(matcher.urlRegex as string).test(path);
+			} catch {
+				return true;
+			}
+		});
+	}
 
 // PLP content is one memoized template shared by every category URL, so the per-URL trim is
 // applied to a copy at request time, from the slug FastStore passes along with the entry id.

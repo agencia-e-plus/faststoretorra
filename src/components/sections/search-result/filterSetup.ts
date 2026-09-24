@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Facet } from '../../../hooks/usePLPContext';
-import type { Matchable, MatcherConfig, MatcherContext } from '../../../sdk/matcher';
-import { categoryMatcher } from '../../../sdk/matcher/category';
-import { clusterMatcher } from '../../../sdk/matcher/cluster';
-import { dateMatcher } from '../../../sdk/matcher/date';
-import { productMatcher } from '../../../sdk/matcher/product';
-import { urlMatcher } from '../../../sdk/matcher/url';
+import { matchesMatcherConfig, type Matchable, type MatcherContext } from '../../../sdk/matcher';
 
 export interface FilterSetupConfig extends Matchable {
 	startOpen?: boolean;
@@ -60,17 +55,9 @@ function isDefaultFilterSetupConfig(config: FilterSetupConfig): boolean {
 	return !config.matcherConfig?.matchers?.length;
 }
 
-function matchesMatcherConfig(matcherConfig: MatcherConfig | undefined, context: MatcherContext): boolean {
+function configMatches(matcherConfig: Matchable['matcherConfig'], context: MatcherContext): boolean {
 	if (!matcherConfig?.matchers?.length) return false;
-
-	return matcherConfig.matchers.every((matcher) => {
-		if (matcher.matcherType === 'date') return dateMatcher(matcher, context);
-		if (matcher.matcherType === 'url') return urlMatcher(matcher, context);
-		if (matcher.matcherType === 'product') return productMatcher(matcher, context);
-		if (matcher.matcherType === 'cluster') return clusterMatcher(matcher, context);
-		if (matcher.matcherType === 'category') return categoryMatcher(matcher, context);
-		return true;
-	});
+	return matchesMatcherConfig(matcherConfig, context);
 }
 
 /** Paridade com `shouldProcessFilter` em `lojastorra-2/components/search/Filters.tsx`. */
@@ -99,7 +86,7 @@ export function resolveFilterSetupState(
 	const context: MatcherContext = { currentUrl: currentPath, isMobile: false };
 	const defaultConfig = entry.configs.find(isDefaultFilterSetupConfig);
 	const matchedConfig = entry.configs.find(
-		(config) => !isDefaultFilterSetupConfig(config) && matchesMatcherConfig(config.matcherConfig, context),
+		(config) => !isDefaultFilterSetupConfig(config) && configMatches(config.matcherConfig, context),
 	);
 	const activeConfig = matchedConfig ?? defaultConfig;
 
