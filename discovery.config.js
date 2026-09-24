@@ -72,7 +72,7 @@ module.exports = {
 		home: '/',
 		plp: '/infantil',
 		search: '/s?q=Pitikinho',
-		pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+		pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
 	},
 
 	// Lighthouse CI
@@ -80,7 +80,7 @@ module.exports = {
 		server: process.env.BASE_SITE_URL || 'http://localhost:3000',
 		pages: {
 			home: '/',
-			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
 			collection: '/infantil',
 		},
 	},
@@ -89,7 +89,7 @@ module.exports = {
 	cypress: {
 		pages: {
 			home: '/',
-			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho-34171000547513/p',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
 			collection: '/infantil',
 			collection_filtered: '/infantil/?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand%27',
 			search: '/s?q=Pitikinho',

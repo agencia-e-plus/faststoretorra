@@ -17,6 +17,9 @@ export const fragment = gql(`
 				edges {
 					node {
 						...ProductSummary_product
+						seo {
+							canonical
+						}
 						isVariantOf {
 							skuVariants {
 								allVariantProducts {

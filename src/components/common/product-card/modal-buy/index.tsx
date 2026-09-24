@@ -10,6 +10,7 @@ import { useGlobalConfig } from '../../../../hooks/useGlobalConfig';
 import { useModalBuy } from '../../../../hooks/useModalBuy';
 import { useUI } from '../../../../hooks/useUI';
 import { formatPrice } from '../../../../sdk/format';
+import { productLink } from '../../../../sdk/productLink';
 import { Product, getProductPricing, getProductSizes } from '../../../../sdk/vtex/product';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
@@ -169,7 +170,7 @@ export const ModalBuy = () => {
 
 	const { isAvailable, listPrice, price, bestInstallment } = getProductPricing(selectedProduct);
 	const availableSizes = getProductSizes(selectedProduct).filter(({ inStock }) => inStock);
-	const href = `/${selectedProduct.slug}/p`;
+	const href = productLink(selectedProduct);
 	const installment =
 		bestInstallment && bestInstallment.billingDuration > 1 && bestInstallment.billingIncrement != null
 			? bestInstallment

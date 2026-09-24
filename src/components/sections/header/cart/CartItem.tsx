@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CartItemProps } from '../../../../hooks/useCart';
 import { useItemStockLimit } from '../../../../hooks/useStockLimitsStore';
 import { formatPrice } from '../../../../sdk/format';
+import { productLink } from '../../../../sdk/productLink';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
 import { Image } from '../../../ui/Image';
@@ -29,7 +30,11 @@ export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem 
 	const [image] = images;
 
 	const slug = Object.values(slugsMap).find((value) => value.endsWith(sku)) ?? Object.values(slugsMap)[0];
-	const url = slug ? `/${slug.replace(/\/p\/?$/, '')}/p` : undefined;
+	const url = slug
+		? productLink({
+				slug: slug.replace(/\/p\/?$/, ''),
+			})
+		: undefined;
 
 	const isGift = price < 0.01;
 

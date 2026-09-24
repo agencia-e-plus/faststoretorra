@@ -3,6 +3,7 @@
 import { useId } from 'react';
 
 import { useCrossSellingProducts } from '../../../../hooks/useCrossSellingProducts';
+import { productLink } from '../../../../sdk/productLink';
 import { Product, getProductPricing, getProductProperties } from '../../../../sdk/vtex/product';
 import { Icon } from '../../../ui/Icon';
 import { Image } from '../../../ui/Image';
@@ -29,7 +30,7 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 			<div className="relative flex items-center" id={id}>
 				<Slider className="carousel flex w-full">
 					{availableSimilars.map((similar, index) => {
-						const { isVariantOf, image: images, slug } = similar;
+						const { isVariantOf, image: images } = similar;
 						const { productGroupID } = isVariantOf;
 						const [color] = getProductProperties(similar, { colors: 'Cor' }).colors;
 						const [image] = images;
@@ -42,7 +43,7 @@ export const ModalBuySimilars = ({ product }: ModalBuySimilarsProps) => {
 								index={index}
 							>
 								<a
-									href={`/${slug}/p`}
+									href={productLink(similar)}
 									onClick={(event) => {
 										if (isCurrentProduct) event.preventDefault();
 									}}

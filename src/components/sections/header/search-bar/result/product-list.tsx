@@ -4,6 +4,7 @@ import { Image } from '../../../../ui/Image';
 import { Loader } from '../../../../ui/Loader';
 import { useProductPricing } from '../../../../../hooks/useSuggestions';
 import { formatPrice } from '../../../../../sdk/format';
+import { productLink } from '../../../../../sdk/productLink';
 import { getAlgoliaHitInsight, type AlgoliaInsights } from '../../../../../sdk/algolia';
 
 interface Props {
@@ -31,7 +32,7 @@ export const ProductList = ({ products, searchTerm, loading, algoliaInsights }: 
 					<ul className="scrollbar flex h-[250px] flex-col gap-px overflow-y-auto lg:h-full lg:flex-row lg:gap-6">
 						{firstThreeProducts.map((product, index) => {
 							const { slug, image: images, isVariantOf } = product;
-							const url = `/${slug}/p`;
+							const url = productLink(product);
 							const imageUrl = images.find((image) => image.url)?.url;
 							const name = isVariantOf.name;
 							const algoliaHit = getAlgoliaHitInsight(algoliaInsights, index);
