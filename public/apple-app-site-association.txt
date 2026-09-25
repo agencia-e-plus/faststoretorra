@@ -1,0 +1,25 @@
+{
+    "activitycontinuation": {
+        "apps": [
+            "43299E3YS8.br.com.app.torra"
+        ]
+    },
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "43299E3YS8.br.com.app.torra",
+                "paths": [
+                    "NOT /checkout*",
+                    "NOT /_checkout*",
+                    "*/p",
+                    "/*",
+                    "/",
+                    "*/cart",
+                    "/wishlist",
+                    "/login"
+                ]
+            }
+        ]
+    }
+}
