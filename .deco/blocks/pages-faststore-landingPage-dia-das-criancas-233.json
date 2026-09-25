@@ -38,14 +38,15 @@
       "mode": "1920x350 | 570x650",
       "sectionProps": {
         "desktop": {
-          "marginTop": "32px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "32px"
+          "marginTop": "0px",
+          "marginBottom": "10px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "Mosaicos - Dia das Criancas"

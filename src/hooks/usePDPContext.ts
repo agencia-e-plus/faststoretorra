@@ -44,7 +44,7 @@ export const usePDPContext = (): PDPContextData => {
 		type: 'products',
 		products: [productGroupID ?? ''],
 	});
-	const product = products[0] as Product | undefined;
+	const product = (products[0] ?? pdpProduct) as Product | undefined;
 
 	const selectedSkuId = usePDPSelectedSkuStore((state) => state.selectedSkuId);
 	const setSelectedSkuId = usePDPSelectedSkuStore((state) => state.setSelectedSkuId);
@@ -67,9 +67,11 @@ export const usePDPContext = (): PDPContextData => {
 
 		const sizes = getProductSizes(product);
 		const foundCurrentSize = sizes.find(({ skuId }) => skuId === selectedSkuId);
-		if (!foundCurrentSize) return false;
+		if (foundCurrentSize) return !foundCurrentSize.inStock;
 
-		return !foundCurrentSize.inStock;
+		if (sizes.length > 0) return sizes.every(({ inStock }) => !inStock);
+
+		return !getProductPricing(product).isAvailable;
 	}, [product, selectedSkuId, isValidating, isLoading]);
 
 	return {

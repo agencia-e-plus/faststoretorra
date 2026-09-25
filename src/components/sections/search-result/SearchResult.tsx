@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { NextSeo } from 'next-seo';
 import { useRouter } from 'next/router';
 import slugify from 'slugify';
@@ -53,7 +53,6 @@ export const SearchResult = (props: SearchResultProps) => {
 	const { asPath } = useRouter();
 	const { isLoading, totalCount, products, selectedFacets, sort } = useSearchResultContext();
 	const breadcrumbList = resolveSearchResultBreadcrumb(useBreadcrumb(), searchProps);
-	const [showSkeleton, setShowSkeleton] = useState(true);
 	const galleryRef = useRef<HTMLDivElement>(null);
 	const searchTerm = useMemo(() => getSearchTermFromPath(asPath), [asPath]);
 	const isSearchPage = searchTerm !== null;
@@ -89,10 +88,11 @@ export const SearchResult = (props: SearchResultProps) => {
 	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
 	const hasBreadcrumb = (breadcrumbList?.itemListElement?.length ?? 0) > 0;
 	const hasProducts = totalCount > 0 || products.length > 0;
-
-	useEffect(() => {
-		if (!isLoading) setShowSkeleton(false);
-	}, [isLoading]);
+	// Mantém a sidebar de filtros montada no refetch (fetchedPages zera e hasProducts
+	// fica false por um instante) e quando o resultado filtrado vem vazio.
+	const showProductGallery = hasProducts || hasFilters;
+	// Skeleton de página inteira só quando ainda não há galeria (ex.: 1ª carga sem filtro).
+	const showPageSkeleton = isLoading && !hasProducts && !showProductGallery;
 
 	return (
 		<>
@@ -109,15 +109,15 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
-					<div ref={galleryRef}>
-						{showSkeleton && !hasProducts ? (
+					<div ref={galleryRef} className="container-center w-full">
+						{showPageSkeleton ? (
 							<div
-								className="a-skeleton container-center mb-10 min-h-[50vh] w-full rounded"
+								className="a-skeleton mb-10 min-h-[50vh] w-full rounded"
 								aria-busy="true"
 								aria-label="Carregando produtos"
 							/>
 						) : null}
-						{hasProducts ? (
+						{showProductGallery ? (
 							<ProductGallery
 								filterSetup={filterSetup}
 								floatingControls={floatingControls}

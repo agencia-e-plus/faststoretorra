@@ -1,7 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 
 import { useMatcherContext } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { filterMatching } from '../../../sdk/matcher';
+import { normalizeUrlPattern } from '../../../sdk/matcher/url';
 import { BannerSliderSlideItem } from '../banner-slider/BannerSliderSlideItem';
 import type { BannerSliderSlide } from '../banner-slider/banner-slider.types';
 import { resolveSlides } from '../banner-slider/resolve-slides';
@@ -13,20 +15,6 @@ import type { CampaignCarouselPLPGroup, CampaignCarouselPLPProps } from './campa
 
 const EMPTY_GROUPS: CampaignCarouselPLPGroup[] = [];
 const EMPTY_SLIDES: BannerSliderSlide[] = [];
-
-const usePlpQueryHasFilter = (): boolean => {
-	const [hasFilter, setHasFilter] = useState(false);
-
-	useEffect(() => {
-		const read = () => typeof window !== 'undefined' && window.location.search.includes('filter.');
-		setHasFilter(read());
-		const onPop = () => setHasFilter(read());
-		window.addEventListener('popstate', onPop);
-		return () => window.removeEventListener('popstate', onPop);
-	}, []);
-
-	return hasFilter;
-};
 
 const CampaignCarouselPLPControls = () => (
 	<>
@@ -95,11 +83,27 @@ export const CampaignCarouselPLP = (props: CampaignCarouselPLPProps) => {
 	const groupsStable = groupsProp ?? EMPTY_GROUPS;
 	const matcherContext = useMatcherContext();
 	const matchedGroups = filterMatching(groupsStable, matcherContext);
-	// A broader group (e.g. `/feminino`) can match the same URL as a more specific
-	// one (`/feminino/blusas`) and can have every slide filtered out by its own
-	// date windows. Taking only the first match would then render nothing, so skip
-	// matched groups with no visible slide and use the first one that has content.
-	const activeGroup = matchedGroups.find(
+	// Entre grupos que ainda casam (ex.: prefixo `^/casa` + `/casa/infantil$`),
+	// preferir o pathname mais específico — evita banner genérico quando o CMS
+	// mistura matchAll Deco com variante exata.
+	const rankedGroups = [...matchedGroups].sort((a, b) => {
+		const score = (group: CampaignCarouselPLPGroup) =>
+			(group.matcherConfig?.matchers ?? []).reduce((best, matcher) => {
+				if (matcher.matcherType !== 'url' || !matcher.urlRegex) return best;
+				try {
+					const slice = new RegExp(normalizeUrlPattern(matcher.urlRegex)).exec(
+						matcherContext.currentUrl,
+					)?.[0];
+					return Math.max(best, slice?.length ?? 0);
+				} catch {
+					return best;
+				}
+			}, 0);
+		return score(b) - score(a);
+	});
+	// A broader group can match the same URL as a more specific one and have every
+	// slide filtered out by its own date windows. Skip empty groups.
+	const activeGroup = rankedGroups.find(
 		(group) => filterMatching(group.images ?? EMPTY_SLIDES, matcherContext).length > 0,
 	);
 	const matchedSlides = filterMatching(activeGroup?.images ?? EMPTY_SLIDES, matcherContext);

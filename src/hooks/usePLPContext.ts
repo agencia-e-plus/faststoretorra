@@ -255,12 +255,13 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 
 	const lastQueryKeyRef = useRef<string | null>(null);
+	const [isQueryPending, setIsQueryPending] = useState(false);
 
 	useEffect(() => {
 		if (lastQueryKeyRef.current !== null && lastQueryKeyRef.current !== queryKey) {
+			setIsQueryPending(true);
 			setFetchedPages({});
 			setFetchedInsightHits({});
-			totalCountRef.current = 0;
 			setFetchPage(null);
 		}
 
@@ -314,33 +315,53 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const pageAlgoliaInsights = useAlgolia ? algoliaListing.algoliaInsights : null;
 
 	useEffect(() => {
-		if (isLoading || !pageProducts.length) return;
+		if (isLoading) return;
+
 		setFetchedPages((prev) => {
-			if (prev[pageToFetch]?.length) return prev;
+			const cacheEmpty = Object.keys(prev).length === 0;
+
+			// Após trocar filtro/sort o cache foi limpo: grava a resposta atual (ou vazio).
+			if (cacheEmpty || isQueryPending) {
+				return pageProducts.length ? { [pageToFetch]: pageProducts } : {};
+			}
+
+			if (!pageProducts.length || prev[pageToFetch]?.length) return prev;
+
 			const firstId = pageProducts[0]?.id;
 			const alreadyStored = firstId ? Object.values(prev).some((products) => products[0]?.id === firstId) : false;
 			if (alreadyStored) return prev;
+
 			return { ...prev, [pageToFetch]: pageProducts };
 		});
-	}, [pageProducts, pageToFetch, isLoading]);
+
+		if (isQueryPending) setIsQueryPending(false);
+	}, [pageProducts, pageToFetch, isLoading, isQueryPending]);
 
 	useEffect(() => {
-		if (!useAlgolia || isLoading) return;
+		if (!useAlgolia || isLoading || isQueryPending) return;
 		const hits = pageAlgoliaInsights?.hits;
 		if (!hits?.length) return;
 		setFetchedInsightHits((prev) => {
+			if (Object.keys(prev).length === 0) {
+				return { [pageToFetch]: hits };
+			}
 			if (prev[pageToFetch]?.length) return prev;
 			return { ...prev, [pageToFetch]: hits };
 		});
-	}, [useAlgolia, isLoading, pageToFetch, pageAlgoliaInsights]);
+	}, [useAlgolia, isLoading, isQueryPending, pageToFetch, pageAlgoliaInsights]);
 
 	useEffect(() => {
-		if (totalCount > 0) {
+		if (!isLoading && !isQueryPending) {
 			totalCountRef.current = totalCount;
 		}
-	}, [totalCount]);
+	}, [totalCount, isLoading, isQueryPending]);
 
-	const stableTotalCount = totalCount > 0 ? totalCount : totalCountRef.current;
+	const stableTotalCount =
+		(isLoading || isQueryPending) && totalCount === 0 && totalCountRef.current > 0
+			? totalCountRef.current
+			: totalCount > 0 || !(isLoading || isQueryPending)
+				? totalCount
+				: totalCountRef.current;
 	const displayedProducts = allProducts;
 	const loadedPageNumbers = useMemo(
 		() =>
@@ -356,7 +377,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
 	const nextPage = maxLoadedPage + 1;
 	const prevPage = minLoadedPage - 1;
-	const isInitialLoading = isLoading && displayedProducts.length === 0;
+	const isInitialLoading = (isLoading || isQueryPending) && displayedProducts.length === 0;
 	const isLoadingMore = isLoading && displayedProducts.length > 0 && pageToFetch > maxLoadedPage;
 	const isLoadingPrevious = isLoading && displayedProducts.length > 0 && pageToFetch < minLoadedPage;
 	const isPaging = isLoadingMore || isLoadingPrevious;

@@ -10,7 +10,7 @@ import { CampaignCarouselPLP } from '../components/sections/campaign-carousel-pl
 
 /**
  * @title Campaign Carousel PLP - Lojas Torra
- * @description Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro na URL (filter.).
+ * @description Carrossel de campanha para PLP: primeiro grupo que casa com matchers, oculto quando há filtro ativo no FastStore.
  */
 export interface Props {
 	/**

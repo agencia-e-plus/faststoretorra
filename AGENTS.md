@@ -1,23 +1,22 @@
 # AGENTS.md — VTEX Development Skills
 
-This repository contains AI agent skills for VTEX platform development.
-Each track directory contains an AGENTS.md with detailed instructions.
+This repository contains AI agent skills for VTEX platform development. Each track directory contains an AGENTS.md with detailed instructions.
 
 ## Well-Architected Commerce & Solution Architecture
 
-See [`architecture/AGENTS.md`](./architecture/AGENTS.md) for detailed instructions.
+See `[architecture/AGENTS.md](./architecture/AGENTS.md)` for detailed instructions.
 
 - **architecture-well-architected-commerce**: Apply when scoping, reviewing, or documenting cross-cutting VTEX commerce architecture across storefront, IO, headless, marketplace, payments, or any other VTEX module. Grounds work in the Well-Architected Commerce framework—Technical Foundation (reliability, trust, integrity; security, infrastructure, compliance), Future-proof (innovation, simplicity, efficiency; scalable and adaptable solutions), and Operational Excellence (accuracy, accountability, data-driven improvement; process and customer experience). Routes implementation detail to product tracks (IO caching and paths, Master Data strategy, marketplace integrations). Use for solution design, architecture reviews, and RFP-level technical structure.
 
 ## FastStore Implementation & Customization
 
-See [`faststore/AGENTS.md`](./faststore/AGENTS.md) for detailed instructions.
+See `[faststore/AGENTS.md](./faststore/AGENTS.md)` for detailed instructions.
 
 - **faststore-storefront**: Core coding rules and workflow for developing VTEX FastStore storefronts. Use when starting any FastStore development task, writing TypeScript/React components, creating section overrides, extending the BFF, or styling. Covers all primary conventions, safety rules, and the development workflow used across every FastStore project.
 
 ## Headless Front-End Development
 
-See [`headless/AGENTS.md`](./headless/AGENTS.md) for detailed instructions.
+See `[headless/AGENTS.md](./headless/AGENTS.md)` for detailed instructions.
 
 - **headless-bff-architecture**: Apply when designing or modifying a BFF (Backend-for-Frontend) layer, middleware, or API proxy for a headless VTEX storefront. Covers BFF middleware architecture, public vs private API classification, VtexIdclientAutCookie management, API key protection, and secure request proxying. Use for any headless commerce project that must never expose VTEX_APP_KEY or call private VTEX APIs from the browser.
 - **headless-caching-strategy**: Apply when implementing caching logic, CDN configuration, or performance optimization for a headless VTEX storefront. Covers which VTEX APIs can be cached (Intelligent Search, Catalog) versus which must never be cached (Checkout, Profile, OMS), stale-while-revalidate patterns, cache invalidation, and BFF-level caching. Use for any headless project that needs TTL rules and caching strategy guidance.
@@ -26,7 +25,7 @@ See [`headless/AGENTS.md`](./headless/AGENTS.md) for detailed instructions.
 
 ## Marketplace Integration
 
-See [`marketplace/AGENTS.md`](./marketplace/AGENTS.md) for detailed instructions.
+See `[marketplace/AGENTS.md](./marketplace/AGENTS.md)` for detailed instructions.
 
 - **marketplace-catalog-sync**: Apply when building catalog or SKU synchronization logic for VTEX marketplace seller connectors. Covers the changenotification endpoint, SKU suggestion lifecycle, product data mapping, price and inventory sync, and fulfillment simulation. Use for implementing seller-side catalog integration that pushes SKUs to VTEX marketplaces with proper notification handling and rate-limited batch synchronization.
 - **marketplace-fulfillment**: Apply when implementing fulfillment, invoice, or tracking logic for VTEX marketplace seller connectors. Covers the External Seller fulfillment protocol: fulfillment simulation (checkout and indexation), order placement with reservation id, order dispatch (authorize fulfillment), OMS invoice and tracking APIs, and partial invoicing. Use for seller-side services that must answer within the simulation SLA and integrate with VTEX marketplace order management.
@@ -35,13 +34,13 @@ See [`marketplace/AGENTS.md`](./marketplace/AGENTS.md) for detailed instructions
 
 ## Master Data Storage & Schema Design
 
-See [`masterdata/AGENTS.md`](./masterdata/AGENTS.md) for detailed instructions.
+See `[masterdata/AGENTS.md](./masterdata/AGENTS.md)` for detailed instructions.
 
 - **masterdata-storage-strategy**: Apply when deciding whether VTEX Master Data is the right storage for a given workload, designing JSON Schemas with v-indexed, v-cache, v-security, and v-triggers, planning entity capacity and lifecycle, or auditing existing Master Data usage. Covers when to use MD versus Catalog, OMS, VBase, or external databases, schema design best practices, indexing strategy, trigger patterns, and operational considerations. Use before creating any new Master Data entity.
 
 ## Payment Connector Development
 
-See [`payment/AGENTS.md`](./payment/AGENTS.md) for detailed instructions.
+See `[payment/AGENTS.md](./payment/AGENTS.md)` for detailed instructions.
 
 - **payment-async-flow**: Apply when implementing asynchronous payment methods (Boleto, Pix, bank redirects) or working with callback URLs in payment connector code. Covers undefined status response, callbackUrl notification, X-VTEX-signature validation, sync vs async handling, correct delayToCancel configuration for each async method, and redirect-based flows where inboundRequestsUrl does not support browser GET redirects (requires custom public routes).
 - **payment-idempotency**: Apply when implementing idempotency logic in payment connector code or handling duplicate payment requests. Covers paymentId as idempotency key, payment state machine transitions, retry semantics for cancellation and refund operations, and requestId handling. Use for preventing duplicate charges and ensuring correct Gateway retry behavior across Create Payment, Cancel, Capture, and Refund endpoints.
@@ -51,13 +50,13 @@ See [`payment/AGENTS.md`](./payment/AGENTS.md) for detailed instructions.
 
 ## sales-app
 
-See [`sales-app/AGENTS.md`](./sales-app/AGENTS.md) for detailed instructions.
+See `[sales-app/AGENTS.md](./sales-app/AGENTS.md)` for detailed instructions.
 
 - **sales-app-extensibility**: Apply when building, customizing, or deploying extensions for VTEX Sales App. Covers the complete 7-step workflow from prerequisite checks through code generation to deployment, including extension points (cart, PDP, menu), React hooks (useCart, usePDP, useCartItem, useCurrentUser, useExtension), TypeScript types, secure API integration patterns, and API documentation ingestion (OpenAPI, URLs, or inline specs) to generate typed integrations.
 
 ## Custom VTEX IO Apps
 
-See [`vtex-io/AGENTS.md`](./vtex-io/AGENTS.md) for detailed instructions.
+See `[vtex-io/AGENTS.md](./vtex-io/AGENTS.md)` for detailed instructions.
 
 - **vtex-io-admin-react**: Apply when building VTEX IO admin-facing React interfaces under the admin builder. Covers VTEX Styleguide and Shoreline usage, admin page composition, data-heavy admin interactions, and keeping administrative interfaces consistent with the VTEX Admin environment. Use for settings pages, moderation tools, dashboards, or operational UIs inside VTEX Admin.
 - **vtex-io-app-contract**: Apply when defining or changing the contract of a VTEX IO app through manifest.json, builder declarations, dependencies, peerDependencies, billingOptions, and app identity. Covers how the app declares capabilities and integration boundaries. Use for scaffolding apps, splitting responsibilities across apps, or fixing contract-level link and publish issues.

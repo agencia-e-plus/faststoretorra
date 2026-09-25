@@ -1144,15 +1144,6 @@
           "name": "Konfidency",
           "htmlId": "konfidency",
           "src": "//reviews.konfidency.com.br/lojastorra/loader.js"
-        },
-        {
-          "matcherConfig": {},
-          "type": "js",
-          "active": true,
-          "delay": 3500,
-          "name": "Sizebay",
-          "htmlId": "sizebay-vfr-v4",
-          "src": "//static.sizebay.technology/2853/prescript.js"
         }
       ],
       "skipLazyLoadingSection": true,

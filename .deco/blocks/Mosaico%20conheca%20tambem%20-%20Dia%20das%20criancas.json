@@ -16,7 +16,7 @@
         "itemsPerDevice": {
           "mobile": 1,
           "tablet": 3,
-          "desktop": 3
+          "desktop": 4
         },
         "arrowControl": {
           "type": "v2"
@@ -149,5 +149,6 @@
       "name": "Dia das crianças"
     }
   ],
-  "name": "Mosaico conheca tambem - Dia das criancas"
+  "name": "Mosaico conheca tambem - Dia das criancas",
+  "skipLazyLoadingSection": true
 }
