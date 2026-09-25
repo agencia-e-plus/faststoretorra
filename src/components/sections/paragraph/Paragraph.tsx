@@ -5,6 +5,7 @@ export interface ParagraphProps {
 	sectionProps: SectionProps;
 	title?: string;
 	section: string;
+	html?: string;
 }
 
 /** Placeholder legado Deco/hCMS (`.` / `<p>.</p>`) — não deve aparecer na página. */
@@ -17,8 +18,8 @@ function isPlaceholderContent(content: string | undefined): boolean {
 	return text === '' || text === '.';
 }
 
-export const Paragraph = ({ sectionProps, title, section }: ParagraphProps) => {
-	if (!title && isPlaceholderContent(section)) return null;
+export const Paragraph = ({ sectionProps, title, section, html }: ParagraphProps) => {
+	if (!title && isPlaceholderContent(section) && !html?.trim()) return null;
 
 	return (
 		<Section {...sectionProps}>
@@ -30,6 +31,9 @@ export const Paragraph = ({ sectionProps, title, section }: ParagraphProps) => {
 						content={section}
 						className="[&_.btn]:min-w-0 [&_.btn]:shrink [&_img]:h-auto [&_img]:max-w-full [&_p:empty]:h-6"
 					/>
+				) : null}
+				{html?.trim() ? (
+					<div className="[&_embed]:max-w-full [&_iframe]:max-w-full" dangerouslySetInnerHTML={{ __html: html }} />
 				) : null}
 			</div>
 		</Section>
