@@ -100,7 +100,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/e2bc251c-7ebe-463f-a94a-90e6d8d34f85-8.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/7e1f98da-5122-4c87-a62c-d8594e8fd56d-8.jpg",
                 "alt": "Blusas Meninas",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&filter.subcategorias=coletes&page=1",
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=blusas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
                 "gaEvent": {
                   "promotionName": "Blusas Meninas_novidades"
                 }
