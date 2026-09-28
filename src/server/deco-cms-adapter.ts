@@ -19,9 +19,16 @@ type DecoPageResult = {
 	resolvedSections: ResolvedSection[];
 };
 
+type DecoMatcherContext = {
+	path?: string;
+	url?: string;
+};
+
 type DecoRuntime = {
 	registerSections(sections: Record<string, () => Promise<{ default: () => null }>>): void;
 	resolveDecoPage(targetPath: string): Promise<DecoPageResult | null>;
+	/** Resolve a raw section list with an explicit matcherCtx (path/url). */
+	resolvePageSections(rawSections: unknown, matcherCtx?: DecoMatcherContext): Promise<ResolvedSection[]>;
 	setBlocks(blocks: Record<string, unknown>): void;
 	// Per-request decofile overlay (AsyncLocalStorage-backed). Used to resolve a
 	// pulled draft snapshot without mutating the global published blocks, so a
@@ -120,15 +127,13 @@ const STATIC_TIMESTAMP = '1970-01-01T00:00:00.000Z';
 const FASTSTORE_SKIP_RENDER = '__faststoreSkipRender';
 
 // The `site` app block (site/apps/site.ts) may carry `globalSections` — sections
-// the editor wants on every page. We render them by resolving them through the
-// runtime as a synthetic page (so loaders/layout/multivariate resolve exactly
-// like real page sections) and prepending the result to every served page. The
-// synthetic path lives under SYNTHETIC_PATH_PREFIX so it can never match a real
-// request, and its `pages-` key is excluded from the CMS page index below.
+// the editor wants on (selected) storefront pages. We resolve them per request
+// path so Deco Match (pathname / multi) sees the real URL — e.g. a mosaic gated
+// to `/dia-das-criancas` and `/infantil` appears on both without duplicating the
+// block onto Category + landing. (Resolving once against a synthetic page path
+// made every pathname Match fail.)
 const SITE_APP_RESOLVE_TYPE = 'site/apps/site.ts';
 const SITE_BLOCK_ID = 'site';
-const GLOBAL_SECTIONS_PAGE_KEY = 'pages-__faststore-global-sections';
-const GLOBAL_SECTIONS_PATH = `${SYNTHETIC_PATH_PREFIX}__global-sections`;
 
 // Legacy VTEX product-cluster URLs — `/{clusterId}?map=productClusterIds` (e.g. a shelf's
 // "Ver tudo", or a link indexed from the old storefront) — have no FastStore route: cluster
@@ -343,7 +348,9 @@ type IndexedPage = {
 export type DecoCmsHandler = {
 	// `draftPointer` (a `?__draft=` token) resolves against a pulled draft
 	// snapshot instead of the published blocks; omitted/unresolvable → published.
-	getEntryById(entryId: string, draftPointer?: string): Promise<PageContent | null>;
+	// `matcherPath` is the storefront URL used to evaluate Match on site.globalSections
+	// (required for PLP templates that share one CMS doc across many slugs).
+	getEntryById(entryId: string, draftPointer?: string, matcherPath?: string): Promise<PageContent | null>;
 	getEntryBySlug(contentType: string, slug: string, draftPointer?: string): Promise<PageContent | null>;
 	listEntries(contentType: string, accountName: string, storeId: string, draftPointer?: string): Promise<EntriesList>;
 	// Swap the decofile in place without restarting the process. Used by the
@@ -351,15 +358,12 @@ export type DecoCmsHandler = {
 	reload(blocks: Record<string, unknown>): void;
 };
 
-/**
- * Split the site block's `globalSections` off into a synthetic page so they
- * resolve like any other page tree. Pure — no global mutation — so it serves
- * both the published blocks and a pulled draft snapshot.
- */
-function splitGlobalSections(blocks: Record<string, unknown>): {
-	runtimeBlocks: Record<string, unknown>;
-	globalSectionsPath: string | null;
-} {
+function normalizeMatcherPath(slugOrPath: string): string {
+	return slugOrPath.startsWith('/') ? slugOrPath : `/${slugOrPath}`;
+}
+
+/** Read `site.globalSections` from a blocks map (published or draft). */
+function readRawGlobalSections(blocks: Record<string, unknown>): unknown[] {
 	const siteEntry = Object.values(blocks).find(
 		(value) => isRecord(value) && value.__resolveType === SITE_APP_RESOLVE_TYPE,
 	);
@@ -368,26 +372,13 @@ function splitGlobalSections(blocks: Record<string, unknown>): {
 		: isRecord(blocks[SITE_BLOCK_ID])
 			? (blocks[SITE_BLOCK_ID] as Record<string, unknown>)
 			: undefined;
-	const rawGlobalSections = Array.isArray(siteBlock?.globalSections) ? siteBlock!.globalSections : [];
-	const hasGlobalSections = rawGlobalSections.length > 0;
-	const runtimeBlocks = hasGlobalSections
-		? {
-				...blocks,
-				[GLOBAL_SECTIONS_PAGE_KEY]: {
-					name: 'Global Sections',
-					path: GLOBAL_SECTIONS_PATH,
-					sections: rawGlobalSections,
-				},
-			}
-		: blocks;
-	return { runtimeBlocks, globalSectionsPath: hasGlobalSections ? GLOBAL_SECTIONS_PATH : null };
+	return Array.isArray(siteBlock?.globalSections) ? siteBlock!.globalSections : [];
 }
 
 /** Build the CMS page index (by docId + ordered list) from a blocks map. */
 function indexPages(blocks: Record<string, unknown>): { byId: Map<string, IndexedPage>; pages: IndexedPage[] } {
 	const pages: IndexedPage[] = Object.entries(blocks)
-		// The synthetic global-sections page is a runtime-only block — never a CMS entry.
-		.filter(([key, value]) => key.startsWith('pages-') && key !== GLOBAL_SECTIONS_PAGE_KEY && isRecord(value))
+		.filter(([key, value]) => key.startsWith('pages-') && isRecord(value))
 		.map(([key, value]) => ({ key, block: value as PageBlock }))
 		.filter(({ block }) => contentTypeFor(block) !== null && typeof block.path === 'string')
 		.map(({ key, block }) => ({
@@ -410,37 +401,36 @@ function registerSectionsFor(runtime: DecoRuntime, runtimeBlocks: Record<string,
 
 export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, runtime: DecoRuntime): DecoCmsHandler {
 	// A resolution "view" over one blocks map: the page index, a memoised
-	// resolve cache, the runtime blocks (incl. the synthetic global-sections
-	// page) and — for a draft — the override those resolves run inside. The
-	// published view resolves against the global decofile (`override: null`);
-	// each draft view resolves inside `withBlocksOverride` so it never races
-	// concurrent published traffic.
+	// resolve cache, raw `site.globalSections`, and — for a draft — the override
+	// those resolves run inside. The published view resolves against the global
+	// decofile (`override: null`); each draft view resolves inside
+	// `withBlocksOverride` so it never races concurrent published traffic.
 	type View = {
 		byId: Map<string, IndexedPage>;
 		cache: Map<string, Promise<ResolvedDoc>>;
-		globalSectionsCache: Promise<FastStoreSection[]> | null;
-		globalSectionsPath: string | null;
-		// The blocks map this view resolves against (incl. the synthetic
-		// global-sections page). For a draft view it is also the override that
-		// resolution runs inside; for published, resolution reads the global
-		// decofile and `override` is null.
+		/** Per storefront path — Match on global sections depends on the URL. */
+		globalSectionsByPath: Map<string, Promise<FastStoreSection[]>>;
+		rawGlobalSections: unknown[];
+		// The blocks map this view resolves against. For a draft view it is also
+		// the override that resolution runs inside; for published, resolution
+		// reads the global decofile and `override` is null.
 		override: Record<string, unknown> | null;
 		pages: IndexedPage[];
 		runtimeBlocks: Record<string, unknown>;
 	};
 
 	const makeView = (blocks: Record<string, unknown>, asOverride: boolean): View => {
-		const { runtimeBlocks, globalSectionsPath } = splitGlobalSections(blocks);
-		registerSectionsFor(runtime, runtimeBlocks);
+		const rawGlobalSections = readRawGlobalSections(blocks);
+		registerSectionsFor(runtime, blocks);
 		const { byId, pages } = indexPages(blocks);
 		return {
 			byId,
 			cache: new Map(),
-			globalSectionsCache: null,
-			globalSectionsPath,
-			override: asOverride ? runtimeBlocks : null,
+			globalSectionsByPath: new Map(),
+			rawGlobalSections,
+			override: asOverride ? blocks : null,
 			pages,
-			runtimeBlocks,
+			runtimeBlocks: blocks,
 		};
 	};
 
@@ -487,15 +477,31 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 			? runtime.withBlocksOverride(view.override, () => runtime.resolveDecoPage(path))
 			: runtime.resolveDecoPage(path);
 
-	// Resolve the view's global sections once; every page prepends them.
-	const resolveGlobalSections = (view: View): Promise<FastStoreSection[]> => {
-		if (!view.globalSectionsPath) return Promise.resolve([]);
-		if (view.globalSectionsCache) return view.globalSectionsCache;
+	/**
+	 * Resolve `site.globalSections` for one storefront path. Multivariate Match
+	 * (pathname / multi / …) sees `matcherCtx.path === pagePath`, so a section
+	 * configured for `/dia-das-criancas` and `/infantil` appears on both and
+	 * nowhere else — without duplicating the block onto Category + landing.
+	 */
+	const resolveGlobalSectionsForPath = (view: View, pagePath: string): Promise<FastStoreSection[]> => {
+		if (!view.rawGlobalSections.length) return Promise.resolve([]);
+		const path = normalizeMatcherPath(pagePath);
+		const cached = view.globalSectionsByPath.get(path);
+		if (cached) return cached;
+
+		const matcherCtx: DecoMatcherContext = {
+			path,
+			// Origin is arbitrary — built-in pathname matchers use `path` only;
+			// queryString/host matchers need a parseable absolute URL.
+			url: `https://store.local${path}`,
+		};
+
 		const resolving = (async () => {
-			const result = await resolvePath(view, view.globalSectionsPath!);
-			return result ? toFastStoreSections(result.resolvedSections) : [];
+			const run = () => runtime.resolvePageSections(view.rawGlobalSections, matcherCtx);
+			const resolved = view.override ? await runtime.withBlocksOverride(view.override, run) : await run();
+			return toFastStoreSections(resolved);
 		})();
-		view.globalSectionsCache = resolving;
+		view.globalSectionsByPath.set(path, resolving);
 		return resolving;
 	};
 
@@ -505,10 +511,7 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 
 		const resolving = (async () => {
 			const { block, docId, key, slug, type } = page;
-			const [result, globalSections] = await Promise.all([
-				resolvePath(view, block.path!),
-				resolveGlobalSections(view),
-			]);
+			const result = await resolvePath(view, block.path!);
 			if (!result || result.blockKey !== key) {
 				throw new Error(
 					`Deco page resolution mismatch for ${JSON.stringify(key)} at ${JSON.stringify(block.path)}: ${JSON.stringify(result?.blockKey ?? null)}`,
@@ -517,13 +520,10 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 
 			state.resolvedDocuments++;
 			const settings = settingsFor(block);
-			// A `noIndexing` page prepends the noindex section; global sections then
-			// render on top of the page's own content.
-			const sections = [
-				...noIndexSectionsFor(settings),
-				...globalSections,
-				...toFastStoreSections(result.resolvedSections),
-			];
+			// Page body only — global sections are composed per request path in
+			// `composePageContent` so Match rules can differ across PLP slugs that
+			// share one CMS document.
+			const sections = toFastStoreSections(result.resolvedSections);
 
 			return {
 				id: docId,
@@ -551,15 +551,18 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		updatedBy: 'deco-cms',
 	});
 
-	const toPageContent = (doc: ResolvedDoc): PageContent => ({
-		id: doc.id,
-		name: doc.name,
-		sections: doc.sections,
-		settings: doc.settings,
-		status: 'published',
-		type: doc.type,
-		versionId: null,
-	});
+	const composePageContent = async (view: View, doc: ResolvedDoc, matcherPath: string): Promise<PageContent> => {
+		const globalSections = await resolveGlobalSectionsForPath(view, matcherPath);
+		return {
+			id: doc.id,
+			name: doc.name,
+			sections: [...noIndexSectionsFor(doc.settings), ...globalSections, ...doc.sections],
+			settings: doc.settings,
+			status: 'published',
+			type: doc.type,
+			versionId: null,
+		};
+	};
 
 	const listEntries = async (
 		contentType: string,
@@ -577,10 +580,17 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		return { entries, hasNextPage: false, totalItems: entries.length };
 	};
 
-	const getEntryById = async (entryId: string, draftPointer?: string): Promise<PageContent | null> => {
+	const getEntryById = async (
+		entryId: string,
+		draftPointer?: string,
+		matcherPath?: string,
+	): Promise<PageContent | null> => {
 		const view = await getView(draftPointer);
 		const page = view.byId.get(entryId);
-		return page ? toPageContent(await resolveDoc(view, page)) : null;
+		if (!page) return null;
+		const doc = await resolveDoc(view, page);
+		const pathForMatchers = matcherPath ?? doc.slug ?? page.block.path ?? '/';
+		return composePageContent(view, doc, pathForMatchers);
 	};
 
 	const getEntryBySlug = async (
@@ -589,9 +599,12 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		draftPointer?: string,
 	): Promise<PageContent | null> => {
 		const view = await getView(draftPointer);
-		const normalized = slug.startsWith('/') ? slug : `/${slug}`;
+		const normalized = normalizeMatcherPath(slug);
 		const page = view.pages.find((candidate) => candidate.type === contentType && candidate.slug === normalized);
-		if (page) return toPageContent(await resolveDoc(view, page));
+		if (page) {
+			const doc = await resolveDoc(view, page);
+			return composePageContent(view, doc, normalized);
+		}
 
 		// A CMS page of another type already owns this slug (e.g. a landing at `/1234`).
 		// Never synthesize a cluster PLP over it — FastStore asked for `contentType` and
@@ -603,15 +616,15 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		// actually has that collection (empty IS breadcrumb ⇒ not a cluster, stay 404 so a
 		// future `/1234` landing page is not confused with a collection). Only landing-page
 		// lookups synthesize; `plp`/`pdp`/collection resolution is untouched. Global sections
-		// are prepended just like `resolveDoc` does for real pages (header/footer come from the
-		// core's own global-sections injection).
+		// are prepended just like `composePageContent` does for real pages (header/footer come
+		// from the core's own global-sections injection).
 		const cluster = contentType === 'landingPage' ? CLUSTER_SLUG_RE.exec(normalized) : null;
 		if (cluster) {
 			const clusterId = cluster[1];
 			const clusterName = await resolveClusterName(clusterId);
 			if (!clusterName) return null;
 
-			const globalSections = await resolveGlobalSections(view);
+			const globalSections = await resolveGlobalSectionsForPath(view, normalized);
 			return {
 				id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
 				name: clusterName,
@@ -665,7 +678,9 @@ function patchClientCP(handler: DecoCmsHandler): void {
 
 	const getEntry = async (params: EntryPathParams): Promise<PageContent> => {
 		state.clientCalls++;
-		const page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
+		const page = params.entryId
+			? await handler.getEntryById(params.entryId, draftPointerOf(params), params.slug)
+			: null;
 		if (!page) throw notFound(`entry ${params.entryId}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};

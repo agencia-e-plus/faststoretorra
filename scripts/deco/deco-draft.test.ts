@@ -49,6 +49,13 @@ function makeFakeRuntime() {
 			}));
 			return { blockKey, resolvedSections };
 		},
+		async resolvePageSections(rawSections: unknown) {
+			const list = Array.isArray(rawSections) ? rawSections : [];
+			return list.map((section, index) => {
+				const obj = section as { __resolveType: string };
+				return { component: obj.__resolveType, index, props: { ...obj } };
+			});
+		},
 	};
 }
 
