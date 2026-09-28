@@ -58,6 +58,13 @@ export interface Props {
 	 * @format rich-text
 	 */
 	section: string;
+	/**
+	 * @title Código HTML
+	 * @description Bloco de código HTML inserido diretamente abaixo do texto (ex.: <embed>, <iframe>)
+	 * @format code
+	 * @language html
+	 */
+	html?: string;
 }
 
 // FastStore component types describe their internal runtime contract and may
