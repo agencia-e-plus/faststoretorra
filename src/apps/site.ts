@@ -12,9 +12,10 @@
  * same sections as a page editor.
  *
  * These sections DO render: src/server/deco-cms-adapter.ts reads `globalSections`
- * from this block, resolves them through the Deco runtime (loaders, layout and
- * multivariate resolve just like a real page) and prepends them to every page it
- * serves to FastStore.
+ * from this block and resolves them **per storefront URL** via
+ * `resolvePageSections` (so Deco Match / pathname / multi see the real path —
+ * e.g. `/dia-das-criancas` and `/infantil`). The result is prepended to every
+ * page FastStore serves.
  */
 
 /** A resolvable Deco section reference — `__resolveType` plus its props. */

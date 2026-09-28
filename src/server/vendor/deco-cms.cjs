@@ -43,6 +43,7 @@ var runtime_entry_exports = {};
 __export(runtime_entry_exports, {
   registerSections: () => registerSections,
   resolveDecoPage: () => resolveDecoPage,
+  resolvePageSections: () => resolvePageSections,
   setBlocks: () => setBlocks,
   withBlocksOverride: () => withBlocksOverride
 });
@@ -814,158 +815,6 @@ if (!globalThis.URLPattern) {
   globalThis.URLPattern = Y;
 }
 
-// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/djb2.ts
-function djb2(str) {
-  let hash = 5381;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) + hash + str.charCodeAt(i) | 0;
-  }
-  return hash >>> 0;
-}
-function djb2Hex(str) {
-  return djb2(str).toString(36);
-}
-
-// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/loader.ts
-var asyncHooks = __toESM(require("node:async_hooks"), 1);
-var G2 = globalThis;
-if (!G2.__deco) G2.__deco = {};
-var blockData = G2.__deco.blockData ?? {};
-var revision = G2.__deco.revision ?? null;
-var ALS = asyncHooks.AsyncLocalStorage;
-var blocksOverrideStorage = ALS ? new ALS() : { getStore: () => void 0, run: (_s3, fn) => fn() };
-var changeListeners = [];
-function computeRevision(blocks) {
-  return djb2Hex(JSON.stringify(blocks));
-}
-function setBlocks(blocks) {
-  blockData = blocks;
-  revision = computeRevision(blocks);
-  G2.__deco.blockData = blockData;
-  G2.__deco.revision = revision;
-  for (const listener of [...changeListeners]) {
-    try {
-      listener(blocks, revision);
-    } catch (e) {
-      console.error("[CMS] onChange listener error:", e);
-    }
-  }
-}
-function loadBlocks() {
-  if (G2.__deco.blockData && G2.__deco.blockData !== blockData) {
-    blockData = G2.__deco.blockData;
-    revision = G2.__deco.revision ?? null;
-  }
-  const override = blocksOverrideStorage.getStore();
-  if (override) {
-    const merged = { ...blockData };
-    for (const [key, value] of Object.entries(override)) {
-      if (value === null || value === void 0) {
-        delete merged[key];
-      } else {
-        merged[key] = value;
-      }
-    }
-    return merged;
-  }
-  return blockData;
-}
-function withBlocksOverride(override, fn) {
-  return blocksOverrideStorage.run(override, fn);
-}
-function pathSpecificityKey(path) {
-  const parts = path.split("/").filter(Boolean);
-  let literals = 0;
-  let params = 0;
-  let hasWildcard = false;
-  for (const part of parts) {
-    if (part.includes("*") || /[{}?]/.test(part)) {
-      hasWildcard = true;
-    } else if (part.startsWith(":") || part.startsWith("$")) {
-      params++;
-    } else {
-      literals++;
-    }
-  }
-  return [hasWildcard ? 0 : 1, literals, params];
-}
-function getAllPages() {
-  const blocks = loadBlocks();
-  const pages = [];
-  for (const [key, block] of Object.entries(blocks)) {
-    if (!key.startsWith("pages-")) continue;
-    const page = block;
-    if (!page.sections) continue;
-    if (!page.path) continue;
-    pages.push({ key, page, key2: pathSpecificityKey(page.path) });
-  }
-  return pages.sort((a2, b2) => {
-    for (let i = 0; i < a2.key2.length; i++) {
-      if (a2.key2[i] !== b2.key2[i]) return b2.key2[i] - a2.key2[i];
-    }
-    return 0;
-  }).map(({ key, page }) => ({ key, page }));
-}
-function matchPath(pattern, urlPath) {
-  if (typeof URLPattern === "undefined") {
-    throw new Error(
-      `@decocms/blocks: this runtime has no URLPattern Web API, so CMS page paths cannot be matched. URLPattern is native in browsers, Cloudflare workerd, Deno, and Node.js >= 24 \u2014 you are most likely running Node <= 22. Upgrade the runtime to Node 24+ (see this package's "engines" field).`
-    );
-  }
-  let result;
-  try {
-    result = new URLPattern({ pathname: pattern }).exec({ pathname: urlPath });
-  } catch {
-    return null;
-  }
-  if (!result) return null;
-  const groups = result.pathname.groups;
-  const out = {};
-  for (const [k, v2] of Object.entries(groups)) {
-    if (v2 !== void 0) out[k] = v2;
-  }
-  return out;
-}
-function findPageByPath(targetPath) {
-  const allPages = getAllPages();
-  for (const { key, page } of allPages) {
-    if (!page.path) continue;
-    const params = matchPath(page.path, targetPath);
-    if (params !== null) return { page, params, blockKey: key };
-  }
-  return null;
-}
-
-// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/registry.ts
-var G3 = globalThis;
-if (!G3.__deco) G3.__deco = {};
-if (!G3.__deco.sectionRegistry) G3.__deco.sectionRegistry = {};
-if (!G3.__deco.sectionOptions) G3.__deco.sectionOptions = {};
-if (!G3.__deco.resolvedComponents) G3.__deco.resolvedComponents = {};
-if (!G3.__deco.syncComponents) G3.__deco.syncComponents = {};
-if (!G3.__deco.onBeforeResolvePropsRegistry)
-  G3.__deco.onBeforeResolvePropsRegistry = {};
-var registry = G3.__deco.sectionRegistry;
-var sectionOptions = G3.__deco.sectionOptions;
-var resolvedComponents = G3.__deco.resolvedComponents;
-var syncComponents = G3.__deco.syncComponents;
-var onBeforeResolvePropsRegistry = G3.__deco.onBeforeResolvePropsRegistry;
-function registerSections(sections, defaultOptions) {
-  for (const [key, loader] of Object.entries(sections)) {
-    registry[key] = loader;
-    if (defaultOptions) sectionOptions[key] = { ...defaultOptions };
-  }
-}
-function getSection(resolveType) {
-  return registry[resolveType];
-}
-function registerOnBeforeResolveProps(sectionKey, fn) {
-  onBeforeResolvePropsRegistry[sectionKey] = fn;
-}
-function getOnBeforeResolveProps(sectionKey) {
-  return onBeforeResolvePropsRegistry[sectionKey];
-}
-
 // node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/schema.ts
 function toBase64(str) {
   if (typeof btoa === "function") return btoa(str);
@@ -1337,7 +1186,7 @@ function getRuleOverrideId(blocks, rule) {
 }
 
 // node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/middleware/observability.ts
-var asyncHooks2 = __toESM(require("node:async_hooks"), 1);
+var asyncHooks = __toESM(require("node:async_hooks"), 1);
 
 // node_modules/.pnpm/@opentelemetry+semantic-conventions@1.43.0/node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
 var METRIC_HTTP_CLIENT_REQUEST_DURATION = "http.client.request.duration";
@@ -1483,7 +1332,7 @@ var noopRequestStore = new NoopRequestStore();
 var AlsRequestStore = class {
   constructor() {
     __publicField(this, "als");
-    const ALS2 = asyncHooks2.AsyncLocalStorage;
+    const ALS2 = asyncHooks.AsyncLocalStorage;
     this.als = ALS2 ? new ALS2() : null;
   }
   get() {
@@ -1563,6 +1412,18 @@ var METRIC_METADATA = {
 };
 var isDev = typeof globalThis.process !== "undefined" && globalThis.process.env?.NODE_ENV === "development";
 
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/djb2.ts
+function djb2(str) {
+  let hash = 5381;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) + hash + str.charCodeAt(i) | 0;
+  }
+  return hash >>> 0;
+}
+function djb2Hex(str) {
+  return djb2(str).toString(36);
+}
+
 // node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/flags.ts
 var SEGMENT_COOKIE = "deco_segment";
 function trafficToPct(traffic) {
@@ -1602,6 +1463,146 @@ function withInflightTimeout(work, label, ms = DEFAULT_INFLIGHT_TIMEOUT_MS) {
   return Promise.race([work, timeout]).finally(() => {
     if (timer !== void 0) clearTimeout(timer);
   });
+}
+
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/loader.ts
+var asyncHooks2 = __toESM(require("node:async_hooks"), 1);
+var G2 = globalThis;
+if (!G2.__deco) G2.__deco = {};
+var blockData = G2.__deco.blockData ?? {};
+var revision = G2.__deco.revision ?? null;
+var ALS = asyncHooks2.AsyncLocalStorage;
+var blocksOverrideStorage = ALS ? new ALS() : { getStore: () => void 0, run: (_s3, fn) => fn() };
+var changeListeners = [];
+function computeRevision(blocks) {
+  return djb2Hex(JSON.stringify(blocks));
+}
+function setBlocks(blocks) {
+  blockData = blocks;
+  revision = computeRevision(blocks);
+  G2.__deco.blockData = blockData;
+  G2.__deco.revision = revision;
+  for (const listener of [...changeListeners]) {
+    try {
+      listener(blocks, revision);
+    } catch (e) {
+      console.error("[CMS] onChange listener error:", e);
+    }
+  }
+}
+function loadBlocks() {
+  if (G2.__deco.blockData && G2.__deco.blockData !== blockData) {
+    blockData = G2.__deco.blockData;
+    revision = G2.__deco.revision ?? null;
+  }
+  const override = blocksOverrideStorage.getStore();
+  if (override) {
+    const merged = { ...blockData };
+    for (const [key, value] of Object.entries(override)) {
+      if (value === null || value === void 0) {
+        delete merged[key];
+      } else {
+        merged[key] = value;
+      }
+    }
+    return merged;
+  }
+  return blockData;
+}
+function withBlocksOverride(override, fn) {
+  return blocksOverrideStorage.run(override, fn);
+}
+function pathSpecificityKey(path) {
+  const parts = path.split("/").filter(Boolean);
+  let literals = 0;
+  let params = 0;
+  let hasWildcard = false;
+  for (const part of parts) {
+    if (part.includes("*") || /[{}?]/.test(part)) {
+      hasWildcard = true;
+    } else if (part.startsWith(":") || part.startsWith("$")) {
+      params++;
+    } else {
+      literals++;
+    }
+  }
+  return [hasWildcard ? 0 : 1, literals, params];
+}
+function getAllPages() {
+  const blocks = loadBlocks();
+  const pages = [];
+  for (const [key, block] of Object.entries(blocks)) {
+    if (!key.startsWith("pages-")) continue;
+    const page = block;
+    if (!page.sections) continue;
+    if (!page.path) continue;
+    pages.push({ key, page, key2: pathSpecificityKey(page.path) });
+  }
+  return pages.sort((a2, b2) => {
+    for (let i = 0; i < a2.key2.length; i++) {
+      if (a2.key2[i] !== b2.key2[i]) return b2.key2[i] - a2.key2[i];
+    }
+    return 0;
+  }).map(({ key, page }) => ({ key, page }));
+}
+function matchPath(pattern, urlPath) {
+  if (typeof URLPattern === "undefined") {
+    throw new Error(
+      `@decocms/blocks: this runtime has no URLPattern Web API, so CMS page paths cannot be matched. URLPattern is native in browsers, Cloudflare workerd, Deno, and Node.js >= 24 \u2014 you are most likely running Node <= 22. Upgrade the runtime to Node 24+ (see this package's "engines" field).`
+    );
+  }
+  let result;
+  try {
+    result = new URLPattern({ pathname: pattern }).exec({ pathname: urlPath });
+  } catch {
+    return null;
+  }
+  if (!result) return null;
+  const groups = result.pathname.groups;
+  const out = {};
+  for (const [k, v2] of Object.entries(groups)) {
+    if (v2 !== void 0) out[k] = v2;
+  }
+  return out;
+}
+function findPageByPath(targetPath) {
+  const allPages = getAllPages();
+  for (const { key, page } of allPages) {
+    if (!page.path) continue;
+    const params = matchPath(page.path, targetPath);
+    if (params !== null) return { page, params, blockKey: key };
+  }
+  return null;
+}
+
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/registry.ts
+var G3 = globalThis;
+if (!G3.__deco) G3.__deco = {};
+if (!G3.__deco.sectionRegistry) G3.__deco.sectionRegistry = {};
+if (!G3.__deco.sectionOptions) G3.__deco.sectionOptions = {};
+if (!G3.__deco.resolvedComponents) G3.__deco.resolvedComponents = {};
+if (!G3.__deco.syncComponents) G3.__deco.syncComponents = {};
+if (!G3.__deco.onBeforeResolvePropsRegistry)
+  G3.__deco.onBeforeResolvePropsRegistry = {};
+var registry = G3.__deco.sectionRegistry;
+var sectionOptions = G3.__deco.sectionOptions;
+var resolvedComponents = G3.__deco.resolvedComponents;
+var syncComponents = G3.__deco.syncComponents;
+var onBeforeResolvePropsRegistry = G3.__deco.onBeforeResolvePropsRegistry;
+function registerSections(sections, defaultOptions) {
+  for (const [key, loader] of Object.entries(sections)) {
+    registry[key] = loader;
+    if (defaultOptions) sectionOptions[key] = { ...defaultOptions };
+  }
+}
+function getSection(resolveType) {
+  return registry[resolveType];
+}
+function registerOnBeforeResolveProps(sectionKey, fn) {
+  onBeforeResolvePropsRegistry[sectionKey] = fn;
+}
+function getOnBeforeResolveProps(sectionKey) {
+  return onBeforeResolvePropsRegistry[sectionKey];
 }
 
 // node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/sectionLoaders.ts
@@ -1724,6 +1725,9 @@ function getCommerceLoader(resolveType) {
   return commerceLoaders[resolveType] ?? commerceLoaders[resolveType.replace(/\.tsx?$/, "")];
 }
 var customMatchers = G5.__deco.customMatchers;
+function registerMatcher(key, fn) {
+  customMatchers[key] = fn;
+}
 if (!G5.__deco._builtinMatchersRegistered) {
   G5.__deco._builtinMatchersRegistered = true;
   const builtinMatchers = {
@@ -2456,15 +2460,401 @@ async function resolveDecoPageImpl(targetPath, matcherCtx) {
     seoSection
   };
 }
+async function resolvePageSections(rawSectionsInput, matcherCtx) {
+  ensureInitialized();
+  const ctx = matcherCtx ?? {};
+  const rctx = { matcherCtx: ctx, memo: /* @__PURE__ */ new Map(), depth: 0 };
+  let rawSections;
+  if (Array.isArray(rawSectionsInput)) {
+    rawSections = rawSectionsInput;
+  } else {
+    rawSections = await resolveSectionsList(rawSectionsInput, rctx);
+  }
+  const eagerResults = [];
+  for (const section of rawSections) {
+    const promise = (async () => {
+      try {
+        const layoutKey = isRawSectionLayout(section);
+        if (layoutKey) {
+          const cached = getCachedResolvedLayout(layoutKey);
+          if (cached) return cached;
+          const inflight = resolvedLayoutInflight.get(layoutKey);
+          if (inflight) return inflight;
+          const p = withInflightTimeout(
+            resolveRawSection(section, rctx).then((results) => {
+              setCachedResolvedLayout(layoutKey, results);
+              return results;
+            }),
+            `resolvedLayout ${layoutKey}`
+          ).finally(() => resolvedLayoutInflight.delete(layoutKey));
+          resolvedLayoutInflight.set(layoutKey, p);
+          return p;
+        }
+        return resolveRawSection(section, rctx);
+      } catch (e) {
+        onResolveError(e, "section", "Preview section resolution");
+        return [];
+      }
+    })();
+    eagerResults.push(promise);
+  }
+  const allResults = await Promise.all(eagerResults);
+  return allResults.flat();
+}
+
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/matchers/countryNames.ts
+var COUNTRY_NAME_TO_CODE = {
+  // Latin America
+  Brasil: "BR",
+  Brazil: "BR",
+  Argentina: "AR",
+  Chile: "CL",
+  Colombia: "CO",
+  Mexico: "MX",
+  "M\xE9xico": "MX",
+  Peru: "PE",
+  "Per\xFA": "PE",
+  Uruguay: "UY",
+  Paraguay: "PY",
+  Bolivia: "BO",
+  Ecuador: "EC",
+  Venezuela: "VE",
+  "Costa Rica": "CR",
+  Panama: "PA",
+  "Panam\xE1": "PA",
+  "Dominican Republic": "DO",
+  Guatemala: "GT",
+  Honduras: "HN",
+  "El Salvador": "SV",
+  Nicaragua: "NI",
+  Cuba: "CU",
+  "Puerto Rico": "PR",
+  // North America
+  "United States": "US",
+  USA: "US",
+  "Estados Unidos": "US",
+  Canada: "CA",
+  "Canad\xE1": "CA",
+  // Europe
+  Spain: "ES",
+  "Espa\xF1a": "ES",
+  Portugal: "PT",
+  Germany: "DE",
+  Alemania: "DE",
+  Deutschland: "DE",
+  France: "FR",
+  Francia: "FR",
+  Italy: "IT",
+  Italia: "IT",
+  "United Kingdom": "GB",
+  UK: "GB",
+  Netherlands: "NL",
+  Switzerland: "CH",
+  Sweden: "SE",
+  Norway: "NO",
+  Denmark: "DK",
+  Finland: "FI",
+  Belgium: "BE",
+  Austria: "AT",
+  Ireland: "IE",
+  Turkey: "TR",
+  "T\xFCrkiye": "TR",
+  Poland: "PL",
+  "Czech Republic": "CZ",
+  Czechia: "CZ",
+  Romania: "RO",
+  Hungary: "HU",
+  Greece: "GR",
+  Croatia: "HR",
+  // Asia & Oceania
+  Japan: "JP",
+  "Jap\xF3n": "JP",
+  China: "CN",
+  "South Korea": "KR",
+  India: "IN",
+  Australia: "AU",
+  "New Zealand": "NZ",
+  // Middle East & Africa
+  Israel: "IL",
+  "Saudi Arabia": "SA",
+  "United Arab Emirates": "AE",
+  "South Africa": "ZA"
+};
+function resolveCountryCode(name) {
+  if (COUNTRY_NAME_TO_CODE[name]) return COUNTRY_NAME_TO_CODE[name];
+  const lower = name.toLowerCase();
+  for (const [key, code] of Object.entries(COUNTRY_NAME_TO_CODE)) {
+    if (key.toLowerCase() === lower) return code;
+  }
+  return name.toUpperCase();
+}
+
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/matchers/builtins.ts
+function cookieMatcher(rule, ctx) {
+  const name = rule.name;
+  const value = rule.value;
+  if (!name) return false;
+  const cookies = ctx.cookies ?? {};
+  const cookieValue = cookies[name];
+  if (cookieValue === void 0) return false;
+  if (value === void 0) return true;
+  return cookieValue === value;
+}
+function cronMatcher(rule, _ctx) {
+  const start = rule.start;
+  const end = rule.end;
+  if (!start && !end) return true;
+  const now = Date.now();
+  if (start) {
+    const startTime = new Date(start).getTime();
+    if (isNaN(startTime) || now < startTime) return false;
+  }
+  if (end) {
+    const endTime = new Date(end).getTime();
+    if (isNaN(endTime) || now > endTime) return false;
+  }
+  return true;
+}
+function dateMatcher(rule, _ctx) {
+  const start = rule.start;
+  const end = rule.end;
+  const now = /* @__PURE__ */ new Date();
+  const afterStart = start ? now > new Date(start) : true;
+  const beforeEnd = end ? now < new Date(end) : true;
+  return afterStart && beforeEnd;
+}
+function hostMatcher(rule, ctx) {
+  const hostToMatch = rule.host;
+  if (!hostToMatch) return false;
+  const currentUrl = ctx.url;
+  if (!currentUrl) return false;
+  try {
+    const url = new URL(currentUrl);
+    return url.hostname === hostToMatch || url.host === hostToMatch;
+  } catch {
+    return false;
+  }
+}
+var MAX_PATTERN_LENGTH = 500;
+var REDOS_HEURISTIC = /(\+|\*|\{[^}]*,\})\s*(\+|\*|\{[^}]*,\})/;
+function isSafePattern(pattern) {
+  if (pattern.length > MAX_PATTERN_LENGTH) return false;
+  if (REDOS_HEURISTIC.test(pattern)) return false;
+  return true;
+}
+function pathnameMatcher(rule, ctx) {
+  const path = ctx.path ?? "";
+  const caseObj = rule.case;
+  if (caseObj?.pathname) {
+    switch (caseObj.type) {
+      case "Equals":
+        return path === caseObj.pathname;
+      case "Not Includes":
+        return !path.includes(caseObj.pathname);
+      case "Starts With":
+        return path.startsWith(caseObj.pathname);
+      case "Includes":
+      default:
+        return path.includes(caseObj.pathname);
+    }
+  }
+  const pattern = rule.pattern;
+  const includes = rule.includes;
+  const excludes = rule.excludes;
+  if (pattern) {
+    if (!isSafePattern(pattern)) {
+      console.warn(
+        `[pathnameMatcher] Rejected potentially unsafe pattern: ${pattern.slice(0, 80)}`
+      );
+      return false;
+    }
+    try {
+      const regex = new RegExp(pattern);
+      if (!regex.test(path)) return false;
+    } catch {
+      return false;
+    }
+  }
+  if (includes && includes.length > 0) {
+    const matches = includes.some((inc) => {
+      if (inc.includes("*")) {
+        const prefix = inc.replace(/\*+$/, "");
+        return path.startsWith(prefix);
+      }
+      return path === inc;
+    });
+    if (!matches) return false;
+  }
+  if (excludes && excludes.length > 0) {
+    const excluded = excludes.some((exc) => {
+      if (exc.includes("*")) {
+        const prefix = exc.replace(/\*+$/, "");
+        return path.startsWith(prefix);
+      }
+      return path === exc;
+    });
+    if (excluded) return false;
+  }
+  if (!pattern && !includes?.length && !excludes?.length) return false;
+  return true;
+}
+function queryStringMatcher(rule, ctx) {
+  const key = rule.key ?? rule.param;
+  const value = rule.value;
+  if (!key) return false;
+  const currentUrl = ctx.url;
+  if (!currentUrl) return false;
+  try {
+    const url = new URL(currentUrl);
+    const paramValue = url.searchParams.get(key);
+    if (paramValue === null) return false;
+    if (value === void 0) return true;
+    return paramValue === value;
+  } catch {
+    return false;
+  }
+}
+function decodeCookie(value) {
+  if (!value) return "";
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+function getGeoData(ctx) {
+  const headers = ctx.headers ?? {};
+  const reqHeaders = ctx.request?.headers;
+  const h = (name) => headers[name] ?? reqHeaders?.get(name) ?? "";
+  let regionCode = h("cf-region-code");
+  let country = h("cf-ipcountry") || h("x-vercel-ip-country");
+  let city = h("cf-ipcity");
+  let latitude = h("cf-iplatitude");
+  let longitude = h("cf-iplongitude");
+  if (!country || !regionCode || !city || !latitude || !longitude) {
+    const req = ctx.request;
+    const cf = req ? req.cf : void 0;
+    if (cf) {
+      country = country || (cf.country ?? "");
+      regionCode = regionCode || (cf.regionCode ?? "");
+      city = city || (cf.city ?? "");
+      latitude = latitude || (cf.latitude != null ? String(cf.latitude) : "");
+      longitude = longitude || (cf.longitude != null ? String(cf.longitude) : "");
+    }
+  }
+  if (!country || !regionCode || !city || !latitude || !longitude) {
+    const cookies = ctx.cookies ?? {};
+    country = country || decodeCookie(cookies.__cf_geo_country);
+    regionCode = regionCode || decodeCookie(cookies.__cf_geo_region_code);
+    city = city || decodeCookie(cookies.__cf_geo_city);
+    latitude = latitude || decodeCookie(cookies.__cf_geo_lat);
+    longitude = longitude || decodeCookie(cookies.__cf_geo_lng);
+  }
+  const coordinates = latitude && longitude ? `${latitude},${longitude}` : void 0;
+  return { country, regionCode, city, coordinates };
+}
+function haversineWithinRadius(source, target) {
+  const [slat, slng] = source.split(",").map(Number);
+  const parts = target.split(",").map(Number);
+  const [tlat, tlng, radiusMeters] = parts;
+  if (!Number.isFinite(slat) || !Number.isFinite(slng) || !Number.isFinite(tlat) || !Number.isFinite(tlng) || !Number.isFinite(radiusMeters)) {
+    return false;
+  }
+  const R2 = 6371e3;
+  const toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(tlat - slat);
+  const dLng = toRad(tlng - slng);
+  const a2 = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(slat)) * Math.cos(toRad(tlat)) * Math.sin(dLng / 2) ** 2;
+  const distance = 2 * R2 * Math.asin(Math.sqrt(a2));
+  return distance <= radiusMeters;
+}
+function matchLocation(defaultNotMatched, source) {
+  return (target) => {
+    const hasRegion = !!target.regionCode;
+    const hasCity = !!target.city;
+    const hasCountry = !!target.country;
+    const hasCoords = !!target.coordinates;
+    if (!hasRegion && !hasCity && !hasCountry && !hasCoords) {
+      return defaultNotMatched;
+    }
+    let result = !hasRegion || target.regionCode.toLowerCase() === source.regionCode.toLowerCase();
+    result = result && (!hasCoords || !!source.coordinates && haversineWithinRadius(source.coordinates, target.coordinates));
+    result = result && (!hasCity || target.city.toLowerCase() === source.city.toLowerCase());
+    result = result && (!hasCountry || resolveCountryCode(target.country).toUpperCase() === source.country.toUpperCase());
+    return result;
+  };
+}
+function locationMatcher(rule, ctx) {
+  const source = getGeoData(ctx);
+  const includeLocations = rule.includeLocations;
+  const excludeLocations = rule.excludeLocations;
+  if (excludeLocations?.some(matchLocation(false, source))) {
+    return false;
+  }
+  if (!includeLocations || includeLocations.length === 0) {
+    return true;
+  }
+  return includeLocations.some(matchLocation(true, source));
+}
+function userAgentMatcher(rule, ctx) {
+  const ua = ctx.userAgent ?? "";
+  const includes = rule.includes;
+  const match = rule.match;
+  if (includes && !ua.includes(includes)) return false;
+  if (match) {
+    if (!isSafePattern(match)) return false;
+    try {
+      if (!new RegExp(match, "i").test(ua)) return false;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+function environmentMatcher(rule, _ctx) {
+  const environment = rule.environment;
+  if (!environment) return true;
+  const isProd = typeof process !== "undefined" && process.env?.NODE_ENV === "production";
+  if (environment === "production") return isProd;
+  if (environment === "development") return !isProd;
+  return false;
+}
+function multiMatcher(rule, ctx) {
+  const op = rule.op ?? "and";
+  const matchers = rule.matchers;
+  if (!matchers?.length) return true;
+  const results = matchers.map((m) => evaluateMatcher(m, ctx));
+  return op === "or" ? results.some(Boolean) : results.every(Boolean);
+}
+function negateMatcher(rule, ctx) {
+  const matcher = rule.matcher;
+  if (!matcher) return false;
+  return !evaluateMatcher(matcher, ctx);
+}
+function registerBuiltinMatchers() {
+  registerMatcher("website/matchers/cookie.ts", cookieMatcher);
+  registerMatcher("website/matchers/cron.ts", cronMatcher);
+  registerMatcher("website/matchers/date.ts", dateMatcher);
+  registerMatcher("website/matchers/host.ts", hostMatcher);
+  registerMatcher("website/matchers/pathname.ts", pathnameMatcher);
+  registerMatcher("website/matchers/queryString.ts", queryStringMatcher);
+  registerMatcher("website/matchers/location.ts", locationMatcher);
+  registerMatcher("website/matchers/userAgent.ts", userAgentMatcher);
+  registerMatcher("website/matchers/environment.ts", environmentMatcher);
+  registerMatcher("website/matchers/multi.ts", multiMatcher);
+  registerMatcher("website/matchers/negate.ts", negateMatcher);
+}
 
 // scripts/deco/runtime-entry.ts
 if (typeof globalThis.URLPattern === "undefined") {
   globalThis.URLPattern = Y;
 }
+registerBuiltinMatchers();
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   registerSections,
   resolveDecoPage,
+  resolvePageSections,
   setBlocks,
   withBlocksOverride
 });
