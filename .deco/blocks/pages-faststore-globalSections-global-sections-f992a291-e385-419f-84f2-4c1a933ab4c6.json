@@ -976,7 +976,7 @@
           "color": "#ffffff",
           "position": "top-left",
           "showInShelf": true,
-          "showInPDP": true
+          "showInPDP": false
         }
       ],
       "paymentMethodsConfigs": [
