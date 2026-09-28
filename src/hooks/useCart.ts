@@ -8,7 +8,12 @@ import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 import { useStockLimitsStore } from './useStockLimitsStore';
-import { type AddToCartAnalyticsContext, sendAddToCartEvent, sendCartItemDeltaEvent } from '../sdk/analytics';
+import {
+	type AddToCartAnalyticsContext,
+	resolveProductCategories,
+	sendAddToCartEvent,
+	sendCartItemDeltaEvent,
+} from '../sdk/analytics';
 
 export interface CartItemImage {
 	url: string;
@@ -121,6 +126,16 @@ const applyAuthoritativeCart = (
 	}
 };
 
+const sameCartItem = (left: CartItemProps, right: Pick<CartItemProps, 'id' | 'itemOffered' | 'seller'>) =>
+	left.id === right.id ||
+	(left.itemOffered?.sku === right.itemOffered?.sku && left.seller?.identifier === right.seller?.identifier);
+
+/** O carrinho validado pela plataforma pode vir sem `categories` — herda da linha anterior. */
+const withCategories = (item: CartItemProps, previous?: CartItemProps): CartItemProps =>
+	item.itemOffered.categories?.length || !previous?.itemOffered.categories?.length
+		? item
+		: { ...item, itemOffered: { ...item.itemOffered, categories: previous.itemOffered.categories } };
+
 /**
  * The FastStore SDK still validates on every set and can write an empty cart.
  * Empty bags are accepted only from a VTEX GET snapshot.
@@ -154,7 +169,21 @@ function installVtexGuard(attempt = 0) {
 			return;
 		}
 
-		originalSet(value);
+		// A revalidação do SDK devolve o carrinho da plataforma sem `categories` — mantém as da linha atual.
+		const current = store.read();
+		originalSet(
+			torraCart.applyingAuthoritative || !current?.items?.length
+				? value
+				: {
+						...value,
+						items: value.items.map((item) =>
+							withCategories(
+								item,
+								current.items.find((candidate) => sameCartItem(item, candidate)),
+							),
+						),
+					},
+		);
 	};
 
 	torraCart.guardInstalled = true;
@@ -235,10 +264,6 @@ const enqueue = <T>(fn: () => Promise<T>): Promise<T> => {
 	return next;
 };
 
-const sameCartItem = (left: CartItemProps, right: Pick<CartItemProps, 'id' | 'itemOffered' | 'seller'>) =>
-	left.id === right.id ||
-	(left.itemOffered?.sku === right.itemOffered?.sku && left.seller?.identifier === right.seller?.identifier);
-
 async function commitProposed(proposed: CartProps): Promise<CartProps> {
 	useOrderFormTotalsStore.getState().setSyncing(true);
 
@@ -256,6 +281,16 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 		if (proposed.items.length > 0 && validated.items.length === 0) {
 			return current;
 		}
+
+		validated = {
+			...validated,
+			items: validated.items.map((item) =>
+				withCategories(
+					item,
+					proposed.items.find((candidate) => sameCartItem(item, candidate)),
+				),
+			),
+		};
 
 		if (validated.items.length > 0) {
 			if (validated.id) {
@@ -310,7 +345,12 @@ const withAddedItem = (cart: CartProps, item: Omit<CartItemProps, 'id'>): CartPr
 	};
 };
 
-export const parseProduct = (product: Product, selectedSkuId: string, availableQuantity?: number) => {
+export const parseProduct = (
+	product: Product,
+	selectedSkuId: string,
+	availableQuantity?: number,
+	fallbackCategories?: string[],
+) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
 	const { isVariantOf, image, brand, additionalProperty, gtin } = product;
 	const sizes = getProductSizes(product);
@@ -338,6 +378,8 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 			additionalProperty,
 			isVariantOf,
 			gtin,
+			// Até o orderForm confirmar a linha (ou se o pull falhar), os eventos de carrinho usam esta hierarquia.
+			categories: resolveProductCategories(product, fallbackCategories),
 		},
 		availableQuantity: resolvedQuantity,
 	};
@@ -373,7 +415,7 @@ export function useCart() {
 			availableQuantity?: number,
 			analytics?: AddToCartAnalyticsContext,
 		) => {
-			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
+			const cartItem = parseProduct(product, selectedSkuId, availableQuantity, analytics?.categories);
 			const sellerId = cartItem.seller.identifier;
 			const max = cartItem.availableQuantity;
 
@@ -417,22 +459,29 @@ export function useCart() {
 	const updateItemQuantity = useCallback(async (id: string, quantity: number) => {
 		return enqueue(async () => {
 			const current = cartStore.read() as CartProps;
-			const existingItem = current.items.find((item) => item.id === id);
+			const existingIndex = current.items.findIndex((item) => item.id === id);
+			const existingItem = existingIndex >= 0 ? current.items[existingIndex] : undefined;
 			const quantityBefore = existingItem?.quantity ?? 0;
 			const proposed = buildCartWithQuantity(current, id, quantity);
 			const confirmed = await commitProposed(proposed);
 
 			const proposedItem = proposed.items.find((item) => item.id === id);
-			const confirmedItem = confirmed.items.find((item) =>
+			const confirmedIndex = confirmed.items.findIndex((item) =>
 				proposedItem ? sameCartItem(item, proposedItem) : item.id === id,
 			);
+			const confirmedItem = confirmedIndex >= 0 ? confirmed.items[confirmedIndex] : undefined;
 
 			const quantityAfter = confirmedItem?.quantity ?? 0;
 			const delta = quantityAfter - quantityBefore;
 			const analyticsItem = delta > 0 ? confirmedItem : existingItem;
+			const analyticsIndex = delta > 0 ? confirmedIndex : existingIndex;
 
 			if (delta !== 0 && analyticsItem) {
-				sendCartItemDeltaEvent({ item: analyticsItem, delta });
+				sendCartItemDeltaEvent({
+					item: withCategories(analyticsItem, existingItem),
+					delta,
+					index: analyticsIndex,
+				});
 			}
 
 			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {

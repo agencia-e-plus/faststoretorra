@@ -57,8 +57,15 @@ export const SearchResult = (props: SearchResultProps) => {
 	const searchTerm = useMemo(() => getSearchTermFromPath(asPath), [asPath]);
 	const isSearchPage = searchTerm !== null;
 	const breadcrumbListName = breadcrumbList?.itemListElement?.at(-1)?.name ?? '';
-	const listName = isSearchPage ? SEARCH_RESULTS_LIST.name : breadcrumbListName;
-	const listId = isSearchPage ? SEARCH_RESULTS_LIST.id : slugify(breadcrumbListName, { lower: true });
+	// Landing pages do CMS (`/jeans`) não têm contexto de PLP → breadcrumb vazio; sem id/nome o
+	// `view_item_list` nunca dispara. Cai no caminho da página.
+	const pagePath = asPath.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
+	const listName = isSearchPage ? SEARCH_RESULTS_LIST.name : breadcrumbListName || pagePath;
+	const listId = isSearchPage
+		? SEARCH_RESULTS_LIST.id
+		: breadcrumbListName
+			? slugify(breadcrumbListName, { lower: true })
+			: pagePath.replace(/\//g, '_');
 	useSearchEvent(searchTerm);
 	const categories = useMemo(() => getCategoriesFromBreadcrumb({ breadcrumbList }), [breadcrumbList]);
 	const listingKey = useMemo(

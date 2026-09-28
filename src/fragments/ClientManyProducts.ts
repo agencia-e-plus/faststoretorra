@@ -20,6 +20,14 @@ export const fragment = gql(`
 						seo {
 							canonical
 						}
+						breadcrumbList {
+							itemListElement {
+								name
+								item
+								position
+							}
+							numberOfItems
+						}
 						isVariantOf {
 							skuVariants {
 								allVariantProducts {

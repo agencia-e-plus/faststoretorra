@@ -25,6 +25,37 @@ export interface AnalyticsItemInput extends ListContext {
 	categories?: string[];
 }
 
+type BreadcrumbLike = { itemListElement?: ReadonlyArray<{ name: string; position: number }> | null } | null;
+
+/** Nomes do breadcrumb em ordem de `position`; `cutLastLevel` remove o último nível (nome do produto). */
+export const getCategoriesFromBreadcrumb = ({
+	breadcrumbList,
+	cutLastLevel = false,
+}: {
+	breadcrumbList?: BreadcrumbLike;
+	cutLastLevel?: boolean;
+}): string[] => {
+	const names = [...(breadcrumbList?.itemListElement ?? [])]
+		.sort((a, b) => a.position - b.position)
+		.map((item) => item.name?.trim())
+		.filter((name): name is string => Boolean(name));
+
+	return cutLastLevel ? names.slice(0, -1) : names;
+};
+
+/**
+ * Hierarquia real do produto (árvore principal do catálogo, sem o nome do produto).
+ * Só `fallback` quando o produto não traz `breadcrumbList` — o breadcrumb da *página* numa
+ * coleção é o nome da coleção, não a categoria do produto.
+ */
+export const resolveProductCategories = (
+	product: { breadcrumbList?: BreadcrumbLike } | null | undefined,
+	fallback: string[] = [],
+): string[] => {
+	const own = getCategoriesFromBreadcrumb({ breadcrumbList: product?.breadcrumbList, cutLastLevel: true });
+	return own.length > 0 ? own : fallback;
+};
+
 export const mapCategoryList = (categories: string[]): Record<`item_category${number | ''}`, string> => {
 	const entries = categories
 		.slice(0, 5)

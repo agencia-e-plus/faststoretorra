@@ -1,8 +1,8 @@
 {
-  "redirect": {
-    "from": "/plus-size/feminino-plus-size/moletons/conjuntos",
-    "to": "/plus-size/feminino-plus-size/moletons",
-    "type": "permanent"
-  },
-  "__resolveType": "website/loaders/redirect.ts"
+	"redirect": {
+		"from": "/plus-size/feminino-plus-size/moletons/conjuntos",
+		"to": "/plus-size/feminino-plus-size/moletons",
+		"type": "permanent"
+	},
+	"__resolveType": "website/loaders/redirect.ts"
 }

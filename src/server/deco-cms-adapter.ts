@@ -650,7 +650,8 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 function patchClientCP(handler: DecoCmsHandler): void {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const imported = require('@vtex/client-cp') as
-		{ default?: { prototype: Record<PropertyKey, unknown> } } | { prototype: Record<PropertyKey, unknown> };
+		| { default?: { prototype: Record<PropertyKey, unknown> } }
+		| { prototype: Record<PropertyKey, unknown> };
 	const importedDefault = (imported as { default?: { prototype: Record<PropertyKey, unknown> } }).default;
 	const ClientCP = importedDefault ?? (imported as { prototype: Record<PropertyKey, unknown> });
 	const prototype = ClientCP.prototype as Record<PropertyKey, unknown>;

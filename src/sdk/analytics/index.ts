@@ -1,5 +1,3 @@
-import { StoreBreadcrumbList } from '@faststore/core/api';
-
 import { installPageScope } from './scope';
 import { installPromotionTracking } from './promotionTracker';
 // Instala o guard que impede a materialização inicial do estado de busca na URL da PLP.
@@ -24,19 +22,5 @@ installNormalizeLegacySortParam();
 installPromotionTracking();
 
 export * from './events';
-export { mapCategoryList, type ListContext } from './item';
+export { getCategoriesFromBreadcrumb, mapCategoryList, resolveProductCategories, type ListContext } from './item';
 export { gaDataAttributes } from './promotion';
-
-export const getCategoriesFromBreadcrumb = ({
-	breadcrumbList,
-	cutLastLevel = false,
-}: {
-	breadcrumbList?: StoreBreadcrumbList;
-	cutLastLevel?: boolean;
-}): string[] => {
-	const { itemListElement = [] } = breadcrumbList ?? {};
-	const sortedItemListElement = itemListElement.toSorted((a, b) => a.position - b.position);
-	const mappedCategories = sortedItemListElement.map((item) => item.name);
-
-	return mappedCategories.slice(0, cutLastLevel ? -1 : undefined);
-};
