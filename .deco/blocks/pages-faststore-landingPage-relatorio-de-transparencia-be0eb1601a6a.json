@@ -44,7 +44,7 @@
         }
       },
       "title": "Relatório de Transparência e Igualdade Salarial ",
-      "section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/a6a9b3dc-ae8a-4458-84d4-93b97627ff33/Relatorio-de-Igualdade-Salarial---TACC.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
+      "section": "<pre><code>&lt;embed src=\"https://studio.decocms.com/api/lojas-torra/fs/uploads/read?path=relatorios%2FRelat%C3%B3rio+de+Igualdade+Salarial+-+TACC.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
     },
     {
       "__resolveType": "site/sections/Paragraph.tsx",
@@ -58,7 +58,7 @@
           "marginBottom": "0px"
         }
       },
-      "section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/e82edd3f-b43f-404f-8fd5-9ce733d24229/Relatorio-de-Igualdade-Salarial---MR3.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
+      "section": "<pre><code>&lt;embed src=\"https://studio.decocms.com/api/lojas-torra/fs/uploads/read?path=relatorios%2FRelat%C3%B3rio+de+Igualdade+Salarial+-+MR3.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
     },
     {
       "__resolveType": "site/sections/Paragraph.tsx",
@@ -72,7 +72,7 @@
           "marginBottom": "0px"
         }
       },
-      "section": "<pre><code>&lt;embed src=\"https://decoims.com/lojastorra-2/01bee64f-afa0-4b05-80ef-dfa41d23c662/Relatorio-de-Igualdade-Salarial---Magazine-Bko.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
+      "section": "<pre><code>&lt;embed src=\"https://studio.decocms.com/api/lojas-torra/fs/uploads/read?path=relatorios%2FRelat%C3%B3rio+de+Igualdade+Salarial+-+Magazine.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
     },
     {
       "__resolveType": "footer",
