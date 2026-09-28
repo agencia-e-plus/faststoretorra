@@ -1,0 +1,14 @@
+diff --git a/node_modules/@faststore/core/src/pages/index.tsx b/node_modules/@faststore/core/src/pages/index.tsx
+index 737227b..63b4c2e 100644
+--- a/node_modules/@faststore/core/src/pages/index.tsx
++++ b/node_modules/@faststore/core/src/pages/index.tsx
+@@ -212,6 +212,9 @@ export const getStaticProps: GetStaticProps<
+       globalSections: globalSectionsResult,
+       serverData,
+     },
++    // Regenerate the home periodically (ISR) so CMS date matchers (scheduled
++    // banners) are re-evaluated; without it the HTML is frozen at build time.
++    revalidate: 60 * 5, // 5 minutes
+   }
+ }
+ 
