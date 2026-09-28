@@ -1122,16 +1122,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "Calçados Infantis",
+      "title": "Esporte",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5909?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        "href": "/5917?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
-      "itemListId": "Calçados Infantis_home_bottom",
-      "itemListName": "Calçados Infantis_Home Button",
+      "itemListId": "Esporte_home_bottom",
+      "itemListName": "Esporte_Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5909",
+        "clusterId": "5917",
         "first": 9,
         "sort": "release_desc"
       },
