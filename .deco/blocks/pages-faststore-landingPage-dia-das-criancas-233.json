@@ -1,152 +1,152 @@
 {
-  "__resolveType": "website/pages/Page.tsx",
-  "name": "Dia das Crianças",
-  "path": "/dia-das-criancas",
-  "sections": [
-    {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
-              }
-            ]
-          },
-          "images": [
-            {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/9ce676c0-1bde-4bbd-b3b9-4788c28495a9-85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.avif",
-              "gaEvent": {
-                "promotionName": "regulamento brinde_lp-dia-das-crianças"
-              },
-              "alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
-              "href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-            }
-          ],
-          "label": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
-          "interval": 0
-        }
-      ],
-      "mode": "1920x350 | 570x650",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "10px"
-        }
-      },
-      "skipLazyLoadingSection": true
-    },
-    {
-      "__resolveType": "Mosaicos - Dia das Criancas"
-    },
-    {
-      "__resolveType": "Mosaico conheca tambem - Dia das criancas"
-    },
-    {
-      "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [
-        {
-          "configs": [
-            {
-              "hide": true
-            }
-          ],
-          "label": "Subcategorias"
-        },
-        {
-          "label": "Tendências",
-          "configs": [
-            {
-              "hide": true
-            }
-          ]
-        }
-      ],
-      "floatingControls": true,
-      "renderModalBuy": true,
-      "renderModalSimilars": true,
-      "searchProps": {
-        "type": "cluster",
-        "clusterId": "5903",
-        "first": 36,
-        "sort": "release_desc"
-      },
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "titlesSEOPLPs": [
-        {
-          "matcherConfig": {},
-          "title": "Presentes para o Dia das Crianças",
-          "description": "<p><br data-mce-bogus=\"1\"></p>"
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
-              }
-            ]
-          },
-          "images": [
-            {
-              "mobile": "https://decoims.com/lojastorra-2/2026/09/2cd38ffd-facb-49a1-8678-0a94e314d5ac-500x150px_.png",
-              "desktop": "https://decoims.com/lojastorra-2/2026/09/1e72211a-f473-4edd-8f4b-ccdfe53dc7b1-1920x150px_.png",
-              "gaEvent": {
-                "promotionName": "regulamento brinde_lp-dia-das-crianças"
-              },
-              "alt": "Regulamento Brinde Dia das Crianças",
-              "href": "/regulamento-dia-das-criancas"
-            }
-          ],
-          "label": "Regulamento brinde"
-        }
-      ],
-      "mode": "1920x350 | 570x650",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "32px"
-        }
-      }
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    }
-  ],
-  "seo": {
-    "title": "Dia das Crianças",
-    "description": ""
-  }
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Dia das Crianças",
+	"path": "/dia-das-criancas",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"start": "2026-09-16T11:59:00.000Z",
+								"matcherType": "date",
+								"end": "2026-10-13T02:59:00.000Z"
+							}
+						]
+					},
+					"images": [
+						{
+							"mobile": "https://decoims.com/lojastorra-2/2026/09/96a14219-218a-4902-b639-b9b7acf02ec4-570_650_brinde_app.jpg",
+							"desktop": "https://decoims.com/lojastorra-2/2026/09/9ce676c0-1bde-4bbd-b3b9-4788c28495a9-85e9b32a-a288-4093-bf37-50d053024d13-1920x350_brinde_desk-copiar.avif",
+							"gaEvent": {
+								"promotionName": "regulamento brinde_lp-dia-das-crianças"
+							},
+							"alt": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+							"href": "/5910?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+						}
+					],
+					"label": "Jeans 2ª Peça com 25% off - Do bebê ao juvenil",
+					"interval": 0
+				}
+			],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "10px"
+				}
+			},
+			"skipLazyLoadingSection": true
+		},
+		{
+			"__resolveType": "Mosaicos - Dia das criancas"
+		},
+		{
+			"__resolveType": "Conheca tambem - Dia das criancas"
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [
+				{
+					"configs": [
+						{
+							"hide": true
+						}
+					],
+					"label": "Subcategorias"
+				},
+				{
+					"label": "Tendências",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				}
+			],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "5903",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Presentes para o Dia das Crianças",
+					"description": "<p><br data-mce-bogus=\"1\"></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"start": "2026-09-16T11:59:00.000Z",
+								"matcherType": "date",
+								"end": "2026-10-13T02:59:00.000Z"
+							}
+						]
+					},
+					"images": [
+						{
+							"mobile": "https://decoims.com/lojastorra-2/2026/09/2cd38ffd-facb-49a1-8678-0a94e314d5ac-500x150px_.png",
+							"desktop": "https://decoims.com/lojastorra-2/2026/09/1e72211a-f473-4edd-8f4b-ccdfe53dc7b1-1920x150px_.png",
+							"gaEvent": {
+								"promotionName": "regulamento brinde_lp-dia-das-crianças"
+							},
+							"alt": "Regulamento Brinde Dia das Crianças",
+							"href": "/regulamento-dia-das-criancas"
+						}
+					],
+					"label": "Regulamento brinde"
+				}
+			],
+			"mode": "1920x350 | 570x650",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "32px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "16px",
+					"marginBottom": "32px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"title": "Dia das Crianças",
+		"description": ""
+	}
 }

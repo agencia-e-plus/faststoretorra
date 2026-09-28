@@ -108,4 +108,23 @@ describe('matchesMatcherConfig — paridade Deco (AND entre eixos, OR no escopo)
 		const matched = filterMatching(seals, baseContext({ product: productWithClusters('5908') }));
 		expect(matched.map((s) => s.label)).toEqual(['Leve 3 | Pague 2']);
 	});
+
+	test('dois regex de URL no mesmo item = OR (ex.: mosaico em /infantil e /dia-das-criancas)', () => {
+		const config = {
+			matchers: [
+				{
+					matcherType: 'date' as const,
+					start: '2020-01-01T00:00:00.000Z',
+					end: '2099-01-01T00:00:00.000Z',
+				},
+				{ matcherType: 'url' as const, urlRegex: '/dia-das-criancas$' },
+				{ matcherType: 'url' as const, urlRegex: '/infantil$' },
+			],
+		};
+
+		expect(matchesMatcherConfig(config, baseContext({ currentUrl: '/dia-das-criancas' }))).toBe(true);
+		expect(matchesMatcherConfig(config, baseContext({ currentUrl: '/infantil' }))).toBe(true);
+		expect(matchesMatcherConfig(config, baseContext({ currentUrl: '/feminino' }))).toBe(false);
+		expect(matchesMatcherConfig(config, baseContext({ currentUrl: '/casa/infantil' }))).toBe(false);
+	});
 });
