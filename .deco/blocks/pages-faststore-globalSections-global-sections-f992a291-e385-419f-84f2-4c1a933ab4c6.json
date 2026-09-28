@@ -582,23 +582,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5015"
-              }
-            ]
-          },
-          "label": "2° por 9,99",
-          "bgColor": "#ff4e00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
                 "id": "5546"
               }
             ]
