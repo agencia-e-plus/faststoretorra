@@ -1,6 +1,10 @@
 {
 	"skipLazyLoadingSection": true,
-	"hideOnPaths": [{ "path": "/black-friday-lojas-torra" }, { "path": "/product-view-analysis" }],
+	"hideOnPaths": [
+		{ "path": "/black-friday-lojas-torra" },
+		{ "path": "/product-view-analysis" },
+		{ "path": "/dashboard/seals" }
+	],
 	"sectionProps": {
 		"mobile": {
 			"marginTop": "16px",
