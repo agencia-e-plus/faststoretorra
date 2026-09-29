@@ -11250,6 +11250,10 @@
     }
   }
 
+  .\[\&_embed\]\:max-w-full embed {
+    max-width: 100%;
+  }
+
   .\[\&_h2\]\:text-4xl h2 {
     font-size: var(--text-4xl);
     line-height: var(--tw-leading, var(--text-4xl--line-height));
@@ -11291,6 +11295,10 @@
 
   .\[\&_h3\]\:text-primary-700 h3 {
     color: var(--color-primary-700);
+  }
+
+  .\[\&_iframe\]\:max-w-full iframe {
+    max-width: 100%;
   }
 
   .\[\&_img\]\:h-auto img {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { gql } from '@faststore/core/api';
 import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
@@ -9,6 +9,11 @@ import type { OurStore } from '../sdk/partoo/our-stores/types';
 
 interface OurStoresQueryData {
 	ourStores: GraphQLOurStore[];
+}
+
+interface OurStoresVariables {
+	lat?: number;
+	lon?: number;
 }
 
 interface GraphQLOurStore {
@@ -151,56 +156,87 @@ export interface UseOurStoresResult {
 	refetch: (coords?: { lat: number; lon: number }) => void;
 }
 
+const GEOLOCATION_TIMEOUT_MS = 8000;
+
 export const useOurStores = (): UseOurStoresResult => {
 	const [stores, setStores] = useState<OurStore[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState<Error | null>(null);
+	const requestIdRef = useRef(0);
 
-	const [fetchStores, { data, error: queryError }] = useLazyQuery<OurStoresQueryData>(ourStoresQuery, {
-		fetchPolicy: 'network-only',
-	});
+	const [fetchStores] = useLazyQuery<OurStoresQueryData, OurStoresVariables>(ourStoresQuery, {});
 
 	const loadStores = useCallback(
 		(coords?: { lat: number; lon: number }) => {
+			const requestId = ++requestIdRef.current;
 			setLoading(true);
 			setError(null);
 
-			void fetchStores({
-				variables: coords ? { lat: coords.lat, lon: coords.lon } : {},
-			});
+			void fetchStores(coords ? { lat: coords.lat, lon: coords.lon } : {})
+				.then((result) => {
+					if (requestId !== requestIdRef.current) return;
+
+					if (result?.ourStores) {
+						setStores(result.ourStores.map(mapGraphQLStore));
+					}
+				})
+				.catch((queryError: unknown) => {
+					if (requestId !== requestIdRef.current) return;
+					setError(queryError instanceof Error ? queryError : new Error(String(queryError)));
+				})
+				.finally(() => {
+					if (requestId === requestIdRef.current) {
+						setLoading(false);
+					}
+				});
 		},
 		[fetchStores],
 	);
 
 	useEffect(() => {
-		loadStores();
+		let cancelled = false;
 
-		if (typeof navigator !== 'undefined' && navigator.geolocation) {
-			navigator.geolocation.getCurrentPosition(
-				(position) => {
-					loadStores({
-						lat: position.coords.latitude,
-						lon: position.coords.longitude,
-					});
-				},
-				() => undefined,
-			);
+		const loadWithoutCoords = () => {
+			if (!cancelled) {
+				loadStores();
+			}
+		};
+
+		if (typeof navigator === 'undefined' || !navigator.geolocation) {
+			loadWithoutCoords();
+			return () => {
+				cancelled = true;
+			};
 		}
+
+		const timeoutId = window.setTimeout(loadWithoutCoords, GEOLOCATION_TIMEOUT_MS);
+
+		navigator.geolocation.getCurrentPosition(
+			(position) => {
+				window.clearTimeout(timeoutId);
+				if (cancelled) return;
+
+				loadStores({
+					lat: position.coords.latitude,
+					lon: position.coords.longitude,
+				});
+			},
+			() => {
+				window.clearTimeout(timeoutId);
+				loadWithoutCoords();
+			},
+			{
+				enableHighAccuracy: false,
+				timeout: GEOLOCATION_TIMEOUT_MS,
+				maximumAge: 60_000,
+			},
+		);
+
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timeoutId);
+		};
 	}, [loadStores]);
-
-	useEffect(() => {
-		if (data?.ourStores) {
-			setStores(data.ourStores.map(mapGraphQLStore));
-			setLoading(false);
-		}
-	}, [data]);
-
-	useEffect(() => {
-		if (queryError) {
-			setError(queryError);
-			setLoading(false);
-		}
-	}, [queryError]);
 
 	return {
 		stores,

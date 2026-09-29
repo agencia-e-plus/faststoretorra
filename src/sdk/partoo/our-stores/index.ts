@@ -4,6 +4,12 @@ import type { OurStore } from './types';
 const API_BASE_URL = 'https://api.partoo.co/v2';
 const STORES_TO_REMOVE = ['04762-001'];
 
+/** Fresh TTL for the Partoo business list (not per-user distance sorts). */
+const CACHE_TTL_MS = Number(process.env.PARTOO_STORES_CACHE_TTL_MS) || 30 * 60 * 1000;
+
+/** Partoo payloads are large (~1.7MB/page); keep above the global 8s default. */
+const PARTOO_FETCH_TIMEOUT_MS = Number(process.env.PARTOO_FETCH_TIMEOUT_MS) || 20_000;
+
 interface PartooBusinessResponse {
 	businesses: PartooBusiness[];
 	page: number;
@@ -27,14 +33,26 @@ interface PartooBusiness {
 	status: string;
 }
 
+interface BusinessListCache {
+	data: PartooBusiness[];
+	fetchedAt: number;
+}
+
+let businessListCache: BusinessListCache | null = null;
+let businessListInFlight: Promise<PartooBusiness[]> | null = null;
+
 const getApiToken = () => process.env.PARTOO_API_TOKEN ?? 'e816afbdd38aa323fe74cb987f69211c0b5acf9b6a32b28a';
 
 async function makeRequest(url: string): Promise<unknown> {
-	const response = await fetchWithTimeout(url, {
-		headers: {
-			'x-APIKey': getApiToken(),
+	const response = await fetchWithTimeout(
+		url,
+		{
+			headers: {
+				'x-APIKey': getApiToken(),
+			},
 		},
-	});
+		PARTOO_FETCH_TIMEOUT_MS,
+	);
 
 	if (!response.ok) {
 		throw new Error(`Partoo API request failed: ${response.statusText}`);
@@ -84,7 +102,7 @@ function mapBusiness(business: PartooBusiness, dist = 0): OurStore {
 	};
 }
 
-async function getAllBusinessPages(): Promise<PartooBusiness[]> {
+async function fetchAllBusinessPages(): Promise<PartooBusiness[]> {
 	const firstResponse = (await makeRequest(`${API_BASE_URL}/business/search`)) as PartooBusinessResponse;
 
 	let allBusinesses = [...firstResponse.businesses];
@@ -95,6 +113,46 @@ async function getAllBusinessPages(): Promise<PartooBusiness[]> {
 	}
 
 	return allBusinesses.filter((business, index, self) => index === self.findIndex((b) => b.id === business.id));
+}
+
+/**
+ * Shared fetch with single-flight: concurrent cold misses await the same promise.
+ */
+function fetchAndStoreBusinessList(): Promise<PartooBusiness[]> {
+	if (!businessListInFlight) {
+		businessListInFlight = fetchAllBusinessPages()
+			.then((data) => {
+				businessListCache = { data, fetchedAt: Date.now() };
+				return data;
+			})
+			.finally(() => {
+				businessListInFlight = null;
+			});
+	}
+
+	return businessListInFlight;
+}
+
+/**
+ * In-memory stale-while-revalidate for the Partoo catalog only.
+ * Distance sorting stays per-request (never cached by lat/lon).
+ */
+async function getAllBusinessPages(): Promise<PartooBusiness[]> {
+	const now = Date.now();
+	const cached = businessListCache;
+
+	if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+		return cached.data;
+	}
+
+	if (cached) {
+		void fetchAndStoreBusinessList().catch(() => {
+			// Keep serving stale data if Partoo refresh fails.
+		});
+		return cached.data;
+	}
+
+	return fetchAndStoreBusinessList();
 }
 
 function filterOpenStores(stores: OurStore[]): OurStore[] {
