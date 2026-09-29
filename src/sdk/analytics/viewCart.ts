@@ -11,7 +11,7 @@ const globalScope = globalThis as typeof globalThis & { __torraViewCartTracking?
  * Coalesce as mudanças do store num microtask: o botão da sacola faz `closeAll()` +
  * `setCartVisible(true)` no mesmo tick, e esse botão também existe dentro do drawer aberto —
  * sem isso, cada clique nele contaria uma nova visualização.
- * `begin_checkout` fica com o container GTM do checkout.
+ * `begin_checkout` é disparado pelo callback do Trinio Checkout Express.
  */
 export function installViewCartTracking() {
 	if (typeof window === 'undefined' || globalScope.__torraViewCartTracking) return;

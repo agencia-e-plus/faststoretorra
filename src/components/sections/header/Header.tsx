@@ -12,6 +12,7 @@ import { useScroll } from '../../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart, CartDrawer } from './cart';
 import { MobileMenu } from './menu/mobile';
+import { TrinioCheckoutProvider } from './trinio/TrinioCheckoutProvider';
 
 export interface HeaderProps {
 	sectionProps: SectionProps;
@@ -21,10 +22,21 @@ export interface HeaderProps {
 	skipLazyLoadingSection?: boolean;
 	/** Autocomplete via Algolia (busca textual). Requer NEXT_PUBLIC_ALGOLIA_* em vtex.env. */
 	useAlgoliaAutocomplete?: boolean;
+	/** Quando ativo, usa diretamente o checkout nativo da VTEX. */
+	disableTrinioCheckout?: boolean;
+	checkoutHref?: string;
 }
 
 export const Header = memo((props: HeaderProps) => {
-	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
+	const {
+		sectionProps,
+		alertCarousel,
+		links,
+		menu,
+		useAlgoliaAutocomplete = false,
+		disableTrinioCheckout = false,
+		checkoutHref = '/checkout',
+	} = props;
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
 
@@ -34,6 +46,7 @@ export const Header = memo((props: HeaderProps) => {
 			className="group/header border-primary-500 z-header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
+			{!disableTrinioCheckout && <TrinioCheckoutProvider />}
 			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
@@ -106,7 +119,7 @@ export const Header = memo((props: HeaderProps) => {
 				<DesktopMenu {...menu} />
 
 				{/* Uma única instância do drawer — Cart no mobile e no desktop só monta o botão */}
-				<CartDrawer />
+				<CartDrawer disableTrinioCheckout={disableTrinioCheckout} checkoutHref={checkoutHref} />
 			</header>
 
 			{/* Altura reservada no CSS (tailwind.css) para o primeiro paint — sem medição no cliente. */}

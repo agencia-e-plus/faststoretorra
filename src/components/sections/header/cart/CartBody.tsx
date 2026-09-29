@@ -14,6 +14,7 @@ import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
 import { Loader } from '../../../ui/Loader';
 import { twMerge } from 'tailwind-merge';
 import { installViewCartTracking } from '../../../../sdk/analytics/viewCart';
+import { openTrinioCheckout } from '../../../../sdk/trinio';
 
 installViewCartTracking();
 
@@ -23,6 +24,7 @@ export interface CartBodyProps {
 	currency?: string;
 	freeShippingTarget?: number;
 	checkoutHref?: string;
+	disableTrinioCheckout?: boolean;
 	couponMessages?: string;
 }
 
@@ -30,12 +32,21 @@ export const CartBody = ({
 	loading,
 	freeShippingTarget,
 	checkoutHref = '/checkout',
+	disableTrinioCheckout = false,
 	couponMessages,
 	locale,
 	currency,
 }: CartBodyProps) => {
 	const { cartVisible, setCartVisible } = useUI();
-	const { items, total, subtotal, updateItemQuantityConfirmed, removeItemConfirmed, isSyncing } = useCart();
+	const {
+		id: orderFormId,
+		items,
+		total,
+		subtotal,
+		updateItemQuantityConfirmed,
+		removeItemConfirmed,
+		isSyncing,
+	} = useCart();
 	const shippingPrice = useShippingStore((state) => state.shippingPrice);
 	const orderFormDiscounts = useOrderFormTotalsStore((state) => state.discounts);
 	const orderFormItemsTotal = useOrderFormTotalsStore((state) => state.itemsTotal);
@@ -60,6 +71,15 @@ export const CartBody = ({
 
 	const dismiss = () => {
 		setCartVisible(false);
+	};
+
+	const handleCheckout = () => {
+		if (disableTrinioCheckout) {
+			window.location.assign(checkoutHref);
+			return;
+		}
+
+		void openTrinioCheckout(orderFormId, checkoutHref, 'minicart');
 	};
 
 	return (
@@ -182,15 +202,15 @@ export const CartBody = ({
 							</div>
 
 							<div className="mt-[9px] flex flex-col items-center gap-4 px-4 pb-[26px]">
-								<a className="inline-block w-full" href={checkoutHref}>
-									<Button
-										data-deco="buy-button"
-										className="btn-block bg-success-700 hover:bg-success-600 h-[48px] text-white"
-										disabled={loading || isEmpty}
-									>
-										Fechar pedido
-									</Button>
-								</a>
+								<Button
+									type="button"
+									data-deco="buy-button"
+									className="btn-block bg-success-700 hover:bg-success-600 h-[48px] text-white"
+									disabled={loading || isEmpty}
+									onClick={handleCheckout}
+								>
+									Fechar pedido
+								</Button>
 								<Button
 									type="button"
 									className="text-neutral-2 h-full text-center underline"

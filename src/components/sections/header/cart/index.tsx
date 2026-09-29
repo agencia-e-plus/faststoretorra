@@ -7,6 +7,12 @@ export const Cart = () => {
 };
 
 /** Drawer do minicart — deve existir uma única instância no Header. */
-export const CartDrawer = () => {
-	return <CartBody />;
+export const CartDrawer = ({
+	disableTrinioCheckout,
+	checkoutHref,
+}: {
+	disableTrinioCheckout?: boolean;
+	checkoutHref?: string;
+}) => {
+	return <CartBody disableTrinioCheckout={disableTrinioCheckout} checkoutHref={checkoutHref} />;
 };
