@@ -252,38 +252,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3419"
-              }
-            ]
-          },
-          "label": "Texturizado",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3419"
-              }
-            ]
-          },
-          "label": "Texturizado",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
                 "id": "3466"
               }
             ]
