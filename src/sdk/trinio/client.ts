@@ -34,6 +34,10 @@ export const initTrinioCheckout = () => {
 			});
 
 			app = await checkout.startApp();
+			console.info('[Trinio] Checkout initialized:', {
+				enabled: app.enabled,
+				error: 'error' in app ? app.error : undefined,
+			});
 			return app;
 		} catch (error) {
 			console.error('[Trinio] Initialization error:', error);
@@ -53,14 +57,29 @@ export const openTrinioCheckout = async (
 	try {
 		const checkoutApp = app ?? (await initTrinioCheckout());
 
-		if (!checkoutApp?.enabled || !orderFormId) {
+		if (!checkoutApp) {
+			console.warn('[Trinio] Native checkout fallback: initialization unavailable');
+			redirectToFallback(fallbackHref);
+			return;
+		}
+
+		if (!checkoutApp.enabled) {
+			console.warn('[Trinio] Native checkout fallback: app disabled', {
+				error: checkoutApp.error,
+			});
+			redirectToFallback(fallbackHref);
+			return;
+		}
+
+		if (!orderFormId) {
+			console.warn('[Trinio] Native checkout fallback: missing orderFormId');
 			redirectToFallback(fallbackHref);
 			return;
 		}
 
 		const result = await checkoutApp.open({ orderFormId, entryPoint });
 		if (result.error) {
-			console.error('[Trinio] Checkout open error:', result.error);
+			console.error('[Trinio] Native checkout fallback: open error', result.error);
 			redirectToFallback(fallbackHref);
 		}
 	} catch (error) {
