@@ -8230,6 +8230,14 @@
     scrollbar-width: none;
   }
 
+  .list-decimal {
+    list-style-type: decimal;
+  }
+
+  .list-disc {
+    list-style-type: disc;
+  }
+
   .list-none {
     list-style-type: none;
   }
@@ -10248,12 +10256,6 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
 
-  .transition-\[max-height\] {
-    transition-property: max-height;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-
   .transition-all {
     transition-property: all;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -10637,10 +10639,6 @@
 
   .group-data-\[micro-header\=true\]\/header\:h-20:is(:where(.group\/header)[data-micro-header="true"] *) {
     height: calc(var(--spacing) * 20);
-  }
-
-  .group-data-\[micro-header\=true\]\/header\:max-h-0:is(:where(.group\/header)[data-micro-header="true"] *) {
-    max-height: 0;
   }
 
   .group-data-\[micro-header\=true\]\/header\:border-b:is(:where(.group\/header)[data-micro-header="true"] *) {

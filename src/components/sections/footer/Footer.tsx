@@ -1,4 +1,5 @@
 import { useDevice } from '../../../hooks/useDevice';
+import { useHideGlobalChrome } from '../../../hooks/useHideGlobalChrome';
 import { Section, type SectionProps } from '../../ui/Section';
 import { type CardBlock } from './CardBlock';
 import { type CertificateBadge } from './CertificateBadge';
@@ -32,6 +33,8 @@ export interface FooterProps {
 	paymentMethods: PaymentMethod[];
 	copyrightNotice?: string;
 	skipLazyLoadingSection?: boolean;
+	/** Pathnames onde o Footer não renderiza (CMS). */
+	hideOnPaths?: Array<string | { path?: string }>;
 }
 
 export const Footer = (props: FooterProps) => {
@@ -48,8 +51,12 @@ export const Footer = (props: FooterProps) => {
 		socialLinks,
 		paymentMethods,
 		copyrightNotice,
+		hideOnPaths,
 	} = props;
+	const hideGlobalChrome = useHideGlobalChrome(hideOnPaths);
 	const { isMobile } = useDevice();
+
+	if (hideGlobalChrome) return null;
 
 	return (
 		<Section {...sectionProps} className="flex flex-col">

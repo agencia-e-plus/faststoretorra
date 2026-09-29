@@ -63,6 +63,8 @@ const TARGET_CONTENT_PATHS = new Set<string>([
 	'/grupo-whatsapp',
 	'/regulamento-dia-das-criancas',
 	'/clube-torra',
+	'/dashboard/seals',
+	'/product-view-analysis',
 ]);
 
 type Rec = Record<string, unknown>;
@@ -346,6 +348,8 @@ const tCallToActionApp = (sec: Rec): Rec => ({
 });
 
 const tPageBlackFriday = (sec: Rec): Rec => ({
+	// Deco-native PageBlackFriday hardcodes all copy/assets (empty Props). FastStore
+	// expects CMS props — fill them on the landing page block after import.
 	__resolveType: 'site/sections/PageBlackFriday.tsx',
 	sectionProps: DM,
 	...keep(sec, [
@@ -364,6 +368,41 @@ const tPageBlackFriday = (sec: Rec): Rec => ({
 		'companyInfo',
 		'socialLinks',
 	]),
+});
+
+const tDashboardHeader = (): Rec => ({
+	__resolveType: 'site/sections/DashboardHeader.tsx',
+	sectionProps: DM,
+});
+
+const tSealsDashboard = (): Rec => ({
+	__resolveType: 'site/sections/SealsDashboard.tsx',
+	sectionProps: DM,
+});
+
+const tDashboardFooter = (sec: Rec): Rec => ({
+	__resolveType: 'site/sections/DashboardFooter.tsx',
+	sectionProps: DM,
+	text: str(sec.text) ?? 'Copyright © 2024, Lojas Torra. Todos os direitos reservados.',
+	socialNetworkImages: asArray(sec.socialNetworkImages).map((item) => {
+		const image = isRec(item.image) ? item.image : {};
+		const size = str(image.size) ?? '';
+		const [w, h] = size.split('x').map((n) => Number(n));
+		return {
+			url: str(item.url) ?? '',
+			image: {
+				src: str(image.src) ?? '',
+				alt: str(image.alt) ?? '',
+				...(Number.isFinite(w) ? { width: w } : {}),
+				...(Number.isFinite(h) ? { height: h } : {}),
+			},
+		};
+	}),
+});
+
+const tProductAnalysis = (): Rec => ({
+	__resolveType: 'site/sections/ProductAnalysis.tsx',
+	sectionProps: DM,
 });
 
 const tLinkTree = (sec: Rec): Rec => ({
@@ -660,6 +699,13 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	ThreeBannerGrid: (s) => tThreeBannerGrid(s),
 	CallToActionApp: (s) => tCallToActionApp(s),
 	PageBlackFriday: (s) => tPageBlackFriday(s),
+	// Deco-native dashboard paths → FastStore section names
+	DashboardHeaderSection: () => tDashboardHeader(),
+	DashboardSealSection: () => tSealsDashboard(),
+	DashBoardFooterSection: (s) => tDashboardFooter(s),
+	// ProductAnalysis/Content.tsx leaf name is `Content` — also accept ProductAnalysis
+	Content: (_s, pagePath) => (pagePath === '/product-view-analysis' ? tProductAnalysis() : null),
+	ProductAnalysis: () => tProductAnalysis(),
 	LinkTree: (s) => tLinkTree(s),
 	TextRow: (s) => tTextRow(s),
 	AppBenefits: (s) => tAppBenefits(s),

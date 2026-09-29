@@ -8,6 +8,7 @@ import { MenuProps } from './menu';
 import { DesktopMenu } from './menu/desktop';
 import { Searchbar } from './search-bar';
 import { User } from './user';
+import { useHideGlobalChrome } from '../../../hooks/useHideGlobalChrome';
 import { useScroll } from '../../../hooks/useScroll';
 import { WishlistLink } from './wishlist';
 import { Cart, CartDrawer } from './cart';
@@ -21,12 +22,17 @@ export interface HeaderProps {
 	skipLazyLoadingSection?: boolean;
 	/** Autocomplete via Algolia (busca textual). Requer NEXT_PUBLIC_ALGOLIA_* em vtex.env. */
 	useAlgoliaAutocomplete?: boolean;
+	/** Pathnames onde o Header não renderiza (CMS). */
+	hideOnPaths?: Array<string | { path?: string }>;
 }
 
 export const Header = memo((props: HeaderProps) => {
-	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false } = props;
+	const { sectionProps, alertCarousel, links, menu, useAlgoliaAutocomplete = false, hideOnPaths } = props;
+	const hideGlobalChrome = useHideGlobalChrome(hideOnPaths);
 	const { showMicroHeader } = useScroll();
 	const menuToggleId = useId();
+
+	if (hideGlobalChrome) return null;
 
 	return (
 		<Section

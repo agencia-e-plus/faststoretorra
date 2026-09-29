@@ -45,7 +45,120 @@
 					"marginTop": "0px",
 					"marginBottom": "0px"
 				}
-			}
+			},
+			"categoriesTitle": "<h2>As melhores categorias para a <br><strong class=\"text-primary-700 font-black\">BLACK FRIDAY LOJAS TORRA</strong></h2>",
+			"categoriesDescription": "<p>Todo mundo sabe que pensar em preço baixo é pensar na Torra. Mas, e se eu te contar que os preços vão baixar ainda mais? <br>Descubra agora quais categorias de roupas vão estar com promoção.</p><br><p>Prepare-se: <strong>A Black Friday Torra está chegando!</strong></p>",
+			"sliderInterval": 10000,
+			"categorySlides": [
+				{
+					"href": "https://www.lojastorra.com.br/feminino",
+					"imageSrc": "https://decoims.com/lojastorra-2/461b2b6d-2853-452d-8eb5-ac1ffb9a4585/moda_feminina.png",
+					"imageAlt": "Roupas Femininas",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Roupas Femininas</h3>",
+					"description": "<p>Na loja de roupas femininas do site você encontra blusas femininas baratas, calça jeans feminina em promoção, além de roupas sociais femininas que vão estar com desconto na Black Friday Torra.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/masculino",
+					"imageSrc": "https://decoims.com/lojastorra-2/2499d63d-2312-443d-a609-99d43775f4e5/moda_masculina.png",
+					"imageAlt": "Roupas Masculinas",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Roupas Masculinas</h3>",
+					"description": "<p>Aproveite as roupas masculinas para renovar as peças que estão faltando no guarda-roupa: camisa masculina, camiseta e camisa polo vão ser umas das principais escolhas para a Black Friday.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/infantil",
+					"imageSrc": "https://decoims.com/lojastorra-2/c8f8b140-a442-4665-b6f1-e96d33f1e3e9/moda_infantil.png",
+					"imageAlt": "Roupa Infantil",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Roupa Infantil</h3>",
+					"description": "<p>Na Black Friday da Torra você encontra tudo de roupa infantil em promoção: roupa de bebê em promoção, blusa infantil barata, e todo enxoval que as crianças precisam para estar bem vestidas e confortáveis.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/casa",
+					"imageSrc": "https://decoims.com/lojastorra-2/4620bfe4-fe22-4a43-8c93-5fa2bf255187/casa.png",
+					"imageAlt": "Casa",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Casa</h3>",
+					"description": "<p>Na categoria Casa você aproveita achadinhos de roupas de cama na promoção, tudo em cama, mesa e banho, produtos para cozinha e Lar Infantil.</p>"
+				},
+				{
+					"href": "https://lojastorra.com.br/plus-size",
+					"imageSrc": "https://decoims.com/lojastorra-2/6aea8a45-9f57-48e1-a543-1acb58b4a8aa/moda_plus_size.png",
+					"imageAlt": "Moda Plus Size",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Moda Plus Size</h3>",
+					"description": "<p>Aproveite o site e APP Torra para encontrar roupa plus size feminina e roupa plus size masculina. Anote a dica: as blusas plus size baratas vão estar com preço ainda mais especial.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/calcados",
+					"imageSrc": "https://decoims.com/lojastorra-2/a061fa5b-48f7-42c7-b6d8-c517f43237c5/sapatos.png",
+					"imageAlt": "Calçados",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Calçados</h3>",
+					"description": "<p>Os calçados em promoção têm opções para toda a família: calçado feminino, calçado masculino e calçado infantil para todas as idades. Aproveite os descontos e renove a sua sapateira.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/moda-intima",
+					"imageSrc": "https://decoims.com/lojastorra-2/46689448-4083-4b01-bb3e-7f8d6b01694d/moda_intima.png",
+					"imageAlt": "Moda Íntima",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Moda Íntima</h3>",
+					"description": "<p>Aproveite os descontos na categoria de roupa de baixo. Temos roupas íntimas femininas em promoção como calcinha e sutiã e também peças infantis e masculinas como meia e cueca.</p>"
+				},
+				{
+					"href": "https://www.lojastorra.com.br/esporte-e-fitness",
+					"imageSrc": "https://decoims.com/lojastorra-2/fad715dd-7031-47c7-8d65-0b9c828f0223/moda_fitness.png",
+					"imageAlt": "Roupa Fitness",
+					"title": "<h3><span class=\"text-grey-500 text-xs block\">BLACK FRIDAY 2026</span>Roupa Fitness</h3>",
+					"description": "<p>Invista na roupa de treino certa para alcançar os seus objetivos. Veja roupas de academia em promoção como calça legging, top fitness e regata tanto para o público feminino quanto masculino.</p>"
+				}
+			],
+			"appTitle": "<h2>Acompanhe também no<br><strong class=\"text-primary-700 font-black\">APP TORRA</strong></h2>",
+			"appImage": {
+				"src": "https://decoims.com/lojastorra-2/5a9c7b86-fa47-4b26-9ba0-69b5b3c9ba4f/Mobile_Baixe_App-1.webp",
+				"width": 713,
+				"height": 642,
+				"alt": "Baixe Agora o APP e não perca!"
+			},
+			"appStoreUrl": "https://app.lojastorra.com.br/Jsk9/4q0nshem",
+			"faqTitle": "<h2>Dúvidas <strong class=\"text-primary-700 font-black\">FREQUENTES</strong></h2>",
+			"faqItems": [
+				{
+					"question": "<h2>A Lojas Torra é confiável?</h2>",
+					"answer": "Com certeza sim! A Torra tem mais de 30 anos de história e é uma rede varejista de moda com 90 lojas distribuídas em 18 estados brasileiros. A rápida expansão da empresa aconteceu baseada na confiança da comunidade, conquistando a fidelidade de diversas pessoas pelo Brasil inteiro. <br><br>Aqui, você pode comprar seguramente em um site de roupas femininas, masculinas, infantil e roupas plus size, além de calçados e itens para casa por preços baixos com o máximo de facilidade e segurança no processo de compras.<br><br>Fica de olho se você está no site correto (www.lojastorra.com.br) e em nossos selos de criptografia e segurança on-line que ficam na parte de baixo do site."
+				},
+				{
+					"question": "<h2>O que é Black Friday 2026?</h2>",
+					"answer": "A Black Friday Torra é a promoção mais aguardada do ano e simplesmente a melhor época para comprar roupas, oferecendo descontos em diversos produtos do site. Então, o que esperar da Black Friday Torra 2026?<br><ul class=\"list-disc\"><li>Promoção em roupas femininas.</li><li>Promoção em roupas masculinas.</li><li>Promoção em roupas infantis.</li><li>Promoção em roupas plus size.</li><li>Promoções em moda íntima.</li><li>Promoção em moda praia.</li><li>Promoção em calçados.</li><li>Promoção para acessórios.</li><li>Promoção para casa.</li></ul><br>Não perca essa chance! Inscreva-se para ficar por dentro das promoções que vão esquentar o nosso site até a semana da Black Friday 2026."
+				},
+				{
+					"question": "<h2>Quais os produtos mais buscados na Black Friday Torra?</h2>",
+					"answer": "A Torra é reconhecida pelos seus produtos de preço baixo e muitas categorias arrasam na Black Friday. Entre as principais categorias estão:<br>Variados estilos de roupas femininas que englobam blusas, calças, camisas, jeans, vestidos, macacões, moletons, casacos, saias, shorts e bermudas, casacos e jaquetas.<br><br>Além das roupas femininas Black Friday, também recebemos muitas buscas de roupas masculinas: regatas, camisetas, camisas, polos, casacos e jaquetas, moletons, suéter e tricô, jeans, calças em promoção.<br><br>Para as promoções de roupas infantil, temos buscas para roupas para bebê, roupas para meninas e para meninos, roupas juvenil e adolescente.<br><br>Além das nossas roupas plus size, reconhecidas pelo nosso público que sabe que oferecemos grande variedade em blusas, calças, jeans, fitness, macacões, saias, shorts e bermudas, vestidos, casacos e jaquetas, moletons, polos, suéter e tricô.<br><br>As pessoas também aproveitam para buscar ofertas na moda íntima e na moda praia com os body, calcinhas, camisolas, cintas modeladoras, meia calça, meias, pijamas, sutiãs, samba-canção, cueca, pantufas, biquíni, maiô, sunga, saída de banho, chinelos, biquíni plus size, entre vários outros.<br><br>E quem não espera a Black Friday para trocar aqueles sapatinhos mais gastos? A Torra já está preparada com botas, mules, rasteirinhas, sandálias, sapatilhas, scarpin, tênis, chuteiras, sapatênis, sapato social.<br><br>Mas a gente já sabe que não adianta se arrumar inteiro e deixar a casa caidinha, né? Pode vir que separamos os itens de casa mais amados nas nossas Black Friday Torra: cobertores e mantas, colcha, fronha, jogo de cama, porta travesseiro, roupão, toalha de banho, decoração, cortinas, almofadas, tapetes, toalha de mesa."
+				},
+				{
+					"question": "<h2>Quando é a Black Friday Torra 2026?</h2>",
+					"answer": "A data oficial da Black Friday 2026 é 27 de novembro de 2026. Mas a Torra está desde já preparando algo especial para você, nosso cliente.<br><br>Aguarde e prepare-se!"
+				},
+				{
+					"question": "<h2>Como aproveitar as ofertas de Black Friday Torra 2026?</h2>",
+					"answer": "A Black Friday Torra vai estar preparada com estoque recheado dos produtos mais buscados no nosso site, assim você completa o look e decora a sua casa com um precinho bem amigo. Então, nada de dormir no ponto e deixar a data passar, viu?<br>Para aproveitar as ofertas da Black Friday 2026 ao máximo, siga nossas dicas com o passo a passo:<br><br><ol class=\"list-decimal pl-5\"><li>Inscreva-se aqui na página e acompanhe o seu e-mail. Vamos te avisar das promoções, cupons e ofertas de Black Friday.</li><li>Faça o seu Cartão Torra  para aproveitar as condições de pagamento facilitado.</li><li>Baixe o APP Torra para acompanhar mais de perto todas as oportunidades e já fazer a sua lista de favoritos para a nossa Black Friday Torra!</li><li>Fique de olho no site Lojas Torra para descobrir as novas tendências de roupas femininas, roupas masculinas, roupas infantis, roupas plus size, moda praia, moda íntima, calçados, acessórios e itens para casa.</li></ol><br>Pronto, agora é só segurar a ansiedade e esperar a gente te avisar quando a Black Friday Torra começar.<br><br>Se organize e aproveite ao máximo esse momento que acontece apenas uma vez ao ano."
+				},
+				{
+					"question": "<h2>Quais são as formas de pagamento da Torra?</h2>",
+					"answer": "A Black Friday Torra tem várias formas de pagamento para todo mundo poder aproveitar as nossas promoções especiais em roupas, calçados e itens para casa.<br><ul class=\"list-disc\"><li>Parcelamento em até 10x sem juros no Cartão Torra.</li><li>Parcelamento em até 6x sem juros em cartões de outras bandeiras.</li><li>PIX.</li><li>Picpay e do AME – que têm Cashback.</li></ul><br>Aliás, falando no Cartão Torra, você já conhece todos os seus benefícios?<br>Ele oferece 10% de desconto na primeira compra e até 10x sem juros em parcelas mínimas de R$30,00 - bem bacana, né? Faça o seu Cartão Torra desde já e garanta ainda mais condições especiais de pagamento na Black Friday Torra!"
+				},
+				{
+					"question": "<h2>Como funciona o frete Black Friday Torra?</h2>",
+					"answer": "Todas as ofertas da Black Friday Torra já vão estar aplicadas nos produtos, então, é só inserir o seu CEP na hora de finalizar o carrinho e decidir entre o frete do Correios e das transportadoras. Confira se o endereço cadastrado está correto e espere no conforto de casa os seus produtos chegarem!<br>Além disso, temos novidades para cidades que tem loja física da Torra. Escolha a opção Clique e Retire para retirar a sua compra gratuitamente na nossa loja.<br>Se ainda tiver dúvidas sobre o processo de frente e entrega, dê uma olhada na nossa página de política de entrega."
+				},
+				{
+					"question": "<h2>Quais são os canais de atendimento Black Friday Torra?</h2>",
+					"answer": "Você pode conversar com a gente por todos os telefones listados na página de Fale Conosco! <br>O WhatsApp do site da Torra está disponível de segunda a sexta das 8h às 17h no número (11) 4020-9766 – opção 2. Você também pode entrar em contato pelo e-mail.<br>Acompanhe seus pedidos e solicite trocas ou devoluções por qualquer um desses canais."
+				},
+				{
+					"question": "<h2>Qual é a política de Troca e Devolução Black Friday Torra?</h2>",
+					"answer": "Se a peça de roupa não servir  ou simplesmente não gostar do modelo, não se preocupe, a Torra tem uma política para trocas e devoluções na Black Friday 2026<br>O prazo da nossa troca é estendido para 30 dias e você pode realizar uma troca gratuita em cada compra. Além disso, as trocas podem ser realizadas em qualquer unidade da Torra ou no site/APP.<br>Para devoluções, seguimos o código de defesa do consumidor, com prazo de 7 dias após a compra e dentro dos padrões estabelecidos.Para mais informações, temos uma página com explicações mais completas sobre a nossa política de Troca e Devoluções."
+				}
+			],
+			"contactTitle": "<h2><strong class=\"font-extrabold\">FALE</strong><br>CONOSCO</h2>",
+			"contactContent": "<p><a href=\"mailto:contato@lojastorra.com.br\" target=\"_blank\"><strong>Enviar e-mail</strong></a><br><br><strong>(11) 4020-9766</strong><br>Seg a Sexta das 8h às 17h<br>Exceto feriados</p>",
+			"contactBackgroundImage": "https://decoims.com/lojastorra-2/8a33ddd8-afb5-4a36-b11a-533f4b098363/Modelo_Rodape-1.webp",
+			"companyInfo": "<p>Magazine Torra Torra LTDA | CNPJ: 22.685.030/0001-11</p>",
+			"socialLinks": "<a href=\"https://www.instagram.com/lojastorra/\" target=\"_blank\" rel=\"noreferrer\">Instagram</a> <a href=\"https://pt-br.facebook.com/LojasTorra\" target=\"_blank\" rel=\"noreferrer\">Facebook</a> <a href=\"https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg\" target=\"_blank\" rel=\"noreferrer\">YouTube</a> <a href=\"https://br.linkedin.com/company/lojastorra\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a> <a href=\"https://www.tiktok.com/@lojastorra\" target=\"_blank\" rel=\"noreferrer\">TikTok</a>"
 		},
 		{
 			"__resolveType": "footer",

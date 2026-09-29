@@ -1,0 +1,119 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Dashboard - Selos",
+	"path": "/dashboard/seals",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/DashboardHeader.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/SealsDashboard.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/DashboardFooter.tsx",
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"text": "Copyright © 2024, Lojas Torra. Todos os direitos reservados.",
+			"socialNetworkImages": [
+				{
+					"image": {
+						"alt": "Icone instagram",
+						"src": "https://decoims.com/lojastorra-2/0e1e96c7-76d6-405f-8137-403da4c7028e/1742417912319-ef99b22d-c0b9-4390-bed8-9f61a31b4239.svg",
+						"width": 26,
+						"height": 26
+					},
+					"url": "https://www.instagram.com/lojastorra"
+				},
+				{
+					"image": {
+						"alt": "Facebook",
+						"src": "https://decoims.com/lojastorra-2/60500902-8d91-438a-9019-6136c0e462d4/1742417913490-e4fa9444-d60d-4415-82f0-a0a7d1c75a24.svg",
+						"width": 35,
+						"height": 21
+					},
+					"url": "https://www.facebook.com/LojasTorra"
+				},
+				{
+					"image": {
+						"alt": "Youtube icone",
+						"src": "https://decoims.com/lojastorra-2/0b53a55e-4d2c-4ae6-b8e9-f9fb1e5e7b84/1742417914698-cb0b7462-387f-4bba-a676-ce55c181bdd7.svg",
+						"width": 26,
+						"height": 26
+					},
+					"url": "https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg"
+				},
+				{
+					"image": {
+						"alt": "Icone Linkedin",
+						"src": "https://decoims.com/lojastorra-2/d4902abe-9379-44ff-af4e-c31dc7a87818/1742417915871-5fb8ccbb-e743-4241-8caf-b9f63adb237d.svg",
+						"width": 35,
+						"height": 21
+					},
+					"url": "https://www.linkedin.com/company/lojastorra?originalSubdomain=br"
+				}
+			]
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"slug": "/dashboard/seals",
+		"title": "Dashboard - Selos",
+		"description": "",
+		"noIndexing": true
+	},
+	"__settings": {
+		"seo": {
+			"slug": "/dashboard/seals",
+			"title": "Dashboard - Selos",
+			"description": "",
+			"noIndexing": true
+		}
+	},
+	"__cms": {
+		"source": "lojastorra-2",
+		"contentType": "landingPage",
+		"documentId": "817462",
+		"id": "817462",
+		"status": "published",
+		"versionStatus": "published",
+		"sourceOrder": 1,
+		"routePrimary": true,
+		"originalSlug": "/dashboard/seals",
+		"pageKind": "content"
+	}
+}

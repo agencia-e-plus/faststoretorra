@@ -10,6 +10,7 @@ import { PageBlackFriday } from '../components/sections/page-black-friday';
 
 /**
  * @title Page Black Friday - Lojas Torra
+ * @default {"sectionProps":{"mobile":{"marginTop":"0px","marginBottom":"0px"},"desktop":{"marginTop":"0px","marginBottom":"0px"}}}
  */
 export interface Props {
 	/**

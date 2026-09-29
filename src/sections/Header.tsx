@@ -9,6 +9,17 @@ import type { ComponentType } from 'react';
 import { Header } from '../components/sections/header';
 
 /**
+ * @title {{{path}}}
+ */
+export interface HideOnPath {
+	/**
+	 * @title Path
+	 * @description Pathname completo, com barra inicial (ex.: /product-view-analysis)
+	 */
+	path: string;
+}
+
+/**
  * @title Header - Lojas Torra
  */
 export interface Props {
@@ -18,6 +29,11 @@ export interface Props {
 	 * @default true
 	 */
 	skipLazyLoadingSection?: boolean;
+	/**
+	 * @title Ocultar nestas URLs
+	 * @description Pathnames (com `/` inicial) onde o Header da loja não renderiza — use em landings com chrome próprio (ex.: dashboard, Black Friday).
+	 */
+	hideOnPaths?: HideOnPath[];
 	/**
 	 * @title Propriedades da seção
 	 */
