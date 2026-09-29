@@ -45,11 +45,20 @@ export const Header = memo((props: HeaderProps) => {
 					aria-labelledby={`${menuToggleId}-label`}
 				/>
 
-				{/* Top - Mobile & Desktop */}
-				<div className="bg-secondary-700 flex h-8 justify-center overflow-hidden px-4 transition-[max-height] group-data-[micro-header=true]/header:max-h-0 md:h-10">
-					<div className="container-center flex w-full justify-between">
-						<AlertCarousel {...alertCarousel} />
-						<DesktopCustomLinks links={links} />
+				{/*
+				 * Alert bar: o clip (h-0) fica no wrapper externo; a altura real fica no filho.
+				 * Colapsar max-h/h no mesmo nó dos filhos `h-full` zera as imagens no iOS WebKit
+				 * após scroll (só as setas do carrossel reaparecem).
+				 */}
+				<div
+					className="bg-secondary-700 h-8 overflow-hidden transition-[height] duration-200 ease-out group-data-[micro-header=true]/header:h-0 md:h-10"
+					aria-hidden={showMicroHeader || undefined}
+				>
+					<div className="flex h-8 justify-center px-4 md:h-10">
+						<div className="container-center flex w-full justify-between">
+							<AlertCarousel {...alertCarousel} enabled={!showMicroHeader} />
+							<DesktopCustomLinks links={links} />
+						</div>
 					</div>
 				</div>
 

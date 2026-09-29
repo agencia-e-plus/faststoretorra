@@ -16,9 +16,11 @@ export interface AlertCarouselProps {
 	carouselInterval?: number;
 	mobile: BannersConfig;
 	desktop: BannersConfig;
+	/** Desliga autoplay/observers (ex.: barra colapsada no micro-header). */
+	enabled?: boolean;
 }
 
-const alertImageStyle = { height: '100%', width: 'auto', maxHeight: '100%' } as const;
+const alertImageStyle = (height: number) => ({ height: `${height}px`, width: 'auto', maxHeight: '100%' }) as const;
 
 /** Mesmo valor de `--breakpoint-desktop` em tailwind.css. */
 const DESKTOP_MEDIA_QUERY = '(min-width: 1220px)';
@@ -54,6 +56,7 @@ interface AlertCarouselTrackProps {
 const AlertCarouselTrack = ({ id, config, intervalMs, className, enabled }: AlertCarouselTrackProps) => {
 	const { items = [], width, height } = config;
 	const showArrows = items.length > 1;
+	const imageStyle = alertImageStyle(height);
 
 	return (
 		<div id={id} className={twMerge('mx-auto flex h-full justify-center lg:justify-between', className)}>
@@ -72,7 +75,7 @@ const AlertCarouselTrack = ({ id, config, intervalMs, className, enabled }: Aler
 							className="carousel-item h-full w-full items-center justify-center"
 						>
 							<Banner
-								image={{ ...image, width, height, style: alertImageStyle }}
+								image={{ ...image, width, height, style: imageStyle }}
 								link={link}
 								className="flex h-full items-center"
 							/>
@@ -92,7 +95,7 @@ const AlertCarouselTrack = ({ id, config, intervalMs, className, enabled }: Aler
 	);
 };
 
-export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCarouselProps) => {
+export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop, enabled = true }: AlertCarouselProps) => {
 	const id = useId().replace(/:/g, '');
 	const intervalMs = carouselInterval * 1e3;
 	const isDesktop = useIsDesktopViewport();
@@ -104,14 +107,14 @@ export const AlertCarousel = ({ carouselInterval = 5, mobile, desktop }: AlertCa
 				config={mobile}
 				intervalMs={intervalMs}
 				className="desktop:hidden"
-				enabled={isDesktop === false}
+				enabled={enabled && isDesktop === false}
 			/>
 			<AlertCarouselTrack
 				id={`${id}-desktop`}
 				config={desktop}
 				intervalMs={intervalMs}
 				className="desktop:flex hidden"
-				enabled={isDesktop === true}
+				enabled={enabled && isDesktop === true}
 			/>
 		</>
 	);
