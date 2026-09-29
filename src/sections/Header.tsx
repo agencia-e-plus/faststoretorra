@@ -19,6 +19,12 @@ export interface Props {
 	 */
 	skipLazyLoadingSection?: boolean;
 	/**
+	 * @title Desativar Trinio
+	 * @description Quando ativo, o botão Fechar pedido do minicart redireciona para o checkout nativo.
+	 * @default false
+	 */
+	disableTrinioCheckout?: boolean;
+	/**
 	 * @title Propriedades da seção
 	 */
 	sectionProps?: {
