@@ -112,7 +112,7 @@
                 "gaEvent": {
                   "promotionName": "Camisetas Meninos_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=blusas&filter.subcategorias=camisas&filter.subcategorias=regatas&filter.subcategorias=polos&filter.subcategorias=camisetas&page=1"
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=camisetas&genero=menino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/f7e42c3c-c585-4517-98f9-f06575069fd7-10.jpg",
