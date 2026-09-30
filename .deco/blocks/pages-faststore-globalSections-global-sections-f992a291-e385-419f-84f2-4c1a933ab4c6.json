@@ -1029,7 +1029,7 @@
         },
         {
           "type": "js",
-          "src": "//torra-campaign-studio.lovable.app/embed/torra-stories.js?v=20260908-9",
+          "src": "//torra-campaign-studio.lovable.app/embed/torra-stories.js?v=20260930-1",
           "name": "TorraStories",
           "delay": 3500,
           "htmlId": "torrastories"
