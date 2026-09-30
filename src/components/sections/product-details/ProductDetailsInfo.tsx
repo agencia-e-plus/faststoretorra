@@ -214,6 +214,9 @@ export const ProductDetailsInfo = ({
 				<VariantSelector product={product} />
 			</div>
 
+			{/* Container do Torra Stories */}
+			<div data-torra-stories-pdp></div>
+
 			{/* Container do Widget Reverbs */}
 			<button
 				data-reverbs-trigger
