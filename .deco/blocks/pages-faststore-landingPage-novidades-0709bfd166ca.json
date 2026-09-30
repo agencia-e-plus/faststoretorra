@@ -140,7 +140,7 @@
                 "gaEvent": {
                   "promotionName": "Calças, shorts e Saias_novidades"
                 },
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menina&filter.subcategorias=bermudas&filter.subcategorias=calcas&filter.subcategorias=saias&filter.subcategorias=shorts&filter.subcategorias=short-saias&page=1"
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=calcas&subcategorias=shorts&subcategorias=saias&subcategorias=short-saias&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/03b62ec7-f0c6-405d-9c65-3a4f5de5a828-13.jpg",
