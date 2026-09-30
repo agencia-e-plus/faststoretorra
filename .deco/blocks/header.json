@@ -31,6 +31,15 @@
           "link": {
             "url": "/institucional/politica-de-entrega"
           }
+        },
+        {
+          "link": {
+            "url": "https://www.reclameaqui.com.br/premio/votacao/empresa/magazine-torra-torra/"
+          },
+          "image": {
+            "alt": "Vote na Torra no Prêmio Reclame Aqui ",
+            "src": "https://decoims.com/lojastorra-2/2026/09/a1c19cfb-ed60-4d62-9949-272e6d7be228-648x66-mobile.png"
+          }
         }
       ],
       "width": 324,
@@ -55,6 +64,15 @@
           },
           "link": {
             "url": "/institucional/politica-de-entrega"
+          }
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/09/66bcc7a2-bf22-4be7-9f00-fa85695b17d6-1406x80-desk.png",
+            "alt": "Vote na Torra no Prêmio Reclame Aqui"
+          },
+          "link": {
+            "url": "https://www.reclameaqui.com.br/premio/votacao/empresa/magazine-torra-torra/"
           }
         }
       ],
