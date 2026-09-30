@@ -149,7 +149,7 @@
                 "gaEvent": {
                   "promotionName": "Calças e Bermudas Infantil_novidades"
                 },
-                "href": "https://www.lojastorra.com.br/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.genero=menino&filter.subcategorias=calcas&filter.subcategorias=bermudas&page=1"
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=calcas&subcategorias=bermudas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/dae5d8fc-4a30-4c82-af9c-a9cad6b743a8-14.jpg",
