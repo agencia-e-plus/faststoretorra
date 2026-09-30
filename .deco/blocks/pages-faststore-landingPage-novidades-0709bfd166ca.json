@@ -128,7 +128,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/38e01b2c-6b5c-40fb-b4f0-75b16bbfee26-12.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/19c08966-a74e-445c-8e27-bebcd5b01fec-12.jpg",
                 "alt": "Vestidos Infantil",
-                "href": "/novidades?sort=release%3Adesc&filter.productClusterIds=4868&filter.genero=menina&filter.subcategorias=salopetes&filter.subcategorias=vestidos&filter.subcategorias=macacoes",
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
                 "gaEvent": {
                   "promotionName": "Vestidos Infantil_novidades"
                 }
