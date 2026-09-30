@@ -103,6 +103,24 @@ const withAttribution = (productGroupID: string | undefined, context: ListContex
 
 const moneyParams = (items: Item[]) => ({ currency: CURRENCY, value: sumValue(items), items });
 
+export type CheckoutAnalyticsPayload = {
+	currency: typeof CURRENCY;
+	value: number;
+	coupon?: string;
+	items: Item[];
+	shipping_tier?: string;
+	payment_type?: string;
+};
+
+export const sendBeginCheckoutEvent = (payload: CheckoutAnalyticsPayload) =>
+	sendAnalyticsEvent({ name: 'begin_checkout', params: compact(payload) });
+
+export const sendAddShippingInfoEvent = (payload: CheckoutAnalyticsPayload) =>
+	sendAnalyticsEvent({ name: 'add_shipping_info', params: compact(payload) });
+
+export const sendAddPaymentInfoEvent = (payload: CheckoutAnalyticsPayload) =>
+	sendAnalyticsEvent({ name: 'add_payment_info', params: compact(payload) });
+
 export const sendViewItemEvent = ({
 	product,
 	selectedSkuId,
