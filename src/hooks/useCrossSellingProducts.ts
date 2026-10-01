@@ -20,7 +20,7 @@ export const useCrossSellingIds = (crossSellingType: CrossSellingType, product?:
 
 	const { getCrossSellingIds = [] } = data ?? {};
 
-	return { ids: isLoading ? [] : getCrossSellingIds };
+	return { ids: isLoading ? [] : getCrossSellingIds, isLoading: enabled && !!productGroupID && isLoading };
 };
 
 // `enabled: false` skips both requests (ids -> products): with no ids, `useProducts` skips the

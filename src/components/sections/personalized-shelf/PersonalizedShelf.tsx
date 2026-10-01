@@ -160,21 +160,27 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 	const isCrossSellingFallback =
 		fallbackType === 'similars' || fallbackType === 'whosawalsosaw' || fallbackType === 'whoboughtalsobought';
 	const categoryFacets = getCategoryFacets(currentProduct?.breadcrumbList?.itemListElement);
-	const needsProduct = isCrossSellingFallback || fallbackType === 'category';
-	const canUseProductFallback = !!currentProductId && (isCrossSellingFallback || categoryFacets.length > 0);
-	const effectiveFallback: PersonalizedShelfFallbackType =
-		needsProduct && !canUseProductFallback
-			? 'bestsellers'
-			: fallbackType === 'cluster' && !fallback?.clusterId
-				? 'bestsellers'
-				: fallbackType;
+	const canUseProductFallback = !!currentProductId;
+	const wantsCrossSelling = useFallback && isCrossSellingFallback && canUseProductFallback;
 
-	const { ids: crossSellingIds } = useCrossSellingIds(
+	const { ids: crossSellingIds, isLoading: isCrossSellingLoading } = useCrossSellingIds(
 		isCrossSellingFallback ? (fallbackType as 'similars') : 'similars',
 		currentProductId ? ({ isVariantOf: { productGroupID: currentProductId } } as Product) : undefined,
-		useFallback && isCrossSellingFallback && effectiveFallback === fallbackType,
+		wantsCrossSelling,
 	);
 	const crossIds = crossSellingIds.filter((id) => id !== currentProductId).slice(0, limit);
+
+	// Sem cross-selling cadastrado para o produto → mesma categoria → mais vendidos.
+	const effectiveFallback: PersonalizedShelfFallbackType = (() => {
+		if (isCrossSellingFallback) {
+			if (!canUseProductFallback) return 'bestsellers';
+			if (isCrossSellingLoading || crossIds.length > 0) return fallbackType;
+			return categoryFacets.length > 0 ? 'category' : 'bestsellers';
+		}
+		if (fallbackType === 'category' && categoryFacets.length === 0) return 'bestsellers';
+		if (fallbackType === 'cluster' && !fallback?.clusterId) return 'bestsellers';
+		return fallbackType;
+	})();
 
 	const searchProps: SearchProps | undefined = useMemo(() => {
 		if (!visible) return undefined;
@@ -185,6 +191,7 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 			case 'similars':
 			case 'whosawalsosaw':
 			case 'whoboughtalsobought':
+				if (isCrossSellingLoading) return undefined;
 				return { type: 'products', products: crossIds, first: limit };
 			case 'category':
 				return { type: 'advanced', selectedFacets: categoryFacets, first: limit + 1, sort: 'orders_desc' };
@@ -200,6 +207,7 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 		historyIds.join(','),
 		useFallback,
 		effectiveFallback,
+		isCrossSellingLoading,
 		crossIds.join(','),
 		JSON.stringify(categoryFacets),
 		fallback?.clusterId,
@@ -211,7 +219,7 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 	const products = useMemo(() => {
 		const ordered = hasHistory
 			? sortByIds(rawProducts, historyIds)
-			: isCrossSellingFallback && effectiveFallback === fallbackType
+			: isCrossSellingFallback && effectiveFallback === fallbackType && crossIds.length > 0
 				? sortByIds(rawProducts, crossIds)
 				: rawProducts;
 		return ordered
@@ -221,6 +229,7 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 	}, [
 		rawProducts,
 		hasHistory,
+		effectiveFallback,
 		historyIds.join(','),
 		crossIds.join(','),
 		excludeCurrentProduct,
