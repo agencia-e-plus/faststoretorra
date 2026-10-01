@@ -1264,6 +1264,32 @@
       "__resolveType": "Newsletter"
     },
     {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "48px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Seus produtos mais visitados",
+      "pages": [
+        "home"
+      ],
+      "order": "mostViewed",
+      "quantity": 8,
+      "carousel": true,
+      "fallback": {
+        "type": "bestsellers",
+        "title": "Mais vendidos"
+      },
+      "itemListId": "personalized_shelf_home",
+      "itemListName": "Vitrine Personalizada Home",
+      "__resolveType": "site/sections/PersonalizedShelf.tsx"
+    },
+    {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
     }

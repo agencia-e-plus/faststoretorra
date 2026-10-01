@@ -38,6 +38,9 @@ const DescriptionSEOPLP = dynamic(() =>
 	import('./sections/description-seo-plp').then((module) => module.DescriptionSEOPLP),
 );
 const SuggestionsPLP = dynamic(() => import('./sections/suggestions-plp').then((module) => module.SuggestionsPLP));
+const PersonalizedShelf = dynamic(() =>
+	import('./sections/personalized-shelf').then((module) => module.PersonalizedShelf),
+);
 const SearchResult = dynamic(() => import('./sections/search-result').then((module) => module.SearchResult));
 const ProductDetails = dynamic(() => import('./sections/product-details').then((module) => module.ProductDetails));
 const BuyTogether = dynamic(() => import('./sections/buy-together').then((module) => module.BuyTogether));
@@ -100,6 +103,7 @@ export default {
 	SuggestionsPLP,
 	Benefits,
 	ProductShelf,
+	PersonalizedShelf,
 	SearchResult,
 	ProductDetails,
 	BuyTogether,
