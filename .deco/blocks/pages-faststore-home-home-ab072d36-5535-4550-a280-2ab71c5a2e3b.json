@@ -1245,25 +1245,6 @@
       "__resolveType": "site/sections/BannerSlider.tsx"
     },
     {
-      "__resolveType": "BannerNewsCarrousel"
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "__resolveType": "site/sections/KonfidencyReviews.tsx"
-    },
-    {
-      "__resolveType": "Newsletter"
-    },
-    {
       "sectionProps": {
         "mobile": {
           "marginTop": "32px",
@@ -1288,6 +1269,25 @@
       "itemListId": "personalized_shelf_home",
       "itemListName": "Vitrine Personalizada Home",
       "__resolveType": "site/sections/PersonalizedShelf.tsx"
+    },
+    {
+      "__resolveType": "BannerNewsCarrousel"
+    },
+    {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "__resolveType": "site/sections/KonfidencyReviews.tsx"
+    },
+    {
+      "__resolveType": "Newsletter"
     },
     {
       "__resolveType": "footer",
