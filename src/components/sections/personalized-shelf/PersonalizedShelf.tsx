@@ -168,7 +168,7 @@ export const PersonalizedShelf = (props: PersonalizedShelfProps) => {
 		currentProductId ? ({ isVariantOf: { productGroupID: currentProductId } } as Product) : undefined,
 		wantsCrossSelling,
 	);
-	const crossIds = crossSellingIds.filter((id) => id !== currentProductId).slice(0, limit);
+	const crossIds = crossSellingIds.filter((id: string) => id !== currentProductId).slice(0, limit);
 
 	// Sem cross-selling cadastrado para o produto → mesma categoria → mais vendidos.
 	const effectiveFallback: PersonalizedShelfFallbackType = (() => {
