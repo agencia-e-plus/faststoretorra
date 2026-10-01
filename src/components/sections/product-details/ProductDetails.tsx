@@ -9,6 +9,7 @@ import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
 import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
+import { trackProductView } from '../../../sdk/navigation-history';
 
 export type { ProductDetailsProps } from './product-details.types';
 
@@ -41,6 +42,8 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 	const breadcrumbList = useBreadcrumb();
 	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
 	useResetPdpScroll(productKey);
+	// Alimenta a Vitrine Personalizada (produtos mais visitados pelo usuário).
+	useEffect(() => trackProductView(product?.isVariantOf?.productGroupID), [product?.isVariantOf?.productGroupID]);
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
 	const wasNotFound = !isLoading && !product;
 
