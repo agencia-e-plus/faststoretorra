@@ -68,7 +68,7 @@
         },
         {
           "image": {
-            "src": "https://decoims.com/lojastorra-2/2026/09/66bcc7a2-bf22-4be7-9f00-fa85695b17d6-1406x80-desk.png",
+            "src": "https://decoims.com/lojastorra-2/2026/10/23038f1b-cff2-4e63-94d0-799755f96737-vote-reclame_aqui.png",
             "alt": "Vote na Torra no Prêmio Reclame Aqui"
           },
           "link": {
@@ -3589,5 +3589,6 @@
     "goToHome": true,
     "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png"
   },
-  "__resolveType": "site/sections/Header.tsx"
+  "__resolveType": "site/sections/Header.tsx",
+  "disableTrinioCheckout": false
 }
