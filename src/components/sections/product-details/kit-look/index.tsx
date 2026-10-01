@@ -189,7 +189,7 @@ function KitLookPartRow({ part, selectedSkuId, onSelectSku }: KitLookPartRowProp
 								<span className="text-neutral-1 text-lg font-bold">Descrição do Produto</span>
 								<RichText
 									content={description ?? ''}
-									className="prose font-tt-norms text-neutral-1 text-sm"
+									className="prose font-tt-norms text-neutral-1 text-sm [&_p:empty]:h-[1lh]"
 								/>
 							</div>
 						</Modal>

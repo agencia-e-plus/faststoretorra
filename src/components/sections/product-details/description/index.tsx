@@ -27,7 +27,10 @@ export const Description = ({ text }: { text: string }) => {
 				data-expanded={isExpanded ? '' : undefined}
 				className="relative max-h-28 overflow-hidden transition-all duration-300 data-expanded:max-h-fit"
 			>
-				<RichText content={text} className="prose font-tt-norms text-neutral-1 text-sm leading-tight" />
+				<RichText
+					content={text}
+					className="prose font-tt-norms text-neutral-1 text-sm leading-tight [&_p:empty]:h-[1lh]"
+				/>
 				{!isExpanded && (
 					<div className="pointer-events-none absolute bottom-0 left-0 h-12 w-full bg-linear-to-t from-white via-white/60 to-transparent" />
 				)}
