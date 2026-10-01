@@ -170,10 +170,9 @@ body {
 	body {
 		overflow-x: hidden;
 
+		/* `clip` em vez de `hidden`: não cria scroll container, preservando `position: sticky` */
 		@media (min-width: 1024px) {
-			body:has(button[aria-expanded='true']) {
-				overflow-x: unset;
-			}
+			overflow-x: clip;
 		}
 	}
 

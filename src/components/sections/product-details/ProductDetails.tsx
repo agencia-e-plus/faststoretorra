@@ -57,7 +57,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 							</div>
 
 							<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">
-								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
+								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between desktop:sticky desktop:top-25">
 									<ProductDetailsGallery product={product} />
 								</div>
 
