@@ -140,6 +140,126 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/e903fc54-398a-42fb-bbf1-5fc8cd0e8a26-570x650px-mob.jpg",
           "alt": "Snoopy a partir de R$29,99",
           "href": "/snoopy"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "lp-dia-das-criancas_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/b8a87c9f-3675-4831-abf5-12dc3bafb2ec-1920x550_brinde_desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/fbb4e4d6-0526-4e9e-bd46-0f45ad6f0760-570_650_brinde_app.jpg",
+          "alt": "Dia das Crianças",
+          "href": "/dia-das-criancas"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Pequenos Fashionistas_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/000aa32d-38a0-4a0f-878e-3c76fcd989c9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/6287bcd6-2ce1-472a-b973-790960e3da44-570x650px-mobile.jpg",
+          "alt": "Pequenos Fashionistas a partir de R$12,99",
+          "href": "/5922?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Primavera Verão a partir de R$29,99_rotativo3",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/3530b819-d8fe-423b-bbeb-6276beef6c9e-1920x550px-copiar-3.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/859125ee-11da-4713-ba6d-2c4c3e7cbac4-570x650px-mobile-copiar.jpg",
+          "alt": "Primavera Verão a partir de R$29,99",
+          "href": "/5920?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans pra toda família a partir de R$39,99_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/af232fd9-6007-418f-9aca-20ad881acd55-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/46e7c095-12c8-4ddc-b6b4-b5a8f3a88466-570x650px-mobile.jpg",
+          "alt": "Jeans pra toda família a partir de R$39,99",
+          "href": "/jeans"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Calçados a partir de R$29,99_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/e54b3052-4453-4f41-b3fd-d3f5c9ddf0ea-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/0059cc0b-e71b-44b4-918e-25dd7ea81c7b-570x650px-mobile.jpg",
+          "alt": "Calçados a partir de R$29,99",
+          "href": "/calcados"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Tudo para o Lar a partir de R$9,99_rotativo6",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-05T11:59:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/f0660af6-2c8a-4557-806d-4de2bc8b7712-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bbb47048-dd02-4437-9c0f-721c5a9e4fe6-570x650px-mobile.jpg",
+          "alt": "Tudo para o Lar a partir de R$9,99",
+          "href": "/casa"
         }
       ],
       "interval": 0,
