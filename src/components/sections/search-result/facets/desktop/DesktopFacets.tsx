@@ -3,6 +3,15 @@ import { useSearchResultContext } from '../../SearchResultContext';
 import type { Facet, SelectedFacet } from '../../../../../hooks/usePLPContext';
 import { Icon } from '../../../../ui/Icon';
 import { formatPrice } from '../../../../../sdk/format';
+import {
+	formatPriceRangeLabel,
+	isPriceFacet,
+	parsePriceFacetValue,
+	readPriceRanges,
+	resolvePriceFilterMode,
+	type PriceFilterMode,
+} from '../../../../../sdk/vtex/search/priceFacet';
+import { PriceRanges } from '../PriceRanges';
 import RangePicker from '../RangePicker';
 import { FacetFilterValues, type MatcherFilters } from './FacetFilterValues';
 import {
@@ -26,6 +35,7 @@ type SelectedFacetChip = {
 export type DesktopFacetsProps = {
 	filterSetup?: FilterSetup[];
 	matchersFilters?: MatcherFilters[];
+	priceFilter?: PriceFilterMode;
 	variant?: 'sidebar' | 'drawer';
 	onClose?: () => void;
 };
@@ -69,6 +79,15 @@ const DesktopFacetsSkeleton = ({ variant }: { variant: 'sidebar' | 'drawer' }) =
 	return <aside className="desktop:block hidden w-min min-w-[253px]">{panel}</aside>;
 };
 
+function rangeFacetIsActive(
+	facet: Extract<Facet, { __typename: 'StoreFacetRange' }>,
+	selectedFacets: SelectedFacet[],
+): boolean {
+	if (selectedFacets.some((selected) => selected.key === facet.key)) return true;
+
+	return facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute;
+}
+
 function FacetRangeBlock({
 	facet,
 	onApply,
@@ -99,11 +118,21 @@ function FacetRangeBlock({
 export const DesktopFacets = ({
 	filterSetup,
 	matchersFilters = [],
+	priceFilter,
 	variant = 'sidebar',
 	onClose,
 }: DesktopFacetsProps) => {
-	const { availableFacets, selectedFacets, toggleFacet, removeFacet, removeAllFacets, setRangeFacet, isLoading } =
-		useSearchResultContext();
+	const priceFilterMode = resolvePriceFilterMode(priceFilter);
+	const {
+		availableFacets,
+		selectedFacets,
+		toggleFacet,
+		removeFacet,
+		removeAllFacets,
+		setRangeFacet,
+		togglePriceRange,
+		isLoading,
+	} = useSearchResultContext();
 	const currentPath = useClientPathname();
 	/** Preferência do usuário ao abrir/fechar accordion — evita o `open={false}` forçar fechar no re-render após aplicar filtro. */
 	const [userOpenState, setUserOpenState] = useState<Record<string, boolean>>({});
@@ -117,7 +146,7 @@ export const DesktopFacets = ({
 
 			const hasSelectedValues =
 				facet.__typename === 'StoreFacetRange'
-					? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
+					? rangeFacetIsActive(facet, selectedFacets)
 					: selectedFacets.some((sf) => sf.key === facet.key) ||
 						(facet.__typename === 'StoreFacetBoolean' && facet.values.some((v) => v.selected));
 
@@ -131,6 +160,21 @@ export const DesktopFacets = ({
 		const booleanFacets = availableFacets.filter((f): f is BooleanFacet => f.__typename === 'StoreFacetBoolean');
 		const byKey = new Map(booleanFacets.map((f) => [f.key, f]));
 		const acc: SelectedFacetChip[] = [];
+
+		if (priceFilterMode === 'ranges') {
+			for (const sf of selectedFacets) {
+				if (!isPriceFacet(sf)) continue;
+				const parsed = parsePriceFacetValue(sf.value);
+				if (!parsed) continue;
+				if (acc.some((chip) => chip.key === sf.key && chip.value === sf.value)) continue;
+				acc.push({
+					key: sf.key,
+					value: sf.value,
+					label: formatPriceRangeLabel(parsed.from, parsed.to),
+					category: 'Preço',
+				});
+			}
+		}
 
 		for (const sf of selectedFacets) {
 			if (sf.key === 'available' || isHiddenStorefrontFacet(sf)) continue;
@@ -149,7 +193,7 @@ export const DesktopFacets = ({
 		}
 
 		return acc.filter((c) => c.category !== 'available');
-	}, [availableFacets, selectedFacets]);
+	}, [availableFacets, priceFilterMode, selectedFacets]);
 
 	const onToggleBoolean = (key: string, value: string) => toggleFacet({ key, value });
 
@@ -217,7 +261,7 @@ export const DesktopFacets = ({
 				{visibleFacets.map((facet, index) => {
 					const hasSelectedValues =
 						facet.__typename === 'StoreFacetRange'
-							? facet.min.selected !== facet.min.absolute || facet.max.selected !== facet.max.absolute
+							? rangeFacetIsActive(facet, selectedFacets)
 							: selectedFacets.some((sf) => sf.key === facet.key) ||
 								(facet.__typename === 'StoreFacetBoolean' && facet.values.some((v) => v.selected));
 
@@ -258,10 +302,20 @@ export const DesktopFacets = ({
 								</summary>
 
 								{facet.__typename === 'StoreFacetRange' ? (
-									<FacetRangeBlock
-										facet={facet}
-										onApply={(min, max) => setRangeFacet(facet.key, min, max)}
-									/>
+									priceFilterMode === 'ranges' && isPriceFacet(facet) && readPriceRanges(facet).length > 0 ? (
+										<PriceRanges
+											facetKey={facet.key}
+											facetLabel={facet.label}
+											ranges={readPriceRanges(facet)}
+											selectedFacets={selectedFacets}
+											onToggle={(from, to) => togglePriceRange(facet.key, from, to)}
+										/>
+									) : (
+										<FacetRangeBlock
+											facet={facet}
+											onApply={(min, max) => setRangeFacet(facet.key, min, max)}
+										/>
+									)
 								) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (
 									<FacetFilterValues
 										facet={facet}

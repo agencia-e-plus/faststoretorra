@@ -12,11 +12,13 @@ import { GalleryLayoutProvider, useGalleryLayout } from './GalleryLayoutContext'
 import { FloatingControls } from './FloatingControls';
 import { useDevice } from '../../../hooks/useDevice';
 import type { FilterSetup } from './filterSetup';
+import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
 import { getAlgoliaHitInsight } from '../../../sdk/algolia';
 import { getSearchPageHref } from '../../../sdk/search/searchPageUrl';
 
 export interface ProductGalleryProps {
 	filterSetup?: FilterSetup[];
+	priceFilter?: PriceFilterMode;
 	floatingControls?: boolean;
 	renderModalBuy?: boolean;
 	renderSimilars?: boolean;
@@ -72,6 +74,7 @@ const ProductCardSkeleton = () => (
 
 const ProductGalleryContent = ({
 	filterSetup,
+	priceFilter = 'ranges',
 	floatingControls = true,
 	renderModalBuy = false,
 	renderSimilars = true,
@@ -114,7 +117,7 @@ const ProductGalleryContent = ({
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
 			{paginationLinkTags.length > 0 ? <NextSeo additionalLinkTags={paginationLinkTags} /> : null}
-			<DesktopFacets filterSetup={filterSetup} />
+			<DesktopFacets filterSetup={filterSetup} priceFilter={priceFilter} />
 			<div className="flex min-w-0 flex-1 flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
 					<div className="flex w-full justify-between px-2 lg:px-0">
@@ -180,7 +183,7 @@ const ProductGalleryContent = ({
 				</div>
 			</div>
 
-			{floatingControls ? <FloatingControls filterSetup={filterSetup} /> : null}
+			{floatingControls ? <FloatingControls filterSetup={filterSetup} priceFilter={priceFilter} /> : null}
 		</div>
 	);
 };

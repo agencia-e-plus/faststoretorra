@@ -13108,6 +13108,14 @@
             "nullable": true,
             "title": "Categorias (busca sem resultado)"
           },
+          "priceFilter": {
+            "type": "string",
+            "enum": ["ranges", "slider"],
+            "nullable": true,
+            "title": "Filtro de preço",
+            "description": "Como o preço aparece nas PLPs e páginas semelhantes. Faixas usa os intervalos originais da VTEX. Slider usa o intervalo contínuo.",
+            "default": "ranges"
+          },
           "filterSetup": {
             "type": "array",
             "items": {

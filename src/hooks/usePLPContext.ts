@@ -29,6 +29,7 @@ import {
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
 import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
+import { formatPriceFacetValue, priceFacetValuesMatch } from '../sdk/vtex/search/priceFacet';
 import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
@@ -57,6 +58,7 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	removeFacet: () => {},
 	removeAllFacets: () => {},
 	setRangeFacet: () => {},
+	togglePriceRange: () => {},
 	loadNextProducts: () => {},
 	loadPreviousProducts: () => {},
 	hasNextPage: false,
@@ -84,6 +86,8 @@ export type ContextData = {
 	removeFacet: (facet: SelectedFacet) => void;
 	removeAllFacets: () => void;
 	setRangeFacet: (facetKey: string, min: number, max: number) => void;
+	/** Seleciona uma faixa original da VTEX. Clicar de novo na mesma faixa remove o filtro. */
+	togglePriceRange: (facetKey: string, from: number, to: number) => void;
 	loadNextProducts: () => void;
 	loadPreviousProducts: () => void;
 	hasNextPage: boolean;
@@ -443,6 +447,24 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		[setState, state, selectedFacets],
 	);
 
+	const togglePriceRange = useCallback(
+		(facetKey: string, from: number, to: number) => {
+			const existing = selectedFacets.find(
+				(facet) => facet.key === facetKey && priceFacetValuesMatch(facet.value, from, to),
+			);
+
+			setFetchPage(null);
+			setState({
+				...state,
+				selectedFacets: existing
+					? coreRemoveFacet(selectedFacets, existing)
+					: coreSetFacet(selectedFacets, { key: facetKey, value: formatPriceFacetValue(from, to) }, true),
+				page: 0,
+			});
+		},
+		[setState, state, selectedFacets],
+	);
+
 	const loadNextProducts = useCallback(() => {
 		if (isPaging || !hasNextPage) return;
 		setFetchPage(nextPage);
@@ -478,6 +500,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		removeFacet,
 		removeAllFacets,
 		setRangeFacet,
+		togglePriceRange,
 		loadNextProducts,
 		loadPreviousProducts,
 		hasNextPage,

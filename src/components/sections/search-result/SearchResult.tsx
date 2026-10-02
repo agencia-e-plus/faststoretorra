@@ -18,6 +18,7 @@ import { hasActivePlpFilters } from '../../../utils/hasActivePlpFilters';
 import { ModalBuy } from '../../common/product-card/modal-buy';
 import { ModalSimilars } from '../../common/product-card/similars-drawer';
 import type { FilterSetup } from './filterSetup';
+import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
 
 export type { FilterSetup, FilterSetupConfig } from './filterSetup';
 
@@ -36,6 +37,8 @@ export interface SearchResultProps {
 	renderModalBuy?: boolean;
 	renderModalSimilars?: boolean;
 	filterSetup?: FilterSetup[];
+	/** Faixas originais da VTEX ou slider contínuo. Omissão = faixas. */
+	priceFilter?: PriceFilterMode;
 	skipLazyLoadingSection?: boolean;
 }
 
@@ -48,6 +51,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		renderModalBuy = true,
 		renderModalSimilars = true,
 		filterSetup,
+		priceFilter = 'ranges',
 		searchProps,
 	} = props;
 	const { asPath } = useRouter();
@@ -113,6 +117,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						{showProductGallery ? (
 							<ProductGallery
 								filterSetup={filterSetup}
+								priceFilter={priceFilter}
 								floatingControls={floatingControls}
 								renderModalBuy={renderModalBuy}
 								renderSimilars={renderModalSimilars}

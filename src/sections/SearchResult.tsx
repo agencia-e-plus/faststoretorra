@@ -83,6 +83,19 @@ export interface Props {
 	 */
 	notFoundBanners?: CategoriaBuscaVazia[];
 	/**
+	 * @title Filtro de preço
+	 * @description Como o preço aparece nas PLPs e páginas semelhantes. Faixas usa os intervalos originais da VTEX. Slider usa o intervalo contínuo.
+	 * @default ranges
+	 */
+	priceFilter?:
+		| /**
+		 * @title Faixas de preço
+		 */
+		'ranges' /**
+		 * @title Slider
+		 */
+		| 'slider';
+	/**
 	 * @title Filtros (ordem e visibilidade)
 	 * @description Lista ordenada de facets da PLP: posição na sidebar e regras para ocultar ou abrir expandido por URL (paridade filterSetup Deco).
 	 */

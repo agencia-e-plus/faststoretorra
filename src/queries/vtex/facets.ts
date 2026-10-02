@@ -31,6 +31,12 @@ export const GET_INTELLIGENT_SEARCH_FACETS_QUERY = gql(`
         selected
         absolute
       }
+      ranges {
+        from
+        to
+        quantity
+        selected
+      }
       __typename
     }
     ... on StoreFacetBoolean {

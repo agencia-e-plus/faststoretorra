@@ -1,3 +1,20 @@
+"""
+Faixa discreta de preço como a Intelligent Search envia em facets do tipo PRICERANGE.
+"""
+type IntelligentSearchPriceRange {
+	from: Float!
+	to: Float!
+	quantity: Int!
+	selected: Boolean!
+}
+
+extend type StoreFacetRange {
+	"""
+	Faixas originais do facet (não colapsadas em min/max).
+	"""
+	ranges: [IntelligentSearchPriceRange!]!
+}
+
 extend type Query {
 	"""
 	Retorna os facets disponíveis via VTEX Intelligent Search API (`GET /facets/{facets}`).

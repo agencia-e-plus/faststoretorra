@@ -5,12 +5,14 @@ import { DesktopFacets } from './facets';
 import { LayoutSwitcher } from './LayoutSwitcher';
 import { SortSelectorMobile } from './sort';
 import type { FilterSetup } from './filterSetup';
+import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
 
 export type FloatingControlsProps = {
 	filterSetup?: FilterSetup[];
+	priceFilter?: PriceFilterMode;
 };
 
-export const FloatingControls = ({ filterSetup }: FloatingControlsProps) => {
+export const FloatingControls = ({ filterSetup, priceFilter = 'ranges' }: FloatingControlsProps) => {
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
 
 	useEffect(() => {
@@ -52,7 +54,12 @@ export const FloatingControls = ({ filterSetup }: FloatingControlsProps) => {
 				onClose={() => setIsFilterOpen(false)}
 				className="desktop:[&_.modal-box]:max-w-[25vw] z-60 [&_.modal-backdrop]:bg-black/50 [&_.modal-box]:absolute [&_.modal-box]:top-0 [&_.modal-box]:right-0 [&_.modal-box]:h-full [&_.modal-box]:max-h-none [&_.modal-box]:w-full [&_.modal-box]:max-w-full [&_.modal-box]:overflow-y-auto [&_.modal-box]:bg-white"
 			>
-				<DesktopFacets filterSetup={filterSetup} variant="drawer" onClose={() => setIsFilterOpen(false)} />
+				<DesktopFacets
+					filterSetup={filterSetup}
+					priceFilter={priceFilter}
+					variant="drawer"
+					onClose={() => setIsFilterOpen(false)}
+				/>
 			</Modal>
 		</div>
 	);
