@@ -80,7 +80,7 @@
           "srcMobile": "https://decoims.com/lojastorra-2/2026/09/16fb4fa0-5310-46d0-8f57-3a7a0c9c9d3f-menor-mobile-urbano.jpg",
           "srcDesktop": "https://decoims.com/lojastorra-2/2026/09/28a07cbc-f704-42c5-aa39-668646a8898f-menor-web-urbano.jpg",
           "alt": "Urbano",
-          "href": "/jeans/feminino-jeans?page=1&sort=price%3Adesc",
+          "href": "/5556?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1",
           "gaEvent": {
             "eventType": "both",
             "promotionName": "jeans_lp-tendencias"
@@ -208,13 +208,15 @@
         "src": "https://decoims.com/lojastorra-2/2026/09/b3a6b1ef-a8e2-48fc-8bd5-ea26e226e668-vestido.avif"
       },
       "alt": "Vestidos da Estação",
-      "href": "/tendencias-de-moda",
+      "href": "/feminino/vestidos-e-macacoes",
       "sectionProps": {
         "desktop": {
-          "marginTop": "40px"
+          "marginTop": "40px",
+          "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "20px"
+          "marginTop": "20px",
+          "marginBottom": "0px"
         }
       }
     },
