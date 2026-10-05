@@ -35,7 +35,9 @@
 					"title": "Roupas de Verão",
 					"description": "<p><br></p>"
 				}
-			]
+			],
+			"skipLazyLoadingSection": true,
+			"priceFilter": "ranges"
 		},
 		{
 			"__resolveType": "site/sections/SuggestionsPLP.tsx",
