@@ -1,152 +1,257 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Livelo",
-	"path": "/livelo",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Livelo",
-					"url": "/livelo"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "cluster",
-				"clusterId": "4868",
-				"first": 36,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": "Livelo: Compre e pontue",
-					"description": "<p></p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						},
-						{
-							"href": "*",
-							"title": "Tênis preto"
-						},
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": "Livelo",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Livelo",
+  "path": "/livelo",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "mode": "1920x550 | 570x650",
+      "skipLazyLoadingSection": true,
+      "groups": [
+        {
+          "label": "OUTUBRO",
+          "images": [
+            {
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/94004533-bf67-47d5-9849-a7b0e31f5e47-570x650px-mobile-copiar-4.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/23dcee43-72ce-482e-8a19-a83e7471dd42-1920x550px-copiar-4.jpg",
+              "alt": "Especial crianças Lojas Torra | Oferta 8:1 ",
+              "gaEvent": {
+                "promotionName": "Especial crianças Lojas Torra | Oferta 8:1 "
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "start": "2026-07-05T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2026-10-08T02:59:00.000Z"
+                  }
+                ]
+              }
+            },
+            {
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/986fe274-822d-4064-b114-ff136cef4d28-570x650px-mobile-copiar-6.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/b10d7411-0fe9-43e9-a634-8a523ebaa82b-1920x550px-copiar-2.jpg",
+              "alt": "10/10 Especial 10:1 | Oferta 10:1 em todo site",
+              "gaEvent": {
+                "promotionName": "10/10 Especial 10:1 | Oferta 10:1 em todo site"
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "start": "2026-10-10T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2026-10-11T02:59:00.000Z"
+                  }
+                ]
+              }
+            },
+            {
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/3be48a2c-2d07-4a6a-8ee1-af27205f306c-570x650px-mobile-copiar-8.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/44963f5c-1864-422a-87e8-26264cad7e07-1920x550px-copiar-7.jpg",
+              "alt": "Clube Livelo Day | Oferta Clube 8:1 Base 6:1",
+              "gaEvent": {
+                "promotionName": "Clube Livelo Day | Oferta Clube 8:1 Base 6:1"
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "start": "2026-10-20T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2026-10-22T02:59:00.000Z"
+                  }
+                ]
+              }
+            },
+            {
+              "alt": "Festival de pontos | Oferta Clube 8:1 Base 6:1",
+              "gaEvent": {
+                "promotionName": "Festival de pontos | Oferta Clube 8:1 Base 6:1"
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "start": "2026-10-28T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2026-10-30T02:59:00.000Z"
+                  }
+                ]
+              },
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/e8275a95-2662-46c0-871d-aeb119d2cc24-570x650px-mobile-copiar-5.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/8712bc5a-84d9-4ecd-a07f-14f640f6e653-1920x550px-copiar-5.jpg"
+            },
+            {
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/452d4d31-31b9-4780-9713-8f70eee64907-1920x550px-copiar-6.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/0f8272c9-c70a-4b76-baaf-adbd9977d3c3-570x650px-mobile-copiar-7.jpg",
+              "alt": "Especial Torra | Oferta 6:1",
+              "gaEvent": {
+                "promotionName": "Especial Torra | Oferta 6:1"
+              },
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "start": "2026-10-30T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2026-11-03T02:59:00.000Z"
+                  }
+                ]
+              }
+            }
+          ],
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/livelo$"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Livelo",
+          "url": "/livelo"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "4868",
+        "first": 36,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": "Livelo: Compre e pontue",
+          "description": "<p></p>"
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Livelo",
+    "description": ""
+  }
 }
