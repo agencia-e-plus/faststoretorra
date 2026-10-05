@@ -1245,13 +1245,13 @@
       "title": "Esporte",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5917?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        "href": "/5688?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
-      "itemListId": "Esporte_home_bottom",
-      "itemListName": "Esporte_Home Button",
+      "itemListId": "Tá em alta_home_bottom",
+      "itemListName": "Tá em alta_Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5917",
+        "clusterId": "5688",
         "first": 9,
         "sort": "release_desc"
       },
