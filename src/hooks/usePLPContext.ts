@@ -6,7 +6,7 @@ import {
 	removeFacet as coreRemoveFacet,
 	setFacet as coreSetFacet,
 } from '@faststore/sdk';
-import type { Filter_FacetsFragment } from '@faststore/core/api';
+import type { IntelligentSearch_FacetsFragment } from '@faststore/core/api';
 import { useFacets } from './useFacets';
 import { useProducts } from './useProducts';
 import { useAlgoliaListing } from './useAlgoliaListing';
@@ -34,7 +34,7 @@ import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
 
-export type Facet = Filter_FacetsFragment;
+export type Facet = IntelligentSearch_FacetsFragment;
 export type SelectedFacet = IStoreSelectedFacet;
 
 export type SearchSort = SearchState['sort'];

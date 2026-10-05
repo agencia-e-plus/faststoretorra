@@ -2,16 +2,16 @@ import { useMemo, useRef } from 'react';
 import { useQuery_unstable as useQuery } from '@faststore/core/experimental';
 import {
 	GetIntelligentSearchFacetsDocument,
-	type Filter_FacetsFragment,
 	type GetIntelligentSearchFacetsQuery,
 	type GetIntelligentSearchFacetsQueryVariables,
+	type IntelligentSearch_FacetsFragment,
 } from '@faststore/core/api';
 
 type QueryOptions = Parameters<
 	typeof useQuery<GetIntelligentSearchFacetsQuery, GetIntelligentSearchFacetsQueryVariables>
 >[2];
 
-export type Facet = Filter_FacetsFragment;
+export type Facet = IntelligentSearch_FacetsFragment;
 
 export const useFacetsQuery = (variables: GetIntelligentSearchFacetsQueryVariables, options?: QueryOptions) => {
 	return useQuery<GetIntelligentSearchFacetsQuery, GetIntelligentSearchFacetsQueryVariables>(

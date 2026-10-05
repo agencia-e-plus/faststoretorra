@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Filter_FacetsFragment, IStoreSelectedFacet } from '@faststore/core/api';
+import type { IntelligentSearch_FacetsFragment, IStoreSelectedFacet } from '@faststore/core/api';
 import type { SearchState } from '@faststore/sdk';
 import {
 	buildAlgoliaInsights,
@@ -30,7 +30,7 @@ export type UseAlgoliaListingResult = {
 	isLoading: boolean;
 	products: Product[];
 	totalCount: number;
-	availableFacets: Filter_FacetsFragment[];
+	availableFacets: IntelligentSearch_FacetsFragment[];
 	algoliaInsights: AlgoliaInsights | null;
 };
 
