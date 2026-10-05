@@ -83,7 +83,7 @@
       "searchProps": {
         "type": "cluster",
         "clusterId": "165",
-        "first": 40,
+        "first": 36,
         "sort": "release_desc"
       },
       "sectionProps": {
@@ -102,7 +102,9 @@
           "title": "Outlet",
           "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
