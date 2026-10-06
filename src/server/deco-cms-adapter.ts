@@ -1,6 +1,5 @@
-import type { Blocks, Client, CMS, CMSError } from '@decocms/blocks';
+import type { Blocks, Client, CMS, CMSError, DraftPointer, Snapshot } from '@decocms/blocks';
 
-import { type ContentLoader, type ContentSnapshot, createContentLoader, type ParsedDraftPointer } from './deco-draft';
 import { draftPointerForBranch, patchNextPreviewForDraft } from './deco-draft-next-patch';
 import { testUrlPattern } from '../sdk/matcher/url';
 import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
@@ -18,7 +17,7 @@ type FastStoreSection = { $componentKey: string; data: Record<string, unknown>; 
 export type DecoRuntime = {
 	blocks: Blocks;
 	createCMS: (config: Parameters<typeof import('@decocms/blocks').createCMS>[0]) => CMS;
-	parseDraftPointer: (raw: string) => ParsedDraftPointer | null;
+	parseDraftPointer: (raw: string) => DraftPointer | null;
 };
 
 type CmsMetadata = {
@@ -325,12 +324,14 @@ type IndexedPage = {
 	docId: string;
 	key: string;
 	slug: string | null;
+	/** What to resolve, when not the saved block `key`: a page that only a draft has. */
+	target?: PageBlock;
 	type: string;
 };
 
 export type DecoCmsHandler = {
-	// `draftPointer` is a pointer `cms.draftPointer` allowed: it resolves against the draft the
-	// loader pulls instead of the release; omitted, or a draft that can't load → the release.
+	// `draftPointer` is a pointer `cms.draftPointer` allowed: it resolves against that draft (its
+	// changes over the release) instead; omitted, or a draft that can't load → the release.
 	// `matcherPath` is the storefront URL the request is for (PLP templates share one CMS doc
 	// across many slugs).
 	getEntryById(entryId: string, draftPointer?: string | null, matcherPath?: string): Promise<PageContent | null>;
@@ -366,9 +367,9 @@ function globalSectionsBlockId(blocks: Record<string, unknown>): string | null {
 	return isRecord(blocks[SITE_BLOCK_ID]) ? SITE_BLOCK_ID : null;
 }
 
-/** Build the CMS page index (by docId + ordered list) from a blocks map. */
-function indexPages(blocks: Record<string, unknown>): { byId: Map<string, IndexedPage>; pages: IndexedPage[] } {
-	const pages: IndexedPage[] = Object.entries(blocks)
+/** The CMS page index (in content order) of a blocks map. */
+function indexPages(blocks: Record<string, unknown>): IndexedPage[] {
+	return Object.entries(blocks)
 		.filter(([key, value]) => key.startsWith('pages-') && isRecord(value))
 		.map(([key, value]) => ({ key, block: value as PageBlock }))
 		.filter(({ block }) => contentTypeFor(block) !== null && typeof block.path === 'string')
@@ -379,33 +380,48 @@ function indexPages(blocks: Record<string, unknown>): { byId: Map<string, Indexe
 			slug: slugFor(block),
 			type: contentTypeFor(block)!,
 		}));
-	return { byId: new Map(pages.map((page) => [page.docId, page])), pages };
 }
 
 function cmsErrorMessage(error: CMSError): string {
 	return `${error.code} at ${JSON.stringify(error.path)}: ${error.message}`;
 }
 
+/** The type of the saved pages (`website/pages/Page.tsx`). */
+const PAGE_TYPE = 'website/pages/Page.tsx';
+
 export interface DecoCmsHandlerOptions {
-	/** Defaults to global `fetch` (draft decofiles). Injected in tests. */
-	fetchImpl?: typeof fetch;
-	env?: Record<string, string | undefined>;
+	/**
+	 * The hosts a draft pointer may name (`createCMS({ preview: { sources } })`); the SDK's
+	 * default, `studio.decocms.com`, when unset. From `DECO_PREVIEW_SOURCES` (comma-separated).
+	 */
+	previewSources?: string[];
+}
+
+/** `DECO_PREVIEW_SOURCES`: extra Studio API hosts drafts may come from (a local Studio, the parity stub). */
+function previewSourcesFromEnv(env: Record<string, string | undefined> = process.env): string[] | undefined {
+	const sources = (env.DECO_PREVIEW_SOURCES ?? '')
+		.split(',')
+		.map((source) => source.trim())
+		.filter(Boolean);
+	return sources.length > 0 ? sources : undefined;
 }
 
 export function createDecoCmsHandler(
-	initial: ContentSnapshot,
+	initial: Snapshot,
 	runtime: DecoRuntime,
 	options: DecoCmsHandlerOptions = {},
 ): DecoCmsHandler {
-	const loader: ContentLoader = createContentLoader(initial, {
-		parseDraftPointer: runtime.parseDraftPointer,
-		fetchImpl: options.fetchImpl,
-		env: options.env,
-	});
+	// The release: the content this build bundled, swapped in place by the dev watcher. Drafts
+	// aren't this loader's business: `cms.forDraft(pointer)` fetches the draft's changes from the
+	// Studio and layers them over this release.
+	let release = initial;
 	const cms = runtime.createCMS({
 		blocks: runtime.blocks,
-		content: loader,
-		preview: { hosts: PREVIEW_HOST_CAP },
+		content: { load: async () => release },
+		preview: {
+			hosts: PREVIEW_HOST_CAP,
+			...(options.previewSources ? { sources: options.previewSources } : {}),
+		},
 		// v7 sent no Deco telemetry from this store; OTLP export stays off until it's wanted.
 		telemetry: false,
 	});
@@ -417,10 +433,9 @@ export function createDecoCmsHandler(
 		.revision()
 		.then(() => undefined);
 
-	// A resolution "view" over one content revision: the raw page index (a `client.list`
-	// result has no saved-block names, and the page's `__cms`/`__settings` are read raw), a
-	// memoised resolve cache, and the resolved global sections. A revision never changes, so
-	// a view lives as long as its snapshot does.
+	// A resolution "view" over one content revision: the page index (the page's `__cms` /
+	// `__settings` are read raw, and FastStore addresses pages by ids derived from their saved
+	// names), a memoised resolve cache, and the resolved global sections.
 	type View = {
 		byId: Map<string, IndexedPage>;
 		cache: Map<string, Promise<ResolvedDoc>>;
@@ -428,49 +443,77 @@ export function createDecoCmsHandler(
 		globalSectionsId: string | null;
 		pages: IndexedPage[];
 	};
-	const views = new WeakMap<ContentSnapshot, View>();
+	const newView = (pages: IndexedPage[], globalSectionsId: string | null): View => ({
+		byId: new Map(pages.map((page) => [page.docId, page])),
+		cache: new Map(),
+		globalSections: null,
+		globalSectionsId,
+		pages,
+	});
 
-	const viewOf = (snapshot: ContentSnapshot): View => {
-		let view = views.get(snapshot);
-		if (!view) {
-			const { byId, pages } = indexPages(snapshot.blocks);
-			view = {
-				byId,
-				cache: new Map(),
-				globalSections: null,
-				globalSectionsId: globalSectionsBlockId(snapshot.blocks),
-				pages,
+	// The release's view, rebuilt when the release changes (a revision never changes).
+	let releaseView: { snapshot: Snapshot; view: View } | null = null;
+	const viewOfRelease = (): View => {
+		if (releaseView?.snapshot !== release) {
+			releaseView = {
+				snapshot: release,
+				view: newView(indexPages(release.blocks), globalSectionsBlockId(release.blocks)),
 			};
-			views.set(snapshot, view);
 		}
-		return view;
+		return releaseView.view;
 	};
 
 	type Read = { client: Client; view: View };
 
-	const readRelease = async (): Promise<Read> => {
-		const client = cms.forRelease();
-		const snapshot = loader.snapshot(await client.revision());
-		if (!snapshot) throw new Error('Deco CMS adapter: the release snapshot is gone');
-		return { client, view: viewOf(snapshot) };
+	/**
+	 * A draft's view. The SDK hands out blocks, not names, so the index is the release's pages
+	 * read through the draft client by name (an edit shows, a deleted page drops out, ids stay
+	 * the release's), plus the draft's pages at a type and path no release page has: pages
+	 * created on the branch, resolved by value. Built per request, since a draft link keeps
+	 * showing the branch's latest changes.
+	 */
+	const viewOfDraft = async (client: Client): Promise<View> => {
+		const base = viewOfRelease();
+		const kept = await Promise.all(
+			base.pages.map(async (page): Promise<IndexedPage | null> => {
+				const [block, error] = await client.resolve<PageBlock>(page.key, { run: false });
+				if (error || !isRecord(block)) return null;
+				const type = contentTypeFor(block);
+				if (type === null || typeof block.path !== 'string') return null;
+				return { ...page, block, slug: slugFor(block), type };
+			}),
+		);
+		const pages = kept.filter((page): page is IndexedPage => page !== null);
+		const [listed, error] = await client.list<PageBlock>(PAGE_TYPE, { run: false });
+		if (error) throw new Error(`Deco draft pages failed to list: ${cmsErrorMessage(error)}`);
+		const known = new Set(pages.map((page) => `${page.type} ${page.slug}`));
+		for (const block of listed) {
+			const type = contentTypeFor(block);
+			if (type === null || typeof block.path !== 'string' || known.has(`${type} ${block.path}`)) continue;
+			known.add(`${type} ${block.path}`);
+			const key = `draft:${type}:${block.path}`;
+			pages.push({ block, docId: docIdFor(key, block), key, slug: slugFor(block), target: block, type });
+		}
+		return newView(pages, base.globalSectionsId);
 	};
 
 	// The client and view a request reads: the release, or the draft a pointer names. A draft
-	// that can't load (expired grant, unreachable Studio, not a preview API domain) degrades to
-	// the release, as it did in v7, rather than breaking the page.
+	// that can't load (expired token, unreachable Studio, a host outside the preview sources)
+	// degrades to the release, as it did in v7, rather than breaking the page.
 	const read = async (draftPointer?: string | null): Promise<Read> => {
-		if (!draftPointer) return readRelease();
-		const client = cms.forDraft(draftPointer);
-		try {
-			const snapshot = loader.snapshot(await client.revision());
-			if (snapshot) return { client, view: viewOf(snapshot) };
-		} catch (error) {
-			console.warn(
-				'[deco-cms] draft could not load; serving the release:',
-				(error as CMSError)?.message ?? error,
-			);
+		if (draftPointer) {
+			const client = cms.forDraft(draftPointer);
+			try {
+				await client.revision();
+				return { client, view: await viewOfDraft(client) };
+			} catch (error) {
+				console.warn(
+					'[deco-cms] draft could not load; serving the release:',
+					(error as CMSError)?.message ?? error,
+				);
+			}
 		}
-		return readRelease();
+		return { client: cms.forRelease(), view: viewOfRelease() };
 	};
 
 	/** `site.globalSections`, resolved once per revision. */
@@ -490,8 +533,8 @@ export function createDecoCmsHandler(
 		if (cached) return cached;
 
 		const resolving = (async () => {
-			const { block, docId, key, slug, type } = page;
-			const [resolved, error] = await client.resolve<{ sections?: unknown }>(key);
+			const { block, docId, key, slug, target, type } = page;
+			const [resolved, error] = await client.resolve<{ sections?: unknown }>(target ?? key);
 			if (error) {
 				throw new Error(
 					`Deco page ${JSON.stringify(key)} at ${JSON.stringify(block.path)} failed to resolve: ${cmsErrorMessage(error)}`,
@@ -622,11 +665,11 @@ export function createDecoCmsHandler(
 
 	const reload = (blocks: Record<string, unknown>): void => {
 		// A new revision, so every view (and its caches) starts over.
-		loader.setRelease({
+		release = {
 			revision: `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`,
 			blocks,
 			aliases: initial.aliases,
-		});
+		};
 	};
 
 	return { cms, getEntryById, getEntryBySlug, listEntries, ready, reload };
@@ -846,7 +889,9 @@ export function installDecoCmsAdapter(): void {
 	const blocks = require('./vendor/deco-blocks.json') as Record<string, unknown>;
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const content = require('./vendor/deco-content.json') as { revision: string; aliases?: Record<string, string> };
-	const handler = createDecoCmsHandler({ revision: content.revision, blocks, aliases: content.aliases }, runtime);
+	const handler = createDecoCmsHandler({ revision: content.revision, blocks, aliases: content.aliases }, runtime, {
+		previewSources: previewSourcesFromEnv(),
+	});
 	globalState[HANDLER_KEY] = handler;
 
 	patchClientCP(handler);

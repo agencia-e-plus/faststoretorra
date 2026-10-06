@@ -22,7 +22,7 @@
 		"$stableNote": "Pure catalog/search reads always replay the case's first recording of their key (the live catalog moved during the record, e.g. a PLP product count, and identical concurrent reads race)."
 	},
 	"siteEnv": {
-		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). The CMS block's preview.hosts admits localhost (the parity origin), and DECO_PREVIEW_API_DOMAINS admits the local draft stub as a draft content source (production builds otherwise only fetch drafts from deco-operated domains), so the draft-preview cases exercise ?__draft= against the stub (pages.json draft).",
+		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). The CMS block's preview.hosts admits localhost (the parity origin), and DECO_PREVIEW_SOURCES admits the local draft stub as a draft pointer host (otherwise drafts come only from studio.decocms.com), so the draft-preview cases exercise ?__draft= against the stub (pages.json draft).",
 		"NEXT_TELEMETRY_DISABLED": "1",
 		"NEXT_PUBLIC_ALGOLIA_ENABLED": "",
 		"NEXT_PUBLIC_ALGOLIA_APPLICATION_ID": "",
@@ -32,7 +32,7 @@
 		"VTEX_APP_KEY": "",
 		"VTEX_APP_TOKEN": "",
 		"BASE_SITE_URL": "",
-		"DECO_PREVIEW_API_DOMAINS": "localhost",
+		"DECO_PREVIEW_SOURCES": "localhost",
 		"DECO_SITE_NAME": "",
 		"TORRA_REDIRECTS_CSV_URL": "",
 		"TORRA_REDIRECTS_CSV_FILE": ""
@@ -994,7 +994,7 @@
 	"minSettleMs": 5000,
 	"$minSettleNote": "The global CodePlayer section injects its scripts (smart app banner, reviews, size guide, stories) 3.5 s after load; nothing is shot before 5 s have passed since the navigation.",
 	"draft": {
-		"$comment": "Stand-in for the Studio decofile API (parity/lib/draft-stub.mjs): the build's published decofile plus these edits. Pointer: localhost:<port><path>@<version>.",
+		"$comment": "Stand-in for the Studio draft pointer (parity/lib/draft-stub.mjs): the blocks these edits touch, as the branch changes. Pointer: localhost:<port><path>@<version> (kept from the recording: the case URLs, ?__draft= included, key the recorded upstream calls).",
 		"port": 4681,
 		"path": "/api/parity/decofile/store/main",
 		"edits": [

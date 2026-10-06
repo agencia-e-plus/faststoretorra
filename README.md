@@ -239,23 +239,27 @@ redirects e os defaults de `skipLazyLoadingSection` (lidos de `.deco/schema.gen.
 O deco Studio gera links de preview com um pointer na URL da própria página:
 
 ```
-https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>?token=…@<version>
+https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>/changes?token=…@<version>
 ```
 
-O storefront lê esse `?__draft=` **no servidor** e renderiza a página real contra o decofile de
-draft puxado do Studio (não-publicado), sem `/api/preview` e sem reescrever páginas. `?__draft=off`
-volta pro conteúdo publicado. Quem decide se um request pode ver draft é o `@decocms/blocks`
-(`cms.draftPointer` / `cms.draftCookie`, cookie `deco-draft`):
+O storefront lê esse `?__draft=` **no servidor**, busca no pointer só o que o branch mudou em
+relação à produção (`{ format: 1, set, delete }`) e renderiza a página real com essas mudanças
+sobre o conteúdo publicado, sem `/api/preview` e sem reescrever páginas. `?__draft=off` volta pro
+conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft vem, é o
+`@decocms/blocks` (`cms.draftPointer` / `cms.draftCookie`, cookie `deco-draft`, `cms.forDraft`):
 
 - **Hosts permitidos:** `preview.hosts` do bloco `CMS` (`.deco/blocks/CMS.json`, editável em
   Settings no site editor: os dois domínios da loja e `localhost`), limitado em código por
   `PREVIEW_HOST_CAP` em `src/server/deco-cms-adapter.ts`. Fora da lista, o request recebe o
   conteúdo publicado.
-- `src/server/deco-draft.ts` é o loader de conteúdo do site: a release empacotada e o fetch do
-  decofile de draft no Studio, só em domínios da API de preview (`.decocms.com`; fora de
-  produção também `localhost`/`127.0.0.1`, para um Studio local). `DECO_PREVIEW_API_DOMAINS`
-  sobrescreve a lista. Em produção (`NODE_ENV=production`) o default não inclui loopback: um
-  pointer (entrada do request) nunca faz o servidor buscar nas próprias portas locais.
+- **De onde o draft vem:** o SDK só busca um pointer cujo host está em `preview.sources`
+  (padrão `studio.decocms.com`); qualquer outro host é recusado sem fetch. `DECO_PREVIEW_SOURCES`
+  (separado por vírgula) troca a lista, por exemplo por `localhost` para um Studio local ou o
+  stub do parity. Drafts não precisam de `DECO_SITE`/token.
+- **Índice de páginas do draft.** O adapter indexa as páginas pelos nomes salvos, e o SDK
+  entrega blocos, não nomes. Então o índice de um draft são as páginas da release relidas pelo
+  client do draft (uma edição aparece, uma página removida some, os ids continuam os da release)
+  mais as páginas que só o draft tem (criadas no branch), resolvidas pelo valor.
 - **Páginas SSG.** O Next serve as páginas pelos runtimes compilados
   (`next/dist/compiled/next-server/pages.runtime.{dev,prod}.js`), cada um com sua cópia de
   `tryGetPreviewData`. `scripts/patch-next-preview-hook.cjs` (roda no `postinstall` e no `build`)

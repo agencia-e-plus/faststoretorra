@@ -99,12 +99,13 @@ build` (generates `.faststore/` and runs `next build --webpack` in it).
   redirect-CSV overrides and the preview settings are pinned, so a
   developer shell never changes a recording or the render. The harness never
   reads `vtex.env` or any `.env` file.
-- **Draft stub.** `parity/lib/draft-stub.mjs` serves a draft decofile on
-  `localhost:4681` (the build's published decofile plus `pages.json`
-  `draft.edits`). The `CMS` block's `preview.hosts` lists `localhost` (the
-  parity origin), and `DECO_PREVIEW_API_DOMAINS=localhost` admits the stub as a
-  draft source (a production build otherwise fetches drafts only from
-  deco-operated domains), so `?__draft=` is exercised end to end without Studio.
+- **Draft stub.** `parity/lib/draft-stub.mjs` answers the draft pointer on
+  `localhost:4681` the way the Studio's `…/changes` does: only the blocks
+  `pages.json` `draft.edits` touch (the build's published blocks with those
+  edits). The `CMS` block's `preview.hosts` lists `localhost` (the parity
+  origin), and `DECO_PREVIEW_SOURCES=localhost` admits the stub as a draft
+  pointer host (otherwise drafts come only from `studio.decocms.com`), so
+  `?__draft=` is exercised end to end without Studio.
   Observed on the v7 build: under `next start` the draft is **inert**. The
   store patched `next/dist/server/api-utils/node/try-get-preview-data`, but
   Next 16's pages runtimes (`next/dist/compiled/next-server/pages.runtime.{dev,prod}.js`)

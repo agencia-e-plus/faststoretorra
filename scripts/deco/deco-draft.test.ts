@@ -1,7 +1,6 @@
-import { describe, expect, test } from 'bun:test';
+import { afterEach, describe, expect, test } from 'bun:test';
 
 import { createDecoCmsHandler, type DecoRuntime } from '../../src/server/deco-cms-adapter';
-import { previewApiOriginForHost } from '../../src/server/deco-draft';
 import { createPreviewHook, DRAFT_TOKEN_PREFIX, draftPointerForBranch } from '../../src/server/deco-draft-next-patch';
 
 // The vendored @decocms/blocks bundle (bun run deco:runtime): the same runtime production uses.
@@ -26,59 +25,45 @@ const published = {
 	'pages-home': { ...page('/', 'Home', 'home', 'home-doc'), __cms: { contentType: 'home', documentId: 'home-doc' } },
 	'pages-a': page('/promo', 'Promo (published)', 'live', 'promo-doc'),
 };
-const draft = {
-	...published,
-	'pages-a': page('/promo', 'Promo (draft)', 'unpublished', 'promo-doc'),
-	'pages-b': page('/promo-draft-only', 'Draft Only', 'brand new', 'draftonly-doc'),
+// What the Studio's draft pointer answers: only what the branch changed against production.
+const changes = {
+	format: 1,
+	set: {
+		'pages-a': page('/promo', 'Promo (draft)', 'unpublished', 'promo-doc'),
+		'pages-b': page('/promo-draft-only', 'Draft Only', 'brand new', 'draftonly-doc'),
+	},
+	delete: ['pages-home'],
 };
-const POINTER = 'studio.decocms.com/api/org/decofile/mcp/feature?token=tok@head1';
+const POINTER = 'studio.decocms.com/api/org/decofile/mcp/feature/changes?token=tok@head1';
 
 const textOf = (content: { sections: Array<{ data: Record<string, unknown> }> } | null) =>
 	content?.sections[0].data.text;
 
-async function handlerWith(fetchImpl: typeof fetch) {
+const json = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+
+// The SDK fetches a draft's changes with the global `fetch`.
+const realFetch = globalThis.fetch;
+afterEach(() => {
+	globalThis.fetch = realFetch;
+});
+
+async function handlerWith(fetchImpl: (url: string) => Response | Promise<Response>, previewSources?: string[]) {
+	globalThis.fetch = (async (input: RequestInfo | URL) => fetchImpl(String(input))) as typeof fetch;
 	const handler = createDecoCmsHandler(
 		{ revision: `test-${Math.random()}`, blocks: structuredClone(published) },
 		runtime,
-		{
-			fetchImpl,
-			env: {},
-		},
+		{ previewSources },
 	);
 	await handler.ready;
 	return handler;
 }
 
-const draftFetch = (async () =>
-	({ ok: true, json: async () => structuredClone(draft) }) as Response) as unknown as typeof fetch;
+const draftFetch = () => json(changes);
 
 const request = (url: string, cookie?: string) => ({
 	url,
 	headers: { get: (name: string) => (name.toLowerCase() === 'cookie' ? (cookie ?? null) : null) },
-});
-
-describe('preview API domains (SSRF gate on the draft loader)', () => {
-	test('derives the fetch origin only for configured API domains', () => {
-		expect(previewApiOriginForHost('studio.decocms.com')).toBe('https://studio.decocms.com');
-		expect(previewApiOriginForHost('localhost:4000')).toBe('http://localhost:4000');
-		// A public domain may not steer the fetch at an odd port.
-		expect(previewApiOriginForHost('studio.decocms.com:8080')).toBeNull();
-		// A look-alike must not pass the suffix match.
-		expect(previewApiOriginForHost('evil-decocms.com')).toBeNull();
-		// DECO_PREVIEW_API_DOMAINS replaces the defaults.
-		expect(previewApiOriginForHost('studio.decocms.com', { DECO_PREVIEW_API_DOMAINS: '.example.com' })).toBeNull();
-	});
-
-	test('a production server never fetches a draft from its own loopback by default', () => {
-		const production = { NODE_ENV: 'production' };
-		expect(previewApiOriginForHost('localhost:4000', production)).toBeNull();
-		expect(previewApiOriginForHost('127.0.0.1:4000', production)).toBeNull();
-		expect(previewApiOriginForHost('studio.decocms.com', production)).toBe('https://studio.decocms.com');
-		// Listing it explicitly still works (the parity harness's local draft stub).
-		expect(
-			previewApiOriginForHost('localhost:4681', { ...production, DECO_PREVIEW_API_DOMAINS: 'localhost' }),
-		).toBe('http://localhost:4681');
-	});
 });
 
 describe('preview hosts (cms.draftPointer)', () => {
@@ -119,40 +104,60 @@ describe('adapter draft resolution', () => {
 		expect(textOf(promo)).toBe('live');
 	});
 
-	test('with a draft pointer, resolves the pulled draft snapshot (edited + new pages)', async () => {
-		let lastUrl = '';
-		const handler = await handlerWith((async (url: string) => {
-			lastUrl = url;
-			return { ok: true, json: async () => structuredClone(draft) } as Response;
-		}) as unknown as typeof fetch);
+	test('with a draft pointer, layers the branch changes over the release', async () => {
+		const urls: string[] = [];
+		const handler = await handlerWith((url) => {
+			urls.push(url);
+			return json(changes);
+		});
 		const edited = await handler.getEntryBySlug('landingPage', '/promo', POINTER);
 		expect(edited?.name).toBe('Promo (draft)');
 		expect(textOf(edited)).toBe('unpublished');
-		// Content-addressed fetch: the pointer's path and token, plus its version as `v=`.
-		expect(lastUrl).toContain('https://studio.decocms.com/api/org/decofile/mcp/feature?token=tok');
-		expect(lastUrl).toContain('v=head1');
+		// The pointer's own address, with its version as `v=`.
+		expect(urls).toEqual(['https://studio.decocms.com/api/org/decofile/mcp/feature/changes?token=tok&v=head1']);
 
 		// A page that exists only in the draft resolves under the pointer...
 		const newPage = await handler.getEntryBySlug('landingPage', '/promo-draft-only', POINTER);
 		expect(newPage?.name).toBe('Draft Only');
+		expect(newPage?.id).toBe('draftonly-doc');
 		// ...but 404s on the published view.
 		expect(await handler.getEntryBySlug('landingPage', '/promo-draft-only')).toBeNull();
+		// A page the draft deleted is gone from the draft, not from the release.
+		expect(await handler.getEntryBySlug('home', '/', POINTER)).toBeNull();
+		expect((await handler.getEntryBySlug('home', '/'))?.name).toBe('Home');
+		// Listing follows the draft too, and an unchanged page keeps the release's id.
+		const listed = await handler.listEntries('landingPage', 'acc', 'store', POINTER);
+		expect(listed.entries.map((entry) => entry.id).sort()).toEqual(['draftonly-doc', 'promo-doc']);
 	});
 
 	test('an unresolvable pointer degrades to published rather than breaking', async () => {
-		const handler = await handlerWith(
-			(async () => ({ ok: false, json: async () => ({}) }) as Response) as unknown as typeof fetch,
-		);
+		const handler = await handlerWith(() => json({}, 401));
 		const promo = await handler.getEntryBySlug('landingPage', '/promo', POINTER);
 		expect(promo?.name).toBe('Promo (published)');
 	});
 
-	test('a pointer outside the preview API domains is never fetched', async () => {
-		const handler = await handlerWith((() => {
+	test('a pointer outside the preview sources is never fetched', async () => {
+		const handler = await handlerWith(() => {
 			throw new Error('should not fetch');
-		}) as unknown as typeof fetch);
-		const promo = await handler.getEntryBySlug('landingPage', '/promo', 'evil.example.com/api/x?token=t@v1');
-		expect(promo?.name).toBe('Promo (published)');
+		});
+		for (const pointer of ['evil.example.com/api/x?token=t@v1', 'localhost:4681/api/x?token=t@v1']) {
+			const promo = await handler.getEntryBySlug('landingPage', '/promo', pointer);
+			expect(promo?.name).toBe('Promo (published)');
+		}
+	});
+
+	test('DECO_PREVIEW_SOURCES admits another Studio (a local one, the parity stub)', async () => {
+		const urls: string[] = [];
+		const handler = await handlerWith(
+			(url) => {
+				urls.push(url);
+				return json(changes);
+			},
+			['localhost'],
+		);
+		const edited = await handler.getEntryBySlug('landingPage', '/promo', 'localhost:4681/api/x/changes?token=t@v1');
+		expect(edited?.name).toBe('Promo (draft)');
+		expect(urls).toEqual(['http://localhost:4681/api/x/changes?token=t&v=v1']);
 	});
 });
 

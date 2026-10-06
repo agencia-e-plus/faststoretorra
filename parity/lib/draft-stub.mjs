@@ -1,13 +1,15 @@
 /**
- * Local stand-in for the Studio decofile API, for the draft-preview cases.
+ * Local stand-in for the Studio's draft pointer, for the draft-preview cases.
  *
- * `GET <manifest.draft.path>` answers with the published decofile the build
- * bundled (`src/server/vendor/deco-blocks.json`, read when the stub starts)
- * plus the edits in pages.json `draft.edits` ({ block, path, value }: `path`
- * is a list of keys/indices into that block). Nothing is committed or
- * recorded: the draft is a pure function of the build's decofile and the
- * manifest. The site reaches it directly (localhost bypasses the record/replay
- * proxy), exactly like a Studio running on a developer's machine.
+ * `GET <manifest.draft.path>` answers like the Studio's `…/<branch>/changes`:
+ * `{ format: 1, set, delete: [] }`, where `set` holds the blocks the edits in
+ * pages.json `draft.edits` touch ({ block, path, value }: `path` is a list of
+ * keys/indices into that block), each one the published block the build
+ * bundled (`src/server/vendor/deco-blocks.json`, read lazily) with its edits.
+ * Nothing is committed or recorded: the draft is a pure function of the
+ * build's decofile and the manifest. The site reaches it directly (localhost
+ * bypasses the record/replay proxy), exactly like a Studio running on a
+ * developer's machine.
  */
 import fs from 'node:fs';
 import http from 'node:http';
@@ -35,8 +37,10 @@ export async function startDraftStub({ root, draft, log = () => {} }) {
 		if (body) return body;
 		const file = path.join(root, 'src/server/vendor/deco-blocks.json');
 		const blocks = JSON.parse(fs.readFileSync(file, 'utf8'));
-		applyEdits(blocks, draft.edits ?? []);
-		body = Buffer.from(JSON.stringify(blocks));
+		const edits = draft.edits ?? [];
+		applyEdits(blocks, edits);
+		const set = Object.fromEntries(edits.map(({ block }) => [block, blocks[block]]));
+		body = Buffer.from(JSON.stringify({ format: 1, set, delete: [] }));
 		return body;
 	};
 	const requests = [];
@@ -53,7 +57,7 @@ export async function startDraftStub({ root, draft, log = () => {} }) {
 		server.listen(draft.port, resolve);
 	});
 	log(
-		`[draft] stub decofile API at http://localhost:${draft.port}${draft.path} (${(draft.edits ?? []).length} edit(s))`,
+		`[draft] stub draft changes at http://localhost:${draft.port}${draft.path} (${(draft.edits ?? []).length} edit(s))`,
 	);
 	return {
 		requests,
