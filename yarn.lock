@@ -1250,6 +1250,14 @@
     fast-json-patch "^3.1.0"
     tailwind-merge "^3.3.1"
 
+"@decocms/blocks@^8.1.0-next.4":
+  version "8.1.0-next.4"
+  resolved "https://registry.npmjs.org/@decocms/blocks/-/blocks-8.1.0-next.4.tgz"
+  integrity sha512-f4AKgck19Ims9G6Eyx94cguIX8UoDCSBNjkjm+IOFoqcWSJncbdsAirssrstwhNFqQ4XWrdgVTWhxznG61quZw==
+  dependencies:
+    ajv "^8.20.0"
+    zod "^4.4.3"
+
 "@decocms/blocks-cli@7.20.7":
   version "7.20.7"
   resolved "https://registry.npmjs.org/@decocms/blocks-cli/-/blocks-cli-7.20.7.tgz"
@@ -4579,7 +4587,7 @@ aggregate-error@^3.0.0:
     clean-stack "^2.0.0"
     indent-string "^4.0.0"
 
-ajv@^8.0.0, ajv@^8.10.0, ajv@^8.8.2, ajv@^8.9.0:
+ajv@^8.0.0, ajv@^8.10.0, ajv@^8.20.0, ajv@^8.8.2, ajv@^8.9.0:
   version "8.20.0"
   resolved "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz"
   integrity sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==
@@ -9570,12 +9578,12 @@ prepend-http@^2.0.0:
   resolved "https://registry.npmjs.org/prepend-http/-/prepend-http-2.0.0.tgz"
   integrity sha512-ravE6m9Atw9Z/jjttRUZ+clIXogdghyZAuWJ3qEzjT+jI/dL1ifAqhZeC5VHzQp1MSt1+jxKkFNemj/iO7tVUA==
 
-prettier@^2.2.0:
+prettier@^2.2.0, prettier@^2.4.0:
   version "2.8.8"
   resolved "https://registry.npmjs.org/prettier/-/prettier-2.8.8.tgz"
   integrity sha512-tdN8qQGvNjw4CHbY+XXk0JgCXn9QiF21a55rBe5LJAU+kDyC4WQn4+awm2Xfk2lQMk5fKup9XgzTZtGkjBdP9Q==
 
-prettier@^2.4.0, prettier@^3.0, prettier@^3.1.0, prettier@^3.2.5, prettier@^3.8.3:
+prettier@^3.0, prettier@^3.1.0, prettier@^3.2.5, prettier@^3.8.3:
   version "3.8.4"
   resolved "https://registry.npmjs.org/prettier/-/prettier-3.8.4.tgz"
   integrity sha512-N2MylSdi48+5N/6S5j+maeHbUSIzzZ5uOcX5Hm4QpV8Dkb1HFjfAKTKX6yNPJQD9AhcT3ifHNB66tWTTJDi11Q==
@@ -11107,7 +11115,7 @@ typedarray-to-buffer@^3.1.5:
   dependencies:
     is-typedarray "^1.0.0"
 
-typescript@5.9.3, typescript@>=4.9.5:
+typescript@5.9.3, typescript@>=4.9.5, typescript@^5.0.0:
   version "5.9.3"
   resolved "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
   integrity sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==
@@ -11628,6 +11636,11 @@ zod@^3.24.1:
   version "3.25.76"
   resolved "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz"
   integrity sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==
+
+zod@^4.4.3:
+  version "4.6.5"
+  resolved "https://registry.npmjs.org/zod/-/zod-4.6.5.tgz"
+  integrity sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==
 
 zustand@^5.0.12, zustand@^5.0.5:
   version "5.0.14"
