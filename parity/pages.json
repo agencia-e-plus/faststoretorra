@@ -79,8 +79,8 @@
 			"**/cdn-bot.hiplatform.com/**",
 			"**/dtbot.directtalk.com.br/**"
 		],
-		"ignore": ["**/reviews.konfidency.com.br/**", "**/reviews.konfidency.com.br"],
-		"$ignoreNote": "Allowed and replayed, but left out of thirdPartyRequests/thirdPartyImageOrigins: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss).",
+		"ignore": ["**/reviews.konfidency.com.br/**", "**/reviews.konfidency.com.br", "**/cdn-bot.hiplatform.com/**"],
+		"$ignoreNote": "Allowed (or blocked) but left out of thirdPartyRequests/thirdPartyImageOrigins and of the snapshot's third-party script list, applied at compare on both sides: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss), and the HiPlatform chat loader's dtbot.js tag is inserted on some runs only (its host is blocked).",
 		"$blockNote": "banner.appsflyersdk.com (the smart-app-banner creatives requested by the CodePlayer's AppsFlyer snippet) is blocked: when its creative list landed before the shot, a blank banner covered the mobile header on some runs only. The AppsFlyer SDK tag itself still loads and is in the snapshot. The HiPlatform/DirectTalk chat widget (cdn-bot.hiplatform.com, dtbot.directtalk.com.br) is blocked too: it loads on some runs only (adding a 36 px container at the end of the body and a dozen requests)."
 	},
 	"ignoreHeaders": [],
@@ -161,7 +161,9 @@
 		{
 			"id": "plp-sorted",
 			"path": "/infantil?sort=price_asc",
-			"scroll": false
+			"scroll": false,
+			"fullPage": false,
+			"$fullPageNote": "Viewport only: far down the grid, which products a ?sort= landing shows (and which image candidates it requests) depends on whether the server-rendered list or the client's sorted refetch lands last (same race as plp-page-2)."
 		},
 		{
 			"id": "plp-page-2",
@@ -303,7 +305,9 @@
 		},
 		{
 			"id": "lp-encontre-uma-loja",
-			"path": "/encontre-uma-loja"
+			"path": "/encontre-uma-loja",
+			"fullPage": false,
+			"$fullPageNote": "Viewport only: the full-page height of the store locator varies by 36 px between identical runs (the bottom bar is laid out after the long store list on some runs only)."
 		},
 		{
 			"id": "lp-grupo-whatsapp",
@@ -551,11 +555,6 @@
 					"click": "button[aria-haspopup=listbox] >> visible=true"
 				},
 				{
-					"capture": "open",
-					"fullPage": false,
-					"scroll": false
-				},
-				{
 					"click": "[role=option]:text-is('Menor preço') >> visible=true"
 				},
 				{
@@ -570,7 +569,8 @@
 					"capture": "sorted",
 					"scroll": false
 				}
-			]
+			],
+			"$note": "No screenshot of the open dropdown: the product grid behind it shows the release-sorted or the price-sorted list depending on which client update has landed (a race in the site)."
 		},
 		{
 			"id": "plp-sort-mobile",

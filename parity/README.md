@@ -47,9 +47,14 @@ node parity/run.mjs compare --label run1   # serve the parity builds in replay m
     - `node parity/run.mjs serve [--clock c] [--replay]` serves a parity build at
       `http://localhost:4673` against a live recording proxy (or the baseline
       recordings) until Ctrl-C.
+    - `node parity/run.mjs recompare --label <run>` re-diffs an existing compare
+      run's captures against the current baseline and compare-time rules
+      (`thirdParty.ignore`, approvals) without a browser or server.
+    - `promote` only from a **full** compare run: the Next server's in-memory
+      caches make a `--only` run render some cases differently from a full one.
 
 A record takes about 2.5 hours on an M-series Mac (two builds and two passes
-of ~190 cases); a compare about an hour. On macOS the run holds a
+of 170 cases); a compare about 55 minutes. On macOS the run holds a
 `caffeinate -i -s` assertion for its lifetime. Run long commands in the
 background (`nohup node parity/run.mjs compare --label x > parity/runs/x.log 2>&1 &`)
 and follow the log. Compare output goes to `parity/runs/<label>/`: `actual/`,
@@ -176,7 +181,9 @@ Store-specific additions:
 | The Konfidency loader fills the footer's store-reviews badge on some loads and not others (19 px of footer height)                                                                     | `injectCss`: the badge box gets a fixed 70 px and is hidden, so the footer lays out the same either way                                                          |
 | SSR body unavailable once a page hands off client-side                                                                                                                                 | the document body is kept from the harness's own navigation fetch                                                                                                |
 | Search: the client rewrites `sort` to `release_desc` or `score_desc`, whichever update lands last, and the sort label flips with it (a race in the site)                               | `finalUrl: "path"` and the `search-sort-label` mask on the search cases                                                                                          |
-| `?page=2` landing: below the first rows, which products show depends on whether the server-rendered page or the client refetch lands last                                              | viewport-size shot for `plp-page-2`                                                                                                                              |
+| `?page=2` and `?sort=` landings: below the first rows, which products show depends on whether the server-rendered list or the client refetch lands last                                | viewport-size shots for `plp-page-2` and `plp-sorted`                                                                                                            |
+| Store locator (`/encontre-uma-loja`): full-page height varies by 36 px between identical runs                                                                                          | viewport-size shot                                                                                                                                               |
+| PLP sort dropdown open: the grid behind it shows either list depending on which client update landed                                                                                   | no shot of the open state; the sorted result is shot                                                                                                             |
 | Live catalog moving during the record (a PLP count read twice gives two values) and identical concurrent reads                                                                         | `upstream.stable`: Intelligent Search / catalog GETs replay the case's first recording of their key                                                              |
 | Anonymous VTEX cookies read back by the site (`vtex_segment` adds `country` to every IS query; checkout cookies own the orderForm)                                                     | Cookie values are kept in the (never committed) recordings; only auth cookies are blanked                                                                        |
 | Scroll-snap carousels (mobile benefits bar) resting at a timing-dependent offset                                                                                                       | every horizontal scroller is rewound to `scrollLeft = 0` before a shot                                                                                           |

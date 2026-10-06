@@ -455,6 +455,44 @@ async function compare() {
 	}
 }
 
+function recompare() {
+	// Authoring aid: re-diff an existing compare run's captures against the
+	// current baseline and manifest rules (no browser, no server), e.g. after
+	// a compare-time rule (thirdParty.ignore, approvals) changed.
+	const label = flag('label');
+	if (!label) throw new Error('recompare needs --label <compare run>');
+	const outRoot = path.join(PARITY, 'runs', label);
+	const actualDir = path.join(outRoot, 'actual');
+	const prev = JSON.parse(fs.readFileSync(path.join(outRoot, 'summary.json'), 'utf8'));
+	fs.rmSync(path.join(outRoot, 'diff'), { recursive: true, force: true });
+	const report = prev.cases.map((c) =>
+		compareCase({
+			id: c.id,
+			fileId: fileId(c.id),
+			error: c.problems?.find((p) => p.startsWith('capture error: '))?.slice('capture error: '.length),
+			baseDir: BASE,
+			actualDir,
+			outRoot,
+			ignoreHeaders: manifest.ignoreHeaders,
+			ignoreRequests: (manifest.thirdParty?.ignore ?? []).map(globToRegExp),
+			approvedDifferences: manifest.approvedDifferences,
+			approvedPixelDifferences: manifest.approvedPixelDifferences,
+		}),
+	);
+	const summary = {
+		...prev,
+		recomparedAt: new Date().toISOString(),
+		passed: report.filter((r) => r.ok).length,
+		failed: report.filter((r) => !r.ok).length,
+		pending: [...new Set(report.flatMap((r) => r.pending ?? []))],
+		cases: report,
+	};
+	fs.writeFileSync(path.join(outRoot, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+	log(`[recompare] ${label}: ${summary.passed}/${summary.total} cases identical`);
+	for (const r of report.filter((r) => !r.ok)) log(`  DIFF ${r.id}: ${r.problems.join('; ')}`);
+	process.exitCode = summary.failed === 0 && (prev.upstreamViolations ?? []).length === 0 ? 0 : 1;
+}
+
 /** --clock <name>, or the primary clock. */
 const oneClock = () => {
 	const c = flag('clock') ?? PRIMARY;
@@ -595,6 +633,7 @@ const draftStub = ['record', 'compare', 'probe', 'serve'].includes(cmd)
 	: null;
 
 if (cmd === 'record') await record();
+else if (cmd === 'recompare') recompare();
 else if (cmd === 'promote') promote();
 else if (cmd === 'serve') await serve();
 else if (cmd === 'build') await buildOnly();

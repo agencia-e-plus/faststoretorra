@@ -48,6 +48,9 @@ function dropIgnoredRequests(snap, res) {
 	if (Array.isArray(snap.thirdPartyRequests)) snap.thirdPartyRequests = snap.thirdPartyRequests.filter(keep);
 	if (Array.isArray(snap.thirdPartyImageOrigins))
 		snap.thirdPartyImageOrigins = snap.thirdPartyImageOrigins.filter(keep);
+	// `scripts` entries are `host/path` (no scheme).
+	for (const part of [snap.ssr, snap.dom])
+		if (part && Array.isArray(part.scripts)) part.scripts = part.scripts.filter((s) => keep(`https://${s}`));
 }
 
 /** Drops the headers `ignoreHeaders` lists from a parsed snapshot (and its flow steps). */
