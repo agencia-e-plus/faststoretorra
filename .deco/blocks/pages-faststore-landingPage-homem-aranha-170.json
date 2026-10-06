@@ -220,7 +220,8 @@
               "newTab": true
             },
             {
-              "text": "Teste item 2"
+              "text": "Teste item 2",
+              "href": "/teste"
             }
           ]
         }
