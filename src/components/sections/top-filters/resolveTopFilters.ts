@@ -126,8 +126,8 @@ export function buildTopFilterOptions(
 	const hidden = new Set((config.hiddenValues ?? []).map(normalizeName));
 	const images = new Map((config.images ?? []).map((image) => [normalizeName(image.value), image]));
 
-	const options = facet.values
-		.map((value) => ({
+	const options: TopFilterOption[] = facet.values
+		.map((value: BooleanFacet['values'][number]) => ({
 			key: facet.key,
 			value: value.value,
 			label: value.label,
@@ -137,14 +137,16 @@ export function buildTopFilterOptions(
 			selected: selectedFacets.some((sf) => sf.key === facet.key && sf.value === value.value),
 			image: images.get(normalizeName(value.label)) ?? images.get(normalizeName(value.value)),
 		}))
-		.filter((option) => option.selected || option.quantity > 0)
-		.filter((option) => !hidden.has(normalizeName(option.label)) && !hidden.has(normalizeName(option.value)));
+		.filter((option: TopFilterOption) => option.selected || option.quantity > 0)
+		.filter(
+			(option: TopFilterOption) => !hidden.has(normalizeName(option.label)) && !hidden.has(normalizeName(option.value)),
+		);
 
 	const max = config.maxItems && config.maxItems > 0 ? config.maxItems : undefined;
 	if (!max || options.length <= max) return options;
 
 	// Corta o excedente sem nunca esconder um valor aplicado.
 	const visible = options.slice(0, max);
-	const selectedOutside = options.slice(max).filter((option) => option.selected);
+	const selectedOutside = options.slice(max).filter((option: TopFilterOption) => option.selected);
 	return [...visible, ...selectedOutside];
 }
