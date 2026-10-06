@@ -280,14 +280,15 @@
       "configs": [
         {
           "pageType": "all",
-          "layout": "pills",
+          "layout": "cards",
           "align": "left",
           "title": {
             "show": true,
             "align": "left",
             "size": "medium",
             "text": "Escolha por Tamanho"
-          }
+          },
+          "filter": "Tamanho"
         }
       ]
     }
