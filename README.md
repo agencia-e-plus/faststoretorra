@@ -1,6 +1,6 @@
 # Lojas Torra — VTEX FastStore
 
-Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`). 
+Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`).
 
 - **Frontend**: componentes React e CSS gerado a partir de `tailwind.css`.
 - **CMS**: seções descritas por schemas nos componentes; o arquivo `cms/faststore/sections.json` é gerado para o fluxo FastStore.
@@ -190,6 +190,37 @@ O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manual
 | Limpar + instalar + prepub                          | `bun run setup`    |
 | Build                                               | `bun run build`    |
 
+## Deco CMS (`@decocms/blocks` v8)
+
+O conteúdo das páginas vem do Deco CMS (`.deco/blocks/*.json`), não do Content Platform da VTEX.
+Como o FastStore não é ejetado, a integração é feita por dois monkey-patches do próprio site
+(cola do site, sem hook oficial do FastStore nem binding do `@decocms/blocks`):
+
+- `src/server/deco-cms-adapter.ts` substitui o cliente `@vtex/client-cp` que o content service do
+  FastStore usa: cada página é resolvida com `createCMS` (`cms.forRelease()` / `cms.forDraft()`)
+  e devolvida no formato `{ $componentKey, data, name }` que o `RenderSections` do FastStore
+  consome. As seções são renderizadas pelo FastStore; o Deco só resolve as props.
+- `src/server/deco-draft-next-patch.ts` faz o `?__draft=` funcionar em páginas SSG (ver abaixo).
+
+O FastStore só compila algumas pastas da loja, então o SDK e o block map (`.deco/index.ts`) são
+empacotados em `src/server/vendor/deco-cms.cjs` (commitado, não editar) por
+`scripts/deco/build-runtime.ts`, que também grava o conteúdo gerado por `deco content`
+(`src/server/vendor/deco-blocks.json` e `deco-content.json`, ignorados pelo git), a tabela de
+redirects e os defaults de `skipLazyLoadingSection` (lidos de `.deco/schema.gen.json`).
+
+| Objetivo                                         | Comando                                                   |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| Regenerar schema, conteúdo e checar o conteúdo   | `bun run deco:generate`                                   |
+| Rebuild do runtime vendorizado + conteúdo        | `bun run deco:runtime`                                    |
+| Editar no site editor, contra o dev server local | `bun run dev` e, em outro terminal, `bun run site-editor` |
+| Testes do adapter                                | `bun run test:deco-cms`                                   |
+
+- `.deco/index.ts` é o block map: cada seção (`src/sections/*.tsx`, cujo `Props` é o formulário do
+  editor) devolve `{ component, props }`, onde `component` é a chave registrada em
+  `src/components/index.tsx`. Nomes v7 (`site/sections/X.tsx`) ficam como aliases.
+- Blocos salvos cujos nomes diferem só por maiúsculas/minúsculas quebram em disco
+  case-insensitive (macOS): `build-runtime.ts` falha se encontrar um par assim.
+
 ## Fast Preview (`?__draft=`)
 
 O deco Studio gera links de preview com um pointer na URL da própria página:
@@ -200,15 +231,17 @@ https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>?tok
 
 O storefront lê esse `?__draft=` **no servidor** e renderiza a página real contra o decofile de
 draft puxado do Studio (não-publicado), sem `/api/preview` e sem reescrever páginas. `?__draft=off`
-volta pro conteúdo publicado. Implementação em `src/server/deco-draft.ts` (parse + allowlist + fetch),
-`src/server/deco-draft-next-patch.ts` (patch em `tryGetPreviewData` do Next: bypassa o cache SSG e
-injeta o pointer como `previewData`) e `src/server/deco-cms-adapter.ts` (resolve o draft via
-`withBlocksOverride`, sem mexer no conteúdo publicado).
+volta pro conteúdo publicado. Quem decide se um request pode ver draft é o `@decocms/blocks`
+(`cms.draftPointer` / `cms.draftCookie`, cookie `deco-draft`):
 
-**É inerte até ser habilitado por host** (upgrade do pacote nunca liga preview sozinho):
-
-| Env                          | Efeito                                                                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts que podem renderizar draft (CSV). `none` = kill switch. Vazio = preview desligado.  |
-| `DECO_SITE_NAME`             | Opcional: infere `<site>.deco.site` e `envs-<site>--*.decocdn.com` como hosts de preview. |
-| `DECO_PREVIEW_API_DOMAINS`   | Opcional: sobrescreve os domínios da API de decofile aceitos (default deco/localhost).    |
+- **Hosts permitidos:** `preview.hosts` do bloco `CMS` (`.deco/blocks/CMS.json`, editável em
+  Settings no site editor), limitado em código por `PREVIEW_HOST_CAP` em
+  `src/server/deco-cms-adapter.ts` (os domínios da loja e `localhost`). Fora da lista, o request
+  recebe o conteúdo publicado. Para testar drafts no dev server, adicione `localhost` ao
+  `CMS.json` localmente.
+- `src/server/deco-draft.ts` é o loader de conteúdo do site: a release empacotada e o fetch do
+  decofile de draft no Studio, só em domínios da API de preview (`DECO_PREVIEW_API_DOMAINS`
+  sobrescreve o default deco/localhost).
+- `src/server/deco-draft-next-patch.ts` faz patch em `tryGetPreviewData` do Next: bypassa o cache
+  SSG e passa o request para o adapter, que resolve o draft com `cms.forDraft(pointer)`. Um draft
+  que não carrega cai no conteúdo publicado.

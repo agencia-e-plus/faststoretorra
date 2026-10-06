@@ -1,19 +1,21 @@
+import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { build } from 'esbuild';
 import prettier from 'prettier';
 
 const projectRoot = path.resolve(import.meta.dirname, '../..');
 const outfile = path.join(projectRoot, 'src/server/vendor/deco-cms.cjs');
-const blocksOutfile = path.join(projectRoot, '.deco/blocks.gen.json');
-// The adapter `require`s this at boot; it is what gets bundled into the Next build. It used
-// to be a symlink to `.deco/blocks.gen.json`, but that coupled the Next webpack graph to the
-// file the dev watcher rewrites for the Deco CMS editor — so every edit forced a recompile.
-// Emitting it as its own real file (regenerated here on dev/build/prepub) decouples the two:
-// the watcher can keep `.deco/blocks.gen.json` in sync for the CMS without touching the Next
-// bundle. Prod is unchanged — same content, bundled via the same `require`.
+// The adapter `require`s these two at boot; they are what gets bundled into the Next build.
+// `deco-blocks.json` is the content map (block name -> saved JSON) of the module `deco content`
+// generates (`.deco/blocks.gen.ts`), `deco-content.json` its revision and alias table. They are
+// real files, regenerated on dev/build/prepub, so the dev watcher (which reloads
+// `.deco/blocks` in memory) never touches the Next webpack graph.
 const vendorBlocksOutfile = path.join(projectRoot, 'src/server/vendor/deco-blocks.json');
+const vendorContentOutfile = path.join(projectRoot, 'src/server/vendor/deco-content.json');
+const contentModule = path.join(projectRoot, '.deco/blocks.gen.ts');
 
 function blockId(filename: string): string {
 	const stem = filename.replace(/\.json$/, '');
@@ -21,6 +23,35 @@ function blockId(filename: string): string {
 		return decodeURIComponent(stem);
 	} catch {
 		return stem;
+	}
+}
+
+// Saved blocks whose names differ only by letter case can't coexist on a case-insensitive disk
+// (macOS default): git checks out one file for both, so a local build silently serves one block
+// under the other's name while Linux builds serve both. Fail instead. On macOS the working tree
+// can't show the duplicate, so the git index is checked too.
+async function assertNoCaseOnlyDuplicates(blocksDir: string): Promise<void> {
+	const names = new Set((await readdir(blocksDir)).filter((f) => f.endsWith('.json')));
+	try {
+		const indexed = execFileSync('git', ['ls-files', '-z', '--', '.'], { cwd: blocksDir, encoding: 'utf8' });
+		for (const file of indexed.split('\0')) if (file.endsWith('.json') && !file.includes('/')) names.add(file);
+	} catch {
+		// Not a git checkout (a deploy tarball): the disk listing is all there is.
+	}
+	const byLower = new Map<string, string[]>();
+	for (const name of Array.from(names)) {
+		const key = blockId(name).toLowerCase();
+		byLower.set(key, [...(byLower.get(key) ?? []), name]);
+	}
+	const clashes = Array.from(byLower.values()).filter((list) => list.length > 1);
+	if (clashes.length) {
+		throw new Error(
+			`deco runtime: saved blocks whose names differ only by letter case: ${clashes
+				.map((list) => list.join(' / '))
+				.join(
+					'; ',
+				)}. Rename or delete one (and update its references): a case-insensitive disk keeps only one.`,
+		);
 	}
 }
 
@@ -165,18 +196,19 @@ async function buildRedirects(blocks: Record<string, unknown>): Promise<void> {
 	);
 }
 
-const metaSource = path.join(projectRoot, '.deco/meta.gen.json');
+const schemaSource = path.join(projectRoot, '.deco/schema.gen.json');
 const skipLazyOutfile = path.join(projectRoot, 'src/server/skip-lazy.generated.json');
 
 // Sections whose schema declares `skipLazyLoadingSection.default === true`, baked into a JSON
-// the adapter imports. It used to read `.deco/meta.gen.json` from disk at runtime, but that file
-// is not traced into the production bundle, so on WebOps every section silently fell back to
-// lazy (client-only) rendering — PLP grids, SEO text and FAQ were missing from the HTML.
-// Definition keys are `base64(<source path>)@Props`; the section name is the source file stem.
+// the adapter imports. Reading the schema from disk at runtime silently failed on WebOps (it is
+// not traced into the production bundle), so every section fell back to lazy (client-only)
+// rendering — PLP grids, SEO text and FAQ were missing from the HTML.
+// `deco schema` keys a section's props as `base64(<block name>)@Props`; the v7 alias of each
+// section (`site/sections/<Name>.tsx`) carries the FastStore section name as its file stem.
 async function buildSkipLazyDefaults(): Promise<void> {
 	let names: string[] = [];
 	try {
-		const meta = JSON.parse(await readFile(metaSource, 'utf8')) as {
+		const meta = JSON.parse(await readFile(schemaSource, 'utf8')) as {
 			schema?: { definitions?: Record<string, { properties?: Record<string, { default?: unknown }> }> };
 		};
 		const found = new Set<string>();
@@ -190,7 +222,7 @@ async function buildSkipLazyDefaults(): Promise<void> {
 		names = Array.from(found).sort();
 	} catch {
 		console.warn(
-			`deco runtime: no ${path.relative(projectRoot, metaSource)} found; skipLazy schema defaults empty.`,
+			`deco runtime: no ${path.relative(projectRoot, schemaSource)} found (run deco schema); skipLazy schema defaults empty.`,
 		);
 	}
 	await writeFile(skipLazyOutfile, `${JSON.stringify(names, null, '\t')}\n`);
@@ -201,25 +233,25 @@ async function buildSkipLazyDefaults(): Promise<void> {
 
 async function main(): Promise<void> {
 	await mkdir(path.dirname(outfile), { recursive: true });
-	const blocksDir = path.join(projectRoot, '.deco/blocks');
-	const blockFiles = (await readdir(blocksDir)).filter((filename) => filename.endsWith('.json')).sort();
-	const blocks = Object.fromEntries(
-		await Promise.all(
-			blockFiles.map(async (filename) => [
-				blockId(filename),
-				JSON.parse(await readFile(path.join(blocksDir, filename), 'utf8')),
-			]),
-		),
-	);
-	// Format with the project's prettier config so this matches the committed
-	// file byte-for-byte and does not churn on every dev/build run.
+	await assertNoCaseOnlyDuplicates(path.join(projectRoot, '.deco/blocks'));
+
+	// The content module is generated (and gitignored): write it first, so this script works on
+	// its own as well as after `prebuild`/`predev`.
+	execFileSync(path.join(projectRoot, 'node_modules/.bin/deco'), ['content'], { cwd: projectRoot, stdio: 'inherit' });
+	const { default: content } = (await import(pathToFileURL(contentModule).href)) as {
+		default: { revision: string; blocks: Record<string, unknown>; aliases?: Record<string, string> };
+	};
+	const blocks = content.blocks;
+
 	const formattedBlocks = await prettier.format(JSON.stringify(blocks), {
-		...(await prettier.resolveConfig(blocksOutfile)),
+		...(await prettier.resolveConfig(vendorBlocksOutfile)),
 		parser: 'json',
 	});
-	await writeFile(blocksOutfile, formattedBlocks);
-	// Same content, second real file: the one the adapter requires / Next bundles.
 	await writeFile(vendorBlocksOutfile, formattedBlocks);
+	await writeFile(
+		vendorContentOutfile,
+		`${JSON.stringify({ revision: content.revision, aliases: content.aliases ?? {} }, null, '\t')}\n`,
+	);
 
 	await build({
 		banner: {
@@ -234,21 +266,22 @@ async function main(): Promise<void> {
 		outfile,
 		platform: 'node',
 		sourcemap: false,
-		// The bundle runs on modern Node, but FastStore transpiles it through Babel
-		// (its `@cypress/code-coverage` istanbul plugin turns off Next's SWC), and
-		// that Babel setup cannot parse ES2022 class private methods — which the
-		// bundled `urlpattern-polyfill` uses. Target es2020 so esbuild downlevels
-		// private methods/fields to syntax Babel accepts. `target` only affects
-		// syntax; the URLPattern API is supplied by the polyfill in runtime-entry.ts.
+		// FastStore transpiles this bundle through Babel (its `@cypress/code-coverage` istanbul
+		// plugin turns off Next's SWC), and that Babel setup cannot parse ES2022 class private
+		// methods/fields, which @decocms/blocks uses. Target es2020 so esbuild downlevels them.
 		target: 'es2020',
 	});
 
 	console.log(
-		`deco runtime: bundled ${path.relative(projectRoot, outfile)} and ${blockFiles.length} block(s) into ${path.relative(projectRoot, blocksOutfile)}`,
+		`deco runtime: bundled ${path.relative(projectRoot, outfile)} and ${Object.keys(blocks).length} block(s) ` +
+			`(revision ${content.revision.slice(0, 12)}) into ${path.relative(projectRoot, vendorBlocksOutfile)}`,
 	);
 
 	await buildRedirects(blocks);
 	await buildSkipLazyDefaults();
 }
 
-void main();
+void main().catch((error) => {
+	console.error(error);
+	process.exit(1);
+});

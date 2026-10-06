@@ -15,27 +15,31 @@
  * value as `context.previewData`.
  *
  * We monkey-patch that function (same technique the adapter uses for
- * `@vtex/client-cp`): when the request carries a valid `?__draft=<pointer>` on
- * an allowed host, we return a synthetic previewData `{ releaseId: <pointer> }`.
- * That flows through `@faststore/core`'s content service (`isBranchPreview` →
- * `previewEntryBySlug({ branchId: <pointer> })`) into the CMS client patch,
- * which resolves the pulled draft decofile. No `/api/preview`, no cookie
- * signing, no page rewrite — `?__draft=` is read directly, server-side.
+ * `@vtex/client-cp`). This is site-owned glue: FastStore has no supported hook
+ * for it, and `@decocms/blocks` has no framework binding.
  *
- * The pointer is also stamped onto the request via `SYMBOL_PREVIEW_DATA`, the
+ * Which request previews is decided by `@decocms/blocks`: `cms.draftPointer`
+ * (`?__draft=` or the draft cookie, on a host the `CMS` block's
+ * `preview.hosts` allows) and `cms.draftCookie` (the `Set-Cookie` that starts
+ * or ends a preview). Both are async, and `tryGetPreviewData` is synchronous,
+ * so the patch:
+ *
+ * 1. answers synchronously from what it can see (a draft signal is present, and
+ *    the request's host isn't one the CMS already refused), returning a
+ *    synthetic `{ releaseId: <token> }` — `@faststore/core`'s content service
+ *    forwards `releaseId` as the CMS `branchId`;
+ * 2. starts `cms.draftPointer`/`cms.draftCookie` for the request under that
+ *    token; the CMS client patch awaits them before resolving content, so a
+ *    host the CMS refuses gets the release (and is remembered, so its next
+ *    `?__draft=` request is served from the SSG cache again).
+ *
+ * The token is also stamped onto the request via `SYMBOL_PREVIEW_DATA`, the
  * same per-request memo the original reads first — so whichever copy of
  * `tryGetPreviewData` the render path captured (route-module re-requires it per
  * request; `render.ts` caches it in a module local) returns the same draft.
  */
 
-import {
-	clearedDraftCookie,
-	draftCookie,
-	draftFromRequest,
-	draftHostFromHeaders,
-	isDraftHostAllowed,
-	parseDraftPointer,
-} from './deco-draft';
+import type { CMS } from '@decocms/blocks';
 
 // Resolve the REAL Node require even when this module is webpack-bundled into
 // the Next server build (`__non_webpack_require__` is injected by webpack; the
@@ -51,6 +55,16 @@ const PATCH_KEY = Symbol.for('faststore.decoCms.nextPreviewPatch');
 const TRY_GET_PREVIEW_DATA = 'next/dist/server/api-utils/node/try-get-preview-data';
 const API_UTILS = 'next/dist/server/api-utils';
 
+/** `?__draft=` — the query parameter of the draft pointer contract. */
+const DRAFT_PARAM = '__draft';
+/**
+ * The cookie `cms.draftCookie` writes (`@decocms/blocks` doesn't export its name). Only used to
+ * notice that a request *may* carry a draft; `cms.draftPointer` reads and judges it.
+ */
+const DRAFT_COOKIE = 'deco-draft';
+/** The prefix of the `releaseId` tokens this patch hands FastStore. */
+export const DRAFT_TOKEN_PREFIX = 'deco-draft-request:';
+
 type NodeReq = {
 	url?: string;
 	headers?: Record<string, string | string[] | undefined>;
@@ -59,6 +73,38 @@ type NodeReq = {
 };
 type NodeRes = { getHeader(name: string): unknown; setHeader(name: string, value: unknown): void };
 type TryGetPreviewData = (req: NodeReq, res: NodeRes, options: unknown, multiZoneDraftMode?: boolean) => unknown;
+
+/** What a token stands for: the CMS's answer for that request. */
+type DraftRequest = { pointer: Promise<string | null>; cookie: Promise<void> };
+
+const draftRequests = new Map<string, DraftRequest>();
+const DRAFT_REQUEST_TTL_MS = 120_000;
+let sequence = 0;
+
+/**
+ * Hosts the CMS refused a draft on. Bounded: the key is request input. A host
+ * missing from it (first sight, or evicted) gets the per-request render once.
+ */
+const refusedHosts = new Set<string>();
+const MAX_REFUSED_HOSTS = 256;
+
+/**
+ * The draft pointer the CMS allows for a `releaseId` this patch issued: `null` for the
+ * release (host refused, `?__draft=off`), `undefined` when `branchId` isn't one of ours.
+ * Waits for the request's `Set-Cookie` too, so it is set before the page renders.
+ */
+export async function draftPointerForBranch(branchId: string | undefined): Promise<string | null | undefined> {
+	if (!branchId?.startsWith(DRAFT_TOKEN_PREFIX)) return undefined;
+	const request = draftRequests.get(branchId);
+	if (!request) return null;
+	const [pointer] = await Promise.all([request.pointer, request.cookie]);
+	return pointer;
+}
+
+function header(req: NodeReq, name: string): string | null {
+	const value = req.headers?.[name];
+	return (Array.isArray(value) ? value[0] : value) ?? null;
+}
 
 function appendSetCookie(res: NodeRes, cookie: string): void {
 	try {
@@ -76,11 +122,35 @@ function appendSetCookie(res: NodeRes, cookie: string): void {
 	}
 }
 
-function isSecureRequest(req: NodeReq): boolean {
-	const proto = req.headers?.['x-forwarded-proto'];
-	const value = Array.isArray(proto) ? proto[0] : proto;
-	if (typeof value === 'string') return value.split(',')[0].trim() === 'https';
-	return Boolean(req.socket?.encrypted);
+/** The request as `@decocms/blocks` reads it: its public URL (forwarded host and scheme) and headers. */
+function requestLike(req: NodeReq): { url: string; headers: { get(name: string): string | null } } {
+	const host = header(req, 'x-forwarded-host')?.split(',')[0].trim() || header(req, 'host') || 'localhost';
+	const forwardedProto = header(req, 'x-forwarded-proto')?.split(',')[0].trim();
+	const proto = forwardedProto || (req.socket?.encrypted ? 'https' : 'http');
+	return {
+		url: `${proto}://${host}${req.url ?? '/'}`,
+		headers: { get: (name: string) => header(req, name.toLowerCase()) },
+	};
+}
+
+function draftParam(url: string): string | null {
+	try {
+		return new URL(url).searchParams.get(DRAFT_PARAM);
+	} catch {
+		return null;
+	}
+}
+
+function hasDraftCookie(cookieHeader: string | null): boolean {
+	return !!cookieHeader?.split(';').some((part) => part.trim().startsWith(`${DRAFT_COOKIE}=`));
+}
+
+function hostOf(url: string): string {
+	try {
+		return new URL(url).host.toLowerCase();
+	} catch {
+		return '';
+	}
 }
 
 /**
@@ -88,7 +158,7 @@ function isSecureRequest(req: NodeReq): boolean {
  * failure leaves Next untouched (draft preview simply stays off) rather than
  * breaking page rendering.
  */
-export function patchNextPreviewForDraft(): void {
+export function patchNextPreviewForDraft(cms: CMS): void {
 	const globalState = globalThis as typeof globalThis & Record<PropertyKey, unknown>;
 	if (globalState[PATCH_KEY]) return;
 
@@ -116,30 +186,46 @@ export function patchNextPreviewForDraft(): void {
 				// Mirror the original's per-request memo.
 				if (SYMBOL_PREVIEW_DATA in req) return req[SYMBOL_PREVIEW_DATA];
 
-				const draft = draftFromRequest(req?.url ?? '', req?.headers?.cookie as string | undefined);
-				if (draft.kind === 'off') {
-					appendSetCookie(res, clearedDraftCookie());
-					// fall through → published render
-				} else if (
-					draft.kind === 'pointer' &&
-					parseDraftPointer(draft.pointer) &&
-					isDraftHostAllowed(draftHostFromHeaders(req?.headers ?? {}))
-				) {
-					if (draft.fromParam) appendSetCookie(res, draftCookie(draft.pointer, isSecureRequest(req)));
-					// Synthetic previewData: `releaseId` is what @faststore/core maps to
-					// the CMS `branchId`, which the client patch reads as the draft pointer.
-					const data = { releaseId: draft.pointer };
-					try {
-						Object.defineProperty(req, SYMBOL_PREVIEW_DATA, {
-							value: data,
-							enumerable: false,
-							configurable: true,
-						});
-					} catch {
-						// Non-extensible request — returning `data` still drives THIS call.
-					}
-					return data;
+				const request = requestLike(req);
+				const param = draftParam(request.url);
+				if (param === null && !hasDraftCookie(request.headers.get('cookie'))) {
+					return origFn(req, res, options, multiZoneDraftMode);
 				}
+				const cookie = cms
+					.draftCookie(request)
+					.then((value) => {
+						if (value) appendSetCookie(res, value);
+					})
+					.catch(() => undefined);
+				const host = hostOf(request.url);
+				if (param === 'off' || refusedHosts.has(host)) {
+					return origFn(req, res, options, multiZoneDraftMode);
+				}
+
+				const pointer = cms.draftPointer(request).catch(() => null);
+				void pointer.then((allowed) => {
+					if (allowed !== null || !host) return;
+					refusedHosts.add(host);
+					if (refusedHosts.size > MAX_REFUSED_HOSTS)
+						refusedHosts.delete(refusedHosts.values().next().value as string);
+				});
+				const token = `${DRAFT_TOKEN_PREFIX}${++sequence}`;
+				draftRequests.set(token, { pointer, cookie });
+				setTimeout(() => draftRequests.delete(token), DRAFT_REQUEST_TTL_MS).unref?.();
+
+				// Synthetic previewData: `releaseId` is what @faststore/core maps to the CMS
+				// `branchId`, which the client patch resolves through `draftPointerForBranch`.
+				const data = { releaseId: token };
+				try {
+					Object.defineProperty(req, SYMBOL_PREVIEW_DATA, {
+						value: data,
+						enumerable: false,
+						configurable: true,
+					});
+				} catch {
+					// Non-extensible request — returning `data` still drives THIS call.
+				}
+				return data;
 			} catch {
 				// Any parsing/validation error → behave exactly like vanilla Next.
 			}

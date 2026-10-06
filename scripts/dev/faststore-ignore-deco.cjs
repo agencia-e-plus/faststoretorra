@@ -9,8 +9,8 @@
 // which forces Next to recompile the entire app (~2000 modules, several seconds).
 //
 // Editing CMS content under `.deco/` does NOT need that: the Deco CMS adapter watches
-// `.deco/blocks` itself (src/server/deco-cms-adapter.ts), swaps the content in memory, keeps
-// `.deco/blocks.gen.json` in sync for the CMS editor, and reloads the browser over SSE. So we
+// `.deco/blocks` itself (src/server/deco-cms-adapter.ts), swaps the content in memory and
+// reloads the browser over SSE. So we
 // teach FastStore's chokidar to ignore `.deco`, and content edits stop triggering the recompile
 // while code edits under `src/` still rebuild normally.
 //

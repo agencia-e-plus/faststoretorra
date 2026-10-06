@@ -1,13 +1,17 @@
 import { beforeAll, describe, expect, test } from 'bun:test';
 import ClientCP from '@vtex/client-cp';
 
-import blocksGen from '../../.deco/blocks.gen.json';
 import {
 	getDecoCmsAdapterStats,
 	installDecoCmsAdapter,
 	reloadDecoCmsBlocks,
 	setClusterNameResolver,
 } from '../../src/server/deco-cms-adapter';
+
+// `require`, like the adapter: Bun hands an ESM-imported JSON module to a later `require` as a
+// module namespace, which @decocms/blocks (rightly) refuses as content.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const blocksGen = require('../../src/server/vendor/deco-blocks.json') as Record<string, unknown>;
 
 const ACCOUNT = 'torrafaststore';
 
@@ -45,11 +49,15 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		const home = Object.values(blocks).find((block) => block.path === '/');
 		const pages = Object.entries(blocks).filter(([key]) => key.startsWith('pages-'));
 
-		expect(pages).toHaveLength(249);
-		for (const [, page] of pages) {
-			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'header')).toBe(true);
-			expect(page.sections?.some(({ __resolveType }) => __resolveType === 'footer')).toBe(true);
-		}
+		expect(pages).toHaveLength(280);
+		// Every page but four (the Cashback landing and the three account iframe pages) lists the
+		// shared header and footer in its block tree.
+		const withShell = pages.filter(
+			([, page]) =>
+				page.sections?.some(({ __resolveType }) => __resolveType === 'header') &&
+				page.sections?.some(({ __resolveType }) => __resolveType === 'footer'),
+		);
+		expect(withShell).toHaveLength(276);
 
 		expect(home?.sections?.[0]).toEqual({
 			__resolveType: 'header',
@@ -84,8 +92,8 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 			'BannerSlider',
 			'BannerMosaic',
 			'ProductShelf',
-			'BannerShelf',
 			'BannerSlider',
+			'PersonalizedShelf',
 			'BannerNewsCarrousel',
 			'KonfidencyReviews',
 			'Newsletter',
@@ -101,7 +109,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 
 	test('lists every imported landing page and resolves a specific one by slug', async () => {
 		const all = await clientCreatedBeforePatch.listEntries(params('landingPage'));
-		expect(all.totalItems).toBe(240);
+		expect(all.totalItems).toBe(271);
 
 		const page = await clientCreatedBeforePatch.getEntryBySlug(
 			params('landingPage', { slug: '/tendencia-acessorios' }),
