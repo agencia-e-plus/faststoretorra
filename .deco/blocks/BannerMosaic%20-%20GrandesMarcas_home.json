@@ -217,6 +217,5 @@
 			}
 		}
 	],
-	"__resolveType": "site/sections/BannerMosaic.tsx",
-	"name": "BannerMosaic - GrandesMarcas_home"
+	"__resolveType": "site/sections/BannerMosaic.tsx"
 }

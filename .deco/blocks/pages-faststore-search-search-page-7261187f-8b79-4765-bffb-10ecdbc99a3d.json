@@ -28,8 +28,6 @@
         }
       },
       "engine": "vtex",
-      "seals": [],
-      "timers": [],
       "titlesSEOPLPs": [],
       "filterSetup": [
         {

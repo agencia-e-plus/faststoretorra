@@ -1,6 +1,5 @@
 {
   "__resolveType": "site/sections/BannerMosaic.tsx",
-  "name": "BannerMosaic - Feminino",
   "sectionProps": {
     "mobile": {
       "marginTop": "16px",

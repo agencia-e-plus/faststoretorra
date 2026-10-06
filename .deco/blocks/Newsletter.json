@@ -26,6 +26,5 @@
     },
     "qrCode": "https://assets.decocache.com/lojastorra-2/8ae55bd8-b082-42d3-9d7e-b38586ff21eb/1742417549242-babeeb39-f555-4711-8c0d-f15e013107a5"
   },
-  "__resolveType": "site/sections/Newsletter.tsx",
-  "name": "Newsletter"
+  "__resolveType": "site/sections/Newsletter.tsx"
 }

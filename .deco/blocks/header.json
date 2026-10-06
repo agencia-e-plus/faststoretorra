@@ -78,29 +78,7 @@
       ],
       "width": 700,
       "height": 39
-    },
-    "carouselInterval": 5,
-    "mobileBanners": [
-      {
-        "image": {
-          "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/016d4e4d-93e5-4658-9a51-93f4c39dc893___9aab88b8c18bce002cf701c47ff701dc.webp",
-          "alt": "Ganhe 10%off / frete grátis"
-        },
-        "link": {
-          "url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
-          "openInNewTab": true
-        }
-      },
-      {
-        "image": {
-          "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0e3d86db-f01d-493e-9bec-239d6b76e670___9a98bf232c911f12d89de4dd148dac5d.webp",
-          "alt": "Receba seu pedido no mesmo dia"
-        },
-        "link": {
-          "url": "/institucional/politica-de-entrega"
-        }
-      }
-    ]
+    }
   },
   "links": [
     {
@@ -3576,18 +3554,6 @@
         }
       }
     ]
-  },
-  "useAlgoliaAutocomplete": false,
-  "logo": {
-    "image": {
-      "alt": "Logo - Lojas Torra",
-      "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png",
-      "width": 100,
-      "height": 100
-    },
-    "alt": "Logo - Lojas Torra",
-    "goToHome": true,
-    "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png"
   },
   "__resolveType": "site/sections/Header.tsx",
   "disableTrinioCheckout": false

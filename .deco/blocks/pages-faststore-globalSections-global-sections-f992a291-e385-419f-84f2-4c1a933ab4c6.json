@@ -15,7 +15,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "5349"
+                "value": "5349"
               }
             ]
           },
@@ -32,11 +32,11 @@
               {
                 "matcherType": "date",
                 "start": "2026-02-14T03:01:00Z",
-                "end": "Jul 31, 2026 9:0 AM"
+                "end": "2026-07-31T12:00:00.000Z"
               },
               {
                 "matcherType": "cluster",
-                "id": "165"
+                "value": "165"
               }
             ]
           },
@@ -58,7 +58,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "5413"
+                "value": "5413"
               }
             ]
           },
@@ -74,7 +74,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3284"
+                "value": "3284"
               }
             ]
           },
@@ -90,7 +90,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5267",
                 "value": "5267"
               }
             ]
@@ -107,7 +106,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3418"
+                "value": "3418"
               }
             ]
           },
@@ -124,7 +123,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3418"
+                "value": "3418"
               }
             ]
           },
@@ -140,7 +139,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3413"
+                "value": "3413"
               }
             ]
           },
@@ -156,7 +155,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3413"
+                "value": "3413"
               }
             ]
           },
@@ -172,7 +171,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3412"
+                "value": "3412"
               }
             ]
           },
@@ -188,7 +187,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3417"
+                "value": "3417"
               }
             ]
           },
@@ -204,7 +203,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3417"
+                "value": "3417"
               }
             ]
           },
@@ -220,7 +219,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3985"
+                "value": "3985"
               }
             ]
           },
@@ -236,7 +235,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3985"
+                "value": "3985"
               }
             ]
           },
@@ -252,7 +251,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3466"
+                "value": "3466"
               }
             ]
           },
@@ -268,7 +267,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3466"
+                "value": "3466"
               }
             ]
           },
@@ -284,7 +283,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3469"
+                "value": "3469"
               }
             ]
           },
@@ -300,7 +299,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3469"
+                "value": "3469"
               }
             ]
           },
@@ -316,7 +315,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "4470"
+                "value": "4470"
               }
             ]
           },
@@ -332,7 +331,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "4470"
+                "value": "4470"
               }
             ]
           },
@@ -348,7 +347,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3415"
+                "value": "3415"
               }
             ]
           },
@@ -364,7 +363,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3415"
+                "value": "3415"
               }
             ]
           },
@@ -380,7 +379,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "165"
+                "value": "165"
               }
             ]
           },
@@ -396,7 +395,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5034"
+                "value": "5034"
               }
             ]
           },
@@ -412,7 +411,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3346"
+                "value": "3346"
               }
             ]
           },
@@ -428,7 +427,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5273"
+                "value": "5273"
               }
             ]
           },
@@ -444,7 +443,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5026"
+                "value": "5026"
               }
             ]
           },
@@ -460,7 +459,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5159"
+                "value": "5159"
               }
             ]
           },
@@ -482,7 +481,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "3224"
+                "value": "3224"
               }
             ]
           },
@@ -503,7 +502,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "1666"
+                "value": "1666"
               }
             ]
           },
@@ -519,7 +518,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3722"
+                "value": "3722"
               }
             ]
           },
@@ -534,7 +533,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3727"
+                "value": "3727"
               }
             ]
           },
@@ -550,7 +549,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5546"
+                "value": "5546"
               }
             ]
           },
@@ -572,7 +571,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "5687"
+                "value": "5687"
               }
             ]
           },
@@ -588,7 +587,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5728",
                 "matcherType": "cluster",
                 "value": "5559"
               }
@@ -607,7 +605,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5683"
+                "value": "5683"
               }
             ]
           },
@@ -629,7 +627,7 @@
               },
               {
                 "matcherType": "cluster",
-                "id": "5688"
+                "value": "5688"
               }
             ]
           },
@@ -646,7 +644,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5714"
+                "value": "5714"
               }
             ]
           },
@@ -663,7 +661,7 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "5715"
+                "value": "5715"
               }
             ]
           },
@@ -679,7 +677,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5781",
                 "matcherType": "cluster",
                 "value": "5859"
               }
@@ -697,14 +694,11 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5781",
                 "matcherType": "cluster",
                 "value": "5898"
               },
               {
-                "start": "",
-                "matcherType": "date",
-                "end": ""
+                "matcherType": "date"
               }
             ]
           },
@@ -725,7 +719,6 @@
                 "end": "2027-01-01T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5848"
               }
@@ -748,7 +741,6 @@
                 "end": "2026-11-02T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "201"
               }
@@ -771,7 +763,6 @@
                 "end": "2026-09-21T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5895"
               }
@@ -794,7 +785,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5831"
               }
@@ -817,7 +807,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5830"
               }
@@ -840,7 +829,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5829"
               }
@@ -863,7 +851,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5894"
               }
@@ -886,7 +873,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5893"
               }
@@ -909,7 +895,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5832"
               }
@@ -932,7 +917,6 @@
                 "end": "2026-10-12T02:59:00.000Z"
               },
               {
-                "id": "165",
                 "matcherType": "cluster",
                 "value": "5910"
               }

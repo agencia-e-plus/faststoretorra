@@ -129,13 +129,13 @@
 	"certificates": [
 		{
 			"icon": "VtexCertified",
-			"width": 58,
-			"height": 35
+			"width": "58",
+			"height": "35"
 		},
 		{
 			"icon": "LetsEncrypt",
-			"width": 49,
-			"height": 37
+			"width": "49",
+			"height": "37"
 		}
 	],
 	"socialLinks": [
@@ -231,6 +231,5 @@
 	"seo": "<p><strong>Lojas Torra: a moda do preço baixo</strong></p><p></p><p>A Torra é uma rede varejista que conta com 90 lojas em 17 estados brasileiros, além da loja online - site e aplicativo.</p><p>Fundada há 33 anos no coração do Brás, a empresa foi criada com o sonho de transformar&nbsp;</p><p>o varejo popular, tornando-se a verdadeira moda do preço baixo!</p>",
 	"findShopLink": "https://www.lojastorra.com.br/encontre-uma-loja",
 	"sac": "<p><strong>Contato</strong></p><p>(11) 4020-9766</p><p>lojavirtual@lojastorra.com.br</p><p></p><p>Seg. à Sex. das 8h às 17h</p><p>Exceto Feriados</p>",
-	"logo": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png",
 	"__resolveType": "site/sections/Footer.tsx"
 }
