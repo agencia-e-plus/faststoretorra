@@ -1,6 +1,7 @@
 import { isPLP, isSearchPage, usePage } from '@faststore/core';
 import { SearchProvider } from '@faststore/sdk';
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { publishSearchResult } from '../../../sdk/search/searchResultBridge';
 import { useSearchParamsFromPath } from '../../../hooks/useSearchParamsFromPath';
 import { ContextData, DEFAULT_CONTEXT_DATA, usePLPContext } from '../../../hooks/usePLPContext';
 import { useApplySearchState } from '../../../sdk/search/applySearchState';
@@ -23,6 +24,11 @@ const DEFAULT_ITEMS_PER_PAGE = 24;
 
 const SearchResultContextProvider = ({ children, searchProps, engine }: SearchResultProviderProps) => {
 	const plpContext = usePLPContext(searchProps, engine);
+
+	useEffect(() => {
+		publishSearchResult(plpContext);
+	});
+	useEffect(() => () => publishSearchResult(null), []);
 
 	return <SearchResultContext.Provider value={plpContext}>{children}</SearchResultContext.Provider>;
 };
