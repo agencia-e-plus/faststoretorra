@@ -28,6 +28,26 @@
           {
             "matcherType": "url",
             "urlRegex": "/calcados$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/feminino-calcados$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/masculino-calcados$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninas-calcados$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/meninos-calcados$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/calcados/bebes-calcados$"
           }
         ]
       }
