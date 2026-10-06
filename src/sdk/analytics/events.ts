@@ -276,3 +276,24 @@ export const sendSearchEvent = (term: string) => {
 
 	sendAnalyticsEvent<UnknownEvent>({ name: 'search', isEcommerceEvent: false, params: { search_term } });
 };
+
+export type TopFilterClickParams = {
+	page_type: string;
+	page_name?: string;
+	filter_name: string;
+	filter_value: string;
+	layout_type: string;
+	device_type: 'mobile' | 'desktop';
+	selected: boolean;
+	/** Total de produtos antes do clique (a contagem pós-clique chega de forma assíncrona). */
+	result_count?: number;
+};
+
+/** Evento "flat" (fora de `ecommerce`) — clique num item do componente Top Filters. */
+export const sendTopFilterClickEvent = (params: TopFilterClickParams) => {
+	sendAnalyticsEvent<UnknownEvent>({
+		name: 'top_filter_click',
+		isEcommerceEvent: false,
+		params: compact(params),
+	});
+};
