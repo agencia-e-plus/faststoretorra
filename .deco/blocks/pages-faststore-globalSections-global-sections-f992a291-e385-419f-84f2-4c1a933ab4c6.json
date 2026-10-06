@@ -32,7 +32,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-02-14T03:01:00Z",
-                "end": "2026-07-31T12:00:00.000Z"
+                "end": "2026-07-31T09:00:00"
               },
               {
                 "matcherType": "cluster",
