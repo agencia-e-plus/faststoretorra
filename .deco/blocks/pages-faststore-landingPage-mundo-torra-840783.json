@@ -1,256 +1,257 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Mundo Torra",
-	"path": "/mundo-torra",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/LinkTree.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"title": "Navegue pelo Mundo Torra",
-			"description": "através dos links abaixo.",
-			"style": "Dark",
-			"links": [
-				{
-					"label": "COMPRE ONLINE",
-					"href": "https://www.lojastorra.com.br/",
-					"gaEvent": {
-						"eventType": "both",
-						"promotionID": "compreonline",
-						"promotionName": "compreonline",
-						"locationID": "compreonline",
-						"creativeName": "compreonline",
-						"creativeSlot": "compreonline"
-					},
-					"newTab": true
-				},
-				{
-					"label": "BAIXE O APP",
-					"href": "https://app.lojastorra.com.br/Jsk9/azthbzos",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "baixeoapp",
-						"promotionName": "baixeoapp",
-						"locationID": "baixeoapp",
-						"creativeName": "baixeoapp",
-						"creativeSlot": "baixeoapp"
-					}
-				},
-				{
-					"label": "ENCONTRE UMA LOJA",
-					"href": "https://www.lojastorra.com.br/encontre-uma-loja?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_enderecos",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "encontreloja",
-						"promotionName": "encontreloja",
-						"locationID": "encontreloja",
-						"creativeName": "encontreloja",
-						"creativeSlot": "encontreloja"
-					}
-				},
-				{
-					"label": "CARTÃO TORRA",
-					"href": "https://www.cartaotorra.com.br/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_cartao_torra",
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "cartaotorra",
-						"promotionName": "cartaotorra",
-						"locationID": "cartaotorra",
-						"creativeName": "cartaotorra",
-						"creativeSlot": "cartaotorra"
-					},
-					"newTab": true
-				},
-				{
-					"href": "https://blog.lojastorra.com.br/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_blog",
-					"label": "BLOG TORRA",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "blogtorra",
-						"promotionName": "blogtorra",
-						"locationID": "blogtorra",
-						"creativeName": "blogtorra",
-						"creativeSlot": "blogtorra"
-					}
-				},
-				{
-					"label": "FALE CONOSCO",
-					"href": "https://www.lojastorra.com.br/institucional/fale-conosco?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_fale_conosco",
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "faleconosco",
-						"promotionName": "faleconosco",
-						"locationID": "faleconosco",
-						"creativeName": "faleconosco",
-						"creativeSlot": "faleconosco"
-					},
-					"newTab": true
-				},
-				{
-					"label": "TRABALHE CONOSCO",
-					"href": "https://lojastorra.gupy.io/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_trabalhe_conosco",
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "trabalheconosco",
-						"promotionName": "trabalheconosco",
-						"locationID": "trabalheconosco",
-						"creativeName": "trabalheconosco",
-						"creativeSlot": "trabalheconosco"
-					},
-					"newTab": true
-				},
-				{
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "negociesuasdividas",
-						"promotionName": "negociesuasdividas",
-						"locationID": "negociesuasdividas",
-						"creativeName": "negociesuasdividas",
-						"creativeSlot": "negociesuasdividas"
-					},
-					"label": "Negocie Suas Dívidas",
-					"href": "https://negocie.cartaotorra.com.br/easycollectorautoatendimento/login.aspx"
-				}
-			],
-			"titleRedes": "Siga-nos nas Redes Sociais",
-			"social": [
-				{
-					"label": "Instagram",
-					"href": "https://www.instagram.com/lojastorra",
-					"icon": "https://decoims.com/lojastorra-2/4025dab6-e2bb-488d-a243-7901e4bca95d/Instagram.svg",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "instagram",
-						"promotionName": "instagram",
-						"locationID": "instagram",
-						"creativeName": "instagram",
-						"creativeSlot": "instagram"
-					}
-				},
-				{
-					"label": "Facebook",
-					"href": "https://www.facebook.com/LojasTorra",
-					"icon": "https://decoims.com/lojastorra-2/80823a22-99bf-4b1d-83a5-5472b0265ff0/Facebook.svg",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "facebook",
-						"promotionName": "facebook",
-						"locationID": "facebook",
-						"creativeName": "facebook",
-						"creativeSlot": "facebook"
-					}
-				},
-				{
-					"label": "Tiktok",
-					"href": "https://www.tiktok.com/@lojastorra",
-					"icon": "https://decoims.com/lojastorra-2/25a1b775-3830-4be2-8287-2026ab36400f/Tiktok.svg",
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "tiktok",
-						"promotionName": "tiktok",
-						"locationID": "tiktok",
-						"creativeName": "tiktok",
-						"creativeSlot": "tiktok"
-					},
-					"newTab": true
-				},
-				{
-					"label": "LinkedIn",
-					"href": "https://www.linkedin.com/company/lojastorra/posts/?feedView=all",
-					"icon": "https://decoims.com/lojastorra-2/0e9d8a91-b088-4d80-91d1-51e19e91f4ce/LinkedIn.svg",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "linkedin",
-						"promotionName": "linkedin",
-						"locationID": "linkedin",
-						"creativeName": "linkedin",
-						"creativeSlot": "linkedin"
-					}
-				},
-				{
-					"label": " Youtube",
-					"href": "https://www.youtube.com/@lojastorra",
-					"icon": "https://decoims.com/lojastorra-2/d899a7a6-ea90-41be-be9d-a7af934c3cac/Youtube.svg",
-					"newTab": true,
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "youtube",
-						"promotionName": "youtube",
-						"locationID": "youtube",
-						"creativeName": "youtube",
-						"creativeSlot": "youtube"
-					}
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/BannerFullWidth.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"desktop": {
-				"src": "https://decoims.com/lojastorra-2/4e7c364b-a13a-4494-a10b-25afaf6b0f08/1920x350px-.jpg",
-				"width": 1920
-			},
-			"mobile": {
-				"src": "https://decoims.com/lojastorra-2/772e90be-09fd-4640-a434-627258350571/570x650px-mob.jpg",
-				"width": 570
-			},
-			"alt": "Nova Coleção",
-			"href": "https://www.lojastorra.com.br/presente-dia-das-maes"
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"slug": "/mundo-torra",
-		"title": "Mundo Torra",
-		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/mundo-torra",
-			"title": "Mundo Torra",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "840783",
-		"id": "840783",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 4,
-		"routePrimary": true,
-		"originalSlug": "/mundo-torra",
-		"pageKind": "content"
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Mundo Torra",
+  "path": "/mundo-torra",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/LinkTree.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Navegue pelo Mundo Torra",
+      "description": "através dos links abaixo.",
+      "style": "Dark",
+      "links": [
+        {
+          "label": "DIA DAS CRIANÇAS",
+          "href": "https://www.lojastorra.com.br/dia-das-criancas",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "diasdascriancas_mundotorra",
+            "promotionName": "diasdascriancas_mundotorra",
+            "locationID": "diasdascriancas_mundotorra",
+            "creativeName": "diasdascriancas_mundotorra",
+            "creativeSlot": "diasdascriancas_mundotorra"
+          },
+          "newTab": true
+        },
+        {
+          "label": "COMPRE ONLINE",
+          "href": "https://www.lojastorra.com.br/",
+          "gaEvent": {
+            "eventType": "both",
+            "promotionID": "compreonline",
+            "promotionName": "compreonline",
+            "locationID": "compreonline",
+            "creativeName": "compreonline",
+            "creativeSlot": "compreonline"
+          },
+          "newTab": true
+        },
+        {
+          "label": "BAIXE O APP",
+          "href": "https://app.lojastorra.com.br/Jsk9/azthbzos",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "baixeoapp",
+            "promotionName": "baixeoapp",
+            "locationID": "baixeoapp",
+            "creativeName": "baixeoapp",
+            "creativeSlot": "baixeoapp"
+          }
+        },
+        {
+          "label": "ENCONTRE UMA LOJA",
+          "href": "https://www.lojastorra.com.br/encontre-uma-loja?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_enderecos",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "encontreloja",
+            "promotionName": "encontreloja",
+            "locationID": "encontreloja",
+            "creativeName": "encontreloja",
+            "creativeSlot": "encontreloja"
+          }
+        },
+        {
+          "label": "CARTÃO TORRA",
+          "href": "https://www.cartaotorra.com.br/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_cartao_torra",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "cartaotorra",
+            "promotionName": "cartaotorra",
+            "locationID": "cartaotorra",
+            "creativeName": "cartaotorra",
+            "creativeSlot": "cartaotorra"
+          },
+          "newTab": true
+        },
+        {
+          "href": "https://blog.lojastorra.com.br/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_blog",
+          "label": "BLOG TORRA",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "blogtorra",
+            "promotionName": "blogtorra",
+            "locationID": "blogtorra",
+            "creativeName": "blogtorra",
+            "creativeSlot": "blogtorra"
+          }
+        },
+        {
+          "label": "FALE CONOSCO",
+          "href": "https://www.lojastorra.com.br/institucional/fale-conosco?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_fale_conosco",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "faleconosco",
+            "promotionName": "faleconosco",
+            "locationID": "faleconosco",
+            "creativeName": "faleconosco",
+            "creativeSlot": "faleconosco"
+          },
+          "newTab": true
+        },
+        {
+          "label": "TRABALHE CONOSCO",
+          "href": "https://lojastorra.gupy.io/?utm_source=arvore_links&utm_medium=social&utm_campaign=arvore_links_trabalhe_conosco",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "trabalheconosco",
+            "promotionName": "trabalheconosco",
+            "locationID": "trabalheconosco",
+            "creativeName": "trabalheconosco",
+            "creativeSlot": "trabalheconosco"
+          },
+          "newTab": true
+        }
+      ],
+      "titleRedes": "Siga-nos nas Redes Sociais",
+      "social": [
+        {
+          "label": "Instagram",
+          "href": "https://www.instagram.com/lojastorra",
+          "icon": "https://decoims.com/lojastorra-2/4025dab6-e2bb-488d-a243-7901e4bca95d/Instagram.svg",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "instagram",
+            "promotionName": "instagram",
+            "locationID": "instagram",
+            "creativeName": "instagram",
+            "creativeSlot": "instagram"
+          }
+        },
+        {
+          "label": "Facebook",
+          "href": "https://www.facebook.com/LojasTorra",
+          "icon": "https://decoims.com/lojastorra-2/80823a22-99bf-4b1d-83a5-5472b0265ff0/Facebook.svg",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "facebook",
+            "promotionName": "facebook",
+            "locationID": "facebook",
+            "creativeName": "facebook",
+            "creativeSlot": "facebook"
+          }
+        },
+        {
+          "label": "Tiktok",
+          "href": "https://www.tiktok.com/@lojastorra",
+          "icon": "https://decoims.com/lojastorra-2/25a1b775-3830-4be2-8287-2026ab36400f/Tiktok.svg",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "tiktok",
+            "promotionName": "tiktok",
+            "locationID": "tiktok",
+            "creativeName": "tiktok",
+            "creativeSlot": "tiktok"
+          },
+          "newTab": true
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/company/lojastorra/posts/?feedView=all",
+          "icon": "https://decoims.com/lojastorra-2/0e9d8a91-b088-4d80-91d1-51e19e91f4ce/LinkedIn.svg",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "linkedin",
+            "promotionName": "linkedin",
+            "locationID": "linkedin",
+            "creativeName": "linkedin",
+            "creativeSlot": "linkedin"
+          }
+        },
+        {
+          "label": " Youtube",
+          "href": "https://www.youtube.com/@lojastorra",
+          "icon": "https://decoims.com/lojastorra-2/d899a7a6-ea90-41be-be9d-a7af934c3cac/Youtube.svg",
+          "newTab": true,
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "youtube",
+            "promotionName": "youtube",
+            "locationID": "youtube",
+            "creativeName": "youtube",
+            "creativeSlot": "youtube"
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/BannerFullWidth.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "desktop": {
+        "src": "https://decoims.com/lojastorra-2/2026/09/a38aa229-71a8-4acb-a8cf-c710bfafeebb-1920x550_brinde_desk.jpg",
+        "width": 1920
+      },
+      "mobile": {
+        "src": "https://decoims.com/lojastorra-2/2026/09/e1ea7527-f9e3-446c-899d-86b3e6a31da9-570_650_brinde_app.jpg",
+        "width": 570
+      },
+      "alt": "DIA DAS CRIANÇAS",
+      "href": "https://www.lojastorra.com.br/dia-das-criancas"
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "slug": "/mundo-torra",
+    "title": "Mundo Torra",
+    "description": ""
+  },
+  "__settings": {
+    "seo": {
+      "slug": "/mundo-torra",
+      "title": "Mundo Torra",
+      "description": ""
+    }
+  },
+  "__cms": {
+    "source": "lojastorra-2",
+    "contentType": "landingPage",
+    "documentId": "840783",
+    "id": "840783",
+    "status": "published",
+    "versionStatus": "published",
+    "sourceOrder": 4,
+    "routePrimary": true,
+    "originalSlug": "/mundo-torra",
+    "pageKind": "content"
+  }
 }
