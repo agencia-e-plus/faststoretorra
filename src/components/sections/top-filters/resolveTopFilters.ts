@@ -131,7 +131,7 @@ export function buildTopFilterOptions(
 			key: facet.key,
 			value: value.value,
 			label: value.label,
-			quantity: value.quantity,
+			quantity: value.quantity ?? 0,
 			// Fonte da verdade = estado do SDK (o mesmo da sidebar): reflete na hora um
 			// filtro marcado/desmarcado na lateral, sem esperar o refetch das facetas.
 			selected: selectedFacets.some((sf) => sf.key === facet.key && sf.value === value.value),
