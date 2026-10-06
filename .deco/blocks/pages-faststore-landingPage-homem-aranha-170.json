@@ -212,7 +212,10 @@
       },
       "groups": [
         {
-          "title": "Teste"
+          "title": "Teste",
+          "items": [
+            {}
+          ]
         }
       ]
     }
