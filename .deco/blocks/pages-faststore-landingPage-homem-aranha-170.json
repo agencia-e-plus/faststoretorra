@@ -8,6 +8,30 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Personagens",
+          "url": "/personagens"
+        },
+        {
+          "label": "Homem Aranha",
+          "url": "/homem-aranha"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
       "__resolveType": "site/sections/SizeLinks.tsx",
       "skipLazyLoadingSection": true,
       "sectionProps": {
@@ -37,30 +61,6 @@
           ]
         }
       ]
-    },
-    {
-      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
-      "hideHome": false,
-      "items": [
-        {
-          "label": "Personagens",
-          "url": "/personagens"
-        },
-        {
-          "label": "Homem Aranha",
-          "url": "/homem-aranha"
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "32px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "16px"
-        }
-      }
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
