@@ -196,6 +196,9 @@
     },
     {
       "__resolveType": "site/sections/SizeLinks.tsx"
+    },
+    {
+      "__resolveType": "site/sections/SizeLinks.tsx"
     }
   ],
   "seo": {
