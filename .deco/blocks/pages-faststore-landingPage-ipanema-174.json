@@ -8,28 +8,18 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
-        {
-          "value": {
-            "__resolveType": "site/sections/TopFilters.tsx",
-            "skipLazyLoadingSection": true,
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
-            }
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
+      "__resolveType": "site/sections/TopFilters.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
         }
-      ]
+      }
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
