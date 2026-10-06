@@ -2,7 +2,8 @@
  * Builds and serves the store for the harness.
  *
  * - The build is the store's own `bun run build`, step by step:
- *   `patch-package --error-on-fail`, `node scripts/deco/build-runtime.ts`
+ *   `patch-package --error-on-fail`, `node scripts/patch-next-preview-hook.cjs`
+ *   (v8 only: the Next preview hook drafts need), `node scripts/deco/build-runtime.ts`
  *   (the vendored Deco runtime, the decofile, the redirect table and the
  *   skip-lazy defaults), then `faststore build` (which generates `.faststore/`
  *   and runs `next build --webpack` inside it). Between the last two steps the
@@ -81,6 +82,11 @@ async function copyTree(from, to, log) {
  * case-colliding name, the blob in the git index. Same key order and the same
  * prettier formatting as build-runtime.ts. A no-op when nothing collides.
  * Returns the colliding names (recorded in the build marker).
+ *
+ * Historical: it mattered for the v7 baseline (recorded from a commit that had
+ * the pair). The v8 branch deleted the unreferenced capital-C block and
+ * build-runtime.ts now refuses a case-colliding pair, so on v8 this is always
+ * a no-op. Kept so the baseline can still be re-recorded from the v7 commit.
  */
 async function restoreCaseCollidingBlocks(log) {
 	const ls = execFileSync('git', ['ls-files', '-s', '--', '.deco/blocks'], { cwd: ROOT, encoding: 'utf8' });
@@ -134,6 +140,10 @@ export async function build({ clock, env, log }) {
 	fs.rmSync(markerOf(clock), { force: true });
 	const e = childEnv({ ...env, NODE_ENV: 'production' });
 	await run('patch-package', ['--error-on-fail'], e, log);
+	// v8 only (the v7 baseline commit has no such script): the hook ?__draft= needs in Next's runtimes.
+	if (fs.existsSync(path.join(ROOT, 'scripts/patch-next-preview-hook.cjs'))) {
+		await run('node', ['scripts/patch-next-preview-hook.cjs'], e, log);
+	}
 	await run('node', ['scripts/deco/build-runtime.ts'], e, log);
 	const colliding = await restoreCaseCollidingBlocks(log);
 	// `faststore build` deletes and regenerates .faststore itself.

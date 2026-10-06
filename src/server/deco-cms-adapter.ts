@@ -845,7 +845,7 @@ export function installDecoCmsAdapter(): void {
 	// Teach Next's Pages Router to honour `?__draft=` (bypass the SSG cache and
 	// hand the request to the client patch above). Best-effort — a failure just
 	// leaves fast preview off, never breaks published rendering.
-	patchNextPreviewForDraft(handler.cms);
+	patchNextPreviewForDraft(handler.cms, runtime.parseDraftPointer);
 	globalState[INSTALL_KEY] = true;
 	console.log(`[deco-cms] serving FastStore Content Platform from ${Object.keys(blocks).length} block file(s)`);
 	startBlocksWatcher(handler);

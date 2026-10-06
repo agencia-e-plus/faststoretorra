@@ -1,6 +1,6 @@
 {
 	"__resolveType": "cms-settings",
 	"preview": {
-		"hosts": ["torrafaststore.vtex.app", "faststore.lojastorra.com.br"]
+		"hosts": ["torrafaststore.vtex.app", "faststore.lojastorra.com.br", "localhost"]
 	}
 }

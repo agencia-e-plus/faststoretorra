@@ -22,7 +22,7 @@
 		"$stableNote": "Pure catalog/search reads always replay the case's first recording of their key (the live catalog moved during the record, e.g. a PLP product count, and identical concurrent reads race)."
 	},
 	"siteEnv": {
-		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). DECO_ALLOWED_PREVIEW_HOSTS admits the parity origin, so the draft-preview cases exercise ?__draft= against the local draft stub (pages.json draft).",
+		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). The CMS block's preview.hosts admits localhost (the parity origin), and DECO_PREVIEW_API_DOMAINS admits the local draft stub as a draft content source (production builds otherwise only fetch drafts from deco-operated domains), so the draft-preview cases exercise ?__draft= against the stub (pages.json draft).",
 		"NEXT_TELEMETRY_DISABLED": "1",
 		"NEXT_PUBLIC_ALGOLIA_ENABLED": "",
 		"NEXT_PUBLIC_ALGOLIA_APPLICATION_ID": "",
@@ -32,7 +32,7 @@
 		"VTEX_APP_KEY": "",
 		"VTEX_APP_TOKEN": "",
 		"BASE_SITE_URL": "",
-		"DECO_ALLOWED_PREVIEW_HOSTS": "localhost:4673",
+		"DECO_PREVIEW_API_DOMAINS": "localhost",
 		"DECO_SITE_NAME": "",
 		"DECO_PREVIEW_API_DOMAINS": "",
 		"TORRA_REDIRECTS_CSV_URL": "",

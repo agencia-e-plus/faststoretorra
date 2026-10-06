@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { createDecoCmsHandler, type DecoRuntime } from '../../src/server/deco-cms-adapter';
 import { previewApiOriginForHost } from '../../src/server/deco-draft';
-import { DRAFT_TOKEN_PREFIX, draftPointerForBranch } from '../../src/server/deco-draft-next-patch';
+import { createPreviewHook, DRAFT_TOKEN_PREFIX, draftPointerForBranch } from '../../src/server/deco-draft-next-patch';
 
 // The vendored @decocms/blocks bundle (bun run deco:runtime): the same runtime production uses.
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -67,6 +67,17 @@ describe('preview API domains (SSRF gate on the draft loader)', () => {
 		expect(previewApiOriginForHost('evil-decocms.com')).toBeNull();
 		// DECO_PREVIEW_API_DOMAINS replaces the defaults.
 		expect(previewApiOriginForHost('studio.decocms.com', { DECO_PREVIEW_API_DOMAINS: '.example.com' })).toBeNull();
+	});
+
+	test('a production server never fetches a draft from its own loopback by default', () => {
+		const production = { NODE_ENV: 'production' };
+		expect(previewApiOriginForHost('localhost:4000', production)).toBeNull();
+		expect(previewApiOriginForHost('127.0.0.1:4000', production)).toBeNull();
+		expect(previewApiOriginForHost('studio.decocms.com', production)).toBe('https://studio.decocms.com');
+		// Listing it explicitly still works (the parity harness's local draft stub).
+		expect(
+			previewApiOriginForHost('localhost:4681', { ...production, DECO_PREVIEW_API_DOMAINS: 'localhost' }),
+		).toBe('http://localhost:4681');
 	});
 });
 
@@ -153,5 +164,73 @@ describe('draft request tokens (tryGetPreviewData patch)', () => {
 
 	test('an unknown or expired token reads the release', async () => {
 		expect(await draftPointerForBranch(`${DRAFT_TOKEN_PREFIX}999999`)).toBeNull();
+	});
+});
+
+describe('tryGetPreviewData hook (patched Next pages runtime)', () => {
+	const nodeReq = (url: string, headers: Record<string, string> = {}) => ({
+		url,
+		headers: { host: 'torrafaststore.vtex.app', ...headers },
+	});
+	const nodeRes = () => {
+		const headers: Record<string, unknown> = {};
+		return {
+			headers,
+			getHeader: (name: string) => headers[name.toLowerCase()],
+			setHeader: (name: string, value: unknown) => {
+				headers[name.toLowerCase()] = value;
+			},
+		};
+	};
+
+	test('leaves a request without a draft signal to Next', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
+		expect(hook(nodeReq('/promo'), nodeRes())).toBeUndefined();
+		expect(hook(nodeReq('/promo', { cookie: 'other=1' }), nodeRes())).toBeUndefined();
+	});
+
+	test('a value that is not a pointer is no draft signal (the static page stays cached)', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
+		expect(hook(nodeReq('/promo?__draft=not-a-pointer'), nodeRes())).toBeUndefined();
+		expect(hook(nodeReq('/promo', { cookie: 'deco-draft=junk' }), nodeRes())).toBeUndefined();
+	});
+
+	test('?__draft= on an allowed host previews, answers the same token twice, and sets the cookie', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
+		const req = nodeReq(`/promo?__draft=${encodeURIComponent(POINTER)}`);
+		const res = nodeRes();
+		const data = hook(req, res) as { releaseId: string };
+		expect(data.releaseId.startsWith(DRAFT_TOKEN_PREFIX)).toBe(true);
+		// Next asks again from the renderer; it must get the same draft.
+		expect(hook(req, res)).toBe(data);
+		expect(await draftPointerForBranch(data.releaseId)).toBe(POINTER);
+		expect(String(res.headers['set-cookie'])).toContain('deco-draft=');
+	});
+
+	test('the draft cookie alone keeps the session previewing', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
+		const data = hook(nodeReq('/promo', { cookie: `deco-draft=${encodeURIComponent(POINTER)}` }), nodeRes()) as {
+			releaseId: string;
+		};
+		expect(await draftPointerForBranch(data.releaseId)).toBe(POINTER);
+	});
+
+	test('a host outside preview.hosts gets the release', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
+		const req = nodeReq(`/promo?__draft=${encodeURIComponent(POINTER)}`, { host: 'evil.example.com' });
+		const data = hook(req, nodeRes()) as { releaseId: string } | undefined;
+		if (data) expect(await draftPointerForBranch(data.releaseId)).toBeNull();
+	});
+
+	test('?__draft=off is left to Next (the published page)', async () => {
+		const { cms } = await handlerWith(draftFetch);
+		expect(
+			createPreviewHook(cms, runtime.parseDraftPointer)(nodeReq('/promo?__draft=off'), nodeRes()),
+		).toBeUndefined();
 	});
 });

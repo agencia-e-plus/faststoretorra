@@ -27,7 +27,7 @@ export type ContentSnapshot = {
 export type ParsedDraftPointer = { host: string; path: string; version: string };
 
 /**
- * Domains the draft content API may live under — deco-operated, so shipping them as defaults
+ * Domains the draft content API may live under: deco-operated, so shipping them as defaults
  * adds no SSRF surface. `DECO_PREVIEW_API_DOMAINS` overrides the whole list when set.
  *
  * Two entry shapes: a dot-prefixed entry is a suffix match with a guaranteed label boundary
@@ -36,11 +36,15 @@ export type ParsedDraftPointer = { host: string; path: string; version: string }
  */
 export const DEFAULT_PREVIEW_API_DOMAINS = [
 	'local.studio.decocms.com', // native/web dev origin (http, explicit port)
-	'localhost',
-	'127.0.0.1',
-	'.localhost',
 	'.decocms.com', // hosted Studio (decofile API) + preview daemons
 ];
+
+/**
+ * Loopback draft sources (a Studio running on the developer's machine). Defaults only outside
+ * production: a production server must never let request input (the pointer) make it fetch its
+ * own local ports. `DECO_PREVIEW_API_DOMAINS` can still list them explicitly.
+ */
+export const DEV_PREVIEW_API_DOMAINS = ['localhost', '127.0.0.1', '.localhost'];
 
 type EnvLike = Record<string, string | undefined>;
 
@@ -49,7 +53,10 @@ function readApiDomains(env: EnvLike): string[] {
 		.split(',')
 		.map((s) => s.trim().toLowerCase())
 		.filter(Boolean);
-	return configured.length > 0 ? configured : DEFAULT_PREVIEW_API_DOMAINS;
+	if (configured.length > 0) return configured;
+	return env.NODE_ENV === 'production'
+		? DEFAULT_PREVIEW_API_DOMAINS
+		: [...DEFAULT_PREVIEW_API_DOMAINS, ...DEV_PREVIEW_API_DOMAINS];
 }
 
 /**

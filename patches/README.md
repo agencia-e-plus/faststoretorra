@@ -1,6 +1,6 @@
 # FastStore patches
 
-The patches are tied to Core 4.4.0 and use patch-package's supported numbered sequence. `001+password-preview` preserves the existing password-preview logic; its unchanged context now includes the method and development-mode condition so an already-applied patch cannot match its own inserted `return false` branch. `002+critical-css` contains only the opt-in configuration forwarding below.
+The patches are tied to Core 4.4.0 and use patch-package's supported numbered sequence. `001+password-preview` lets a Deco draft session through the `*.vtex.app` password gate: a `?__draft=` value, `deco-draft` cookie (Deco CMS v8) or `__deco_draft` cookie (v7) shaped like a draft pointer (`<host[:port]>/<path>@<version>`), so `?__draft=off` or junk never bypasses; its unchanged context now includes the method and development-mode condition so an already-applied patch cannot match its own inserted `return false` branch. `002+critical-css` contains only the opt-in configuration forwarding below.
 
 ## Optional Pages Router critical CSS forwarding
 
@@ -21,3 +21,7 @@ Remove this forwarding hunk when an upstream FastStore version forwards the opti
 The project build command applies the patches with `--error-on-fail` before FastStore generates `.faststore/`. A successful remote dependency install did not deliver the forwarding hunk in the first preview; applying only in `postinstall` was insufficient. The CLI copies its installed Core template during generation, so build-time application makes that prerequisite explicit without editing generated files or CI/deployment rules. Pristine Core, Core with the old password-only patch, and Core with both previous hunks were each checked with two consecutive applications; each retains exactly one password declaration and one CSS-forwarding entry.
 
 Evidence, limitations and experiment decisions are tracked in [the performance record](../docs/performance/incremental-homepage-2026-09-15.md).
+
+## Next.js preview hook (`scripts/patch-next-preview-hook.cjs`)
+
+Not a patch-package file: Next 16.2.11's Pages Router runtimes (`next/dist/compiled/next-server/pages.runtime.{dev,prod}.js`) are a few minified lines of ~100 KB each, so a `.patch` would be ~550 KB of unreviewable diff. The script inserts one statement after `tryGetPreviewData`'s per-request memo in both files (`globalThis.__decoTryGetPreviewData?.(req, res)`, returned unless `undefined`), is idempotent, and throws when the anchor is missing. It runs in `postinstall` (after patch-package) and in `build`. FastStore builds with webpack, so the turbo runtimes are untouched. Recheck the anchor on every FastStore/Next upgrade. See `src/server/deco-draft-next-patch.ts` for why the hook is needed.
