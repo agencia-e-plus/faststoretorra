@@ -41,6 +41,25 @@
 			"__resolveType": "BannerMosaic - Jeans Masculino"
 		},
 		{
+			"skipLazyLoadingSection": true,
+			"configs": [
+				{
+					"label": "Global PLP",
+					"pageType": "all",
+					"filter": "Tamanho",
+					"layout": "pills",
+					"align": "left",
+					"title": {
+						"show": true,
+						"text": "Compre por tamanho",
+						"align": "left",
+						"size": "medium"
+					}
+				}
+			],
+			"__resolveType": "site/sections/TopFilters.tsx"
+		},
+		{
 			"__resolveType": "SearchResult - Category"
 		},
 		{

@@ -211,7 +211,10 @@ export const TopFilters = ({ sectionProps, configs }: TopFiltersProps) => {
 
 					<div className={twMerge('relative', ROW_HEIGHT[layout])}>
 						{waitingFacets ? (
-							<div className="flex gap-[var(--tf-gap)] overflow-hidden px-5 lg:px-0" aria-label="Carregando filtros">
+							<div
+								className="flex gap-[var(--tf-gap)] overflow-hidden px-5 lg:px-0"
+								aria-label="Carregando filtros"
+							>
 								{Array.from({ length: 6 }, (_, index) => (
 									<div
 										key={index}
@@ -225,7 +228,12 @@ export const TopFilters = ({ sectionProps, configs }: TopFiltersProps) => {
 						) : (
 							<>
 								{overflow.start ? (
-									<button type="button" aria-label="Anterior" className={twMerge(arrowClass, 'left-0')} onClick={() => scrollBy(-1)}>
+									<button
+										type="button"
+										aria-label="Anterior"
+										className={twMerge(arrowClass, 'left-0')}
+										onClick={() => scrollBy(-1)}
+									>
 										<Icon id="ArrowLeft" width={8} height={12} className="text-primary-700" />
 									</button>
 								) : null}
@@ -235,7 +243,7 @@ export const TopFilters = ({ sectionProps, configs }: TopFiltersProps) => {
 									role="group"
 									aria-label={facet?.label ?? config.filter}
 									className={twMerge(
-										'flex snap-x snap-proximity gap-[var(--tf-gap)] overflow-x-auto overscroll-x-contain scroll-px-5 px-5 py-1 [scrollbar-width:none] lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden',
+										'flex snap-x snap-proximity scroll-px-5 [scrollbar-width:none] gap-[var(--tf-gap)] overflow-x-auto overscroll-x-contain px-5 py-1 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden',
 										centered && '[justify-content:safe_center]',
 										isLoading && 'opacity-60 transition-opacity',
 									)}
@@ -265,7 +273,12 @@ export const TopFilters = ({ sectionProps, configs }: TopFiltersProps) => {
 									))}
 								</div>
 								{overflow.end ? (
-									<button type="button" aria-label="Próximo" className={twMerge(arrowClass, 'right-0')} onClick={() => scrollBy(1)}>
+									<button
+										type="button"
+										aria-label="Próximo"
+										className={twMerge(arrowClass, 'right-0')}
+										onClick={() => scrollBy(1)}
+									>
 										<Icon id="ArrowRight" width={8} height={12} className="text-primary-700" />
 									</button>
 								) : null}
