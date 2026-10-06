@@ -195,7 +195,7 @@ export const TopFilters = ({ sectionProps, configs }: TopFiltersProps) => {
 				className="w-full bg-[var(--tf-bg)] text-[var(--tf-text)]"
 				aria-busy={waitingFacets || isLoading || undefined}
 			>
-				<div className="container-center flex w-full flex-col gap-3">
+				<div className="container-center mx-auto flex w-full flex-col gap-3">
 					{showTitle ? (
 						<h2
 							className={twMerge(
