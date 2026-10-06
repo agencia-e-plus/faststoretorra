@@ -8,6 +8,37 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/SizeLinks.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "groups": [
+        {
+          "title": "Teste grupo 1",
+          "items": [
+            {
+              "text": "Teste Item 1",
+              "href": "/teste-item-1",
+              "newTab": true
+            },
+            {
+              "text": "Teste item 2",
+              "href": "/teste-item-2",
+              "newTab": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
       "hideHome": false,
       "items": [
@@ -196,37 +227,6 @@
     },
     {
       "__resolveType": "site/sections/SizeLinks.tsx"
-    },
-    {
-      "__resolveType": "site/sections/SizeLinks.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "groups": [
-        {
-          "title": "Teste grupo 1",
-          "items": [
-            {
-              "text": "Teste Item 1",
-              "href": "/teste-item-1",
-              "newTab": true
-            },
-            {
-              "text": "Teste item 2",
-              "href": "/teste-item-2",
-              "newTab": true
-            }
-          ]
-        }
-      ]
     }
   ],
   "seo": {
