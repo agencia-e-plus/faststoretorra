@@ -44,45 +44,6 @@
       "__resolveType": "TopFilters - Calcados"
     },
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
-        {
-          "value": {
-            "skipLazyLoadingSection": true,
-            "configs": [
-              {
-                "label": "Global PLP",
-                "pageType": "all",
-                "filter": "Tamanho",
-                "layout": "pills",
-                "align": "left",
-                "title": {
-                  "show": true,
-                  "text": "Compre por tamanho",
-                  "align": "left",
-                  "size": "medium"
-                }
-              }
-            ],
-            "__resolveType": "site/sections/TopFilters.tsx",
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
-            }
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
-    },
-    {
       "__resolveType": "SearchResult - Category"
     },
     {
