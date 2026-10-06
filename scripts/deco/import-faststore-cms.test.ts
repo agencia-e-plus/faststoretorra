@@ -51,4 +51,49 @@ describe('FastStore CMS import', () => {
 		expect(block.path).toBe('/__faststore-cms/landingPage/document-id');
 		expect((block.__cms as { routePrimary: boolean }).routePrimary).toBeFalse();
 	});
+
+	test('writes section data deco check accepts, without changing what renders', () => {
+		const block = documentToBlock({
+			contentType: 'landingPage',
+			document: document({
+				settings: { seo: { slug: '/promo' } },
+				sections: [
+					{ name: 'BannerWithButton', data: { gaEvent: { eventType: 'both', promotionName: 'x' } } },
+					{ name: 'Footer', data: { certificates: [{ width: 120, height: '40' }], logo: { src: 'x' } } },
+				],
+			}),
+			sourceOrder: 0,
+			slugCounts: new Map([['/promo', 1]]),
+		});
+		const [banner, footer] = block.sections as Array<Record<string, any>>;
+		expect(banner.gaEvent).toEqual({ promotionName: 'x' });
+		expect(footer.certificates).toEqual([{ width: '120', height: '40' }]);
+		expect(footer.logo).toBeUndefined();
+	});
+
+	test('keeps a seal date bound the same wall-clock time, in a form deco check accepts', () => {
+		const block = documentToBlock({
+			contentType: 'globalSections',
+			document: document({
+				sections: [
+					{
+						name: 'GlobalConfig',
+						data: {
+							seals: [
+								{
+									matcherConfig: {
+										matchers: [{ matcherType: 'date', start: '', end: 'Jul 31, 2026 9:0 AM' }],
+									},
+								},
+							],
+						},
+					},
+				],
+			}),
+			sourceOrder: 0,
+			slugCounts: new Map(),
+		});
+		const [config] = block.sections as Array<Record<string, any>>;
+		expect(config.seals[0].matcherConfig.matchers[0]).toEqual({ matcherType: 'date', end: '2026-07-31T09:00:00' });
+	});
 });
