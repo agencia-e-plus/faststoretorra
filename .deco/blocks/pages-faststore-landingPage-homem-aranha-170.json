@@ -215,7 +215,8 @@
           "title": "Teste",
           "items": [
             {
-              "text": "Teste Item 1"
+              "text": "Teste Item 1",
+              "href": "/"
             }
           ]
         }
