@@ -1,4 +1,4 @@
-import { BASE_URL } from '../../../constants';
+import { CHECKOUT_BASE_URL } from '../../../constants';
 import { fetchWithTimeout } from '../../../http-clients/fetchWithTimeout';
 import { stripSkuSuffix } from '../../analytics/item';
 
@@ -149,7 +149,7 @@ async function fetchOrderForm(orderFormId: string): Promise<OrderFormPayload | n
 		return null;
 	}
 
-	const response = await fetchWithTimeout(`${BASE_URL}/api/checkout/pub/orderForm/${id}`, {
+	const response = await fetchWithTimeout(`${CHECKOUT_BASE_URL}/api/checkout/pub/orderForm/${id}`, {
 		method: 'GET',
 		headers: {
 			Accept: 'application/json',
@@ -217,7 +217,7 @@ export async function applyOrderFormCoupon(orderFormId: string, text: string): P
 		throw new Error('Cart ID is not available');
 	}
 
-	const response = await fetchWithTimeout(`${BASE_URL}/api/checkout/pub/orderForm/${id}/coupons`, {
+	const response = await fetchWithTimeout(`${CHECKOUT_BASE_URL}/api/checkout/pub/orderForm/${id}/coupons`, {
 		method: 'POST',
 		headers: {
 			Accept: 'application/json',

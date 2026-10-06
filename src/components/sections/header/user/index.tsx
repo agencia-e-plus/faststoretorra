@@ -1,3 +1,4 @@
+import { api } from '../../../../../discovery.config';
 import { useUser } from '../../../../hooks/useUser';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
@@ -105,7 +106,7 @@ export const User = ({ isWhite }: UserProps) => {
 				<li className="text-danger-700 hover:underline">
 					<Button
 						onClick={() => {
-							window.location.href = `${window.location.origin}/api/vtexid/pub/logout?scope=torratorra&returnUrl=${window.location?.href}`;
+							window.location.href = `${window.location.origin}/api/vtexid/pub/logout?scope=${api.storeId}&returnUrl=${window.location?.href}`;
 						}}
 						className="text-danger-700 mx-auto block px-4 py-2"
 					>

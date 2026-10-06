@@ -1,6 +1,17 @@
 import { api } from '../../discovery.config';
 
-export const BASE_URL = `https://torratorra.${api.environment}.${api.environment === 'vtexcommercestable' ? 'com.br' : 'com'}`;
+const VTEX_DOMAIN = `${api.environment}.${api.environment === 'vtexcommercestable' ? 'com.br' : 'com'}`;
+
+export const BASE_URL = `https://torratorra.${VTEX_DOMAIN}`;
+
+/**
+ * Checkout must run on the store account (`api.storeId`) — the same account the FastStore
+ * `validateCart`, the native checkout and Trinio use. Promotions with customer clusters are
+ * evaluated against the Master Data of the account that recalculates the orderForm, so writing
+ * coupons through another account makes the discount appear in the minicart and vanish on the
+ * next checkout write.
+ */
+export const CHECKOUT_BASE_URL = `https://${api.storeId}.${VTEX_DOMAIN}`;
 
 export const SIZE_ORDER = [
 	'RN',
