@@ -614,14 +614,29 @@ function tTextSection(sec: Rec): Rec | null {
 	};
 }
 
-// SizeLinks (grouped size-filter links) → SuggestionsPLP (grouped link chips by matcher).
+// SizeLinks (grouped size-filter links).
 function tSizeLinks(sec: Rec): Rec | null {
-	const groups = asArray(sec.groups).map((g) => ({
-		matcherConfig: matcherConfig(g.matcher),
-		suggestions: asArray(g.items).map((i) => ({ title: i.text ?? '', href: i.href ?? '*' })),
-	}));
+	const groups = asArray(sec.groups)
+		.map((g) => ({
+			matcherConfig: matcherConfig(g.matcher),
+			...(str(g.title) !== undefined ? { title: g.title } : {}),
+			...(g.disabled === true ? { disabled: true } : {}),
+			items: asArray(g.items)
+				.map((i) => ({
+					text: str(i.text) ?? '',
+					href: str(i.href) ?? '',
+					...(i.newTab === true ? { newTab: true } : {}),
+				}))
+				.filter((i) => i.text || i.href),
+		}))
+		.filter((g) => g.items.length > 0);
 	if (!groups.length) return null;
-	return { __resolveType: 'site/sections/SuggestionsPLP.tsx', groups, sectionProps: DM };
+	return {
+		__resolveType: 'site/sections/SizeLinks.tsx',
+		skipLazyLoadingSection: true,
+		groups,
+		sectionProps: DM,
+	};
 }
 
 // --- sections rebuilt in src/sections just for this migration ---
@@ -721,8 +736,8 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	BannerUnique: (s) => tBannerUnique(s),
 	BannerWithTitle: (s) => tBannerWithTitle(s),
 	TextSection: (s) => tTextSection(s),
+	// rebuilt sections (src/sections/{SocialMedia,ImageGallery,VideoGrid,BannerWithButton,SizeLinks})
 	SizeLinks: (s) => tSizeLinks(s),
-	// rebuilt sections (src/sections/{SocialMedia,ImageGallery,VideoGrid,BannerWithButton})
 	SocialMedia: (s) => tSocialMedia(s),
 	ImageGallery: (s) => tImageGallery(s),
 	VideoGrid: (s) => tVideoGrid(s),

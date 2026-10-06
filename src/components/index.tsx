@@ -38,6 +38,7 @@ const DescriptionSEOPLP = dynamic(() =>
 	import('./sections/description-seo-plp').then((module) => module.DescriptionSEOPLP),
 );
 const SuggestionsPLP = dynamic(() => import('./sections/suggestions-plp').then((module) => module.SuggestionsPLP));
+const SizeLinks = dynamic(() => import('./sections/size-links').then((module) => module.SizeLinks));
 const PersonalizedShelf = dynamic(() =>
 	import('./sections/personalized-shelf').then((module) => module.PersonalizedShelf),
 );
@@ -101,6 +102,7 @@ export default {
 	CampaignCarouselPLP,
 	DescriptionSEOPLP,
 	SuggestionsPLP,
+	SizeLinks,
 	Benefits,
 	ProductShelf,
 	PersonalizedShelf,

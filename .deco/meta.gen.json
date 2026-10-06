@@ -190,6 +190,10 @@
           "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TZWFyY2hSZXN1bHQudHN4",
           "namespace": "site"
         },
+        "site/sections/SizeLinks.tsx": {
+          "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+          "namespace": "site"
+        },
         "site/sections/SocialMedia.tsx": {
           "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9Tb2NpYWxNZWRpYS50c3g=",
           "namespace": "site"
@@ -323,6 +327,173 @@
   },
   "schema": {
     "definitions": {
+      "c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4": {
+        "title": "site/sections/SizeLinks.tsx",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "site/sections/SizeLinks.tsx"
+            ],
+            "default": "site/sections/SizeLinks.tsx"
+          }
+        }
+      },
+      "c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props": {
+        "type": "object",
+        "properties": {
+          "skipLazyLoadingSection": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Skip lazy loading",
+            "description": "Inclui o HTML da seção no documento inicial (SSR/SSG), sem ViewportObserver. Recomendado para seções above-the-fold / SEO.",
+            "default": true
+          },
+          "sectionProps": {
+            "type": "object",
+            "properties": {
+              "mobile": {
+                "type": "object",
+                "properties": {
+                  "marginTop": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem superior",
+                    "default": "0px"
+                  },
+                  "marginBottom": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem inferior",
+                    "default": "0px"
+                  }
+                },
+                "nullable": true,
+                "title": "Margens mobile"
+              },
+              "desktop": {
+                "type": "object",
+                "properties": {
+                  "marginTop": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem superior",
+                    "default": "0px"
+                  },
+                  "marginBottom": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem inferior",
+                    "default": "0px"
+                  }
+                },
+                "nullable": true,
+                "title": "Margens desktop"
+              }
+            },
+            "nullable": true,
+            "title": "Propriedades da seção"
+          },
+          "groups": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Resolvable"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "matcherConfig": {
+                      "type": "object",
+                      "properties": {
+                        "matchers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "matcherType": {
+                                "type": "string",
+                                "const": "url",
+                                "nullable": true,
+                                "default": "url",
+                                "title": "MatcherType"
+                              },
+                              "urlRegex": {
+                                "type": "string",
+                                "nullable": true,
+                                "title": "Regex da URL"
+                              }
+                            },
+                            "title": "Padrão de URL {{{urlRegex}}}",
+                            "description": "Regex do pathname em que o grupo aparece (ex.: `/calcados/feminino-calcados$`)."
+                          },
+                          "nullable": true,
+                          "description": "Se um dos matchers for verdadeiro, o grupo fica visível. Vazio = sempre visível.",
+                          "title": "Matchers"
+                        }
+                      },
+                      "nullable": true,
+                      "title": "Condições de exibição"
+                    },
+                    "title": {
+                      "type": "string",
+                      "nullable": true,
+                      "title": "Título"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "nullable": true,
+                            "title": "Texto"
+                          },
+                          "href": {
+                            "type": "string",
+                            "nullable": true,
+                            "title": "URL de redirecionamento"
+                          },
+                          "newTab": {
+                            "type": "boolean",
+                            "nullable": true,
+                            "title": "Abrir em nova aba?"
+                          }
+                        },
+                        "title": "{{{text}}}"
+                      },
+                      "nullable": true,
+                      "title": "Itens"
+                    },
+                    "disabled": {
+                      "type": "boolean",
+                      "nullable": true,
+                      "title": "Desativar?"
+                    }
+                  },
+                  "title": "{{{title}}}"
+                },
+                "title": "Grupos"
+              }
+            ],
+            "nullable": true,
+            "title": "Grupos"
+          }
+        },
+        "title": "Size Links - Lojas Torra",
+        "description": "Atalhos de tamanho (ou outro recorte) em chips, no primeiro grupo cujo matcher de URL casa com a página. Some quando a PLP tem filtro ativo."
+      },
       "d2Vic2l0ZS9tYXRjaGVycy9hbHdheXMudHM=": {
         "title": "Always",
         "description": "Target all users",
@@ -1058,6 +1229,10 @@
               {
                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9QZXJzb25hbGl6ZWRTaGVsZi50c3g=",
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BlcnNvbmFsaXplZFNoZWxmLnRzeA==@Props"
+              },
+              {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
               }
             ]
           }
@@ -1455,6 +1630,10 @@
                     {
                       "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9QZXJzb25hbGl6ZWRTaGVsZi50c3g=",
                       "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1BlcnNvbmFsaXplZFNoZWxmLnRzeA==@Props"
+                    },
+                    {
+                      "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+                      "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
                     }
                   ]
                 }
@@ -1722,6 +1901,10 @@
               },
               {
                 "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+              },
+              {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
               }
             ]
           },
@@ -15164,6 +15347,10 @@
           },
           {
             "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
           }
         ]
       },
@@ -15411,6 +15598,10 @@
                 },
                 {
                   "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
                 }
               ]
             }
@@ -15676,6 +15867,10 @@
           },
           {
             "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9TaXplTGlua3MudHN4",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1NpemVMaW5rcy50c3g=@Props"
           }
         ]
       },
