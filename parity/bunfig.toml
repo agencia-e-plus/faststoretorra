@@ -1,0 +1,3 @@
+# The store's bunfig prints a yarn.lock for WebOps; the harness does not need one.
+[install.lockfile]
+print = "bun"

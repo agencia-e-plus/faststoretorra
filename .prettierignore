@@ -19,3 +19,9 @@ src/server/vendor
 src/server/redirects.generated.json
 patches/
 
+# parity harness: recorded/generated artifacts
+parity/baseline
+parity/runs
+parity/.build
+parity/node_modules
+parity/bunfig.toml

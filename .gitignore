@@ -69,3 +69,11 @@ lt.log
 # que os removeu do indice, o Git APAGA .claude/ da copia local de quem ja tinha o repo.
 # Faca backup da sua pasta .claude antes de dar pull, se tiver algo so seu la.
 /.claude
+
+# Parity harness (parity/): dependencies, recorded baseline, run outputs and
+# the per-clock parity builds. Only the code, pages.json and README are committed.
+/parity/node_modules
+/parity/baseline/
+/parity/runs/
+/parity/.build/
+/parity/.server.log

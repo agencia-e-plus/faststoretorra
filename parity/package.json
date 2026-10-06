@@ -1,0 +1,19 @@
+{
+	"name": "store-parity",
+	"private": true,
+	"description": "Pixel/snapshot parity harness for the Deco v8 port. Kept out of the store's own dependencies (and its yarn.lock, which WebOps builds from).",
+	"type": "module",
+	"scripts": {
+		"record": "node run.mjs record",
+		"compare": "node run.mjs compare",
+		"probe": "node run.mjs probe",
+		"build": "node run.mjs build",
+		"serve": "node run.mjs serve",
+		"promote": "node run.mjs promote"
+	},
+	"devDependencies": {
+		"pixelmatch": "7.2.0",
+		"playwright": "1.59.0",
+		"pngjs": "7.0.0"
+	}
+}

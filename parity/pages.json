@@ -1,0 +1,976 @@
+{
+	"$comment": "Parity manifest: routes x viewports x clocks, feature flows and text responses. See parity/README.md.",
+	"account": "torrafaststore",
+	"clocks": {
+		"$comment": "Server (build + runtime) and browser clocks. The content is date-gated (banner/mosaic start/end windows); 'campaign' is inside the children's-day campaign (before 2026-10-12), 'post' after every window that closes on 2026-10-12/13. Each clock gets its own build: SSG bakes the build-time clock in.",
+		"campaign": "2026-10-09T15:00:00.000Z",
+		"post": "2026-10-14T15:00:00.000Z"
+	},
+	"primaryClock": "campaign",
+	"randomSeed": 1337,
+	"locale": "pt-BR",
+	"timezone": "UTC",
+	"ports": {
+		"site": 4673,
+		"upstream": 4680
+	},
+	"$portsNote": "Distinct from the faststore-fila (4573/4580), storefront-faststore (4373/4380) and storefront-tanstack (4273/4280) harnesses, which may run on the same machine.",
+	"upstream": {
+		"$comment": "Content comes from the local decofile through the @vtex/client-cp patch (src/server/deco-cms-adapter.ts). Any call to the VTEX Content Platform or the legacy headless CMS API is a parity failure.",
+		"forbid": ["/api/content-platform/", "/_v/cms/api/"],
+		"stable": ["/api/intelligent-search/", "/api/io/_v/api/intelligent-search/", "/api/catalog_system/pub/"],
+		"$stableNote": "Pure catalog/search reads always replay the case's first recording of their key (the live catalog moved during the record, e.g. a PLP product count, and identical concurrent reads race)."
+	},
+	"siteEnv": {
+		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). DECO_ALLOWED_PREVIEW_HOSTS admits the parity origin, so the draft-preview cases exercise ?__draft= against the local draft stub (pages.json draft).",
+		"NEXT_TELEMETRY_DISABLED": "1",
+		"NEXT_PUBLIC_ALGOLIA_ENABLED": "",
+		"NEXT_PUBLIC_ALGOLIA_APPLICATION_ID": "",
+		"NEXT_PUBLIC_ALGOLIA_SEARCH_API_KEY": "",
+		"NEXT_PUBLIC_ALGOLIA_PRODUCTS_INDEX": "",
+		"NEXT_PUBLIC_ALGOLIA_SUGGESTIONS_INDEX": "",
+		"VTEX_APP_KEY": "",
+		"VTEX_APP_TOKEN": "",
+		"BASE_SITE_URL": "",
+		"DECO_ALLOWED_PREVIEW_HOSTS": "localhost:4673",
+		"DECO_SITE_NAME": "",
+		"DECO_PREVIEW_API_DOMAINS": "",
+		"TORRA_REDIRECTS_CSV_URL": "",
+		"TORRA_REDIRECTS_CSV_FILE": ""
+	},
+	"viewports": {
+		"mobile": {
+			"width": 390,
+			"height": 844,
+			"deviceScaleFactor": 1,
+			"isMobile": true,
+			"hasTouch": true,
+			"userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+		},
+		"desktop": {
+			"width": 1440,
+			"height": 900,
+			"deviceScaleFactor": 1,
+			"userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
+		}
+	},
+	"thirdParty": {
+		"$comment": "Analytics/tag/tracker hosts are aborted on both sides and left out of thirdPartyRequests. Every other third-party browser request is replayed from the per-case HAR.",
+		"block": [
+			"**/*.googletagmanager.com/**",
+			"**/googletagmanager.com/**",
+			"**/*.google-analytics.com/**",
+			"**/analytics.google.com/**",
+			"**/*.doubleclick.net/**",
+			"**/www.googleadservices.com/**",
+			"**/pagead2.googlesyndication.com/**",
+			"**/connect.facebook.net/**",
+			"**/www.facebook.com/tr**",
+			"**/io2.vtex.com/**",
+			"**/rc.vtex.com/**",
+			"**/sp.vtex.com/**",
+			"**/activity-flow.vtex.com/**",
+			"**/af-origin.vtex.com/**",
+			"**/analytics.tiktok.com/**",
+			"**/device.clearsale.com.br/**",
+			"**/cdn.trinio.co/mp/api/track/**",
+			"**/data-event-service.internalsizebay.com/**",
+			"**/banner.appsflyersdk.com/**",
+			"**/cdn-bot.hiplatform.com/**",
+			"**/dtbot.directtalk.com.br/**"
+		],
+		"ignore": ["**/reviews.konfidency.com.br/**", "**/reviews.konfidency.com.br"],
+		"$ignoreNote": "Allowed and replayed, but left out of thirdPartyRequests/thirdPartyImageOrigins: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss).",
+		"$blockNote": "banner.appsflyersdk.com (the smart-app-banner creatives requested by the CodePlayer's AppsFlyer snippet) is blocked: when its creative list landed before the shot, a blank banner covered the mobile header on some runs only. The AppsFlyer SDK tag itself still loads and is in the snapshot. The HiPlatform/DirectTalk chat widget (cdn-bot.hiplatform.com, dtbot.directtalk.com.br) is blocked too: it loads on some runs only (adding a 36 px container at the end of the body and a dozen requests)."
+	},
+	"ignoreHeaders": [],
+	"maskHeaders": [],
+	"approvedDifferences": [],
+	"approvedPixelDifferences": [],
+	"masks": [
+		{
+			"id": "iframe-pages",
+			"cases": [
+				"lp-iframe-entrar@mobile",
+				"lp-iframe-entrar@desktop",
+				"lp-iframe-minha-conta@mobile",
+				"lp-iframe-minha-conta@desktop",
+				"lp-iframe-meus-pedidos@mobile",
+				"lp-iframe-meus-pedidos@desktop"
+			],
+			"selector": "iframe[title$='Lojas Torra']",
+			"why": "The Iframe section embeds a same-origin path (/api/io/login, /account) that serves the store's own 404 page on a non-VTEX host, and polls the embedded document's height every 500 ms while that page is still loading; the page is shot at viewport size with the iframe masked. The iframe src is in the SSR snapshot."
+		},
+		{
+			"id": "listing-total-count",
+			"selector": "span.font-lato:has-text('produtos encontrados') >> strong",
+			"why": "The listing total is taken from whichever of two Intelligent Search reads (product search, facets) resolves last, and the recorded responses of the two were taken minutes apart on a live catalog, so they disagree by a few units (6435 vs 6445). Live, both carry the same total; the masked number is a replay artifact."
+		},
+		{
+			"id": "search-sort-label",
+			"cases": [
+				"search@mobile",
+				"search@desktop",
+				"search-sorted@mobile",
+				"search-sorted@desktop",
+				"search-empty@mobile",
+				"search-empty@desktop"
+			],
+			"selector": "button[aria-haspopup=listbox]",
+			"why": "The search page's default sort flips between Relevância (score_desc) and Data de lançamento (release_desc) depending on which client update lands last (a race in the site; the URL's sort flips with it)."
+		}
+	],
+	"pages": [
+		{
+			"id": "home",
+			"path": "/",
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "plp-department-infantil",
+			"path": "/infantil",
+			"scroll": false,
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "plp-department-feminino",
+			"path": "/feminino",
+			"scroll": false,
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "plp-category",
+			"path": "/feminino/blusas",
+			"scroll": false
+		},
+		{
+			"id": "plp-subcategory",
+			"path": "/infantil/meninas--4---8-anos-",
+			"scroll": false
+		},
+		{
+			"id": "plp-brand",
+			"path": "/3-palavrinhas",
+			"scroll": false
+		},
+		{
+			"id": "plp-mixed-case-path",
+			"path": "/acessorios/Feminino",
+			"scroll": false
+		},
+		{
+			"id": "plp-sorted",
+			"path": "/infantil?sort=price_asc",
+			"scroll": false
+		},
+		{
+			"id": "plp-page-2",
+			"path": "/infantil?page=2",
+			"scroll": false,
+			"fullPage": false,
+			"$fullPageNote": "Viewport only: below the first rows, which products a ?page=2 landing shows (and which image candidates it requests) depends on whether the server-rendered page or the client's refetch lands last."
+		},
+		{
+			"id": "plp-filtered",
+			"path": "/infantil?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand",
+			"scroll": false
+		},
+		{
+			"id": "plp-legacy-cluster",
+			"path": "/5830",
+			"scroll": false
+		},
+		{
+			"id": "lp-cluster-basicos",
+			"path": "/basicos",
+			"scroll": false
+		},
+		{
+			"id": "lp-campaign-adidas",
+			"path": "/adidas",
+			"scroll": false
+		},
+		{
+			"id": "lp-novidades",
+			"path": "/novidades",
+			"scroll": false
+		},
+		{
+			"id": "lp-outlet",
+			"path": "/outlet",
+			"scroll": false,
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "lp-livelo",
+			"path": "/livelo",
+			"scroll": false
+		},
+		{
+			"id": "lp-ferias-de-julho",
+			"path": "/ferias-de-julho",
+			"scroll": false
+		},
+		{
+			"id": "search",
+			"path": "/s?q=camiseta",
+			"scroll": false,
+			"finalUrl": "path",
+			"$finalUrlNote": "The search client rewrites the URL's sort to score_desc or release_desc depending on which of two client updates lands last (a race in the site); the visible sort label is masked for the same reason (masks: search-sort-label)."
+		},
+		{
+			"id": "search-sorted",
+			"path": "/s?q=camiseta&sort=price_asc",
+			"scroll": false,
+			"finalUrl": "path",
+			"$finalUrlNote": "The search client rewrites the URL's sort to score_desc or release_desc depending on which of two client updates lands last (a race in the site); the visible sort label is masked for the same reason (masks: search-sort-label)."
+		},
+		{
+			"id": "search-empty",
+			"path": "/s?q=xyzqwerty123",
+			"finalUrl": "path",
+			"$finalUrlNote": "On an empty result the client rewrites the URL's sort to release_desc or score_desc depending on which of two client updates lands last (a race in the site)."
+		},
+		{
+			"id": "pdp",
+			"path": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p",
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "pdp-sku",
+			"path": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p?skuId=487335"
+		},
+		{
+			"id": "pdp-not-found",
+			"path": "/produto-inexistente-xyz-123/p"
+		},
+		{
+			"id": "lp-dia-das-criancas",
+			"path": "/dia-das-criancas",
+			"clocks": ["campaign", "post"]
+		},
+		{
+			"id": "lp-regulamento-dia-das-criancas",
+			"path": "/regulamento-dia-das-criancas"
+		},
+		{
+			"id": "lp-sacolinha-solidaria",
+			"path": "/sacolinha-solidaria"
+		},
+		{
+			"id": "lp-cashback-torra",
+			"path": "/cashback-torra"
+		},
+		{
+			"id": "lp-clube-torra",
+			"path": "/clube-torra"
+		},
+		{
+			"id": "lp-clique-e-retire",
+			"path": "/clique-e-retire"
+		},
+		{
+			"id": "lp-cupons-torra",
+			"path": "/cupons-torra"
+		},
+		{
+			"id": "lp-cupons-e-promocoes",
+			"path": "/cupons-e-promocoes-torra"
+		},
+		{
+			"id": "lp-live-shop",
+			"path": "/live-shop"
+		},
+		{
+			"id": "lp-live-shop-videos",
+			"path": "/live-shop-videos"
+		},
+		{
+			"id": "lp-mundo-torra",
+			"path": "/mundo-torra"
+		},
+		{
+			"id": "lp-app-torra",
+			"path": "/app-torra"
+		},
+		{
+			"id": "lp-black-friday",
+			"path": "/black-friday-lojas-torra"
+		},
+		{
+			"id": "lp-tendencias-de-moda",
+			"path": "/tendencias-de-moda"
+		},
+		{
+			"id": "lp-encontre-uma-loja",
+			"path": "/encontre-uma-loja"
+		},
+		{
+			"id": "lp-grupo-whatsapp",
+			"path": "/grupo-whatsapp"
+		},
+		{
+			"id": "lp-termo-de-uso",
+			"path": "/termo-de-uso"
+		},
+		{
+			"id": "lp-relatorio-transparencia",
+			"path": "/relatorio-de-transparencia"
+		},
+		{
+			"id": "inst-quem-somos",
+			"path": "/institucional/quem-somos"
+		},
+		{
+			"id": "inst-fale-conosco",
+			"path": "/institucional/fale-conosco"
+		},
+		{
+			"id": "inst-trocas-e-devolucoes",
+			"path": "/institucional/trocas-e-devolucoes"
+		},
+		{
+			"id": "inst-politica-de-entrega",
+			"path": "/institucional/politica-de-entrega"
+		},
+		{
+			"id": "inst-politica-de-privacidade",
+			"path": "/institucional/politica-de-privacidade"
+		},
+		{
+			"id": "lp-noindex-dashboard-seals",
+			"path": "/dashboard/seals"
+		},
+		{
+			"id": "lp-noindex-product-view-analysis",
+			"path": "/product-view-analysis"
+		},
+		{
+			"id": "lp-iframe-entrar",
+			"path": "/entrar",
+			"fullPage": false
+		},
+		{
+			"id": "lp-iframe-minha-conta",
+			"path": "/minha-conta",
+			"fullPage": false
+		},
+		{
+			"id": "lp-iframe-meus-pedidos",
+			"path": "/meus-pedidos",
+			"fullPage": false
+		},
+		{
+			"id": "login",
+			"path": "/login"
+		},
+		{
+			"id": "checkout",
+			"path": "/checkout"
+		},
+		{
+			"id": "account",
+			"path": "/pvt/account"
+		},
+		{
+			"id": "password-protection",
+			"path": "/password-protection"
+		},
+		{
+			"id": "not-found",
+			"path": "/nao-existe-xyz"
+		},
+		{
+			"id": "error-500",
+			"path": "/500"
+		},
+		{
+			"id": "draft-preview",
+			"path": "/institucional/quem-somos?__draft=localhost:4681/api/parity/decofile/store/main@v1"
+		}
+	],
+	"flows": [
+		{
+			"id": "cart-add-remove",
+			"steps": [
+				{
+					"goto": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p"
+				},
+				{
+					"click": "button:text-is('6') >> visible=true"
+				},
+				{
+					"click": "button:text-is('Comprar') >> visible=true"
+				},
+				{
+					"waitFor": "text=Minha Sacola >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 2500
+				},
+				{
+					"capture": "minicart",
+					"fullPage": false,
+					"scroll": false
+				},
+				{
+					"text": {
+						"name": "cartCount",
+						"selector": "#header button:has(use[href$='#Bag']) >> visible=true"
+					}
+				},
+				{
+					"click": "button:has(span:text-is('remover item do carrinho')) >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 2500
+				},
+				{
+					"capture": "minicart-empty",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "checkout-handoff",
+			"handoffQuery": false,
+			"steps": [
+				{
+					"goto": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p"
+				},
+				{
+					"click": "button:text-is('8') >> visible=true"
+				},
+				{
+					"click": "button:text-is('Comprar') >> visible=true"
+				},
+				{
+					"waitFor": "text=Minha Sacola >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 2500
+				},
+				{
+					"click": "button:text-is('Fechar pedido') >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 2500
+				},
+				{
+					"url": "afterCheckout"
+				},
+				{
+					"capture": "after-checkout",
+					"fullPage": false,
+					"scroll": false,
+					"optional": true
+				}
+			]
+		},
+		{
+			"id": "cart-empty-drawer",
+			"steps": [
+				{
+					"goto": "/"
+				},
+				{
+					"click": "#header button:has(use[href$='#Bag']) >> visible=true"
+				},
+				{
+					"waitFor": "text=Minha Sacola >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"capture": "drawer",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "search-typeahead",
+			"steps": [
+				{
+					"goto": "/"
+				},
+				{
+					"click": "input[name=q] >> visible=true"
+				},
+				{
+					"type": ["input[name=q] >> visible=true", "camiseta"]
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 1500
+				},
+				{
+					"capture": "typeahead",
+					"fullPage": false,
+					"scroll": false
+				},
+				{
+					"press": ["input[name=q] >> visible=true", "Enter"]
+				},
+				{
+					"waitForURL": "**/s?**"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterSubmit"
+				},
+				{
+					"capture": "results",
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "plp-sort-desktop",
+			"viewports": ["desktop"],
+			"steps": [
+				{
+					"goto": "/infantil"
+				},
+				{
+					"click": "button[aria-haspopup=listbox] >> visible=true"
+				},
+				{
+					"capture": "open",
+					"fullPage": false,
+					"scroll": false
+				},
+				{
+					"click": "[role=option]:text-is('Menor preço') >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 1500
+				},
+				{
+					"url": "afterSort"
+				},
+				{
+					"capture": "sorted",
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "plp-sort-mobile",
+			"viewports": ["mobile"],
+			"steps": [
+				{
+					"goto": "/infantil"
+				},
+				{
+					"click": "button[aria-haspopup=dialog] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 1500
+				},
+				{
+					"capture": "open",
+					"fullPage": false,
+					"scroll": false
+				},
+				{
+					"click": "text=Menor preço >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 1500
+				},
+				{
+					"url": "afterSort"
+				},
+				{
+					"capture": "sorted",
+					"fullPage": true,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "plp-filter-desktop",
+			"viewports": ["desktop"],
+			"steps": [
+				{
+					"goto": "/infantil"
+				},
+				{
+					"click": "button[data-insights-filter='subcategorias:bermudas'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterFilter"
+				},
+				{
+					"capture": "filtered",
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "plp-filter-mobile",
+			"viewports": ["mobile"],
+			"steps": [
+				{
+					"goto": "/infantil"
+				},
+				{
+					"click": "button:text-is('Filtrar') >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"capture": "drawer",
+					"fullPage": false,
+					"scroll": false
+				},
+				{
+					"click": "dialog[open] button[data-insights-filter='subcategorias:bermudas'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterFilter"
+				},
+				{
+					"capture": "filtered",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "plp-load-more",
+			"steps": [
+				{
+					"goto": "/infantil"
+				},
+				{
+					"scrollTo": "bottom"
+				},
+				{
+					"click": "[aria-label='Botão para ver mais produtos'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterMore"
+				},
+				{
+					"count": {
+						"name": "loadMoreButtons",
+						"selector": "[aria-label='Botão para ver mais produtos']"
+					}
+				},
+				{
+					"capture": "more",
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "pdp-shipping-simulation",
+			"steps": [
+				{
+					"goto": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p"
+				},
+				{
+					"fill": ["input[placeholder='Digite seu CEP'] >> visible=true", "01310100"]
+				},
+				{
+					"click": "button:text-is('Simular') >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false,
+					"quietMs": 1500
+				},
+				{
+					"capture": "simulated",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "pdp-wishlist-anonymous",
+			"steps": [
+				{
+					"goto": "/camiseta-infantil-dry-fit-disney-stitch-listrada-branca-03105000020504/p"
+				},
+				{
+					"click": "[aria-label='Adicionar à lista de desejos'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterWishlist"
+				},
+				{
+					"capture": "after",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "mobile-menu",
+			"viewports": ["mobile"],
+			"steps": [
+				{
+					"goto": "/"
+				},
+				{
+					"click": "[aria-label='Abrir menu'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"capture": "menu",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "desktop-mega-menu",
+			"viewports": ["desktop"],
+			"steps": [
+				{
+					"goto": "/"
+				},
+				{
+					"hover": "#header a[href$='/infantil'] >> visible=true"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"capture": "menu",
+					"fullPage": false,
+					"scroll": false
+				}
+			]
+		},
+		{
+			"id": "login-link",
+			"steps": [
+				{
+					"goto": "/"
+				},
+				{
+					"click": "[aria-label='botão de login'] >> visible=true"
+				},
+				{
+					"waitForURL": "**/entrar**"
+				},
+				{
+					"settle": true,
+					"scroll": false
+				},
+				{
+					"url": "afterLogin"
+				}
+			],
+			"viewports": ["desktop"],
+			"$note": "The account icon is desktop-only; the mobile header has no login entry outside the menu."
+		},
+		{
+			"id": "draft-session",
+			"viewports": ["desktop"],
+			"steps": [
+				{
+					"goto": "/institucional/quem-somos?__draft=localhost:4681/api/parity/decofile/store/main@v1"
+				},
+				{
+					"text": {
+						"name": "quemSomosDraft",
+						"selector": "main h2, main h3 >> nth=0"
+					},
+					"optional": true
+				},
+				{
+					"goto": "/institucional/politica-de-entrega"
+				},
+				{
+					"capture": "cookie-carried"
+				},
+				{
+					"goto": "/institucional/politica-de-entrega?__draft=off"
+				},
+				{
+					"capture": "draft-off"
+				},
+				{
+					"goto": "/institucional/quem-somos"
+				},
+				{
+					"capture": "published"
+				}
+			]
+		}
+	],
+	"texts": [
+		{
+			"id": "robots-txt",
+			"path": "/robots.txt"
+		},
+		{
+			"id": "llms-txt",
+			"path": "/llms.txt"
+		},
+		{
+			"id": "sitemap-xml",
+			"path": "/sitemap.xml"
+		},
+		{
+			"id": "assetlinks",
+			"path": "/.well-known/assetlinks.json"
+		},
+		{
+			"id": "apple-app-site-association",
+			"path": "/.well-known/apple-app-site-association"
+		},
+		{
+			"id": "health-live",
+			"path": "/api/health/live"
+		},
+		{
+			"id": "health-ready",
+			"path": "/api/health/ready"
+		},
+		{
+			"id": "legacy-sort-redirect",
+			"path": "/infantil?sort=release%3Adesc"
+		},
+		{
+			"id": "legacy-sort-redirect-home",
+			"path": "/?sort=price%3Aasc"
+		},
+		{
+			"id": "trailing-slash-filter-redirect",
+			"path": "/infantil/?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand%27"
+		},
+		{
+			"id": "redirect-block",
+			"path": "/plus-size/feminino/cardigans-e-sueteres"
+		},
+		{
+			"id": "redirect-csv-pdp",
+			"path": "/-calcinha-infantil-avulsa-estampa-e-cores-sortidas-66431000006157/p"
+		},
+		{
+			"id": "redirect-csv-temporary",
+			"path": "/feminino/blusas/torra"
+		},
+		{
+			"id": "redirect-csv-external",
+			"path": "/cartao-selecao"
+		},
+		{
+			"id": "redirect-csv-external-temporary",
+			"path": "/exemplo"
+		},
+		{
+			"id": "redirect-fale-conosco",
+			"path": "/fale-conosco"
+		},
+		{
+			"id": "redirect-black-friday",
+			"path": "/black-friday"
+		},
+		{
+			"id": "wishlist-route",
+			"path": "/wishlist"
+		},
+		{
+			"id": "draft-off",
+			"path": "/institucional/quem-somos?__draft=off"
+		},
+		{
+			"id": "draft-malformed",
+			"path": "/institucional/quem-somos?__draft=not-a-pointer"
+		}
+	],
+	"chromiumArgs": [
+		"--font-render-hinting=none",
+		"--disable-skia-runtime-opts",
+		"--force-color-profile=srgb",
+		"--disable-lcd-text",
+		"--disable-gpu",
+		"--disable-gpu-rasterization",
+		"--disable-threaded-animation",
+		"--disable-threaded-scrolling",
+		"--disable-checker-imaging",
+		"--disable-partial-raster",
+		"--run-all-compositor-stages-before-draw",
+		"--blink-settings=imageAnimationPolicy=2"
+	],
+	"skeletonSelector": ".animate-pulse, .a-skeleton, .loading, [data-fs-skeleton]",
+	"$skeletonNote": "Client-fetched placeholders settle() waits on: the store's .a-skeleton blocks (gallery, similars), the DaisyUI .loading bars of dynamic() section loaders, and FastStore's [data-fs-skeleton].",
+	"minSettleMs": 5000,
+	"$minSettleNote": "The global CodePlayer section injects its scripts (smart app banner, reviews, size guide, stories) 3.5 s after load; nothing is shot before 5 s have passed since the navigation.",
+	"draft": {
+		"$comment": "Stand-in for the Studio decofile API (parity/lib/draft-stub.mjs): the build's published decofile plus these edits. Pointer: localhost:<port><path>@<version>.",
+		"port": 4681,
+		"path": "/api/parity/decofile/store/main",
+		"edits": [
+			{
+				"block": "pages-faststore-landingPage-institucional-politica-de-entrega-5429eba94411",
+				"path": ["sections", 3, "title"],
+				"value": "Política de Entrega (rascunho)"
+			},
+			{
+				"block": "pages-faststore-landingPage-institucional-quem-somos-a8c06ee3024a",
+				"path": ["sections", 3, "sections", 0, "title"],
+				"value": "Lojas Torra (rascunho)"
+			}
+		]
+	},
+	"$scrollNote": "Listing pages (scroll: false) are captured without the scroll walk: walking a gallery triggers its infinite-scroll/‘ver mais’ paths at a timing-dependent rate. Loading more is covered by the plp-load-more flow.",
+	"settleWaitFor": [],
+	"$settleWaitForNote": "The global CodePlayer section injects four scripts with a 3.5 s setTimeout that restarts whenever the section re-renders, so no fixed delay is safe: settle() waits (up to 20 s) until all four tags are in the document.",
+	"domIgnoreMeta": ["viewport"],
+	"$domIgnoreMetaNote": "src/fonts/WebFonts.tsx forces the viewport meta to 'width=device-width, initial-scale=1.0' with a MutationObserver it disconnects after 3 s of wall time, while next/head writes 'width=device-width'; whichever writes last wins, so the hydrated value is a race in the site itself (also in production). The SSR value is still compared.",
+	"injectCss": ".konfidency-store-reviews{height:70px!important;max-height:70px!important;overflow:hidden!important;visibility:hidden!important}",
+	"$injectCssNote": "The Konfidency loader fills the footer's store-reviews badge on some loads and not others (no settle condition makes it reliable); the badge box gets a fixed 70 px and is hidden, so the footer lays out the same either way. The badge's script tags are still in the snapshot.",
+	"fastTimeouts": [3500],
+	"$fastTimeoutsNote": "The global CodePlayer section (src/components/sections/code-player/useCodePlayerInjection.ts) schedules each script with setTimeout(item.delay = 3500) in an effect that clears and restarts the timers whenever the section re-renders, so on busy pages the scripts land at a timing-dependent moment or not before the shot. 3500 ms timeouts fire immediately; settleWaitFor then waits for the four tags."
+}
