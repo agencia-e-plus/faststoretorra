@@ -83,7 +83,8 @@
 		"$ignoreNote": "Allowed (or blocked) but left out of thirdPartyRequests/thirdPartyImageOrigins and of the snapshot's third-party script list, applied at compare on both sides: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss), and the HiPlatform chat loader's dtbot.js tag is inserted on some runs only (its host is blocked).",
 		"$blockNote": "banner.appsflyersdk.com (the smart-app-banner creatives requested by the CodePlayer's AppsFlyer snippet) is blocked: when its creative list landed before the shot, a blank banner covered the mobile header on some runs only. The AppsFlyer SDK tag itself still loads and is in the snapshot. The HiPlatform/DirectTalk chat widget (cdn-bot.hiplatform.com, dtbot.directtalk.com.br) is blocked too: it loads on some runs only (adding a 36 px container at the end of the body and a dozen requests)."
 	},
-	"ignoreHeaders": [],
+	"ignoreHeaders": ["last-modified"],
+	"$ignoreHeadersNote": "Last-Modified of the files in public/ (robots.txt, llms.txt, the app-link files) is the time the build copied them, so it changes with every rebuild, v7 or v8 alike; compared without it.",
 	"maskHeaders": [],
 	"approvedDifferences": [],
 	"approvedPixelDifferences": [],
