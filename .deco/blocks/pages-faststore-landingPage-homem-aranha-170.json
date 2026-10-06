@@ -216,7 +216,8 @@
           "items": [
             {
               "text": "Teste Item 1",
-              "href": "/teste-item-1"
+              "href": "/teste-item-1",
+              "newTab": true
             }
           ]
         }
