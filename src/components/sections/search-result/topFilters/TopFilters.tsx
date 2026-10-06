@@ -6,7 +6,6 @@ import { useClientPathname } from '../filterSetup';
 import { useDevice } from '../../../../hooks/useDevice';
 import { sendTopFilterClickEvent } from '../../../../sdk/analytics/events';
 import { getSearchTermFromPath } from '../../../../sdk/analytics/useSearchEvent';
-import { Icon } from '../../../ui/Icon';
 import { resolveActiveTopFiltersConfig } from './resolve';
 import type { TopFiltersConfig, TopFiltersTheme } from './types';
 
@@ -46,7 +45,8 @@ function findFacetByLabel(facets: Facet[], label: string | undefined): BooleanFa
 	const normalized = label.trim().toLowerCase();
 
 	return facets.find(
-		(facet): facet is BooleanFacet => facet.__typename === 'StoreFacetBoolean' && facet.label.toLowerCase() === normalized,
+		(facet): facet is BooleanFacet =>
+			facet.__typename === 'StoreFacetBoolean' && facet.label.toLowerCase() === normalized,
 	);
 }
 
@@ -54,23 +54,22 @@ function findFacetByLabel(facets: Facet[], label: string | undefined): BooleanFa
 function visibleValues(facet: BooleanFacet, selectedFacets: SelectedFacet[]) {
 	const selectedValues = new Set(selectedFacets.filter((sf) => sf.key === facet.key).map((sf) => sf.value));
 
-	return facet.values.filter((value) => (value.quantity ?? 1) > 0 || value.selected || selectedValues.has(value.value));
+	return facet.values.filter(
+		(value) => (value.quantity ?? 1) > 0 || value.selected || selectedValues.has(value.value),
+	);
 }
 
 function TopFiltersSkeleton({ count = 6 }: { count?: number }) {
 	return (
 		<ul
-			className="scrollbar-none flex items-center overflow-x-auto"
+			className="flex scrollbar-none items-center overflow-x-auto"
 			style={{ gap: 'var(--tf-gap)' }}
 			aria-hidden
 			aria-busy="true"
 		>
 			{Array.from({ length: count }, (_, index) => (
 				<li key={`top-filters-skeleton-${index}`} className="shrink-0">
-					<div
-						className="a-skeleton h-9 w-16"
-						style={{ borderRadius: 'var(--tf-radius)' }}
-					/>
+					<div className="a-skeleton h-9 w-16" style={{ borderRadius: 'var(--tf-radius)' }} />
 				</li>
 			))}
 		</ul>
@@ -105,17 +104,49 @@ export const TopFilters = ({ config }: TopFiltersProps) => {
 	// página atual → oculta automaticamente. Não altera o comportamento da PLP.
 	if (!activeConfig) return null;
 
+	const layout = activeConfig.layout ?? 'pills';
+	const title = activeConfig.title;
+	const theme = themeToCssVars(activeConfig.theme);
+	const alignClass = activeConfig.desktopAlign === 'left' ? 'lg:justify-start' : 'lg:justify-center';
+
+	const titleBlock =
+		title?.enabled && title.text ? (
+			<p
+				className={`font-lato mb-3 ${title.size ?? 'text-lg'} font-bold`}
+				style={{
+					color: title.color ?? 'var(--tf-text)',
+					textAlign: title.align ?? 'left',
+				}}
+			>
+				{title.text}
+			</p>
+		) : null;
+
+	const wrapperStyle: CSSProperties = {
+		...theme,
+		backgroundColor: 'var(--tf-bg)',
+		color: 'var(--tf-text)',
+		paddingTop: 'var(--tf-pt)',
+		paddingBottom: 'var(--tf-pb)',
+	};
+
 	// Primeira carga sem dados ainda: mostra skeleton (evita CLS) no lugar da seção.
 	if (!facet) {
-		if (isLoading && availableFacets.length === 0) return <TopFiltersSkeleton />;
+		if (isLoading && availableFacets.length === 0) {
+			return (
+				<div className="w-full" style={wrapperStyle} data-top-filters-layout={layout} aria-busy="true">
+					<div className="container-center w-full px-2 lg:px-0">
+						{titleBlock}
+						<TopFiltersSkeleton />
+					</div>
+				</div>
+			);
+		}
 		return null;
 	}
 
 	if (values.length === 0) return null;
 
-	const layout = activeConfig.layout ?? 'pills';
-	const title = activeConfig.title;
-	const theme = themeToCssVars(activeConfig.theme);
 	const searchTerm = getSearchTermFromPath(asPath);
 	const pageType = searchTerm !== null ? 'search_results' : 'category';
 
@@ -133,37 +164,18 @@ export const TopFilters = ({ config }: TopFiltersProps) => {
 		});
 	};
 
-	const alignClass =
-		activeConfig.desktopAlign === 'left' ? 'lg:justify-start' : 'lg:justify-center';
-
 	return (
 		<div
 			className="w-full"
-			style={{
-				...theme,
-				backgroundColor: 'var(--tf-bg)',
-				color: 'var(--tf-text)',
-				paddingTop: 'var(--tf-pt)',
-				paddingBottom: 'var(--tf-pb)',
-			}}
+			style={wrapperStyle}
 			data-top-filters-layout={layout}
 			aria-busy={isLoading || undefined}
 		>
 			<div className="container-center w-full px-2 lg:px-0">
-				{title?.enabled && title.text ? (
-					<p
-						className={`font-lato mb-3 ${title.size ?? 'text-lg'} font-bold`}
-						style={{
-							color: title.color ?? 'var(--tf-text)',
-							textAlign: title.align ?? 'left',
-						}}
-					>
-						{title.text}
-					</p>
-				) : null}
+				{titleBlock}
 
 				<ul
-					className={`scrollbar-none flex snap-x items-center overflow-x-auto pr-6 transition-opacity duration-150 lg:flex-wrap lg:overflow-visible lg:pr-0 ${alignClass} ${
+					className={`flex snap-x scrollbar-none items-center overflow-x-auto pr-6 transition-opacity duration-150 lg:flex-wrap lg:overflow-visible lg:pr-0 ${alignClass} ${
 						isLoading ? 'opacity-60' : 'opacity-100'
 					}`}
 					style={{ gap: 'var(--tf-gap)' }}
@@ -183,15 +195,30 @@ export const TopFilters = ({ config }: TopFiltersProps) => {
 									data-insights-filter={`top-filter:${facet.key}:${value.value}`}
 									className={topFilterButtonClassName(layout)}
 									style={{
-										backgroundColor: isNav ? 'transparent' : selected ? 'var(--tf-selected-bg)' : 'var(--tf-item-bg)',
-										color: selected ? (isNav ? 'var(--tf-selected-bg)' : 'var(--tf-selected-text)') : 'var(--tf-item-text)',
+										backgroundColor: isNav
+											? 'transparent'
+											: selected
+												? 'var(--tf-selected-bg)'
+												: 'var(--tf-item-bg)',
+										color: selected
+											? isNav
+												? 'var(--tf-selected-bg)'
+												: 'var(--tf-selected-text)'
+											: 'var(--tf-item-text)',
 										borderColor: isNav ? 'transparent' : 'var(--tf-border)',
 										borderRadius: isNav ? '0' : 'var(--tf-radius)',
 									}}
 								>
 									{layout === 'cards' && image ? (
 										// eslint-disable-next-line @next/next/no-img-element
-										<img src={image} alt="" loading="lazy" width={40} height={40} className="mb-2 rounded object-cover" />
+										<img
+											src={image}
+											alt=""
+											loading="lazy"
+											width={40}
+											height={40}
+											className="mb-2 rounded object-cover"
+										/>
 									) : null}
 									<span className="font-lato block text-sm whitespace-nowrap">{value.label}</span>
 								</button>
