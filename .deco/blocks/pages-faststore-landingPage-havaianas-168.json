@@ -28,9 +28,6 @@
       }
     },
     {
-      "__resolveType": "site/sections/TopFilters.tsx"
-    },
-    {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
       "groups": [
         {
