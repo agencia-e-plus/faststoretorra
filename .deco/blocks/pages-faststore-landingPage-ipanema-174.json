@@ -19,7 +19,22 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "configs": [
+        {
+          "label": "Ipanema",
+          "pageType": "all",
+          "filter": "Tamanho",
+          "layout": "pills",
+          "align": "left",
+          "title": {
+            "show": true,
+            "text": "Compre por tamanho",
+            "align": "left",
+            "size": "medium"
+          }
+        }
+      ]
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
