@@ -220,6 +220,19 @@ redirects e os defaults de `skipLazyLoadingSection` (lidos de `.deco/schema.gen.
   `src/components/index.tsx`. Nomes v7 (`site/sections/X.tsx`) ficam como aliases.
 - Blocos salvos cujos nomes diferem só por maiúsculas/minúsculas quebram em disco
   case-insensitive (macOS): `build-runtime.ts` falha se encontrar um par assim.
+- O `build` roda `deco check`: conteúdo que o check rejeita (um save no Studio, um
+  `deco:import`) falha o deploy. O `deco:import` aplica as mesmas regras de limpeza
+  (`scripts/deco/check-clean.ts`) e roda `deco check` no fim; rode `bun run deco:generate`
+  antes de commitar conteúdo editado à mão.
+- SEO: o formulário de SEO do editor edita `seo`, que tem precedência sobre o `__settings.seo`
+  importado do FastStore CMS. O tipo de página dos templates (PLP/PDP/busca) vem do
+  `__cms.contentType` ou, se um save no editor descartar esse campo não declarado, do path
+  sintético `/__faststore-cms/<tipo>/<id>`. Os demais campos de `__settings` (`template`,
+  `productGallery`, `regionalization`, `deliveryPromise`, em poucos templates) não são
+  declarados no schema. O Studio atual preserva esses campos (o save de seções e de SEO grava a
+  página inteira), mas a doc do v8 não garante isso: revise o diff de um save nesses templates.
+- `skipLazyLoadingSection` (seções renderizadas no SSR) vem do `default` no schema de cada seção
+  e do block map (`.deco/index.ts`), não dos aliases v7.
 
 ## Fast Preview (`?__draft=`)
 
@@ -235,13 +248,27 @@ volta pro conteúdo publicado. Quem decide se um request pode ver draft é o `@d
 (`cms.draftPointer` / `cms.draftCookie`, cookie `deco-draft`):
 
 - **Hosts permitidos:** `preview.hosts` do bloco `CMS` (`.deco/blocks/CMS.json`, editável em
-  Settings no site editor), limitado em código por `PREVIEW_HOST_CAP` em
-  `src/server/deco-cms-adapter.ts` (os domínios da loja e `localhost`). Fora da lista, o request
-  recebe o conteúdo publicado. Para testar drafts no dev server, adicione `localhost` ao
-  `CMS.json` localmente.
+  Settings no site editor: os dois domínios da loja e `localhost`), limitado em código por
+  `PREVIEW_HOST_CAP` em `src/server/deco-cms-adapter.ts`. Fora da lista, o request recebe o
+  conteúdo publicado.
 - `src/server/deco-draft.ts` é o loader de conteúdo do site: a release empacotada e o fetch do
-  decofile de draft no Studio, só em domínios da API de preview (`DECO_PREVIEW_API_DOMAINS`
-  sobrescreve o default deco/localhost).
-- `src/server/deco-draft-next-patch.ts` faz patch em `tryGetPreviewData` do Next: bypassa o cache
-  SSG e passa o request para o adapter, que resolve o draft com `cms.forDraft(pointer)`. Um draft
-  que não carrega cai no conteúdo publicado.
+  decofile de draft no Studio, só em domínios da API de preview (`.decocms.com`; fora de
+  produção também `localhost`/`127.0.0.1`, para um Studio local). `DECO_PREVIEW_API_DOMAINS`
+  sobrescreve a lista. Em produção (`NODE_ENV=production`) o default não inclui loopback: um
+  pointer (entrada do request) nunca faz o servidor buscar nas próprias portas locais.
+- **Páginas SSG.** O Next serve as páginas pelos runtimes compilados
+  (`next/dist/compiled/next-server/pages.runtime.{dev,prod}.js`), cada um com sua cópia de
+  `tryGetPreviewData`. `scripts/patch-next-preview-hook.cjs` (roda no `postinstall` e no `build`)
+  adiciona nos dois uma chamada a `globalThis.__decoTryGetPreviewData`, e
+  `src/server/deco-draft-next-patch.ts` registra esse hook: só um `?__draft=` ou cookie
+  `deco-draft` com um pointer válido liga o draft mode do Next (sem cache SSG,
+  `Cache-Control: private, no-store`, `getStaticProps` por request) e o adapter resolve a página
+  com `cms.forDraft(pointer)`. O script falha o install/build se o Next mudar o código onde o
+  hook entra; revise-o ao atualizar FastStore/Next. Obs.: o Next marca `x-nextjs-cache: HIT`
+  também em draft mode; o sinal de que o draft rodou é o `Cache-Control` privado.
+- **Política do site: um draft que não carrega cai no conteúdo publicado** (com log), em vez do
+  erro que a doc do v8 recomenda ("a failed draft is an error"). Assim um link de preview
+  expirado mostra a página publicada, como no v7.
+- **Senha (`*.vtex.app`).** O patch `@faststore+core+4.4.0+001+password-preview` libera a
+  proteção por senha só para um `?__draft=` ou cookie `deco-draft` (ou o `__deco_draft` do v7)
+  com formato de pointer (`<host>/<path>@<version>`); `?__draft=off` ou lixo não passam.
