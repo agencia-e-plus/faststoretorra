@@ -284,12 +284,20 @@ function toFastStoreSections(resolved: unknown): FastStoreSection[] {
 
 function contentTypeFor(page: PageBlock): string | null {
 	if (page.__cms?.contentType) return page.__cms.contentType;
-	if (page.path && !page.path.startsWith(SYNTHETIC_PATH_PREFIX)) return page.path === '/' ? 'home' : 'landingPage';
-	return null;
+	if (!page.path) return null;
+	if (!page.path.startsWith(SYNTHETIC_PATH_PREFIX)) return page.path === '/' ? 'home' : 'landingPage';
+	// The importer writes template pages at `/__faststore-cms/<contentType>/<documentId>`. `path`
+	// is a declared field, so it survives a site-editor save even if the undeclared `__cms` doesn't.
+	return page.path.slice(SYNTHETIC_PATH_PREFIX.length).split('/')[0] || null;
 }
 
 function settingsFor(block: PageBlock): Record<string, unknown> {
-	const settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	// `__settings` is FastStore's imported page settings; `seo` is what the editor's SEO form
+	// edits, so its fields win over the imported ones (otherwise an SEO edit never renders).
+	const imported = block.__settings ?? {};
+	const settings: Record<string, unknown> = isRecord(block.seo)
+		? { ...imported, seo: { ...(isRecord(imported.seo) ? imported.seo : {}), ...block.seo } }
+		: imported;
 	// `path` is the source of truth for the route, so the SEO slug handed to
 	// FastStore (canonical, og:url, ...) must mirror it — never a `seo.slug`
 	// that drifted from the real route (e.g. a page duplicated in the CMS).

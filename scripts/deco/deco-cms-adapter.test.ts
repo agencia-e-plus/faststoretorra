@@ -226,6 +226,46 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		expect(restored.sections.map(({ name }) => name)).not.toContain('NoIndex');
 	});
 
+	test('an edit in the SEO form (`seo`) wins over the imported `__settings.seo`', async () => {
+		const blocks = blocksGen as Record<
+			string,
+			{ path?: string; seo?: Record<string, unknown>; __settings?: Record<string, unknown> }
+		>;
+		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
+		expect(blocks[homeKey!].__settings).toBeDefined();
+
+		const edited = structuredClone(blocks);
+		edited[homeKey!].seo = { ...(edited[homeKey!].seo ?? {}), title: 'Edited in the SEO form' };
+		reloadDecoCmsBlocks(edited);
+		try {
+			const after = await firstEntry('home');
+			expect(after.settings.seo.title).toBe('Edited in the SEO form');
+			// Imported fields the form doesn't carry are kept, and the slug still mirrors the path.
+			expect(after.settings.seo.slug).toBe('/');
+		} finally {
+			reloadDecoCmsBlocks(blocks);
+		}
+	});
+
+	test('a template page keeps its type when a save drops the undeclared `__cms`', async () => {
+		const blocks = blocksGen as Record<string, { path?: string; __cms?: unknown }>;
+		const plpKey = Object.keys(blocks).find((key) => blocks[key]?.path?.startsWith('/__faststore-cms/plp/'));
+		expect(plpKey).toBeDefined();
+		const before = await firstEntry('plp');
+
+		const edited = structuredClone(blocks);
+		delete edited[plpKey!].__cms;
+		reloadDecoCmsBlocks(edited);
+		try {
+			const after = await firstEntry('plp');
+			expect(after.sections.map(({ name }: { name: string }) => name)).toEqual(
+				before.sections.map(({ name }: { name: string }) => name),
+			);
+		} finally {
+			reloadDecoCmsBlocks(blocks);
+		}
+	});
+
 	test('reflects block edits in place without reinstalling (hot reload)', async () => {
 		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
 		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
