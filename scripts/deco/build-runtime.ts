@@ -199,13 +199,37 @@ async function buildRedirects(blocks: Record<string, unknown>): Promise<void> {
 const schemaSource = path.join(projectRoot, '.deco/schema.gen.json');
 const skipLazyOutfile = path.join(projectRoot, 'src/server/skip-lazy.generated.json');
 
+const blockMapSource = path.join(projectRoot, '.deco/index.ts');
+
+/**
+ * Block name -> FastStore section name, read from the block map (.deco/index.ts): each section
+ * block is `const x = section<…>('Name')` and is registered as `'block-name': x` (once under its
+ * short name, once under its v7 alias). Reading the map, not a block-name convention, keeps the
+ * defaults right when the v7 aliases are removed.
+ */
+function sectionComponentsByBlock(source: string): Map<string, string> {
+	const components = new Map<string, string>();
+	for (const match of source.matchAll(/const\s+(\w+)\s*=\s*section<[\s\S]*?>\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+		components.set(match[1], match[2]);
+	}
+	const byBlock = new Map<string, string>();
+	const body = source.slice(source.indexOf('export default'));
+	for (const match of body.matchAll(/^\s*(?:['"]([^'"]+)['"]|([A-Za-z_$][\w$]*))\s*:\s*(\w+)\s*,?\s*$/gm)) {
+		const component = components.get(match[3]);
+		if (component) byBlock.set(match[1] ?? match[2], component);
+	}
+	return byBlock;
+}
+
 // Sections whose schema declares `skipLazyLoadingSection.default === true`, baked into a JSON
 // the adapter imports. Reading the schema from disk at runtime silently failed on WebOps (it is
 // not traced into the production bundle), so every section fell back to lazy (client-only)
-// rendering — PLP grids, SEO text and FAQ were missing from the HTML.
-// `deco schema` keys a section's props as `base64(<block name>)@Props`; the v7 alias of each
-// section (`site/sections/<Name>.tsx`) carries the FastStore section name as its file stem.
+// rendering: PLP grids, SEO text and FAQ were missing from the HTML.
+// `deco schema` keys a block's props as `base64(<block name>)@Props`; the block map says which
+// FastStore section each block name renders.
 async function buildSkipLazyDefaults(): Promise<void> {
+	const byBlock = sectionComponentsByBlock(await readFile(blockMapSource, 'utf8'));
+	if (byBlock.size === 0) throw new Error(`deco runtime: no section blocks found in ${blockMapSource}`);
 	let names: string[] = [];
 	try {
 		const meta = JSON.parse(await readFile(schemaSource, 'utf8')) as {
@@ -215,8 +239,8 @@ async function buildSkipLazyDefaults(): Promise<void> {
 		for (const [key, definition] of Object.entries(meta.schema?.definitions ?? {})) {
 			if (!key.endsWith('@Props')) continue;
 			if (definition?.properties?.skipLazyLoadingSection?.default !== true) continue;
-			const source = Buffer.from(key.slice(0, -'@Props'.length), 'base64').toString('utf8');
-			const name = /(?:^|\/)([^/]+)\.tsx?$/.exec(source)?.[1];
+			const block = Buffer.from(key.slice(0, -'@Props'.length), 'base64').toString('utf8');
+			const name = byBlock.get(block);
 			if (name) found.add(name);
 		}
 		names = Array.from(found).sort();

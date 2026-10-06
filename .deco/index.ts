@@ -7,12 +7,12 @@
 // `{ $componentKey, data, name }` shape. This file is bundled into
 // src/server/vendor/deco-cms.cjs by scripts/deco/build-runtime.ts; the `typeof import(...)`
 // below are types only, so no React component ends up in that bundle.
-import type { Blocks, Route } from "@decocms/blocks";
+import type { Blocks, Route } from '@decocms/blocks';
 
 /** What a section block returns: the FastStore section to render and its props (/next/rendering). */
 export interface BlockDescriptor {
-  component: string;
-  props: unknown;
+	component: string;
+	props: unknown;
 }
 
 /**
@@ -21,245 +21,247 @@ export interface BlockDescriptor {
  * The adapter always overrides `slug` with the page's path.
  */
 export interface PageSeo {
-  /** @title Title */
-  title?: string;
-  /** @title Description */
-  description?: string;
-  /** @title Title template */
-  titleTemplate?: string;
-  /** @title Canonical URL */
-  canonical?: string;
-  /**
-   * @title Slug
-   * @description Ignored: the page's path is its slug.
-   */
-  slug?: string;
-  /** @title Type */
-  type?: string;
-  /**
-   * @title No indexing
-   * @description Adds `noindex, nofollow` to the page.
-   */
-  noIndexing?: boolean;
-  /** @title Organization */
-  organization?: {
-    name?: string;
-    legalName?: string;
-    url?: string;
-    image?: { url?: string; caption?: string };
-    address?: {
-      streetAddress?: string;
-      addressLocality?: string;
-      addressRegion?: string;
-      postalCode?: string;
-      addressCountry?: string;
-    };
-  };
+	/** @title Title */
+	title?: string;
+	/** @title Description */
+	description?: string;
+	/** @title Title template */
+	titleTemplate?: string;
+	/** @title Canonical URL */
+	canonical?: string;
+	/**
+	 * @title Slug
+	 * @description Ignored: the page's path is its slug.
+	 */
+	slug?: string;
+	/** @title Type */
+	type?: string;
+	/**
+	 * @title No indexing
+	 * @description Adds `noindex, nofollow` to the page.
+	 */
+	noIndexing?: boolean;
+	/** @title Organization */
+	organization?: {
+		name?: string;
+		legalName?: string;
+		url?: string;
+		image?: { url?: string; caption?: string };
+		address?: {
+			streetAddress?: string;
+			addressLocality?: string;
+			addressRegion?: string;
+			postalCode?: string;
+			addressCountry?: string;
+		};
+	};
 }
 
 /** A page with its blocks resolved. */
 export interface ResolvedPage extends Route {
-  /** @title SEO */
-  seo?: PageSeo;
-  sections: BlockDescriptor[];
+	/** @title SEO */
+	seo?: PageSeo;
+	sections: BlockDescriptor[];
 }
 
 /** The saved block `site`: sections rendered on top of every page FastStore serves. */
 export interface GlobalSections {
-  /**
-   * @title Seções globais
-   * @description Seções renderizadas no topo de todas as páginas da loja.
-   */
-  globalSections?: BlockDescriptor[];
+	/**
+	 * @title Seções globais
+	 * @description Seções renderizadas no topo de todas as páginas da loja.
+	 */
+	globalSections?: BlockDescriptor[];
 }
 
 /** A v7 section's saved props: its loader's input when it has one, else its component's props. */
 type PropsOf<M> = M extends { loader: (props: infer P, ...rest: any[]) => unknown }
-  ? P
-  : M extends { default: (props: infer P, ...rest: any[]) => unknown }
-    ? P
-    : Record<string, never>;
+	? P
+	: M extends { default: (props: infer P, ...rest: any[]) => unknown }
+		? P
+		: Record<string, never>;
 
 const section =
-  <M>(component: string) =>
-  (props: PropsOf<M>): BlockDescriptor => ({ component, props });
+	<M>(component: string) =>
+	(props: PropsOf<M>): BlockDescriptor => ({ component, props });
 
 const globalSections = (input: GlobalSections): GlobalSections => input;
 
-const aboutUs = section<typeof import("../src/sections/AboutUs")>("AboutUs");
-const adminLinks = section<typeof import("../src/sections/AdminLinks")>("AdminLinks");
-const appBenefits = section<typeof import("../src/sections/AppBenefits")>("AppBenefits");
-const bannerCompreERetire = section<typeof import("../src/sections/BannerCompreERetire")>("BannerCompreERetire");
-const bannerFullWidth = section<typeof import("../src/sections/BannerFullWidth")>("BannerFullWidth");
-const bannerMosaic = section<typeof import("../src/sections/BannerMosaic")>("BannerMosaic");
-const bannerNewsCarrousel = section<typeof import("../src/sections/BannerNewsCarrousel")>("BannerNewsCarrousel");
-const bannerRow = section<typeof import("../src/sections/BannerRow")>("BannerRow");
-const bannerShelf = section<typeof import("../src/sections/BannerShelf")>("BannerShelf");
-const bannerSlider = section<typeof import("../src/sections/BannerSlider")>("BannerSlider");
-const bannerWithButton = section<typeof import("../src/sections/BannerWithButton")>("BannerWithButton");
-const bannerWithForm = section<typeof import("../src/sections/BannerWithForm")>("BannerWithForm");
-const benefits = section<typeof import("../src/sections/Benefits")>("Benefits");
-const buyTogether = section<typeof import("../src/sections/BuyTogether")>("BuyTogether");
-const callToActionApp = section<typeof import("../src/sections/CallToActionApp")>("CallToActionApp");
-const campaignCarouselPlp = section<typeof import("../src/sections/CampaignCarouselPLP")>("CampaignCarouselPLP");
-const categoryList = section<typeof import("../src/sections/CategoryList")>("CategoryList");
-const codePlayer = section<typeof import("../src/sections/CodePlayer")>("CodePlayer");
-const contactUs = section<typeof import("../src/sections/ContactUs")>("ContactUs");
-const container = section<typeof import("../src/sections/Container")>("Container");
-const couponsGallery = section<typeof import("../src/sections/CouponsGallery")>("CouponsGallery");
-const children = section<typeof import("../src/sections/Children")>("Children");
-const dashboardFooter = section<typeof import("../src/sections/DashboardFooter")>("DashboardFooter");
-const dashboardHeader = section<typeof import("../src/sections/DashboardHeader")>("DashboardHeader");
-const descriptionSeoplp = section<typeof import("../src/sections/DescriptionSEOPLP")>("DescriptionSEOPLP");
-const emptyState = section<typeof import("../src/sections/EmptyState")>("EmptyState");
-const exchangesAndReturns = section<typeof import("../src/sections/ExchangesAndReturns")>("ExchangesAndReturns");
-const faq = section<typeof import("../src/sections/FAQ")>("FAQ");
-const faqv2 = section<typeof import("../src/sections/FAQV2")>("FAQV2");
-const footer2 = section<typeof import("../src/sections/Footer")>("Footer");
-const globalConfig = section<typeof import("../src/sections/GlobalConfig")>("GlobalConfig");
-const header2 = section<typeof import("../src/sections/Header")>("Header");
-const iframe = section<typeof import("../src/sections/Iframe")>("Iframe");
-const imageGallery = section<typeof import("../src/sections/ImageGallery")>("ImageGallery");
-const institutionalBenefits = section<typeof import("../src/sections/InstitutionalBenefits")>("InstitutionalBenefits");
-const institutionalMenu = section<typeof import("../src/sections/InstitutionalMenu")>("InstitutionalMenu");
-const konfidencyReviews = section<typeof import("../src/sections/KonfidencyReviews")>("KonfidencyReviews");
-const konfidencyStoreReviewCarousel = section<typeof import("../src/sections/KonfidencyStoreReviewCarousel")>("KonfidencyStoreReviewCarousel");
-const linkTree = section<typeof import("../src/sections/LinkTree")>("LinkTree");
-const newsletter = section<typeof import("../src/sections/Newsletter")>("Newsletter");
-const ourStores = section<typeof import("../src/sections/OurStores")>("OurStores");
-const pageBlackFriday = section<typeof import("../src/sections/PageBlackFriday")>("PageBlackFriday");
-const paragraph = section<typeof import("../src/sections/Paragraph")>("Paragraph");
-const personalizedShelf = section<typeof import("../src/sections/PersonalizedShelf")>("PersonalizedShelf");
-const productAnalysis = section<typeof import("../src/sections/ProductAnalysis")>("ProductAnalysis");
-const productDetails = section<typeof import("../src/sections/ProductDetails")>("ProductDetails");
-const productShelf = section<typeof import("../src/sections/ProductShelf")>("ProductShelf");
-const sealsDashboard = section<typeof import("../src/sections/SealsDashboard")>("SealsDashboard");
-const searchResult = section<typeof import("../src/sections/SearchResult")>("SearchResult");
-const socialMedia = section<typeof import("../src/sections/SocialMedia")>("SocialMedia");
-const staticBreadcrumb = section<typeof import("../src/sections/StaticBreadcrumb")>("StaticBreadcrumb");
-const steps = section<typeof import("../src/sections/Steps")>("Steps");
-const suggestionsPlp = section<typeof import("../src/sections/SuggestionsPLP")>("SuggestionsPLP");
-const textRow = section<typeof import("../src/sections/TextRow")>("TextRow");
-const thirdPartyScripts = section<typeof import("../src/sections/ThirdPartyScripts")>("ThirdPartyScripts");
-const threeBannerGrid = section<typeof import("../src/sections/ThreeBannerGrid")>("ThreeBannerGrid");
-const videoGrid = section<typeof import("../src/sections/VideoGrid")>("VideoGrid");
+const aboutUs = section<typeof import('../src/sections/AboutUs')>('AboutUs');
+const adminLinks = section<typeof import('../src/sections/AdminLinks')>('AdminLinks');
+const appBenefits = section<typeof import('../src/sections/AppBenefits')>('AppBenefits');
+const bannerCompreERetire = section<typeof import('../src/sections/BannerCompreERetire')>('BannerCompreERetire');
+const bannerFullWidth = section<typeof import('../src/sections/BannerFullWidth')>('BannerFullWidth');
+const bannerMosaic = section<typeof import('../src/sections/BannerMosaic')>('BannerMosaic');
+const bannerNewsCarrousel = section<typeof import('../src/sections/BannerNewsCarrousel')>('BannerNewsCarrousel');
+const bannerRow = section<typeof import('../src/sections/BannerRow')>('BannerRow');
+const bannerShelf = section<typeof import('../src/sections/BannerShelf')>('BannerShelf');
+const bannerSlider = section<typeof import('../src/sections/BannerSlider')>('BannerSlider');
+const bannerWithButton = section<typeof import('../src/sections/BannerWithButton')>('BannerWithButton');
+const bannerWithForm = section<typeof import('../src/sections/BannerWithForm')>('BannerWithForm');
+const benefits = section<typeof import('../src/sections/Benefits')>('Benefits');
+const buyTogether = section<typeof import('../src/sections/BuyTogether')>('BuyTogether');
+const callToActionApp = section<typeof import('../src/sections/CallToActionApp')>('CallToActionApp');
+const campaignCarouselPlp = section<typeof import('../src/sections/CampaignCarouselPLP')>('CampaignCarouselPLP');
+const categoryList = section<typeof import('../src/sections/CategoryList')>('CategoryList');
+const codePlayer = section<typeof import('../src/sections/CodePlayer')>('CodePlayer');
+const contactUs = section<typeof import('../src/sections/ContactUs')>('ContactUs');
+const container = section<typeof import('../src/sections/Container')>('Container');
+const couponsGallery = section<typeof import('../src/sections/CouponsGallery')>('CouponsGallery');
+const children = section<typeof import('../src/sections/Children')>('Children');
+const dashboardFooter = section<typeof import('../src/sections/DashboardFooter')>('DashboardFooter');
+const dashboardHeader = section<typeof import('../src/sections/DashboardHeader')>('DashboardHeader');
+const descriptionSeoplp = section<typeof import('../src/sections/DescriptionSEOPLP')>('DescriptionSEOPLP');
+const emptyState = section<typeof import('../src/sections/EmptyState')>('EmptyState');
+const exchangesAndReturns = section<typeof import('../src/sections/ExchangesAndReturns')>('ExchangesAndReturns');
+const faq = section<typeof import('../src/sections/FAQ')>('FAQ');
+const faqv2 = section<typeof import('../src/sections/FAQV2')>('FAQV2');
+const footer2 = section<typeof import('../src/sections/Footer')>('Footer');
+const globalConfig = section<typeof import('../src/sections/GlobalConfig')>('GlobalConfig');
+const header2 = section<typeof import('../src/sections/Header')>('Header');
+const iframe = section<typeof import('../src/sections/Iframe')>('Iframe');
+const imageGallery = section<typeof import('../src/sections/ImageGallery')>('ImageGallery');
+const institutionalBenefits = section<typeof import('../src/sections/InstitutionalBenefits')>('InstitutionalBenefits');
+const institutionalMenu = section<typeof import('../src/sections/InstitutionalMenu')>('InstitutionalMenu');
+const konfidencyReviews = section<typeof import('../src/sections/KonfidencyReviews')>('KonfidencyReviews');
+const konfidencyStoreReviewCarousel = section<typeof import('../src/sections/KonfidencyStoreReviewCarousel')>(
+	'KonfidencyStoreReviewCarousel',
+);
+const linkTree = section<typeof import('../src/sections/LinkTree')>('LinkTree');
+const newsletter = section<typeof import('../src/sections/Newsletter')>('Newsletter');
+const ourStores = section<typeof import('../src/sections/OurStores')>('OurStores');
+const pageBlackFriday = section<typeof import('../src/sections/PageBlackFriday')>('PageBlackFriday');
+const paragraph = section<typeof import('../src/sections/Paragraph')>('Paragraph');
+const personalizedShelf = section<typeof import('../src/sections/PersonalizedShelf')>('PersonalizedShelf');
+const productAnalysis = section<typeof import('../src/sections/ProductAnalysis')>('ProductAnalysis');
+const productDetails = section<typeof import('../src/sections/ProductDetails')>('ProductDetails');
+const productShelf = section<typeof import('../src/sections/ProductShelf')>('ProductShelf');
+const sealsDashboard = section<typeof import('../src/sections/SealsDashboard')>('SealsDashboard');
+const searchResult = section<typeof import('../src/sections/SearchResult')>('SearchResult');
+const socialMedia = section<typeof import('../src/sections/SocialMedia')>('SocialMedia');
+const staticBreadcrumb = section<typeof import('../src/sections/StaticBreadcrumb')>('StaticBreadcrumb');
+const steps = section<typeof import('../src/sections/Steps')>('Steps');
+const suggestionsPlp = section<typeof import('../src/sections/SuggestionsPLP')>('SuggestionsPLP');
+const textRow = section<typeof import('../src/sections/TextRow')>('TextRow');
+const thirdPartyScripts = section<typeof import('../src/sections/ThirdPartyScripts')>('ThirdPartyScripts');
+const threeBannerGrid = section<typeof import('../src/sections/ThreeBannerGrid')>('ThreeBannerGrid');
+const videoGrid = section<typeof import('../src/sections/VideoGrid')>('VideoGrid');
 
 export default {
-  page: (input: ResolvedPage) => input,
-  "global-sections": globalSections,
-  "site/apps/site.ts": globalSections,
-  "about-us": aboutUs,
-  "site/sections/AboutUs.tsx": aboutUs,
-  "admin-links": adminLinks,
-  "site/sections/AdminLinks.tsx": adminLinks,
-  "app-benefits": appBenefits,
-  "site/sections/AppBenefits.tsx": appBenefits,
-  "banner-compre-e-retire": bannerCompreERetire,
-  "site/sections/BannerCompreERetire.tsx": bannerCompreERetire,
-  "banner-full-width": bannerFullWidth,
-  "site/sections/BannerFullWidth.tsx": bannerFullWidth,
-  "banner-mosaic": bannerMosaic,
-  "site/sections/BannerMosaic.tsx": bannerMosaic,
-  "banner-news-carrousel": bannerNewsCarrousel,
-  "site/sections/BannerNewsCarrousel.tsx": bannerNewsCarrousel,
-  "banner-row": bannerRow,
-  "site/sections/BannerRow.tsx": bannerRow,
-  "banner-shelf": bannerShelf,
-  "site/sections/BannerShelf.tsx": bannerShelf,
-  "banner-slider": bannerSlider,
-  "site/sections/BannerSlider.tsx": bannerSlider,
-  "banner-with-button": bannerWithButton,
-  "site/sections/BannerWithButton.tsx": bannerWithButton,
-  "banner-with-form": bannerWithForm,
-  "site/sections/BannerWithForm.tsx": bannerWithForm,
-  "benefits": benefits,
-  "site/sections/Benefits.tsx": benefits,
-  "buy-together": buyTogether,
-  "site/sections/BuyTogether.tsx": buyTogether,
-  "call-to-action-app": callToActionApp,
-  "site/sections/CallToActionApp.tsx": callToActionApp,
-  "campaign-carousel-plp": campaignCarouselPlp,
-  "site/sections/CampaignCarouselPLP.tsx": campaignCarouselPlp,
-  "category-list": categoryList,
-  "site/sections/CategoryList.tsx": categoryList,
-  "code-player": codePlayer,
-  "site/sections/CodePlayer.tsx": codePlayer,
-  "contact-us": contactUs,
-  "site/sections/ContactUs.tsx": contactUs,
-  "container": container,
-  "site/sections/Container.tsx": container,
-  "coupons-gallery": couponsGallery,
-  "site/sections/CouponsGallery.tsx": couponsGallery,
-  "children": children,
-  "site/sections/Children.tsx": children,
-  "dashboard-footer": dashboardFooter,
-  "site/sections/DashboardFooter.tsx": dashboardFooter,
-  "dashboard-header": dashboardHeader,
-  "site/sections/DashboardHeader.tsx": dashboardHeader,
-  "description-seoplp": descriptionSeoplp,
-  "site/sections/DescriptionSEOPLP.tsx": descriptionSeoplp,
-  "empty-state": emptyState,
-  "site/sections/EmptyState.tsx": emptyState,
-  "exchanges-and-returns": exchangesAndReturns,
-  "site/sections/ExchangesAndReturns.tsx": exchangesAndReturns,
-  "faq": faq,
-  "site/sections/FAQ.tsx": faq,
-  "faqv2": faqv2,
-  "site/sections/FAQV2.tsx": faqv2,
-  "footer-2": footer2,
-  "site/sections/Footer.tsx": footer2,
-  "global-config": globalConfig,
-  "site/sections/GlobalConfig.tsx": globalConfig,
-  "header-2": header2,
-  "site/sections/Header.tsx": header2,
-  "iframe": iframe,
-  "site/sections/Iframe.tsx": iframe,
-  "image-gallery": imageGallery,
-  "site/sections/ImageGallery.tsx": imageGallery,
-  "institutional-benefits": institutionalBenefits,
-  "site/sections/InstitutionalBenefits.tsx": institutionalBenefits,
-  "institutional-menu": institutionalMenu,
-  "site/sections/InstitutionalMenu.tsx": institutionalMenu,
-  "konfidency-reviews": konfidencyReviews,
-  "site/sections/KonfidencyReviews.tsx": konfidencyReviews,
-  "konfidency-store-review-carousel": konfidencyStoreReviewCarousel,
-  "site/sections/KonfidencyStoreReviewCarousel.tsx": konfidencyStoreReviewCarousel,
-  "link-tree": linkTree,
-  "site/sections/LinkTree.tsx": linkTree,
-  "newsletter": newsletter,
-  "site/sections/Newsletter.tsx": newsletter,
-  "our-stores": ourStores,
-  "site/sections/OurStores.tsx": ourStores,
-  "page-black-friday": pageBlackFriday,
-  "site/sections/PageBlackFriday.tsx": pageBlackFriday,
-  "paragraph": paragraph,
-  "site/sections/Paragraph.tsx": paragraph,
-  "personalized-shelf": personalizedShelf,
-  "site/sections/PersonalizedShelf.tsx": personalizedShelf,
-  "product-analysis": productAnalysis,
-  "site/sections/ProductAnalysis.tsx": productAnalysis,
-  "product-details": productDetails,
-  "site/sections/ProductDetails.tsx": productDetails,
-  "product-shelf": productShelf,
-  "site/sections/ProductShelf.tsx": productShelf,
-  "seals-dashboard": sealsDashboard,
-  "site/sections/SealsDashboard.tsx": sealsDashboard,
-  "search-result": searchResult,
-  "site/sections/SearchResult.tsx": searchResult,
-  "social-media": socialMedia,
-  "site/sections/SocialMedia.tsx": socialMedia,
-  "static-breadcrumb": staticBreadcrumb,
-  "site/sections/StaticBreadcrumb.tsx": staticBreadcrumb,
-  "steps": steps,
-  "site/sections/Steps.tsx": steps,
-  "suggestions-plp": suggestionsPlp,
-  "site/sections/SuggestionsPLP.tsx": suggestionsPlp,
-  "text-row": textRow,
-  "site/sections/TextRow.tsx": textRow,
-  "third-party-scripts": thirdPartyScripts,
-  "site/sections/ThirdPartyScripts.tsx": thirdPartyScripts,
-  "three-banner-grid": threeBannerGrid,
-  "site/sections/ThreeBannerGrid.tsx": threeBannerGrid,
-  "video-grid": videoGrid,
-  "site/sections/VideoGrid.tsx": videoGrid,
+	page: (input: ResolvedPage) => input,
+	'global-sections': globalSections,
+	'site/apps/site.ts': globalSections,
+	'about-us': aboutUs,
+	'site/sections/AboutUs.tsx': aboutUs,
+	'admin-links': adminLinks,
+	'site/sections/AdminLinks.tsx': adminLinks,
+	'app-benefits': appBenefits,
+	'site/sections/AppBenefits.tsx': appBenefits,
+	'banner-compre-e-retire': bannerCompreERetire,
+	'site/sections/BannerCompreERetire.tsx': bannerCompreERetire,
+	'banner-full-width': bannerFullWidth,
+	'site/sections/BannerFullWidth.tsx': bannerFullWidth,
+	'banner-mosaic': bannerMosaic,
+	'site/sections/BannerMosaic.tsx': bannerMosaic,
+	'banner-news-carrousel': bannerNewsCarrousel,
+	'site/sections/BannerNewsCarrousel.tsx': bannerNewsCarrousel,
+	'banner-row': bannerRow,
+	'site/sections/BannerRow.tsx': bannerRow,
+	'banner-shelf': bannerShelf,
+	'site/sections/BannerShelf.tsx': bannerShelf,
+	'banner-slider': bannerSlider,
+	'site/sections/BannerSlider.tsx': bannerSlider,
+	'banner-with-button': bannerWithButton,
+	'site/sections/BannerWithButton.tsx': bannerWithButton,
+	'banner-with-form': bannerWithForm,
+	'site/sections/BannerWithForm.tsx': bannerWithForm,
+	benefits: benefits,
+	'site/sections/Benefits.tsx': benefits,
+	'buy-together': buyTogether,
+	'site/sections/BuyTogether.tsx': buyTogether,
+	'call-to-action-app': callToActionApp,
+	'site/sections/CallToActionApp.tsx': callToActionApp,
+	'campaign-carousel-plp': campaignCarouselPlp,
+	'site/sections/CampaignCarouselPLP.tsx': campaignCarouselPlp,
+	'category-list': categoryList,
+	'site/sections/CategoryList.tsx': categoryList,
+	'code-player': codePlayer,
+	'site/sections/CodePlayer.tsx': codePlayer,
+	'contact-us': contactUs,
+	'site/sections/ContactUs.tsx': contactUs,
+	container: container,
+	'site/sections/Container.tsx': container,
+	'coupons-gallery': couponsGallery,
+	'site/sections/CouponsGallery.tsx': couponsGallery,
+	children: children,
+	'site/sections/Children.tsx': children,
+	'dashboard-footer': dashboardFooter,
+	'site/sections/DashboardFooter.tsx': dashboardFooter,
+	'dashboard-header': dashboardHeader,
+	'site/sections/DashboardHeader.tsx': dashboardHeader,
+	'description-seoplp': descriptionSeoplp,
+	'site/sections/DescriptionSEOPLP.tsx': descriptionSeoplp,
+	'empty-state': emptyState,
+	'site/sections/EmptyState.tsx': emptyState,
+	'exchanges-and-returns': exchangesAndReturns,
+	'site/sections/ExchangesAndReturns.tsx': exchangesAndReturns,
+	faq: faq,
+	'site/sections/FAQ.tsx': faq,
+	faqv2: faqv2,
+	'site/sections/FAQV2.tsx': faqv2,
+	'footer-2': footer2,
+	'site/sections/Footer.tsx': footer2,
+	'global-config': globalConfig,
+	'site/sections/GlobalConfig.tsx': globalConfig,
+	'header-2': header2,
+	'site/sections/Header.tsx': header2,
+	iframe: iframe,
+	'site/sections/Iframe.tsx': iframe,
+	'image-gallery': imageGallery,
+	'site/sections/ImageGallery.tsx': imageGallery,
+	'institutional-benefits': institutionalBenefits,
+	'site/sections/InstitutionalBenefits.tsx': institutionalBenefits,
+	'institutional-menu': institutionalMenu,
+	'site/sections/InstitutionalMenu.tsx': institutionalMenu,
+	'konfidency-reviews': konfidencyReviews,
+	'site/sections/KonfidencyReviews.tsx': konfidencyReviews,
+	'konfidency-store-review-carousel': konfidencyStoreReviewCarousel,
+	'site/sections/KonfidencyStoreReviewCarousel.tsx': konfidencyStoreReviewCarousel,
+	'link-tree': linkTree,
+	'site/sections/LinkTree.tsx': linkTree,
+	newsletter: newsletter,
+	'site/sections/Newsletter.tsx': newsletter,
+	'our-stores': ourStores,
+	'site/sections/OurStores.tsx': ourStores,
+	'page-black-friday': pageBlackFriday,
+	'site/sections/PageBlackFriday.tsx': pageBlackFriday,
+	paragraph: paragraph,
+	'site/sections/Paragraph.tsx': paragraph,
+	'personalized-shelf': personalizedShelf,
+	'site/sections/PersonalizedShelf.tsx': personalizedShelf,
+	'product-analysis': productAnalysis,
+	'site/sections/ProductAnalysis.tsx': productAnalysis,
+	'product-details': productDetails,
+	'site/sections/ProductDetails.tsx': productDetails,
+	'product-shelf': productShelf,
+	'site/sections/ProductShelf.tsx': productShelf,
+	'seals-dashboard': sealsDashboard,
+	'site/sections/SealsDashboard.tsx': sealsDashboard,
+	'search-result': searchResult,
+	'site/sections/SearchResult.tsx': searchResult,
+	'social-media': socialMedia,
+	'site/sections/SocialMedia.tsx': socialMedia,
+	'static-breadcrumb': staticBreadcrumb,
+	'site/sections/StaticBreadcrumb.tsx': staticBreadcrumb,
+	steps: steps,
+	'site/sections/Steps.tsx': steps,
+	'suggestions-plp': suggestionsPlp,
+	'site/sections/SuggestionsPLP.tsx': suggestionsPlp,
+	'text-row': textRow,
+	'site/sections/TextRow.tsx': textRow,
+	'third-party-scripts': thirdPartyScripts,
+	'site/sections/ThirdPartyScripts.tsx': thirdPartyScripts,
+	'three-banner-grid': threeBannerGrid,
+	'site/sections/ThreeBannerGrid.tsx': threeBannerGrid,
+	'video-grid': videoGrid,
+	'site/sections/VideoGrid.tsx': videoGrid,
 } satisfies Blocks;

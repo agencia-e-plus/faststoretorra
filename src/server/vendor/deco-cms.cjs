@@ -2593,7 +2593,9 @@ var imageGallery = section("ImageGallery");
 var institutionalBenefits = section("InstitutionalBenefits");
 var institutionalMenu = section("InstitutionalMenu");
 var konfidencyReviews = section("KonfidencyReviews");
-var konfidencyStoreReviewCarousel = section("KonfidencyStoreReviewCarousel");
+var konfidencyStoreReviewCarousel = section(
+  "KonfidencyStoreReviewCarousel"
+);
 var linkTree = section("LinkTree");
 var newsletter = section("Newsletter");
 var ourStores = section("OurStores");
@@ -2641,7 +2643,7 @@ var index_default = {
   "site/sections/BannerWithButton.tsx": bannerWithButton,
   "banner-with-form": bannerWithForm,
   "site/sections/BannerWithForm.tsx": bannerWithForm,
-  "benefits": benefits,
+  benefits,
   "site/sections/Benefits.tsx": benefits,
   "buy-together": buyTogether,
   "site/sections/BuyTogether.tsx": buyTogether,
@@ -2655,11 +2657,11 @@ var index_default = {
   "site/sections/CodePlayer.tsx": codePlayer,
   "contact-us": contactUs,
   "site/sections/ContactUs.tsx": contactUs,
-  "container": container,
+  container,
   "site/sections/Container.tsx": container,
   "coupons-gallery": couponsGallery,
   "site/sections/CouponsGallery.tsx": couponsGallery,
-  "children": children,
+  children,
   "site/sections/Children.tsx": children,
   "dashboard-footer": dashboardFooter,
   "site/sections/DashboardFooter.tsx": dashboardFooter,
@@ -2671,9 +2673,9 @@ var index_default = {
   "site/sections/EmptyState.tsx": emptyState,
   "exchanges-and-returns": exchangesAndReturns,
   "site/sections/ExchangesAndReturns.tsx": exchangesAndReturns,
-  "faq": faq,
+  faq,
   "site/sections/FAQ.tsx": faq,
-  "faqv2": faqv2,
+  faqv2,
   "site/sections/FAQV2.tsx": faqv2,
   "footer-2": footer2,
   "site/sections/Footer.tsx": footer2,
@@ -2681,7 +2683,7 @@ var index_default = {
   "site/sections/GlobalConfig.tsx": globalConfig,
   "header-2": header2,
   "site/sections/Header.tsx": header2,
-  "iframe": iframe,
+  iframe,
   "site/sections/Iframe.tsx": iframe,
   "image-gallery": imageGallery,
   "site/sections/ImageGallery.tsx": imageGallery,
@@ -2695,13 +2697,13 @@ var index_default = {
   "site/sections/KonfidencyStoreReviewCarousel.tsx": konfidencyStoreReviewCarousel,
   "link-tree": linkTree,
   "site/sections/LinkTree.tsx": linkTree,
-  "newsletter": newsletter,
+  newsletter,
   "site/sections/Newsletter.tsx": newsletter,
   "our-stores": ourStores,
   "site/sections/OurStores.tsx": ourStores,
   "page-black-friday": pageBlackFriday,
   "site/sections/PageBlackFriday.tsx": pageBlackFriday,
-  "paragraph": paragraph,
+  paragraph,
   "site/sections/Paragraph.tsx": paragraph,
   "personalized-shelf": personalizedShelf,
   "site/sections/PersonalizedShelf.tsx": personalizedShelf,
@@ -2719,7 +2721,7 @@ var index_default = {
   "site/sections/SocialMedia.tsx": socialMedia,
   "static-breadcrumb": staticBreadcrumb,
   "site/sections/StaticBreadcrumb.tsx": staticBreadcrumb,
-  "steps": steps,
+  steps,
   "site/sections/Steps.tsx": steps,
   "suggestions-plp": suggestionsPlp,
   "site/sections/SuggestionsPLP.tsx": suggestionsPlp,
