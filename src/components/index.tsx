@@ -39,6 +39,7 @@ const DescriptionSEOPLP = dynamic(() =>
 );
 const SuggestionsPLP = dynamic(() => import('./sections/suggestions-plp').then((module) => module.SuggestionsPLP));
 const SizeLinks = dynamic(() => import('./sections/size-links').then((module) => module.SizeLinks));
+const TopFilters = dynamic(() => import('./sections/top-filters').then((module) => module.TopFilters));
 const PersonalizedShelf = dynamic(() =>
 	import('./sections/personalized-shelf').then((module) => module.PersonalizedShelf),
 );
@@ -103,6 +104,7 @@ export default {
 	DescriptionSEOPLP,
 	SuggestionsPLP,
 	SizeLinks,
+	TopFilters,
 	Benefits,
 	ProductShelf,
 	PersonalizedShelf,
