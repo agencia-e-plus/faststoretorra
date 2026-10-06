@@ -139,7 +139,8 @@ export function buildTopFilterOptions(
 		}))
 		.filter((option: TopFilterOption) => option.selected || option.quantity > 0)
 		.filter(
-			(option: TopFilterOption) => !hidden.has(normalizeName(option.label)) && !hidden.has(normalizeName(option.value)),
+			(option: TopFilterOption) =>
+				!hidden.has(normalizeName(option.label)) && !hidden.has(normalizeName(option.value)),
 		);
 
 	const max = config.maxItems && config.maxItems > 0 ? config.maxItems : undefined;
