@@ -1,6 +1,6 @@
 # FastStore patches
 
-The patches are tied to Core 4.4.0 and use patch-package's supported numbered sequence. `001+password-preview` lets a Deco draft session through the `*.vtex.app` password gate: a `?__draft=` value, `deco-draft` cookie (Deco CMS v8) or `__deco_draft` cookie (v7) shaped like a draft pointer (`<host[:port]>/<path>@<version>`), so `?__draft=off` or junk never bypasses; its unchanged context now includes the method and development-mode condition so an already-applied patch cannot match its own inserted `return false` branch. `002+critical-css` contains only the opt-in configuration forwarding below.
+The patches are tied to Core 4.4.0 and use patch-package's supported numbered sequence. `001+password-preview` lets a Deco draft session through the `*.vtex.app` password gate: a `?__draft=` value or `__deco_draft` cookie shaped like a draft pointer (`<host[:port]>/<path>@<version>`), so `?__draft=off` or junk never bypasses; its unchanged context now includes the method and development-mode condition so an already-applied patch cannot match its own inserted `return false` branch. `002+critical-css` contains only the opt-in configuration forwarding below.
 
 ## Optional Pages Router critical CSS forwarding
 

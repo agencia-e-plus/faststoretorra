@@ -56,7 +56,7 @@ const DRAFT_PARAM = '__draft';
  * The cookie `cms.draftCookie` writes (`@decocms/blocks` doesn't export its name). Only used to
  * notice that a request *may* carry a draft; `cms.draftPointer` reads and judges it.
  */
-const DRAFT_COOKIE = 'deco-draft';
+const DRAFT_COOKIE = '__deco_draft';
 /** The prefix of the `releaseId` tokens this patch hands FastStore. */
 export const DRAFT_TOKEN_PREFIX = 'deco-draft-request:';
 

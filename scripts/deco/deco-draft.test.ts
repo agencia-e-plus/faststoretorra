@@ -44,16 +44,18 @@ const json = (body: unknown, status = 200) =>
 
 // The SDK fetches a draft's changes with the global `fetch`.
 const realFetch = globalThis.fetch;
+const realDomains = process.env.DECO_PREVIEW_API_DOMAINS;
 afterEach(() => {
 	globalThis.fetch = realFetch;
+	if (realDomains === undefined) delete process.env.DECO_PREVIEW_API_DOMAINS;
+	else process.env.DECO_PREVIEW_API_DOMAINS = realDomains;
 });
 
-async function handlerWith(fetchImpl: (url: string) => Response | Promise<Response>, previewSources?: string[]) {
+async function handlerWith(fetchImpl: (url: string) => Response | Promise<Response>) {
 	globalThis.fetch = (async (input: RequestInfo | URL) => fetchImpl(String(input))) as typeof fetch;
 	const handler = createDecoCmsHandler(
 		{ revision: `test-${Math.random()}`, blocks: structuredClone(published) },
 		runtime,
-		{ previewSources },
 	);
 	await handler.ready;
 	return handler;
@@ -87,9 +89,9 @@ describe('preview hosts (cms.draftPointer)', () => {
 	test('the draft cookie carries the pointer across navigation; ?__draft=off ends it anywhere', async () => {
 		const { cms } = await handlerWith(draftFetch);
 		const start = await cms.draftCookie(request(`https://torrafaststore.vtex.app/promo?__draft=${POINTER}`));
-		expect(start).toStartWith('deco-draft=');
-		const value = start!.slice('deco-draft='.length, start!.indexOf(';'));
-		expect(await cms.draftPointer(request('https://torrafaststore.vtex.app/other', `deco-draft=${value}`))).toBe(
+		expect(start).toStartWith('__deco_draft=');
+		const value = start!.slice('__deco_draft='.length, start!.indexOf(';'));
+		expect(await cms.draftPointer(request('https://torrafaststore.vtex.app/other', `__deco_draft=${value}`))).toBe(
 			POINTER,
 		);
 		expect(await cms.draftCookie(request('https://elsewhere.example.com/?__draft=off'))).toContain('Max-Age=0');
@@ -136,28 +138,45 @@ describe('adapter draft resolution', () => {
 		expect(promo?.name).toBe('Promo (published)');
 	});
 
-	test('a pointer outside the preview sources is never fetched', async () => {
+	test('a pointer outside the preview API domains is never fetched', async () => {
 		const handler = await handlerWith(() => {
 			throw new Error('should not fetch');
 		});
-		for (const pointer of ['evil.example.com/api/x?token=t@v1', 'localhost:4681/api/x?token=t@v1']) {
+		for (const pointer of [
+			'evil.example.com/api/x?token=t@v1',
+			'evil-decocms.com/api/x?token=t@v1',
+			'studio.decocms.com.example.com/api/x?token=t@v1',
+			'studio.decocms.com:8443/api/x?token=t@v1',
+		]) {
 			const promo = await handler.getEntryBySlug('landingPage', '/promo', pointer);
 			expect(promo?.name).toBe('Promo (published)');
 		}
 	});
 
-	test('DECO_PREVIEW_SOURCES admits another Studio (a local one, the parity stub)', async () => {
+	test('a local Studio (the parity stub) is a default preview API domain, over http', async () => {
 		const urls: string[] = [];
-		const handler = await handlerWith(
-			(url) => {
-				urls.push(url);
-				return json(changes);
-			},
-			['localhost'],
-		);
+		const handler = await handlerWith((url) => {
+			urls.push(url);
+			return json(changes);
+		});
 		const edited = await handler.getEntryBySlug('landingPage', '/promo', 'localhost:4681/api/x/changes?token=t@v1');
 		expect(edited?.name).toBe('Promo (draft)');
 		expect(urls).toEqual(['http://localhost:4681/api/x/changes?token=t&v=v1']);
+	});
+
+	test('DECO_PREVIEW_API_DOMAINS replaces the default domains', async () => {
+		process.env.DECO_PREVIEW_API_DOMAINS = '.example.com';
+		const urls: string[] = [];
+		const handler = await handlerWith((url) => {
+			urls.push(url);
+			return json(changes);
+		});
+		const elsewhere = await handler.getEntryBySlug('landingPage', '/promo', 'studio.example.com/api/x?token=t@v1');
+		expect(elsewhere?.name).toBe('Promo (draft)');
+		expect(urls).toEqual(['https://studio.example.com/api/x?token=t&v=v1']);
+		const studio = await handler.getEntryBySlug('landingPage', '/promo', POINTER);
+		expect(studio?.name).toBe('Promo (published)');
+		expect(urls).toHaveLength(1);
 	});
 });
 
@@ -199,7 +218,7 @@ describe('tryGetPreviewData hook (patched Next pages runtime)', () => {
 		const { cms } = await handlerWith(draftFetch);
 		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
 		expect(hook(nodeReq('/promo?__draft=not-a-pointer'), nodeRes())).toBeUndefined();
-		expect(hook(nodeReq('/promo', { cookie: 'deco-draft=junk' }), nodeRes())).toBeUndefined();
+		expect(hook(nodeReq('/promo', { cookie: '__deco_draft=junk' }), nodeRes())).toBeUndefined();
 	});
 
 	test('?__draft= on an allowed host previews, answers the same token twice, and sets the cookie', async () => {
@@ -212,13 +231,13 @@ describe('tryGetPreviewData hook (patched Next pages runtime)', () => {
 		// Next asks again from the renderer; it must get the same draft.
 		expect(hook(req, res)).toBe(data);
 		expect(await draftPointerForBranch(data.releaseId)).toBe(POINTER);
-		expect(String(res.headers['set-cookie'])).toContain('deco-draft=');
+		expect(String(res.headers['set-cookie'])).toContain('__deco_draft=');
 	});
 
 	test('the draft cookie alone keeps the session previewing', async () => {
 		const { cms } = await handlerWith(draftFetch);
 		const hook = createPreviewHook(cms, runtime.parseDraftPointer);
-		const data = hook(nodeReq('/promo', { cookie: `deco-draft=${encodeURIComponent(POINTER)}` }), nodeRes()) as {
+		const data = hook(nodeReq('/promo', { cookie: `__deco_draft=${encodeURIComponent(POINTER)}` }), nodeRes()) as {
 			releaseId: string;
 		};
 		expect(await draftPointerForBranch(data.releaseId)).toBe(POINTER);

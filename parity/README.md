@@ -103,8 +103,9 @@ build` (generates `.faststore/` and runs `next build --webpack` in it).
   `localhost:4681` the way the Studio's `…/changes` does: only the blocks
   `pages.json` `draft.edits` touch (the build's published blocks with those
   edits). The `CMS` block's `preview.hosts` lists `localhost` (the parity
-  origin), and `DECO_PREVIEW_SOURCES=localhost` admits the stub as a draft
-  pointer host (otherwise drafts come only from `studio.decocms.com`), so
+  origin), and the default preview API domains (`.decocms.com` and the
+  loopback hosts; `pages.json` pins `DECO_PREVIEW_API_DOMAINS` empty) admit
+  the stub as a draft pointer host, so
   `?__draft=` is exercised end to end without Studio.
   Observed on the v7 build: under `next start` the draft is **inert**. The
   store patched `next/dist/server/api-utils/node/try-get-preview-data`, but

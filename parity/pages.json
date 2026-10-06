@@ -22,7 +22,7 @@
 		"$stableNote": "Pure catalog/search reads always replay the case's first recording of their key (the live catalog moved during the record, e.g. a PLP product count, and identical concurrent reads race)."
 	},
 	"siteEnv": {
-		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). The CMS block's preview.hosts admits localhost (the parity origin), and DECO_PREVIEW_SOURCES admits the local draft stub as a draft pointer host (otherwise drafts come only from studio.decocms.com), so the draft-preview cases exercise ?__draft= against the stub (pages.json draft).",
+		"$comment": "Everything a developer shell could set that changes the render or reaches a secret is pinned here. Algolia is off (vtex.env is empty in the repo; search and typeahead run the VTEX Intelligent Search path). VTEX app key/token are empty (coupon, wishlist and product-analysis server calls fail the same way on both sides). The CMS block's preview.hosts admits localhost (the parity origin), and DECO_PREVIEW_API_DOMAINS is pinned empty so the default preview API domains (.decocms.com and the loopback hosts) admit the local draft stub as a draft pointer host, so the draft-preview cases exercise ?__draft= against the stub (pages.json draft).",
 		"NEXT_TELEMETRY_DISABLED": "1",
 		"NEXT_PUBLIC_ALGOLIA_ENABLED": "",
 		"NEXT_PUBLIC_ALGOLIA_APPLICATION_ID": "",
@@ -32,7 +32,7 @@
 		"VTEX_APP_KEY": "",
 		"VTEX_APP_TOKEN": "",
 		"BASE_SITE_URL": "",
-		"DECO_PREVIEW_SOURCES": "localhost",
+		"DECO_PREVIEW_API_DOMAINS": "",
 		"DECO_SITE_NAME": "",
 		"TORRA_REDIRECTS_CSV_URL": "",
 		"TORRA_REDIRECTS_CSV_FILE": ""
@@ -100,8 +100,8 @@
 			"status": "pending",
 			"cases": ["draft-preview@mobile", "draft-preview@desktop", "draft-off"],
 			"path": "headers.set-cookie(names)",
-			"actual": ["deco-draft"],
-			"reason": "v7's draft path never ran (its tryGetPreviewData patch missed Next's compiled pages runtime), so the baseline recorded the published page for the draft cases. On v8 drafts work: ?__draft=<pointer> stores the pointer in the deco-draft cookie (HttpOnly; Secure; SameSite=None; Partitioned) so the Studio iframe stays in the draft on the next navigation, and ?__draft=off expires it."
+			"actual": ["__deco_draft"],
+			"reason": "v7's draft path never ran (its tryGetPreviewData patch missed Next's compiled pages runtime), so the baseline recorded the published page for the draft cases. On v8 drafts work: ?__draft=<pointer> stores the pointer in the __deco_draft cookie (HttpOnly; Secure; SameSite=None; Partitioned) so the Studio iframe stays in the draft on the next navigation, and ?__draft=off expires it."
 		}
 	],
 	"approvedPixelDifferences": [
@@ -129,7 +129,7 @@
 			"cases": ["draft-session@desktop"],
 			"screenshot": "cookie-carried",
 			"rects": [[495, 502, 450, 51]],
-			"reason": "The deco-draft cookie alone keeps the next page in the draft: its edited heading shows.",
+			"reason": "The __deco_draft cookie alone keeps the next page in the draft: its edited heading shows.",
 			"approval": "pending product owner"
 		}
 	],

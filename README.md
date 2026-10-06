@@ -246,16 +246,17 @@ O storefront lê esse `?__draft=` **no servidor**, busca no pointer só o que o 
 relação à produção (`{ format: 1, set, delete }`) e renderiza a página real com essas mudanças
 sobre o conteúdo publicado, sem `/api/preview` e sem reescrever páginas. `?__draft=off` volta pro
 conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft vem, é o
-`@decocms/blocks` (`cms.draftPointer` / `cms.draftCookie`, cookie `deco-draft`, `cms.forDraft`):
+`@decocms/blocks` (`cms.draftPointer` / `cms.draftCookie`, cookie `__deco_draft`, `cms.forDraft`):
 
 - **Hosts permitidos:** `preview.hosts` do bloco `CMS` (`.deco/blocks/CMS.json`, editável em
   Settings no site editor: os dois domínios da loja e `localhost`), limitado em código por
   `PREVIEW_HOST_CAP` em `src/server/deco-cms-adapter.ts`. Fora da lista, o request recebe o
   conteúdo publicado.
-- **De onde o draft vem:** o SDK só busca um pointer cujo host está em `preview.sources`
-  (padrão `studio.decocms.com`); qualquer outro host é recusado sem fetch. `DECO_PREVIEW_SOURCES`
-  (separado por vírgula) troca a lista, por exemplo por `localhost` para um Studio local ou o
-  stub do parity. Drafts não precisam de `DECO_SITE`/token.
+- **De onde o draft vem:** o SDK só busca um pointer cujo host está nos domínios de preview,
+  a mesma regra do v7: por padrão `.decocms.com` (o Studio e seus previews) e os hosts de
+  loopback (`localhost`, para um Studio local ou o stub do parity); qualquer outro host é
+  recusado sem fetch. `DECO_PREVIEW_API_DOMAINS` (separado por vírgula) troca a lista. Drafts
+  não precisam de `DECO_SITE`/token.
 - **Índice de páginas do draft.** O adapter indexa as páginas pelos nomes salvos, e o SDK
   entrega blocos, não nomes. Então o índice de um draft são as páginas da release relidas pelo
   client do draft (uma edição aparece, uma página removida some, os ids continuam os da release)
@@ -265,7 +266,7 @@ conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft
   `tryGetPreviewData`. `scripts/patch-next-preview-hook.cjs` (roda no `postinstall` e no `build`)
   adiciona nos dois uma chamada a `globalThis.__decoTryGetPreviewData`, e
   `src/server/deco-draft-next-patch.ts` registra esse hook: só um `?__draft=` ou cookie
-  `deco-draft` com um pointer válido liga o draft mode do Next (sem cache SSG,
+  `__deco_draft` com um pointer válido liga o draft mode do Next (sem cache SSG,
   `Cache-Control: private, no-store`, `getStaticProps` por request) e o adapter resolve a página
   com `cms.forDraft(pointer)`. O script falha o install/build se o Next mudar o código onde o
   hook entra; revise-o ao atualizar FastStore/Next. Obs.: o Next marca `x-nextjs-cache: HIT`
@@ -274,5 +275,5 @@ conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft
   erro que a doc do v8 recomenda ("a failed draft is an error"). Assim um link de preview
   expirado mostra a página publicada, como no v7.
 - **Senha (`*.vtex.app`).** O patch `@faststore+core+4.4.0+001+password-preview` libera a
-  proteção por senha só para um `?__draft=` ou cookie `deco-draft` (ou o `__deco_draft` do v7)
+  proteção por senha só para um `?__draft=` ou cookie `__deco_draft`
   com formato de pointer (`<host>/<path>@<version>`); `?__draft=off` ou lixo não passam.

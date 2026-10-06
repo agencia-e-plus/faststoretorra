@@ -389,28 +389,7 @@ function cmsErrorMessage(error: CMSError): string {
 /** The type of the saved pages (`website/pages/Page.tsx`). */
 const PAGE_TYPE = 'website/pages/Page.tsx';
 
-export interface DecoCmsHandlerOptions {
-	/**
-	 * The hosts a draft pointer may name (`createCMS({ preview: { sources } })`); the SDK's
-	 * default, `studio.decocms.com`, when unset. From `DECO_PREVIEW_SOURCES` (comma-separated).
-	 */
-	previewSources?: string[];
-}
-
-/** `DECO_PREVIEW_SOURCES`: extra Studio API hosts drafts may come from (a local Studio, the parity stub). */
-function previewSourcesFromEnv(env: Record<string, string | undefined> = process.env): string[] | undefined {
-	const sources = (env.DECO_PREVIEW_SOURCES ?? '')
-		.split(',')
-		.map((source) => source.trim())
-		.filter(Boolean);
-	return sources.length > 0 ? sources : undefined;
-}
-
-export function createDecoCmsHandler(
-	initial: Snapshot,
-	runtime: DecoRuntime,
-	options: DecoCmsHandlerOptions = {},
-): DecoCmsHandler {
+export function createDecoCmsHandler(initial: Snapshot, runtime: DecoRuntime): DecoCmsHandler {
 	// The release: the content this build bundled, swapped in place by the dev watcher. Drafts
 	// aren't this loader's business: `cms.forDraft(pointer)` fetches the draft's changes from the
 	// Studio and layers them over this release.
@@ -418,10 +397,9 @@ export function createDecoCmsHandler(
 	const cms = runtime.createCMS({
 		blocks: runtime.blocks,
 		content: { load: async () => release },
-		preview: {
-			hosts: PREVIEW_HOST_CAP,
-			...(options.previewSources ? { sources: options.previewSources } : {}),
-		},
+		// Draft pointers come only from the preview API domains (`.decocms.com` and loopback by
+		// default; `DECO_PREVIEW_API_DOMAINS` replaces the list), read by the SDK from the env.
+		preview: { hosts: PREVIEW_HOST_CAP },
 		// v7 sent no Deco telemetry from this store; OTLP export stays off until it's wanted.
 		telemetry: false,
 	});
@@ -889,9 +867,7 @@ export function installDecoCmsAdapter(): void {
 	const blocks = require('./vendor/deco-blocks.json') as Record<string, unknown>;
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const content = require('./vendor/deco-content.json') as { revision: string; aliases?: Record<string, string> };
-	const handler = createDecoCmsHandler({ revision: content.revision, blocks, aliases: content.aliases }, runtime, {
-		previewSources: previewSourcesFromEnv(),
-	});
+	const handler = createDecoCmsHandler({ revision: content.revision, blocks, aliases: content.aliases }, runtime);
 	globalState[HANDLER_KEY] = handler;
 
 	patchClientCP(handler);
