@@ -28,9 +28,6 @@
       }
     },
     {
-      "__resolveType": "TopFilters - Calcados"
-    },
-    {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
       "groups": [
         {
@@ -103,6 +100,9 @@
           "marginBottom": "0px"
         }
       }
+    },
+    {
+      "__resolveType": "TopFilters - Calcados"
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
