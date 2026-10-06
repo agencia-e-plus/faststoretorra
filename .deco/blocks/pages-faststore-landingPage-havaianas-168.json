@@ -28,6 +28,9 @@
       }
     },
     {
+      "__resolveType": "TopFilters - Calcados"
+    },
+    {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
       "groups": [
         {
