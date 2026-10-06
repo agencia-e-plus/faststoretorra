@@ -209,7 +209,10 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "groups": [
+        {}
+      ]
     }
   ],
   "seo": {
