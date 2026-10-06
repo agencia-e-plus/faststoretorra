@@ -118,6 +118,272 @@ export interface Props {
 	 * @default true
 	 */
 	renderModalSimilars?: boolean;
+	/**
+	 * @title Top Filters
+	 * @description Destaca, no topo da página, atributos/facetas já existentes na navegação lateral (ex.: Tamanho, Cor, Marca). Usa exatamente a mesma lógica de filtragem da sidebar — não cria um sistema paralelo. Cada entrada sem "Página(s) de exibição" é Global; entradas com regra de URL/categoria/departamento/coleção têm prioridade sobre a Global para a página correspondente. Sem atributo disponível na página atual, a seção se oculta automaticamente.
+	 */
+	topFilters?: TopFilterTopo[];
+}
+/**
+ * @title Top Filter
+ */
+export interface TopFilterTopo {
+	/**
+	 * @title Identificador
+	 * @description Apenas para organização no painel; não afeta o funcionamento.
+	 */
+	id?: string;
+	/**
+	 * @title Atributo/filtro
+	 * @description Label do facet a destacar, igual ao exibido na sidebar (ex.: Tamanho, Cor, Marca, Categoria, Gênero, Modelagem, Material). Os valores (ex.: PP, P, M, G) são carregados automaticamente a partir da navegação/facetas da página — não há necessidade de cadastrá-los aqui.
+	 */
+	facetLabel?: string;
+	/**
+	 * @title Página(s) de exibição
+	 * @description Sem regra = Global (todas as páginas compatíveis). Com regra = específica para a URL/categoria/departamento/coleção/busca que casar — e tem prioridade sobre a configuração Global.
+	 */
+	matcherConfig?: {
+		/**
+		 * @description Se um dos matchers for verdadeiro, esta configuração é usada.
+		 */
+		matchers?: (Periodo2 | PadraoDeURLRegex2 | ProdutoGrupo2 | Cluster2 | Categoria2)[];
+	};
+	/**
+	 * @title Layout
+	 * @default pills
+	 */
+	layout?:
+		| /**
+		 * @title Pills / Chips
+		 */
+		'pills' /**
+		 * @title Cards
+		 */
+		| 'cards' /**
+		 * @title Navegação horizontal
+		 */
+		| 'horizontal-nav';
+	/**
+	 * @title Alinhamento no desktop
+	 * @description Quando há espaço para todas as opções.
+	 * @default center
+	 */
+	desktopAlign?:
+		| /**
+		 * @title Centralizado
+		 */
+		'center' /**
+		 * @title Alinhado à esquerda
+		 */
+		| 'left';
+	/**
+	 * @title Título da seção
+	 */
+	title?: {
+		/**
+		 * @title Exibir título?
+		 * @default false
+		 */
+		enabled?: boolean;
+		/**
+		 * @title Texto
+		 * @description Ex.: "Compre por tamanho", "Encontre seu estilo".
+		 */
+		text?: string;
+		/**
+		 * @title Alinhamento
+		 * @default left
+		 */
+		align?:
+			| /**
+			 * @title Esquerda
+			 */
+			'left' /**
+			 * @title Centro
+			 */
+			| 'center' /**
+			 * @title Direita
+			 */
+			| 'right';
+		/**
+		 * @title Cor do texto
+		 * @format color
+		 */
+		color?: string;
+		/**
+		 * @title Tamanho
+		 * @description Classe de tipografia do Design System (ex.: text-lg, text-xl, text-2xl).
+		 * @default text-lg
+		 */
+		size?: string;
+	};
+	/**
+	 * @title Valores com imagem (opcional)
+	 * @description Usado pelo layout Cards. Mapeia um valor do facet (ex.: "Feminino") para uma imagem/ícone.
+	 */
+	valueOverrides?: ValorComImagem[];
+	/**
+	 * @title Aparência
+	 * @description Cores, bordas e espaçamentos. Em branco, respeita o Design System padrão.
+	 */
+	theme?: {
+		/**
+		 * @title Cor de fundo da seção
+		 * @format color
+		 */
+		backgroundColor?: string;
+		/**
+		 * @title Cor do texto da seção
+		 * @format color
+		 */
+		textColor?: string;
+		/**
+		 * @title Cor de fundo do botão/card
+		 * @format color
+		 */
+		itemBackgroundColor?: string;
+		/**
+		 * @title Cor do texto do botão/card
+		 * @format color
+		 */
+		itemTextColor?: string;
+		/**
+		 * @title Cor de fundo no hover
+		 * @format color
+		 */
+		hoverBackgroundColor?: string;
+		/**
+		 * @title Cor do texto no hover
+		 * @format color
+		 */
+		hoverTextColor?: string;
+		/**
+		 * @title Cor de fundo selecionado
+		 * @format color
+		 */
+		selectedBackgroundColor?: string;
+		/**
+		 * @title Cor do texto selecionado
+		 * @format color
+		 */
+		selectedTextColor?: string;
+		/**
+		 * @title Cor da borda
+		 * @format color
+		 */
+		borderColor?: string;
+		/**
+		 * @title Border radius
+		 * @default 999px
+		 */
+		borderRadius?: string;
+		/**
+		 * @title Espaçamento entre os itens
+		 * @default 8px
+		 */
+		itemGap?: string;
+		/**
+		 * @title Padding superior da seção
+		 * @default 16px
+		 */
+		paddingTop?: string;
+		/**
+		 * @title Padding inferior da seção
+		 * @default 16px
+		 */
+		paddingBottom?: string;
+	};
+}
+/**
+ * @title Valor com imagem {{{value}}}
+ */
+export interface ValorComImagem {
+	/**
+	 * @title Valor do facet
+	 * @description Deve coincidir exatamente com o valor retornado pela busca (ex.: Feminino, Preto).
+	 */
+	value?: string;
+	/**
+	 * @title Imagem
+	 * @format image-uri
+	 */
+	image?: string;
+}
+/**
+ * @title Período {{{start}}} — {{{end}}}
+ * @description Se vazio, o elemento fica sempre visível. Caso contrário, só no intervalo informado.
+ */
+export interface Periodo2 {
+	/**
+	 * @default date
+	 */
+	matcherType?: 'date';
+	/**
+	 * @title Data de início (opcional)
+	 * @format date-time
+	 */
+	start?: string;
+	/**
+	 * @title Data de fim (opcional)
+	 * @format date-time
+	 */
+	end?: string;
+}
+/**
+ * @title Padrão de URL {{{urlRegex}}}
+ * @description Defina o padrão (regex) de URL onde a configuração deve ser usada — categoria, departamento, coleção ou página de busca específica.
+ */
+export interface PadraoDeURLRegex2 {
+	/**
+	 * @default url
+	 */
+	matcherType?: 'url';
+	/**
+	 * @title Regex da URL
+	 */
+	urlRegex?: string;
+}
+/**
+ * @title Produto {{{value}}}
+ * @description Usa esta configuração quando o produto for do grupo (productGroupID) informado.
+ */
+export interface ProdutoGrupo2 {
+	/**
+	 * @default product
+	 */
+	matcherType?: 'product';
+	/**
+	 * @title ID do produto
+	 */
+	value?: string;
+}
+/**
+ * @title Cluster/Coleção {{{value}}}
+ * @description Usa esta configuração para o cluster/coleção informado.
+ */
+export interface Cluster2 {
+	/**
+	 * @default cluster
+	 */
+	matcherType?: 'cluster';
+	/**
+	 * @title ID do cluster/coleção
+	 */
+	value?: string;
+}
+/**
+ * @title Categoria/Departamento {{{id}}}
+ * @description Usa esta configuração para a categoria/departamento informado.
+ */
+export interface Categoria2 {
+	/**
+	 * @default category
+	 */
+	matcherType?: 'category';
+	/**
+	 * @title ID da categoria/departamento
+	 */
+	id?: string;
 }
 /**
  * @title Busca avançada

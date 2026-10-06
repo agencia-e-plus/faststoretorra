@@ -19,8 +19,11 @@ import { ModalBuy } from '../../common/product-card/modal-buy';
 import { ModalSimilars } from '../../common/product-card/similars-drawer';
 import type { FilterSetup } from './filterSetup';
 import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
+import { TopFilters } from './topFilters/TopFilters';
+import type { TopFiltersConfig } from './topFilters/types';
 
 export type { FilterSetup, FilterSetupConfig } from './filterSetup';
+export type { TopFiltersConfig } from './topFilters/types';
 
 export interface SearchResultProps {
 	sectionProps: SectionProps;
@@ -40,6 +43,11 @@ export interface SearchResultProps {
 	/** Faixas originais da VTEX ou slider contínuo. Omissão = faixas. */
 	priceFilter?: PriceFilterMode;
 	skipLazyLoadingSection?: boolean;
+	/**
+	 * Destaca um atributo/facet (já existente na sidebar) no topo da página, com a mesma lógica
+	 * de filtragem. Sem configuração, nada muda na PLP (regra 13).
+	 */
+	topFilters?: TopFiltersConfig[];
 }
 
 export const SearchResult = (props: SearchResultProps) => {
@@ -53,6 +61,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		filterSetup,
 		priceFilter = 'ranges',
 		searchProps,
+		topFilters,
 	} = props;
 	const { asPath } = useRouter();
 	const { isLoading, totalCount, products, selectedFacets, sort } = useSearchResultContext();
@@ -106,6 +115,7 @@ export const SearchResult = (props: SearchResultProps) => {
 						</div>
 					) : null}
 					<TitleSEO items={titlesSEOPLPs} />
+					<TopFilters config={topFilters} />
 					<div ref={galleryRef} className="container-center w-full">
 						{showPageSkeleton ? (
 							<div
