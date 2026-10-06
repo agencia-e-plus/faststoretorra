@@ -214,7 +214,9 @@
         {
           "title": "Teste",
           "items": [
-            {}
+            {
+              "text": "Teste Item 1"
+            }
           ]
         }
       ]
