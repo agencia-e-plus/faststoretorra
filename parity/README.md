@@ -68,7 +68,9 @@ snapshot difference, any missing capture and any forbidden upstream call.
   runtime, decofile, redirect table, skip-lazy defaults), then `faststore
 build` (generates `.faststore/` and runs `next build --webpack` in it).
   Every step runs with `NODE_OPTIONS=--require parity/runtime/node-shim.cjs`.
-- **Case-colliding saved blocks.** Two saved blocks differ only by letter
+- **Case-colliding saved blocks** (historical: only the v7 baseline commit
+  has the pair; v8 deleted the unreferenced block and `build-runtime.ts`
+  refuses such a pair, so on v8 this step is a no-op). Two saved blocks differ only by letter
   case (`Mosaicos%20-%20Dia%20das%20Criancas.json` and `...criancas.json`).
   A case-insensitive disk (macOS default) holds one file, so
   `build-runtime.ts` bundles one block under one of the names and the
@@ -99,16 +101,20 @@ build` (generates `.faststore/` and runs `next build --webpack` in it).
   reads `vtex.env` or any `.env` file.
 - **Draft stub.** `parity/lib/draft-stub.mjs` serves a draft decofile on
   `localhost:4681` (the build's published decofile plus `pages.json`
-  `draft.edits`), and `DECO_ALLOWED_PREVIEW_HOSTS=localhost:4673` admits the
-  parity origin, so `?__draft=` is exercised end to end without Studio.
+  `draft.edits`). The `CMS` block's `preview.hosts` lists `localhost` (the
+  parity origin), and `DECO_PREVIEW_API_DOMAINS=localhost` admits the stub as a
+  draft source (a production build otherwise fetches drafts only from
+  deco-operated domains), so `?__draft=` is exercised end to end without Studio.
   Observed on the v7 build: under `next start` the draft is **inert**. The
-  store patches `next/dist/server/api-utils/node/try-get-preview-data`, but
-  Next 16's production pages runtime
-  (`next/dist/compiled/next-server/pages.runtime.prod.js`) carries its own
-  copy of `tryGetPreviewData`, so the patch never runs: no `__deco_draft`
-  cookie, the ISR cache answers (`x-nextjs-cache: HIT`) and the published
-  content renders. The baseline records that; a v8 port where drafts work
-  will differ on the draft cases by design (an approved difference).
+  store patched `next/dist/server/api-utils/node/try-get-preview-data`, but
+  Next 16's pages runtimes (`next/dist/compiled/next-server/pages.runtime.{dev,prod}.js`)
+  carry their own copy of `tryGetPreviewData`, so the patch never ran: no
+  draft cookie, the ISR cache answered (`x-nextjs-cache: HIT`) and the
+  published content rendered. The baseline records that. On v8,
+  `scripts/patch-next-preview-hook.cjs` adds a hook to both runtimes, so the
+  draft cases render the draft: an approved difference (`pages.json`
+  `approvals`), and the `draft-preview` case asserts the response is not an
+  ISR cache hit.
 
 ## What is captured (`parity/pages.json`)
 

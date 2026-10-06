@@ -230,7 +230,10 @@ export function compareCase({
 		const shot = f.slice(fileId.length + 2, -4);
 		const px = n > 0 ? pixelsOutsideApproved(diff, approvedPixelDifferences, id, shot) : null;
 		if (px && px.outside === 0) {
-			approved.push(...px.used.map((r) => `${r} (${n} px in approved regions of ${shot})`));
+			for (const r of px.used) {
+				const rule = approvedPixelDifferences.find((x) => x.id === r);
+				(rule?.status === 'pending' ? pending : approved).push(`${r} (${n} px in approved regions of ${shot})`);
+			}
 			continue;
 		}
 		if (n > 0) {

@@ -34,7 +34,6 @@
 		"BASE_SITE_URL": "",
 		"DECO_PREVIEW_API_DOMAINS": "localhost",
 		"DECO_SITE_NAME": "",
-		"DECO_PREVIEW_API_DOMAINS": "",
 		"TORRA_REDIRECTS_CSV_URL": "",
 		"TORRA_REDIRECTS_CSV_FILE": ""
 	},
@@ -86,8 +85,54 @@
 	"ignoreHeaders": ["last-modified"],
 	"$ignoreHeadersNote": "Last-Modified of the files in public/ (robots.txt, llms.txt, the app-link files) is the time the build copied them, so it changes with every rebuild, v7 or v8 alike; compared without it.",
 	"maskHeaders": [],
-	"approvedDifferences": [],
-	"approvedPixelDifferences": [],
+	"approvedDifferences": [
+		{
+			"id": "draft-mode-headers",
+			"status": "pending",
+			"cases": ["draft-preview@mobile", "draft-preview@desktop"],
+			"path": "headers.cache-control",
+			"baseline": "s-maxage=31536000",
+			"actual": "private, no-cache, no-store, max-age=0, must-revalidate",
+			"reason": "v7's draft path never ran (its tryGetPreviewData patch missed Next's compiled pages runtime), so the baseline recorded the published page for the draft cases. On v8 drafts work: a ?__draft= request on an allowed host renders per request in Next's draft mode, never cached (and not an ISR hit, whatever x-nextjs-cache says: Next stamps HIT in draft mode too)."
+		},
+		{
+			"id": "draft-cookie-set",
+			"status": "pending",
+			"cases": ["draft-preview@mobile", "draft-preview@desktop", "draft-off"],
+			"path": "headers.set-cookie(names)",
+			"actual": ["deco-draft"],
+			"reason": "v7's draft path never ran (its tryGetPreviewData patch missed Next's compiled pages runtime), so the baseline recorded the published page for the draft cases. On v8 drafts work: ?__draft=<pointer> stores the pointer in the deco-draft cookie (HttpOnly; Secure; SameSite=None; Partitioned) so the Studio iframe stays in the draft on the next navigation, and ?__draft=off expires it."
+		}
+	],
+	"approvedPixelDifferences": [
+		{
+			"id": "draft-content",
+			"status": "pending",
+			"cases": ["draft-preview@desktop"],
+			"screenshot": "page",
+			"rects": [[266, 533, 180, 51]],
+			"reason": "v7's draft path never ran (its tryGetPreviewData patch missed Next's compiled pages runtime), so the baseline recorded the published page for the draft cases. On v8 drafts work: the page shows the draft's edited heading (pages.json draft.edits).",
+			"approval": "pending product owner"
+		},
+		{
+			"id": "draft-content",
+			"status": "pending",
+			"cases": ["draft-preview@mobile"],
+			"screenshot": "page",
+			"rects": [[28, 523, 334, 51]],
+			"reason": "Same as draft-preview@desktop.",
+			"approval": "pending product owner"
+		},
+		{
+			"id": "draft-content",
+			"status": "pending",
+			"cases": ["draft-session@desktop"],
+			"screenshot": "cookie-carried",
+			"rects": [[495, 502, 450, 51]],
+			"reason": "The deco-draft cookie alone keeps the next page in the draft: its edited heading shows.",
+			"approval": "pending product owner"
+		}
+	],
 	"masks": [
 		{
 			"id": "iframe-pages",
