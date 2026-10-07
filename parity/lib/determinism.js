@@ -258,4 +258,26 @@
 	};
 	for (const ev of ['transitionrun', 'transitionstart', 'animationstart'])
 		document.addEventListener(ev, finish, true);
+	// 7. A full-page screenshot resizes the window for the capture (Chromium
+	//    reports a 1x1 window, then the viewport again). The site re-renders on
+	//    `resize` (src/hooks/useDevice.ts flips to mobile below 1220 px), so the
+	//    shot could catch a re-mounted footer whose sprite icons are still
+	//    loading, in some runs and not others. While capture.mjs shoots
+	//    (`__parityMuteResize`), `resize` never reaches the page: the capture's
+	//    own resize is not something a shopper does. (Media-query listeners are
+	//    left alone: wrapping them broke the mobile search submit.)
+	let muted = false;
+	Object.defineProperty(window, '__parityMuteResize', {
+		get: () => muted,
+		set: (v) => {
+			muted = !!v;
+		},
+	});
+	window.addEventListener(
+		'resize',
+		(e) => {
+			if (muted) e.stopImmediatePropagation();
+		},
+		true,
+	);
 })();

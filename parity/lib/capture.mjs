@@ -710,7 +710,30 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 				.catch(() => {});
 		const shoot = async () => {
 			await rewind();
-			return page.screenshot({
+			// determinism.js item 7: the screenshot's own window resize never
+			// reaches the page; unmuted two frames after, once the restoring
+			// resize has been dispatched.
+			await page.evaluate(() => (window.__parityMuteResize = true)).catch(() => {});
+			try {
+				return await screenshot();
+			} finally {
+				await page
+					.evaluate(
+						() =>
+							new Promise((r) =>
+								requestAnimationFrame(() =>
+									requestAnimationFrame(() => {
+										window.__parityMuteResize = false;
+										r();
+									}),
+								),
+							),
+					)
+					.catch(() => {});
+			}
+		};
+		const screenshot = () =>
+			page.screenshot({
 				fullPage: opts.fullPage !== false,
 				animations: 'disabled',
 				caret: 'hide',
@@ -721,7 +744,6 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 				timeout: 120_000,
 				...(masks.length ? { mask: masks, maskColor: '#FF00FF' } : {}),
 			});
-		};
 		// Before every shot, every <img> currently in the DOM (a src swapped
 		// after hydration, a blur-up placeholder replaced, a failed image whose
 		// alt text is still to be painted) must have finished loading/erroring
