@@ -697,7 +697,7 @@ function atEntry(name, error) {
 }
 
 // node_modules/@decocms/blocks/dist/v8/draft.js
-var DRAFT_COOKIE = "deco-draft";
+var DRAFT_COOKIE = "__deco_draft";
 var DRAFT_PARAM = "__draft";
 var DRAFT_OFF = "off";
 var HOST_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/;
@@ -784,6 +784,8 @@ function plainVariant({ block, path, index }) {
   return { block, path, index };
 }
 function normalizeHost(authority) {
+  if (authority.startsWith("["))
+    return normalizeIPv6Host(authority);
   const parts = authority.toLowerCase().split(":");
   if (parts.length > 2)
     return null;
@@ -795,6 +797,24 @@ function normalizeHost(authority) {
   if (!PORT_RE.test(port) || Number(port) > 65535)
     return null;
   return `${host}:${port}`;
+}
+function normalizeIPv6Host(authority) {
+  const end = authority.indexOf("]");
+  const address = authority.slice(0, end + 1);
+  const rest = authority.slice(end + 1);
+  if (end === -1 || !/^\[[0-9a-fA-F:.]+\]$/.test(address))
+    return null;
+  if (rest !== "" && (!rest.startsWith(":") || !PORT_RE.test(rest.slice(1))))
+    return null;
+  if (rest !== "" && Number(rest.slice(1)) > 65535)
+    return null;
+  let host;
+  try {
+    host = new URL(`http://${address}/`).hostname;
+  } catch {
+    return null;
+  }
+  return `${host}${rest}`;
 }
 function readDraftPointer(request) {
   const param = draftParam(request);
@@ -853,6 +873,177 @@ function readCookie(header, name) {
   return null;
 }
 
+// node_modules/@decocms/blocks/dist/v8/boundedJson.js
+function timeoutSignal(ms) {
+  return typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(ms) : void 0;
+}
+async function readBoundedJson(response, label, maxBytes) {
+  const tooLarge = () => new Error(`${label}: larger than ${maxBytes} bytes`);
+  if (Number(response.headers.get("content-length")) > maxBytes) {
+    await response.body?.cancel();
+    throw tooLarge();
+  }
+  if (response.body === null) {
+    const text = await response.text();
+    if (text.length > maxBytes)
+      throw tooLarge();
+    return JSON.parse(text);
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  const parts = [];
+  let size = 0;
+  for (; ; ) {
+    const { done, value } = await reader.read();
+    if (done)
+      break;
+    size += value.byteLength;
+    if (size > maxBytes) {
+      await reader.cancel();
+      throw tooLarge();
+    }
+    parts.push(decoder.decode(value, { stream: true }));
+  }
+  parts.push(decoder.decode());
+  return JSON.parse(parts.join(""));
+}
+
+// node_modules/@decocms/blocks/dist/v8/identity.js
+var OBJECT_IDS = /* @__PURE__ */ Symbol.for("decocms.blocks.cms-loader-ids");
+function contentIdentity(content) {
+  if (typeof content.load === "function")
+    return `loader#${objectId(content)}`;
+  const root = content.root;
+  return typeof root === "string" && root.length > 0 ? `module:${root}` : `module#${objectId(content)}`;
+}
+function objectId(object) {
+  const store = globalThis;
+  store[OBJECT_IDS] ?? (store[OBJECT_IDS] = { ids: /* @__PURE__ */ new WeakMap(), next: 1 });
+  const registry = store[OBJECT_IDS];
+  let id = registry.ids.get(object);
+  if (id === void 0) {
+    id = registry.next++;
+    registry.ids.set(object, id);
+  }
+  return id;
+}
+function fnv1a(input) {
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+function readEnv(name) {
+  try {
+    return globalThis.process?.env?.[name];
+  } catch {
+    return void 0;
+  }
+}
+
+// node_modules/@decocms/blocks/dist/v8/draftChanges.js
+var LOCAL_VERSION = "local";
+var FORMAT = 1;
+var TIMEOUT_MS = 1e4;
+var MAX_BYTES = 16 * 1024 * 1024;
+var DEFAULT_PREVIEW_API_DOMAINS = [
+  "local.studio.decocms.com",
+  // the Studio dev origin (https, with a port)
+  "localhost",
+  "127.0.0.1",
+  ".localhost",
+  ".decocms.com"
+  // Studio and its preview deployments
+];
+function previewApiDomains() {
+  const configured = (readEnv("DECO_PREVIEW_API_DOMAINS") ?? "").split(",").map((domain) => domain.trim().toLowerCase()).filter(Boolean);
+  return configured.length > 0 ? configured : DEFAULT_PREVIEW_API_DOMAINS;
+}
+function previewApiOrigin(authority) {
+  const lower = authority.toLowerCase();
+  const end = lower.startsWith("[") ? lower.indexOf("]") + 1 : -1;
+  const host = end > 0 ? lower.slice(0, end) : lower.split(":")[0];
+  const rest = end > 0 ? lower.slice(end) : lower.slice(host.length);
+  const port = rest.startsWith(":") ? rest.slice(1) : void 0;
+  if (!host)
+    return null;
+  const domain = previewApiDomains().find((d) => d.startsWith(".") ? host.length > d.length && host.endsWith(d) : host === d);
+  if (domain === void 0)
+    return null;
+  const insecure = isLoopbackDomain(domain);
+  if (port !== void 0 && !insecure && domain !== "local.studio.decocms.com")
+    return null;
+  return `${insecure ? "http" : "https"}://${host}${port === void 0 ? "" : `:${port}`}`;
+}
+function isLoopbackDomain(domain) {
+  return domain === "localhost" || domain === "127.0.0.1" || domain === "[::1]" || domain.endsWith(".localhost");
+}
+function draftChangesUrl(pointer) {
+  const origin = previewApiOrigin(pointer.host);
+  if (origin === null)
+    return null;
+  const separator = pointer.path.includes("?") ? "&" : "?";
+  return `${origin}${pointer.path}${separator}v=${encodeURIComponent(pointer.version)}`;
+}
+async function fetchDraftChanges(pointer) {
+  const url = draftChangesUrl(pointer);
+  if (url === null) {
+    throw new Error(`draft pointer names "${pointer.host}", which isn't under a preview API domain (DECO_PREVIEW_API_DOMAINS); nothing was fetched`);
+  }
+  const response = await fetch(url, {
+    headers: { accept: "application/json" },
+    redirect: "manual",
+    signal: timeoutSignal(TIMEOUT_MS)
+  });
+  if (response.redirected || response.url && new URL(response.url).origin !== new URL(url).origin) {
+    await response.body?.cancel();
+    throw new Error("draft changes: the pointer's address redirected; nothing was read");
+  }
+  if (response.status !== 200) {
+    await response.body?.cancel();
+    throw new Error(`draft changes: HTTP ${response.status}`);
+  }
+  return parseDraftChanges(await readBoundedJson(response, "draft changes", MAX_BYTES));
+}
+function parseDraftChanges(body) {
+  const invalid = (why) => new Error(`draft changes: ${why}`);
+  if (!isPlainObject(body) || body.format !== FORMAT)
+    throw invalid("unknown format");
+  if (Object.keys(body).some((key) => key !== "format" && key !== "set" && key !== "delete")) {
+    throw invalid("unexpected field");
+  }
+  const { set, delete: deleted } = body;
+  if (!isPlainObject(set))
+    throw invalid("set must be an object");
+  if (!Array.isArray(deleted) || deleted.some((name) => typeof name !== "string")) {
+    throw invalid("delete must be a list of names");
+  }
+  if (new Set(deleted).size !== deleted.length)
+    throw invalid("delete repeats a name");
+  if (deleted.some((name) => Object.hasOwn(set, name)))
+    throw invalid("set and delete overlap");
+  return body;
+}
+function layerDraft(base, changes, version) {
+  const blocks = { ...base.blocks };
+  for (const name of changes.delete)
+    delete blocks[name];
+  for (const [name, entry] of Object.entries(changes.set)) {
+    Object.defineProperty(blocks, name, {
+      value: entry,
+      enumerable: true,
+      writable: true,
+      configurable: true
+    });
+  }
+  const view = { revision: `${base.revision}~${version}`, blocks };
+  if (base.aliases !== void 0)
+    view.aliases = base.aliases;
+  return view;
+}
+
 // node_modules/@decocms/blocks/dist/v8/content.js
 var SERVED_REVISIONS = 16;
 var CACHED_DRAFTS = 3;
@@ -897,9 +1088,9 @@ var ContentStore = class {
     if (!isLoader(source))
       return Promise.resolve(__privateMethod(this, _ContentStore_instances, serve_fn).call(this, source));
     if (!this.updatable)
-      return __privateMethod(this, _ContentStore_instances, load_fn2).call(this, source, null).then((snapshot) => __privateMethod(this, _ContentStore_instances, serve_fn).call(this, snapshot));
+      return __privateMethod(this, _ContentStore_instances, load_fn2).call(this, source).then((snapshot) => __privateMethod(this, _ContentStore_instances, serve_fn).call(this, snapshot));
     if (__privateGet(this, _release) === void 0) {
-      const pending = __privateMethod(this, _ContentStore_instances, load_fn2).call(this, source, null).then((snapshot) => __privateMethod(this, _ContentStore_instances, serve_fn).call(this, snapshot));
+      const pending = __privateMethod(this, _ContentStore_instances, load_fn2).call(this, source).then((snapshot) => __privateMethod(this, _ContentStore_instances, serve_fn).call(this, snapshot));
       __privateSet(this, _release, pending);
       pending.catch(() => {
         if (__privateGet(this, _release) === pending)
@@ -909,35 +1100,47 @@ var ContentStore = class {
     return __privateGet(this, _release);
   }
   /**
-   * The draft a pointer names. A snapshot has no drafts and ignores the
-   * pointer. A loader gets `load(pointer)` only for a pointer that parses,
-   * formatted again without its `__variant` parameters (so every variant of
-   * one draft shares one load); anything else is `LOADER_FAILED`, never a
-   * silent fallback to the release. A loaded draft is reused for a minute.
+   * The draft a pointer names: its changes, fetched from a preview API domain,
+   * layered over the release. A pointer that doesn't parse, or any failure, is
+   * `LOADER_FAILED`, never a silent fallback to the release. A pointer whose
+   * version is `local` names no draft: the release, with nothing fetched. The
+   * changes are keyed by the pointer without its `__variant` parameters (every
+   * variant of one draft shares one fetch) and reused for a minute.
    */
   draft(pointer) {
-    const source = __privateGet(this, _source);
-    if (!isLoader(source))
-      return this.release();
     const parsed = parseDraftPointer(pointer);
     if (parsed === null) {
       return Promise.reject(errors.loaderFailed(`invalid draft pointer "${truncate(pointer)}"`));
     }
-    const key = formatDraftPointer({
-      host: parsed.host,
-      path: parsed.path,
-      version: parsed.version
+    if (parsed.version === LOCAL_VERSION)
+      return this.release();
+    const { host, path, version } = parsed;
+    const key = formatDraftPointer({ host, path, version });
+    let entry = __privateGet(this, _drafts).get(key);
+    if (entry === void 0 || Date.now() - entry.at >= DRAFT_TTL_MS) {
+      const fetched = {
+        changes: fetchDraftChanges(parsed).catch((error) => {
+          throw errors.loaderFailed("the draft's changes couldn't be fetched", error);
+        }),
+        at: Date.now(),
+        views: /* @__PURE__ */ new WeakMap()
+      };
+      __privateGet(this, _drafts).set(key, fetched);
+      fetched.changes.catch(() => {
+        if (__privateGet(this, _drafts).get(key) === fetched)
+          __privateGet(this, _drafts).delete(key);
+      });
+      entry = fetched;
+    }
+    const { changes, views } = entry;
+    return Promise.all([this.release(), changes]).then(([base, draft]) => {
+      let view = views.get(base);
+      if (view === void 0) {
+        view = layerDraft(base, draft, version);
+        views.set(base, view);
+      }
+      return view;
     });
-    const cached = __privateGet(this, _drafts).get(key);
-    if (cached !== void 0 && Date.now() - cached.at < DRAFT_TTL_MS)
-      return cached.pending;
-    const entry = { pending: __privateMethod(this, _ContentStore_instances, load_fn2).call(this, source, key), at: Date.now() };
-    __privateGet(this, _drafts).set(key, entry);
-    entry.pending.catch(() => {
-      if (__privateGet(this, _drafts).get(key) === entry)
-        __privateGet(this, _drafts).delete(key);
-    });
-    return entry.pending;
   }
   /**
    * The current release as it is in memory, without loading anything: the
@@ -1004,14 +1207,14 @@ _drafts = new WeakMap();
 _served = new WeakMap();
 _latest = new WeakMap();
 _ContentStore_instances = new WeakSet();
-load_fn2 = async function(loader, pointer) {
+load_fn2 = async function(loader) {
   let snapshot;
   try {
-    snapshot = pointer === null ? await loader.load() : await loader.load(pointer);
+    snapshot = await loader.load();
   } catch (error) {
     if (isResolutionError(error))
       throw error;
-    throw errors.loaderFailed(pointer === null ? "the content loader failed" : "the draft couldn't load", error);
+    throw errors.loaderFailed("the content loader failed", error);
   }
   if (!isSnapshot(snapshot)) {
     throw errors.loaderFailed("the content loader returned something other than a snapshot");
@@ -1223,41 +1426,6 @@ function normalizeIPv6(bracketed) {
   }
 }
 
-// node_modules/@decocms/blocks/dist/v8/identity.js
-var OBJECT_IDS = /* @__PURE__ */ Symbol.for("decocms.blocks.cms-loader-ids");
-function contentIdentity(content) {
-  if (typeof content.load === "function")
-    return `loader#${objectId(content)}`;
-  const root = content.root;
-  return typeof root === "string" && root.length > 0 ? `module:${root}` : `module#${objectId(content)}`;
-}
-function objectId(object) {
-  const store = globalThis;
-  store[OBJECT_IDS] ?? (store[OBJECT_IDS] = { ids: /* @__PURE__ */ new WeakMap(), next: 1 });
-  const registry = store[OBJECT_IDS];
-  let id = registry.ids.get(object);
-  if (id === void 0) {
-    id = registry.next++;
-    registry.ids.set(object, id);
-  }
-  return id;
-}
-function fnv1a(input) {
-  let hash = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
-function readEnv(name) {
-  try {
-    return globalThis.process?.env?.[name];
-  } catch {
-    return void 0;
-  }
-}
-
 // node_modules/@decocms/blocks/dist/v8/canonical.js
 var CanonicalJsonError = class extends Error {
   constructor(message) {
@@ -1330,13 +1498,6 @@ async function sha256Hex(data) {
 async function computeContentRevision(blocks) {
   return sha256Hex(canonicalJson(blocks));
 }
-var DRAFT_OVERLAY_FORMAT = 1;
-function computeBlockHash(entry) {
-  return sha256Hex(canonicalJson(entry));
-}
-function computeOverlayVersion(overlay) {
-  return sha256Hex(canonicalJson(overlay));
-}
 
 // node_modules/@decocms/blocks/dist/v8/remoteLoader.js
 var HOSTED_DELIVERY_ORIGIN = "https://delivery.decocms.com";
@@ -1344,11 +1505,7 @@ var INSTANCE_PREFIX = "decocms.blocks.remote:";
 var MANIFEST_FORMAT = 1;
 var FETCH_TIMEOUT_MS = 1e4;
 var MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
-var CACHED_OVERLAYS = 16;
-var CACHED_BLOCK_BYTES = 16 * 1024 * 1024;
-var BLOCK_FETCH_CONCURRENCY = 8;
-var HASH_RE = /^[0-9a-f]{64}$/;
-var _site, _token, _fallback, _fallbackRevision, _fallbackSnapshot, _current, _generation, _overlays, _blocks2, _pendingBlocks, _RemoteLoader_instances, loadFallback_fn, fallbackRevisionNow_fn, manifest_fn, release_fn, draft_fn, authorizedOverlay_fn, overlay_fn, block_fn, auth_fn;
+var _site, _token, _fallback, _fallbackRevision, _fallbackSnapshot, _current, _generation, _RemoteLoader_instances, loadFallback_fn, fallbackRevisionNow_fn, manifest_fn, release_fn, auth_fn;
 var RemoteLoader = class {
   constructor(fallback, options) {
     __privateAdd(this, _RemoteLoader_instances);
@@ -1362,11 +1519,6 @@ var RemoteLoader = class {
     __privateAdd(this, _fallbackSnapshot);
     __privateAdd(this, _current);
     __privateAdd(this, _generation, -1);
-    /** Authorized manifests, by overlay version and grant: a version alone unlocks nothing. */
-    __privateAdd(this, _overlays, new BoundedMap(CACHED_OVERLAYS));
-    /** Verified changed blocks, by block hash, bounded by their bytes. */
-    __privateAdd(this, _blocks2, new BoundedMap(CACHED_BLOCK_BYTES, (b) => b.bytes));
-    __privateAdd(this, _pendingBlocks, /* @__PURE__ */ new Map());
     __privateSet(this, _fallback, fallback);
     __privateSet(this, _site, options.site);
     __privateSet(this, _token, options.token);
@@ -1384,9 +1536,7 @@ var RemoteLoader = class {
   [PEEK_RELEASE]() {
     return __privateGet(this, _current) ?? peekRelease(__privateGet(this, _fallback)) ?? __privateGet(this, _fallbackSnapshot);
   }
-  load(pointer) {
-    if (pointer)
-      return __privateMethod(this, _RemoteLoader_instances, draft_fn).call(this, pointer);
+  load() {
     if (__privateGet(this, _current) !== void 0)
       return Promise.resolve(__privateGet(this, _current));
     return __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this);
@@ -1422,9 +1572,6 @@ _fallbackRevision = new WeakMap();
 _fallbackSnapshot = new WeakMap();
 _current = new WeakMap();
 _generation = new WeakMap();
-_overlays = new WeakMap();
-_blocks2 = new WeakMap();
-_pendingBlocks = new WeakMap();
 _RemoteLoader_instances = new WeakSet();
 loadFallback_fn = async function() {
   const fallback = __privateGet(this, _fallback);
@@ -1454,106 +1601,11 @@ release_fn = async function(manifest) {
   const response = await fetchWithTimeout(`${HOSTED_DELIVERY_ORIGIN}${manifest.snapshot}`, __privateMethod(this, _RemoteLoader_instances, auth_fn).call(this));
   if (!response.ok)
     throw new Error(`release ${manifest.revision}: HTTP ${response.status}`);
-  const [snapshot] = await readBoundedJson(response, `release ${manifest.revision}`, {
-    remaining: MAX_SNAPSHOT_BYTES
-  });
+  const snapshot = await readBoundedJson(response, `release ${manifest.revision}`, MAX_SNAPSHOT_BYTES);
   if (!isSnapshot(snapshot) || snapshot.revision !== manifest.revision || await computeContentRevision(snapshot.blocks) !== manifest.revision) {
     throw new Error(`release ${manifest.revision}: content doesn't match its revision`);
   }
   return snapshot;
-};
-draft_fn = async function(raw) {
-  const pointer = parseDraftPointer(raw);
-  if (pointer === null)
-    throw new Error("invalid draft pointer");
-  if (pointer.host !== new URL(HOSTED_DELIVERY_ORIGIN).host) {
-    throw new Error(`draft pointer names an unexpected host "${pointer.host}"`);
-  }
-  const site = `/sites/${encodeURIComponent(__privateGet(this, _site))}`;
-  const query = pointer.path.indexOf("?");
-  const pathname = query === -1 ? pointer.path : pointer.path.slice(0, query);
-  if (pathname !== `${site}/drafts`)
-    throw new Error("draft pointer names another site's drafts");
-  if (!HASH_RE.test(pointer.version))
-    throw new Error("draft pointer names no overlay version");
-  const grant = query === -1 ? "" : pointer.path.slice(query);
-  const base = __privateGet(this, _current) ?? await __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this);
-  const budget = { remaining: MAX_SNAPSHOT_BYTES };
-  const manifest = charge(budget, await __privateMethod(this, _RemoteLoader_instances, authorizedOverlay_fn).call(this, `${site}/drafts/${pointer.version}.json${grant}`, pointer.version));
-  const hashes = [...new Set(Object.values(manifest.set))];
-  const values = /* @__PURE__ */ new Map();
-  let next = 0;
-  const worker = async () => {
-    while (next < hashes.length) {
-      const hash = hashes[next++];
-      values.set(hash, await __privateMethod(this, _RemoteLoader_instances, block_fn).call(this, `${site}/draft-blocks/${hash}.json${grant}`, hash, budget));
-    }
-  };
-  const workers2 = Math.min(BLOCK_FETCH_CONCURRENCY, hashes.length);
-  await Promise.all(Array.from({ length: workers2 }, worker));
-  return composeOverlay(base, manifest, values, pointer.version);
-};
-authorizedOverlay_fn = async function(path, version) {
-  const asked = Date.now();
-  const cached = __privateGet(this, _overlays).get(path);
-  if (cached !== void 0) {
-    const overlay = await cached;
-    if (overlay.expiresAt >= asked)
-      return overlay;
-    if (__privateGet(this, _overlays).get(path) === cached)
-      __privateGet(this, _overlays).delete(path);
-  }
-  const pending = __privateMethod(this, _RemoteLoader_instances, overlay_fn).call(this, path, version);
-  __privateGet(this, _overlays).set(path, pending);
-  const forget = () => {
-    if (__privateGet(this, _overlays).get(path) === pending)
-      __privateGet(this, _overlays).delete(path);
-  };
-  pending.then((overlay) => {
-    if (overlay.expiresAt <= Date.now())
-      forget();
-  }, forget);
-  return pending;
-};
-overlay_fn = async function(path, version) {
-  const response = await fetchWithTimeout(`${HOSTED_DELIVERY_ORIGIN}${path}`, __privateMethod(this, _RemoteLoader_instances, auth_fn).call(this));
-  if (!response.ok)
-    throw new Error(`draft overlay ${version}: HTTP ${response.status}`);
-  const maxAge = cacheLifetimeMs(response.headers.get("cache-control"));
-  const [body, bytes] = await readBoundedJson(response, `draft overlay ${version}`, {
-    remaining: MAX_SNAPSHOT_BYTES
-  });
-  const overlay = parseOverlay(body);
-  if (await computeOverlayVersion(overlay) !== version) {
-    throw new Error(`draft overlay ${version}: content doesn't match its version`);
-  }
-  return { value: overlay, bytes, expiresAt: Date.now() + maxAge };
-};
-block_fn = async function(path, hash, budget) {
-  const cached = __privateGet(this, _blocks2).get(hash);
-  if (cached !== void 0)
-    return charge(budget, cached);
-  let pending = __privateGet(this, _pendingBlocks).get(hash);
-  if (pending === void 0) {
-    const download = (async () => {
-      const response = await fetchWithTimeout(`${HOSTED_DELIVERY_ORIGIN}${path}`, __privateMethod(this, _RemoteLoader_instances, auth_fn).call(this));
-      if (!response.ok)
-        throw new Error(`draft block ${hash}: HTTP ${response.status}`);
-      const [value, bytes] = await readBoundedJson(response, `draft block ${hash}`, {
-        remaining: MAX_SNAPSHOT_BYTES
-      });
-      if (await computeBlockHash(value) !== hash) {
-        throw new Error(`draft block ${hash}: content doesn't match its hash`);
-      }
-      const block = { value, bytes };
-      __privateGet(this, _blocks2).set(hash, block);
-      return block;
-    })();
-    pending = download;
-    __privateGet(this, _pendingBlocks).set(hash, download);
-    void download.then(() => __privateGet(this, _pendingBlocks).delete(hash), () => __privateGet(this, _pendingBlocks).delete(hash));
-  }
-  return charge(budget, await pending);
 };
 auth_fn = function() {
   return { authorization: `Bearer ${__privateGet(this, _token)}` };
@@ -1570,9 +1622,9 @@ var LocalLoader = class {
   [PEEK_RELEASE]() {
     return peekRelease(__privateGet(this, _fallback2));
   }
-  load(pointer) {
+  load() {
     const fallback = __privateGet(this, _fallback2);
-    return isSnapshot(fallback) ? Promise.resolve(fallback) : fallback.load(pointer);
+    return isSnapshot(fallback) ? Promise.resolve(fallback) : fallback.load();
   }
 };
 _fallback2 = new WeakMap();
@@ -1593,94 +1645,8 @@ function remoteLoader(fallback, options) {
   store[key] = instance;
   return instance;
 }
-function charge(budget, asset) {
-  budget.remaining -= asset.bytes;
-  if (budget.remaining < 0)
-    throw new Error(`draft: larger than ${MAX_SNAPSHOT_BYTES} bytes`);
-  return asset.value;
-}
-function cacheLifetimeMs(header) {
-  if (header === null || /(?:^|,)\s*no-store\b/i.test(header))
-    return 0;
-  const seconds = /(?:^|,)\s*max-age=(\d+)/i.exec(header)?.[1];
-  return seconds === void 0 ? 0 : Number(seconds) * 1e3;
-}
-async function readBoundedJson(response, label, budget) {
-  const tooLarge = () => new Error(`${label}: larger than ${MAX_SNAPSHOT_BYTES} bytes`);
-  if (Number(response.headers.get("content-length")) > budget.remaining) {
-    await response.body?.cancel();
-    throw tooLarge();
-  }
-  if (response.body === null) {
-    const text = await response.text();
-    budget.remaining -= text.length;
-    if (budget.remaining < 0)
-      throw tooLarge();
-    return [JSON.parse(text), text.length];
-  }
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  const parts = [];
-  let size = 0;
-  for (; ; ) {
-    const { done, value } = await reader.read();
-    if (done)
-      break;
-    size += value.byteLength;
-    budget.remaining -= value.byteLength;
-    if (budget.remaining < 0) {
-      await reader.cancel();
-      throw tooLarge();
-    }
-    parts.push(decoder.decode(value, { stream: true }));
-  }
-  parts.push(decoder.decode());
-  return [JSON.parse(parts.join("")), size];
-}
-function parseOverlay(body) {
-  const invalid = (why) => new Error(`draft overlay: ${why}`);
-  if (!isPlainObject(body) || body.format !== DRAFT_OVERLAY_FORMAT) {
-    throw invalid("unknown format");
-  }
-  if (Object.keys(body).some((key) => key !== "format" && key !== "set" && key !== "delete")) {
-    throw invalid("unexpected field");
-  }
-  const { set, delete: deleted } = body;
-  if (!isPlainObject(set))
-    throw invalid("set must be an object");
-  for (const hash of Object.values(set)) {
-    if (typeof hash !== "string" || !HASH_RE.test(hash))
-      throw invalid("set names a bad hash");
-  }
-  if (!Array.isArray(deleted) || deleted.some((name) => typeof name !== "string")) {
-    throw invalid("delete must be a list of names");
-  }
-  if (new Set(deleted).size !== deleted.length)
-    throw invalid("delete repeats a name");
-  if (deleted.some((name) => Object.hasOwn(set, name)))
-    throw invalid("set and delete overlap");
-  return body;
-}
-function composeOverlay(base, overlay, values, version) {
-  const blocks = { ...base.blocks };
-  for (const name of overlay.delete)
-    delete blocks[name];
-  for (const [name, hash] of Object.entries(overlay.set)) {
-    Object.defineProperty(blocks, name, {
-      value: values.get(hash),
-      enumerable: true,
-      writable: true,
-      configurable: true
-    });
-  }
-  const view = { revision: `${base.revision}~${version}`, blocks };
-  if (base.aliases !== void 0)
-    view.aliases = base.aliases;
-  return view;
-}
 function fetchWithTimeout(url, headers) {
-  const signal = typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(FETCH_TIMEOUT_MS) : void 0;
-  return fetch(url, { headers, signal });
+  return fetch(url, { headers, signal: timeoutSignal(FETCH_TIMEOUT_MS) });
 }
 function isDevelopment() {
   try {
@@ -1693,21 +1659,24 @@ function isDevelopment() {
 // node_modules/@decocms/blocks/dist/v8/settings.js
 var SECTIONS = ["preview", "telemetry", "analytics"];
 function parseCodeHosts(preview) {
+  return parseCodePatterns(preview, "hosts");
+}
+function parseCodePatterns(preview, field) {
   if (preview === void 0 || preview === null)
     return void 0;
   if (typeof preview !== "object") {
     throw new TypeError("createCMS: `preview` must be an object, such as { hosts: [...] }");
   }
-  const { hosts } = preview;
-  if (hosts === void 0)
+  const list = preview[field];
+  if (list === void 0)
     return void 0;
-  if (!Array.isArray(hosts)) {
-    throw new TypeError("createCMS: `preview.hosts` must be a list of host patterns");
+  if (!Array.isArray(list)) {
+    throw new TypeError(`createCMS: \`preview.${field}\` must be a list of host patterns`);
   }
-  return hosts.map((raw) => {
+  return list.map((raw) => {
     const pattern = parseHostPattern(raw);
     if (pattern === null) {
-      throw new TypeError(`createCMS: ${JSON.stringify(raw)} in preview.hosts isn't a host pattern (see /next/api-reference#host-patterns)`);
+      throw new TypeError(`createCMS: ${JSON.stringify(raw)} in preview.${field} isn't a host pattern (see /next/api-reference#host-patterns)`);
     }
     return pattern;
   });
@@ -1806,13 +1775,8 @@ function telemetryLimits(config) {
 function resolveDestination(config, site) {
   if (config === false)
     return null;
-  if (config === void 0 || config === null) {
-    const endpoint = readEnv("OTEL_EXPORTER_OTLP_ENDPOINT");
-    if (!endpoint)
-      return null;
-    const headers = parseKeyValues(readEnv("OTEL_EXPORTER_OTLP_HEADERS"));
-    return { endpoint, headers, site, limits: DEFAULT_LIMITS };
-  }
+  if (config === void 0 || config === null)
+    return destinationFromEnv(site);
   const limits = telemetryLimits(config);
   if ("endpoint" in config) {
     if (typeof config.endpoint !== "string" || !config.endpoint)
@@ -1827,6 +1791,32 @@ function resolveDestination(config, site) {
     site: config.site,
     limits
   };
+}
+var V7_ALIASES = {
+  OTEL_EXPORTER_OTLP_HEADERS: "DECO_OTEL_HEADERS",
+  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: "DECO_OTEL_METRICS_ENDPOINT",
+  OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: "DECO_OTEL_LOGS_ENDPOINT",
+  OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "DECO_OTEL_TRACES_ENDPOINT"
+};
+function readOtlpEnv(name) {
+  return readEnv(name) || (name in V7_ALIASES ? readEnv(V7_ALIASES[name]) : void 0);
+}
+function destinationFromEnv(site) {
+  const endpoint = readOtlpEnv("OTEL_EXPORTER_OTLP_ENDPOINT") ?? "";
+  const signals = {};
+  for (const signal of ["metrics", "logs", "traces"]) {
+    const url = readOtlpEnv(`OTEL_EXPORTER_OTLP_${signal.toUpperCase()}_ENDPOINT`);
+    if (url)
+      signals[signal] = url;
+  }
+  if (!endpoint && Object.keys(signals).length === 0)
+    return null;
+  const token = readEnv("DECO_OTEL_AUTH_TOKEN");
+  const headers = {
+    ...token ? { authorization: token } : {},
+    ...parseKeyValues(readOtlpEnv("OTEL_EXPORTER_OTLP_HEADERS"))
+  };
+  return { endpoint, signals, headers, site, limits: DEFAULT_LIMITS };
 }
 var _destination, _settings, _release2, _histograms, _logs, _spans, _windowStart, _scheduled, _secrets, _TelemetryPipeline_instances, scrub_fn, schedule_fn, resource_fn, send_fn;
 var TelemetryPipeline = class {
@@ -1971,7 +1961,7 @@ var TelemetryPipeline = class {
       const byName = /* @__PURE__ */ new Map();
       for (const h of histograms)
         byName.set(h.name, [...byName.get(h.name) ?? [], h]);
-      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "/v1/metrics", {
+      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "metrics", {
         resourceMetrics: [
           {
             resource,
@@ -2004,7 +1994,7 @@ var TelemetryPipeline = class {
       }));
     }
     if (logs.length > 0) {
-      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "/v1/logs", {
+      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "logs", {
         resourceLogs: [
           {
             resource,
@@ -2026,7 +2016,7 @@ var TelemetryPipeline = class {
     }
     if (spans.length > 0) {
       const kinds = { internal: 1, server: 2, client: 3 };
-      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "/v1/traces", {
+      sends.push(__privateMethod(this, _TelemetryPipeline_instances, send_fn).call(this, "traces", {
         resourceSpans: [
           {
             resource,
@@ -2100,8 +2090,11 @@ resource_fn = function() {
     ...parseKeyValues(readEnv("OTEL_RESOURCE_ATTRIBUTES"))
   };
 };
-send_fn = async function(path, payload) {
-  const url = __privateGet(this, _destination).endpoint.replace(/\/+$/, "") + path;
+send_fn = async function(signal, payload) {
+  const { endpoint, signals } = __privateGet(this, _destination);
+  const url = signals?.[signal] ?? (endpoint ? `${endpoint.replace(/\/+$/, "")}/v1/${signal}` : "");
+  if (!url)
+    return;
   const { body, gzipped } = await gzip(JSON.stringify(payload));
   const headers = {
     ...__privateGet(this, _destination).headers,
@@ -2326,16 +2319,17 @@ var CMSInstance = class {
     return await __privateMethod(this, _CMSInstance_instances, previewAllowed_fn).call(this, blocks, request) ? cookie : null;
   }
   /**
-   * The draft, with the variants the pointer forces (even over a source with no
-   * drafts). A draft client is a production client reading a draft pointer, so
-   * it schedules the release check like any other client.
+   * The draft, with the variants the pointer forces (even for a `local`
+   * pointer, which names no draft). A draft client is a production client
+   * reading a draft pointer, so it schedules the release check like any other.
    */
   forDraft(blocks, pointer) {
     __privateMethod(this, _CMSInstance_instances, scheduleUpdate_fn).call(this);
+    const load = () => __privateGet(this, _store).draft(pointer);
     const variants = parseDraftPointer(pointer)?.variants;
     if (variants === void 0)
-      return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => __privateGet(this, _store).draft(pointer));
-    return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => __privateGet(this, _store).draft(pointer).then((snapshot) => forceVariants(snapshot, variants)));
+      return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, load);
+    return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => load().then((snapshot) => forceVariants(snapshot, variants)));
   }
   forRevision(blocks, revision) {
     return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => __privateGet(this, _store).revision(revision));
@@ -2443,42 +2437,42 @@ warnCollision_fn = function(name) {
   console.warn(`[decocms/blocks] the saved block "${name}" has the name of a block type, built-in or alias; the function wins. Rename the saved block (deco check reports this).`);
 };
 var INSTANCE = /* @__PURE__ */ Symbol.for("decocms.blocks.cms.instance");
-var _instance, _blocks3;
+var _instance, _blocks2;
 var CMSHandle = class {
   constructor(instance, blocks) {
     __privateAdd(this, _instance);
-    __privateAdd(this, _blocks3);
+    __privateAdd(this, _blocks2);
     __privateSet(this, _instance, instance);
-    __privateSet(this, _blocks3, blocks);
+    __privateSet(this, _blocks2, blocks);
   }
   /** The shared instance (tests use it to tell whether two handles share one). */
   get [INSTANCE]() {
     return __privateGet(this, _instance);
   }
   forRelease() {
-    return __privateGet(this, _instance).forRelease(__privateGet(this, _blocks3));
+    return __privateGet(this, _instance).forRelease(__privateGet(this, _blocks2));
   }
   forDraft(pointer) {
-    return __privateGet(this, _instance).forDraft(__privateGet(this, _blocks3), pointer);
+    return __privateGet(this, _instance).forDraft(__privateGet(this, _blocks2), pointer);
   }
   forRevision(revision) {
-    return __privateGet(this, _instance).forRevision(__privateGet(this, _blocks3), revision);
+    return __privateGet(this, _instance).forRevision(__privateGet(this, _blocks2), revision);
   }
   update() {
     return __privateGet(this, _instance).update();
   }
   settings() {
-    return __privateGet(this, _instance).settings(__privateGet(this, _blocks3));
+    return __privateGet(this, _instance).settings(__privateGet(this, _blocks2));
   }
   draftPointer(request) {
-    return __privateGet(this, _instance).draftPointer(__privateGet(this, _blocks3), request);
+    return __privateGet(this, _instance).draftPointer(__privateGet(this, _blocks2), request);
   }
   draftCookie(request) {
-    return __privateGet(this, _instance).draftCookie(__privateGet(this, _blocks3), request);
+    return __privateGet(this, _instance).draftCookie(__privateGet(this, _blocks2), request);
   }
 };
 _instance = new WeakMap();
-_blocks3 = new WeakMap();
+_blocks2 = new WeakMap();
 function createCMS(config) {
   validate(config);
   const own2 = config.content.interval;

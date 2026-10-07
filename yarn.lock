@@ -1238,10 +1238,10 @@
     debug "^3.1.0"
     lodash.once "^4.1.1"
 
-"@decocms/blocks@^8.1.0-next.4":
-  version "8.1.0-next.4"
-  resolved "https://registry.npmjs.org/@decocms/blocks/-/blocks-8.1.0-next.4.tgz"
-  integrity sha512-f4AKgck19Ims9G6Eyx94cguIX8UoDCSBNjkjm+IOFoqcWSJncbdsAirssrstwhNFqQ4XWrdgVTWhxznG61quZw==
+"@decocms/blocks@^8.1.0-next.6":
+  version "8.1.0-next.6"
+  resolved "https://registry.npmjs.org/@decocms/blocks/-/blocks-8.1.0-next.6.tgz"
+  integrity sha512-EL4ThGoFpJKE3Y15xs+i6uktmy/HUqMkjHXAoYop3JLaZunshdgUhNTDRYX66ryBS0x93RBt5aZ0jtm2NO/MbA==
   dependencies:
     ajv "^8.20.0"
     zod "^4.4.3"
