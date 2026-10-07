@@ -186,6 +186,7 @@ async function capturePass({ cases, baseURL, mode, upstream, outDir, harDir }) {
 					id: kase.id,
 					screenshots: screenshots.map((s) => s.name),
 					...(diagnostics?.harMisses?.length ? { harMisses: diagnostics.harMisses } : {}),
+					...(diagnostics?.selfReloads?.length ? { selfReloads: diagnostics.selfReloads } : {}),
 				});
 				log(`  ok   ${kase.id} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
 			} catch (err) {
@@ -426,6 +427,7 @@ async function compare() {
 			upstreamMisses: upstream.misses,
 			upstreamFuzzy: upstream.fuzzy,
 			harMisses: Object.fromEntries(results.filter((r) => r.harMisses).map((r) => [r.id, r.harMisses])),
+			selfReloads: Object.fromEntries(results.filter((r) => r.selfReloads).map((r) => [r.id, r.selfReloads])),
 			cases: report,
 		};
 		fs.writeFileSync(path.join(outRoot, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');

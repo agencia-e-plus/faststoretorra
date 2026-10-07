@@ -480,6 +480,11 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 	// target under externalNavigations, and the navigation is aborted.
 	const serverRedirects = [];
 	const docBodies = new Map();
+	// Top-level document requests on the app origin, the harness's own `goto`s
+	// and any the page starts itself (a reload); capture() uses them to tell a
+	// page that replaced itself while it was being shot.
+	const docNavs = { started: 0, done: 0 };
+	const selfReloads = [];
 	const originRe = new RegExp(`^${escapeRe(origin)}/`);
 	await ctx.route(originRe, async (route) => {
 		const req = route.request();
@@ -488,10 +493,32 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 			top = req.isNavigationRequest() && !req.frame().parentFrame();
 		} catch {}
 		if (!top) return route.fallback();
+		docNavs.started++;
+		try {
+			return await answerDocument(route, req);
+		} finally {
+			docNavs.done++;
+		}
+	});
+	// Fetches a top-level document for the browser (see above).
+	const answerDocument = async (route, req) => {
 		let res;
 		try {
-			res = await route.fetch({ maxRedirects: 0, timeout: 60_000 });
-		} catch {
+			// One retry when the server resets the connection (the request went out
+			// on a pooled keep-alive socket the server had already closed, seen on
+			// the draft pages' self-reload): a transport error, not a response, so
+			// the browser would otherwise be left on Chromium's error page.
+			const fetchDoc = () => route.fetch({ maxRedirects: 0, timeout: 60_000 });
+			res = await fetchDoc().catch((err) => {
+				if (!/ECONNRESET/.test(err.message) || !['GET', 'HEAD'].includes(req.method())) throw err;
+				log(
+					`  [doc] ${kase.id}: ${req.method()} ${new URL(req.url()).pathname} reset by the server; retrying once`,
+				);
+				return fetchDoc();
+			});
+		} catch (err) {
+			if (process.env.PARITY_DEBUG)
+				log(`    route.fetch failed for ${req.url().slice(0, 120)}: ${err.message.split('\n')[0]}`);
 			// context closed mid-flight (case already over): nothing to answer
 			return route.abort().catch(() => {});
 		}
@@ -517,8 +544,11 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 		try {
 			docBodies.set(req.url(), await res.text());
 		} catch {}
-		return route.fulfill({ response: res }).catch(() => {});
-	});
+		return route.fulfill({ response: res }).catch((err) => {
+			if (process.env.PARITY_DEBUG)
+				log(`    route.fulfill failed for ${req.url().slice(0, 120)}: ${err.message.split('\n')[0]}`);
+		});
+	};
 	// 1st: blocked hosts (analytics) never leave the browser, in either mode.
 	// Their URLs are kept out of thirdPartyRequests: beacons (e.g. the
 	// sp.vtex.com search event) fire on timers/debounces, so whether one lands
@@ -579,12 +609,55 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 		page.on('request', (r) => log(`    ${ts()} > ${r.method()} ${r.url().slice(0, 120)}`));
 		page.on('requestfinished', (r) => log(`    ${ts()} < ${r.url().slice(0, 120)}`));
 		page.on('requestfailed', (r) => log(`    ${ts()} x ${r.url().slice(0, 120)} ${r.failure()?.errorText}`));
+		page.on('framenavigated', (f) => {
+			if (!f.parentFrame()) log(`    ${ts()} NAV ${f.url().slice(0, 160)}`);
+		});
 	}
 	page.setDefaultTimeout(30_000);
 	const flowSnap = {};
 	let n = 0;
 
+	// A page can load a new document by itself after the harness's `goto` (the
+	// draft pages on desktop: Next's router gives up on a route load and
+	// reloads the page). A capture that overlaps such a reload would shoot the
+	// half-replaced document (or fail on a destroyed context). capture() runs
+	// again once the new document has loaded, so what is shot and compared is
+	// the page the reload settles on, whatever it shows; the reload itself is
+	// listed in the run summary (`selfReloads`). A page that keeps reloading
+	// is retried once by the case loop, then shot as it is.
 	const capture = async (name, opts = {}) => {
+		for (let round = 0; ; round++) {
+			const before = docNavs.started;
+			let dom = null;
+			let error = null;
+			try {
+				dom = await captureOnce(name, opts);
+			} catch (err) {
+				error = err;
+			}
+			const reloaded = docNavs.started !== before || docNavs.done !== docNavs.started;
+			if (!reloaded) {
+				if (error) throw error;
+				return dom;
+			}
+			selfReloads.push({ capture: name, url: page.url() });
+			log(`  [reload] ${kase.id}: the page loaded a new document during capture "${name}"; capturing again`);
+			if (round >= 2) {
+				if (!retry) throw new Error(`parity-retry: the page kept reloading itself at capture "${name}"`);
+				if (error) throw error;
+				return dom;
+			}
+			if (dom) {
+				screenshots.pop();
+				n--;
+			}
+			// Wait for the new document to arrive and load.
+			for (let i = 0; i < 600 && docNavs.done !== docNavs.started; i++) await page.waitForTimeout(100);
+			await page.waitForLoadState('load', { timeout: 20_000 }).catch(() => {});
+			page.__parityNavAt = Date.now();
+		}
+	};
+	const captureOnce = async (name, opts = {}) => {
 		await settle(page, opts);
 		// A full-page shot paints position:fixed chrome (the header, which turns
 		// into a compact bar once scrolled) at the current scroll offset, and a
@@ -922,6 +995,7 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 		// the network before Chromium cancels them is a race. They are reported
 		// per case in the run summary instead; thirdPartyRequests stays the contract.
 		diagnostics.harMisses = [...harMisses].sort();
+		diagnostics.selfReloads = selfReloads;
 		// `handoffQuery: false` (flows): compare handoff targets without their
 		// query, for a target whose query carries racy client state.
 		if (externalNavigations.length)
