@@ -386,6 +386,18 @@ function cmsErrorMessage(error: CMSError): string {
 	return `${error.code} at ${JSON.stringify(error.path)}: ${error.message}`;
 }
 
+/**
+ * `preview.draftHosts` from `DECO_PREVIEW_API_DOMAINS` (comma-separated), the env the SDK read
+ * itself before 8.1.0-next.7. Unset or empty keeps the SDK's defaults.
+ */
+function draftHostsFromEnv(): { draftHosts?: string[] } {
+	const hosts = (process.env.DECO_PREVIEW_API_DOMAINS ?? '')
+		.split(',')
+		.map((host) => host.trim().toLowerCase())
+		.filter(Boolean);
+	return hosts.length > 0 ? { draftHosts: hosts } : {};
+}
+
 /** The type of the saved pages (`website/pages/Page.tsx`). */
 const PAGE_TYPE = 'website/pages/Page.tsx';
 
@@ -397,9 +409,9 @@ export function createDecoCmsHandler(initial: Snapshot, runtime: DecoRuntime): D
 	const cms = runtime.createCMS({
 		blocks: runtime.blocks,
 		content: { load: async () => release },
-		// Draft pointers come only from the preview API domains (`.decocms.com` and loopback by
-		// default; `DECO_PREVIEW_API_DOMAINS` replaces the list), read by the SDK from the env.
-		preview: { hosts: PREVIEW_HOST_CAP },
+		// Draft pointers come only from the draft hosts (`.decocms.com` and loopback by default;
+		// `DECO_PREVIEW_API_DOMAINS` replaces the list). The SDK reads no env, so the site does.
+		preview: { hosts: PREVIEW_HOST_CAP, ...draftHostsFromEnv() },
 		// v7 sent no Deco telemetry from this store; OTLP export stays off until it's wanted.
 		telemetry: false,
 	});

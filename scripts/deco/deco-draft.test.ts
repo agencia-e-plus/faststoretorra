@@ -27,7 +27,6 @@ const published = {
 };
 // What the Studio's draft pointer answers: only what the branch changed against production.
 const changes = {
-	format: 1,
 	set: {
 		'pages-a': page('/promo', 'Promo (draft)', 'unpublished', 'promo-doc'),
 		'pages-b': page('/promo-draft-only', 'Draft Only', 'brand new', 'draftonly-doc'),

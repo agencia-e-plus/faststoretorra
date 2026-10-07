@@ -243,7 +243,7 @@ https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>/cha
 ```
 
 O storefront lê esse `?__draft=` **no servidor**, busca no pointer só o que o branch mudou em
-relação à produção (`{ format: 1, set, delete }`) e renderiza a página real com essas mudanças
+relação à produção (`{ set, delete }`) e renderiza a página real com essas mudanças
 sobre o conteúdo publicado, sem `/api/preview` e sem reescrever páginas. `?__draft=off` volta pro
 conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft vem, é o
 `@decocms/blocks` (`cms.draftPointer` / `cms.draftCookie`, cookie `__deco_draft`, `cms.forDraft`):
@@ -255,8 +255,9 @@ conteúdo publicado. Quem decide se um request pode ver draft, e de onde o draft
 - **De onde o draft vem:** o SDK só busca um pointer cujo host está nos domínios de preview,
   a mesma regra do v7: por padrão `.decocms.com` (o Studio e seus previews) e os hosts de
   loopback (`localhost`, para um Studio local ou o stub do parity); qualquer outro host é
-  recusado sem fetch. `DECO_PREVIEW_API_DOMAINS` (separado por vírgula) troca a lista. Drafts
-  não precisam de `DECO_SITE`/token.
+  recusado sem fetch. `DECO_PREVIEW_API_DOMAINS` (separado por vírgula) troca a lista: o
+  adapter lê a env e passa `preview.draftHosts` (o SDK não lê env). Drafts não precisam de
+  `DECO_SITE`/token.
 - **Índice de páginas do draft.** O adapter indexa as páginas pelos nomes salvos, e o SDK
   entrega blocos, não nomes. Então o índice de um draft são as páginas da release relidas pelo
   client do draft (uma edição aparece, uma página removida some, os ids continuam os da release)

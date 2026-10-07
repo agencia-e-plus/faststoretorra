@@ -908,60 +908,29 @@ async function readBoundedJson(response, label, maxBytes) {
   return JSON.parse(parts.join(""));
 }
 
-// node_modules/@decocms/blocks/dist/v8/identity.js
-var OBJECT_IDS = /* @__PURE__ */ Symbol.for("decocms.blocks.cms-loader-ids");
-function contentIdentity(content) {
-  if (typeof content.load === "function")
-    return `loader#${objectId(content)}`;
-  const root = content.root;
-  return typeof root === "string" && root.length > 0 ? `module:${root}` : `module#${objectId(content)}`;
-}
-function objectId(object) {
-  const store = globalThis;
-  store[OBJECT_IDS] ?? (store[OBJECT_IDS] = { ids: /* @__PURE__ */ new WeakMap(), next: 1 });
-  const registry = store[OBJECT_IDS];
-  let id = registry.ids.get(object);
-  if (id === void 0) {
-    id = registry.next++;
-    registry.ids.set(object, id);
-  }
-  return id;
-}
-function fnv1a(input) {
-  let hash = 2166136261;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
-function readEnv(name) {
-  try {
-    return globalThis.process?.env?.[name];
-  } catch {
-    return void 0;
-  }
-}
-
 // node_modules/@decocms/blocks/dist/v8/draftChanges.js
 var LOCAL_VERSION = "local";
-var FORMAT = 1;
 var TIMEOUT_MS = 1e4;
 var MAX_BYTES = 16 * 1024 * 1024;
-var DEFAULT_PREVIEW_API_DOMAINS = [
+var DEFAULT_DRAFT_HOSTS = [
   "local.studio.decocms.com",
   // the Studio dev origin (https, with a port)
   "localhost",
   "127.0.0.1",
   ".localhost",
   ".decocms.com"
-  // Studio and its preview deployments
+  // Studio, its preview deployments and delivery.decocms.com
 ];
-function previewApiDomains() {
-  const configured = (readEnv("DECO_PREVIEW_API_DOMAINS") ?? "").split(",").map((domain) => domain.trim().toLowerCase()).filter(Boolean);
-  return configured.length > 0 ? configured : DEFAULT_PREVIEW_API_DOMAINS;
+function parseDraftHosts(preview) {
+  const domains = preview?.draftHosts;
+  if (domains === void 0)
+    return DEFAULT_DRAFT_HOSTS;
+  if (!Array.isArray(domains) || domains.some((domain) => typeof domain !== "string" || domain.trim() === "")) {
+    throw new TypeError("createCMS: `preview.draftHosts` must be a list of hosts");
+  }
+  return domains.map((domain) => domain.trim().toLowerCase());
 }
-function previewApiOrigin(authority) {
+function previewApiOrigin(authority, domains = DEFAULT_DRAFT_HOSTS) {
   const lower = authority.toLowerCase();
   const end = lower.startsWith("[") ? lower.indexOf("]") + 1 : -1;
   const host = end > 0 ? lower.slice(0, end) : lower.split(":")[0];
@@ -969,7 +938,7 @@ function previewApiOrigin(authority) {
   const port = rest.startsWith(":") ? rest.slice(1) : void 0;
   if (!host)
     return null;
-  const domain = previewApiDomains().find((d) => d.startsWith(".") ? host.length > d.length && host.endsWith(d) : host === d);
+  const domain = domains.find((d) => d.startsWith(".") ? host.length > d.length && host.endsWith(d) : host === d);
   if (domain === void 0)
     return null;
   const insecure = isLoopbackDomain(domain);
@@ -980,20 +949,23 @@ function previewApiOrigin(authority) {
 function isLoopbackDomain(domain) {
   return domain === "localhost" || domain === "127.0.0.1" || domain === "[::1]" || domain.endsWith(".localhost");
 }
-function draftChangesUrl(pointer) {
-  const origin = previewApiOrigin(pointer.host);
+function draftChangesUrl(pointer, domains = DEFAULT_DRAFT_HOSTS) {
+  const origin = previewApiOrigin(pointer.host, domains);
   if (origin === null)
     return null;
   const separator = pointer.path.includes("?") ? "&" : "?";
   return `${origin}${pointer.path}${separator}v=${encodeURIComponent(pointer.version)}`;
 }
-async function fetchDraftChanges(pointer) {
-  const url = draftChangesUrl(pointer);
+async function fetchDraftChanges(pointer, options = {}) {
+  const url = draftChangesUrl(pointer, options.domains);
   if (url === null) {
-    throw new Error(`draft pointer names "${pointer.host}", which isn't under a preview API domain (DECO_PREVIEW_API_DOMAINS); nothing was fetched`);
+    throw new Error(`draft pointer names "${pointer.host}", which isn't under a draft host (createCMS({ preview: { draftHosts } })); nothing was fetched`);
   }
+  const headers = { accept: "application/json" };
+  if (options.etag)
+    headers["if-none-match"] = options.etag;
   const response = await fetch(url, {
-    headers: { accept: "application/json" },
+    headers,
     redirect: "manual",
     signal: timeoutSignal(TIMEOUT_MS)
   });
@@ -1001,17 +973,23 @@ async function fetchDraftChanges(pointer) {
     await response.body?.cancel();
     throw new Error("draft changes: the pointer's address redirected; nothing was read");
   }
+  if (response.status === 304 && options.etag) {
+    await response.body?.cancel();
+    return { status: 304 };
+  }
   if (response.status !== 200) {
     await response.body?.cancel();
     throw new Error(`draft changes: HTTP ${response.status}`);
   }
-  return parseDraftChanges(await readBoundedJson(response, "draft changes", MAX_BYTES));
+  const etag = response.headers.get("etag");
+  const changes = parseDraftChanges(await readBoundedJson(response, "draft changes", MAX_BYTES));
+  return { status: 200, changes, etag };
 }
 function parseDraftChanges(body) {
   const invalid = (why) => new Error(`draft changes: ${why}`);
-  if (!isPlainObject(body) || body.format !== FORMAT)
-    throw invalid("unknown format");
-  if (Object.keys(body).some((key) => key !== "format" && key !== "set" && key !== "delete")) {
+  if (!isPlainObject(body))
+    throw invalid("expected an object");
+  if (Object.keys(body).some((key) => key !== "set" && key !== "delete")) {
     throw invalid("unexpected field");
   }
   const { set, delete: deleted } = body;
@@ -1020,13 +998,11 @@ function parseDraftChanges(body) {
   if (!Array.isArray(deleted) || deleted.some((name) => typeof name !== "string")) {
     throw invalid("delete must be a list of names");
   }
-  if (new Set(deleted).size !== deleted.length)
-    throw invalid("delete repeats a name");
   if (deleted.some((name) => Object.hasOwn(set, name)))
     throw invalid("set and delete overlap");
   return body;
 }
-function layerDraft(base, changes, version) {
+function layerDraft(base, changes, view) {
   const blocks = { ...base.blocks };
   for (const name of changes.delete)
     delete blocks[name];
@@ -1038,16 +1014,14 @@ function layerDraft(base, changes, version) {
       configurable: true
     });
   }
-  const view = { revision: `${base.revision}~${version}`, blocks };
+  const layered = { revision: `${base.revision}~${view}`, blocks };
   if (base.aliases !== void 0)
-    view.aliases = base.aliases;
-  return view;
+    layered.aliases = base.aliases;
+  return layered;
 }
 
 // node_modules/@decocms/blocks/dist/v8/content.js
-var SERVED_REVISIONS = 16;
 var CACHED_DRAFTS = 3;
-var DRAFT_TTL_MS = 6e4;
 function isLoader(content) {
   return (typeof content === "object" || typeof content === "function") && content !== null && typeof content.load === "function";
 }
@@ -1059,20 +1033,23 @@ function peekRelease(source) {
   return typeof peek === "function" ? peek.call(source) : void 0;
 }
 function isSnapshot(content) {
-  return isPlainObject(content) && typeof content.revision === "string" && isPlainObject(content.blocks) && (content.aliases === void 0 || isPlainObject(content.aliases));
+  return isPlainObject(content) && typeof content.revision === "string" && isPlainObject(content.blocks) && (content.aliases === void 0 || isPlainObject(content.aliases)) && (content.schemaHash === void 0 || typeof content.schemaHash === "string") && (content.committedAt === void 0 || typeof content.committedAt === "string");
 }
-var _source, _release, _updating, _drafts, _served, _latest, _ContentStore_instances, load_fn2, serve_fn;
+var _source, _release, _updating, _drafts, _draftReads, _draftHosts, _latest, _ContentStore_instances, load_fn2, serve_fn;
 var ContentStore = class {
-  constructor(source) {
+  constructor(source, draftHosts = DEFAULT_DRAFT_HOSTS) {
     __privateAdd(this, _ContentStore_instances);
     __privateAdd(this, _source);
     __privateAdd(this, _release);
     __privateAdd(this, _updating);
     __privateAdd(this, _drafts, new BoundedMap(CACHED_DRAFTS));
-    __privateAdd(this, _served, new BoundedMap(SERVED_REVISIONS));
+    /** Draft reads in flight, so concurrent renders of one draft share one request. */
+    __privateAdd(this, _draftReads, /* @__PURE__ */ new Map());
+    __privateAdd(this, _draftHosts);
     /** The release this store last handed a client, for a loader that can't peek. */
     __privateAdd(this, _latest);
     __privateSet(this, _source, source);
+    __privateSet(this, _draftHosts, draftHosts);
   }
   /** Whether the source can change while the process runs (has `update()`). */
   get updatable() {
@@ -1100,12 +1077,13 @@ var ContentStore = class {
     return __privateGet(this, _release);
   }
   /**
-   * The draft a pointer names: its changes, fetched from a preview API domain,
+   * The draft a pointer names: its changes, fetched from a draft host,
    * layered over the release. A pointer that doesn't parse, or any failure, is
    * `LOADER_FAILED`, never a silent fallback to the release. A pointer whose
    * version is `local` names no draft: the release, with nothing fetched. The
    * changes are keyed by the pointer without its `__variant` parameters (every
-   * variant of one draft shares one fetch) and reused for a minute.
+   * variant of one draft shares one body) and revalidated on every read: a
+   * `304` reuses the body held, a `200` replaces it.
    */
   draft(pointer) {
     const parsed = parseDraftPointer(pointer);
@@ -1116,28 +1094,38 @@ var ContentStore = class {
       return this.release();
     const { host, path, version } = parsed;
     const key = formatDraftPointer({ host, path, version });
-    let entry = __privateGet(this, _drafts).get(key);
-    if (entry === void 0 || Date.now() - entry.at >= DRAFT_TTL_MS) {
-      const fetched = {
-        changes: fetchDraftChanges(parsed).catch((error) => {
-          throw errors.loaderFailed("the draft's changes couldn't be fetched", error);
-        }),
-        at: Date.now(),
-        views: /* @__PURE__ */ new WeakMap()
-      };
-      __privateGet(this, _drafts).set(key, fetched);
-      fetched.changes.catch(() => {
-        if (__privateGet(this, _drafts).get(key) === fetched)
-          __privateGet(this, _drafts).delete(key);
+    let read = __privateGet(this, _draftReads).get(key);
+    if (read === void 0) {
+      const held = __privateGet(this, _drafts).get(key);
+      read = fetchDraftChanges(parsed, { domains: __privateGet(this, _draftHosts), etag: held?.etag }).then((result) => {
+        if (result.status === 304 && held !== void 0)
+          return held;
+        if (result.status === 304)
+          throw new Error("draft changes: 304 without a held body");
+        const entry = {
+          changes: result.changes,
+          etag: result.etag,
+          views: /* @__PURE__ */ new WeakMap()
+        };
+        __privateGet(this, _drafts).set(key, entry);
+        return entry;
       });
-      entry = fetched;
+      const pending = read;
+      __privateGet(this, _draftReads).set(key, pending);
+      const settle = () => {
+        if (__privateGet(this, _draftReads).get(key) === pending)
+          __privateGet(this, _draftReads).delete(key);
+      };
+      pending.then(settle, settle);
     }
-    const { changes, views } = entry;
-    return Promise.all([this.release(), changes]).then(([base, draft]) => {
-      let view = views.get(base);
+    const changes = read.catch((error) => {
+      throw errors.loaderFailed("the draft's changes couldn't be fetched", error);
+    });
+    return Promise.all([this.release(), changes]).then(([base, entry]) => {
+      let view = entry.views.get(base);
       if (view === void 0) {
-        view = layerDraft(base, draft, version);
-        views.set(base, view);
+        view = layerDraft(base, entry.changes, entry.etag ?? version);
+        entry.views.set(base, view);
       }
       return view;
     });
@@ -1149,11 +1137,6 @@ var ContentStore = class {
    */
   current() {
     return peekRelease(__privateGet(this, _source)) ?? __privateGet(this, _latest);
-  }
-  /** A release revision this store has served, or the release when it's unknown (drafts included). */
-  revision(revision) {
-    const served = __privateGet(this, _served).get(revision);
-    return served === void 0 ? this.release() : Promise.resolve(served);
   }
   /** Asks the source for newer content; never throws, and concurrent calls share one check. */
   update() {
@@ -1192,8 +1175,6 @@ var ContentStore = class {
       __privateGet(this, _drafts).clear();
       return;
     }
-    if (isSnapshot(previous))
-      __privateGet(this, _served).delete(previous.revision);
     __privateSet(this, _source, source);
     __privateSet(this, _release, void 0);
     __privateSet(this, _latest, void 0);
@@ -1204,7 +1185,8 @@ _source = new WeakMap();
 _release = new WeakMap();
 _updating = new WeakMap();
 _drafts = new WeakMap();
-_served = new WeakMap();
+_draftReads = new WeakMap();
+_draftHosts = new WeakMap();
 _latest = new WeakMap();
 _ContentStore_instances = new WeakSet();
 load_fn2 = async function(loader) {
@@ -1223,7 +1205,6 @@ load_fn2 = async function(loader) {
 };
 serve_fn = function(snapshot) {
   __privateSet(this, _latest, snapshot);
-  __privateGet(this, _served).set(snapshot.revision, snapshot);
   return snapshot;
 };
 function truncate(value) {
@@ -1426,102 +1407,56 @@ function normalizeIPv6(bracketed) {
   }
 }
 
-// node_modules/@decocms/blocks/dist/v8/canonical.js
-var CanonicalJsonError = class extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "CanonicalJsonError";
-  }
-};
-function write(value, path, seen, out) {
-  if (value === null) {
-    out.push("null");
-    return;
-  }
-  switch (typeof value) {
-    case "string":
-      out.push(JSON.stringify(value));
-      return;
-    case "boolean":
-      out.push(value ? "true" : "false");
-      return;
-    case "number":
-      if (!Number.isFinite(value)) {
-        throw new CanonicalJsonError(`${path}: ${value} can't be represented in JSON`);
-      }
-      out.push(Object.is(value, -0) ? "0" : JSON.stringify(value));
-      return;
-    case "object":
-      break;
-    default:
-      throw new CanonicalJsonError(`${path}: a ${typeof value} can't be represented in JSON`);
-  }
-  const object = value;
-  if (seen.has(object))
-    throw new CanonicalJsonError(`${path}: a cycle can't be represented in JSON`);
-  seen.add(object);
-  if (Array.isArray(object)) {
-    out.push("[");
-    object.forEach((item, index) => {
-      if (index > 0)
-        out.push(",");
-      write(item, `${path}/${index}`, seen, out);
-    });
-    out.push("]");
-  } else {
-    const prototype = Object.getPrototypeOf(object);
-    if (prototype !== Object.prototype && prototype !== null) {
-      throw new CanonicalJsonError(`${path}: only plain objects can be represented in JSON`);
-    }
-    const keys = Object.keys(object).sort();
-    out.push("{");
-    keys.forEach((key, index) => {
-      if (index > 0)
-        out.push(",");
-      out.push(JSON.stringify(key), ":");
-      write(object[key], `${path}/${key}`, seen, out);
-    });
-    out.push("}");
-  }
-  seen.delete(object);
+// node_modules/@decocms/blocks/dist/v8/identity.js
+var OBJECT_IDS = /* @__PURE__ */ Symbol.for("decocms.blocks.cms-loader-ids");
+function contentIdentity(content) {
+  if (typeof content.load === "function")
+    return `loader#${objectId(content)}`;
+  const root = content.root;
+  return typeof root === "string" && root.length > 0 ? `module:${root}` : `module#${objectId(content)}`;
 }
-function canonicalJson(value) {
-  const out = [];
-  write(value, "", /* @__PURE__ */ new Set(), out);
-  return out.join("");
+function objectId(object) {
+  const store = globalThis;
+  store[OBJECT_IDS] ?? (store[OBJECT_IDS] = { ids: /* @__PURE__ */ new WeakMap(), next: 1 });
+  const registry = store[OBJECT_IDS];
+  let id = registry.ids.get(object);
+  if (id === void 0) {
+    id = registry.next++;
+    registry.ids.set(object, id);
+  }
+  return id;
 }
-var hex = (bytes) => Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
-async function sha256Hex(data) {
-  const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
-  return hex(await crypto.subtle.digest("SHA-256", bytes));
-}
-async function computeContentRevision(blocks) {
-  return sha256Hex(canonicalJson(blocks));
+function fnv1a(input) {
+  let hash = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 // node_modules/@decocms/blocks/dist/v8/remoteLoader.js
 var HOSTED_DELIVERY_ORIGIN = "https://delivery.decocms.com";
+var TEST_DELIVERY_ORIGIN = /* @__PURE__ */ Symbol.for("decocms.blocks.test.deliveryOrigin");
 var INSTANCE_PREFIX = "decocms.blocks.remote:";
-var MANIFEST_FORMAT = 1;
 var FETCH_TIMEOUT_MS = 1e4;
 var MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
-var _site, _token, _fallback, _fallbackRevision, _fallbackSnapshot, _current, _generation, _RemoteLoader_instances, loadFallback_fn, fallbackRevisionNow_fn, manifest_fn, release_fn, auth_fn;
+var REVISION = /^[0-9a-f]{40}$/;
+var SCHEMA_HASH = /^[0-9a-f]{64}$/;
+var _site, _fallback, _fallbackSnapshot, _current, _RemoteLoader_instances, loadFallback_fn, latest_fn, revision_fn;
 var RemoteLoader = class {
   constructor(fallback, options) {
     __privateAdd(this, _RemoteLoader_instances);
     __privateAdd(this, _site);
-    __privateAdd(this, _token);
     /** The `interval` this loader was created with; `createCMS` reads it. */
     __publicField(this, "interval");
     __privateAdd(this, _fallback);
-    __privateAdd(this, _fallbackRevision);
     /** The fallback's content as last loaded, for a fallback that is itself a loader. */
     __privateAdd(this, _fallbackSnapshot);
+    /** The release this process last swapped in; `undefined` serves the fallback. */
     __privateAdd(this, _current);
-    __privateAdd(this, _generation, -1);
     __privateSet(this, _fallback, fallback);
     __privateSet(this, _site, options.site);
-    __privateSet(this, _token, options.token);
     this.interval = options.interval;
   }
   /** A hot reload hands the same instance new fallback content. */
@@ -1529,7 +1464,6 @@ var RemoteLoader = class {
     if (fallback === __privateGet(this, _fallback))
       return;
     __privateSet(this, _fallback, fallback);
-    __privateSet(this, _fallbackRevision, void 0);
     __privateSet(this, _fallbackSnapshot, void 0);
   }
   /** What `load()` would return now, from memory only (see `peekRelease`). */
@@ -1544,71 +1478,61 @@ var RemoteLoader = class {
   async update() {
     if (isDevelopment())
       return { updated: false };
-    const manifest = await __privateMethod(this, _RemoteLoader_instances, manifest_fn).call(this);
-    if (manifest.generation < __privateGet(this, _generation))
+    const fallback = __privateGet(this, _fallbackSnapshot) ?? await __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this);
+    if (fallback.schemaHash === void 0)
       return { updated: false };
-    const fallbackRevision = await __privateMethod(this, _RemoteLoader_instances, fallbackRevisionNow_fn).call(this).catch(() => void 0);
-    const served = __privateGet(this, _current) !== void 0 ? __privateGet(this, _current).revision : fallbackRevision;
-    if (served !== void 0 && manifest.revision === served) {
-      const changed = __privateGet(this, _generation) !== -1 && manifest.generation > __privateGet(this, _generation);
-      __privateSet(this, _generation, manifest.generation);
-      return { updated: changed };
-    }
-    let next;
-    if (fallbackRevision === void 0 || manifest.revision !== fallbackRevision) {
-      next = await __privateMethod(this, _RemoteLoader_instances, release_fn).call(this, manifest);
-    }
-    if (manifest.generation < __privateGet(this, _generation))
+    const site = encodeURIComponent(__privateGet(this, _site));
+    const latest = await __privateMethod(this, _RemoteLoader_instances, latest_fn).call(this, site);
+    if (latest.schemaHash !== fallback.schemaHash)
       return { updated: false };
-    __privateSet(this, _generation, manifest.generation);
+    if (!isNewer(latest.publishedAt, fallback.committedAt))
+      return { updated: false };
+    if (latest.revision === __privateGet(this, _current)?.revision)
+      return { updated: false };
+    const blocks = await __privateMethod(this, _RemoteLoader_instances, revision_fn).call(this, site, latest);
+    const next = { revision: latest.revision, blocks, schemaHash: latest.schemaHash };
+    if (fallback.aliases !== void 0)
+      next.aliases = fallback.aliases;
     __privateSet(this, _current, next);
     return { updated: true };
   }
 };
 _site = new WeakMap();
-_token = new WeakMap();
 _fallback = new WeakMap();
-_fallbackRevision = new WeakMap();
 _fallbackSnapshot = new WeakMap();
 _current = new WeakMap();
-_generation = new WeakMap();
 _RemoteLoader_instances = new WeakSet();
 loadFallback_fn = async function() {
   const fallback = __privateGet(this, _fallback);
   const snapshot = isSnapshot(fallback) ? fallback : await fallback.load();
-  if (fallback === __privateGet(this, _fallback)) {
-    __privateSet(this, _fallbackRevision, snapshot.revision);
+  if (fallback === __privateGet(this, _fallback))
     __privateSet(this, _fallbackSnapshot, snapshot);
-  }
   return snapshot;
 };
-fallbackRevisionNow_fn = async function() {
-  return __privateGet(this, _fallbackRevision) ?? (await __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this)).revision;
-};
-manifest_fn = async function() {
-  const site = encodeURIComponent(__privateGet(this, _site));
-  const response = await fetchWithTimeout(`${HOSTED_DELIVERY_ORIGIN}/sites/${site}/channels/production.json`, __privateMethod(this, _RemoteLoader_instances, auth_fn).call(this));
-  if (!response.ok)
-    throw new Error(`channel manifest: HTTP ${response.status}`);
+latest_fn = async function(site) {
+  const response = await fetchWithTimeout(`${deliveryOrigin()}/sites/${site}/latest.json`);
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`latest.json: HTTP ${response.status}`);
+  }
   const body = await response.json();
-  const prefix = `/sites/${site}/revisions/`;
-  if (!isPlainObject(body) || body.format !== MANIFEST_FORMAT || !Number.isSafeInteger(body.generation) || typeof body.revision !== "string" || typeof body.snapshot !== "string" || !body.snapshot.startsWith(prefix) || !/^[\w.-]+\.json$/.test(body.snapshot.slice(prefix.length)) || body.snapshot.includes("..")) {
-    throw new Error("channel manifest: unexpected format or snapshot path");
+  if (!isPlainObject(body) || typeof body.revision !== "string" || !REVISION.test(body.revision) || typeof body.schemaHash !== "string" || !SCHEMA_HASH.test(body.schemaHash) || typeof body.publishedAt !== "string" || Number.isNaN(Date.parse(body.publishedAt))) {
+    throw new Error("latest.json: unexpected format");
   }
   return body;
 };
-release_fn = async function(manifest) {
-  const response = await fetchWithTimeout(`${HOSTED_DELIVERY_ORIGIN}${manifest.snapshot}`, __privateMethod(this, _RemoteLoader_instances, auth_fn).call(this));
-  if (!response.ok)
-    throw new Error(`release ${manifest.revision}: HTTP ${response.status}`);
-  const snapshot = await readBoundedJson(response, `release ${manifest.revision}`, MAX_SNAPSHOT_BYTES);
-  if (!isSnapshot(snapshot) || snapshot.revision !== manifest.revision || await computeContentRevision(snapshot.blocks) !== manifest.revision) {
-    throw new Error(`release ${manifest.revision}: content doesn't match its revision`);
+revision_fn = async function(site, latest) {
+  const label = `revision ${latest.revision}`;
+  const response = await fetchWithTimeout(`${deliveryOrigin()}/sites/${site}/revisions/${latest.revision}.json`);
+  if (!response.ok) {
+    await response.body?.cancel();
+    throw new Error(`${label}: HTTP ${response.status}`);
   }
-  return snapshot;
-};
-auth_fn = function() {
-  return { authorization: `Bearer ${__privateGet(this, _token)}` };
+  const body = await readBoundedJson(response, label, MAX_SNAPSHOT_BYTES);
+  if (!isPlainObject(body) || body.revision !== latest.revision || body.schemaHash !== latest.schemaHash || !isPlainObject(body.blocks)) {
+    throw new Error(`${label}: unexpected format, or not the revision latest.json names`);
+  }
+  return body.blocks;
 };
 var _fallback2;
 var LocalLoader = class {
@@ -1629,9 +1553,9 @@ var LocalLoader = class {
 };
 _fallback2 = new WeakMap();
 function remoteLoader(fallback, options) {
-  const { site, token } = options ?? {};
-  const hosted = Boolean(site && token);
-  const key = /* @__PURE__ */ Symbol.for(`${INSTANCE_PREFIX}${contentIdentity(fallback)}` + (hosted ? `|site:${site}|token:${fnv1a(token)}` : "|local"));
+  const { site } = options ?? {};
+  const hosted = Boolean(site);
+  const key = /* @__PURE__ */ Symbol.for(`${INSTANCE_PREFIX}${contentIdentity(fallback)}${hosted ? `|site:${site}` : "|local"}`);
   const store = globalThis;
   const existing = store[key];
   if (existing instanceof Object && typeof existing.adopt === "function") {
@@ -1641,12 +1565,20 @@ function remoteLoader(fallback, options) {
     existing.adopt(fallback);
     return existing;
   }
-  const instance = hosted ? new RemoteLoader(fallback, { site, token, interval: options.interval }) : new LocalLoader(fallback);
+  const instance = hosted ? new RemoteLoader(fallback, { site, interval: options.interval }) : new LocalLoader(fallback);
   store[key] = instance;
   return instance;
 }
-function fetchWithTimeout(url, headers) {
-  return fetch(url, { headers, signal: timeoutSignal(FETCH_TIMEOUT_MS) });
+function isNewer(publishedAt, committedAt) {
+  const committed = committedAt === void 0 ? Number.NaN : Date.parse(committedAt);
+  return Number.isNaN(committed) || Date.parse(publishedAt) > committed;
+}
+function fetchWithTimeout(url) {
+  return fetch(url, { signal: timeoutSignal(FETCH_TIMEOUT_MS) });
+}
+function deliveryOrigin() {
+  const override = globalThis[TEST_DELIVERY_ORIGIN];
+  return typeof override === "string" ? override : HOSTED_DELIVERY_ORIGIN;
 }
 function isDevelopment() {
   try {
@@ -1772,51 +1704,23 @@ function telemetryLimits(config) {
     traceSampleRate: rate(limits?.traceSampleRate, DEFAULT_LIMITS.traceSampleRate)
   };
 }
-function resolveDestination(config, site) {
+function resolveDestination(config, site, token) {
   if (config === false)
     return null;
-  if (config === void 0 || config === null)
-    return destinationFromEnv(site);
   const limits = telemetryLimits(config);
-  if ("endpoint" in config) {
-    if (typeof config.endpoint !== "string" || !config.endpoint)
-      return null;
-    return { endpoint: config.endpoint, headers: { ...config.headers }, site, limits };
+  const resource = { ...config?.resource };
+  if (typeof config?.endpoint === "string" && config.endpoint) {
+    return { endpoint: config.endpoint, headers: { ...config.headers }, site, resource, limits };
   }
-  if (!config.site || !config.token)
+  if (!token)
     return null;
   return {
     endpoint: HOSTED_TELEMETRY_ENDPOINT,
-    headers: { authorization: `Bearer ${config.token}` },
-    site: config.site,
+    headers: { authorization: `Bearer ${token}` },
+    site,
+    resource,
     limits
   };
-}
-var V7_ALIASES = {
-  OTEL_EXPORTER_OTLP_HEADERS: "DECO_OTEL_HEADERS",
-  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: "DECO_OTEL_METRICS_ENDPOINT",
-  OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: "DECO_OTEL_LOGS_ENDPOINT",
-  OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: "DECO_OTEL_TRACES_ENDPOINT"
-};
-function readOtlpEnv(name) {
-  return readEnv(name) || (name in V7_ALIASES ? readEnv(V7_ALIASES[name]) : void 0);
-}
-function destinationFromEnv(site) {
-  const endpoint = readOtlpEnv("OTEL_EXPORTER_OTLP_ENDPOINT") ?? "";
-  const signals = {};
-  for (const signal of ["metrics", "logs", "traces"]) {
-    const url = readOtlpEnv(`OTEL_EXPORTER_OTLP_${signal.toUpperCase()}_ENDPOINT`);
-    if (url)
-      signals[signal] = url;
-  }
-  if (!endpoint && Object.keys(signals).length === 0)
-    return null;
-  const token = readEnv("DECO_OTEL_AUTH_TOKEN");
-  const headers = {
-    ...token ? { authorization: token } : {},
-    ...parseKeyValues(readOtlpEnv("OTEL_EXPORTER_OTLP_HEADERS"))
-  };
-  return { endpoint, signals, headers, site, limits: DEFAULT_LIMITS };
 }
 var _destination, _settings, _release2, _histograms, _logs, _spans, _windowStart, _scheduled, _secrets, _TelemetryPipeline_instances, scrub_fn, schedule_fn, resource_fn, send_fn;
 var TelemetryPipeline = class {
@@ -2080,21 +1984,18 @@ schedule_fn = function() {
 resource_fn = function() {
   const site = __privateGet(this, _destination).site;
   return {
-    "service.name": readEnv("OTEL_SERVICE_NAME") || site || "decocms-site",
-    "service.version": firstEnv(COMMIT_VARIABLES) ?? "unknown",
-    "deployment.environment.name": readEnv("VERCEL_ENV") || (readEnv("NODE_ENV") === "development" ? "development" : "production"),
+    "service.name": site || "decocms-site",
+    "service.version": "unknown",
+    // OPEN: the environment name defaults to "production"; `telemetry.resource` overrides it.
+    "deployment.environment.name": "production",
     ...site ? { "deco.site": site } : {},
     ...__privateGet(this, _release2) ? { "deco.release": __privateGet(this, _release2) } : {},
-    // The standard OTel override wins: service.version=<commit>,
-    // deployment.environment.name=preview, service.name=…
-    ...parseKeyValues(readEnv("OTEL_RESOURCE_ATTRIBUTES"))
+    // `telemetry.resource` wins: service.version=<commit>, deployment.environment.name=preview, …
+    ...__privateGet(this, _destination).resource
   };
 };
 send_fn = async function(signal, payload) {
-  const { endpoint, signals } = __privateGet(this, _destination);
-  const url = signals?.[signal] ?? (endpoint ? `${endpoint.replace(/\/+$/, "")}/v1/${signal}` : "");
-  if (!url)
-    return;
+  const url = `${__privateGet(this, _destination).endpoint.replace(/\/+$/, "")}/v1/${signal}`;
   const { body, gzipped } = await gzip(JSON.stringify(payload));
   const headers = {
     ...__privateGet(this, _destination).headers,
@@ -2119,24 +2020,6 @@ send_fn = async function(signal, payload) {
 function setCurrentTelemetry(pipeline) {
   globalThis[SINK] = pipeline;
 }
-var COMMIT_VARIABLES = [
-  "DECO_COMMIT_SHA",
-  "WORKERS_CI_COMMIT_SHA",
-  "CF_PAGES_COMMIT_SHA",
-  "VERCEL_GIT_COMMIT_SHA",
-  "GITHUB_SHA",
-  "RENDER_GIT_COMMIT",
-  "SOURCE_VERSION",
-  "COMMIT_SHA"
-];
-function firstEnv(names) {
-  for (const name of names) {
-    const value = readEnv(name);
-    if (value)
-      return value;
-  }
-  return void 0;
-}
 var QUERY = /(https?:\/\/[^\s?#"'<>]+)\?[^\s#"'<>]*/gi;
 var CREDENTIAL = /\b(Bearer|Basic)\s+[\w~+/.=-]+/gi;
 var SENSITIVE = /\b(authorization|cookie|set-cookie|x-api-key|api[-_]?key|app[-_]?key|app[-_]?token|token|secret|password)(["']?\s*[:=]\s*)("[^"]*"|'[^']*'|[^\s,;&]+)/gi;
@@ -2158,19 +2041,6 @@ function describe2(error) {
 function randomHex(bytes) {
   const values = crypto.getRandomValues(new Uint8Array(bytes));
   return Array.from(values, (b) => b.toString(16).padStart(2, "0")).join("");
-}
-function parseKeyValues(raw) {
-  const out = {};
-  for (const pair of raw?.split(",") ?? []) {
-    const at = pair.indexOf("=");
-    if (at <= 0)
-      continue;
-    try {
-      out[decodeURIComponent(pair.slice(0, at).trim())] = decodeURIComponent(pair.slice(at + 1).trim());
-    } catch {
-    }
-  }
-  return out;
 }
 function encodeAttributes(attributes, scrub) {
   return Object.entries(attributes).filter(([, value]) => value !== void 0).map(([key, value]) => ({
@@ -2270,13 +2140,13 @@ var CMSInstance = class {
     __privateAdd(this, _nextCheck);
     this.config = config;
     __privateSet(this, _interval, interval);
-    __privateSet(this, _store, new ContentStore(contentOf(config)));
+    __privateSet(this, _store, new ContentStore(contentOf(config), parseDraftHosts(config.preview)));
     this.fingerprint = fingerprintOf(config, interval);
     __privateSet(this, _caps, {
       hosts: parseCodeHosts(config.preview),
       limits: telemetryLimits(config.telemetry)
     });
-    const destination = resolveDestination(config.telemetry, config.site);
+    const destination = resolveDestination(config.telemetry, config.site, config.token);
     if (destination !== null) {
       __privateSet(this, _telemetry, new TelemetryPipeline(destination));
       setCurrentTelemetry(__privateGet(this, _telemetry));
@@ -2330,9 +2200,6 @@ var CMSInstance = class {
     if (variants === void 0)
       return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, load);
     return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => load().then((snapshot) => forceVariants(snapshot, variants)));
-  }
-  forRevision(blocks, revision) {
-    return __privateMethod(this, _CMSInstance_instances, client_fn).call(this, blocks, () => __privateGet(this, _store).revision(revision));
   }
   update() {
     __privateSet(this, _nextCheck, __privateMethod(this, _CMSInstance_instances, due_fn).call(this));
@@ -2455,9 +2322,6 @@ var CMSHandle = class {
   forDraft(pointer) {
     return __privateGet(this, _instance).forDraft(__privateGet(this, _blocks2), pointer);
   }
-  forRevision(revision) {
-    return __privateGet(this, _instance).forRevision(__privateGet(this, _blocks2), revision);
-  }
   update() {
     return __privateGet(this, _instance).update();
   }
@@ -2490,9 +2354,9 @@ function createCMS(config) {
   return instance.handle(config.blocks);
 }
 function contentOf(config) {
-  if (!config.site || !config.token)
+  if (!config.site)
     return config.content;
-  return remoteLoader(config.content, { site: config.site, token: config.token });
+  return remoteLoader(config.content, { site: config.site });
 }
 function validate(config) {
   if (config === null || typeof config !== "object") {
@@ -2504,11 +2368,14 @@ function validate(config) {
   if (!isLoader(config.content) && !isSnapshot(config.content)) {
     throw new TypeError("createCMS: `content` must be the content module ({ revision, blocks }) or a loader with load()");
   }
+  if (config.token && !config.site) {
+    throw new TypeError("createCMS: token needs site: pass both, or site alone");
+  }
   parseCodeHosts(config.preview);
+  parseDraftHosts(config.preview);
 }
 function resolveInterval(configured) {
-  const env = readEnv("DECO_CONTENT_INTERVAL");
-  const raw = configured ?? (env ? Number(env) : MIN_INTERVAL);
+  const raw = configured ?? MIN_INTERVAL;
   if (!Number.isFinite(raw))
     return MIN_INTERVAL;
   if (raw < MIN_INTERVAL) {
@@ -2519,16 +2386,15 @@ function resolveInterval(configured) {
 }
 function identityOf(config) {
   const content = contentIdentity(config.content);
-  if (!config.site || !config.token)
-    return content;
-  return `${content}|site:${config.site}|token:${fnv1a(config.token)}`;
+  return config.site ? `${content}|site:${config.site}` : content;
 }
 function fingerprintOf(config, interval) {
   return {
     interval,
     telemetry: stableJson(config.telemetry ?? null),
     preview: stableJson(config.preview ?? null),
-    secrets: config.secrets?.key ? fnv1a(config.secrets.key) : ""
+    secrets: config.secrets?.key ? fnv1a(config.secrets.key) : "",
+    token: config.token ? fnv1a(config.token) : ""
   };
 }
 function warnOnConflict(first, next) {

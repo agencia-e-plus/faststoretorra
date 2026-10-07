@@ -2,7 +2,7 @@
  * Local stand-in for the Studio's draft pointer, for the draft-preview cases.
  *
  * `GET <manifest.draft.path>` answers like the Studio's `…/<branch>/changes`:
- * `{ format: 1, set, delete: [] }`, where `set` holds the blocks the edits in
+ * `{ set, delete: [] }` (the 8.1.0-next.7 contract), where `set` holds the blocks the edits in
  * pages.json `draft.edits` touch ({ block, path, value }: `path` is a list of
  * keys/indices into that block), each one the published block the build
  * bundled (`src/server/vendor/deco-blocks.json`, read lazily) with its edits.
@@ -40,7 +40,7 @@ export async function startDraftStub({ root, draft, log = () => {} }) {
 		const edits = draft.edits ?? [];
 		applyEdits(blocks, edits);
 		const set = Object.fromEntries(edits.map(({ block }) => [block, blocks[block]]));
-		body = Buffer.from(JSON.stringify({ format: 1, set, delete: [] }));
+		body = Buffer.from(JSON.stringify({ set, delete: [] }));
 		return body;
 	};
 	const requests = [];
