@@ -1344,7 +1344,8 @@
           "marginBottom": "0px"
         }
       },
-      "__resolveType": "site/sections/KonfidencyReviews.tsx"
+      "__resolveType": "site/sections/KonfidencyReviews.tsx",
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "Newsletter"
