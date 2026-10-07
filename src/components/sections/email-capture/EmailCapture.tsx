@@ -6,6 +6,7 @@ import { CAPTURE_EMAIL_LEAD_MUTATION } from '../../../queries/vtex/email-capture
 import {
 	EMAIL_CAPTURE_LOCK_ATTR,
 	EMAIL_CAPTURE_LOCK_CSS,
+	EMAIL_CAPTURE_PROTECTED_SELECTOR,
 	collectUtms,
 	emailCaptureBootstrapScript,
 	isCaptureStillValid,
@@ -83,18 +84,19 @@ function normalizeCampaigns(campaigns: EmailCaptureCampaign[] = []): Campaign[] 
 	});
 }
 
-function setMainLocked(mode: 'hide' | 'blur' | null) {
+function setContentLocked(mode: 'hide' | 'blur' | null) {
 	const root = document.documentElement;
-	const main = document.querySelector('main');
-	if (mode) {
-		root.setAttribute(EMAIL_CAPTURE_LOCK_ATTR, mode);
-		main?.setAttribute('inert', '');
-		main?.setAttribute('aria-hidden', 'true');
-	} else {
-		root.removeAttribute(EMAIL_CAPTURE_LOCK_ATTR);
-		main?.removeAttribute('inert');
-		main?.removeAttribute('aria-hidden');
-	}
+	if (mode) root.setAttribute(EMAIL_CAPTURE_LOCK_ATTR, mode);
+	else root.removeAttribute(EMAIL_CAPTURE_LOCK_ATTR);
+	document.querySelectorAll(EMAIL_CAPTURE_PROTECTED_SELECTOR).forEach((element) => {
+		if (mode) {
+			element.setAttribute('inert', '');
+			element.setAttribute('aria-hidden', 'true');
+		} else {
+			element.removeAttribute('inert');
+			element.removeAttribute('aria-hidden');
+		}
+	});
 }
 
 interface CaptureLeadData {
@@ -141,9 +143,9 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 		setOpen(Boolean(active));
 		setStatus('idle');
 		setMessage('');
-		setMainLocked(active?.block ? (active.blur ? 'blur' : 'hide') : null);
+		setContentLocked(active?.block ? (active.blur ? 'blur' : 'hide') : null);
 
-		return () => setMainLocked(null);
+		return () => setContentLocked(null);
 	}, [routerPath, rules]);
 
 	const allowClose = campaign?.protection?.allowClose !== false;
@@ -227,7 +229,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 			if (!result?.captureEmailLead?.success) throw new Error(result?.captureEmailLead?.error ?? 'failed');
 
 			saveCapturedAt(campaign.id);
-			setMainLocked(null);
+			setContentLocked(null);
 			setStatus('success');
 			setMessage(content.successMessage || 'E-mail cadastrado com sucesso!');
 			window.setTimeout(() => setOpen(false), 3000);
@@ -247,7 +249,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 	const textColor = layout.textColor || '#1a1a1a';
 
 	return (
-		<>
+		<div data-email-capture="" className="contents">
 			{lockRules.length > 0 && (
 				<>
 					<style dangerouslySetInnerHTML={{ __html: EMAIL_CAPTURE_LOCK_CSS }} />
@@ -376,6 +378,6 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 					{content.ctaText || 'Liberar conteúdo'}
 				</button>
 			)}
-		</>
+		</div>
 	);
 };

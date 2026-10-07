@@ -96,7 +96,7 @@ export const SubCategoryMenu = ({
 			)}
 
 			{/* Items */}
-			{children.map(({ label }, index) => {
+			{children.filter(Boolean).map(({ label }, index) => {
 				return (
 					<a
 						key={label?.url ?? label?.text ?? `subcategory-item-${index}`}

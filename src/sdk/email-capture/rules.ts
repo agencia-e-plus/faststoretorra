@@ -15,7 +15,7 @@ export interface EmailCaptureLockRule {
 }
 
 export const EMAIL_CAPTURE_STORAGE_PREFIX = 'torra:email-capture:';
-/** Atributo no <html> que aplica o bloqueio do `main` via CSS (`hide` | `blur`). */
+/** Atributo no <html> que aplica o bloqueio do conteúdo via CSS (`hide` | `blur`). */
 export const EMAIL_CAPTURE_LOCK_ATTR = 'data-email-capture-lock';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -83,7 +83,7 @@ export function saveCapturedAt(id: string) {
 export const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
 
 /**
- * Script inline executado no parse do HTML (antes do primeiro paint do `main`).
+ * Script inline executado no parse do HTML (antes do primeiro paint do conteúdo).
  * Marca o <html> com o modo de bloqueio para que o conteúdo protegido nunca
  * apareça antes do modal. Mesma lógica de `matchesPath` / `isCaptureStillValid`.
  */
@@ -93,11 +93,21 @@ export function emailCaptureBootstrapScript(rules: EmailCaptureLockRule[]): stri
 }
 
 /**
- * CSS do bloqueio: só o `main` (conteúdo da página) é afetado — Header e Footer
- * ficam fora dele e continuam navegáveis. O `main` é recortado à altura da
- * viewport para o conteúdo não poder ser rolado/consumido por baixo do modal.
+ * Conteúdo protegido = seções da página renderizadas entre o Header e o Footer
+ * (`data-global-chrome`) no `#__next`. O FastStore não tem `<main>`: as seções são
+ * irmãs planas, então Header, Footer, scripts e esta própria seção nunca entram no seletor.
  */
-export const EMAIL_CAPTURE_LOCK_CSS = `html[${EMAIL_CAPTURE_LOCK_ATTR}] main{position:relative;max-height:100vh;overflow:hidden!important;pointer-events:none!important;user-select:none!important}html[${EMAIL_CAPTURE_LOCK_ATTR}] main *{pointer-events:none!important}html[${EMAIL_CAPTURE_LOCK_ATTR}=hide] main>*{visibility:hidden!important}html[${EMAIL_CAPTURE_LOCK_ATTR}=blur] main>*{filter:blur(10px);opacity:.7}`;
+const chrome = (name: string) => `:is([data-global-chrome=${name}],:has(>[data-global-chrome=${name}]))`;
+export const EMAIL_CAPTURE_PROTECTED_SELECTOR = `#__next>${chrome('header')}~*:has(~${chrome('footer')}):not(script,noscript,style,[data-email-capture])`;
+
+/**
+ * CSS do bloqueio: só o conteúdo da página é afetado — Header e Footer continuam
+ * navegáveis. `hide` remove o conteúdo do fluxo (não pode ser rolado/consumido) e
+ * reserva a área do modal; `blur` mostra desfocado, sem interação.
+ */
+const P = EMAIL_CAPTURE_PROTECTED_SELECTOR;
+const L = (mode?: string) => `html[${EMAIL_CAPTURE_LOCK_ATTR}${mode ? `=${mode}` : ''}]`;
+export const EMAIL_CAPTURE_LOCK_CSS = `${L()} ${P},${L()} ${P} *{pointer-events:none!important;user-select:none!important}${L('hide')} ${P}{display:none!important}${L('hide')} #__next>${chrome('footer')}{margin-top:min(85vh,680px)}${L('blur')} ${P}{filter:blur(10px);opacity:.7}`;
 
 export interface LeadUtms {
 	[key: string]: string;
