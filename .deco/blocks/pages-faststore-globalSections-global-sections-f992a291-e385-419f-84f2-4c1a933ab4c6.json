@@ -1012,10 +1012,10 @@
       "campaigns": [
         {
           "id": "colecao-exclusiva",
-          "active": false,
+          "active": true,
           "paths": [
             {
-              "path": "/colecao-exclusiva"
+              "path": "/"
             }
           ],
           "content": {
@@ -1035,7 +1035,7 @@
           "recurrence": "30d",
           "integration": {
             "destination": "googleSheets",
-            "webAppUrl": "",
+            "webAppUrl": "https://script.google.com/macros/s/TESTE123/exec",
             "sheetName": "Leads"
           }
         }
