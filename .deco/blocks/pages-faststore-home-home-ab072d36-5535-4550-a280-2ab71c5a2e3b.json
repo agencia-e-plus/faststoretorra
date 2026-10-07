@@ -24,122 +24,62 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "lp-dia-das-criancas_rotativo1",
+            "promotionName": "10.10_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-11T08:00:00.000Z",
+                "end": "2026-10-13T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/a38aa229-71a8-4acb-a8cf-c710bfafeebb-1920x550_brinde_desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/e1ea7527-f9e3-446c-899d-86b3e6a31da9-570_650_brinde_app.jpg",
-          "alt": "Dia das Crianças",
-          "href": "/dia-das-criancas"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/232bfd57-0514-4e06-b1f8-d84cff132577-1920x550px-prorrogado-11-a-13.10.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/10cd5447-cf5e-4f36-9036-d789317e8dd4-570x650px-mob-prorrogado.jpg",
+          "alt": "Data Dupla 10.10 Prorrogado! - Aproveite R$50off em comprar acima de R$199,99",
+          "href": "/novidades"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Chegou! a partir de R$13,99_rotativo3",
+            "promotionName": "10.10_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-10T08:00:00.000Z",
+                "end": "2026-10-11T07:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2a15d1ed-a843-4ac7-8ce8-cae4b29ca2fe-1920x550px-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/27e3dfe8-5789-474e-a872-57a661be389f-570x650px-mobile-copiar.jpg",
-          "alt": "Chegou! a partir de R$13,99",
-          "href": "/5902?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/43a7b8ae-630c-4a55-91b9-4e48a74c3afd-1920x550px-aproveite-10.10.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/92533e31-a4e7-485e-a773-c40aceb8730f-570x650px-mob-aproveite.jpg",
+          "alt": "Data Dupla 10.10 É hoje! - Aproveite R$50off em comprar acima de R$199,99",
+          "href": "/novidades"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Vestidos a partir de R$ 39,99_rotativo3",
+            "promotionName": "10.10_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-09T11:59:00.000Z",
+                "end": "2026-10-10T07:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/49644d3a-ad7d-4bee-964a-298585ffc18d-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/b5d0349c-a48e-4eaf-b6d2-7b3c6650a7d6-570x650px-mobile.jpg",
-          "alt": "Vestidos a partir de R$ 39,99",
-          "href": "/feminino/vestidos-e-macacoes?page=1"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Blusas & Regatas a partir de R$19,99_rotativo4",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/86a961d2-9507-4482-b408-d7ff0f8dfb51-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/903f8b69-fc59-47b1-b7fc-b6e980a7a537-570x650px-mobile.jpg",
-          "alt": "Blusas & Regatas a partir de R$19,99",
-          "href": "/feminino/blusas"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Calçados da Estação a partir de R$29,99_rotativo5",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/97ce4792-a938-4a36-9d75-a89ea92b419c-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/ea64b68b-8fb1-4fbc-9ff3-f9f272698e83-570x650px-mobile.jpg",
-          "alt": "Calçados da Estação a partir de R$29,99",
-          "href": "/5913?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Snoopy a partir de R$29,99_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/24dd967a-ec9e-4305-9ce3-d5ef4ccdb7c3-1920x550px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/e903fc54-398a-42fb-bbf1-5fc8cd0e8a26-570x650px-mob.jpg",
-          "alt": "Snoopy a partir de R$29,99",
-          "href": "/snoopy"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/4375b850-259b-41e8-bf0b-b7ff4efec4ed-1920x550px-ja-comecou-09.10.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/77bf9f47-7408-433f-a6f9-b4f46062a04a-570x650px-mob-ja-comecou.jpg",
+          "alt": "Data Dupla 10.10 Já começou! - Aproveite R$50off em comprar acima de R$199,99",
+          "href": "/novidades"
         },
         {
           "target": false,
@@ -192,7 +132,7 @@
               {
                 "matcherType": "date",
                 "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-10-16T11:59:00.000Z"
               }
             ]
           },
