@@ -2177,11 +2177,21 @@
                 }
               },
               {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Piccadilly",
-                  "url": "/piccadilly"
-                }
+                "__resolveType": "website/flags/multivariate.ts",
+                "variants": [
+                  {
+                    "value": {
+                      "label": {
+                        "highlightType": "regular",
+                        "text": "Piccadilly",
+                        "url": "/piccadilly"
+                      }
+                    },
+                    "rule": {
+                      "__resolveType": "website/matchers/never.ts"
+                    }
+                  }
+                ]
               },
               {
                 "label": {
