@@ -13,13 +13,16 @@ export const NavItems = ({ items = [], gaEvent }: MenuProps) => {
 	return (
 		<div className="font-lato text-neutral-0 text-sm">
 			{items.map((item, index) => {
+				if (!item) return null;
+
 				return <NavItem key={index} {...item} />;
 			})}
 		</div>
 	);
 };
 
-export const NavItem = ({ label, children = [] }: ItemProps) => {
+export const NavItem = ({ label, children: rawChildren }: ItemProps) => {
+	const children = rawChildren ?? [];
 	const { text, url, highlightType } = label ?? {};
 
 	const { menuVisible } = useUI();
@@ -92,9 +95,9 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 						{/* Primeira seção de itens / Filhos dos filhos sem label */}
 						{children
 							.flatMap((child) => {
-								if (child.label?.text) return [];
+								if (!child || child.label?.text) return [];
 
-								return child.children;
+								return child.children ?? [];
 							})
 							.map((item, index) => {
 								const { url, text } = item?.label ?? {};
@@ -114,10 +117,11 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 
 						{/* Segunda seção de itens / Itens com label */}
 						{children
-							.filter((child) => child.label?.text)
+							.filter((child) => child?.label?.text)
 							.map((child, index) => {
-								const { children = [], label } = child ?? {};
+								const { children: nestedChildren, label } = child;
 								const { text, url } = label ?? {};
+								const nestedItems = (nestedChildren ?? []).filter(Boolean);
 
 								return (
 									<Collapsable
@@ -125,7 +129,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 										className="font-lato w-full bg-white text-sm"
 										titleNode={
 											<div className="border-neutral-5 flex items-center justify-between border-b py-4 pr-6 pl-5 font-bold">
-												{children.length > 0 ? (
+												{nestedItems.length > 0 ? (
 													<>
 														<span>{text}</span>
 														<Icon
@@ -146,7 +150,7 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 										}
 									>
 										<div className="mt-5 flex flex-col">
-											{children.map((navItem, childIndex) => (
+											{nestedItems.map((navItem, childIndex) => (
 												<a
 													key={
 														navItem.label?.url ??
