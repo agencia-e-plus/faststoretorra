@@ -1127,21 +1127,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Masculino Prim/Verão a partir de R$29,99_home-middle"
+            "promotionName": "Prim/Verão a partir de R$29,99_home-middle"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-28T11:59:00.000Z",
+                "start": "2026-10-09T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-05T11:59:00.000Z"
+                "end": "2026-10-13T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/9d24209a-6449-4d5e-a16c-19e9b6df9499-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/9e2bebbc-1bec-4e3b-87d5-5b1a35a581cc-570x650px-mobile.jpg",
-          "href": "/5889?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-          "alt": "Masculino Prim/Verão a partir de R$29,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/d19ea8a7-5dd1-4393-a2b4-f29253ff955b-1920x350px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/e2da0fd0-b1a2-4f5e-9222-e20fe33d544b-570x650px-mobile-copiar.jpg",
+          "href": "/5920?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+          "alt": "Primavera Verão a partir de R$29,99"
         },
         {
           "target": false,
@@ -1153,7 +1153,7 @@
               {
                 "start": "2026-10-05T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-10-09T11:59:00.000Z"
               }
             ]
           },
