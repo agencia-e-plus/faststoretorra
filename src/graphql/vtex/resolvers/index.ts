@@ -7,6 +7,7 @@ import { ourStoresResolver } from './our-stores';
 import { facetsResolver } from './facets';
 import { productAnalysisResolver } from './product-analysis';
 import { availableQuantityResolver } from './available-quantity';
+import { emailCaptureResolver } from './email-capture';
 
 export type Resolver = Record<string, any>;
 
@@ -19,6 +20,7 @@ export const resolvers = merge(
 	facetsResolver,
 	productAnalysisResolver,
 	availableQuantityResolver,
+	emailCaptureResolver,
 );
 
 export default resolvers;

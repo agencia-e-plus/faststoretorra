@@ -24,6 +24,7 @@ import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { Newsletter } from './sections/newsletter';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
+import { EmailCapture } from './sections/email-capture';
 import { Loader } from './ui/Loader';
 
 const ProductShelf = dynamic(() => import('./sections/product-shelf').then((module) => module.ProductShelf), {
@@ -149,4 +150,5 @@ export default {
 	NoIndex,
 	Iframe,
 	ThirdPartyScripts,
+	EmailCapture,
 };
