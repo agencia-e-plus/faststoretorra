@@ -102,6 +102,37 @@
       }
     },
     {
+      "__resolveType": "site/sections/TopFilters.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "configs": [
+        {
+          "pageType": "all",
+          "layout": "cards",
+          "align": "left",
+          "title": {
+            "show": true,
+            "align": "left",
+            "size": "medium",
+            "text": "Escolha por Tamanho"
+          },
+          "filter": "Tamanho",
+          "matcherConfig": {
+            "matchers": []
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [],
       "floatingControls": true,
