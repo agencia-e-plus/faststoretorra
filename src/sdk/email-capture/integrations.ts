@@ -118,7 +118,11 @@ async function salesforceToken() {
 	const response = await request(`${instance.replace(/\/$/, '')}/services/oauth2/token`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-		body: new URLSearchParams({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
+		body: new URLSearchParams({
+			grant_type: 'client_credentials',
+			client_id: clientId,
+			client_secret: clientSecret,
+		}),
 	});
 	const body = (await response.json()) as { access_token: string; instance_url?: string };
 	return { token: body.access_token, instance: (body.instance_url ?? instance).replace(/\/$/, '') };

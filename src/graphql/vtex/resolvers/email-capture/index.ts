@@ -20,7 +20,8 @@ function parseUtms(raw: string | null | undefined): LeadUtms {
 		const parsed = JSON.parse(raw ?? '{}') as Record<string, unknown>;
 		const utms: LeadUtms = {};
 		for (const [key, value] of Object.entries(parsed)) {
-			if (/^utm_[a-z0-9_]{1,40}$/i.test(key) && typeof value === 'string') utms[key.toLowerCase()] = clip(value, 200);
+			if (/^utm_[a-z0-9_]{1,40}$/i.test(key) && typeof value === 'string')
+				utms[key.toLowerCase()] = clip(value, 200);
 		}
 		return utms;
 	} catch {

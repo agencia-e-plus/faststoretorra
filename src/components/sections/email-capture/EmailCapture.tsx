@@ -1,4 +1,14 @@
-import { FormEvent, KeyboardEvent, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+	FormEvent,
+	KeyboardEvent,
+	useCallback,
+	useEffect,
+	useId,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { useRouter } from 'next/router';
 import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
 
@@ -198,11 +208,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 
 		if (!email || !isValidEmail(email)) {
 			setStatus('error');
-			setMessage(
-				email
-					? content.invalidEmailMessage || 'Informe um e-mail válido.'
-					: 'Preencha o campo e-mail.',
-			);
+			setMessage(email ? content.invalidEmailMessage || 'Informe um e-mail válido.' : 'Preencha o campo e-mail.');
 			inputRef.current?.focus();
 			return;
 		}

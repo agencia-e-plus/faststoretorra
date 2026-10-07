@@ -149,14 +149,14 @@ export const NavItem = ({ label, children = [] }: ItemProps) => {
 											{children.map((navItem, childIndex) => (
 												<a
 													key={
-														navItem?.label?.url ??
-														navItem?.label?.text ??
+														navItem.label?.url ??
+														navItem.label?.text ??
 														`nav-child-${childIndex}`
 													}
-													href={navItem?.label?.url}
+													href={navItem.label?.url}
 													className="menu-item"
 												>
-													{navItem?.label?.text}
+													{navItem.label?.text}
 												</a>
 											))}
 										</div>
