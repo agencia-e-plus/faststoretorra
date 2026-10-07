@@ -12,7 +12,8 @@ import {
 import { useRouter } from 'next/router';
 import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
 
-import { CAPTURE_EMAIL_LEAD_MUTATION } from '../../../queries/vtex/email-capture';
+import { CAPTURE_EMAIL_LEAD_MUTATION, EMAIL_CAPTURE_DEVICE_STATUS_QUERY } from '../../../queries/vtex/email-capture';
+import { getDeviceFingerprint } from '../../../sdk/email-capture/fingerprint';
 import {
 	EMAIL_CAPTURE_LOCK_ATTR,
 	EMAIL_CAPTURE_LOCK_CSS,
@@ -113,6 +114,10 @@ interface CaptureLeadData {
 	captureEmailLead: { success: boolean; error?: string | null };
 }
 
+interface DeviceStatusData {
+	emailCaptureDeviceStatus: { captured: boolean; capturedAt?: string | null };
+}
+
 export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 	const rules = useMemo(() => normalizeCampaigns(campaigns), [campaigns]);
 	const router = useRouter();
@@ -126,6 +131,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const previousFocus = useRef<HTMLElement | null>(null);
+	const fingerprintRef = useRef<string>('');
 	const titleId = useId();
 	const descriptionId = useId();
 	const messageId = useId();
@@ -135,9 +141,15 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 		{},
 		{ fetchOptions: { method: 'POST' } },
 	);
+	const [checkDeviceStatus] = useLazyQuery<DeviceStatusData, Record<string, unknown>>(
+		EMAIL_CAPTURE_DEVICE_STATUS_QUERY,
+		{},
+		{ fetchOptions: { method: 'POST' } },
+	);
 
 	// Runs before paint on every route (SSR first load is already locked by the inline script).
 	useIsomorphicLayoutEffect(() => {
+		let cancelled = false;
 		const path = window.location.pathname || routerPath;
 		const match = rules.find((rule) => matchesPath(path, rule.paths)) ?? null;
 		const captured = match ? isCaptureStillValid(readCapturedAt(match.id), match.recurrence) : false;
@@ -150,13 +162,59 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 
 		const active = match && !captured && !dismissed ? match : null;
 		setCampaign(active);
-		setOpen(Boolean(active));
 		setStatus('idle');
 		setMessage('');
 		setContentLocked(active?.block ? (active.blur ? 'blur' : 'hide') : null);
 
-		return () => setContentLocked(null);
+		if (!active) {
+			setOpen(false);
+			return () => setContentLocked(null);
+		}
+
+		// Já sabemos (via localStorage) que esse NAVEGADOR ainda não converteu. Antes
+		// de abrir o modal, confirma no servidor se esse DEVICE já converteu (ver
+		// `sdk/email-capture/fingerprint.ts`) — cobre o caso de localStorage/cache
+		// limpos. Enquanto isso, o conteúdo já está bloqueado (acima), então não há
+		// flash de conteúdo liberado nem do modal aparecendo à toa.
+		setOpen(false);
+		getDeviceFingerprint()
+			.then((fingerprint) => {
+				if (cancelled) return;
+				fingerprintRef.current = fingerprint;
+				if (!fingerprint) {
+					setOpen(true);
+					return Promise.resolve(undefined);
+				}
+				return checkDeviceStatus({ fingerprint, campaignId: active.id });
+			})
+			.then((result) => {
+				if (cancelled || !result) return;
+				const deviceCaptured = result.emailCaptureDeviceStatus?.captured;
+				const capturedAt = result.emailCaptureDeviceStatus?.capturedAt;
+				const stillValid =
+					deviceCaptured && isCaptureStillValid(capturedAt ? Date.parse(capturedAt) : null, active.recurrence);
+
+				if (stillValid) {
+					saveCapturedAt(active.id);
+					setContentLocked(null);
+					setCampaign(null);
+					setOpen(false);
+				} else {
+					setOpen(true);
+				}
+			})
+			.catch(() => {
+				// Falha na checagem (rede, BFF): não trava o fluxo, mostra o modal como se
+				// fosse a primeira vez.
+				if (!cancelled) setOpen(true);
+			});
+
+		return () => {
+			cancelled = true;
+			setContentLocked(null);
+		};
 	}, [routerPath, rules]);
+
 
 	const allowClose = campaign?.protection?.allowClose !== false;
 
@@ -230,6 +288,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 					url: window.location.href,
 					referrer: document.referrer || null,
 					utms: JSON.stringify(collectUtms()),
+					fingerprint: fingerprintRef.current || null,
 				},
 			});
 			if (!result?.captureEmailLead?.success) throw new Error(result?.captureEmailLead?.error ?? 'failed');
