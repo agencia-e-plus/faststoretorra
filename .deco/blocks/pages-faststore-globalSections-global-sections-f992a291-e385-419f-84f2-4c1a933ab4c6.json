@@ -1032,14 +1032,24 @@
           },
           "protection": {
             "blockContent": true,
-            "blur": true,
-            "allowClose": false
+            "blur": false,
+            "allowClose": true
           },
           "recurrence": "30d",
           "integration": {
             "destination": "googleSheets",
             "webAppUrl": "https://script.google.com/macros/s/TESTE123/exec",
             "sheetName": "Leads"
+          },
+          "images": {
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/751cedcc-9590-40db-beba-48a84a4102fc-infantil.jpg"
+          },
+          "layout": {
+            "backgroundColor": "#1f1b4d",
+            "textColor": "#ffffff",
+            "buttonColor": "#ff5a00",
+            "borderRadius": "24px",
+            "textAlign": "left"
           }
         }
       ],
