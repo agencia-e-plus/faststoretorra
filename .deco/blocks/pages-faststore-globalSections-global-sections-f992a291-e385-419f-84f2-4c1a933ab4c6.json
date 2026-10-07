@@ -1008,6 +1008,41 @@
       "__resolveType": "site/sections/ThirdPartyScripts.tsx"
     },
     {
+      "skipLazyLoadingSection": true,
+      "campaigns": [
+        {
+          "id": "colecao-exclusiva",
+          "active": false,
+          "paths": [
+            {
+              "path": "/colecao-exclusiva"
+            }
+          ],
+          "content": {
+            "title": "Conteúdo exclusivo",
+            "subtitle": "Acesso liberado para quem é Torra",
+            "description": "Informe seu e-mail para ver a coleção completa.",
+            "emailPlaceholder": "Digite seu e-mail",
+            "ctaText": "Quero acessar",
+            "successMessage": "Pronto! Conteúdo liberado.",
+            "errorMessage": "Não foi possível concluir o cadastro. Tente novamente."
+          },
+          "protection": {
+            "blockContent": true,
+            "blur": true,
+            "allowClose": false
+          },
+          "recurrence": "30d",
+          "integration": {
+            "destination": "googleSheets",
+            "webAppUrl": "",
+            "sheetName": "Leads"
+          }
+        }
+      ],
+      "__resolveType": "site/sections/EmailCapture.tsx"
+    },
+    {
       "items": [
         {
           "matcherConfig": {},

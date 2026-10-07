@@ -64,7 +64,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),[tabinde
 
 function normalizeCampaigns(campaigns: EmailCaptureCampaign[] = []): Campaign[] {
 	return campaigns.flatMap((campaign, index) => {
-		if (!campaign?.active) return [];
+		if (!campaign || campaign.active === false) return [];
 		const paths = (campaign.paths ?? [])
 			.map((item) => normalizePath((typeof item === 'string' ? item : item?.path) ?? ''))
 			.filter(Boolean);
@@ -146,7 +146,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 		return () => setMainLocked(null);
 	}, [routerPath, rules]);
 
-	const allowClose = Boolean(campaign?.protection?.allowClose);
+	const allowClose = campaign?.protection?.allowClose !== false;
 
 	const close = useCallback(() => {
 		if (!campaign || !allowClose) return;
