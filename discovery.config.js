@@ -179,9 +179,10 @@ module.exports = {
 
 	// Platform specific configs for API
 	api: {
-		// Conta de catálogo/IS da loja (paridade com Deco/produção). O projeto CP/WebOps
-		// continua em `contentSource.project: torrafaststore`.
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torrafaststore',
+		// Conta de comércio (catálogo, busca, sessão, login, promoções e clusters).
+		// O CMS continua em `contentSource.project: torrafaststore`.
+		// No WebOps, `NEXT_PUBLIC_STORE_ID` sobrescreve este fallback.
+		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
 		workspace: 'master',
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,
