@@ -49,6 +49,8 @@ export interface CartItemProps extends SDKCartItem {
 	listPrice: number;
 	priceWithTaxes: number;
 	listPriceWithTaxes: number;
+	/** JWT do Pricing Fallback. O validateCart devolve o campo mesmo quando a feature está desligada. */
+	priceToken?: string | null;
 	seller: { identifier: string };
 	itemOffered: CartItemOffered;
 	availableQuantity?: number;
@@ -326,6 +328,7 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 		listPrice,
 		priceWithTaxes: defaultOffer?.priceWithTaxes ?? price,
 		listPriceWithTaxes: defaultOffer?.listPriceWithTaxes ?? listPrice,
+		priceToken: defaultOffer?.priceToken ?? null,
 		seller: {
 			identifier: defaultOffer?.seller?.identifier ?? '1',
 		},
