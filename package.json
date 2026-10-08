@@ -24,7 +24,7 @@
 		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail"
 	},
 	"dependencies": {
-		"@faststore/cli": "4.4.0",
+		"@faststore/cli": "^4.9.2",
 		"algoliasearch": "4.24.0",
 		"autoprefixer": "^10.5.0",
 		"baseline-browser-mapping": "^2.10.19",
