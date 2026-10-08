@@ -78,8 +78,15 @@
 			"**/cdn-bot.hiplatform.com/**",
 			"**/dtbot.directtalk.com.br/**"
 		],
-		"ignore": ["**/reviews.konfidency.com.br/**", "**/reviews.konfidency.com.br", "**/cdn-bot.hiplatform.com/**"],
-		"$ignoreNote": "Allowed (or blocked) but left out of thirdPartyRequests/thirdPartyImageOrigins and of the snapshot's third-party script list, applied at compare on both sides: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss), and the HiPlatform chat loader's dtbot.js tag is inserted on some runs only (its host is blocked).",
+		"ignore": [
+			"**/reviews.konfidency.com.br/**",
+			"**/reviews.konfidency.com.br",
+			"**/cdn-bot.hiplatform.com/**",
+			"**/fashion-hint.internalsizebay.com/**",
+			"**/ai-image-service.internalsizebay.com/**",
+			"**/static.sizebay.technology/6f2d616c92264904a42337aaed5b2250/**"
+		],
+		"$ignoreNote": "Allowed (or blocked) but left out of thirdPartyRequests/thirdPartyImageOrigins and of the snapshot's third-party script list, applied at compare on both sides: the Konfidency badge images complete before the shot on some runs only (the badge itself is neutralized by injectCss), and the HiPlatform chat loader's dtbot.js tag is inserted on some runs only (its host is blocked). Sizebay's fashion-hint widgets (hidden by injectCss) load their iframe documents, assets, recommendation calls and locale files on some runs only before the shot (fashion-hint.internalsizebay.com, ai-image-service.internalsizebay.com, static.sizebay.technology/6f2d…/_latest/*): two compares of v7 against itself disagreed on them.",
 		"$blockNote": "banner.appsflyersdk.com (the smart-app-banner creatives requested by the CodePlayer's AppsFlyer snippet) is blocked: when its creative list landed before the shot, a blank banner covered the mobile header on some runs only. The AppsFlyer SDK tag itself still loads and is in the snapshot. The HiPlatform/DirectTalk chat widget (cdn-bot.hiplatform.com, dtbot.directtalk.com.br) is blocked too: it loads on some runs only (adding a 36 px container at the end of the body and a dozen requests)."
 	},
 	"ignoreHeaders": ["last-modified"],
