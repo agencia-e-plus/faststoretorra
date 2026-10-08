@@ -1,81 +1,196 @@
 import { VtexMasterDataHttpClient } from '../../../../http-clients/vtex/masterdata';
-import { mdWhereEquals } from '../utils';
 
-import type { NormalizedWishlist, WishlistItem, WishlistItemDocument } from './types';
+import type {
+	NormalizedWishlist,
+	WishlistDocument,
+	WishlistItem,
+	WishlistStoredItem,
+	WishlistStoredList,
+} from './types';
 
-export type { NormalizedWishlist, WishlistItem, WishlistItemDocument } from './types';
+export type { NormalizedWishlist, WishlistDocument, WishlistItem, WishlistStoredItem, WishlistStoredList } from './types';
 
 const WISHLIST_ENTITY = 'wishlist';
+const WISHLIST_SCHEMA = 'wishlist';
+const WISHLIST_LIST_NAME = 'Wishlist';
 
-async function searchDocuments(where: string): Promise<WishlistItemDocument[]> {
-	const masterData = new VtexMasterDataHttpClient();
-	const params = new URLSearchParams({
-		_fields: 'id,userId,productId,skuId',
-		_where: where,
-		_sort: 'id DESC',
-	});
+export function normalizeWishlistEmail(email: string): string {
+	return email.trim().toLowerCase();
+}
 
-	const docs = await masterData.fetch<WishlistItemDocument[]>(WISHLIST_ENTITY, `/search?${params.toString()}`);
+function parseLists(value: WishlistDocument['ListItemsWrapper']): WishlistStoredList[] {
+	if (Array.isArray(value)) return value;
 
-	if (!docs || !Array.isArray(docs)) {
-		return [];
+	if (typeof value === 'string' && value) {
+		try {
+			const parsed = JSON.parse(value) as unknown;
+			return Array.isArray(parsed) ? (parsed as WishlistStoredList[]) : [];
+		} catch {
+			return [];
+		}
 	}
 
-	return docs;
+	return [];
 }
 
-export async function findWishlistDocumentsByUserId(userId: string): Promise<WishlistItemDocument[]> {
-	return searchDocuments(mdWhereEquals('userId', userId));
+function wishlistList(doc: WishlistDocument): WishlistStoredList | undefined {
+	return parseLists(doc.ListItemsWrapper).find((list) => list.Name === WISHLIST_LIST_NAME);
 }
 
-export async function findWishlistDocumentByKeys(
-	userId: string,
-	productId: string,
-	skuId: string,
-): Promise<WishlistItemDocument | null> {
-	const where = [
-		mdWhereEquals('userId', userId),
-		mdWhereEquals('productId', productId),
-		mdWhereEquals('skuId', skuId),
-	].join(' AND ');
+function pickDocument(docs: WishlistDocument[]): WishlistDocument | null {
+	if (docs.length === 0) return null;
 
-	const docs = await searchDocuments(where);
-
-	return docs[0] ?? null;
+	return docs.find((doc) => wishlistList(doc)) ?? docs[0];
 }
 
-export async function createWishlistDocument(
-	document: Pick<WishlistItemDocument, 'userId' | 'productId' | 'skuId'>,
-): Promise<WishlistItemDocument | null> {
+async function findDocumentByEmail(email: string): Promise<WishlistDocument | null> {
 	const masterData = new VtexMasterDataHttpClient();
+	const params = new URLSearchParams({
+		_schema: WISHLIST_SCHEMA,
+		_fields: 'id,email,ListItemsWrapper',
+		_where: `email=${normalizeWishlistEmail(email)}`,
+	});
 
-	return masterData.fetch<WishlistItemDocument>(WISHLIST_ENTITY, '/documents', {
-		method: 'POST',
-		data: document,
+	const docs = await masterData.fetch<WishlistDocument[]>(WISHLIST_ENTITY, `/search?${params.toString()}`);
+
+	if (!docs || !Array.isArray(docs)) return null;
+
+	return pickDocument(docs);
+}
+
+function toWishlistItems(email: string, doc: WishlistDocument | null): WishlistItem[] {
+	const stored = doc ? (wishlistList(doc)?.ListItems ?? []) : [];
+
+	return stored.flatMap((item) => {
+		const productId = item.ProductId == null ? '' : String(item.ProductId);
+		const skuId = item.Sku == null ? '' : String(item.Sku);
+
+		if (!productId || !skuId) return [];
+
+		return [
+			{
+				id: item.Id == null ? undefined : String(item.Id),
+				userId: email,
+				productId,
+				skuId,
+			},
+		];
 	});
 }
 
-export async function deleteWishlistDocument(documentId: string): Promise<void> {
-	const masterData = new VtexMasterDataHttpClient();
-
-	await masterData.fetch(WISHLIST_ENTITY, `/documents/${documentId}`, {
-		method: 'DELETE',
-	});
-}
-
-export function normalizeWishlist(userId: string, docs: WishlistItemDocument[]): NormalizedWishlist {
-	const items: WishlistItem[] = docs.map((d) => ({
-		id: d.id,
-		userId: d.userId,
-		productId: d.productId,
-		skuId: d.skuId,
-	}));
+export function normalizeWishlist(email: string, doc: WishlistDocument | null): NormalizedWishlist {
+	const normalizedEmail = normalizeWishlistEmail(email);
 
 	return {
-		id: null,
-		userId,
-		items,
+		id: doc?.id ?? null,
+		userId: normalizedEmail,
+		items: toWishlistItems(normalizedEmail, doc),
 	};
+}
+
+function nextItemId(items: WishlistStoredItem[]): number {
+	return items.reduce((max, item) => Math.max(max, Number(item.Id) || 0), -1) + 1;
+}
+
+function replaceWishlistItems(doc: WishlistDocument, items: WishlistStoredItem[]): WishlistStoredList[] {
+	const lists = [...parseLists(doc.ListItemsWrapper)];
+	const index = lists.findIndex((list) => list.Name === WISHLIST_LIST_NAME);
+	const nextList: WishlistStoredList = {
+		...(index === -1 ? { IsPublic: false } : lists[index]),
+		Name: WISHLIST_LIST_NAME,
+		ListItems: items,
+	};
+
+	if (index === -1) {
+		lists.push(nextList);
+		return lists;
+	}
+
+	lists[index] = nextList;
+	return lists;
+}
+
+async function saveListItems(email: string, doc: WishlistDocument | null, items: WishlistStoredItem[]): Promise<void> {
+	const masterData = new VtexMasterDataHttpClient();
+	const normalizedEmail = normalizeWishlistEmail(email);
+
+	const schema = `?_schema=${WISHLIST_SCHEMA}`;
+
+	if (!doc?.id) {
+		await masterData.fetch(WISHLIST_ENTITY, `/documents${schema}`, {
+			method: 'POST',
+			data: {
+				email: normalizedEmail,
+				ListItemsWrapper: [
+					{
+						Name: WISHLIST_LIST_NAME,
+						IsPublic: false,
+						ListItems: items,
+					},
+				],
+			},
+		});
+		return;
+	}
+
+	await masterData.fetch(WISHLIST_ENTITY, `/documents/${doc.id}${schema}`, {
+		method: 'PATCH',
+		data: {
+			ListItemsWrapper: replaceWishlistItems(doc, items),
+		},
+	});
+}
+
+export async function getWishlistByEmail(email: string): Promise<NormalizedWishlist> {
+	const normalizedEmail = normalizeWishlistEmail(email);
+	const doc = normalizedEmail ? await findDocumentByEmail(normalizedEmail) : null;
+
+	return normalizeWishlist(normalizedEmail, doc);
+}
+
+export async function addWishlistItem(
+	email: string,
+	item: { productId: string; skuId: string },
+): Promise<NormalizedWishlist> {
+	const normalizedEmail = normalizeWishlistEmail(email);
+	const doc = await findDocumentByEmail(normalizedEmail);
+	const current = doc ? [...(wishlistList(doc)?.ListItems ?? [])] : [];
+	const already = current.some(
+		(entry) => String(entry.ProductId) === item.productId && String(entry.Sku) === item.skuId,
+	);
+
+	if (!already) {
+		current.push({
+			Id: nextItemId(current),
+			ProductId: item.productId,
+			Sku: item.skuId,
+			Title: null,
+		});
+		await saveListItems(normalizedEmail, doc, current);
+	}
+
+	return getWishlistByEmail(normalizedEmail);
+}
+
+export async function removeWishlistItem(
+	email: string,
+	item: { productId: string; skuId: string },
+): Promise<NormalizedWishlist> {
+	const normalizedEmail = normalizeWishlistEmail(email);
+	const doc = await findDocumentByEmail(normalizedEmail);
+
+	if (!doc) return normalizeWishlist(normalizedEmail, null);
+
+	const current = wishlistList(doc)?.ListItems ?? [];
+	const next = current.filter(
+		(entry) => !(String(entry.ProductId) === item.productId && String(entry.Sku) === item.skuId),
+	);
+
+	if (next.length !== current.length) {
+		await saveListItems(normalizedEmail, doc, next);
+	}
+
+	return getWishlistByEmail(normalizedEmail);
 }
 
 export function isSameWishlistItem(a: WishlistItem, b: WishlistItem): boolean {

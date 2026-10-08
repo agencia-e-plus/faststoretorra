@@ -50,7 +50,7 @@ interface AddWishlistItemData {
 }
 
 interface AddWishlistItemVariables {
-	userId: string;
+	email: string;
 	item: {
 		productId: string;
 		skuId: string;
@@ -65,14 +65,14 @@ interface RemoveWishlistItemData {
 }
 
 interface RemoveWishlistItemVariables {
-	userId: string;
+	email: string;
 	productId: string;
 	skuId: string;
 }
 
 const wishlistQuery = gql(`
-  query Wishlist($userId: String!) {
-    wishlist(userId: $userId) {
+  query Wishlist($email: String!) {
+    wishlist(email: $email) {
       id
       userId
       items {
@@ -86,8 +86,8 @@ const wishlistQuery = gql(`
 `);
 
 const addWishlistItemMutation = gql(`
-  mutation AddWishlistItem($userId: String!, $item: WishlistItemInput!) {
-    addWishlistItem(userId: $userId, item: $item) {
+  mutation AddWishlistItem($email: String!, $item: WishlistItemInput!) {
+    addWishlistItem(email: $email, item: $item) {
       id
       userId
     }
@@ -95,8 +95,8 @@ const addWishlistItemMutation = gql(`
 `);
 
 const removeWishlistItemMutation = gql(`
-  mutation RemoveWishlistItem($userId: String!, $productId: String!, $skuId: String!) {
-    removeWishlistItem(userId: $userId, productId: $productId, skuId: $skuId) {
+  mutation RemoveWishlistItem($email: String!, $productId: String!, $skuId: String!) {
+    removeWishlistItem(email: $email, productId: $productId, skuId: $skuId) {
       id
       userId
     }
@@ -106,26 +106,26 @@ const removeWishlistItemMutation = gql(`
 export function useWishlist(): UseWishlistResult {
 	const session = useSession();
 	const person = session?.person;
-	const userId = person?.id ?? null;
-	const isLoggedIn = !!userId;
+	const email = person?.email?.trim().toLowerCase() || null;
+	const isLoggedIn = Boolean(person?.id && email);
 
-	const { data, error, isLoading, mutate } = useQuery<WishlistQueryData, { userId: string }>(
+	const { data, error, isLoading, mutate } = useQuery<WishlistQueryData, { email: string }>(
 		wishlistQuery,
-		{ userId: userId ?? '' },
+		{ email: email ?? '' },
 		{
 			doNotRun: !isLoggedIn,
 		},
 	);
 
 	const [runAdd, addResponse] = useLazyQuery<AddWishlistItemData, AddWishlistItemVariables>(addWishlistItemMutation, {
-		userId: userId ?? '',
+		email: email ?? '',
 		item: { productId: '', skuId: '' },
 	});
 
 	const [runRemove, removeResponse] = useLazyQuery<RemoveWishlistItemData, RemoveWishlistItemVariables>(
 		removeWishlistItemMutation,
 		{
-			userId: userId ?? '',
+			email: email ?? '',
 			productId: '',
 			skuId: '',
 		},
@@ -143,34 +143,34 @@ export function useWishlist(): UseWishlistResult {
 
 	const addItem = useCallback(
 		async ({ productId, skuId }: { productId: string; skuId: string }) => {
-			if (!userId) {
+			if (!email) {
 				throw new Error('Usuário não logado');
 			}
 
 			await runAdd({
-				userId,
+				email,
 				item: {
 					productId,
 					skuId,
 				},
 			});
 		},
-		[userId, runAdd],
+		[email, runAdd],
 	);
 
 	const removeItem = useCallback(
 		async ({ productId, skuId }: { productId: string; skuId: string }) => {
-			if (!userId) {
+			if (!email) {
 				throw new Error('Usuário não logado');
 			}
 
 			await runRemove({
-				userId,
+				email,
 				productId,
 				skuId,
 			});
 		},
-		[userId, runRemove],
+		[email, runRemove],
 	);
 
 	const queryError = (error as Error) ?? null;
