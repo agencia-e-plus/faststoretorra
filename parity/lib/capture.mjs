@@ -864,7 +864,21 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 				snapshot.status = res?.status() ?? null;
 				snapshot.headers = res ? headerSnapshot(await res.allHeaders(), manifest.ignoreHeaders) : null;
 				try {
-					snapshot.ssr = html ? await page.evaluate(extractSeoInPage, html) : null;
+					// The SSR body is parsed in the page (it reads the page's origin).
+					// The page may be replacing its document by itself right now (the
+					// draft pages' self-reload), which destroys the evaluation context:
+					// parse again once the new document is there; capture() then
+					// handles the reload itself.
+					snapshot.ssr = null;
+					for (let attempt = 0; html; attempt++) {
+						try {
+							snapshot.ssr = await page.evaluate(extractSeoInPage, html);
+							break;
+						} catch (err) {
+							if (attempt >= 3 || !/Execution context was destroyed/.test(err.message)) throw err;
+							await page.waitForLoadState('domcontentloaded', { timeout: 20_000 }).catch(() => {});
+						}
+					}
 					const dom = await capture('page', { fullPage: kase.fullPage !== false, scroll: kase.scroll });
 					snapshot.dom = dropDomMeta(dom, manifest.domIgnoreMeta);
 					const u = new URL(page.url());
@@ -911,7 +925,27 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 								break;
 							}
 							snapshot.values[`status:${arg}`] = res?.status() ?? null;
-							await settle(page, { scroll: false });
+							// The page may replace its document by itself while it settles
+							// (the draft pages' self-reload): settle the document it lands
+							// on, like capture() does (listed under `selfReloads`).
+							for (let round = 0; ; round++) {
+								const before = docNavs.started;
+								try {
+									await settle(page, { scroll: false });
+									if (docNavs.started === before && docNavs.done === docNavs.started) break;
+								} catch (err) {
+									if (docNavs.started === before && docNavs.done === docNavs.started) throw err;
+								}
+								selfReloads.push({ step: `goto ${arg}`, url: page.url() });
+								log(
+									`  [reload] ${kase.id}: the page loaded a new document while settling "goto ${arg}"; settling again`,
+								);
+								if (round >= 2)
+									throw new Error(`parity-retry: the page kept reloading itself after "goto ${arg}"`);
+								for (let i = 0; i < 600 && docNavs.done !== docNavs.started; i++)
+									await page.waitForTimeout(100);
+								await page.waitForLoadState('load', { timeout: 20_000 }).catch(() => {});
+							}
 							break;
 						}
 						case 'click':
@@ -1004,7 +1038,9 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 						snapshot.values[`skipped:${op}`] = true;
 						continue;
 					}
-					throw new Error(`step ${JSON.stringify(step)} failed: ${err.message.split('\n')[0]}`);
+					// A known transient keeps its `parity-retry:` prefix, so the case loop retries it.
+					const retryable = /^parity-retry:/.test(err.message) ? 'parity-retry: ' : '';
+					throw new Error(`${retryable}step ${JSON.stringify(step)} failed: ${err.message.split('\n')[0]}`);
 				}
 			}
 		}
