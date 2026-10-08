@@ -47,6 +47,8 @@ export interface CartItemProps extends SDKCartItem {
 	quantity: number;
 	price: number;
 	listPrice: number;
+	/** JWT do Pricing Fallback. A validação do carrinho precisa reenviá-lo ao checkout. */
+	priceToken?: string | null;
 	priceWithTaxes: number;
 	listPriceWithTaxes: number;
 	seller: { identifier: string };
@@ -324,6 +326,7 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 		quantity: 1,
 		price,
 		listPrice,
+		priceToken: defaultOffer?.priceToken ?? null,
 		priceWithTaxes: defaultOffer?.priceWithTaxes ?? price,
 		listPriceWithTaxes: defaultOffer?.listPriceWithTaxes ?? listPrice,
 		seller: {
