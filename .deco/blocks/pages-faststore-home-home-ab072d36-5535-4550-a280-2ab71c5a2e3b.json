@@ -1111,6 +1111,9 @@
       "skipLazyLoadingSection": true
     },
     {
+      "__resolveType": "BannerMosaic - GrandesMarcas_home"
+    },
+    {
       "skipLazyLoadingSection": false,
       "sectionProps": {
         "mobile": {
@@ -1167,9 +1170,6 @@
       "infinite": false,
       "preload": false,
       "__resolveType": "site/sections/BannerSlider.tsx"
-    },
-    {
-      "__resolveType": "BannerMosaic - GrandesMarcas_home"
     },
     {
       "sectionProps": {
