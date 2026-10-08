@@ -24,6 +24,19 @@
 			"style": "Dark",
 			"links": [
 				{
+					"label": "DIA DAS CRIANÇAS",
+					"href": "https://www.lojastorra.com.br/dia-das-criancas",
+					"gaEvent": {
+						"eventType": "click",
+						"promotionID": "diasdascriancas_mundotorra",
+						"promotionName": "diasdascriancas_mundotorra",
+						"locationID": "diasdascriancas_mundotorra",
+						"creativeName": "diasdascriancas_mundotorra",
+						"creativeSlot": "diasdascriancas_mundotorra"
+					},
+					"newTab": true
+				},
+				{
 					"label": "COMPRE ONLINE",
 					"href": "https://www.lojastorra.com.br/",
 					"gaEvent": {
@@ -113,18 +126,6 @@
 						"creativeSlot": "trabalheconosco"
 					},
 					"newTab": true
-				},
-				{
-					"gaEvent": {
-						"eventType": "click",
-						"promotionID": "negociesuasdividas",
-						"promotionName": "negociesuasdividas",
-						"locationID": "negociesuasdividas",
-						"creativeName": "negociesuasdividas",
-						"creativeSlot": "negociesuasdividas"
-					},
-					"label": "Negocie Suas Dívidas",
-					"href": "https://negocie.cartaotorra.com.br/easycollectorautoatendimento/login.aspx"
 				}
 			],
 			"titleRedes": "Siga-nos nas Redes Sociais",
@@ -214,15 +215,15 @@
 				}
 			},
 			"desktop": {
-				"src": "https://decoims.com/lojastorra-2/4e7c364b-a13a-4494-a10b-25afaf6b0f08/1920x350px-.jpg",
+				"src": "https://decoims.com/lojastorra-2/2026/09/a38aa229-71a8-4acb-a8cf-c710bfafeebb-1920x550_brinde_desk.jpg",
 				"width": 1920
 			},
 			"mobile": {
-				"src": "https://decoims.com/lojastorra-2/772e90be-09fd-4640-a434-627258350571/570x650px-mob.jpg",
+				"src": "https://decoims.com/lojastorra-2/2026/09/e1ea7527-f9e3-446c-899d-86b3e6a31da9-570_650_brinde_app.jpg",
 				"width": 570
 			},
-			"alt": "Nova Coleção",
-			"href": "https://www.lojastorra.com.br/presente-dia-das-maes"
+			"alt": "DIA DAS CRIANÇAS",
+			"href": "https://www.lojastorra.com.br/dia-das-criancas"
 		},
 		{
 			"__resolveType": "footer",

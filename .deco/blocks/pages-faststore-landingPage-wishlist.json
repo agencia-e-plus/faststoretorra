@@ -1,0 +1,29 @@
+{
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Favoritos",
+	"path": "/wishlist",
+	"sections": [
+		{
+			"__resolveType": "site/sections/Wishlist.tsx",
+			"title": "Favoritos",
+			"skipLazyLoadingSection": true,
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		}
+	],
+	"__settings": {
+		"seo": {
+			"title": "Favoritos",
+			"description": "Produtos salvos na sua lista de desejos",
+			"noIndexing": true
+		}
+	}
+}

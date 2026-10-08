@@ -2467,6 +2467,7 @@ var productDetails = section("ProductDetails");
 var productShelf = section("ProductShelf");
 var sealsDashboard = section("SealsDashboard");
 var searchResult = section("SearchResult");
+var sizeLinks = section("SizeLinks");
 var socialMedia = section("SocialMedia");
 var staticBreadcrumb = section("StaticBreadcrumb");
 var steps = section("Steps");
@@ -2474,7 +2475,9 @@ var suggestionsPlp = section("SuggestionsPLP");
 var textRow = section("TextRow");
 var thirdPartyScripts = section("ThirdPartyScripts");
 var threeBannerGrid = section("ThreeBannerGrid");
+var topFilters = section("TopFilters");
 var videoGrid = section("VideoGrid");
+var wishlist = section("Wishlist");
 var index_default = {
   page: (input) => input,
   "global-sections": globalSections,
@@ -2577,6 +2580,8 @@ var index_default = {
   "site/sections/SealsDashboard.tsx": sealsDashboard,
   "search-result": searchResult,
   "site/sections/SearchResult.tsx": searchResult,
+  "size-links": sizeLinks,
+  "site/sections/SizeLinks.tsx": sizeLinks,
   "social-media": socialMedia,
   "site/sections/SocialMedia.tsx": socialMedia,
   "static-breadcrumb": staticBreadcrumb,
@@ -2591,8 +2596,12 @@ var index_default = {
   "site/sections/ThirdPartyScripts.tsx": thirdPartyScripts,
   "three-banner-grid": threeBannerGrid,
   "site/sections/ThreeBannerGrid.tsx": threeBannerGrid,
+  "top-filters": topFilters,
+  "site/sections/TopFilters.tsx": topFilters,
   "video-grid": videoGrid,
-  "site/sections/VideoGrid.tsx": videoGrid
+  "site/sections/VideoGrid.tsx": videoGrid,
+  wishlist,
+  "site/sections/Wishlist.tsx": wishlist
 };
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

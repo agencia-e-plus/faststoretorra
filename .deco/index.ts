@@ -137,6 +137,7 @@ const productDetails = section<typeof import('../src/sections/ProductDetails')>(
 const productShelf = section<typeof import('../src/sections/ProductShelf')>('ProductShelf');
 const sealsDashboard = section<typeof import('../src/sections/SealsDashboard')>('SealsDashboard');
 const searchResult = section<typeof import('../src/sections/SearchResult')>('SearchResult');
+const sizeLinks = section<typeof import('../src/sections/SizeLinks')>('SizeLinks');
 const socialMedia = section<typeof import('../src/sections/SocialMedia')>('SocialMedia');
 const staticBreadcrumb = section<typeof import('../src/sections/StaticBreadcrumb')>('StaticBreadcrumb');
 const steps = section<typeof import('../src/sections/Steps')>('Steps');
@@ -144,7 +145,9 @@ const suggestionsPlp = section<typeof import('../src/sections/SuggestionsPLP')>(
 const textRow = section<typeof import('../src/sections/TextRow')>('TextRow');
 const thirdPartyScripts = section<typeof import('../src/sections/ThirdPartyScripts')>('ThirdPartyScripts');
 const threeBannerGrid = section<typeof import('../src/sections/ThreeBannerGrid')>('ThreeBannerGrid');
+const topFilters = section<typeof import('../src/sections/TopFilters')>('TopFilters');
 const videoGrid = section<typeof import('../src/sections/VideoGrid')>('VideoGrid');
+const wishlist = section<typeof import('../src/sections/Wishlist')>('Wishlist');
 
 export default {
 	page: (input: ResolvedPage) => input,
@@ -248,6 +251,8 @@ export default {
 	'site/sections/SealsDashboard.tsx': sealsDashboard,
 	'search-result': searchResult,
 	'site/sections/SearchResult.tsx': searchResult,
+	'size-links': sizeLinks,
+	'site/sections/SizeLinks.tsx': sizeLinks,
 	'social-media': socialMedia,
 	'site/sections/SocialMedia.tsx': socialMedia,
 	'static-breadcrumb': staticBreadcrumb,
@@ -262,6 +267,10 @@ export default {
 	'site/sections/ThirdPartyScripts.tsx': thirdPartyScripts,
 	'three-banner-grid': threeBannerGrid,
 	'site/sections/ThreeBannerGrid.tsx': threeBannerGrid,
+	'top-filters': topFilters,
+	'site/sections/TopFilters.tsx': topFilters,
 	'video-grid': videoGrid,
 	'site/sections/VideoGrid.tsx': videoGrid,
+	wishlist: wishlist,
+	'site/sections/Wishlist.tsx': wishlist,
 } satisfies Blocks;

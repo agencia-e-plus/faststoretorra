@@ -49,7 +49,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		const home = Object.values(blocks).find((block) => block.path === '/');
 		const pages = Object.entries(blocks).filter(([key]) => key.startsWith('pages-'));
 
-		expect(pages).toHaveLength(280);
+		expect(pages).toHaveLength(281);
 		// Every page but four (the Cashback landing and the three account iframe pages) lists the
 		// shared header and footer in its block tree.
 		const withShell = pages.filter(
@@ -109,7 +109,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 
 	test('lists every imported landing page and resolves a specific one by slug', async () => {
 		const all = await clientCreatedBeforePatch.listEntries(params('landingPage'));
-		expect(all.totalItems).toBe(271);
+		expect(all.totalItems).toBe(272);
 
 		const page = await clientCreatedBeforePatch.getEntryBySlug(
 			params('landingPage', { slug: '/tendencia-acessorios' }),

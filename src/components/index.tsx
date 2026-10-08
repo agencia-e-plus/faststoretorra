@@ -38,6 +38,8 @@ const DescriptionSEOPLP = dynamic(() =>
 	import('./sections/description-seo-plp').then((module) => module.DescriptionSEOPLP),
 );
 const SuggestionsPLP = dynamic(() => import('./sections/suggestions-plp').then((module) => module.SuggestionsPLP));
+const SizeLinks = dynamic(() => import('./sections/size-links').then((module) => module.SizeLinks));
+const TopFilters = dynamic(() => import('./sections/top-filters').then((module) => module.TopFilters));
 const PersonalizedShelf = dynamic(() =>
 	import('./sections/personalized-shelf').then((module) => module.PersonalizedShelf),
 );
@@ -87,6 +89,7 @@ const DashboardFooter = dynamic(() => import('./sections/dashboard-footer').then
 const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then((module) => module.ProductAnalysis));
 const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
 const Iframe = dynamic(() => import('./sections/iframe').then((module) => module.Iframe));
+const Wishlist = dynamic(() => import('./sections/wishlist').then((module) => module.Wishlist));
 
 // Exports all sections
 
@@ -101,6 +104,8 @@ export default {
 	CampaignCarouselPLP,
 	DescriptionSEOPLP,
 	SuggestionsPLP,
+	SizeLinks,
+	TopFilters,
 	Benefits,
 	ProductShelf,
 	PersonalizedShelf,
@@ -144,5 +149,6 @@ export default {
 	ProductAnalysis,
 	NoIndex,
 	Iframe,
+	Wishlist,
 	ThirdPartyScripts,
 };

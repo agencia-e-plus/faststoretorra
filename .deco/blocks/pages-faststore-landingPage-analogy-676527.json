@@ -98,6 +98,25 @@
 			}
 		},
 		{
+			"skipLazyLoadingSection": true,
+			"configs": [
+				{
+					"label": "Analogy",
+					"pageType": "all",
+					"filter": "Tamanho",
+					"layout": "pills",
+					"align": "left",
+					"title": {
+						"show": true,
+						"text": "Compre por tamanho",
+						"align": "left",
+						"size": "medium"
+					}
+				}
+			],
+			"__resolveType": "site/sections/TopFilters.tsx"
+		},
+		{
 			"__resolveType": "site/sections/SearchResult.tsx",
 			"filterSetup": [],
 			"floatingControls": true,

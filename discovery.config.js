@@ -1,3 +1,158 @@
+// CSV de redirects (de,para), lido por `redirects()` no start do dev e no build.
+// Agora: `public/redirects.csv` no disco (o Next lê antes de existir servidor,
+// e o CLI não copia `.csv` para o `public` gerado).
+// Depois: preencha PATH_REDIRECTS_CSV_URL (ou REDIRECTS_CSV_URL) com uma URL HTTP
+// para usar um arquivo externo no lugar do arquivo local.
+// URLs absolutas da loja ou paths `/de,/para`. Não use o export da Deco (~15 mil
+// linhas): o Next avisa acima de 1.000 redirects.
+const PATH_REDIRECTS_CSV_URL = '';
+const REDIRECTS_CSV_FILENAME = 'redirects.csv';
+
+const REDIRECTS_CSV_HOST = 'www.lojastorra.com.br';
+const REDIRECTS_CSV_MAX = 1000;
+const REDIRECTS_UNSAFE_PATH = /[(){}:+?*]/;
+
+function redirectsCsvUrl() {
+	const fromEnv = typeof process !== 'undefined' && process.env && process.env.REDIRECTS_CSV_URL;
+	if (typeof fromEnv === 'string' && fromEnv.trim()) return fromEnv.trim();
+	return PATH_REDIRECTS_CSV_URL.trim();
+}
+
+function splitCsvLine(line) {
+	const fields = [];
+	let field = '';
+	let inQuotes = false;
+	for (let i = 0; i < line.length; i++) {
+		const char = line[i];
+		if (inQuotes) {
+			if (char === '"') {
+				if (line[i + 1] === '"') {
+					field += '"';
+					i++;
+				} else inQuotes = false;
+			} else field += char;
+		} else if (char === '"') inQuotes = true;
+		else if (char === ',') {
+			fields.push(field);
+			field = '';
+		} else if (char !== '\r') field += char;
+	}
+	fields.push(field);
+	return fields;
+}
+
+function toRedirectPath(raw) {
+	const trimmed = raw.trim();
+	if (!trimmed || trimmed.includes('{')) return null;
+
+	let pathname = trimmed;
+	if (!trimmed.startsWith('/')) {
+		let url;
+		try {
+			url = new URL(trimmed);
+		} catch {
+			return null;
+		}
+		if (url.hostname === REDIRECTS_CSV_HOST) pathname = url.pathname || '/';
+		else if (url.hostname.startsWith(REDIRECTS_CSV_HOST) && url.pathname === '/') {
+			pathname = `/${url.hostname.slice(REDIRECTS_CSV_HOST.length)}`;
+		} else if (url.pathname && url.pathname !== '/') pathname = url.pathname;
+		else return null;
+	}
+
+	pathname = pathname.split('?')[0].split('#')[0];
+	if (pathname.length > 1 && pathname.endsWith('/')) pathname = pathname.slice(0, -1);
+	if (!pathname.startsWith('/') || /[#\s]/.test(pathname)) return null;
+	return pathname;
+}
+
+function parseRedirectsCsv(text) {
+	const redirects = [];
+	const seen = new Set();
+	let skipped = 0;
+	const lines = text.split('\n');
+
+	for (let index = 0; index < lines.length; index++) {
+		const line = lines[index];
+		if (!line.trim()) continue;
+		const fields = splitCsvLine(line);
+		const from = (fields[0] ?? '').trim();
+		const to = (fields[1] ?? '').trim();
+		const type = (fields[2] ?? '').trim();
+		if (index === 0 && from.toLowerCase() === 'from') continue;
+
+		const source = toRedirectPath(from);
+		const destination = toRedirectPath(to);
+		if (!source || !destination || source === destination) {
+			skipped++;
+			continue;
+		}
+		if (REDIRECTS_UNSAFE_PATH.test(source) || REDIRECTS_UNSAFE_PATH.test(destination)) {
+			throw new Error(
+				`[redirects] caminho com caractere especial do Next na linha ${index + 1}: ${source} → ${destination}`,
+			);
+		}
+		if (seen.has(source)) {
+			skipped++;
+			continue;
+		}
+		seen.add(source);
+		redirects.push({ source, destination, permanent: type !== 'temporary' });
+	}
+
+	return { redirects, skipped };
+}
+
+function readLocalRedirectsCsv() {
+	// Este arquivo entra no bundle do browser/middleware. Um require estático de
+	// `node:fs` quebra esse build; o eval esconde o require do parser do webpack.
+	// `redirects()` só roda no Node, quando o Next carrega o config.
+	const nodeRequire = eval('require');
+	const fs = nodeRequire('node:fs');
+	const path = nodeRequire('node:path');
+	const candidates = [
+		path.resolve(__dirname, 'public', REDIRECTS_CSV_FILENAME),
+		path.resolve(__dirname, '../../../public', REDIRECTS_CSV_FILENAME),
+		path.resolve(process.cwd(), 'public', REDIRECTS_CSV_FILENAME),
+		path.resolve(process.cwd(), '../public', REDIRECTS_CSV_FILENAME),
+	];
+	const file = candidates.find((candidate) => fs.existsSync(candidate));
+	if (!file) {
+		console.warn(
+			`[redirects] public/${REDIRECTS_CSV_FILENAME} não encontrado. Tentativas: ${candidates.join(', ')}`,
+		);
+		return '';
+	}
+	return fs.readFileSync(file, 'utf8');
+}
+
+async function loadRedirectsCsvText() {
+	const url = redirectsCsvUrl();
+	if (!url) return readLocalRedirectsCsv();
+
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(`[redirects] CSV público ${url} respondeu HTTP ${response.status}`);
+	}
+	return response.text();
+}
+
+async function loadPublicCsvRedirects() {
+	const text = await loadRedirectsCsvText();
+	if (!text) return [];
+
+	const source = redirectsCsvUrl() || `public/${REDIRECTS_CSV_FILENAME}`;
+	const { redirects, skipped } = parseRedirectsCsv(text);
+	if (redirects.length > REDIRECTS_CSV_MAX) {
+		throw new Error(
+			`[redirects] ${redirects.length} redirects em ${source}. O Next avisa acima de ${REDIRECTS_CSV_MAX} e cada um redireciona mesmo com a página no ar.`,
+		);
+	}
+
+	console.log(`[redirects] ${redirects.length} redirect(s) de ${source} (${skipped} linha(s) ignorada(s)).`);
+	return redirects;
+}
+
 module.exports = {
 	// Content Platform (FastStore v4). Schema/content push comes after build passes.
 	contentSource: {
@@ -142,12 +297,18 @@ module.exports = {
 			'discount:desc': 'discount_desc',
 			'score:desc': 'score_desc',
 		};
-		return Object.entries(LEGACY_SORTS).map(([legacy, canonical]) => ({
+		const sortRedirects = Object.entries(LEGACY_SORTS).map(([legacy, canonical]) => ({
 			source: '/:path*',
 			has: [{ type: 'query', key: 'sort', value: legacy }],
 			destination: `/:path*?sort=${canonical}`,
 			permanent: true,
 		}));
+
+		// CSV público (PATH_REDIRECTS_CSV_URL). O Next avalia isto antes da página,
+		// então a URL antiga redireciona mesmo quando ainda resolve um PLP/PDP. 308.
+		// O sort legado fica na frente para continuar ganhando quando os dois casam.
+		const csvRedirects = await loadPublicCsvRedirects();
+		return [...sortRedirects, ...csvRedirects];
 	},
 
 	rewrites: async () => ({

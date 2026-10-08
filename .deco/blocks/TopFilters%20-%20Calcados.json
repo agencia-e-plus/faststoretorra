@@ -1,0 +1,56 @@
+{
+	"__resolveType": "site/sections/TopFilters.tsx",
+	"skipLazyLoadingSection": true,
+	"sectionProps": {
+		"mobile": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		},
+		"desktop": {
+			"marginTop": "0px",
+			"marginBottom": "0px"
+		}
+	},
+	"configs": [
+		{
+			"pageType": "all",
+			"layout": "cards",
+			"align": "left",
+			"title": {
+				"show": true,
+				"align": "left",
+				"size": "medium",
+				"text": "Escolha por Tamanho"
+			},
+			"filter": "Tamanho",
+			"matcherConfig": {
+				"matchers": [
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados$"
+					},
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados/feminino-calcados$"
+					},
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados/masculino-calcados$"
+					},
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados/meninas-calcados$"
+					},
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados/meninos-calcados$"
+					},
+					{
+						"matcherType": "url",
+						"urlRegex": "/calcados/bebes-calcados$"
+					}
+				]
+			}
+		}
+	]
+}
