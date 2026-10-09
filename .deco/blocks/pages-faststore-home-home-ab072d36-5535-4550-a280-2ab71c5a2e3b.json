@@ -1247,21 +1247,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Especial 20% off = pedidos acima de 199,99_home-middle1"
+            "promotionName": "Novidades a partir de R$ 13,99_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-05T11:59:00.000Z",
+                "start": "2026-10-13T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-09T11:59:00.000Z"
+                "end": "2026-10-19T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/2da4aecb-c492-43c0-a66b-278c12887504-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/0a0191e4-da76-4286-9858-fff65727dd33-570x650px-mobile.jpg",
-          "href": "/5919?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-          "alt": "Especial 20% off = pedidos acima de 199,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/73303a92-3d79-4a6a-8ef7-51efbcbc48c2-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bc9afdb5-7456-47c0-aa00-c620a4896d6d-570x650px-mobile-copiar.jpg",
+          "href": "/5902?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+          "alt": "Novidades a partir de R$ 13,99"
         }
       ],
       "interval": 0,
@@ -1335,21 +1335,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "QUARTO DOS SONHOS 2 PEÇA COM 20% OFF_home-full"
+            "promotionName": "Decore a partir de R$ 9,99_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-16T11:59:00.000Z",
+                "start": "2026-10-13T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-05T11:59:00.000Z"
+                "end": "2026-10-19T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/7542c7de-04ee-404d-b7df-45cb21dc3161-1920x550px-copiar-2.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/0bb7d78c-8eb4-44a1-b538-0fa057a08eb2-570x650px-mobile.jpg",
-          "alt": "QUARTO DOS SONHOS 2 PEÇA COM 20% OFF",
-          "href": "/5898?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/18601919-7f9e-408c-97e0-f87750f456a1-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/59c19d63-ae52-4095-872e-edd7a75c7845-570x650px-mobile.jpg",
+          "alt": "Decore a partir de R$ 9,99",
+          "href": "/casa?category-1=casa&fuzzy=0&operator=and&category-2=decoracao&category-2=cortinas&category-2=mesa&category-2=tapetes&facets=category-1%2Cfuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0"
         },
         {
           "__resolveType": "website/flags/multivariate.ts",
