@@ -200,6 +200,106 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/10/bbb47048-dd02-4437-9c0f-721c5a9e4fe6-570x650px-mobile.jpg",
           "alt": "Tudo para o Lar a partir de R$9,99",
           "href": "/casa"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Esporte a partir de R$29,99_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-13T11:59:00.000Z",
+                "end": "2026-10-19T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/43262649-9aaa-4251-bcb2-0c40bf43f67f-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/2742ba51-6121-4fa2-a640-ea764d2e01df-570x650px-mobile.jpg",
+          "alt": "Esporte a partir de R$29,99",
+          "href": "/esporte"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Jeans para toda familia a partir de R$39,99_rotativo2",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-13T11:59:00.000Z",
+                "end": "2026-10-19T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/4b70ddee-2395-440d-91ee-4be534cd52e5-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/3964c8d2-4158-4979-a8ba-c15469d71cb1-570x650px-mobile.jpg",
+          "alt": "Jeans para toda familia a partir de R$39,99",
+          "href": "/jeans"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Pequenos Fashionistas a partir de R$12,99_rotativo3",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-13T11:59:00.000Z",
+                "end": "2026-10-19T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/aef10d7e-d7a7-42cb-9402-aae8282aa9c8-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/c7d256dd-c858-4b30-b726-f0d1ad9955fd-570x650px-mobile.jpg",
+          "alt": "Pequenos Fashionistas a partir de R$12,99",
+          "href": "/5922?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Vestidos a partir de R$ 39,99_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-13T11:59:00.000Z",
+                "end": "2026-10-19T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/1dc56e8a-42fc-410e-aad3-1f1378a75064-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bd72e5ac-fffb-449c-8a7c-6d9bd151251c-570x650px-mobile.jpg",
+          "alt": "Vestidos a partir de R$ 39,99",
+          "href": "/vestidos-e-macacoes"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Plus Size Fem e Masc a partir de R$ 29,99_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-13T11:59:00.000Z",
+                "end": "2026-10-19T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/4ef34636-abce-4d9d-a2bf-7a8c725189db-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/de897a21-96fb-4bf8-b13f-614147f91173-570x650px-mobile.jpg",
+          "alt": "Plus Size Fem e Masc a partir de R$ 29,99",
+          "href": "/plus-size"
         }
       ],
       "interval": 0,
