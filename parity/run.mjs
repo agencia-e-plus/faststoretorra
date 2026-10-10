@@ -27,6 +27,8 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 import { chromium } from 'playwright';
 import {
 	globToRegExp,
@@ -128,6 +130,20 @@ const siteEnv = (upstreamUrl, clock) => ({
 	PARITY_SEED: manifest.randomSeed,
 	...Object.fromEntries(Object.entries(manifest.siteEnv ?? {}).filter(([k]) => !k.startsWith('$'))),
 });
+
+// Diffing decodes three full-page RGBA bitmaps per screenshot (a 1440x8000 page
+// is 46 MB each). pngjs objects stay referenced from work queued for the next
+// tick, so a synchronous loop over every case never lets them be collected: a
+// full compare's diff phase passed 1.8 GB. Each case therefore yields to the
+// event loop and then forces a GC; the phase stays near 300 MB.
+v8.setFlagsFromString('--expose-gc');
+const collect = globalThis.gc ?? vm.runInNewContext('gc');
+const compareCaseAndCollect = async (opts) => {
+	const r = compareCase(opts);
+	await new Promise((resolve) => setImmediate(resolve));
+	collect();
+	return r;
+};
 
 const fileId = (id) => id.replace(/[^a-zA-Z0-9@._-]+/g, '_');
 
@@ -435,7 +451,7 @@ async function compare() {
 		const report = [];
 		for (const r of results)
 			report.push(
-				compareCase({
+				await compareCaseAndCollect({
 					id: r.id,
 					fileId: fileId(r.id),
 					error: r.error,
@@ -490,7 +506,7 @@ async function compare() {
 	}
 }
 
-function recompare() {
+async function recompare() {
 	// Authoring aid: re-diff an existing compare run's captures against the
 	// current baseline and manifest rules (no browser, no server), e.g. after
 	// a compare-time rule (thirdParty.ignore, approvals) changed.
@@ -500,20 +516,22 @@ function recompare() {
 	const actualDir = path.join(outRoot, 'actual');
 	const prev = JSON.parse(fs.readFileSync(path.join(outRoot, 'summary.json'), 'utf8'));
 	fs.rmSync(path.join(outRoot, 'diff'), { recursive: true, force: true });
-	const report = prev.cases.map((c) =>
-		compareCase({
-			id: c.id,
-			fileId: fileId(c.id),
-			error: c.problems?.find((p) => p.startsWith('capture error: '))?.slice('capture error: '.length),
-			baseDir: BASE,
-			actualDir,
-			outRoot,
-			ignoreHeaders: manifest.ignoreHeaders,
-			ignoreRequests: (manifest.thirdParty?.ignore ?? []).map(globToRegExp),
-			approvedDifferences: manifest.approvedDifferences,
-			approvedPixelDifferences: manifest.approvedPixelDifferences,
-		}),
-	);
+	const report = [];
+	for (const c of prev.cases)
+		report.push(
+			await compareCaseAndCollect({
+				id: c.id,
+				fileId: fileId(c.id),
+				error: c.problems?.find((p) => p.startsWith('capture error: '))?.slice('capture error: '.length),
+				baseDir: BASE,
+				actualDir,
+				outRoot,
+				ignoreHeaders: manifest.ignoreHeaders,
+				ignoreRequests: (manifest.thirdParty?.ignore ?? []).map(globToRegExp),
+				approvedDifferences: manifest.approvedDifferences,
+				approvedPixelDifferences: manifest.approvedPixelDifferences,
+			}),
+		);
 	const summary = {
 		...prev,
 		recomparedAt: new Date().toISOString(),
@@ -668,7 +686,7 @@ const draftStub = ['record', 'compare', 'probe', 'serve'].includes(cmd)
 	: null;
 
 if (cmd === 'record') await record();
-else if (cmd === 'recompare') recompare();
+else if (cmd === 'recompare') await recompare();
 else if (cmd === 'promote') promote();
 else if (cmd === 'serve') await serve();
 else if (cmd === 'build') await buildOnly();
