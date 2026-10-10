@@ -246,7 +246,8 @@ async function removePreviousManagedBlocks(outDir: string): Promise<void> {
 }
 
 async function main(): Promise<void> {
-	const tenant = process.env.NEXT_PUBLIC_STORE_ID ?? DEFAULT_TENANT;
+	// CMS stays on torrafaststore. NEXT_PUBLIC_STORE_ID is the commerce account.
+	const tenant = process.env.FASTSTORE_CMS_ACCOUNT ?? DEFAULT_TENANT;
 	const workspace = process.env.VTEX_WORKSPACE ?? DEFAULT_WORKSPACE;
 	const baseUrl =
 		process.env.FASTSTORE_CMS_BASE_URL ?? `https://${workspace}--${tenant}.myvtex.com/_v/cms/api/faststore`;

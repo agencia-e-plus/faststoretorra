@@ -25,11 +25,12 @@ function cartToValidateInput(cart: CartProps): IStoreCart {
 			orderNumber: cart.id,
 			shouldSplitItem: cart.shouldSplitItem,
 			acceptedOffer: cart.items.map(
-				({ price, listPrice, seller, quantity, itemOffered }): IStoreOffer => ({
+				({ price, listPrice, seller, quantity, itemOffered, priceToken }): IStoreOffer => ({
 					price,
 					listPrice,
 					seller,
 					quantity,
+					priceToken,
 					itemOffered: {
 						sku: itemOffered.sku,
 						image: itemOffered.image,

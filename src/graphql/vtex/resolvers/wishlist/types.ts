@@ -1,5 +1,7 @@
 export type {
 	NormalizedWishlist,
+	WishlistDocument,
 	WishlistItem,
-	WishlistItemDocument,
+	WishlistStoredItem,
+	WishlistStoredList,
 } from '../../../../sdk/vtex/masterdata/wishlist/types';

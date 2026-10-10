@@ -79,3 +79,5 @@ lt.log
 /parity/runs/
 /parity/.build/
 /parity/.server.log
+
+vtex.env

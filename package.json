@@ -25,7 +25,7 @@
 		"site-editor": "deco serve --preview localhost:3000"
 	},
 	"dependencies": {
-		"@faststore/cli": "4.4.0",
+		"@faststore/cli": "^4.9.2",
 		"algoliasearch": "4.24.0",
 		"autoprefixer": "^10.5.0",
 		"baseline-browser-mapping": "^2.10.19",

@@ -53,6 +53,7 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 		listPrice: item.listPrice,
 		priceWithTaxes: previous?.priceWithTaxes ?? item.price,
 		listPriceWithTaxes: previous?.listPriceWithTaxes ?? item.listPrice,
+		priceToken: previous?.priceToken,
 		seller,
 		itemOffered,
 		availableQuantity: previous?.availableQuantity,
