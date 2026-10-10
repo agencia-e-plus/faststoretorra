@@ -487,6 +487,28 @@ export function createDecoCmsHandler(initial: Snapshot, runtime: DecoRuntime): D
 		return newView(pages, base.globalSectionsId);
 	};
 
+	// A draft's view costs ~300 ms of CPU and tens of MB (every release page is resolved through
+	// the draft client), and one preview page load asks for it many times at once: the page, then
+	// Next's data prefetch of every link on it, all in preview mode. Views are shared per draft
+	// pointer and revision (the release's revision plus the draft's etag or pointer version, so
+	// a published release or a new draft version builds a new one), in flight included, and
+	// kept DRAFT_VIEW_TTL_MS so an edit under an unchanged pointer still shows on the next load.
+	const DRAFT_VIEW_TTL_MS = 5_000;
+	const draftViews = new Map<string, { at: number; view: Promise<View> }>();
+	const sharedViewOfDraft = (pointer: string, revision: string, client: Client): Promise<View> => {
+		const key = `${pointer}\n${revision}`;
+		const now = Date.now();
+		draftViews.forEach((entry, k) => {
+			if (now - entry.at > DRAFT_VIEW_TTL_MS) draftViews.delete(k);
+		});
+		const held = draftViews.get(key);
+		if (held) return held.view;
+		const view = viewOfDraft(client);
+		draftViews.set(key, { at: now, view });
+		view.catch(() => draftViews.delete(key));
+		return view;
+	};
+
 	// The client and view a request reads: the release, or the draft a pointer names. A draft
 	// that can't load (expired token, unreachable Studio, a host outside the preview sources)
 	// degrades to the release, as it did in v7, rather than breaking the page.
@@ -494,8 +516,8 @@ export function createDecoCmsHandler(initial: Snapshot, runtime: DecoRuntime): D
 		if (draftPointer) {
 			const client = cms.forDraft(draftPointer);
 			try {
-				await client.revision();
-				return { client, view: await viewOfDraft(client) };
+				const revision = await client.revision();
+				return { client, view: await sharedViewOfDraft(draftPointer, revision, client) };
 			} catch (error) {
 				console.warn(
 					'[deco-cms] draft could not load; serving the release:',

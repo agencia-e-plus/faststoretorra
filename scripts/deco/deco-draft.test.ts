@@ -177,6 +177,22 @@ describe('adapter draft resolution', () => {
 		expect(studio?.name).toBe('Promo (published)');
 		expect(urls).toHaveLength(1);
 	});
+
+	test('reads under one pointer share the draft view; a new pointer version gets its own', async () => {
+		const pageWith = (name: string) => ({
+			set: { 'pages-a': page('/promo', name, name, 'promo-doc') },
+			delete: [],
+		});
+		const handler = await handlerWith((url) => json(pageWith(url.endsWith('v=head2') ? 'Promo v2' : 'Promo v1')));
+		const v1 = POINTER;
+		const v2 = POINTER.replace('@head1', '@head2');
+		// A page load and its link prefetches, at once: one view, the same content.
+		const burst = await Promise.all([1, 2, 3].map(() => handler.getEntryBySlug('landingPage', '/promo', v1)));
+		expect(burst.map((entry) => entry?.name)).toEqual(['Promo v1', 'Promo v1', 'Promo v1']);
+		// The Studio's next version is never answered from the shared view of the previous one.
+		expect((await handler.getEntryBySlug('landingPage', '/promo', v2))?.name).toBe('Promo v2');
+		expect((await handler.getEntryBySlug('landingPage', '/promo', v1))?.name).toBe('Promo v1');
+	});
 });
 
 describe('draft request tokens (tryGetPreviewData patch)', () => {
