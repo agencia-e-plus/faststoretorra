@@ -24,6 +24,7 @@
  *          with PARITY_UPSTREAM=http://127.0.0.1:<upstreamPort> (printed at
  *          start) to get the replayed upstream data.
  */
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -130,6 +131,33 @@ const siteEnv = (upstreamUrl, clock) => ({
 
 const fileId = (id) => id.replace(/[^a-zA-Z0-9@._-]+/g, '_');
 
+// A renderer that disappears mid-case (seen on a memory-starved Linux host) can
+// leave Playwright awaiting a protocol reply that never comes: no timer is
+// pending and the run hangs forever. Every attempt therefore gets a deadline far
+// above the slowest case (the store locator, ~3 min live); past it the browser
+// is killed, so the existing "browser lost" path relaunches it and retries the
+// case once. A wedged browser may not answer close(), hence the SIGKILL.
+const CASE_DEADLINE_MS = Number(process.env.PARITY_CASE_DEADLINE_MS || 10 * 60_000);
+function withDeadline(promise, id) {
+	let timer;
+	const deadline = new Promise((_, reject) => {
+		timer = setTimeout(() => {
+			try {
+				execFileSync('pkill', ['-KILL', '-P', String(process.pid), '-f', 'chrom'], { stdio: 'ignore' });
+			} catch {}
+			reject(
+				Object.assign(
+					new Error(`case ${id} exceeded ${CASE_DEADLINE_MS / 1000}s (browser wedged); browser killed`),
+					{ wedged: true },
+				),
+			);
+		}, CASE_DEADLINE_MS);
+	});
+	// The abandoned attempt rejects once its browser is gone; keep that quiet.
+	promise.catch(() => {});
+	return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
+}
+
 async function capturePass({ cases, baseURL, mode, upstream, outDir, harDir }) {
 	// A browser that dies mid-run (a host sleep or OOM kill) would otherwise turn
 	// every remaining case into "Target page, context or browser has been closed":
@@ -153,7 +181,8 @@ async function capturePass({ cases, baseURL, mode, upstream, outDir, harDir }) {
 				continue;
 			}
 			const t0 = Date.now();
-			const attempt = (retry = false) => runCase({ browser, manifest, kase, baseURL, mode, harPath, log, retry });
+			const attempt = (retry = false) =>
+				withDeadline(runCase({ browser, manifest, kase, baseURL, mode, harPath, log, retry }), kase.id);
 			try {
 				let captured;
 				try {
@@ -161,8 +190,12 @@ async function capturePass({ cases, baseURL, mode, upstream, outDir, harDir }) {
 				} catch (err) {
 					// A `parity-retry:` error is a known transient (see capture.mjs):
 					// the case runs once more in a fresh context.
-					if (browser.isConnected() && !/^parity-retry:/.test(err.message)) throw err;
-					if (!browser.isConnected()) {
+					if (browser.isConnected() && !err.wedged && !/^parity-retry:/.test(err.message)) throw err;
+					if (!browser.isConnected() || err.wedged) {
+						await Promise.race([
+							browser.close().catch(() => {}),
+							new Promise((r) => setTimeout(r, 10_000)),
+						]);
 						log(`  [browser] lost during ${kase.id} (${err.message}); relaunching and retrying`);
 						browser = await launch();
 					} else log(`  [retry] ${kase.id}: ${err.message}`);

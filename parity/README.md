@@ -61,6 +61,18 @@ and follow the log. Compare output goes to `parity/runs/<label>/`: `actual/`,
 `diff/`, `summary.json`, `summary.md`; it exits non-zero on any pixel, size or
 snapshot difference, any missing capture and any forbidden upstream call.
 
+A browser that dies mid-case is relaunched and the case retried once. Each
+attempt also has a deadline (`PARITY_CASE_DEADLINE_MS`, default 10 min; the
+slowest case takes about 3 min live): on a memory-starved Linux host a renderer
+vanished mid-case twice and Playwright then waited forever with no timer
+pending. Past the deadline the harness kills its Chromium and takes the same
+relaunch-and-retry path.
+
+On a host with little memory per job (about 2 GB for the whole process tree),
+run with smaller heaps and a single Next build worker, e.g.
+`NODE_OPTIONS="--max-old-space-size=800 --import <file that makes os.cpus() report 2>" node --max-old-space-size=384 parity/run.mjs record`;
+the tree then peaks at about 1.6 GB (PSS) in the build and 1.4 GB in the capture passes.
+
 ## How the store is built and served (`parity/lib/server.mjs`)
 
 - **Build** = the store's `bun run build`, step by step: `patch-package
