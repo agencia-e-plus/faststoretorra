@@ -597,10 +597,10 @@
     debug "^3.1.0"
     lodash.once "^4.1.1"
 
-"@decocms/blocks@^8.1.0":
-  version "8.1.0"
-  resolved "https://registry.yarnpkg.com/@decocms/blocks/-/blocks-8.1.0.tgz#c09a1ecd689f44310ba44bd0d5ec637b23745c9d"
-  integrity sha512-yTCzo09EJo0umKxW+mlYwOp7yqNGT9tvRGx68U82QnxeNpbl7vzQwRTwrlijDKKdiFi7eh9rZbjhjQcQRzKlgw==
+"@decocms/blocks@^8.1.1":
+  version "8.1.1"
+  resolved "https://registry.yarnpkg.com/@decocms/blocks/-/blocks-8.1.1.tgz#4fd6670b55a68e1c7a08e3a058ccc931c182991c"
+  integrity sha512-Wm6Z/9nhffrKY3vR5A0XLH0kfaDvmEuGbvmN/JMa/5ZplAHQn9OhrFdqvZtuIMYXHQWxbjNCUSXEqmk4rmO0qg==
   dependencies:
     ajv "^8.20.0"
     zod "^4.4.3"
