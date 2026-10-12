@@ -1443,7 +1443,7 @@ var FETCH_TIMEOUT_MS = 1e4;
 var MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024;
 var REVISION = /^[0-9a-f]{40}$/;
 var SCHEMA_HASH = /^[0-9a-f]{64}$/;
-var _site, _fallback, _fallbackSnapshot, _current, _RemoteLoader_instances, loadFallback_fn, latest_fn, revision_fn;
+var _site, _fallback, _fallbackSnapshot, _current, _dev, _RemoteLoader_instances, loadFallback_fn, latest_fn, revision_fn;
 var RemoteLoader = class {
   constructor(fallback, options) {
     __privateAdd(this, _RemoteLoader_instances);
@@ -1455,9 +1455,11 @@ var RemoteLoader = class {
     __privateAdd(this, _fallbackSnapshot);
     /** The release this process last swapped in; `undefined` serves the fallback. */
     __privateAdd(this, _current);
+    __privateAdd(this, _dev);
     __privateSet(this, _fallback, fallback);
     __privateSet(this, _site, options.site);
     this.interval = options.interval;
+    __privateSet(this, _dev, options.dev === true);
   }
   /** A hot reload hands the same instance new fallback content. */
   adopt(fallback) {
@@ -1476,7 +1478,7 @@ var RemoteLoader = class {
     return __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this);
   }
   async update() {
-    if (isDevelopment())
+    if (__privateGet(this, _dev))
       return { updated: false };
     const fallback = __privateGet(this, _fallbackSnapshot) ?? await __privateMethod(this, _RemoteLoader_instances, loadFallback_fn).call(this);
     if (fallback.schemaHash === void 0)
@@ -1501,6 +1503,7 @@ _site = new WeakMap();
 _fallback = new WeakMap();
 _fallbackSnapshot = new WeakMap();
 _current = new WeakMap();
+_dev = new WeakMap();
 _RemoteLoader_instances = new WeakSet();
 loadFallback_fn = async function() {
   const fallback = __privateGet(this, _fallback);
@@ -1565,7 +1568,7 @@ function remoteLoader(fallback, options) {
     existing.adopt(fallback);
     return existing;
   }
-  const instance = hosted ? new RemoteLoader(fallback, { site, interval: options.interval }) : new LocalLoader(fallback);
+  const instance = hosted ? new RemoteLoader(fallback, { site, interval: options.interval, dev: options.dev }) : new LocalLoader(fallback);
   store[key] = instance;
   return instance;
 }
@@ -1579,13 +1582,6 @@ function fetchWithTimeout(url) {
 function deliveryOrigin() {
   const override = globalThis[TEST_DELIVERY_ORIGIN];
   return typeof override === "string" ? override : HOSTED_DELIVERY_ORIGIN;
-}
-function isDevelopment() {
-  try {
-    return process.env.NODE_ENV === "development";
-  } catch {
-    return false;
-  }
 }
 
 // node_modules/@decocms/blocks/dist/v8/settings.js
@@ -2356,7 +2352,7 @@ function createCMS(config) {
 function contentOf(config) {
   if (!config.site)
     return config.content;
-  return remoteLoader(config.content, { site: config.site });
+  return remoteLoader(config.content, { site: config.site, dev: config.dev });
 }
 function validate(config) {
   if (config === null || typeof config !== "object") {
