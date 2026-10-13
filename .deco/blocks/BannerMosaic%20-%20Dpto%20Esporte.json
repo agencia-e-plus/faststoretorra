@@ -24,7 +24,7 @@
         "itemsPerDevice": {
           "mobile": 2,
           "tablet": 3,
-          "desktop": 5
+          "desktop": 4
         },
         "arrowControl": {
           "type": "v2"
@@ -119,6 +119,143 @@
         }
       },
       "name": "/esporte$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-09-16T12:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-10-13T02:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/dia-das-criancas$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "250x350 | 182x255",
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 5
+        },
+        "arrowControl": {
+          "type": "v2"
+        },
+        "dotsControl": {
+          "type": "v1"
+        },
+        "zoom": true,
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/a6b80464-c065-425d-9098-b1e3b14c8bce-web-1-feminino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/97f52b8b-192c-46c6-86f3-af356ac791a6-web-1-feminino.jpg",
+            "alt": " Top a partir de R$ 24,99",
+            "href": "/esporte?filter.category-1=esporte&filter.subcategorias=tops&sort=release%3Adesc&page=1",
+            "gaEvent": {
+              "promotionName": " Top a partir de R$ 24,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/90c2f106-f1db-45c3-af60-7e87845a6128-web-4-blusas.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/a3de24fe-6097-48f1-bcce-1bd81607fd6b-web-4-blusas.jpg",
+            "alt": "Blusas a partir de R$ 29,99",
+            "href": "/esporte/esporte-feminino?filter.category-1=esporte&filter.category-2=esporte-feminino&filter.subcategorias=blusas&filter.subcategorias=blusoes&filter.subcategorias=camisetas&filter.subcategorias=jaquetas&filter.subcategorias=regatas&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Blusas a partir de R$ 29,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/19d09c88-30ab-412d-b5dd-295d4515b099-web-2-masculino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/fb9ba9c1-8089-4daa-ae70-16e9d75348fb-web-2-masculino.jpg",
+            "alt": "Shorts a partir de R$19,99",
+            "href": "/esporte/esporte-feminino?sort=release%3Adesc&filter.category-1=esporte&filter.category-2=esporte-feminino&filter.subcategorias=bermudas&filter.subcategorias=short-saias&filter.subcategorias=shorts&filter.subcategorias=macacoes&page=1",
+            "gaEvent": {
+              "promotionName": "Shorts a partir de R$19,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/de1354ef-46c1-424a-988c-0fd144b62d29-web-3-plus-size.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/5a5ab52f-e262-4466-92a9-23ea68e6beb0-web-3-plus-size.jpg",
+            "alt": "Legging a partir de R$29,99",
+            "href": "/esporte/esporte-feminino?sort=release%3Adesc&filter.category-1=esporte&filter.category-2=esporte-feminino&filter.subcategorias=calcas&page=1",
+            "gaEvent": {
+              "promotionName": "Legging a partir de R$29,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/c2f7e216-7cf1-4f9b-85a5-a565a8b3696d-web-4-calcados-e-acessorios-copiar.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/ae03d46e-155f-4d3d-8bbb-5936e8fc8114-web-4-calcados-e-acessorios-copiar.jpg",
+            "alt": "Calçados e Acessórios R$ 15,99",
+            "href": "/5892?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Calçados e Acessórios R$ 15,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        }
+      },
+      "name": "/esporte/esporte-feminino$"
     }
   ],
   "sectionProps": {
