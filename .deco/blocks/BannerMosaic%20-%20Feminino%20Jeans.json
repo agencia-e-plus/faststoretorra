@@ -1,117 +1,118 @@
 {
-	"sectionProps": {
-		"mobile": {
-			"marginTop": "10px",
-			"marginBottom": "0px"
-		},
-		"desktop": {
-			"marginTop": "10px",
-			"marginBottom": "0px"
-		}
-	},
-	"__resolveType": "site/sections/BannerMosaic.tsx",
-	"items": [
-		{
-			"sliderOptions": {
-				"mode": "293x394 | 367x493",
-				"banners": [
-					{
-						"alt": "Novas Modelagens ",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=balloon&modelo=pantalona&modelo=flare&modelo=reta&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/64eeab79-0aab-4c41-8a8b-a0408882c9a5-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/90271ab5-a373-4c5b-818a-f1ea49957ec0-image.avif",
-						"gaEvent": {
-							"promotionName": "Novas Modelagens _jeans_fem_retangulo1"
-						}
-					},
-					{
-						"alt": "Wide Leg Jeans Feminino",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=wide-leg&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/b625d37a-1c37-447d-9c9b-e432d049629c-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/962047f4-3612-40a1-af57-65e1397e7248-image.avif",
-						"gaEvent": {
-							"promotionName": "Wide_leg_Dpto_jeans_fem_retangulo1"
-						}
-					},
-					{
-						"alt": "Cargo Jeans Feminino",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cargo&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/12f19781-0661-4296-922c-436b7d76245a-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/31b40f54-fc50-43a9-957f-0e0d18935344-image.avif",
-						"gaEvent": {
-							"promotionName": "Cargo_Dpto_jeans_feminino_retangulo2"
-						}
-					},
-					{
-						"alt": "Skinny e Cigarrete Jeans Feminino",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cigarrete&modelo=skinny&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/ae1dfd99-00f4-4947-877e-307a0031721b-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/cc5c3cfd-09cd-441b-8d7e-508649372a01-image.avif",
-						"gaEvent": {
-							"promotionName": "Skinny e Cigarrete Dep Jeans Feminino_retangulo3"
-						}
-					},
-					{
-						"alt": "Mom Jeans Feminino",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=mom&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/954cf6c9-696e-4531-bd9e-fce593fbeb94-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/a1d926ba-0769-491a-b63f-49804eec6c60-image.avif",
-						"gaEvent": {
-							"promotionName": "Mom_Dpto_Jeans_Feminino_retangulo4"
-						}
-					},
-					{
-						"alt": "Flare jeans Feminino",
-						"href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=flare&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
-						"desktop": "https://decoims.com/lojastorra-2/2026/09/0ed564cb-1f1e-483d-9ed0-ec7932942de2-image.avif",
-						"mobile": "https://decoims.com/lojastorra-2/2026/09/59b36570-d967-4235-9f87-f0011f8e11d4-image.avif",
-						"gaEvent": {
-							"promotionName": "Flare jeans Feminino_dpto_retangulo5"
-						}
-					}
-				],
-				"infinite": true,
-				"itemsPerDevice": {
-					"tablet": 6,
-					"desktop": 6,
-					"mobile": 2
-				},
-				"arrowControl": {
-					"type": "v4",
-					"hideControls": {
-						"desktop": true
-					}
-				},
-				"dotsControl": {
-					"type": "v1",
-					"hideControls": {
-						"desktop": true
-					}
-				},
-				"center": true
-			},
-			"titleOptions": {
-				"mobile": {
-					"center": true,
-					"uppercase": true,
-					"size": "Grande"
-				},
-				"desktop": {
-					"center": true,
-					"uppercase": true,
-					"size": "Grande"
-				}
-			},
-			"matcherConfig": {
-				"matchers": [
-					{
-						"matcherType": "url",
-						"urlRegex": "/jeans/feminino-jeans$"
-					}
-				]
-			},
-			"name": "Jeans Feminino"
-		}
-	],
-	"name": "BannerMosaic - Feminino Jeans"
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    }
+  },
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "sliderOptions": {
+        "mode": "293x394 | 367x493",
+        "banners": [
+          {
+            "alt": "Novas Modelagens ",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=balloon&modelo=pantalona&modelo=flare&modelo=reta&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/64eeab79-0aab-4c41-8a8b-a0408882c9a5-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/90271ab5-a373-4c5b-818a-f1ea49957ec0-image.avif",
+            "gaEvent": {
+              "promotionName": "Novas Modelagens _jeans_fem_retangulo1"
+            }
+          },
+          {
+            "alt": "Wide Leg Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=wide-leg&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/b625d37a-1c37-447d-9c9b-e432d049629c-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/962047f4-3612-40a1-af57-65e1397e7248-image.avif",
+            "gaEvent": {
+              "promotionName": "Wide_leg_Dpto_jeans_fem_retangulo1"
+            }
+          },
+          {
+            "alt": "Cargo Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cargo&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/12f19781-0661-4296-922c-436b7d76245a-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/31b40f54-fc50-43a9-957f-0e0d18935344-image.avif",
+            "gaEvent": {
+              "promotionName": "Cargo_Dpto_jeans_feminino_retangulo2"
+            }
+          },
+          {
+            "alt": "Skinny e Cigarrete Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=cigarrete&modelo=skinny&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/ae1dfd99-00f4-4947-877e-307a0031721b-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/cc5c3cfd-09cd-441b-8d7e-508649372a01-image.avif",
+            "gaEvent": {
+              "promotionName": "Skinny e Cigarrete Dep Jeans Feminino_retangulo3"
+            }
+          },
+          {
+            "alt": "Mom Jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=mom&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/954cf6c9-696e-4531-bd9e-fce593fbeb94-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/a1d926ba-0769-491a-b63f-49804eec6c60-image.avif",
+            "gaEvent": {
+              "promotionName": "Mom_Dpto_Jeans_Feminino_retangulo4"
+            }
+          },
+          {
+            "alt": "Flare jeans Feminino",
+            "href": "/jeans/feminino-jeans?category-1=jeans&category-2=feminino-jeans&fuzzy=0&operator=and&modelo=flare&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cmodelo&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/09/0ed564cb-1f1e-483d-9ed0-ec7932942de2-image.avif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/09/59b36570-d967-4235-9f87-f0011f8e11d4-image.avif",
+            "gaEvent": {
+              "promotionName": "Flare jeans Feminino_dpto_retangulo5"
+            }
+          }
+        ],
+        "infinite": true,
+        "itemsPerDevice": {
+          "tablet": 6,
+          "desktop": 6,
+          "mobile": 2
+        },
+        "arrowControl": {
+          "type": "v4",
+          "hideControls": {
+            "desktop": true
+          }
+        },
+        "dotsControl": {
+          "type": "v1",
+          "hideControls": {
+            "desktop": true
+          }
+        },
+        "center": true
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "uppercase": true,
+          "size": "Grande"
+        }
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/jeans/feminino-jeans$"
+          }
+        ]
+      },
+      "name": "Jeans Feminino"
+    }
+  ],
+  "name": "BannerMosaic - Feminino Jeans",
+  "skipLazyLoadingSection": true
 }
