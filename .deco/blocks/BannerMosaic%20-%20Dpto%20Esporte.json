@@ -256,6 +256,125 @@
         }
       },
       "name": "/esporte/esporte-feminino$"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-09-16T12:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-10-13T02:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/dia-das-criancas$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "250x350 | 182x255",
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "type": "v2"
+        },
+        "dotsControl": {
+          "type": "v1"
+        },
+        "zoom": true,
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/d7333355-8b0e-41aa-91c0-83d2106e0be4-web-1-feminino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/6c15f36f-6133-42b5-8788-72b77dfbf5b9-web-1-feminino.jpg",
+            "alt": "Camisetas e Regatas  a partir de R$29,99",
+            "href": "/esporte/esporte-masculino/camisetas-polos-e-regatas?page=1",
+            "gaEvent": {
+              "promotionName": "Camisetas e Regatas  a partir de R$29,99_dpto-esporte-feminino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/4f6a1fd5-150a-4a76-a579-19fa8e86579b-web-2-masculino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/4f6a1fd5-150a-4a76-a579-19fa8e86579b-web-2-masculino.jpg",
+            "alt": "Bermudas  a partir de R$19,99",
+            "href": "/esporte/esporte-masculino/shorts-e-bermudas?page=1",
+            "gaEvent": {
+              "promotionName": "Bermudas  a partir de R$19,99_dpto-esporte-masculino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/0716330f-0f6f-4bf5-9b2d-d701077721c9-web-3-calcas.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/0716330f-0f6f-4bf5-9b2d-d701077721c9-web-3-calcas.jpg",
+            "alt": "Calças a partir de R$24,99",
+            "href": "/esporte/esporte-masculino/calcas?page=1",
+            "gaEvent": {
+              "promotionName": "Calças a partir de R$24,99_dpto-esporte-masculino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/019266f0-cf7d-43ba-a1db-e0003f3af1e3-web-4-calcados-e-acessorios-copiar.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/1926dbfd-55e2-419f-b5ad-79e13dabf636-web-4-calcados-e-acessorios-copiar.jpg",
+            "alt": "Calçados e Acessórios R$ 15,99",
+            "href": "/5892?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": "Calçados e Acessórios R$ 15,99_dpto-esporte-masculino"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        }
+      },
+      "name": "/esporte/esporte-masculino$"
     }
   ],
   "sectionProps": {
