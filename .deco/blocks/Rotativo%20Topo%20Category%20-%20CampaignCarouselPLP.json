@@ -56,23 +56,33 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-infantil"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-10T03:00:00.000Z",
-                "matcherType": "date",
-                "end": "2026-09-16T12:00:00.000Z"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-infantil"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-10T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-09-16T12:00:00.000Z"
+                    }
+                  ]
+                }
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
               }
-            ]
-          }
+            }
+          ]
         },
         {
           "__resolveType": "website/flags/multivariate.ts",
@@ -483,14 +493,24 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-bebe-infantil-menino"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-bebe-infantil-menino"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         }
       ],
       "preload": false,
@@ -508,14 +528,24 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-bebe-infantil-menina"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-bebe-infantil-menina"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         }
       ],
       "preload": false,
