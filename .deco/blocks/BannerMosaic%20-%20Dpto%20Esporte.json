@@ -7,15 +7,11 @@
           {
             "start": "2026-09-16T12:00:00.000Z",
             "matcherType": "date",
-            "end": "2026-10-13T02:59:00.000Z"
+            "end": "2026-11-03T12:00:00.000Z"
           },
           {
             "matcherType": "url",
-            "urlRegex": "/dia-das-criancas$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+            "urlRegex": "/esporte$"
           }
         ]
       },
@@ -126,15 +122,11 @@
           {
             "start": "2026-09-16T12:00:00.000Z",
             "matcherType": "date",
-            "end": "2026-10-13T02:59:00.000Z"
+            "end": "2026-11-03T12:00:00.000Z"
           },
           {
             "matcherType": "url",
-            "urlRegex": "/dia-das-criancas$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+            "urlRegex": "/esporte/esporte-feminino$"
           }
         ]
       },
@@ -263,15 +255,11 @@
           {
             "start": "2026-09-16T12:00:00.000Z",
             "matcherType": "date",
-            "end": "2026-10-13T02:59:00.000Z"
+            "end": "2026-11-03T12:00:00.000Z"
           },
           {
             "matcherType": "url",
-            "urlRegex": "/dia-das-criancas$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/infantil$"
+            "urlRegex": "/esporte/esporte-masculino$"
           }
         ]
       },
