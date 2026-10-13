@@ -2,6 +2,9 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
 import { Product, LOW_STOCK_THRESHOLD, getProductPricing, getProductSizes } from '../sdk/vtex/product';
+import { rememberCheckoutOrderForm } from '../sdk/cart/checkoutOrderForm';
+import { fetchCommerceSkuOffer } from '../sdk/cart/commerceOffer';
+import { priceTokenForSku } from '../sdk/cart/priceToken';
 import { buildCartWithQuantity, getItemId, validateCartWithPlatform } from '../sdk/cart/validateCart';
 import { fetchOrderFormSnapshot, snapshotToCart } from '../sdk/cart/fromOrderForm';
 import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
@@ -245,15 +248,20 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 	useOrderFormTotalsStore.getState().setSyncing(true);
 
 	try {
+		if (proposed.id) rememberCheckoutOrderForm(proposed.id);
+
 		let validated = await validateCartWithPlatform(proposed);
 		const current = cartStore.read() as CartProps;
 
-		// On the first add, VTEX can create an empty orderForm before processing
-		// the proposed item. Retry against that new orderForm so the first click
-		// is not lost.
+		// The first anonymous orderForm has no cartEtag, so validateCart returns
+		// it empty and does not add the item. The retry only reaches that orderForm
+		// when checkout.vtex.com is already set — the mutation body id is ignored.
 		if (proposed.items.length > 0 && !proposed.id && validated.items.length === 0 && validated.id) {
+			rememberCheckoutOrderForm(validated.id);
 			validated = await validateCartWithPlatform({ ...proposed, id: validated.id });
 		}
+
+		if (validated.id) rememberCheckoutOrderForm(validated.id);
 
 		if (proposed.items.length > 0 && validated.items.length === 0) {
 			return current;
@@ -312,11 +320,36 @@ const withAddedItem = (cart: CartProps, item: Omit<CartItemProps, 'id'>): CartPr
 	};
 };
 
+type VariantCommercialOffer = {
+	price?: number;
+	listPrice?: number;
+	priceWithTaxes?: number;
+	listPriceWithTaxes?: number;
+	priceToken?: string | null;
+	seller?: { identifier?: string };
+};
+
+const variantOfferForSku = (product: Product, skuId: string): VariantCommercialOffer | undefined => {
+	const variants = product.isVariantOf?.skuVariants?.allVariantProducts ?? [];
+	const variant = variants.find((item) => item.productID === skuId) as
+		| { offers?: { offers?: VariantCommercialOffer[] } }
+		| undefined;
+	const offers = variant?.offers?.offers ?? [];
+	return offers.find((offer) => offer.seller?.identifier === '1') ?? offers[0];
+};
+
 export const parseProduct = (product: Product, selectedSkuId: string, availableQuantity?: number) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
 	const { isVariantOf, image, brand, additionalProperty, gtin } = product;
 	const sizes = getProductSizes(product);
 	const foundSize = sizes.find((size) => size.skuId === selectedSkuId) ?? sizes[0];
+	const variantOffer = variantOfferForSku(product, selectedSkuId);
+	const variantToken = priceTokenForSku(variantOffer?.priceToken, selectedSkuId);
+	const fallbackToken = priceTokenForSku(defaultOffer?.priceToken, selectedSkuId);
+	const priceToken = variantToken ?? fallbackToken;
+	const selectedPrice = variantToken && typeof variantOffer?.price === 'number' ? variantOffer.price : price;
+	const selectedListPrice =
+		variantToken && typeof variantOffer?.listPrice === 'number' ? variantOffer.listPrice : listPrice;
 	const resolvedQuantity =
 		typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD
 			? availableQuantity
@@ -324,13 +357,17 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 
 	const cartItem: Omit<CartItemProps, 'id'> = {
 		quantity: 1,
-		price,
-		listPrice,
-		priceWithTaxes: defaultOffer?.priceWithTaxes ?? price,
-		listPriceWithTaxes: defaultOffer?.listPriceWithTaxes ?? listPrice,
-		priceToken: defaultOffer?.priceToken ?? null,
+		price: selectedPrice,
+		listPrice: selectedListPrice,
+		priceWithTaxes: variantToken
+			? (variantOffer?.priceWithTaxes ?? selectedPrice)
+			: (defaultOffer?.priceWithTaxes ?? selectedPrice),
+		listPriceWithTaxes: variantToken
+			? (variantOffer?.listPriceWithTaxes ?? selectedListPrice)
+			: (defaultOffer?.listPriceWithTaxes ?? selectedListPrice),
+		priceToken,
 		seller: {
-			identifier: defaultOffer?.seller?.identifier ?? '1',
+			identifier: (variantToken ? variantOffer?.seller?.identifier : defaultOffer?.seller?.identifier) ?? '1',
 		},
 		itemOffered: {
 			name: foundSize.size,
@@ -346,6 +383,28 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 	};
 
 	return cartItem;
+};
+
+const alignCartItemOffer = async (item: Omit<CartItemProps, 'id'>): Promise<Omit<CartItemProps, 'id'>> => {
+	if (priceTokenForSku(item.priceToken, item.itemOffered.sku)) return item;
+
+	try {
+		const fresh = await fetchCommerceSkuOffer(item.itemOffered.sku);
+		if (!fresh) return { ...item, priceToken: null };
+
+		return {
+			...item,
+			price: fresh.price,
+			listPrice: fresh.listPrice,
+			priceWithTaxes: fresh.price,
+			listPriceWithTaxes: fresh.listPrice,
+			priceToken: fresh.priceToken,
+			seller: { identifier: fresh.sellerId || item.seller.identifier },
+		};
+	} catch (error) {
+		console.error(error);
+		return { ...item, priceToken: null };
+	}
 };
 
 export function useCart() {
@@ -396,7 +455,10 @@ export function useCart() {
 
 			const quantityBefore = existing?.quantity ?? 0;
 
-			const result = await enqueue(() => commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)));
+			const result = await enqueue(async () => {
+				const aligned = await alignCartItemOffer(cartItem);
+				return commitProposed(withAddedItem(cartStore.read() as CartProps, aligned));
+			});
 
 			const confirmedItem = result.items.find(
 				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,

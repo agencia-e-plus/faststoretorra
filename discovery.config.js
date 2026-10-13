@@ -149,6 +149,9 @@ async function loadPublicCsvRedirects() {
 	return redirects;
 }
 
+const COMMERCE_STORE_ID = process.env.NEXT_PUBLIC_STORE_ID || 'torratorra';
+const COMMERCE_ENVIRONMENT = 'vtexcommercestable';
+
 module.exports = {
 	// Content Platform (FastStore v4). Schema/content push comes after build passes.
 	contentSource: {
@@ -182,9 +185,9 @@ module.exports = {
 		// Conta de comércio (catálogo, busca, sessão, login, promoções e clusters).
 		// O CMS continua em `contentSource.project: torrafaststore`.
 		// No WebOps, `NEXT_PUBLIC_STORE_ID` sobrescreve este fallback.
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
+		storeId: COMMERCE_STORE_ID,
 		workspace: 'master',
-		environment: 'vtexcommercestable',
+		environment: COMMERCE_ENVIRONMENT,
 		hideUnavailableItems: true,
 		incrementAddress: false,
 		subDomainPrefix: ['www'],
@@ -327,6 +330,12 @@ module.exports = {
 			{
 				source: '/.well-known/apple-app-site-association',
 				destination: '/apple-app-site-association.txt',
+			},
+			// A busca em /api/intelligent-search ainda assina o priceToken na conta
+			// antiga. Esta rota lê a conta de comércio (storeId) para o SKU clicado.
+			{
+				source: '/api/commerce-offer',
+				destination: `https://${COMMERCE_STORE_ID}.${COMMERCE_ENVIRONMENT}.com.br/api/intelligent-search/v1/product-search/trade-policy/1`,
 			},
 		],
 	}),
