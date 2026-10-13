@@ -744,29 +744,6 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-08-03T12:00:00.000Z",
-                "end": "2026-11-02T02:59:00.000Z"
-              },
-              {
-                "id": "165",
-                "matcherType": "cluster",
-                "value": "201"
-              }
-            ]
-          },
-          "label": "3 por R$29,99",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
                 "start": "2026-09-16T12:00:00.000Z",
                 "end": "2026-09-21T02:59:00.000Z"
               },
