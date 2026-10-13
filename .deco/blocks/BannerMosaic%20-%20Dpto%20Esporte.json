@@ -1,0 +1,135 @@
+{
+  "__resolveType": "site/sections/BannerMosaic.tsx",
+  "items": [
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-09-16T12:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-10-13T02:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/dia-das-criancas$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/infantil$"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "mode": "250x350 | 182x255",
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 5
+        },
+        "arrowControl": {
+          "type": "v2"
+        },
+        "dotsControl": {
+          "type": "v1"
+        },
+        "zoom": true,
+        "banners": [
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/64c0a3bf-d5cb-4648-ac1a-36f91fbef6cf-web-1-feminino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/64c0a3bf-d5cb-4648-ac1a-36f91fbef6cf-web-1-feminino.jpg",
+            "alt": "Feminino a partir R$ 19,99",
+            "href": "/esporte/esporte-feminino?page=1",
+            "gaEvent": {
+              "promotionName": "Feminino a partir R$ 19,99_dpto-esporte"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/87269075-1322-4d3b-9d36-ec276e76e85a-web-2-masculino.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/b7e4e232-e525-49c6-ae87-ca56ec28630d-web-2-masculino.jpg",
+            "alt": "Masculino a partir R$ 19,99",
+            "href": "/esporte/esporte-masculino?page=1",
+            "gaEvent": {
+              "promotionName": "Masculino a partir R$ 19,99_dpto-esporte"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/d79b08de-c946-4120-b3c7-128d1472317c-web-3-plus-size.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/37198bd6-5b2a-4eec-9a50-a2fd02ce2de5-web-3-plus-size.jpg",
+            "alt": "Plus Size Feminino a partir R$ 35,99",
+            "href": "/esporte/esporte-plus-feminino?page=1",
+            "gaEvent": {
+              "promotionName": "Plus Size Feminino a partir R$ 35,99_dpto-esporte"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/10/2b4d9c7d-fbb4-4612-86d6-c83e4ba1e213-web-4-calcados-e-acessorios.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/10/faa126ab-1b36-46d8-95a0-0247f08514e2-web-4-calcados-e-acessorios.jpg",
+            "alt": " Calçados e Acessórios a partir R$ 15,99",
+            "href": "/5892?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+            "gaEvent": {
+              "promotionName": " Calçados e Acessórios a partir R$ 15,99_dpto-esporte"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-10-13T12:00:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-03T12:00:00.000Z"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        }
+      }
+    }
+  ],
+  "sectionProps": {
+    "desktop": {
+      "marginTop": "40px",
+      "marginBottom": "30px"
+    },
+    "mobile": {
+      "marginTop": "40px",
+      "marginBottom": "30px"
+    }
+  },
+  "name": "BannerMosaic - Dpto Esporte",
+  "skipLazyLoadingSection": true
+}
