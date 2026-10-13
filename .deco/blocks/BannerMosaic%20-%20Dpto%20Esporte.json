@@ -117,7 +117,8 @@
           "center": true,
           "size": "Grande"
         }
-      }
+      },
+      "name": "/esporte$"
     }
   ],
   "sectionProps": {
