@@ -820,10 +820,10 @@ function readDraftPointer(request) {
   const param = draftParam(request);
   if (param === DRAFT_OFF)
     return null;
-  if (param)
+  if (param && parseDraftPointer(param) !== null)
     return param;
   const cookie = readCookie(request.headers.get("cookie"), DRAFT_COOKIE);
-  return cookie && cookie !== DRAFT_OFF ? cookie : null;
+  return cookie && parseDraftPointer(cookie) !== null ? cookie : null;
 }
 function draftCookieFor(request) {
   const param = draftParam(request);
