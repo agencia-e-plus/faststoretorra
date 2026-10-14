@@ -182,7 +182,7 @@ module.exports = {
 		// Conta de comércio (catálogo, busca, sessão, login, promoções e clusters).
 		// O CMS continua em `contentSource.project: torrafaststore`.
 		// No WebOps, `NEXT_PUBLIC_STORE_ID` sobrescreve este fallback.
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorraa',
+		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
 		workspace: 'master',
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,
