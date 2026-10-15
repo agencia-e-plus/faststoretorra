@@ -1480,110 +1480,110 @@
   resolved "https://registry.npmjs.org/@faststore/api/-/api-4.9.2.tgz"
   integrity sha512-K6OJ7WoeK0H6v21/piSzQG6x23r5/LdBAuqECtXFIl3znyFQrPeVBh4uQ1b9urJ/SlEoINKlCfoxkh+A5lBQGA==
   dependencies:
+    "@graphql-tools/load-files" "^7.0.0"
+    "@graphql-tools/merge" "9.1.1"
+    "@graphql-tools/schema" "10.0.25"
+    "@graphql-tools/utils" "10.10.1"
     cookie "^0.7.0"
-    p-limit "^3.1.0"
     dataloader "^2.1.0"
-    sanitize-html "^2.11.0"
     fast-deep-equal "^3.1.3"
     isomorphic-unfetch "^3.1.0"
-    "@graphql-tools/merge" "9.1.1"
-    "@graphql-tools/utils" "10.10.1"
-    "@graphql-tools/schema" "10.0.25"
-    "@graphql-tools/load-files" "^7.0.0"
+    p-limit "^3.1.0"
+    sanitize-html "^2.11.0"
 
 "@faststore/cli@^4.9.2":
   version "4.9.2"
   resolved "https://registry.npmjs.org/@faststore/cli/-/cli-4.9.2.tgz"
   integrity sha512-GdUcLC5NRGdsf+K2rLqKYea179nuh09XRPpc2rwdAdelkECLU4W479IzpNfPmxgdwkn88sBbSY6/ty06biNyRg==
   dependencies:
-    ora "5.4.1"
-    chalk "~4.1.2"
-    degit "^2.8.4"
-    oclif "^4"
-    dotenv "^16.4.5"
-    globby "^15.0.0"
-    chokidar "^3.5.3"
-    fs-extra "^11"
-    prettier "^3.1.0"
     "@antfu/ni" "0.21.12"
-    "@oclif/core" "^4"
     "@faststore/api" "4.9.2"
     "@faststore/core" "4.9.2"
-    "@inquirer/prompts" "^7.10.1"
-    "@oclif/plugin-help" "^6"
-    "@vtex/faststore-sdk" "0.1.1-canary.5"
     "@graphql-codegen/cli" "6.1.1"
     "@graphql-tools/merge" "9.1.1"
     "@graphql-tools/utils" "10.10.1"
+    "@inquirer/prompts" "^7.10.1"
+    "@oclif/core" "^4"
+    "@oclif/plugin-help" "^6"
     "@oclif/plugin-not-found" "^3"
+    "@vtex/faststore-sdk" "0.1.1-canary.5"
+    chalk "~4.1.2"
+    chokidar "^3.5.3"
+    degit "^2.8.4"
+    dotenv "^16.4.5"
+    fs-extra "^11"
+    globby "^15.0.0"
+    oclif "^4"
+    ora "5.4.1"
+    prettier "^3.1.0"
 
 "@faststore/components@4.9.2":
   version "4.9.2"
   resolved "https://registry.npmjs.org/@faststore/components/-/components-4.9.2.tgz"
   integrity sha512-eLjSXSHRsDul3RBtTeVYBsm/s/wfLVMXHroE72bByd2dgyeswRqZpQ/D0t4xi/NaLW+yC3K5EmvRQa+tUX31Gw==
   dependencies:
-    react-swipeable "^7.0.0"
     react-intersection-observer "^8.32.5"
+    react-swipeable "^7.0.0"
 
 "@faststore/core@4.9.2":
   version "4.9.2"
   resolved "https://registry.npmjs.org/@faststore/core/-/core-4.9.2.tgz"
   integrity sha512-NXCoAqHSykij/bTjbYYiN4qJgNOV7Uaqd+trjRhYkc2Xf/rkascLSTWtzIRmTam9kVK7O/s8/WMYC+JQ4sdgtw==
   dependencies:
-    swr "^2.2.5"
-    jose "^6.2.3"
-    next "^16.2.6"
-    sass "^1.97.0"
-    sharp "^0.32.6"
-    cookie "^0.7.0"
-    lexical "^0.34.0"
-    postcss "^8.4.4"
-    fs-extra "^10.1.0"
-    next-seo "^6.6.0"
-    prettier "^2.2.0"
     "@antfu/ni" "0.21.12"
-    "@lhci/cli" "^0.15.1"
-    deepmerge "^4.3.1"
-    css-loader "^6.7.1"
-    idb-keyval "^5.1.3"
-    sass-loader "^12.6.0"
-    "@types/react" "^18.3.27"
-    autoprefixer "^10.4.0"
-    style-loader "^3.3.1"
     "@envelop/core" "^5"
+    "@envelop/graphql-jit" "^11"
+    "@envelop/parser-cache" "^10"
+    "@envelop/validation-cache" "^10"
+    "@faststore/api" "4.9.2"
+    "@faststore/diagnostics" "4.9.2"
+    "@faststore/lighthouse" "4.9.2"
+    "@faststore/sdk" "4.9.2"
     "@faststore/ui" "4.9.2"
+    "@graphql-codegen/cli" "6.1.1"
+    "@graphql-codegen/client-preset" "4.2.6"
+    "@graphql-codegen/typescript" "4.0.7"
+    "@graphql-codegen/typescript-operations" "4.2.1"
+    "@graphql-tools/load-files" "^7.0.0"
+    "@graphql-tools/merge" "9.1.1"
+    "@graphql-tools/schema" "10.0.25"
+    "@graphql-tools/utils" "10.10.1"
+    "@graphql-typed-document-node/core" "^3.2.0"
     "@lexical/code" "^0.34.0"
+    "@lexical/headless" "^0.34.0"
     "@lexical/html" "^0.34.0"
     "@lexical/link" "^0.34.0"
     "@lexical/list" "^0.34.0"
-    "@faststore/api" "4.9.2"
-    "@faststore/sdk" "4.9.2"
     "@lexical/react" "^0.34.0"
+    "@lexical/rich-text" "^0.34.0"
+    "@lhci/cli" "^0.15.1"
+    "@qwik.dev/partytown" "^0.14.0"
+    "@types/react" "^18.3.27"
+    "@vtex/client-cms" "^0.2.16"
     "@vtex/client-cp" "0.6.0"
+    "@vtex/prettier-config" "1.0.0"
+    autoprefixer "^10.4.0"
+    cookie "^0.7.0"
+    css-loader "^6.7.1"
+    deepmerge "^4.3.1"
     draftjs-to-html "^0.9.1"
     fast-deep-equal "^3.1.3"
-    "@vtex/client-cms" "^0.2.16"
-    "@lexical/headless" "^0.34.0"
-    "@lexical/rich-text" "^0.34.0"
+    fs-extra "^10.1.0"
+    idb-keyval "^5.1.3"
     isomorphic-unfetch "^3.1.0"
-    "@qwik.dev/partytown" "^0.14.0"
-    "@envelop/graphql-jit" "^11"
-    "@graphql-codegen/cli" "6.1.1"
-    "@graphql-tools/merge" "9.1.1"
-    "@graphql-tools/utils" "10.10.1"
-    "@envelop/parser-cache" "^10"
-    "@faststore/lighthouse" "4.9.2"
-    "@graphql-tools/schema" "10.0.25"
-    "@vtex/prettier-config" "1.0.0"
-    "@faststore/diagnostics" "4.9.2"
-    use-sync-external-store "^1.6.0"
-    "@envelop/validation-cache" "^10"
-    "@graphql-tools/load-files" "^7.0.0"
-    "@graphql-codegen/typescript" "4.0.7"
+    jose "^6.2.3"
+    lexical "^0.34.0"
+    next "^16.2.6"
+    next-seo "^6.6.0"
+    postcss "^8.4.4"
+    prettier "^2.2.0"
     react-intersection-observer "^8.32.5"
-    "@graphql-codegen/client-preset" "4.2.6"
-    "@graphql-typed-document-node/core" "^3.2.0"
-    "@graphql-codegen/typescript-operations" "4.2.1"
+    sass "^1.97.0"
+    sass-loader "^12.6.0"
+    sharp "^0.32.6"
+    style-loader "^3.3.1"
+    swr "^2.2.5"
+    use-sync-external-store "^1.6.0"
 
 "@faststore/diagnostics@4.9.2":
   version "4.9.2"
@@ -1593,14 +1593,14 @@
     "@grpc/grpc-js" "^1.14.4"
     "@opentelemetry/api" "^1.9.0"
     "@opentelemetry/api-logs" "^0.219.0"
-    "@opentelemetry/sdk-logs" "^0.219.0"
-    "@opentelemetry/sdk-node" "^0.219.0"
-    "@opentelemetry/resources" "^2.8.0"
-    "@opentelemetry/sdk-trace-node" "^2.8.0"
-    "@opentelemetry/instrumentation-http" "^0.219.0"
-    "@opentelemetry/instrumentation-undici" "^0.29.0"
     "@opentelemetry/exporter-logs-otlp-grpc" "^0.219.0"
     "@opentelemetry/exporter-trace-otlp-grpc" "^0.219.0"
+    "@opentelemetry/instrumentation-http" "^0.219.0"
+    "@opentelemetry/instrumentation-undici" "^0.29.0"
+    "@opentelemetry/resources" "^2.8.0"
+    "@opentelemetry/sdk-logs" "^0.219.0"
+    "@opentelemetry/sdk-node" "^0.219.0"
+    "@opentelemetry/sdk-trace-node" "^2.8.0"
 
 "@faststore/lighthouse@4.9.2":
   version "4.9.2"
@@ -1612,20 +1612,20 @@
   resolved "https://registry.npmjs.org/@faststore/sdk/-/sdk-4.9.2.tgz"
   integrity sha512-Ck3zWYh4bQBGVnqQi/Bw5yeAbLX8t+uBb2Tx/soaY3ay8j4MYTFQyNi52qMjQ8EZeg7ZefWbvcpz5dZwJKzZAg==
   dependencies:
-    zustand "^5.0.5"
-    idb-keyval "^6"
     fast-deep-equal "^3.1.3"
+    idb-keyval "^6"
+    zustand "^5.0.5"
 
 "@faststore/ui@4.9.2":
   version "4.9.2"
   resolved "https://registry.npmjs.org/@faststore/ui/-/ui-4.9.2.tgz"
   integrity sha512-rffPSW/mVvo1COazZMmfiHMQuRIiTV8Rj7PoN41I/MLHdwvViOXGxoNVfzx/KKaNLE08ST+xnC+GhCHYKcu7tA==
   dependencies:
-    tabbable "5.2.1"
-    include-media "^2.0.0"
-    react-swipeable "^7.0.0"
-    modern-normalize "^1.1.0"
     "@faststore/components" "4.9.2"
+    include-media "^2.0.0"
+    modern-normalize "^1.1.0"
+    react-swipeable "^7.0.0"
+    tabbable "5.2.1"
 
 "@floating-ui/core@^1.7.5":
   version "1.7.5"
@@ -3179,8 +3179,8 @@
   resolved "https://registry.npmjs.org/@opentelemetry/configuration/-/configuration-0.219.0.tgz"
   integrity sha512-wXZUYv4ngu43nA4WEhuXNacm46LW+17LRM8nKyIhBzroRA24PBYjMnakwzR/w777nFUB5xlgsYTTeuXxumZM1Q==
   dependencies:
-    yaml "^2.0.0"
     "@opentelemetry/core" "2.8.0"
+    yaml "^2.0.0"
 
 "@opentelemetry/context-async-hooks@2.8.0":
   version "2.8.0"
@@ -3213,34 +3213,34 @@
   dependencies:
     "@grpc/grpc-js" "^1.14.3"
     "@opentelemetry/core" "2.8.0"
-    "@opentelemetry/sdk-logs" "0.219.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
     "@opentelemetry/otlp-grpc-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/sdk-logs" "0.219.0"
 
 "@opentelemetry/exporter-logs-otlp-http@0.219.0":
   version "0.219.0"
   resolved "https://registry.npmjs.org/@opentelemetry/exporter-logs-otlp-http/-/exporter-logs-otlp-http-0.219.0.tgz"
   integrity sha512-mhl2HL6GmZI8b8PwPfqMws/5ovJfbRTxwc9Y5agVVHiQ+e5SL1btsFr/kJDgt7YCexDtsUn5HAreHQO9szFS0A==
   dependencies:
-    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/api-logs" "0.219.0"
-    "@opentelemetry/sdk-logs" "0.219.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/sdk-logs" "0.219.0"
 
 "@opentelemetry/exporter-logs-otlp-proto@0.219.0":
   version "0.219.0"
   resolved "https://registry.npmjs.org/@opentelemetry/exporter-logs-otlp-proto/-/exporter-logs-otlp-proto-0.219.0.tgz"
   integrity sha512-Ayw4Gf71PS9jhBVaYywa4WsajnqfDehMkTdVH3TSAVHqPcsAv/AhH/wTNRYNt99szeYr6Gbd/D6RjZD77wAxHg==
   dependencies:
-    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/api-logs" "0.219.0"
-    "@opentelemetry/sdk-logs" "0.219.0"
-    "@opentelemetry/resources" "2.8.0"
-    "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/resources" "2.8.0"
+    "@opentelemetry/sdk-logs" "0.219.0"
+    "@opentelemetry/sdk-trace-base" "2.8.0"
 
 "@opentelemetry/exporter-metrics-otlp-grpc@0.219.0":
   version "0.219.0"
@@ -3249,12 +3249,12 @@
   dependencies:
     "@grpc/grpc-js" "^1.14.3"
     "@opentelemetry/core" "2.8.0"
-    "@opentelemetry/resources" "2.8.0"
-    "@opentelemetry/sdk-metrics" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/exporter-metrics-otlp-http" "0.219.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
     "@opentelemetry/otlp-grpc-exporter-base" "0.219.0"
-    "@opentelemetry/exporter-metrics-otlp-http" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/resources" "2.8.0"
+    "@opentelemetry/sdk-metrics" "2.8.0"
 
 "@opentelemetry/exporter-metrics-otlp-http@0.219.0":
   version "0.219.0"
@@ -3262,10 +3262,10 @@
   integrity sha512-6CaDRbMVHZSDWzNXwrR8y/H4B/Z1eMNnkHiPQlTx3Ojz2OHY4X/aff/UC4P/3pHUQSuTfi3oh2UsPPZppw+Vrg==
   dependencies:
     "@opentelemetry/core" "2.8.0"
+    "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/resources" "2.8.0"
     "@opentelemetry/sdk-metrics" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
-    "@opentelemetry/otlp-exporter-base" "0.219.0"
 
 "@opentelemetry/exporter-metrics-otlp-proto@0.219.0":
   version "0.219.0"
@@ -3273,11 +3273,11 @@
   integrity sha512-DUS7XyIiEnoeccQUvuKy0G2/YqeKhpN8FVIrGbrLNIVMj10yeIFLRzRv0tibCI2kXXvlTTABVexGAk78wHk2ug==
   dependencies:
     "@opentelemetry/core" "2.8.0"
+    "@opentelemetry/exporter-metrics-otlp-http" "0.219.0"
+    "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/resources" "2.8.0"
     "@opentelemetry/sdk-metrics" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
-    "@opentelemetry/otlp-exporter-base" "0.219.0"
-    "@opentelemetry/exporter-metrics-otlp-http" "0.219.0"
 
 "@opentelemetry/exporter-prometheus@0.219.0":
   version "0.219.0"
@@ -3296,11 +3296,11 @@
   dependencies:
     "@grpc/grpc-js" "^1.14.3"
     "@opentelemetry/core" "2.8.0"
-    "@opentelemetry/resources" "2.8.0"
-    "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
     "@opentelemetry/otlp-grpc-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
+    "@opentelemetry/resources" "2.8.0"
+    "@opentelemetry/sdk-trace-base" "2.8.0"
 
 "@opentelemetry/exporter-trace-otlp-http@0.219.0":
   version "0.219.0"
@@ -3308,10 +3308,10 @@
   integrity sha512-9t6SvBXXBEjOBcIzgozvBbd3jWrv3Gt3ngGhl1fhdZ/zRc7oZDVOFEqbi2zlBpW9BXhgDMKv422J0DL/3iQWfw==
   dependencies:
     "@opentelemetry/core" "2.8.0"
+    "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/resources" "2.8.0"
     "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
-    "@opentelemetry/otlp-exporter-base" "0.219.0"
 
 "@opentelemetry/exporter-trace-otlp-proto@0.219.0":
   version "0.219.0"
@@ -3319,10 +3319,10 @@
   integrity sha512-lF/LUBfhOFmxJa+SQsLN7ziV4MHa2pyKgOM6JNehSOfU+npjM4gwm9oIKEJrzrWcexMcqydiyoFy0XCb1Ql3wQ==
   dependencies:
     "@opentelemetry/core" "2.8.0"
+    "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/resources" "2.8.0"
     "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
-    "@opentelemetry/otlp-exporter-base" "0.219.0"
 
 "@opentelemetry/exporter-zipkin@2.8.0":
   version "2.8.0"
@@ -3339,19 +3339,19 @@
   resolved "https://registry.npmjs.org/@opentelemetry/instrumentation/-/instrumentation-0.219.0.tgz"
   integrity sha512-X5t7I8GyIO9rmGHwoedZLREpQqrF1WW2nxzNNym6HOKpFiE+rvqV3ngC0xcZVO2YwIGf3KKmRdWrYwdwz3H9RQ==
   dependencies:
+    "@opentelemetry/api-logs" "0.219.0"
     import-in-the-middle "^3.0.0"
     require-in-the-middle "^8.0.0"
-    "@opentelemetry/api-logs" "0.219.0"
 
 "@opentelemetry/instrumentation-http@^0.219.0":
   version "0.219.0"
   resolved "https://registry.npmjs.org/@opentelemetry/instrumentation-http/-/instrumentation-http-0.219.0.tgz"
   integrity sha512-nNt1fqpyah/OKjNHdEOu8xLwISppRU2qJuF8aR+fCcftVwdFkPgtworBLA+TI1HU2iF508jcQBF2gerWczJAXg==
   dependencies:
-    forwarded-parse "2.1.2"
     "@opentelemetry/core" "2.8.0"
     "@opentelemetry/instrumentation" "0.219.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
+    forwarded-parse "2.1.2"
 
 "@opentelemetry/instrumentation-undici@^0.29.0":
   version "0.29.0"
@@ -3377,18 +3377,18 @@
   dependencies:
     "@grpc/grpc-js" "^1.14.3"
     "@opentelemetry/core" "2.8.0"
-    "@opentelemetry/otlp-transformer" "0.219.0"
     "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-transformer" "0.219.0"
 
 "@opentelemetry/otlp-transformer@0.219.0":
   version "0.219.0"
   resolved "https://registry.npmjs.org/@opentelemetry/otlp-transformer/-/otlp-transformer-0.219.0.tgz"
   integrity sha512-aaYKAyXhw9VchKZVGOopD3Gw/kPsyrX2c6IQ0AW32mTjqmZOh5Y6Gf5OYqTNqVktAeBjmFinhyFaCwW6GYK9YQ==
   dependencies:
-    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/api-logs" "0.219.0"
-    "@opentelemetry/sdk-logs" "0.219.0"
+    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/resources" "2.8.0"
+    "@opentelemetry/sdk-logs" "0.219.0"
     "@opentelemetry/sdk-metrics" "2.8.0"
     "@opentelemetry/sdk-trace-base" "2.8.0"
 
@@ -3427,8 +3427,8 @@
   resolved "https://registry.npmjs.org/@opentelemetry/sdk-logs/-/sdk-logs-0.219.0.tgz"
   integrity sha512-s6lTKRakaPClvKoWHRChxnXjDMkM/TQ30ff78jN6EBGf7MI7VzANE5PU3f4z9qDUudWjvZjOLHG0rBnBKYvoXA==
   dependencies:
-    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/api-logs" "0.219.0"
+    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/resources" "2.8.0"
     "@opentelemetry/semantic-conventions" "^1.29.0"
 
@@ -3445,32 +3445,32 @@
   resolved "https://registry.npmjs.org/@opentelemetry/sdk-node/-/sdk-node-0.219.0.tgz"
   integrity sha512-NWLpWLEb8gV3+JBHYoIrktbM385wyHpRJoh3J/4Q52d4PR+AlPMNGJT3DzBUrDSUEVbKAXoHR+EDAPxtiNcj8g==
   dependencies:
-    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/api-logs" "0.219.0"
-    "@opentelemetry/sdk-logs" "0.219.0"
-    "@opentelemetry/resources" "2.8.0"
-    "@opentelemetry/sdk-metrics" "2.8.0"
     "@opentelemetry/configuration" "0.219.0"
-    "@opentelemetry/propagator-b3" "2.8.0"
-    "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/sdk-trace-node" "2.8.0"
-    "@opentelemetry/exporter-zipkin" "2.8.0"
-    "@opentelemetry/instrumentation" "0.219.0"
-    "@opentelemetry/propagator-jaeger" "2.8.0"
-    "@opentelemetry/otlp-exporter-base" "0.219.0"
     "@opentelemetry/context-async-hooks" "2.8.0"
-    "@opentelemetry/exporter-prometheus" "0.219.0"
-    "@opentelemetry/semantic-conventions" "^1.29.0"
+    "@opentelemetry/core" "2.8.0"
     "@opentelemetry/exporter-logs-otlp-grpc" "0.219.0"
     "@opentelemetry/exporter-logs-otlp-http" "0.219.0"
-    "@opentelemetry/otlp-grpc-exporter-base" "0.219.0"
     "@opentelemetry/exporter-logs-otlp-proto" "0.219.0"
-    "@opentelemetry/exporter-trace-otlp-grpc" "0.219.0"
-    "@opentelemetry/exporter-trace-otlp-http" "0.219.0"
-    "@opentelemetry/exporter-trace-otlp-proto" "0.219.0"
     "@opentelemetry/exporter-metrics-otlp-grpc" "0.219.0"
     "@opentelemetry/exporter-metrics-otlp-http" "0.219.0"
     "@opentelemetry/exporter-metrics-otlp-proto" "0.219.0"
+    "@opentelemetry/exporter-prometheus" "0.219.0"
+    "@opentelemetry/exporter-trace-otlp-grpc" "0.219.0"
+    "@opentelemetry/exporter-trace-otlp-http" "0.219.0"
+    "@opentelemetry/exporter-trace-otlp-proto" "0.219.0"
+    "@opentelemetry/exporter-zipkin" "2.8.0"
+    "@opentelemetry/instrumentation" "0.219.0"
+    "@opentelemetry/otlp-exporter-base" "0.219.0"
+    "@opentelemetry/otlp-grpc-exporter-base" "0.219.0"
+    "@opentelemetry/propagator-b3" "2.8.0"
+    "@opentelemetry/propagator-jaeger" "2.8.0"
+    "@opentelemetry/resources" "2.8.0"
+    "@opentelemetry/sdk-logs" "0.219.0"
+    "@opentelemetry/sdk-metrics" "2.8.0"
+    "@opentelemetry/sdk-trace-base" "2.8.0"
+    "@opentelemetry/sdk-trace-node" "2.8.0"
+    "@opentelemetry/semantic-conventions" "^1.29.0"
 
 "@opentelemetry/sdk-trace@2.10.0":
   version "2.10.0"
@@ -3505,9 +3505,9 @@
   resolved "https://registry.npmjs.org/@opentelemetry/sdk-trace-node/-/sdk-trace-node-2.8.0.tgz"
   integrity sha512-nZt9OGufioAc3AfoLTqA9bsAeaMJAictYDdI2VcNQ+PmT+3rfKjAZDZvgPfd8VPX0O5Bw1hdQF6kDK8VSpZiWg==
   dependencies:
+    "@opentelemetry/context-async-hooks" "2.8.0"
     "@opentelemetry/core" "2.8.0"
     "@opentelemetry/sdk-trace-base" "2.8.0"
-    "@opentelemetry/context-async-hooks" "2.8.0"
 
 "@opentelemetry/sdk-trace-node@^2.8.0":
   version "2.10.0"
@@ -7207,8 +7207,8 @@ import-in-the-middle@^3.0.0:
   resolved "https://registry.npmjs.org/import-in-the-middle/-/import-in-the-middle-3.5.2.tgz"
   integrity sha512-WseIA/4o56+GYO3RmlOPvejYi771OFeJEeK/ejROsr9bdjW+E5NXTOD1Di8TL40Qgg3JJX9aa97Hf8iiSVIKZw==
   dependencies:
-    es-module-lexer "^3.0.2"
     cjs-module-lexer "^2.2.0"
+    es-module-lexer "^3.0.2"
     module-details-from-path "^1.0.4"
 
 import-lazy@^2.1.0:
