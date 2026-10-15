@@ -42,6 +42,17 @@ export type SearchSort = SearchState['sort'];
 const DEFAULT_ITEMS_PER_PAGE = 24;
 const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
 
+/** A listagem usa infinite scroll; ao mudar filtro o usuário pode estar no meio da página. */
+function scrollPageToTop() {
+	if (typeof window === 'undefined') return;
+	const root = document.documentElement;
+	const previous = root.style.scrollBehavior;
+	// O CSS global usa scroll-behavior: smooth; `auto` herdaria a animação.
+	root.style.scrollBehavior = 'auto';
+	window.scrollTo(0, 0);
+	root.style.scrollBehavior = previous;
+}
+
 export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoading: true,
 	isLoadingMore: false,
@@ -400,6 +411,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet, unique = false) => {
 			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -413,6 +425,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet) => {
 			const newSelectedFacets = coreRemoveFacet(selectedFacets, facet);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -424,6 +437,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const removeAllFacets = useCallback(() => {
 		setFetchPage(null);
+		scrollPageToTop();
 		setState({
 			...state,
 			selectedFacets: defaultSelectedFacets,
@@ -434,6 +448,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const setRangeFacet = useCallback(
 		(facetKey: string, min: number, max: number) => {
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: coreSetFacet(
@@ -454,6 +469,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			);
 
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: existing
