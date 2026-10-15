@@ -34,7 +34,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "^/feminino/moletons$"
+            "urlRegex": "/feminino/moletons$"
           }
         ]
       },
@@ -3282,5 +3282,7 @@
     }
   ],
   "__resolveType": "site/sections/SearchResult.tsx",
-  "name": "SearchResult - Category"
+  "name": "SearchResult - Category",
+  "skipLazyLoadingSection": true,
+  "priceFilter": "ranges"
 }

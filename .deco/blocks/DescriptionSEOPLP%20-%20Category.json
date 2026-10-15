@@ -1816,5 +1816,6 @@
     }
   ],
   "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
-  "name": "DescriptionSEOPLP - Category"
+  "name": "DescriptionSEOPLP - Category",
+  "skipLazyLoadingSection": true
 }
