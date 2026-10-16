@@ -250,7 +250,12 @@
       "searchProps": {
         "first": 36,
         "sort": "release_desc"
-      }
+      },
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges",
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true
     },
     {
       "__resolveType": "footer",
