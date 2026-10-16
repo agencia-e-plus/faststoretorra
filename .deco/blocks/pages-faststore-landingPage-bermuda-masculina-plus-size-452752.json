@@ -153,7 +153,18 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "site/sections/SizeLinks.tsx"
+      "__resolveType": "site/sections/SizeLinks.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
     }
   ],
   "seo": {
