@@ -28,8 +28,8 @@ import {
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
-import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
 import { formatPriceFacetValue, priceFacetValuesMatch } from '../sdk/vtex/search/priceFacet';
+import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
@@ -209,9 +209,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			itemsPerPage,
 		);
 
-		// Template Search do FastStore materializa score_desc; Deco/PLP usam release_desc.
-		// Só força o default da loja quando a URL de entrada não trazia sort explícito.
-		if (pageKind === 'search' && !landingSearchHadSort()) {
+		// O template /s do core grava `sort=score_desc` via history.replaceState antes do
+		// chunk da SearchResult carregar em produção. `window.location` já vem poluído;
+		// `asPath` do Next não é atualizado por esse replace, então é a URL de entrada.
+		const explicitSort = normalizeSearchSort(new URL(asPath, 'http://localhost').searchParams.get('sort'));
+		if (pageKind === 'search' && !explicitSort) {
 			initialState.sort = DEFAULT_PLP_SORT;
 		}
 
@@ -232,7 +234,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 					: {}),
 			});
 		}
-	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
+	}, [asPath, searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
 
 	const pageFromUrl = useMemo(() => {
 		const url = new URL(asPath, 'http://localhost');
