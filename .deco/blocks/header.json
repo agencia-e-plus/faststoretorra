@@ -3031,7 +3031,7 @@
           {
             "label": {
               "text": "Maquiagem",
-              "url": "beleza/maquiagem",
+              "url": "/beleza/maquiagem",
               "highlightType": "regular"
             },
             "children": [
