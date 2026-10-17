@@ -451,6 +451,1434 @@
 		{
 			"id": "draft-preview",
 			"path": "/institucional/quem-somos?__draft=localhost:4681/api/parity/decofile/store/main@v1"
+		},
+		{
+			"id": "pb-algodao-peruano",
+			"path": "/algodao-peruano",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-amarelo",
+			"path": "/amarelo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-analogy",
+			"path": "/analogy",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-andreza",
+			"path": "/andreza",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-azul",
+			"path": "/azul",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-bandas-musicais",
+			"path": "/bandas-musicais",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-barbie",
+			"path": "/barbie",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-feminino",
+			"path": "/basicos/feminino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-feminino-tricos",
+			"path": "/basicos/feminino/tricos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-feminino-vestidos",
+			"path": "/basicos/feminino/vestidos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-infantil",
+			"path": "/basicos/infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-infantil-bebe",
+			"path": "/basicos/infantil/bebe",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-infantil-juvenil",
+			"path": "/basicos/infantil/juvenil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-infantil-meninas-e-meninos",
+			"path": "/basicos/infantil/meninas-e-meninos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-infantil-moletom",
+			"path": "/basicos/infantil/moletom",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-masculino",
+			"path": "/basicos/masculino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-masculino-camisetas",
+			"path": "/basicos/masculino/camisetas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-masculino-casacos-e-jaquetas",
+			"path": "/basicos/masculino/casacos-e-jaquetas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-masculino-moletom",
+			"path": "/basicos/masculino/moletom",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-masculino-tricos",
+			"path": "/basicos/masculino/tricos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-basicos-plus-size",
+			"path": "/basicos/plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-batman",
+			"path": "/batman",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-beira-rio",
+			"path": "/beira-rio",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-bermuda-cargo-masculina",
+			"path": "/bermuda-cargo-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-bermuda-masculina-plus-size",
+			"path": "/bermuda-masculina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-berry-co",
+			"path": "/berry---co-",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-biotipo",
+			"path": "/biotipo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-biquini",
+			"path": "/biquini",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-blusa-feminina",
+			"path": "/blusa-feminina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-blusa-feminina-plus-size",
+			"path": "/blusa-feminina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-blusa-trico-masculina",
+			"path": "/blusa-trico-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-buddemeyer",
+			"path": "/buddemeyer",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-cargo-masculina",
+			"path": "/calca-cargo-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-flare-cintura-media-jeans",
+			"path": "/calca-flare-cintura-media-jeans",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-jeans",
+			"path": "/calca-jeans",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-jeans-feminina-plus-size",
+			"path": "/calca-jeans-feminina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-jeans-masculina-plus-size",
+			"path": "/calca-jeans-masculina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-legging",
+			"path": "/calca-legging",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calca-pantacourt",
+			"path": "/calca-pantacourt",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-calcinha-plus-size",
+			"path": "/calcinha-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camesa",
+			"path": "/camesa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camisa-masculina",
+			"path": "/camisa-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camisa-polo-masculina",
+			"path": "/camisa-polo-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camisa-polo-masculina-algodao-peruano",
+			"path": "/camisa-polo-masculina-algodao-peruano",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camisa-polo-masculina-plus-size",
+			"path": "/camisa-polo-masculina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camisa-social-masculina-manga-longa",
+			"path": "/camisa-social-masculina-manga-longa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camiseta-basica-masculina-algodao-premium",
+			"path": "/camiseta-basica-masculina-algodao-premium",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camiseta-infantil-masculina",
+			"path": "/camiseta-infantil-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camiseta-infantil-masculina-super-herois",
+			"path": "/camiseta-infantil-masculina-super-herois",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camiseta-masculina-plus-size",
+			"path": "/camiseta-masculina-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-camiseta-oversized-basica-masculina-verao",
+			"path": "/camiseta-oversized-basica-masculina-verao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-capitao-america",
+			"path": "/capitao-america",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-cartoon-network",
+			"path": "/cartoon-network",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-colecao-novidades-estacao-infantil",
+			"path": "/colecao-novidades-estacao-infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-conjunto-moletom-infantil",
+			"path": "/conjunto-moletom-infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-cueca-plus-size",
+			"path": "/cueca-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-dakota",
+			"path": "/dakota",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-dc",
+			"path": "/dc",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-delcotton",
+			"path": "/delcotton",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-delrio",
+			"path": "/delrio",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-demillus",
+			"path": "/demillus",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-dia-dos-namorados",
+			"path": "/dia-dos-namorados",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-dilady",
+			"path": "/dilady",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-disney",
+			"path": "/disney",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-dohler",
+			"path": "/dohler",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-donatta",
+			"path": "/donatta",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-ecko",
+			"path": "/ecko",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-entrega-turbo",
+			"path": "/entrega-turbo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-especial-torra",
+			"path": "/especial-torra",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-esporte-e-fitness",
+			"path": "/esporte-e-fitness",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-esquenta-black-friday",
+			"path": "/esquenta-black-friday",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-estilo-athleisure",
+			"path": "/estilo-athleisure",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-estilo-boho-chic",
+			"path": "/estilo-boho-chic",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-estilo-contemporaneo",
+			"path": "/estilo-contemporaneo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-estilo-rocker",
+			"path": "/estilo-rocker",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-estilo-romantico",
+			"path": "/estilo-romantico",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-fakini",
+			"path": "/fakini",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-fatal",
+			"path": "/fatal",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-delrio",
+			"path": "/feminino/delrio",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-disney",
+			"path": "/feminino/disney",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-estilo-casual",
+			"path": "/feminino/estilo-casual",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-estilo-urbano",
+			"path": "/feminino/estilo-urbano",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-sawary",
+			"path": "/feminino/sawary",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-selene",
+			"path": "/feminino/selene",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-warner",
+			"path": "/feminino/warner",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-feminino-zee-rucci",
+			"path": "/feminino/zee-rucci",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-fiorucci",
+			"path": "/fiorucci",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-fitter",
+			"path": "/fitter",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-grandes-marcas",
+			"path": "/grandes-marcas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-grendene-kids",
+			"path": "/grendene-kids",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-harry-potter",
+			"path": "/harry-potter",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-havaianas",
+			"path": "/havaianas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-hello-kitty",
+			"path": "/hello-kitty",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-homem-aranha",
+			"path": "/homem-aranha",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-homolog-0724000325",
+			"path": "/homolog-0724000325",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-homolog-meta",
+			"path": "/homolog-meta",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-hulk",
+			"path": "/hulk",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-bebe-menina-0-3-anos-personagens",
+			"path": "/infantil/bebe-menina--0---3-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-bebe-menino-0-3-anos-personagens",
+			"path": "/infantil/bebe-menino--0---3-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-juvenil-feminino-10-16-anos-personagens",
+			"path": "/infantil/juvenil-feminino--10---16-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-juvenil-masculino-10-16-anos-personagens",
+			"path": "/infantil/juvenil-masculino--10---16-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-meninas-4-8-anos-personagens",
+			"path": "/infantil/meninas--4---8-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-infantil-meninos-4-8-anos-personagens",
+			"path": "/infantil/meninos--4---8-anos-/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-institucional-cupons-pesquisa",
+			"path": "/institucional/cupons-pesquisa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-institucional-politica-de-pagamento",
+			"path": "/institucional/politica-de-pagamento",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-institucional-regulamentos-promocionais",
+			"path": "/institucional/regulamentos-promocionais",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-inverno",
+			"path": "/inverno",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-ipanema",
+			"path": "/ipanema",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-jeans",
+			"path": "/jeans",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-jeans-e-basicos",
+			"path": "/jeans-e-basicos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-kit-de-calcinhas",
+			"path": "/kit-de-calcinhas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-kit-de-cuecas",
+			"path": "/kit-de-cuecas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-kit-de-meia",
+			"path": "/kit-de-meia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-kits-e-combos",
+			"path": "/kits-e-combos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-kolosh",
+			"path": "/kolosh",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-la-rive",
+			"path": "/la-rive",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-lacoste",
+			"path": "/lacoste",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-leve-mais-por-menos",
+			"path": "/leve-mais-por-menos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-lilo-stitch",
+			"path": "/lilo-stitch",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-lingerie",
+			"path": "/lingerie",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-lol-surprise",
+			"path": "/lol-surprise",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-look-para-noite",
+			"path": "/look-para-noite",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-look-preto-e-branco",
+			"path": "/look-preto-e-branco",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-looney-tunes",
+			"path": "/looney-tunes",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-luv",
+			"path": "/luv",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-macacao-feminino-plus-size",
+			"path": "/macacao-feminino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-maio",
+			"path": "/maio",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-maio-plus-size-feminino",
+			"path": "/maio-plus-size-feminino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-mais-vendidos-outono-inverno",
+			"path": "/mais-vendidos-outono-inverno",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-marguerite",
+			"path": "/marguerite",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-marie",
+			"path": "/marie",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-marvel",
+			"path": "/marvel",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-estilo-casual",
+			"path": "/masculino/estilo-casual",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-estilo-fashion",
+			"path": "/masculino/estilo-fashion",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-gangster",
+			"path": "/masculino/gangster",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-lupo",
+			"path": "/masculino/lupo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-selene",
+			"path": "/masculino/selene",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-social",
+			"path": "/masculino/social",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-unique",
+			"path": "/masculino/unique",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-masculino-vizzy",
+			"path": "/masculino/vizzy",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-mash",
+			"path": "/mash",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-meninas-superpoderosas",
+			"path": "/meninas-superpoderosas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-mickey",
+			"path": "/mickey",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-mickey-e-amigos",
+			"path": "/mickey-e-amigos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-minnie",
+			"path": "/minnie",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moda-intima-moda-intima-feminino-plus-size",
+			"path": "/moda-intima/moda-intima-feminino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moda-intima-moda-intima-masculino-plus-size",
+			"path": "/moda-intima/moda-intima-masculino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moda-praia",
+			"path": "/moda-praia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moda-praia-feminino-plus-size",
+			"path": "/moda-praia-feminino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moda-praia-infantil",
+			"path": "/moda-praia-infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-model-page",
+			"path": "/model-page",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-moleca",
+			"path": "/moleca",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-molekinha",
+			"path": "/molekinha",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-nike",
+			"path": "/nike",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-novidades-algolia",
+			"path": "/novidades-algolia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-olympikus",
+			"path": "/olympikus",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-one-piece",
+			"path": "/one-piece",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-os-simpsons",
+			"path": "/os-simpsons",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-calcados",
+			"path": "/outlet/calcados",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-casa",
+			"path": "/outlet/casa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-feminino",
+			"path": "/outlet/feminino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-infantil",
+			"path": "/outlet/infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-masculino",
+			"path": "/outlet/masculino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-moda-intima",
+			"path": "/outlet/moda-intima",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-moda-praia",
+			"path": "/outlet/moda-praia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-personagens",
+			"path": "/outlet/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outlet-plus-size",
+			"path": "/outlet/plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-outono-inverno",
+			"path": "/outono-inverno",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-patrulha-canina",
+			"path": "/patrulha-canina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-perfumes",
+			"path": "/perfumes",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-pernalonga",
+			"path": "/pernalonga",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-personagens",
+			"path": "/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-personagens-plus-size",
+			"path": "/personagens/plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-pijama-feminino",
+			"path": "/pijama-feminino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-pijama-feminino-plus-size",
+			"path": "/pijama-feminino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-pijama-infantil",
+			"path": "/pijama-infantil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-pitikinho",
+			"path": "/pitikinho",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-playstation",
+			"path": "/playstation",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-plus-size-masculino-plus-size-personagens",
+			"path": "/plus-size/masculino-plus-size/personagens",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-presente-dia-das-maes",
+			"path": "/presente-dia-das-maes",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-presente-dia-dos-pais",
+			"path": "/presente-dia-dos-pais",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-presente-dia-dos-pais-tiktok",
+			"path": "/presente-dia-dos-pais-tiktok",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-presentes-de-natal",
+			"path": "/presentes-de-natal",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-preview-verao",
+			"path": "/preview-verao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-primavera-verao",
+			"path": "/primavera-verao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-quintess",
+			"path": "/quintess",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-ramarim",
+			"path": "/ramarim",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-regulamento-natal",
+			"path": "/regulamento-natal",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-rei-leao",
+			"path": "/rei-leao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-renove-sua-casa",
+			"path": "/renove-sua-casa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-rick-and-morty",
+			"path": "/rick-and-morty",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-rick-e-morty",
+			"path": "/rick-e-morty",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-rider",
+			"path": "/rider",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-rosa",
+			"path": "/rosa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupa-de-bebe-recem-nascido",
+			"path": "/roupa-de-bebe-recem-nascido",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupa-de-homem",
+			"path": "/roupa-de-homem",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupa-para-treinar",
+			"path": "/roupa-para-treinar",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupa-plus-size-de-homem",
+			"path": "/roupa-plus-size-de-homem",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupa-plus-size-de-mulher",
+			"path": "/roupa-plus-size-de-mulher",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupas-fitness-femininas-plus-size-academia",
+			"path": "/roupas-fitness-femininas-plus-size-academia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupas-infantis-femininas",
+			"path": "/roupas-infantis-femininas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupas-infantis-masculina",
+			"path": "/roupas-infantis-masculina",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-roupas-masculinas-plus-size-academia",
+			"path": "/roupas-masculinas-plus-size-academia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-sandalia-rasteira-tiras",
+			"path": "/sandalia-rasteira-tiras",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-sao-joao",
+			"path": "/sao-joao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-short-jeans-feminino-plus-size",
+			"path": "/short-jeans-feminino-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-shorts-masculino-para-praia-verao",
+			"path": "/shorts-masculino-para-praia-verao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-shorts-masculino-plus-size-praia",
+			"path": "/shorts-masculino-plus-size-praia",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-snoopy",
+			"path": "/snoopy",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-sonic",
+			"path": "/sonic",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-sunga",
+			"path": "/sunga",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tendencia-acessorios",
+			"path": "/tendencia-acessorios",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tendencia-esportiva",
+			"path": "/tendencia-esportiva",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tendencia-jeans",
+			"path": "/tendencia-jeans",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tendencias-mais-desejadas",
+			"path": "/tendencias-mais-desejadas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tenis-branco-masculino-casual",
+			"path": "/tenis-branco-masculino-casual",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-tons-terrosos",
+			"path": "/tons-terrosos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-top-cropped-feminino",
+			"path": "/top-cropped-feminino",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-topper",
+			"path": "/topper",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-trifil",
+			"path": "/trifil",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-unique",
+			"path": "/unique",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-usaflex",
+			"path": "/usaflex",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-verao",
+			"path": "/verao",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-curto",
+			"path": "/vestido-curto",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-infantil-de-festa",
+			"path": "/vestido-infantil-de-festa",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-longo",
+			"path": "/vestido-longo",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-longo-plus-size",
+			"path": "/vestido-longo-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-midi",
+			"path": "/vestido-midi",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-midi-plus-size",
+			"path": "/vestido-midi-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestido-plus-size",
+			"path": "/vestido-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestidos",
+			"path": "/vestidos",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestidos-femininos-plus-size",
+			"path": "/vestidos-femininos-plus-size",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vestidos-midi-estampados-verao-2026",
+			"path": "/vestidos-midi-estampados-verao-2026",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-via-marte",
+			"path": "/via-marte",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-vizzano",
+			"path": "/vizzano",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-volta-as-aulas",
+			"path": "/volta-as-aulas",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-wishlist",
+			"path": "/wishlist",
+			"scroll": false,
+			"clocks": ["post"]
+		},
+		{
+			"id": "pb-zaxy",
+			"path": "/zaxy",
+			"scroll": false,
+			"clocks": ["post"]
 		}
 	],
 	"flows": [
