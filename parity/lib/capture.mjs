@@ -308,6 +308,29 @@ async function settle(page, opts = {}) {
 		await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
 		await page.waitForTimeout(600);
 	}
+	if (opts.revealSections) {
+		// FastStore renders a section below the fold only once its
+		// ViewportObserver placeholder (an empty 823 px div carrying
+		// data-store-section-name) intersects the viewport. On a `scroll: false`
+		// capture nothing scrolls it into view, and whether the full-page shot's
+		// own window resize reveals it before the pixels are taken is a race:
+		// the same build was shot with and without the 823 px blank. Bring each
+		// pending placeholder into view, so every section renders (or renders
+		// nothing) before the shot, then return to the top.
+		for (let round = 0; round < 8; round++) {
+			const pending = await page.evaluate(() => document.querySelectorAll('[data-store-section-name]').length);
+			if (!pending) break;
+			await page.evaluate(() =>
+				document.querySelector('[data-store-section-name]')?.scrollIntoView({ block: 'center' }),
+			);
+			await page.waitForTimeout(300);
+			await idle();
+		}
+		await page.evaluate(() => window.scrollTo(0, 0));
+		await page.waitForTimeout(400);
+		await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+		await page.waitForTimeout(600);
+	}
 	await idle();
 	// Client-fetched placeholders (Tailwind `animate-pulse` skeletons, e.g. a
 	// product card's "similars" row while its reveal-triggered query is in
@@ -879,7 +902,11 @@ export async function runCase({ browser, manifest, kase, baseURL, mode, harPath,
 							await page.waitForLoadState('domcontentloaded', { timeout: 20_000 }).catch(() => {});
 						}
 					}
-					const dom = await capture('page', { fullPage: kase.fullPage !== false, scroll: kase.scroll });
+					const dom = await capture('page', {
+						fullPage: kase.fullPage !== false,
+						scroll: kase.scroll,
+						revealSections: kase.revealSections,
+					});
 					snapshot.dom = dropDomMeta(dom, manifest.domIgnoreMeta);
 					const u = new URL(page.url());
 					// finalUrl: "path" drops the query for pages whose client rewrites it racily.
