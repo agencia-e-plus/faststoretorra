@@ -115,11 +115,13 @@
         "title": "TENDÊNCIAS DA ESTAÇÃO",
         "mobile": {
           "line": true,
-          "size": "Médio"
+          "size": "Médio",
+          "center": true
         },
         "desktop": {
           "line": true,
-          "size": "Médio"
+          "size": "Médio",
+          "center": true
         }
       },
       "name": "TENDÊNCIAS DA ESTAÇÃO"

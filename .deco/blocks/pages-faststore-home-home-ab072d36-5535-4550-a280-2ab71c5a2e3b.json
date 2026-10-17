@@ -132,7 +132,7 @@
 							{
 								"matcherType": "date",
 								"start": "2026-10-05T11:59:00.000Z",
-								"end": "2026-10-16T11:59:00.000Z"
+								"end": "2026-10-12T11:59:00.000Z"
 							}
 						]
 					},
@@ -279,7 +279,7 @@
 					"desktop": "https://decoims.com/lojastorra-2/2026/10/1dc56e8a-42fc-410e-aad3-1f1378a75064-1920x550px-_.jpg",
 					"mobile": "https://decoims.com/lojastorra-2/2026/10/bd72e5ac-fffb-449c-8a7c-6d9bd151251c-570x650px-mobile.jpg",
 					"alt": "Vestidos a partir de R$ 39,99",
-					"href": "/vestidos-e-macacoes"
+					"href": "/feminino/vestidos-e-macacoes"
 				},
 				{
 					"target": false,
@@ -1105,8 +1105,8 @@
 							}
 						]
 					},
-					"desktop": "https://decoims.com/lojastorra-2/2026/10/73303a92-3d79-4a6a-8ef7-51efbcbc48c2-1920x350px-full_middle.jpg",
-					"mobile": "https://decoims.com/lojastorra-2/2026/10/bc9afdb5-7456-47c0-aa00-c620a4896d6d-570x650px-mobile-copiar.jpg",
+					"desktop": "https://decoims.com/lojastorra-2/2026/10/8bae7f1d-5b4c-4e5e-86e2-0fea1517288d-1920x350px-full_middle.jpg",
+					"mobile": "https://decoims.com/lojastorra-2/2026/10/b9dc438c-d405-4190-86db-badb6148a600-570x650px-mobile-copiar.jpg",
 					"href": "/5902?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
 					"alt": "Novidades a partir de R$ 13,99"
 				}

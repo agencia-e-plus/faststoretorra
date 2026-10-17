@@ -34,13 +34,7 @@
 							"promotionName": "Polos-masculinas_dpto-masculino"
 						},
 						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
+							"matchers": []
 						}
 					},
 					{
@@ -52,13 +46,7 @@
 							"promotionName": "Tricôs de Verão_dpto-masculino"
 						},
 						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
+							"matchers": []
 						}
 					},
 					{
@@ -82,13 +70,7 @@
 							"promotionName": "Calças e Bermudas Amplas_dpto-masculino"
 						},
 						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
+							"matchers": []
 						}
 					},
 					{
@@ -100,13 +82,7 @@
 							"promotionName": "Calças e Bermudas Amplas_dpto-masculino"
 						},
 						"matcherConfig": {
-							"matchers": [
-								{
-									"start": "2026-09-16T03:00:00.000Z",
-									"matcherType": "date",
-									"end": "2026-10-12T03:00:00.000Z"
-								}
-							]
+							"matchers": []
 						}
 					}
 				]
@@ -116,14 +92,17 @@
 				"mobile": {
 					"line": true,
 					"uppercase": true,
-					"size": "Médio"
+					"size": "Médio",
+					"center": true
 				},
 				"desktop": {
 					"line": true,
 					"uppercase": true,
-					"size": "Médio"
+					"size": "Médio",
+					"center": true
 				}
-			}
+			},
+			"name": "Moda Masculina"
 		}
 	],
 	"sectionProps": {
@@ -135,5 +114,6 @@
 			"marginTop": "40px",
 			"marginBottom": "30px"
 		}
-	}
+	},
+	"skipLazyLoadingSection": true
 }

@@ -112,5 +112,6 @@
 			},
 			"name": "Jeans Feminino"
 		}
-	]
+	],
+	"skipLazyLoadingSection": true
 }

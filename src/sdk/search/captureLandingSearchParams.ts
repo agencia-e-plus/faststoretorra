@@ -1,9 +1,10 @@
 /**
- * Captura se a URL de entrada da busca já trazia `sort` — antes da hidratação e dos
- * writes do template Search do FastStore (que materializa `score_desc` por padrão).
+ * Captura se a URL de entrada da busca já trazia `sort`.
  *
- * Na loja o default Deco/PLP é `release_desc`. Se o visitante entrou sem `sort`,
- * aplicamos esse default; se veio com `?sort=…` explícito, respeitamos.
+ * Não usar isto para decidir o default da /s: em produção a SearchResult é um chunk
+ * separado, e o template do core já gravou `sort=score_desc` via `replaceState` quando
+ * este módulo avalia. O default da busca lê `router.asPath` (não atualizado por esse
+ * replace) em `usePLPContext`.
  */
 
 declare global {

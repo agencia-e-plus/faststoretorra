@@ -28,8 +28,8 @@ import {
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
-import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
 import { formatPriceFacetValue, priceFacetValuesMatch } from '../sdk/vtex/search/priceFacet';
+import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
@@ -41,6 +41,17 @@ export type SearchSort = SearchState['sort'];
 
 const DEFAULT_ITEMS_PER_PAGE = 24;
 const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
+
+/** A listagem usa infinite scroll; ao mudar filtro o usuário pode estar no meio da página. */
+function scrollPageToTop() {
+	if (typeof window === 'undefined') return;
+	const root = document.documentElement;
+	const previous = root.style.scrollBehavior;
+	// O CSS global usa scroll-behavior: smooth; `auto` herdaria a animação.
+	root.style.scrollBehavior = 'auto';
+	window.scrollTo(0, 0);
+	root.style.scrollBehavior = previous;
+}
 
 export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoading: true,
@@ -198,9 +209,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			itemsPerPage,
 		);
 
-		// Template Search do FastStore materializa score_desc; Deco/PLP usam release_desc.
-		// Só força o default da loja quando a URL de entrada não trazia sort explícito.
-		if (pageKind === 'search' && !landingSearchHadSort()) {
+		// O template /s do core grava `sort=score_desc` via history.replaceState antes do
+		// chunk da SearchResult carregar em produção. `window.location` já vem poluído;
+		// `asPath` do Next não é atualizado por esse replace, então é a URL de entrada.
+		const explicitSort = normalizeSearchSort(new URL(asPath, 'http://localhost').searchParams.get('sort'));
+		if (pageKind === 'search' && !explicitSort) {
 			initialState.sort = DEFAULT_PLP_SORT;
 		}
 
@@ -221,7 +234,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 					: {}),
 			});
 		}
-	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
+	}, [asPath, searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
 
 	const pageFromUrl = useMemo(() => {
 		const url = new URL(asPath, 'http://localhost');
@@ -400,6 +413,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet, unique = false) => {
 			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -413,6 +427,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet) => {
 			const newSelectedFacets = coreRemoveFacet(selectedFacets, facet);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -424,6 +439,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const removeAllFacets = useCallback(() => {
 		setFetchPage(null);
+		scrollPageToTop();
 		setState({
 			...state,
 			selectedFacets: defaultSelectedFacets,
@@ -434,6 +450,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const setRangeFacet = useCallback(
 		(facetKey: string, min: number, max: number) => {
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: coreSetFacet(
@@ -454,6 +471,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			);
 
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: existing
