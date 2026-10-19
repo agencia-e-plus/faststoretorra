@@ -24,122 +24,82 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "10.10_rotativo1",
+            "promotionName": "lp-Esporte_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-11T08:00:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-10-19T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/232bfd57-0514-4e06-b1f8-d84cff132577-1920x550px-prorrogado-11-a-13.10.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/10cd5447-cf5e-4f36-9036-d789317e8dd4-570x650px-mob-prorrogado.jpg",
-          "alt": "Data Dupla 10.10 Prorrogado! - Aproveite R$50off em comprar acima de R$199,99",
-          "href": "/5937?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/6d08f398-9e75-4fcd-8db4-ee11abbdb568-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/88cc1fc0-1ba3-4673-b125-c90f3c11b9c0-570x650px-mobile.jpg",
+          "alt": "Esporte",
+          "href": "/esporte"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "10.10_rotativo1",
+            "promotionName": "Tendências a partir de 29,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-10T08:00:00.000Z",
-                "end": "2026-10-11T07:59:00.000Z"
+                "start": "2026-10-19T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/43a7b8ae-630c-4a55-91b9-4e48a74c3afd-1920x550px-aproveite-10.10.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/92533e31-a4e7-485e-a773-c40aceb8730f-570x650px-mob-aproveite.jpg",
-          "alt": "Data Dupla 10.10 É hoje! - Aproveite R$50off em comprar acima de R$199,99",
-          "href": "/5937?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/5205a268-c69d-4426-aa03-8df8ed44b763-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d68eb483-a8f4-42fb-ac71-a8322b6d98cb-570x650px-mobile.jpg",
+          "alt": "Tendências",
+          "href": "/5688?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release_desc"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "10.10_rotativo1",
+            "promotionName": "Looks no Precinho - itens a partir de R$11,99_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-09T11:59:00.000Z",
-                "end": "2026-10-10T07:59:00.000Z"
+                "start": "2026-10-19T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/4375b850-259b-41e8-bf0b-b7ff4efec4ed-1920x550px-ja-comecou-09.10.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/77bf9f47-7408-433f-a6f9-b4f46062a04a-570x650px-mob-ja-comecou.jpg",
-          "alt": "Data Dupla 10.10 Já começou! - Aproveite R$50off em comprar acima de R$199,99",
-          "href": "/5937?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/7b3f89e2-848e-4764-96be-333b9a654d76-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/376c6a76-50c5-4f35-a5e1-5ea946c00633-570x650px-mobile.jpg",
+          "alt": "Looks no Precinho - itens a partir de R$11,99",
+          "href": "/5941?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "lp-dia-das-criancas_rotativo1",
+            "promotionName": "Jeans departamento a partir de 39,99_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T02:59:00.000Z"
+                "start": "2026-10-19T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/b8a87c9f-3675-4831-abf5-12dc3bafb2ec-1920x550_brinde_desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/fbb4e4d6-0526-4e9e-bd46-0f45ad6f0760-570_650_brinde_app.jpg",
-          "alt": "Dia das Crianças",
-          "href": "/dia-das-criancas"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Pequenos Fashionistas_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/000aa32d-38a0-4a0f-878e-3c76fcd989c9-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/6287bcd6-2ce1-472a-b973-790960e3da44-570x650px-mobile.jpg",
-          "alt": "Pequenos Fashionistas a partir de R$12,99",
-          "href": "/5922?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Primavera Verão a partir de R$29,99_rotativo3",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-12T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/3530b819-d8fe-423b-bbeb-6276beef6c9e-1920x550px-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/859125ee-11da-4713-ba6d-2c4c3e7cbac4-570x650px-mobile-copiar.jpg",
-          "alt": "Primavera Verão a partir de R$29,99",
-          "href": "/5920?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/3dc11682-1501-4f19-a275-6e26f3a509d4-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/4a9a3808-8093-4cb9-901e-d6499e52555f-570x650px-mobile.jpg",
+          "alt": "Jeans departamento a partir de 39,99",
+          "href": "/jeans"
         },
         {
           "target": false,
@@ -279,7 +239,7 @@
           "desktop": "https://decoims.com/lojastorra-2/2026/10/1dc56e8a-42fc-410e-aad3-1f1378a75064-1920x550px-_.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/10/bd72e5ac-fffb-449c-8a7c-6d9bd151251c-570x650px-mobile.jpg",
           "alt": "Vestidos a partir de R$ 39,99",
-          "href": "/feminino/vestidos-e-macacoes"
+          "href": "/vestidos-e-macacoes"
         },
         {
           "target": false,
@@ -1228,21 +1188,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Prim/Verão a partir de R$29,99_home-middle"
+            "promotionName": "Chegou! com 15% OFF_home-middle"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-09T11:59:00.000Z",
+                "start": "2026-10-19T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/d19ea8a7-5dd1-4393-a2b4-f29253ff955b-1920x350px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/e2da0fd0-b1a2-4f5e-9222-e20fe33d544b-570x650px-mobile-copiar.jpg",
-          "href": "/5920?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-          "alt": "Primavera Verão a partir de R$29,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/60229aba-000f-4813-a0ca-418cc616bf62-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/3ca076ed-5437-4f4c-ad54-ab2adb8a11bf-570x650px-mobile-copiar.jpg",
+          "href": "/5902?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+          "alt": "Chegou! com 15% OFF"
         },
         {
           "target": false,
@@ -1258,8 +1218,8 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/8bae7f1d-5b4c-4e5e-86e2-0fea1517288d-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/b9dc438c-d405-4190-86db-badb6148a600-570x650px-mobile-copiar.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/73303a92-3d79-4a6a-8ef7-51efbcbc48c2-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bc9afdb5-7456-47c0-aa00-c620a4896d6d-570x650px-mobile-copiar.jpg",
           "href": "/5902?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
           "alt": "Novidades a partir de R$ 13,99"
         }
@@ -1383,21 +1343,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Camebinha a partir de R$9,99_home-full"
+            "promotionName": "Decor a partir de 9,99_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-05T11:59:00.000Z",
+                "start": "2026-10-19T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-10-26T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/cb4eedaf-5cbd-477a-8c2a-78bd8ffe5a4a-1920x550px_renove_sua_casa-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/d9c48280-cb53-44d1-af1b-ff67ee74fc98-570x650px-mobile.jpg",
-          "alt": "Camebinha a partir de R$9,99",
-          "href": "/casa/infantil"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/a7dc128f-d691-4f83-88b3-d88d5e296d28-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/fb610c6d-76c9-47d1-865b-9bb6ca16c971-570x650px-mobile.jpg",
+          "alt": "Decor a partir de 9,99",
+          "href": "/casa?category-1=casa&fuzzy=0&operator=and&category-2=decoracao&category-2=cortinas&category-2=mesa&category-2=tapetes&facets=category-1%2Cfuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0"
         }
       ],
       "interval": 0,
