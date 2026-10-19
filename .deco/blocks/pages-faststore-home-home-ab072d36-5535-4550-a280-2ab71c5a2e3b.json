@@ -104,6 +104,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Grandes Marcas a partir de 39,99_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-19T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/1c66f104-6fcb-4ce3-996f-41e8070a3f05-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/24cc1bd2-9e43-44a2-8876-4498cc6c7cbf-570x650px-mobile.jpg",
+          "alt": "Grandes Marcas a partir de 39,99",
+          "href": "/5509?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Jeans pra toda família a partir de R$39,99_rotativo4",
             "locationID": "Top_Full_Banner"
           },
