@@ -1263,16 +1263,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "TÁ EM ALTA",
+      "title": "NO SEU RITMO",
       "seeMore": {
         "description": "Ver tudo",
         "href": "/5688?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
-      "itemListId": "Tá em alta_home_bottom",
-      "itemListName": "Tá em alta_Home Button",
+      "itemListId": "noseuritmo_home_bottom",
+      "itemListName": "noseuritmo_Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5688",
+        "clusterId": "5891",
         "first": 9,
         "sort": "release_desc"
       },
@@ -1409,7 +1409,8 @@
       },
       "itemListId": "personalized_shelf_home",
       "itemListName": "Vitrine Personalizada Home",
-      "__resolveType": "site/sections/PersonalizedShelf.tsx"
+      "__resolveType": "site/sections/PersonalizedShelf.tsx",
+      "excludeCurrentProduct": true
     },
     {
       "__resolveType": "BannerNewsCarrousel"
