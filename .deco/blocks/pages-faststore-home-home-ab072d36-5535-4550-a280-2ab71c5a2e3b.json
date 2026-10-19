@@ -1266,7 +1266,7 @@
       "title": "NO SEU RITMO",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5688?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
       "itemListId": "noseuritmo_home_bottom",
       "itemListName": "noseuritmo_Home Button",
