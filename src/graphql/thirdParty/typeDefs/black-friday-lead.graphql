@@ -1,0 +1,30 @@
+"""
+Resultado do cadastro de lead da Black Friday na Salesforce Marketing Cloud.
+"""
+type BlackFridayLeadResult {
+	"""
+	`success`, `duplicate` ou `error`.
+	"""
+	status: String!
+
+	"""
+	Mensagem pronta para a interface.
+	"""
+	message: String!
+}
+
+input BlackFridayLeadInput {
+	name: String!
+	email: String!
+	phone: String!
+	cpf: String!
+	interest: String!
+}
+
+extend type Mutation {
+	"""
+	Envia o cadastro do formulário da Black Friday para a Salesforce Marketing Cloud.
+	As credenciais ficam apenas no servidor.
+	"""
+	submitBlackFridayLead(input: BlackFridayLeadInput!): BlackFridayLeadResult!
+}
