@@ -1010,14 +1010,15 @@
           "name": "Sizebay",
           "htmlId": "sizebay-vfr-v4",
           "delay": 3500,
-          "active": true
+          "active": false
         },
         {
           "type": "js",
           "src": "//campaignstudio.lojastorra.com.br/embed/torra-stories.js?v=20261002-1",
           "name": "TorraStories",
           "delay": 3500,
-          "htmlId": "torrastories"
+          "htmlId": "torrastories",
+          "active": true
         }
       ],
       "skipLazyLoadingSection": true,
