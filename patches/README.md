@@ -21,3 +21,7 @@ Remove this forwarding hunk when an upstream FastStore version forwards the opti
 The project build command applies the patches with `--error-on-fail` before FastStore generates `.faststore/`. A successful remote dependency install did not deliver the forwarding hunk in the first preview; applying only in `postinstall` was insufficient. The CLI copies its installed Core template during generation, so build-time application makes that prerequisite explicit without editing generated files or CI/deployment rules. Pristine Core, Core with the old password-only patch, and Core with both previous hunks were each checked with two consecutive applications; each retains exactly one password declaration and one CSS-forwarding entry.
 
 Evidence, limitations and experiment decisions are tracked in [the performance record](../docs/performance/incremental-homepage-2026-09-15.md).
+
+## Home ISR (`003+home-revalidate`)
+
+Core 4.4.0's home `getStaticProps` returns no `revalidate`, so `/` is generated once per build and served with `s-maxage=31536000`. Date matchers (`matcherConfig` `date`) are therefore evaluated only at build time, and a banner scheduled to start later never appears; React hydration doesn't patch the stale `img` attributes either. The patch adds `revalidate: 300`, matching what Core already uses for PLP/PDP. Remove it when Core supports configuring home revalidation.
