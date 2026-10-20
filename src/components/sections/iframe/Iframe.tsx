@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { Section, type SectionProps } from '../../ui/Section';
+import { isTorraLoginSrc } from '../login/isTorraLoginSrc';
+import { TorraLogin } from '../login/TorraLogin';
 import { resolveIframeTopNavigation } from './iframeNavigation';
 
 export interface IframeProps {
@@ -53,7 +55,7 @@ function tryReadBodyScrollHeight(iframe: HTMLIFrameElement | null): number | nul
 	}
 }
 
-export function Iframe({
+function EmbeddedIframe({
 	src,
 	height: initialHeight,
 	width,
@@ -254,4 +256,12 @@ export function Iframe({
 			</div>
 		</Section>
 	);
+}
+
+export function Iframe(props: IframeProps) {
+	if (isTorraLoginSrc(props.src)) {
+		return <TorraLogin />;
+	}
+
+	return <EmbeddedIframe {...props} />;
 }
