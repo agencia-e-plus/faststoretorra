@@ -44,8 +44,8 @@
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
-		"@decocms/blocks": "7.20.7",
-		"@decocms/blocks-cli": "7.20.7",
+		"@decocms/blocks": "7.26.1",
+		"@decocms/blocks-cli": "7.26.1",
 		"@lhci/cli": "^0.9.0",
 		"@tailwindcss/cli": "^4.2.2",
 		"@testing-library/cypress": "^10.0.1",
