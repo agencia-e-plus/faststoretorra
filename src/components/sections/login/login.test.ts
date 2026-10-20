@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { isTorraLoginSrc } from './isTorraLoginSrc';
 import { safeReturnPath } from './safeReturnPath';
-import { authErrorMessage } from './torraVtexId';
+import { authErrorMessage, googleOAuthTargets, storeCallbackOrigin } from './torraVtexId';
 
 const origin = 'https://www.lojastorra.com.br';
 
@@ -20,6 +20,22 @@ describe('safeReturnPath', () => {
 		expect(safeReturnPath('https://evil.example/wishlist', origin)).toBe('/');
 		expect(safeReturnPath('/entrar', origin)).toBe('/');
 		expect(safeReturnPath(null, origin)).toBe('/');
+	});
+});
+
+describe('storeCallbackOrigin', () => {
+	test('localhost usa o host da loja para o Google aceitar o retorno', () => {
+		expect(storeCallbackOrigin('http://localhost:3000')).toBe('https://www.lojastorra.com.br');
+		expect(storeCallbackOrigin('https://www.lojastorra.com.br')).toBe('https://www.lojastorra.com.br');
+	});
+});
+
+describe('googleOAuthTargets', () => {
+	test('pede retorno na loja em vez de ficar no popup do Google', () => {
+		expect(googleOAuthTargets('http://localhost:3000', '/wishlist')).toEqual({
+			callbackUrl: 'https://www.lojastorra.com.br/api/vtexid/oauth/finish?popup=false',
+			returnUrl: 'https://www.lojastorra.com.br/wishlist',
+		});
 	});
 });
 

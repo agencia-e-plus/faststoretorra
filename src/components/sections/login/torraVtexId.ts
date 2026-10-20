@@ -1,4 +1,14 @@
 const ACCOUNT = 'torratorra';
+const STORE_ORIGIN = 'https://www.lojastorra.com.br';
+
+/** Host em que o VTEX ID da torratorra aceita o retorno do Google. Localhost usa a loja publicada. */
+export function storeCallbackOrigin(pageOrigin: string): string {
+	const host = new URL(pageOrigin).hostname;
+	if (host === 'lojastorra.com.br' || host.endsWith('.lojastorra.com.br')) {
+		return pageOrigin;
+	}
+	return STORE_ORIGIN;
+}
 
 export interface AuthResult {
 	authStatus?: string;
@@ -72,6 +82,40 @@ export function validateAccessKey(token: string, email: string, code: string): P
 		accesskey: code,
 		authenticationToken: token,
 	});
+}
+
+/** popup=false faz o VTEX ID gravar o cookie e redirecionar. popup=true só fecha um popup. */
+export function googleOAuthTargets(pageOrigin: string, returnPath: string): { callbackUrl: string; returnUrl: string } {
+	const callbackOrigin = storeCallbackOrigin(pageOrigin);
+	const path = returnPath.startsWith('/') ? returnPath : '/';
+	return {
+		callbackUrl: `${callbackOrigin}/api/vtexid/oauth/finish?popup=false`,
+		returnUrl: `${callbackOrigin}${path}`,
+	};
+}
+
+export async function googleLoginUrl(pageOrigin: string, returnPath: string): Promise<string> {
+	const { callbackUrl, returnUrl } = googleOAuthTargets(pageOrigin, returnPath);
+	const start = new URL('/api/vtexid/pub/authentication/start', pageOrigin);
+	start.searchParams.set('scope', ACCOUNT);
+	start.searchParams.set('accountName', ACCOUNT);
+	start.searchParams.set('callbackUrl', callbackUrl);
+	start.searchParams.set('returnUrl', returnUrl);
+
+	const response = await fetch(start, { credentials: 'include' });
+	if (!response.ok) {
+		throw new Error(`VTEX ID respondeu ${response.status}`);
+	}
+
+	const data = (await response.json()) as { authenticationToken?: string };
+	if (!data.authenticationToken) {
+		throw new Error('VTEX ID não devolveu token');
+	}
+
+	const redirect = new URL('/api/vtexid/pub/authentication/oauth/redirect', pageOrigin);
+	redirect.searchParams.set('providerName', 'Google');
+	redirect.searchParams.set('authenticationToken', data.authenticationToken);
+	return redirect.toString();
 }
 
 export function authErrorMessage(status: string | undefined, mode: 'password' | 'code'): string {

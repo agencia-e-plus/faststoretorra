@@ -3,7 +3,14 @@ import { FormEvent, useRef, useState } from 'react';
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
 import { safeReturnPath } from './safeReturnPath';
-import { authErrorMessage, loginWithPassword, sendAccessKey, startTorraLogin, validateAccessKey } from './torraVtexId';
+import {
+	authErrorMessage,
+	googleLoginUrl,
+	loginWithPassword,
+	sendAccessKey,
+	startTorraLogin,
+	validateAccessKey,
+} from './torraVtexId';
 
 type Mode = 'password' | 'code';
 
@@ -37,6 +44,19 @@ export function TorraLogin() {
 			tokenRef.current = null;
 		}
 		setError(authErrorMessage(status, current));
+	};
+
+	const onGoogle = async () => {
+		setError(null);
+		setLoading(true);
+		try {
+			const returnUrl = new URLSearchParams(window.location.search).get('returnUrl');
+			const returnPath = safeReturnPath(returnUrl, window.location.origin);
+			window.location.assign(await googleLoginUrl(window.location.origin, returnPath));
+		} catch {
+			setError('Não foi possível entrar com o Google. Tente de novo.');
+			setLoading(false);
+		}
 	};
 
 	const onPassword = async (event: FormEvent) => {
@@ -103,6 +123,15 @@ export function TorraLogin() {
 					<h1 className="text-neutral-1 text-2xl font-bold">Entrar</h1>
 					<p className="text-neutral-2 mt-2 text-sm">Use o mesmo e-mail da sua conta Lojas Torra.</p>
 				</div>
+
+				<Button
+					type="button"
+					loading={loading}
+					className="border-neutral-3 text-neutral-1 h-12 rounded-xl border bg-white font-bold"
+					onClick={onGoogle}
+				>
+					Entrar com Google
+				</Button>
 
 				<div className="flex gap-2">
 					<button
