@@ -84,7 +84,9 @@ function parseRedirectsCsv(text) {
 			continue;
 		}
 		if (REDIRECTS_UNSAFE_PATH.test(source) || REDIRECTS_UNSAFE_PATH.test(destination)) {
-			throw new Error(`[redirects] caminho com caractere especial do Next na linha ${index + 1}: ${source} → ${destination}`);
+			throw new Error(
+				`[redirects] caminho com caractere especial do Next na linha ${index + 1}: ${source} → ${destination}`,
+			);
 		}
 		if (seen.has(source)) {
 			skipped++;
@@ -157,7 +159,7 @@ module.exports = {
 		// Conta de comércio (catálogo, busca, sessão, login, promoções e clusters).
 		// O CMS continua em `contentSource.project: torrafaststore`.
 		// No WebOps, `NEXT_PUBLIC_STORE_ID` sobrescreve este fallback.
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
+		storeId: 'torratorra',
 		workspace: 'master',
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,
