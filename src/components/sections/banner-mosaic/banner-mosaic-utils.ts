@@ -131,6 +131,24 @@ export type ResolvedMosaicSlide = BannerMosaicSlide & {
 	loading: 'eager' | 'lazy';
 };
 
+const humanizeHrefSlug = (href?: string): string => {
+	if (!href) return '';
+	const slug = href.split('?')[0]?.split('#')[0]?.split('/').filter(Boolean).pop() ?? '';
+	return slug
+		.replace(/[-_]+/g, ' ')
+		.trim()
+		.replace(/(^|\s)(\S)/g, (_match, boundary: string, letter: string) => boundary + letter.toUpperCase());
+};
+
+/**
+ * Screen readers need a description for every banner image. When the CMS content
+ * does not provide `alt`, fall back to the banner title, then to its link slug,
+ * and finally to a generic label so no image is rendered without alternative text.
+ */
+export function resolveMosaicSlideAlt(banner: Pick<BannerMosaicSlide, 'alt' | 'title' | 'href'>): string {
+	return banner.alt?.trim() || banner.title?.trim() || humanizeHrefSlug(banner.href) || 'Banner - Lojas Torra';
+}
+
 export function resolveMosaicSlides(
 	mode: BannerMosaicDimensionMode,
 	banners: BannerMosaicSlide[],
@@ -144,6 +162,7 @@ export function resolveMosaicSlides(
 		const loading = isFirst && preload ? ('eager' as const) : ('lazy' as const);
 		return {
 			...banner,
+			alt: resolveMosaicSlideAlt(banner),
 			fetchPriority,
 			loading,
 			layout: {
