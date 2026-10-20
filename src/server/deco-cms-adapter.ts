@@ -192,12 +192,18 @@ function noIndexSectionsFor(settings: Record<string, unknown>): FastStoreSection
 	return [{ $componentKey: NO_INDEX_COMPONENT, data: { skipLazyLoadingSection: true }, name: NO_INDEX_COMPONENT }];
 }
 
-// Sections whose props carry a list of URL-matched entries of which the client renders at
-// most one. The `DescriptionSEOPLP - Category` block holds every category's SEO text
-// (~750KB); shipping all of them on every PLP bloated each page to ~1.7MB of HTML and made
-// uncached PLP renders slow enough to time out in production.
-const URL_MATCHED_LIST_PROPS: Record<string, string> = {
-	DescriptionSEOPLP: 'descriptionsSEOPLPs',
+// Sections whose props carry a list of URL-matched entries the client filters against the
+// current path (useMatching / filterMatching). The PLP template is shared by every category,
+// so each list holds the entries for ALL categories — e.g. `DescriptionSEOPLP - Category`
+// alone was ~750KB and made uncached PLP renders slow enough to time out in production.
+// Only top-level entries are trimmed; nested lists (a carousel group's date-matched slides)
+// are left untouched for the client.
+const URL_MATCHED_LIST_PROPS: Record<string, string[]> = {
+	BannerRow: ['images'],
+	CampaignCarouselPLP: ['groups'],
+	DescriptionSEOPLP: ['descriptionsSEOPLPs'],
+	FAQV2: ['faqList'],
+	SearchResult: ['titlesSEOPLPs'],
 };
 
 // Same test the client runs (src/sdk/matcher + filterMatching): an entry survives when
@@ -235,11 +241,17 @@ function trimUrlMatchedLists(page: PageContent, slug: string): PageContent {
 	const path = slug.startsWith('/') ? slug : `/${slug}`;
 	let changed = false;
 	const sections = page.sections.map((section) => {
-		const listProp = URL_MATCHED_LIST_PROPS[section.$componentKey];
-		const list = listProp ? section.data[listProp] : undefined;
-		if (!listProp || !Array.isArray(list)) return section;
+		const listProps = URL_MATCHED_LIST_PROPS[section.$componentKey];
+		if (!listProps) return section;
+		let data = section.data;
+		for (const listProp of listProps) {
+			const list = data[listProp];
+			if (!Array.isArray(list)) continue;
+			data = { ...data, [listProp]: list.filter((entry) => keepForPath(entry, path)) };
+		}
+		if (data === section.data) return section;
 		changed = true;
-		return { ...section, data: { ...section.data, [listProp]: list.filter((entry) => keepForPath(entry, path)) } };
+		return { ...section, data };
 	});
 	return changed ? { ...page, sections } : page;
 }
