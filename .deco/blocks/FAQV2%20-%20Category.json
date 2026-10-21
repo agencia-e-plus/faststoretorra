@@ -83,7 +83,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/masculino/calcas"
+            "urlRegex": "/masculino/calcas$"
           }
         ]
       },
@@ -101,14 +101,14 @@
           "answer": "<p>Sim! Na Torra, você encontra calças masculinas do tamanho 36 ao G4. Porque moda acessível, bonita e de qualidade é para todos os corpos e aqui, a diversidade de tamanhos é prioridade, afinal, todo mundo merece se vestir bem pagando pouco!</p><p>Está pronto para encontrar sua próxima calça masculina? Navegue pelas nossas opções no site e descubra também nossos <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/calcados/masculino-calcados/tenis\">tênis masculinos</a> para fechar o look com chave de ouro. Na Torra, vestir bem, pagando pouco, é possível. E, claro, é do seu jeito sempre!</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Calças Masculinas | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/plus-size/feminino-plus-size/calcas"
+            "urlRegex": "/plus-size/feminino-plus-size/calcas$"
           }
         ]
       },
@@ -118,14 +118,14 @@
           "answer": "<p>Trabalhamos principalmente com tamanhos do 46 ao 56, mas algumas coleções oferecem ainda mais opções como G1, G2, G3 e G4. Consulte sempre a tabela de medidas na página do produto para garantir o ajuste perfeito!</p><p>Com modelagens pensadas para valorizar suas curvas, tecidos de qualidade e variedade de cores, você encontra aqui peças que refletem sua personalidade e oferecem liberdade de movimento. Seja com <strong>a elegância da pantalona, a praticidade da sarja ou a versatilidade do jeans</strong>, temos opções para compor desde looks clássicos até produções despojadas.</p><p>E fique tranquila, você pode comprar online e provar em casa sem medo. A nossa troca é facilitada: você pode trocar na loja ou solicitar a troca em até 30 dias pelo site ou aplicativo. Ah sim! E a primeira troca de cada compra é gratuita!</p><p>Vista-se com confiança, celebre seu corpo e experimente a moda como ela deve ser: inclusiva, democrática e feita para você se sentir bem. Acesse também nossa seleção exclusiva de <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/calcados/feminino-calcados/tenis\">tênis femininos</a> e encontre o modelo perfeito para combinar com sua calça nova!</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Calças Plus Size Feminino| Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/juvenil-masculino--10---16-anos-/moda-praia"
+            "urlRegex": "/infantil/juvenil-masculino--10---16-anos-/moda-praia$"
           }
         ]
       },
@@ -151,14 +151,14 @@
           "answer": "<p>Tem! Procure sempre pelas opções que destacam esse benefício na descrição. São perfeitas para garantir mais segurança nos dias ensolarados.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Moda Praia Juvenil Masculino | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/meninos--4---8-anos-/moda-praia"
+            "urlRegex": "/infantil/meninos--4---8-anos-/moda-praia$"
           }
         ]
       },
@@ -180,14 +180,14 @@
           "answer": "<p>Camisetas com proteção UV, boné, chapéu e saída de praia infantil completam o kit praia. </p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Moda Praia Infantil Menino | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/jeans/feminino-jeans/shorts-e-bermudas"
+            "urlRegex": "/jeans/feminino-jeans/shorts-e-bermudas$"
           }
         ]
       },
@@ -213,14 +213,14 @@
           "answer": "<p>Sim! A linha plus size tem shorts e bermudas até o número 58, tudo pensado para valorizar o seu corpo e garantir autoestima lá em cima.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Feminino Jeans Shorts e Bermudas | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/feminino/shorts-e-bermudas"
+            "urlRegex": "/feminino/shorts-e-bermudas$"
           }
         ]
       },
@@ -238,14 +238,14 @@
           "answer": "<p>Sim, as peças vestem bem todos os tipos de corpos. O truque de estilo é entender se você quer ou não realçar o seu quadril e as suas pernas. Para você que deseja chamar atenção para esta parte do corpo ou fazê-la parecer maior, invista em cores claras, detalhes com brilho ou estampas grandes.</p><p>Se você deseja diminuir a atenção para esta área, prefira cores escuras, tecidos foscos e com menos detalhes. Está vendo? As roupas da Torra combinam com todo mundo, é só escolher um modelo que ofereça o estilo e efeito que você procura.</p><p>Encontrou o seu modelo favorito? Escolha a sua numeração e coloque a peça agora mesmo no carrinho. Acompanhe também dicas, novidades e promoções especiais. Deixe seu guarda-roupa mais estiloso e atual. Explore também nossas <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino/blusas\">blusas femininas</a> para criar combinações que refletem seu jeito de ser.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Feminino Shorts e Bermudas | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/feminino/cardigans-e-sueteres"
+            "urlRegex": "/feminino/cardigans-e-sueteres$"
           }
         ]
       },
@@ -263,14 +263,14 @@
           "answer": "<p>Sim! A linha plus size está presente em vários estilos e tamanhos para representar todos os jeitos de ser mulher com total conforto.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Feminino Cardigans e Suéteres | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas"
+            "urlRegex": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas$"
           }
         ]
       },
@@ -288,14 +288,14 @@
           "answer": "<h2></h2><p>O moletom é ideal para o conforto diário, enquanto a jaqueta infantil puffer oferece proteção térmica superior. Já o jeans é ótimo para resistência, e o poliéster se destaca pela praticidade na lavagem.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Infantil Meninas Casacos e Jaquetas | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/casa/decoracao/capas-para-sofas"
+            "urlRegex": "/casa/decoracao/capas-para-sofas$"
           }
         ]
       },
@@ -325,14 +325,14 @@
           "answer": "<p>Meça o seu sofá e consulte as opções universais ou por modelo. Assim, você garante o encaixe perfeito e um visual bonito.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Capas para Sofá | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas"
+            "urlRegex": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas$"
           }
         ]
       },
@@ -358,14 +358,14 @@
           "answer": "<p>Lave do avesso, use sabão neutro e água fria. Evite secadora e siga as orientações da etiqueta interna para preservar a peça por mais tempo.</p><p>Explore também nossa linha de<a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/jeans/infantil--4--8-anos--jeans\"> jeans para meninos de 4 a 8 anos</a> e monte combinações versáteis para todos os momentos. Aposte em casacos e jaquetas para meninos de 4 a 8 anos e<strong> garanta proteção, estilo e aquela dose extra de autoestima para as aventuras do dia</strong>.</p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Infantil Meninos Casacos e Jaquetas | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/jeans/feminino-jeans/calcas"
+            "urlRegex": "/jeans/feminino-jeans/calcas$"
           }
         ]
       },
@@ -383,7 +383,7 @@
           "answer": "<p><span style=\"color: rgb(68, 68, 68)\">Na Lojas Torra, você encontra um amplo catálogo de jeans feminino para complementar ainda mais seus visuais e seu guarda-roupa. Afinal, entendemos que cada ocasião pede por um visual incrível e, é claro, que faça você se sentir ainda mais bonita.</span></p><p><span style=\"color: rgb(68, 68, 68)\">Redescubra-se com a Lojas Torra online e expresse toda a sua elegância e confiança por meio da moda, sem gastar muito!</span></p>"
         }
       ],
-      "title": "Perguntas Frequentes"
+      "title": "FAQ – Feminino Jeans Calças | Lojas Torra"
     },
     {
       "matcherConfig": {
@@ -424,7 +424,7 @@
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/jeans/juvenil---10---16-anos--jeans"
+            "urlRegex": "/jeans/juvenil---10---16-anos--jeans$"
           }
         ]
       },
@@ -445,14 +445,15 @@
           "question": "Calça jeans, shorts e bermuda jeans podem ser usados em diferentes ocasiões?",
           "answer": "<p>Sim! Calças, shorts e bermudas jeans se adaptam a diferentes momentos — da escola a passeios e encontros com amigos. Basta ajustar as combinações para criar looks mais básicos ou mais estilosos.</p><p>Inspire-se na coleção de roupas jeans juvenil, crie combinações cheias de atitude e aproveite toda a energia da juventude. Jogue-se na moda que acompanha seu ritmo!</p>"
         }
-      ]
+      ],
+      "title": "FAQ – Jeans Juvenil | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/casa/banho"
+            "urlRegex": "/casa/banho$"
           }
         ]
       },
@@ -485,14 +486,15 @@
           "question": "Onde encontrar toalhas infantis com personagens da Disney?",
           "answer": "<p>Aqui mesmo! Use o filtro Personagens e encontre as toalhas temáticas e encontre várias opções licenciadas para deixar o banho mais divertido para os pequenos.</p><p>Quer renovar o enxoval? Escolha as opções que mais te agradam e garanta um banho especial para a família toda!</p>"
         }
-      ]
+      ],
+      "title": "FAQ – Banho | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/meninos--4---8-anos-/calcas"
+            "urlRegex": "/infantil/meninos--4---8-anos-/calcas$"
           }
         ]
       },
@@ -509,14 +511,15 @@
           "question": "Qual a diferença entre calça moletom infantil jogger e moletinho?",
           "answer": "<p>A jogger tem uma barra justa e geralmente é feita em moletom mais grosso, ótimo para dias frios. O moletinho é mais leve, sem forro felpudo, ideal para meia-estação e para quem prefere roupas suaves e flexíveis.</p><p>Confira todas as novidades das calças infantis masculinas, promoções exclusivas e tendências para renovar o visual do pequeno com conforto e praticidade.</p>"
         }
-      ]
+      ],
+      "title": "FAQ – Infantil Meninos Calças | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/infantil/meninos--4---8-anos-/conjuntos"
+            "urlRegex": "/infantil/meninos--4---8-anos-/conjuntos$"
           }
         ]
       },
@@ -537,14 +540,15 @@
           "question": "Quais as vantagens de conjuntos com personagens?",
           "answer": "<p>Eles deixam o vestir mais divertido, estimulam a criatividade e ajudam a expressar a personalidade.</p><p>Com os conjuntos da Torra, seu pequeno estará sempre confortável para brincar livremente com sua estampa preferida. Não deixe de conferir nossas novidades, tendências e promoções para transformar a rotina do seu filho com moda e diversão.</p>"
         }
-      ]
+      ],
+      "title": "FAQ – Infantil Meninos Conjuntos | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/esporte"
+            "urlRegex": "/esporte$"
           }
         ]
       },
@@ -569,14 +573,15 @@
           "question": "Quais tecidos são indicados para roupas de treino no calor e no frio?",
           "answer": "<p>Nos dias quentes, prefira tecidos como dry fit, poliéster e microfibra, mais leves e ventilados. No frio, aposte nos moletons, peças térmicas ou jaquetas com forro, que aquecem sem limitar os movimentos.</p><p>Agora que você já sabe as melhores dicas para escolher roupa esportiva, explore a coleção e escolha as peças que vão te acompanhar neste momento de bem-estar e autocuidado, com parcelamento sem juros e troca facilitada!</p>"
         }
-      ]
+      ],
+      "title": "FAQ – Esporte | Lojas Torra"
     },
     {
       "matcherConfig": {
         "matchers": [
           {
             "matcherType": "url",
-            "urlRegex": "/jeans/infantil--4--8-anos--jeans"
+            "urlRegex": "/jeans/infantil--4--8-anos--jeans$"
           }
         ]
       },
@@ -601,7 +606,9 @@
           "question": "Como combinar roupas jeans infantis para várias ocasiões?",
           "answer": "<p>Para o dia a dia, aposte em calça ou shorts jeans com <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil/meninos--4---8-anos-/camisetas-e-regatas\">camisetas leves.</a> Para momentos especiais, misture com jaquetas, vestidos e acessórios coloridos. O importante é experimentar, criar composições alegres e deixar a criança à vontade.</p><p>Descubra agora as Roupas Jeans Infantis, inspire-se nas opções do nosso site e surpreenda-se com modelagens que elevam autoestima, praticidade e beleza das crianças em cada momento.</p>"
         }
-      ]
+      ],
+      "description": "",
+      "title": "FAQ – Infantil Jeans | Lojas Torra"
     }
   ],
   "__resolveType": "site/sections/FAQV2.tsx",
