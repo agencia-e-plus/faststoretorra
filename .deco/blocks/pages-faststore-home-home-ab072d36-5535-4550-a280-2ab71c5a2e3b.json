@@ -1208,7 +1208,7 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Chegou! com 15% OFF_home-middle"
+            "promotionName": "Chegou agora!  a partir de R$ 39,99_home-middle"
           },
           "matcherConfig": {
             "matchers": [
@@ -1219,10 +1219,10 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/60229aba-000f-4813-a0ca-418cc616bf62-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/3ca076ed-5437-4f4c-ad54-ab2adb8a11bf-570x650px-mobile-copiar.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/925365db-7f78-439c-bcd8-012b7528d520-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/5789d5bc-c1e4-451a-92b1-1d161d084180-570x650px-mobile-copiar.jpg",
           "href": "/5902?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-          "alt": "Chegou! com 15% OFF"
+          "alt": "Chegou agora!  a partir de R$ 39,99"
         },
         {
           "target": false,
