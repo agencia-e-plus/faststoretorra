@@ -94,7 +94,9 @@
           "title": "Roupas Jeans Masculinas, Femininas e Infantis",
           "description": "<p></p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
@@ -203,7 +205,8 @@
           "marginTop": "16px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "footer",
