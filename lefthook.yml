@@ -1,9 +1,9 @@
-pre-commit:
-    commands:
-        lint:
-            run: bun prettier --write {staged_files}
-            stage_fixed: true
-            exclude:
-                - '*.lock'
-                - .prettierignore
-                - src/styles.generated.css
+# pre-commit:
+#     commands:
+#         lint:
+#             run: bun prettier --write {staged_files}
+#             stage_fixed: true
+#             exclude:
+#                 - '*.lock'
+#                 - .prettierignore
+#                 - src/styles.generated.css
