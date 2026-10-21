@@ -215,15 +215,15 @@
         }
       },
       "desktop": {
-        "src": "https://decoims.com/lojastorra-2/2026/09/a38aa229-71a8-4acb-a8cf-c710bfafeebb-1920x550_brinde_desk.jpg",
+        "src": "https://decoims.com/lojastorra-2/2026/10/f35ffff1-04e8-4b05-ad24-c0547430124e-rotativo_1920x550px.png",
         "width": 1920
       },
       "mobile": {
-        "src": "https://decoims.com/lojastorra-2/2026/09/e1ea7527-f9e3-446c-899d-86b3e6a31da9-570_650_brinde_app.jpg",
+        "src": "https://decoims.com/lojastorra-2/2026/10/c9e7198d-9557-469d-bba3-c4a079630fc4-rotativo_570x650px.png",
         "width": 570
       },
-      "alt": "DIA DAS CRIANÇAS",
-      "href": "https://www.lojastorra.com.br/dia-das-criancas"
+      "alt": "ESPORTE",
+      "href": "https://www.lojastorra.com.br/esporte"
     },
     {
       "__resolveType": "footer",
