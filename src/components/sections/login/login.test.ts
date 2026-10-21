@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
-import { isTorraLoginSrc } from './isTorraLoginSrc';
-import { safeReturnPath } from './safeReturnPath';
+import { isAccountSrc, isTorraLoginSrc } from './isTorraLoginSrc';
+import { loginReturnPath, safeReturnPath } from './safeReturnPath';
 import { authErrorMessage, googleOAuthTargets, storeCallbackOrigin } from './torraVtexId';
 
 const origin = 'https://www.lojastorra.com.br';
@@ -10,7 +10,24 @@ describe('isTorraLoginSrc', () => {
 	test('reconhece o iframe de login do CMS', () => {
 		expect(isTorraLoginSrc('/api/io/login')).toBe(true);
 		expect(isTorraLoginSrc(`${origin}/api/io/login?returnUrl=%2Fwishlist`)).toBe(true);
+		expect(isTorraLoginSrc('/login')).toBe(true);
 		expect(isTorraLoginSrc('/institucional/politica-de-entrega')).toBe(false);
+	});
+});
+
+describe('isAccountSrc', () => {
+	test('reconhece minha conta e pedidos', () => {
+		expect(isAccountSrc('/account#/orders')).toBe(true);
+		expect(isAccountSrc('/account#/profile')).toBe(true);
+		expect(isAccountSrc('/api/io/login')).toBe(false);
+	});
+});
+
+describe('loginReturnPath', () => {
+	test('permanece na página que pediu login', () => {
+		expect(loginReturnPath(`${origin}/meus-pedidos`)).toBe('/meus-pedidos');
+		expect(loginReturnPath(`${origin}/entrar?returnUrl=/wishlist`)).toBe('/wishlist');
+		expect(loginReturnPath(`${origin}/entrar`)).toBe('/');
 	});
 });
 

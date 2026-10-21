@@ -1,8 +1,10 @@
+import { useSession_unstable as useSession } from '@faststore/core/experimental';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
 import { Section, type SectionProps } from '../../ui/Section';
-import { isTorraLoginSrc } from '../login/isTorraLoginSrc';
+
+import { isAccountSrc, isTorraLoginSrc } from '../login/isTorraLoginSrc';
 import { TorraLogin } from '../login/TorraLogin';
 import { resolveIframeTopNavigation } from './iframeNavigation';
 
@@ -258,9 +260,41 @@ function EmbeddedIframe({
 	);
 }
 
+function AccountGate(props: IframeProps) {
+	const session = useSession();
+	if (!session.isSessionReady) {
+		return (
+			<Section {...props.sectionProps}>
+				<div
+					className="relative flex min-h-[200px] items-center justify-center bg-neutral-50"
+					role="status"
+					aria-live="polite"
+					aria-busy="true"
+				>
+					<span className="sr-only">Carregando conteúdo incorporado</span>
+					<span
+						className="inline-block size-8 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-700"
+						role="presentation"
+					/>
+				</div>
+			</Section>
+		);
+	}
+
+	if (!session.person?.id) {
+		return <TorraLogin />;
+	}
+
+	return <EmbeddedIframe {...props} />;
+}
+
 export function Iframe(props: IframeProps) {
 	if (isTorraLoginSrc(props.src)) {
 		return <TorraLogin />;
+	}
+
+	if (isAccountSrc(props.src)) {
+		return <AccountGate {...props} />;
 	}
 
 	return <EmbeddedIframe {...props} />;

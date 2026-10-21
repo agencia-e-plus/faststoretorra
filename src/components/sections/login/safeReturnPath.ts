@@ -17,3 +17,16 @@ export function safeReturnPath(returnUrl: string | null, origin: string): string
 		return '/';
 	}
 }
+
+/** Página atual quando o login abre fora de /entrar. /entrar sem returnUrl volta para a home. */
+export function loginReturnPath(pageHref: string): string {
+	const page = new URL(pageHref);
+	const requested = page.searchParams.get('returnUrl');
+	if (requested) {
+		return safeReturnPath(requested, page.origin);
+	}
+	if (page.pathname === '/entrar') {
+		return '/';
+	}
+	return `${page.pathname}${page.search}${page.hash}`;
+}

@@ -2,7 +2,7 @@ import { FormEvent, useRef, useState } from 'react';
 
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
-import { safeReturnPath } from './safeReturnPath';
+import { loginReturnPath } from './safeReturnPath';
 import {
 	authErrorMessage,
 	googleLoginUrl,
@@ -35,8 +35,7 @@ export function TorraLogin() {
 	};
 
 	const goHome = () => {
-		const returnUrl = new URLSearchParams(window.location.search).get('returnUrl');
-		window.location.assign(safeReturnPath(returnUrl, window.location.origin));
+		window.location.assign(loginReturnPath(window.location.href));
 	};
 
 	const fail = (status: string | undefined, current: Mode) => {
@@ -50,8 +49,7 @@ export function TorraLogin() {
 		setError(null);
 		setLoading(true);
 		try {
-			const returnUrl = new URLSearchParams(window.location.search).get('returnUrl');
-			const returnPath = safeReturnPath(returnUrl, window.location.origin);
+			const returnPath = loginReturnPath(window.location.href);
 			window.location.assign(await googleLoginUrl(window.location.origin, returnPath));
 		} catch {
 			setError('Não foi possível entrar com o Google. Tente de novo.');
