@@ -30,3 +30,21 @@ export function loginReturnPath(pageHref: string): string {
 	}
 	return `${page.pathname}${page.search}${page.hash}`;
 }
+
+/** Login com retorno para a página protegida. O path vai codificado na query. */
+export function loginPageHref(pageHref: string): string {
+	const page = new URL(pageHref);
+	const returnUrl = `${page.pathname}${page.search}${page.hash}`;
+	const next = new URL('/entrar', page.origin);
+	next.searchParams.set('returnUrl', returnUrl);
+	return `${next.pathname}${next.search}`;
+}
+
+/** Quem já entrou não fica no formulário. Sem returnUrl, cai em Minha conta. */
+export function loggedInLoginDestination(pageHref: string): string {
+	const next = loginReturnPath(pageHref);
+	if (next === '/' || next === '/entrar') {
+		return '/minha-conta';
+	}
+	return next;
+}

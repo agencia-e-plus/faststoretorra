@@ -4,7 +4,8 @@ import { twMerge } from 'tailwind-merge';
 
 import { Section, type SectionProps } from '../../ui/Section';
 
-import { isAccountSrc, isTorraLoginSrc } from '../login/isTorraLoginSrc';
+import { isAccountSrc, isTorraLoginSrc, storeAccountSrc } from '../login/isTorraLoginSrc';
+import { loggedInLoginDestination, loginPageHref } from '../login/safeReturnPath';
 import { TorraLogin } from '../login/TorraLogin';
 import { resolveIframeTopNavigation } from './iframeNavigation';
 
@@ -260,37 +261,73 @@ function EmbeddedIframe({
 	);
 }
 
+function AccountPending({ sectionProps }: { sectionProps?: SectionProps }) {
+	return (
+		<Section {...sectionProps}>
+			<div
+				className="relative flex min-h-[200px] items-center justify-center bg-neutral-50"
+				role="status"
+				aria-live="polite"
+				aria-busy="true"
+			>
+				<span className="sr-only">Carregando conteúdo incorporado</span>
+				<span
+					className="inline-block size-8 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-700"
+					role="presentation"
+				/>
+			</div>
+		</Section>
+	);
+}
+
 function AccountGate(props: IframeProps) {
 	const session = useSession();
-	if (!session.isSessionReady) {
-		return (
-			<Section {...props.sectionProps}>
-				<div
-					className="relative flex min-h-[200px] items-center justify-center bg-neutral-50"
-					role="status"
-					aria-live="polite"
-					aria-busy="true"
-				>
-					<span className="sr-only">Carregando conteúdo incorporado</span>
-					<span
-						className="inline-block size-8 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-700"
-						role="presentation"
-					/>
-				</div>
-			</Section>
-		);
+	const sessionKnown = Boolean(session.hasValidated) && !session.isValidating;
+	const isLoggedIn = Boolean(session.person?.id);
+
+	useEffect(() => {
+		if (!sessionKnown || isLoggedIn) {
+			return;
+		}
+		window.location.replace(loginPageHref(window.location.href));
+	}, [isLoggedIn, sessionKnown]);
+
+	if (!sessionKnown || !isLoggedIn) {
+		return <AccountPending sectionProps={props.sectionProps} />;
 	}
 
-	if (!session.person?.id) {
-		return <TorraLogin />;
+	return <EmbeddedIframe {...props} src={storeAccountSrc(props.src)} />;
+}
+
+function LoginGate() {
+	const session = useSession();
+	const hasValidated = Boolean(session.hasValidated);
+	const sessionKnown = hasValidated && !session.isValidating;
+	const isLoggedIn = Boolean(session.person?.id);
+
+	useEffect(() => {
+		if (!sessionKnown || !isLoggedIn) {
+			return;
+		}
+		const destination = loggedInLoginDestination(window.location.href);
+		if (destination === `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+			return;
+		}
+		window.location.replace(destination);
+	}, [isLoggedIn, sessionKnown]);
+
+	// Após a primeira validação, uma nova validação não pode desmontar o
+	// formulário anônimo: isso apagaria o código recém-enviado por e-mail.
+	if (!hasValidated || isLoggedIn) {
+		return <AccountPending />;
 	}
 
-	return <EmbeddedIframe {...props} />;
+	return <TorraLogin />;
 }
 
 export function Iframe(props: IframeProps) {
 	if (isTorraLoginSrc(props.src)) {
-		return <TorraLogin />;
+		return <LoginGate />;
 	}
 
 	if (isAccountSrc(props.src)) {

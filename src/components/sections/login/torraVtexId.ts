@@ -28,6 +28,9 @@ async function postForm(path: string, fields: Record<string, string>): Promise<A
 
 	const text = await response.text();
 	if (!response.ok) {
+		if (response.status === 401 && text.includes('bloqueado temporariamente')) {
+			return { authStatus: 'BlockedUser' };
+		}
 		throw new Error(`VTEX ID respondeu ${response.status}`);
 	}
 
@@ -126,7 +129,7 @@ export function authErrorMessage(status: string | undefined, mode: 'password' | 
 		return 'Informe um e-mail válido.';
 	}
 	if (status === 'BlockedUser') {
-		return 'Esta conta está bloqueada.';
+		return 'Seu login está bloqueado temporariamente. Tente novamente em alguns minutos.';
 	}
 	if (status === 'InvalidToken' || status === 'ExpiredToken') {
 		return 'A sessão de login expirou. Tente de novo.';
