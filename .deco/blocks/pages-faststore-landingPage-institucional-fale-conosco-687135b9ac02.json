@@ -123,6 +123,15 @@
               "labelChat": true
             },
             {
+              "srcIcon": "Email",
+              "iconHeight": 18,
+              "iconWidth": 18,
+              "external": true,
+              "text": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\">lojavirtual@lojastorra.com.br</a></p>",
+              "hrefLink": "mailto:lojavirtual@lojastorra.com.br",
+              "emailType": "Loja Virtual"
+            },
+            {
               "srcIcon": "PhoneCall",
               "iconHeight": 15,
               "iconWidth": 16,
