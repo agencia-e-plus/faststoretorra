@@ -73,6 +73,33 @@
           "matcherConfig": {
             "matchers": [
               {
+                "matcherType": "date",
+                "start": "2025-11-01T12:00:00.000Z",
+                "end": "2025-11-02T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5979"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5980"
+              }
+            ]
+          },
+          "label": "Esquenta BF 🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
                 "matcherType": "cluster",
                 "id": "3284"
               }
