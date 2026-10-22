@@ -967,6 +967,24 @@
           "position": "top-left",
           "showInShelf": true,
           "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5983"
+              }
+            ]
+          },
+          "label": "Produto Sortido",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": false
         }
       ],
       "paymentMethodsConfigs": [
