@@ -29,7 +29,8 @@
               "href": "/5599?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
               "gaEvent": {
                 "promotionName": "invernoultimaspeças_outlet"
-              }
+              },
+              "target": false
             },
             {
               "__resolveType": "website/flags/multivariate.ts",
@@ -50,9 +51,22 @@
                 }
               ]
             }
-          ]
+          ],
+          "preload": false,
+          "interval": 5
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
