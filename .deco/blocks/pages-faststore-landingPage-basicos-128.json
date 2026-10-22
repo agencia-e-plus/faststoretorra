@@ -96,7 +96,9 @@
           "title": "Roupas Básicas para o Dia a Dia",
           "description": "<p>Confira nossas opções de moda básica feminina e masculina. Modelos com cores variadas e essenciais para o seu dia-a-dia. Collors by Torra</p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
