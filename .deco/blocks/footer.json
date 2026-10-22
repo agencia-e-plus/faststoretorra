@@ -51,18 +51,8 @@
       "url": "https://fornecedor.torratorra.com.br:4100/"
     },
     {
-      "__resolveType": "website/flags/multivariate.ts",
-      "variants": [
-        {
-          "value": {
-            "label": "Relatório de Transparência",
-            "url": "/relatorio-de-transparencia"
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
+      "label": "Relatório de Transparência",
+      "url": "/relatorio-de-transparencia"
     },
     {
       "label": "Termo de Uso",
