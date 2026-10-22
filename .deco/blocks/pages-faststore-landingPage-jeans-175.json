@@ -211,9 +211,12 @@
     }
   ],
   "seo": {
-    "title": "Jeans Masculino, Feminino e Infantil na Lojas Torra",
-    "description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!",
-    "type": "/jeans",
-    "canonical": "https://www.lojastorra.com.br/jeans"
+    "__resolveType": "website/sections/Rendering/Lazy.tsx",
+    "section": {
+      "title": "Jeans Masculino, Feminino e Infantil na Lojas Torra",
+      "description": "Presenteie quem você ama ou renove o guarda-roupa com a versatilidade da Lojas Torra. Moda masculina, feminina e infantil! Aproveite preços incríveis!",
+      "type": "/jeans",
+      "canonical": "https://www.lojastorra.com.br/jeans"
+    }
   }
 }
