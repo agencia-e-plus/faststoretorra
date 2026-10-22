@@ -188,5 +188,7 @@
       "__faststoreSkipRender": true
     }
   ],
-  "seo": null
+  "seo": {
+    "__resolveType": "website/sections/Seo/SeoV2.tsx"
+  }
 }
