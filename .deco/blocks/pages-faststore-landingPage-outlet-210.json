@@ -235,7 +235,19 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx"
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "mode": "1920x350 | 570x650"
     },
     {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx"
