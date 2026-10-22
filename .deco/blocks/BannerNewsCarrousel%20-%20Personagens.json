@@ -1,38 +1,51 @@
 {
-	"__resolveType": "site/sections/BannerNewsCarrousel.tsx",
-	"name": "BannerNewsCarrousel - Personagens",
-	"sectionProps": {
-		"mobile": {
-			"marginTop": "10px"
-		},
-		"desktop": {
-			"marginTop": "10px"
-		}
-	},
-	"banners": [
-		{
-			"desktop": "https://decoims.com/lojastorra-2/7f4d410e-a33a-4e6a-bac0-f29570074ec0/Camisetas-Infantis.jpg",
-			"mobile": "https://decoims.com/lojastorra-2/7f4d410e-a33a-4e6a-bac0-f29570074ec0/Camisetas-Infantis.jpg",
-			"href": "/personagens/infantil-personagens?category-1=personagens&category-2=infantil-personagens&fuzzy=0&operator=and&subcategorias=camisas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-			"hrefMobile": "/personagens/infantil-personagens?category-1=personagens&category-2=infantil-personagens&fuzzy=0&operator=and&subcategorias=camisas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-			"gaEvent": {
-				"eventType": "none"
-			}
-		},
-		{
-			"desktop": "https://decoims.com/lojastorra-2/738af11c-872c-4453-8bb0-35c462db1bac/Camisetas-femininas.jpg",
-			"mobile": "https://decoims.com/lojastorra-2/738af11c-872c-4453-8bb0-35c462db1bac/Camisetas-femininas.jpg",
-			"href": "/personagens/feminino-personagens?category-1=personagens&category-2=feminino-personagens&fuzzy=0&operator=and&subcategorias=blusas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-			"hrefMobile": "/personagens/feminino-personagens?category-1=personagens&category-2=feminino-personagens&fuzzy=0&operator=and&subcategorias=blusas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-			"gaEvent": {
-				"eventType": "none"
-			}
-		},
-		{
-			"desktop": "https://decoims.com/lojastorra-2/af2efd23-31ce-4aba-bfef-1779cd635046/Camisetas-masculinas.jpg",
-			"mobile": "https://decoims.com/lojastorra-2/af2efd23-31ce-4aba-bfef-1779cd635046/Camisetas-masculinas.jpg",
-			"href": "/personagens/masculino-personagens?category-1=personagens&category-2=masculino-personagens&fuzzy=0&operator=and&subcategorias=camisetas&subcategorias=camisas&subcategorias=polos&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-			"hrefMobile": "/personagens/masculino-personagens?category-1=personagens&category-2=masculino-personagens&fuzzy=0&operator=and&subcategorias=camisetas&subcategorias=camisas&subcategorias=polos&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
-		}
-	]
+  "__resolveType": "site/sections/BannerNewsCarrousel.tsx",
+  "name": "BannerNewsCarrousel - Personagens",
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "10px",
+      "marginBottom": "0px"
+    }
+  },
+  "banners": [
+    {
+      "desktop": "https://decoims.com/lojastorra-2/7f4d410e-a33a-4e6a-bac0-f29570074ec0/Camisetas-Infantis.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/7f4d410e-a33a-4e6a-bac0-f29570074ec0/Camisetas-Infantis.jpg",
+      "href": "/personagens/infantil-personagens?category-1=personagens&category-2=infantil-personagens&fuzzy=0&operator=and&subcategorias=camisas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "hrefMobile": "/personagens/infantil-personagens?category-1=personagens&category-2=infantil-personagens&fuzzy=0&operator=and&subcategorias=camisas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "gaEvent": {
+        "eventType": "none"
+      },
+      "hiddenDesktop": false,
+      "hiddenMobile": false
+    },
+    {
+      "desktop": "https://decoims.com/lojastorra-2/738af11c-872c-4453-8bb0-35c462db1bac/Camisetas-femininas.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/738af11c-872c-4453-8bb0-35c462db1bac/Camisetas-femininas.jpg",
+      "href": "/personagens/feminino-personagens?category-1=personagens&category-2=feminino-personagens&fuzzy=0&operator=and&subcategorias=blusas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "hrefMobile": "/personagens/feminino-personagens?category-1=personagens&category-2=feminino-personagens&fuzzy=0&operator=and&subcategorias=blusas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "gaEvent": {
+        "eventType": "none"
+      },
+      "hiddenDesktop": false,
+      "hiddenMobile": false
+    },
+    {
+      "desktop": "https://decoims.com/lojastorra-2/af2efd23-31ce-4aba-bfef-1779cd635046/Camisetas-masculinas.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/af2efd23-31ce-4aba-bfef-1779cd635046/Camisetas-masculinas.jpg",
+      "href": "/personagens/masculino-personagens?category-1=personagens&category-2=masculino-personagens&fuzzy=0&operator=and&subcategorias=camisetas&subcategorias=camisas&subcategorias=polos&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "hrefMobile": "/personagens/masculino-personagens?category-1=personagens&category-2=masculino-personagens&fuzzy=0&operator=and&subcategorias=camisetas&subcategorias=camisas&subcategorias=polos&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+      "hiddenDesktop": false,
+      "hiddenMobile": false,
+      "gaEvent": {
+        "eventType": "both"
+      }
+    }
+  ],
+  "skipLazyLoadingSection": false,
+  "interval": 0
 }
