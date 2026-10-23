@@ -661,54 +661,64 @@
       "title": "FAQ –  Jeans | Lojas Torra"
     },
     {
-      "title": "Perguntas frequentes",
-      "description": "",
-      "questions": [
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
         {
-          "question": "Quais tipos de jeans a Torra oferece?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">A Torra tem jeans em diversos cortes, como reto, skinny, slim, mom,cargo, jogger e flare, com lavagens variadas do azul claro ao escuro, passando pelo destroyed para todos os estilos e ocasiões.</span></p>"
-        },
-        {
-          "question": "A Torra tem calça jeans da moda?",
-          "answer": "<p><span style=\"font-size: 10pt; color: rgb(0, 0, 0);\">Sim, a Torra oferece uma coleção completa com os modelos que estão na moda agora. Calça Barrel, Balloon e Baggy são alguns dos modelos atuais que você encontra com o preço acessível da Torra e com o design criativo desenvolvido pelos nossos estilistas.</span></p><p></p><p><span style=\"font-size: 10pt; color: rgb(0, 0, 0);\">Na Torra é assim, você encontra a tendência de moda do momento pelo preço acessível da Torra que todo mundo ama e que te ajuda a desfilar looks novos e atuais.</span></p>"
-        },
-        {
-          "question": "A Torra tem jeans plus size?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Sim! A linha plus size de jeans conta com calças, shorts, bermudas, saias, vestidos e macacões femininos e masculinos, com as mesmas tendências das demais coleções.</span></p>"
-        },
-        {
-          "question": "Como escolher o corte de calça jeans ideal para o meu corpo?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Depende do seu gosto e conforto: a calça reta é versátil e combina com qualquer estilo, a skinny valoriza a silhueta, a flare e a mom trazem um ar retrô, e a jogger é ideal para quem busca praticidade no dia a dia.</span></p>"
-        },
-        {
-          "question": "Quais formas de pagamento posso usar para comprar jeans na Torra?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">As compras podem ser feitas em até 10 vezes sem juros com o Cartão Torra, além de outras formas de pagamento como cartões de crédito e com desconto no Pix. Consulte nossa </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>política de pagamento</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
-        },
-        {
-          "question": "Como faço para trocar uma peça jeans comprada na Torra?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">As trocas podem ser feitas seguindo as orientações da </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">, disponível no site, ou diretamente em uma das lojas físicas mais próximas de você.</span></p>"
-        },
-        {
-          "question": "Quais são as opções de frete e entrega do site da Torra?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Veja as opções de frete, entrega ou retirada disponíveis:</span></p><ul><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Frete e entrega para todo o território nacional.</span></p></li><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.</span></p></li><li><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Clique e Retire</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">: compre online e retire gratuitamente na loja da Torra mais perto de você.</span></p></li><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.</span></p></li></ul><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Consulte as </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Política de Entrega</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
-        },
-        {
-          "question": "O site Lojas Torra é seguro?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas, calçados, cama, mesa e banho, além de itens e decoração.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Nós temos mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>https://www.lojastorra.com.br/</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"> ou baixe o aplicativo oficial </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/app-torra?is_retargeting=true&amp;source_caller=ui&amp;shortlink=6o8muno3&amp;c=Baixe%20o%20App%20-%20Home%20Inferior&amp;pid=QR_code&amp;deep_link_value=torratorra%3A%2F%2F&amp;af_xp=qr\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>aqui</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"> e garanta compras ainda mais seguras.</span></p>"
-        },
-        {
-          "question": "Onde consigo atendimento sobre uma compra online?",
-          "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido, os produtos ou ajudar com algum problema.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Telefone: (11) 4020-9766 - Opção 2</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">lojavirtual@lojastorra.com.br</span></a></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
-        }
-      ],
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/jeans"
+          "value": {
+            "title": "Perguntas frequentes",
+            "description": "",
+            "questions": [
+              {
+                "question": "Quais tipos de jeans a Torra oferece?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">A Torra tem jeans em diversos cortes, como reto, skinny, slim, mom,cargo, jogger e flare, com lavagens variadas do azul claro ao escuro, passando pelo destroyed para todos os estilos e ocasiões.</span></p>"
+              },
+              {
+                "question": "A Torra tem calça jeans da moda?",
+                "answer": "<p><span style=\"font-size: 10pt; color: rgb(0, 0, 0);\">Sim, a Torra oferece uma coleção completa com os modelos que estão na moda agora. Calça Barrel, Balloon e Baggy são alguns dos modelos atuais que você encontra com o preço acessível da Torra e com o design criativo desenvolvido pelos nossos estilistas.</span></p><p></p><p><span style=\"font-size: 10pt; color: rgb(0, 0, 0);\">Na Torra é assim, você encontra a tendência de moda do momento pelo preço acessível da Torra que todo mundo ama e que te ajuda a desfilar looks novos e atuais.</span></p>"
+              },
+              {
+                "question": "A Torra tem jeans plus size?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Sim! A linha plus size de jeans conta com calças, shorts, bermudas, saias, vestidos e macacões femininos e masculinos, com as mesmas tendências das demais coleções.</span></p>"
+              },
+              {
+                "question": "Como escolher o corte de calça jeans ideal para o meu corpo?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Depende do seu gosto e conforto: a calça reta é versátil e combina com qualquer estilo, a skinny valoriza a silhueta, a flare e a mom trazem um ar retrô, e a jogger é ideal para quem busca praticidade no dia a dia.</span></p>"
+              },
+              {
+                "question": "Quais formas de pagamento posso usar para comprar jeans na Torra?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">As compras podem ser feitas em até 10 vezes sem juros com o Cartão Torra, além de outras formas de pagamento como cartões de crédito e com desconto no Pix. Consulte nossa </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>política de pagamento</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
+              },
+              {
+                "question": "Como faço para trocar uma peça jeans comprada na Torra?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">As trocas podem ser feitas seguindo as orientações da </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">, disponível no site, ou diretamente em uma das lojas físicas mais próximas de você.</span></p>"
+              },
+              {
+                "question": "Quais são as opções de frete e entrega do site da Torra?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Veja as opções de frete, entrega ou retirada disponíveis:</span></p><ul><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Frete e entrega para todo o território nacional.</span></p></li><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.</span></p></li><li><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Clique e Retire</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">: compre online e retire gratuitamente na loja da Torra mais perto de você.</span></p></li><li><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.</span></p></li></ul><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Consulte as </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Política de Entrega</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
+              },
+              {
+                "question": "O site Lojas Torra é seguro?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas, calçados, cama, mesa e banho, além de itens e decoração.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Nós temos mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>https://www.lojastorra.com.br/</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"> ou baixe o aplicativo oficial </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/app-torra?is_retargeting=true&amp;source_caller=ui&amp;shortlink=6o8muno3&amp;c=Baixe%20o%20App%20-%20Home%20Inferior&amp;pid=QR_code&amp;deep_link_value=torratorra%3A%2F%2F&amp;af_xp=qr\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>aqui</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"> e garanta compras ainda mais seguras.</span></p>"
+              },
+              {
+                "question": "Onde consigo atendimento sobre uma compra online?",
+                "answer": "<p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido, os produtos ou ajudar com algum problema.</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Telefone: (11) 4020-9766 - Opção 2</span></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">lojavirtual@lojastorra.com.br</span></a></p><p><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 12pt; color: rgb(0, 0, 0);\">.</span></p>"
+              }
+            ],
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/jeans"
+                }
+              ]
+            }
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      }
+        }
+      ]
     }
   ],
   "__resolveType": "site/sections/FAQV2.tsx",
