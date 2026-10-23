@@ -55,7 +55,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		searchProps,
 	} = props;
 	const { asPath } = useRouter();
-	const { isLoading, totalCount, products, selectedFacets, sort } = useSearchResultContext();
+	const { isLoading, totalCount, products, selectedFacets, pageFacets, sort } = useSearchResultContext();
 	const breadcrumbList = resolveSearchResultBreadcrumb(useBreadcrumb(), searchProps);
 	const galleryRef = useRef<HTMLDivElement>(null);
 	const searchTerm = useMemo(() => getSearchTermFromPath(asPath), [asPath]);
@@ -82,7 +82,7 @@ export const SearchResult = (props: SearchResultProps) => {
 		listingKey,
 		isLoading,
 	});
-	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets), [selectedFacets]);
+	const hasFilters = useMemo(() => hasActivePlpFilters(selectedFacets, pageFacets), [selectedFacets, pageFacets]);
 	const hasBreadcrumb = (breadcrumbList?.itemListElement?.length ?? 0) > 0;
 	const hasProducts = totalCount > 0 || products.length > 0;
 	// Mantém a sidebar de filtros montada no refetch (fetchedPages zera e hasProducts
