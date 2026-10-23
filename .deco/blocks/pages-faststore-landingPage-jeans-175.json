@@ -209,9 +209,6 @@
       "skipLazyLoadingSection": true
     },
     {
-      "__resolveType": "FAQV2 - Category"
-    },
-    {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
     }
