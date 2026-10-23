@@ -59,6 +59,7 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoadingPrevious: false,
 	availableFacets: [],
 	selectedFacets: [],
+	pageFacets: [],
 	products: [],
 	totalCount: 0,
 	currentPage: 0,
@@ -87,6 +88,8 @@ export type ContextData = {
 	isLoadingPrevious: boolean;
 	availableFacets: Facet[];
 	selectedFacets: SelectedFacet[];
+	/** Facets da rota e do CMS. Não são filtro do usuário. */
+	pageFacets: SelectedFacet[];
 	products: Product[];
 	totalCount: number;
 	currentPage: number;
@@ -509,6 +512,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		isLoadingPrevious,
 		availableFacets,
 		selectedFacets,
+		pageFacets: defaultSelectedFacets,
 		currentPage: pageToFetch,
 		products: displayedProducts,
 		totalCount: stableTotalCount,
