@@ -2,7 +2,7 @@
 // Editar a planilha não muda o site até reiniciar o dev ou fazer um novo deploy.
 // URLs absolutas da loja ou paths `/de,/para`. REDIRECTS_CSV_URL sobrescreve esta URL.
 const PATH_REDIRECTS_CSV_URL =
-	'https://docs.google.com/spreadsheets/d/e/2PACX-1vQqF0jtvoSUYZV8j_aJ4tdCm6HEE_IGdTt7pLMF2RhBuDVDJIgxpyVPyWdMHwHV8vluurpTdgwU68kS/pub?gid=1550227014&single=true&output=csv';
+	'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9yj7pV8_PcOe8MfiyEhFWCz5-Bo7aONIQZQug5SJTy-0DOX-KP6HwXf2q6RLKVJmVIgmplZxtkzu8/pub?output=csv';
 
 const REDIRECTS_CSV_HOST = 'www.lojastorra.com.br';
 const REDIRECTS_CSV_MAX = 1000;
