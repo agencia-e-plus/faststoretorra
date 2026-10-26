@@ -838,7 +838,7 @@
                 "desktop": "https://decoims.com/lojastorra-2/2026/10/5baa8453-9cb7-4e8c-9dce-87ec7df5e6a4-web-4.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/10/5baa8453-9cb7-4e8c-9dce-87ec7df5e6a4-web-4.jpg",
                 "alt": "Jeans a partir de 39,99",
-                "href": "/5891?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                "href": "/jeans?genero=menina&genero=menino&facets=genero&sort=release_desc"
               }
             ],
             "itemsPerDevice": {
