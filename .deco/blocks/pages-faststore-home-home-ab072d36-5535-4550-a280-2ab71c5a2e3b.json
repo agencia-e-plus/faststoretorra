@@ -24,26 +24,6 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "lp-Esporte_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-19T11:59:00.000Z",
-                "end": "2026-10-26T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/6d08f398-9e75-4fcd-8db4-ee11abbdb568-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/88cc1fc0-1ba3-4673-b125-c90f3c11b9c0-570x650px-mobile.jpg",
-          "alt": "Esporte",
-          "href": "/esporte"
-        },
-        {
-          "target": false,
-          "gaEvent": {
             "promotionName": "Tendências a partir de 29,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
@@ -236,8 +216,8 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/df88c1ad-1870-4eb5-b5e9-6bb370c1b857-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/d13e3904-1d3c-43d9-8bb9-17c81abe023b-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/c7a4e089-81ef-4a30-99d4-76d25ee703d9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/9274667a-beae-49a6-9f69-65db16f1a95a-570x650px-mobile.jpg",
           "alt": "Vestidos a partir de R$ 39,99",
           "href": "/feminino/vestidos-e-macacoes"
         },
