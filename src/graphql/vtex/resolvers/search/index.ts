@@ -1,7 +1,5 @@
 import type { ProductSearchResult, StoreSearchResultRoot } from '@faststore/api';
-// A mesma lib que o FastStore usa para limpar o HTML da descrição. O pacote
-// instalado não publica tipos.
-// @ts-expect-error sanitize-html has no declaration file in this install
+// A mesma lib que o FastStore usa para limpar o HTML da descrição.
 import sanitizeHtml from 'sanitize-html';
 
 import { resolveProductPageInfo } from './productPageInfo';
