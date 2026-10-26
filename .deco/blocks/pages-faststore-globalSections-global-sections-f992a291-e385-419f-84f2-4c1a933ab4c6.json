@@ -81,6 +81,23 @@
                 "id": "5413",
                 "matcherType": "cluster",
                 "value": "5979"
+              }
+            ]
+          },
+          "label": "Esquenta BF 🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T12:00:00.000Z",
+                "end": "2026-11-02T02:59:00.000Z"
               },
               {
                 "id": "5413",
@@ -89,7 +106,7 @@
               }
             ]
           },
-          "label": "Esquenta BF 🔥",
+          "label": "Leve 3 | Pague 2🔥",
           "bgColor": "#000000",
           "color": "#ffffff",
           "position": "top-left",
