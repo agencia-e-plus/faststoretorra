@@ -164,82 +164,62 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Tudo para o Lar a partir de R$9,99_rotativo6",
+            "promotionName": "Black Friday - Lar com 20% off_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/f0660af6-2c8a-4557-806d-4de2bc8b7712-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/bbb47048-dd02-4437-9c0f-721c5a9e4fe6-570x650px-mobile.jpg",
-          "alt": "Tudo para o Lar a partir de R$9,99",
-          "href": "/casa"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/51e422f6-85ac-4a68-81f4-3059dbc7fda3-1920x550px-desk_black_friday_lar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d3b414ed-1f9b-422c-86c0-5abf74d96510-570x650px-mobile.jpg",
+          "alt": "Black Friday - Lar com 20% off",
+          "href": "/5979?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Esporte a partir de R$29,99_rotativo1",
+            "promotionName": "Sacolinha de Natal_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-13T11:59:00.000Z",
-                "end": "2026-10-19T11:59:00.000Z"
+                "start": "2026-10-28T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/43262649-9aaa-4251-bcb2-0c40bf43f67f-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/2742ba51-6121-4fa2-a640-ea764d2e01df-570x650px-mobile.jpg",
-          "alt": "Esporte a partir de R$29,99",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
+          "alt": "Sacolinha de Natal",
+          "href": "/sacolinha-solidaria"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Esporte a partir de R$ 29,99_rotativo3",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/df88c1ad-1870-4eb5-b5e9-6bb370c1b857-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d13e3904-1d3c-43d9-8bb9-17c81abe023b-570x650px-mobile.jpg",
+          "alt": "Esporte a partir de R$ 29,99",
           "href": "/esporte"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Jeans para toda familia a partir de R$39,99_rotativo2",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-13T11:59:00.000Z",
-                "end": "2026-10-19T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/4b70ddee-2395-440d-91ee-4be534cd52e5-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/3964c8d2-4158-4979-a8ba-c15469d71cb1-570x650px-mobile.jpg",
-          "alt": "Jeans para toda familia a partir de R$39,99",
-          "href": "/jeans"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Pequenos Fashionistas a partir de R$12,99_rotativo3",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-13T11:59:00.000Z",
-                "end": "2026-10-19T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/aef10d7e-d7a7-42cb-9402-aae8282aa9c8-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/c7d256dd-c858-4b30-b726-f0d1ad9955fd-570x650px-mobile.jpg",
-          "alt": "Pequenos Fashionistas a partir de R$12,99",
-          "href": "/5922?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
         },
         {
           "target": false,
@@ -251,35 +231,75 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-13T11:59:00.000Z",
-                "end": "2026-10-19T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/1dc56e8a-42fc-410e-aad3-1f1378a75064-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/bd72e5ac-fffb-449c-8a7c-6d9bd151251c-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/df88c1ad-1870-4eb5-b5e9-6bb370c1b857-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d13e3904-1d3c-43d9-8bb9-17c81abe023b-570x650px-mobile.jpg",
           "alt": "Vestidos a partir de R$ 39,99",
-          "href": "/vestidos-e-macacoes"
+          "href": "/feminino/vestidos-e-macacoes"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Plus Size Fem e Masc a partir de R$ 29,99_rotativo5",
+            "promotionName": "Blusas & Regatas a partir de R$ 19,99_rotativo5",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-13T11:59:00.000Z",
-                "end": "2026-10-19T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/4ef34636-abce-4d9d-a2bf-7a8c725189db-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/de897a21-96fb-4bf8-b13f-614147f91173-570x650px-mobile.jpg",
-          "alt": "Plus Size Fem e Masc a partir de R$ 29,99",
-          "href": "/plus-size"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/f61f0445-b0c8-45b0-8060-3d4391f915b9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/57003f2b-750d-418e-8833-b1758a76067f-570x650px-mobile.jpg",
+          "alt": "Blusas & Regatas a partir de R$ 19,99",
+          "href": "/feminino/blusas"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Camisetas & Polos a partir de R$ 19,99_rotativo6",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/6b5a7b30-1e3e-44a4-8ded-b53f205d9c71-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/97c78be5-c21e-4784-b599-e3b4ecdc3199-570x650px-mobile.jpg",
+          "alt": "Camisetas & Polos a partir de R$ 19,99",
+          "href": "/masculino?category-1=Masculino&fuzzy=0&operator=and&subcategorias=blusoes&subcategorias=camisas&subcategorias=camisetas&subcategorias=coletes&subcategorias=polos&subcategorias=regatas&subcategorias=sueteres&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Calçados da Estação a partir de R$29,99_rotativo7",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-02T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/7a874ff5-b32c-4c2d-beb7-caef06a686b9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/817392f3-bafe-4d97-a91b-b64c1d4eac8d-570x650px-mobile.jpg",
+          "alt": "Calçados da Estação a partir de R$29,99",
+          "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&genero=feminino&genero=masculino&subcategorias=tenis&subcategorias=tamancos&subcategorias=scarpins&subcategorias=sapatos&subcategorias=sapatilhas&subcategorias=sapatenis&subcategorias=sandalias&subcategorias=rasteirinhas&subcategorias=mules&subcategorias=mocassins&facets=category-1%2Cfuzzy%2Coperator%2Cgenero%2Csubcategorias&sort=release_desc&page=0"
         }
       ],
       "interval": 0,
