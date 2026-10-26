@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { getProductPricing, type Product } from '../../../../sdk/vtex/product';
+import { getProductPricing, productImageAlt, type Product } from '../../../../sdk/vtex/product';
 import { Icon } from '../../../ui/Icon';
 import { Image } from '../../../ui/Image';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
@@ -51,7 +51,7 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 										width={100}
 										height={124}
 										src={img.url ?? ''}
-										alt={img.alternateName ?? product.name}
+										alt={productImageAlt(product, index)}
 									/>
 								</div>
 							</Dot>
@@ -83,7 +83,7 @@ export const ProductDetailsGallery = ({ product }: ProductDetailsGalleryProps) =
 									loader={imageLoader}
 									sizes="(max-width: 640px) 95vw, 480px"
 									src={img.url}
-									alt={img.alternateName ?? product.name}
+									alt={productImageAlt(product, index)}
 									width={WIDTH}
 									height={HEIGHT}
 									priority={index === 0}

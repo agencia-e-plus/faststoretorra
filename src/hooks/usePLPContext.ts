@@ -382,7 +382,20 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			: totalCount > 0 || !(isLoading || isQueryPending)
 				? totalCount
 				: totalCountRef.current;
-	const displayedProducts = allProducts;
+	// A primeira página da PLP já vem em `data.pages[0]` (SSR). O cache local só é
+	// preenchido num efeito, então sem este fallback o HTML inicial sai só com o esqueleto.
+	const serverFirstPage = !useAlgolia ? plpContext.data?.pages?.[0]?.search?.products : undefined;
+	const serverEdges = (serverFirstPage?.edges ?? []) as Array<{ node?: Product | null } | null>;
+	const serverFirstPageProducts = serverEdges.flatMap((edge) => (edge?.node ? [edge.node] : []));
+	const serverTotalCount = serverFirstPage?.pageInfo?.totalCount ?? 0;
+	const showingServerFirstPage =
+		pageToFetch === 0 &&
+		!isQueryPending &&
+		Object.keys(fetchedPages).length === 0 &&
+		serverFirstPageProducts.length > 0;
+	const displayedProducts = showingServerFirstPage ? serverFirstPageProducts : allProducts;
+	const displayedTotalCount =
+		stableTotalCount > 0 ? stableTotalCount : showingServerFirstPage ? serverTotalCount : stableTotalCount;
 	const loadedPageNumbers = useMemo(
 		() =>
 			Object.keys(fetchedPages)
@@ -392,7 +405,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 	const minLoadedPage = loadedPageNumbers[0] ?? pageToFetch;
 	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? pageToFetch;
-	const totalPages = itemsPerPage > 0 ? Math.ceil(stableTotalCount / itemsPerPage) : 0;
+	const totalPages = itemsPerPage > 0 ? Math.ceil(displayedTotalCount / itemsPerPage) : 0;
 	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
 	const nextPage = maxLoadedPage + 1;
@@ -515,7 +528,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		pageFacets: defaultSelectedFacets,
 		currentPage: pageToFetch,
 		products: displayedProducts,
-		totalCount: stableTotalCount,
+		totalCount: displayedTotalCount,
 		sort: resolvedConfig.sort,
 		setSort,
 		toggleFacet,
