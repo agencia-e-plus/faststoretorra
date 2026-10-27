@@ -161,7 +161,17 @@
               }
             ]
           },
-          "name": " "
+          "name": " ",
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            }
+          }
         }
       ],
       "sectionProps": {
