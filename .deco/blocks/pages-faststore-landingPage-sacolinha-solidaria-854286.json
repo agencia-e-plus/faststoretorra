@@ -51,30 +51,24 @@
             "zoom": true,
             "banners": [
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/fd2a2bf7-8679-47a8-9371-c9bb81948fc2-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/d0f17379-250e-40ae-b341-c0bb44c69bdf-web-1.jpg",
-                "alt": "Camisetas Personagens Bebê (1 a 3) 2ª peça por R$9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/c85dd872-2e89-485b-9a76-dff90f82d2c0-web-menina-1a3.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/692de1de-40c6-4915-927f-ddf1543e33dc-web-menina-1a3.png",
+                "alt": "Retângulo 1: Bebê Menina a partir de R$13,99",
+                "href": "/5957?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Bebê (1 a 3) 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo1: Bebê Menina a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/1e00cdd4-0f86-4fb9-8da7-d37a8018260a-web-1-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/e27052c6-a0e3-4989-9035-2d227c8aff22-web-1-copiar-2.jpg",
-                "alt": "Camisetas Personagens Infantil (4 a 10) 2ª peça por R$9,99",
-                "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/285d79ac-1c6a-49bc-96d5-2d57d1ba78b5-web-menina-4a8.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/b37f7538-be36-4a5d-b163-7b5275eb2f27-web-menina-4a8.png",
+                "alt": " Retângulo 2: Bebê Menino a partir de R$11,99",
+                "href": "/5958?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Infantil (4 a 10) 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo 2: Bebê Menino a partir de R$11,99_lp-sacolinha"
                 },
                 "matcherConfig": {
                   "matchers": [
@@ -88,11 +82,11 @@
               },
               {
                 "desktop": "https://decoims.com/lojastorra-2/2026/09/968a0543-f9b2-467b-be6f-3ef38d27fc2c-web-1-copiar-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/e1f7dcfe-1e7e-4068-b890-613711fae818-web-1-copiar-3.jpg",
-                "alt": "Camisetas Personagens Juvenil (10 a 16) 2ª peça por R$19,99",
-                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/82ba5b94-e747-47c5-8db5-25f32d511ddf-web-menina-10a16.png",
+                "alt": "Retângulo 3: Infantil Menina a partir de R$13,99",
+                "href": "/5959?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Juvenil (10 a 16) 2ª peça por R$19,99_lp-criancas"
+                  "promotionName": "Retângulo 3: Infantil Menina a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
                   "matchers": [
@@ -160,7 +154,17 @@
               }
             ]
           },
-          "name": " "
+          "name": " ",
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            }
+          }
         }
       ],
       "sectionProps": {
