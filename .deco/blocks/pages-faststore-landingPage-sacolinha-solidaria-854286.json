@@ -49,7 +49,7 @@
             "itemsPerDevice": {
               "mobile": 2,
               "tablet": 3,
-              "desktop": 5
+              "desktop": 6
             },
             "arrowControl": {
               "type": "v2"
