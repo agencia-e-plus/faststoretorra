@@ -12,8 +12,12 @@
       "groups": [
         {
           "images": [
-            {}
-          ]
+            {
+              "target": false
+            }
+          ],
+          "preload": false,
+          "interval": 5
         }
       ],
       "mode": "1920x350 | 570x650",
@@ -26,7 +30,8 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
