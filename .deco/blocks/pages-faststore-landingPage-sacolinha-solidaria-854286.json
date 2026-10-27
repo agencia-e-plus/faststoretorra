@@ -116,13 +116,7 @@
                   "promotionName": "Retângulo 5: Juvenil Menina a partir de R$17,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
