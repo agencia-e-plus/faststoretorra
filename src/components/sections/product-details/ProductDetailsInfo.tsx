@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { usePDP } from '@faststore/core';
 import { getCategoriesFromBreadcrumb, sendAddToWishlistEvent } from '../../../sdk/analytics';
@@ -21,6 +22,16 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { ShippingSimulator } from './shipping-simulator';
 import type { ShippingTexts } from './shipping-simulator/types';
 import { KitLook, isKitLookProduct } from './kit-look';
+
+declare global {
+	interface Window {
+		konfidencyLoader?: {
+			load: () => void;
+			loadShowcase: () => void;
+			attachAllReviews: () => void;
+		};
+	}
+}
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -54,10 +65,19 @@ export const ProductDetailsInfo = ({
 
 	useViewItem(product, breadcrumbList, pdpData?.product?.sku, Boolean(pdpData?.product));
 
+	const productGroupID = product?.isVariantOf?.productGroupID;
+
+	// Konfidency lê `.konfidency-reviews-summary[data-sku]` para hidratar estrelas + details.
+	// Re-dispara no client nav PDP→PDP (o loader só injeta uma vez via CodePlayer).
+	useEffect(() => {
+		if (!productGroupID) return;
+		window.konfidencyLoader?.load?.();
+	}, [productGroupID]);
+
 	if (!product) return null;
 
 	const { isVariantOf, gtin, additionalProperty } = product;
-	const { name, productGroupID } = isVariantOf;
+	const { name } = isVariantOf;
 	const { price, listPrice, bestInstallment } = getProductPricing(product);
 
 	const { value: appsFlyerLink } =
@@ -124,18 +144,15 @@ export const ProductDetailsInfo = ({
 					</h1>
 				)}
 
-				{/* GTIN & YV stars */}
+				{/* GTIN & Konfidency rating summary */}
 				<div className="flex flex-col">
 					<div className="text-neutral-2 text-sm">
 						<strong>Código:</strong> {gtin}
 					</div>
 
-					<div
-						id="yv-review-quickreview"
-						// @ts-ignore
-						value={productGroupID}
-						style={{ height: '23px', cursor: 'pointer' }}
-					/>
+					{productGroupID ? (
+						<div className="konfidency-reviews-summary" data-sku={productGroupID} />
+					) : null}
 				</div>
 			</div>
 

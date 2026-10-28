@@ -5,8 +5,11 @@ import { getSearchPageHref } from '../../../../sdk/search/searchPageUrl';
 
 declare global {
 	interface Window {
-		konfidencyLoader: {
+		// Mesmo shape de `ProductDetailsInfo.tsx` — declarações globais duplicadas precisam ser idênticas.
+		konfidencyLoader?: {
+			load: () => void;
 			loadShowcase: () => void;
+			attachAllReviews: () => void;
 		};
 	}
 }

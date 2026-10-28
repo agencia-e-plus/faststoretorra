@@ -49,7 +49,7 @@ __export(runtime_entry_exports, {
 });
 module.exports = __toCommonJS(runtime_entry_exports);
 
-// node_modules/urlpattern-polyfill/dist/urlpattern.js
+// node_modules/.pnpm/urlpattern-polyfill@10.1.0/node_modules/urlpattern-polyfill/dist/urlpattern.js
 var Pe = Object.defineProperty;
 var a = (e, t) => Pe(e, "name", { value: t, configurable: true });
 var P = class {
@@ -810,12 +810,12 @@ var Y = (_a2 = class {
 }, _i2 = new WeakMap(), _n2 = new WeakMap(), _t2 = new WeakMap(), _e2 = new WeakMap(), _s2 = new WeakMap(), _l2 = new WeakMap(), _a2);
 a(Y, "URLPattern");
 
-// node_modules/urlpattern-polyfill/index.js
+// node_modules/.pnpm/urlpattern-polyfill@10.1.0/node_modules/urlpattern-polyfill/index.js
 if (!globalThis.URLPattern) {
   globalThis.URLPattern = Y;
 }
 
-// node_modules/@decocms/blocks/src/cms/schema.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/schema.ts
 function toBase64(str) {
   if (typeof btoa === "function") return btoa(str);
   return Buffer.from(str).toString("base64");
@@ -1109,7 +1109,7 @@ registerMatcherSchemas([
   }
 ]);
 
-// node_modules/@decocms/blocks/src/matchers/override.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/matchers/override.ts
 var DECO_MATCHERS_OVERRIDE_PARAM = "x-deco-matchers-override";
 function addPair(values, pair) {
   const idx = pair.indexOf("=");
@@ -1185,18 +1185,18 @@ function getRuleOverrideId(blocks, rule) {
   return index.get(rule);
 }
 
-// node_modules/@decocms/blocks/src/middleware/observability.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/middleware/observability.ts
 var asyncHooks = __toESM(require("node:async_hooks"), 1);
 
-// node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
+// node_modules/.pnpm/@opentelemetry+semantic-conventions@1.43.0/node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
 var METRIC_HTTP_CLIENT_REQUEST_DURATION = "http.client.request.duration";
 var METRIC_HTTP_SERVER_REQUEST_DURATION = "http.server.request.duration";
 
-// node_modules/@decocms/blocks/src/sdk/requestContextStorage.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/requestContextStorage.ts
 var import_node_async_hooks = require("node:async_hooks");
 var storage = new import_node_async_hooks.AsyncLocalStorage();
 
-// node_modules/@decocms/blocks/package.json
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/package.json
 var package_default = {
   name: "@decocms/blocks",
   version: "7.20.7",
@@ -1316,10 +1316,10 @@ var package_default = {
   }
 };
 
-// node_modules/@decocms/blocks/src/sdk/otel.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/otel.ts
 var DECO_RUNTIME_VERSION = package_default.version;
 
-// node_modules/@decocms/blocks/src/middleware/observability.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/middleware/observability.ts
 var NoopRequestStore = class {
   get() {
     return void 0;
@@ -1412,7 +1412,7 @@ var METRIC_METADATA = {
 };
 var isDev = typeof globalThis.process !== "undefined" && globalThis.process.env?.NODE_ENV === "development";
 
-// node_modules/@decocms/blocks/src/sdk/djb2.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/djb2.ts
 function djb2(str) {
   let hash = 5381;
   for (let i = 0; i < str.length; i++) {
@@ -1424,7 +1424,7 @@ function djb2Hex(str) {
   return djb2(str).toString(36);
 }
 
-// node_modules/@decocms/blocks/src/sdk/flags.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/flags.ts
 var SEGMENT_COOKIE = "deco_segment";
 function trafficToPct(traffic) {
   if (!Number.isFinite(traffic) || traffic <= 0) return 0;
@@ -1447,7 +1447,7 @@ function parseSegmentCookie(raw) {
   }
 }
 
-// node_modules/@decocms/blocks/src/sdk/inflightTimeout.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/sdk/inflightTimeout.ts
 var DEFAULT_INFLIGHT_TIMEOUT_MS = 1e4;
 function withInflightTimeout(work, label, ms = DEFAULT_INFLIGHT_TIMEOUT_MS) {
   let timer;
@@ -1465,7 +1465,7 @@ function withInflightTimeout(work, label, ms = DEFAULT_INFLIGHT_TIMEOUT_MS) {
   });
 }
 
-// node_modules/@decocms/blocks/src/cms/loader.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/loader.ts
 var asyncHooks2 = __toESM(require("node:async_hooks"), 1);
 var G2 = globalThis;
 if (!G2.__deco) G2.__deco = {};
@@ -1575,7 +1575,7 @@ function findPageByPath(targetPath) {
   return null;
 }
 
-// node_modules/@decocms/blocks/src/cms/registry.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/registry.ts
 var G3 = globalThis;
 if (!G3.__deco) G3.__deco = {};
 if (!G3.__deco.sectionRegistry) G3.__deco.sectionRegistry = {};
@@ -1605,7 +1605,7 @@ function getOnBeforeResolveProps(sectionKey) {
   return onBeforeResolvePropsRegistry[sectionKey];
 }
 
-// node_modules/@decocms/blocks/src/cms/sectionLoaders.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/sectionLoaders.ts
 var G4 = globalThis;
 if (!G4.__deco) G4.__deco = {};
 if (!G4.__deco.sectionLoaderRegistry) G4.__deco.sectionLoaderRegistry = /* @__PURE__ */ new Map();
@@ -1619,7 +1619,7 @@ function isLayoutSection(key) {
   return layoutSections.has(key);
 }
 
-// node_modules/@decocms/blocks/src/cms/resolve.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/cms/resolve.ts
 var G5 = globalThis;
 if (!G5.__deco) G5.__deco = {};
 if (!G5.__deco.commerceLoaders) G5.__deco.commerceLoaders = {};
@@ -2502,7 +2502,7 @@ async function resolvePageSections(rawSectionsInput, matcherCtx) {
   return allResults.flat();
 }
 
-// node_modules/@decocms/blocks/src/matchers/countryNames.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/matchers/countryNames.ts
 var COUNTRY_NAME_TO_CODE = {
   // Latin America
   Brasil: "BR",
@@ -2589,7 +2589,7 @@ function resolveCountryCode(name) {
   return name.toUpperCase();
 }
 
-// node_modules/@decocms/blocks/src/matchers/builtins.ts
+// node_modules/.pnpm/@decocms+blocks@7.20.7_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/@decocms/blocks/src/matchers/builtins.ts
 function cookieMatcher(rule, ctx) {
   const name = rule.name;
   const value = rule.value;
