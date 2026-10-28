@@ -18,10 +18,11 @@
               "target": false,
               "desktop": "https://decoims.com/lojastorra-2/2026/10/ad35fa55-01fb-4d8e-88d3-7c49a1e53fc1-faixa-sacolinha-desk-100.jpg",
               "mobile": "https://decoims.com/lojastorra-2/2026/10/acee4af7-ae4c-4b9d-a67d-75b68588458f-faixa-sacolinha-mobile-100.jpg",
-              "href": "/5964?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+              "href": "",
               "alt": "Sacolinha Solidária - Geral"
             }
-          ]
+          ],
+          "label": "Sacolinha Solidária"
         }
       ],
       "mode": "1920x350 | 570x650",
@@ -200,7 +201,7 @@
       "renderModalSimilars": true,
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5317",
+        "clusterId": "5964",
         "first": 36,
         "sort": "release_desc"
       },
