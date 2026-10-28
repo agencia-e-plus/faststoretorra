@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import { onFirstInteraction } from '../../../sdk/idle/onFirstInteraction';
+
 export interface Props {
 	rootId: string;
 	scroll?: 'smooth' | 'auto';
@@ -292,7 +294,16 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 	nextButtons.forEach((button) => button.addEventListener('click', onClickNext));
 	goToItem(0);
 
-	const timeout = interval && setInterval(onClickNext, interval);
+	/* Autoplay só após a 1ª interação: carrosséis girando acima da dobra mantêm a página
+	   "mudando" e inflam o Speed Index. Com reduced-motion o autoplay não roda. */
+	let timeout: ReturnType<typeof setInterval> | undefined;
+	const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+	const cancelAutoplay =
+		interval && !reducedMotion
+			? onFirstInteraction(() => {
+					timeout = setInterval(onClickNext, interval);
+				})
+			: undefined;
 
 	if (goToCallback) goToCallback(goToItem);
 
@@ -308,6 +319,7 @@ const setup = ({ rootId, scroll, interval, infinite, oneByOne, goToCallback, dot
 
 		observer.disconnect();
 
+		cancelAutoplay?.();
 		clearInterval(timeout);
 	};
 };

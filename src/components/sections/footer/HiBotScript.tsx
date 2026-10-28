@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import { onFirstInteraction } from '../../../sdk/idle/onFirstInteraction';
+
 declare global {
 	interface Window {
 		HiBot?: unknown;
@@ -12,17 +14,19 @@ export const HiBotScript = () => {
 	useEffect(() => {
 		if (window.HiBot || document.getElementById('dtbot-script')) return;
 
-		const timeoutId = window.setTimeout(() => {
-			if (window.HiBot || document.getElementById('dtbot-script')) return;
+		/* Chat só depois da 1ª interação, escalonado após GTM (0 s) e Trinio (1,5 s). */
+		return onFirstInteraction(
+			() => {
+				if (window.HiBot || document.getElementById('dtbot-script')) return;
 
-			const script = document.createElement('script');
-			script.async = true;
-			script.id = 'dtbot-script';
-			script.src = HIBOT_SCRIPT_URL;
-			document.body.appendChild(script);
-		}, 3000);
-
-		return () => window.clearTimeout(timeoutId);
+				const script = document.createElement('script');
+				script.async = true;
+				script.id = 'dtbot-script';
+				script.src = HIBOT_SCRIPT_URL;
+				document.body.appendChild(script);
+			},
+			{ delayMs: 3_000 },
+		);
 	}, []);
 
 	return null;
