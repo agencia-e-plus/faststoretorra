@@ -1,0 +1,138 @@
+diff --git a/node_modules/@faststore/core/src/components/cms/global/Components.ts b/node_modules/@faststore/core/src/components/cms/global/Components.ts
+index cedf688..961551f 100644
+--- a/node_modules/@faststore/core/src/components/cms/global/Components.ts
++++ b/node_modules/@faststore/core/src/components/cms/global/Components.ts
+@@ -1,15 +1,29 @@
+ import dynamic from 'next/dynamic'
+ import type { ComponentType } from 'react'
+ 
+-import RegionPopover from 'src/components/region/RegionPopover'
+-import { OverriddenDefaultAlert as Alert } from 'src/components/sections/Alert/OverriddenDefaultAlert'
+-import { OverriddenDefaultNavbar as Navbar } from 'src/components/sections/Navbar/OverriddenDefaultNavbar'
+-import { OverriddenDefaultRegionBar as RegionBar } from 'src/components/sections/RegionBar/OverriddenDefaultRegionBar'
+ 
+ import CUSTOM_COMPONENTS from 'src/customizations/src/components'
+ import PLUGINS_COMPONENTS from 'src/plugins'
+ import { getComponentKey } from 'src/utils/cms'
+ 
++// Torra patch: seções nativas via next/dynamic — o CSS delas (≈320 KB) só carrega se a seção for renderizada.
++const RegionPopover = dynamic(
++  () =>
++    import(/* webpackChunkName: "RegionPopover" */ 'src/components/region/RegionPopover')
++)
++const Alert = dynamic(
++  () =>
++    import(/* webpackChunkName: "Alert" */ 'src/components/sections/Alert/OverriddenDefaultAlert').then((mod) => mod.OverriddenDefaultAlert)
++)
++const Navbar = dynamic(
++  () =>
++    import(/* webpackChunkName: "Navbar" */ 'src/components/sections/Navbar/OverriddenDefaultNavbar').then((mod) => mod.OverriddenDefaultNavbar)
++)
++const RegionBar = dynamic(
++  () =>
++    import(/* webpackChunkName: "RegionBar" */ 'src/components/sections/RegionBar/OverriddenDefaultRegionBar').then((mod) => mod.OverriddenDefaultRegionBar)
++)
++
+ const CartSidebar = dynamic(
+   () =>
+     import(
+diff --git a/node_modules/@faststore/core/src/components/cms/home/Components.ts b/node_modules/@faststore/core/src/components/cms/home/Components.ts
+index 3bd135c..06fd327 100644
+--- a/node_modules/@faststore/core/src/components/cms/home/Components.ts
++++ b/node_modules/@faststore/core/src/components/cms/home/Components.ts
+@@ -1,15 +1,26 @@
+ import dynamic from 'next/dynamic'
+ import type { ComponentType } from 'react'
+ 
+-import { OverriddenDefaultHero as Hero } from 'src/components/sections/Hero/OverriddenDefaultHero'
+-import Incentives from 'src/components/sections/Incentives'
+-import { OverriddenDefaultProductShelf as ProductShelf } from 'src/components/sections/ProductShelf/OverriddenDefaultProductShelf'
+ import { getComponentKey } from 'src/utils/cms'
+ import { default as GLOBAL_COMPONENTS } from '../global/Components'
+ 
+ import CUSTOM_COMPONENTS from 'src/customizations/src/components'
+ import PLUGINS_COMPONENTS from 'src/plugins'
+ 
++// Torra patch: seções nativas via next/dynamic — o CSS delas (≈320 KB) só carrega se a seção for renderizada.
++const Hero = dynamic(
++  () =>
++    import(/* webpackChunkName: "Hero" */ 'src/components/sections/Hero/OverriddenDefaultHero').then((mod) => mod.OverriddenDefaultHero)
++)
++const Incentives = dynamic(
++  () =>
++    import(/* webpackChunkName: "Incentives" */ 'src/components/sections/Incentives')
++)
++const ProductShelf = dynamic(
++  () =>
++    import(/* webpackChunkName: "ProductShelf" */ 'src/components/sections/ProductShelf/OverriddenDefaultProductShelf').then((mod) => mod.OverriddenDefaultProductShelf)
++)
++
+ const BannerText = dynamic(
+   () =>
+     import(
+diff --git a/node_modules/@faststore/core/src/components/cms/plp/Components.ts b/node_modules/@faststore/core/src/components/cms/plp/Components.ts
+index 931bf74..962bee0 100644
+--- a/node_modules/@faststore/core/src/components/cms/plp/Components.ts
++++ b/node_modules/@faststore/core/src/components/cms/plp/Components.ts
+@@ -1,14 +1,25 @@
+ import dynamic from 'next/dynamic'
+ import type { ComponentType } from 'react'
+ 
+-import { OverriddenDefaultBreadcrumb as Breadcrumb } from 'src/components/sections/Breadcrumb/OverriddenDefaultBreadcrumb'
+-import { OverriddenDefaultHero as Hero } from 'src/components/sections/Hero/OverriddenDefaultHero'
+-import { OverriddenDefaultProductGallery as ProductGallery } from 'src/components/sections/ProductGallery/OverriddenDefaultProductGallery'
+ import CUSTOM_COMPONENTS from 'src/customizations/src/components'
+ import PLUGINS_COMPONENTS from 'src/plugins'
+ import { default as GLOBAL_COMPONENTS } from '../global/Components'
+ import { getComponentKey } from 'src/utils/cms'
+ 
++// Torra patch: seções nativas via next/dynamic — o CSS delas (≈320 KB) só carrega se a seção for renderizada.
++const Breadcrumb = dynamic(
++  () =>
++    import(/* webpackChunkName: "Breadcrumb" */ 'src/components/sections/Breadcrumb/OverriddenDefaultBreadcrumb').then((mod) => mod.OverriddenDefaultBreadcrumb)
++)
++const Hero = dynamic(
++  () =>
++    import(/* webpackChunkName: "Hero" */ 'src/components/sections/Hero/OverriddenDefaultHero').then((mod) => mod.OverriddenDefaultHero)
++)
++const ProductGallery = dynamic(
++  () =>
++    import(/* webpackChunkName: "ProductGallery" */ 'src/components/sections/ProductGallery/OverriddenDefaultProductGallery').then((mod) => mod.OverriddenDefaultProductGallery)
++)
++
+ const BannerText = dynamic(
+   () =>
+     import(
+diff --git a/node_modules/@faststore/core/src/components/cms/search/Components.ts b/node_modules/@faststore/core/src/components/cms/search/Components.ts
+index 84dceec..f8cdd51 100644
+--- a/node_modules/@faststore/core/src/components/cms/search/Components.ts
++++ b/node_modules/@faststore/core/src/components/cms/search/Components.ts
+@@ -1,14 +1,25 @@
+ import dynamic from 'next/dynamic'
+ import type { ComponentType } from 'react'
+ 
+-import { OverriddenDefaultBreadcrumb as Breadcrumb } from 'src/components/sections/Breadcrumb/OverriddenDefaultBreadcrumb'
+-import { OverriddenDefaultHero as Hero } from 'src/components/sections/Hero/OverriddenDefaultHero'
+-import { OverriddenDefaultProductGallery as ProductGallery } from 'src/components/sections/ProductGallery/OverriddenDefaultProductGallery'
+ import CUSTOM_COMPONENTS from 'src/customizations/src/components'
+ import PLUGINS_COMPONENTS from 'src/plugins'
+ import { default as GLOBAL_COMPONENTS } from '../global/Components'
+ import { getComponentKey } from 'src/utils/cms'
+ 
++// Torra patch: seções nativas via next/dynamic — o CSS delas (≈320 KB) só carrega se a seção for renderizada.
++const Breadcrumb = dynamic(
++  () =>
++    import(/* webpackChunkName: "Breadcrumb" */ 'src/components/sections/Breadcrumb/OverriddenDefaultBreadcrumb').then((mod) => mod.OverriddenDefaultBreadcrumb)
++)
++const Hero = dynamic(
++  () =>
++    import(/* webpackChunkName: "Hero" */ 'src/components/sections/Hero/OverriddenDefaultHero').then((mod) => mod.OverriddenDefaultHero)
++)
++const ProductGallery = dynamic(
++  () =>
++    import(/* webpackChunkName: "ProductGallery" */ 'src/components/sections/ProductGallery/OverriddenDefaultProductGallery').then((mod) => mod.OverriddenDefaultProductGallery)
++)
++
+ const BannerText = dynamic(
+   () =>
+     import(
