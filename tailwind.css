@@ -10,7 +10,7 @@
 @theme {
 	--breakpoint-desktop: 1220px;
 
-	--font-lato: 'Lato', sans-serif;
+	--font-lato: 'Lato', 'Lato Fallback', sans-serif;
 	--font-sofia: 'Sofia Pro', sans-serif;
 	--font-inter: 'Inter', sans-serif;
 
@@ -142,7 +142,7 @@
 
 :root {
 	--container-center-width: 1220px;
-	--font-family: 'Lato', sans-serif;
+	--font-family: 'Lato', 'Lato Fallback', sans-serif;
 	--default-letter-spacing: normal;
 }
 

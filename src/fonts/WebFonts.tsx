@@ -1,12 +1,29 @@
-/* eslint-disable @next/next/no-page-custom-font */
-
 import { CRITICAL_LAYOUT_CSS } from './critical-layout-css';
 
 /** Mesmo viewport do site atual (Deco). Sem `initial-scale=1` o Safari iOS infla o texto. */
 const VIEWPORT_CONTENT = 'width=device-width, initial-scale=1.0';
 
 /** 400/700/900 cobrem regular, bold e extrabold. Sem itálicos nem pesos 100/300. */
-const LATO_STYLESHEET = 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap';
+const LATO_WEIGHTS = [400, 700, 900] as const;
+
+/** Subset latin do Google Fonts (cobre acentos do português: U+00C0–00FF). */
+const LATIN_UNICODE_RANGE =
+	'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+
+const latoFontUrl = (weight: number) => `/lato-${weight}-latin.woff2`;
+
+/**
+ * Lato self-hosted (mesma origem, sem fonts.googleapis/gstatic) + "Lato Fallback": Arial com
+ * as métricas ajustadas ao Lato (fórmula do next/font: size-adjust = avgWidth Lato / Arial),
+ * para a troca de fonte não deslocar o layout.
+ */
+const LATO_FONT_FACE_CSS = [
+	...LATO_WEIGHTS.map(
+		(weight) =>
+			`@font-face{font-family:'Lato';font-style:normal;font-weight:${weight};font-display:swap;src:url(${latoFontUrl(weight)}) format('woff2');unicode-range:${LATIN_UNICODE_RANGE}}`,
+	),
+	`@font-face{font-family:'Lato Fallback';src:local('Arial');ascent-override:101.04%;descent-override:21.8%;line-gap-override:0%;size-adjust:97.69%}`,
+].join('');
 
 function WebFonts() {
 	return (
@@ -21,19 +38,11 @@ function WebFonts() {
 			{/* O preconnect para `{storeId}.vtexassets.com` já sai do `_document` do core; repetir aqui
 			    só consumia uma das ~4 origens que o browser prioriza. `dns-prefetch` ao lado de um
 			    `preconnect` para o mesmo host também é redundante — o preconnect já resolve o DNS. */}
-			<link rel="preconnect" href="https://decoims.com" crossOrigin="" />
-			<link rel="preconnect" href="https://fonts.googleapis.com" />
-			<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-			<link rel="preload" as="style" href={LATO_STYLESHEET} />
-			<link rel="stylesheet" href={LATO_STYLESHEET} media="print" id="lato-font-css" />
-			<script
-				dangerouslySetInnerHTML={{
-					__html: `(function(){var l=document.getElementById('lato-font-css');if(!l)return;function apply(){l.media='all';}l.addEventListener('load',apply);if(l.sheet)apply();})();`,
-				}}
-			/>
-			<noscript>
-				<link rel="stylesheet" href={LATO_STYLESHEET} />
-			</noscript>
+			{/* Sem crossOrigin: as imagens do hero (decoims) são requests no-cors, e um preconnect
+			    "anonymous" abre outra conexão que elas não reaproveitam. */}
+			<link rel="preconnect" href="https://decoims.com" />
+			<link rel="preload" as="font" type="font/woff2" href={latoFontUrl(400)} crossOrigin="" />
+			<style dangerouslySetInnerHTML={{ __html: LATO_FONT_FACE_CSS }} />
 		</>
 	);
 }
