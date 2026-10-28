@@ -23,16 +23,6 @@ import { ShippingSimulator } from './shipping-simulator';
 import type { ShippingTexts } from './shipping-simulator/types';
 import { KitLook, isKitLookProduct } from './kit-look';
 
-declare global {
-	interface Window {
-		konfidencyLoader?: {
-			load: () => void;
-			loadShowcase: () => void;
-			attachAllReviews: () => void;
-		};
-	}
-}
-
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
 	url: string;
