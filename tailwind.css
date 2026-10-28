@@ -3,8 +3,11 @@
 
 @source './src/**/*.tsx';
 
+/* Só os componentes daisyUI usados no código. Sem `include`, palavras soltas no TSX
+   (role="alert", type="checkbox", "select", "steps"…) fazem o scanner emitir ~50 KB de CSS morto. */
 @plugin 'daisyui' {
 	themes: false;
+	include: button, dropdown, carousel, join, loading, input, tooltip, modal, drawer, skeleton, menu, radio, collapse;
 }
 
 @theme {
