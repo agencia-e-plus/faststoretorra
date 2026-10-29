@@ -33,5 +33,11 @@ export const GlobalConfig = memo((props: GlobalConfigProps) => {
 		});
 	}, [props, setState]);
 
+	useEffect(() => {
+		if (window.location.pathname === '/') {
+			console.log('[deploy] home carregada');
+		}
+	}, []);
+
 	return null;
 });
