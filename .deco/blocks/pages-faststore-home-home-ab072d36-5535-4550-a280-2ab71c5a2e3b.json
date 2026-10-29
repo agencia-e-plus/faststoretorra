@@ -766,7 +766,8 @@
         "headerAlignment": "center"
       },
       "carouselIntervalSeconds": 5,
-      "__resolveType": "site/sections/Benefits.tsx"
+      "__resolveType": "site/sections/Benefits.tsx",
+      "skipLazyLoadingSection": true
     },
     {
       "sectionProps": {
