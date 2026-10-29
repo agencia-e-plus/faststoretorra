@@ -8,6 +8,30 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        }
+      },
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Home",
+          "url": "/home"
+        },
+        {
+          "label": "Jeans",
+          "url": "/jeans"
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [
         {
