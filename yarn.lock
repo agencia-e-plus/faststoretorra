@@ -834,10 +834,10 @@
   dependencies:
     fast-deep-equal "^3.1.3"
 
-"@faststore/api@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/api/-/api-4.9.2.tgz"
-  integrity sha512-K6OJ7WoeK0H6v21/piSzQG6x23r5/LdBAuqECtXFIl3znyFQrPeVBh4uQ1b9urJ/SlEoINKlCfoxkh+A5lBQGA==
+"@faststore/api@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/api/-/api-4.10.2.tgz#94fc3e4e032050fe6ee85cc670dc1b5d62953a66"
+  integrity sha512-lCzhlnSaTUgKs6TIxJzR54EmymhakPVQUDH8MSZvhUrDwBBnHGQ3X/zFsh04a40ArQOeIol1Tvx2uWLEyS3k4Q==
   dependencies:
     "@graphql-tools/load-files" "^7.0.0"
     "@graphql-tools/merge" "9.1.1"
@@ -850,14 +850,14 @@
     p-limit "^3.1.0"
     sanitize-html "^2.11.0"
 
-"@faststore/cli@^4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/cli/-/cli-4.9.2.tgz"
-  integrity sha512-GdUcLC5NRGdsf+K2rLqKYea179nuh09XRPpc2rwdAdelkECLU4W479IzpNfPmxgdwkn88sBbSY6/ty06biNyRg==
+"@faststore/cli@^4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/cli/-/cli-4.10.2.tgz#5f113dc4e1a63357131ad8ff5f2dad8ac4fee222"
+  integrity sha512-Gfcg8EgxtAEJl88WFkKdavonqUXFsmy9akXKxxsr+ueKvAP5VPsmK3dcGa6h0aL+UGk5K3JKJWtR8BYVVEmmdg==
   dependencies:
     "@antfu/ni" "0.21.12"
-    "@faststore/api" "4.9.2"
-    "@faststore/core" "4.9.2"
+    "@faststore/api" "4.10.2"
+    "@faststore/core" "4.10.2"
     "@graphql-codegen/cli" "6.1.1"
     "@graphql-tools/merge" "9.1.1"
     "@graphql-tools/utils" "10.10.1"
@@ -876,29 +876,29 @@
     ora "5.4.1"
     prettier "^3.1.0"
 
-"@faststore/components@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/components/-/components-4.9.2.tgz"
-  integrity sha512-eLjSXSHRsDul3RBtTeVYBsm/s/wfLVMXHroE72bByd2dgyeswRqZpQ/D0t4xi/NaLW+yC3K5EmvRQa+tUX31Gw==
+"@faststore/components@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/components/-/components-4.10.2.tgz#4ff59c9eb1a850480141cdc88c8d14f90a898a4d"
+  integrity sha512-73Xdg8MvIZXcfQxC3oQ4E+zrmPHtAOD31AjuzzHI3hDsc5xn9eRj896S7HaQn6w8SYtN873vQRweCuBT9PBYwg==
   dependencies:
     react-intersection-observer "^8.32.5"
     react-swipeable "^7.0.0"
 
-"@faststore/core@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/core/-/core-4.9.2.tgz"
-  integrity sha512-NXCoAqHSykij/bTjbYYiN4qJgNOV7Uaqd+trjRhYkc2Xf/rkascLSTWtzIRmTam9kVK7O/s8/WMYC+JQ4sdgtw==
+"@faststore/core@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/core/-/core-4.10.2.tgz#709898cf5d27cafbb29d8a1eb562789ea1d0c47d"
+  integrity sha512-R1vjgI+l/f6uaVt2VEYy0wQCS/mK+6GygtuKtZHbKttGSjSqJjueqL9vpO+PrZF+awe5nyX7WqnRx1vCk1yi2w==
   dependencies:
     "@antfu/ni" "0.21.12"
     "@envelop/core" "^5"
     "@envelop/graphql-jit" "^11"
     "@envelop/parser-cache" "^10"
     "@envelop/validation-cache" "^10"
-    "@faststore/api" "4.9.2"
-    "@faststore/diagnostics" "4.9.2"
-    "@faststore/lighthouse" "4.9.2"
-    "@faststore/sdk" "4.9.2"
-    "@faststore/ui" "4.9.2"
+    "@faststore/api" "4.10.2"
+    "@faststore/diagnostics" "4.10.2"
+    "@faststore/lighthouse" "4.10.2"
+    "@faststore/sdk" "4.10.2"
+    "@faststore/ui" "4.10.2"
     "@graphql-codegen/cli" "6.1.1"
     "@graphql-codegen/client-preset" "4.2.6"
     "@graphql-codegen/typescript" "4.0.7"
@@ -944,10 +944,10 @@
     swr "^2.2.5"
     use-sync-external-store "^1.6.0"
 
-"@faststore/diagnostics@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/diagnostics/-/diagnostics-4.9.2.tgz"
-  integrity sha512-MZFShnlDa19xqW0kch8emO+1GNGNvhyP7TnpgiWreiBGTnG19YaveAdMetqBH56LLBajt4nQemjnLLxZabufDw==
+"@faststore/diagnostics@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/diagnostics/-/diagnostics-4.10.2.tgz#e2e3a8f9221bcc2aaa5d8f0f7cf79a1357e11e2d"
+  integrity sha512-KTpI1ScDCRdyhHP2ecMyEXNUYBLE/gx9BPL9vKD2PljKo7uGrcTrQzvEVOze6YQ4x8TIjnxb4xToGLL3dK4erQ==
   dependencies:
     "@grpc/grpc-js" "^1.14.4"
     "@opentelemetry/api" "^1.9.0"
@@ -961,26 +961,26 @@
     "@opentelemetry/sdk-node" "^0.219.0"
     "@opentelemetry/sdk-trace-node" "^2.8.0"
 
-"@faststore/lighthouse@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/lighthouse/-/lighthouse-4.9.2.tgz"
-  integrity sha512-cgJq42NbxceLAF60xbmkSBkBKDVXdV33cHKZkN7q2pa3umgX2cL1x81nblnGqDnUQRF7OsCZn7lKa/MgQr0GmA==
+"@faststore/lighthouse@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/lighthouse/-/lighthouse-4.10.2.tgz#38a0f419598c0c3be4ffa38f7dbccb8e6dc3516b"
+  integrity sha512-2G38HzqSMCFS383E99l73wcdpasZEfAdPBbmW+Zyxq8ec1UV4mZFGzYqy65we/Rjou2bRBncDoRyC1p41ZmEaA==
 
-"@faststore/sdk@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/sdk/-/sdk-4.9.2.tgz"
-  integrity sha512-Ck3zWYh4bQBGVnqQi/Bw5yeAbLX8t+uBb2Tx/soaY3ay8j4MYTFQyNi52qMjQ8EZeg7ZefWbvcpz5dZwJKzZAg==
+"@faststore/sdk@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/sdk/-/sdk-4.10.2.tgz#172de28bf2db8ece0fb442ae59a3ec34ef92f4bd"
+  integrity sha512-+g1+94ULE6D9Zf4xE/iYAZ3k+PjCKGpwk2CJKC6RzYvQ75CeYCNnJv4HZn3LDk4i0CqqK6TpPFNGKGkSJnTq2A==
   dependencies:
     fast-deep-equal "^3.1.3"
     idb-keyval "^6"
     zustand "^5.0.5"
 
-"@faststore/ui@4.9.2":
-  version "4.9.2"
-  resolved "https://registry.npmjs.org/@faststore/ui/-/ui-4.9.2.tgz"
-  integrity sha512-rffPSW/mVvo1COazZMmfiHMQuRIiTV8Rj7PoN41I/MLHdwvViOXGxoNVfzx/KKaNLE08ST+xnC+GhCHYKcu7tA==
+"@faststore/ui@4.10.2":
+  version "4.10.2"
+  resolved "https://registry.yarnpkg.com/@faststore/ui/-/ui-4.10.2.tgz#e54cadf047da2dcc68129054ca0eefe4f1db7f4b"
+  integrity sha512-p9MAfAafdSORUuQrzyIxVGEl3h5oWGZZLdrThs165nQudmzlfROTkdBGPk4wV+KmF/KuT++GbBmP4P5nHMnEzQ==
   dependencies:
-    "@faststore/components" "4.9.2"
+    "@faststore/components" "4.10.2"
     include-media "^2.0.0"
     modern-normalize "^1.1.0"
     react-swipeable "^7.0.0"
