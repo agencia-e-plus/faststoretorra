@@ -22,10 +22,6 @@
       "hideHome": false,
       "items": [
         {
-          "label": "Home",
-          "url": "/home"
-        },
-        {
           "label": "Jeans",
           "url": "/jeans"
         }
