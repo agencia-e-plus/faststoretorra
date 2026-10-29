@@ -20,11 +20,12 @@ export interface Props {
 export const CartItem = ({ item, locale, currency, onUpdateQuantity, removeItem }: Props) => {
 	const [loading, setLoading] = useState(false);
 
-	const { price, listPrice, quantity, itemOffered, id, seller, availableQuantity } = item;
+	const { price, listPrice, quantity, itemOffered, id, seller } = item;
 	const { image: images = [], name: skuName, isVariantOf, sku } = itemOffered ?? {};
 	const sellerId = seller?.identifier ?? '1';
-	const stockLimit = useItemStockLimit(sku ?? '', sellerId);
-	const maxQuantity = stockLimit ?? availableQuantity;
+	// Session-only cap (Zustand). Do not fall back to item.availableQuantity — that
+	// field used to survive in IndexedDB and lock qty at 1 across refreshes.
+	const maxQuantity = useItemStockLimit(sku ?? '', sellerId);
 	const { name, skuVariants } = isVariantOf ?? {};
 	const { slugsMap = {} } = skuVariants ?? {};
 	const [image] = images;

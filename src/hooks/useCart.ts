@@ -241,7 +241,29 @@ const sameCartItem = (left: CartItemProps, right: Pick<CartItemProps, 'id' | 'it
 	left.id === right.id ||
 	(left.itemOffered?.sku === right.itemOffered?.sku && left.seller?.identifier === right.seller?.identifier);
 
-async function commitProposed(proposed: CartProps): Promise<CartProps> {
+type CommitResult = {
+	cart: CartProps;
+	/** validateCart response — use this (not a GET pull) to decide stock shortfalls. */
+	platformCart: CartProps;
+};
+
+/**
+ * After validateCart, a GET snapshot can briefly lag behind. Prefer the quantities
+ * validateCart just confirmed so we don't regress 2→1 and falsely tighten the UI cap.
+ */
+const liftStalePullQuantities = (pulled: CartProps, validated: CartProps): CartProps => {
+	let changed = false;
+	const items = pulled.items.map((item) => {
+		const match = validated.items.find((candidate) => sameCartItem(candidate, item));
+		if (!match || match.quantity <= item.quantity) return item;
+		changed = true;
+		return { ...item, quantity: match.quantity };
+	});
+
+	return changed ? { ...pulled, items } : pulled;
+};
+
+async function commitProposed(proposed: CartProps): Promise<CommitResult> {
 	useOrderFormTotalsStore.getState().setSyncing(true);
 
 	try {
@@ -256,33 +278,40 @@ async function commitProposed(proposed: CartProps): Promise<CartProps> {
 		}
 
 		if (proposed.items.length > 0 && validated.items.length === 0) {
-			return current;
+			return { cart: current, platformCart: validated };
 		}
 
 		if (validated.items.length > 0) {
 			if (validated.id) {
 				try {
 					const fromVtex = await pullFromVtex(validated.id, proposed);
-					if (fromVtex.items.length > 0) return fromVtex;
+					if (fromVtex.items.length > 0) {
+						const cart = liftStalePullQuantities(fromVtex, validated);
+						if (cart !== fromVtex) {
+							applyAuthoritativeCart(cart, null);
+						}
+						return { cart, platformCart: validated };
+					}
 				} catch (error) {
 					console.error(error);
 				}
 			}
 
 			applyAuthoritativeCart(validated, null);
-			return validated;
+			return { cart: validated, platformCart: validated };
 		}
 
 		if (validated.id) {
 			try {
-				return await pullFromVtex(validated.id);
+				const cart = await pullFromVtex(validated.id);
+				return { cart, platformCart: validated };
 			} catch (error) {
 				console.error(error);
 			}
 		}
 
 		applyAuthoritativeCart(validated, null);
-		return validated;
+		return { cart: validated, platformCart: validated };
 	} finally {
 		useOrderFormTotalsStore.getState().setSyncing(false);
 	}
@@ -312,15 +341,17 @@ const withAddedItem = (cart: CartProps, item: Omit<CartItemProps, 'id'>): CartPr
 	};
 };
 
-export const parseProduct = (product: Product, selectedSkuId: string, availableQuantity?: number) => {
+/** Low-stock tip cap for the session store — never written onto the IDB cart item. */
+export const resolveSessionStockCap = (availableQuantity?: number) =>
+	typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD
+		? availableQuantity
+		: undefined;
+
+export const parseProduct = (product: Product, selectedSkuId: string, _availableQuantity?: number) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
 	const { isVariantOf, image, brand, additionalProperty, gtin } = product;
 	const sizes = getProductSizes(product);
 	const foundSize = sizes.find((size) => size.skuId === selectedSkuId) ?? sizes[0];
-	const resolvedQuantity =
-		typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD
-			? availableQuantity
-			: undefined;
 
 	const cartItem: Omit<CartItemProps, 'id'> = {
 		quantity: 1,
@@ -342,7 +373,6 @@ export const parseProduct = (product: Product, selectedSkuId: string, availableQ
 			isVariantOf,
 			gtin,
 		},
-		availableQuantity: resolvedQuantity,
 	};
 
 	return cartItem;
@@ -378,10 +408,10 @@ export function useCart() {
 		) => {
 			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
 			const sellerId = cartItem.seller.identifier;
-			const max = cartItem.availableQuantity;
+			const sessionCap = resolveSessionStockCap(availableQuantity);
 
-			if (typeof max === 'number') {
-				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, max);
+			if (typeof sessionCap === 'number') {
+				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, sessionCap);
 			}
 
 			const current = cartStore.read() as CartProps;
@@ -396,9 +426,14 @@ export function useCart() {
 
 			const quantityBefore = existing?.quantity ?? 0;
 
-			const result = await enqueue(() => commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)));
+			const { cart: result, platformCart } = await enqueue(() =>
+				commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)),
+			);
 
 			const confirmedItem = result.items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			);
+			const platformItem = platformCart.items.find(
 				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
 			);
 			const quantityAdded = (confirmedItem?.quantity ?? 0) - quantityBefore;
@@ -412,6 +447,19 @@ export function useCart() {
 				});
 			}
 
+			if (platformItem) {
+				const proposedQty = (existing?.quantity ?? 0) + cartItem.quantity;
+				if (platformItem.quantity < proposedQty) {
+					useStockLimitsStore
+						.getState()
+						.tightenLimit(selectedSkuId, sellerId, platformItem.quantity);
+				} else {
+					useStockLimitsStore
+						.getState()
+						.clearLimitWhenExceeded(selectedSkuId, sellerId, platformItem.quantity);
+				}
+			}
+
 			return result;
 		},
 		[],
@@ -423,10 +471,13 @@ export function useCart() {
 			const existingItem = current.items.find((item) => item.id === id);
 			const quantityBefore = existingItem?.quantity ?? 0;
 			const proposed = buildCartWithQuantity(current, id, quantity);
-			const confirmed = await commitProposed(proposed);
+			const { cart: confirmed, platformCart } = await commitProposed(proposed);
 
 			const proposedItem = proposed.items.find((item) => item.id === id);
 			const confirmedItem = confirmed.items.find((item) =>
+				proposedItem ? sameCartItem(item, proposedItem) : item.id === id,
+			);
+			const platformItem = platformCart.items.find((item) =>
 				proposedItem ? sameCartItem(item, proposedItem) : item.id === id,
 			);
 
@@ -438,13 +489,23 @@ export function useCart() {
 				sendCartItemDeltaEvent({ item: analyticsItem, delta });
 			}
 
-			if (proposedItem && confirmedItem && confirmedItem.quantity < proposedItem.quantity) {
+			// Cap only when validateCart itself refused the increase — not when a
+			// lagging orderForm GET temporarily shows the old quantity.
+			if (proposedItem && platformItem && platformItem.quantity < proposedItem.quantity) {
 				useStockLimitsStore
 					.getState()
 					.tightenLimit(
-						confirmedItem.itemOffered.sku,
-						confirmedItem.seller.identifier,
-						confirmedItem.quantity,
+						platformItem.itemOffered.sku,
+						platformItem.seller.identifier,
+						platformItem.quantity,
+					);
+			} else if (platformItem) {
+				useStockLimitsStore
+					.getState()
+					.clearLimitWhenExceeded(
+						platformItem.itemOffered.sku,
+						platformItem.seller.identifier,
+						platformItem.quantity,
 					);
 			}
 
@@ -460,9 +521,10 @@ export function useCart() {
 	);
 
 	const emptyCart = useCallback(async () => {
-		return enqueue(() => {
+		return enqueue(async () => {
 			const current = cartStore.read() as CartProps;
-			return commitProposed({ ...current, items: [] });
+			const { cart } = await commitProposed({ ...current, items: [] });
+			return cart;
 		});
 	}, []);
 
@@ -470,7 +532,7 @@ export function useCart() {
 		async (code: string) => {
 			return enqueue(async () => {
 				const current = cartStore.read() as CartProps;
-				const synced = current.id ? current : await commitProposed(current);
+				const synced = current.id ? current : (await commitProposed(current)).cart;
 				const { id } = synced;
 
 				if (!id) throw new Error('Cart ID is not available');
