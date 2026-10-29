@@ -100,11 +100,11 @@
       },
       "sectionProps": {
         "desktop": {
-          "marginTop": "32px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "16px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         }
       },
