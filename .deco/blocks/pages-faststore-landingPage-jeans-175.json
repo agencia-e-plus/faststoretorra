@@ -8,6 +8,26 @@
       "__faststoreSkipRender": true
     },
     {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        }
+      },
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Jeans",
+          "url": "/jeans"
+        }
+      ]
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [
         {
@@ -80,11 +100,11 @@
       },
       "sectionProps": {
         "desktop": {
-          "marginTop": "32px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "16px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         }
       },
