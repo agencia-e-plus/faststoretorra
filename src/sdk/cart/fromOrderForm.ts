@@ -56,7 +56,8 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 		priceToken: previous?.priceToken,
 		seller,
 		itemOffered,
-		availableQuantity: previous?.availableQuantity,
+		// Never carry PDP/catalog caps into the persisted cart — they stick in
+		// IndexedDB (`fs::cart`) and falsely lock the minicart quantity selector.
 	};
 }
 
