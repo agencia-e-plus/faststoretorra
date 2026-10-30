@@ -988,9 +988,9 @@
                 "urlRegex": "/"
               },
               {
-                "start": "2026-10-13T11:59:00.000Z",
+                "start": "2026-11-03T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-19T11:59:00.000Z"
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
@@ -1002,10 +1002,10 @@
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/23f5b417-ebcf-4e17-9de4-f678c34dc96a-web1-copiar-4-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/aea121be-1500-4686-a165-e1861d9c410e-web1-copiar-4-4.jpg",
-                "alt": "Infantil Menina do 0-16 até 39,99",
-                "href": "/5931?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/09c7e8b0-3138-4426-9ec2-ea47c6fa7427-web-1.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/09c7e8b0-3138-4426-9ec2-ea47c6fa7427-web-1.jpg",
+                "alt": "Black Friday - Básicos 2ª peça 50% off",
+                "href": "/5998?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
@@ -1013,10 +1013,10 @@
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/2a9f37f1-413f-42cb-8090-9f015c05e54e-web1-copiar-4-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/5742098e-7b66-4420-a476-434850c01f59-web1-copiar-4-3.jpg",
-                "alt": "Infantil Menino do 0-16 até R$ 39,99",
-                "href": "/5932?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/e728d66d-3b17-4ecd-8b28-a98998bfa5ec-web-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/e728d66d-3b17-4ecd-8b28-a98998bfa5ec-web-2.jpg",
+                "alt": "Black Friday - Personagens 2ª peça 50% off",
+                "href": "/5999?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
@@ -1024,10 +1024,10 @@
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/7381a314-27e1-4b48-91ca-944ec3593504-web1-copiar-4-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/7381a314-27e1-4b48-91ca-944ec3593504-web1-copiar-4-2.jpg",
-                "alt": "Feminino até R$ 49,99 ",
-                "href": "/5933?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/7479c741-3524-477b-852a-526b7e33ab92-web-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/7479c741-3524-477b-852a-526b7e33ab92-web-3.jpg",
+                "alt": "Black Friday -  Esporte 2ª peça 50% off",
+                "href": "/6000?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
@@ -1035,10 +1035,10 @@
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/01187d74-434b-4169-bc6c-7b763801a507-web1-copiar-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/01187d74-434b-4169-bc6c-7b763801a507-web1-copiar-4.jpg",
-                "alt": "Masculino até R$ 69,99",
-                "href": "/5934?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/2587d404-6eb9-4af4-8084-3d0b51ec87f4-web-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/d93815ca-a37c-404f-8356-52e62399876e-web-4.jpg",
+                "alt": "Black Friday - Calçados 2ª peça 50% off",
+                "href": "/6001?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               }
             ],
             "itemsPerDevice": {
@@ -1068,7 +1068,7 @@
             },
             "title": "ACHADINHOS"
           },
-          "name": "13 a 19/10/2026"
+          "name": "03 a 09/11/2026"
         }
       ],
       "sliderOptions": {
