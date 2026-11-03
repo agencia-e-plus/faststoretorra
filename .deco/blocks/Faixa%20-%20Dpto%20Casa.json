@@ -1,0 +1,48 @@
+{
+  "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+  "skipLazyLoadingSection": true,
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  },
+  "mode": "1920x350 | 570x650",
+  "groups": [
+    {
+      "preload": false,
+      "interval": 5,
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa$"
+          },
+          {
+            "start": "2026-10-13T12:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-10-01T12:00:00.000Z"
+          }
+        ]
+      },
+      "label": "Faixa Casa",
+      "images": [
+        {
+          "target": false,
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/438a14d4-88a3-4076-93c9-9052b9b7fd57-1920x150px_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/ff0803f1-775a-4dbd-92f8-4d2415333162-500x150px_.jpg",
+          "alt": "Descontos de até 40% em roupas esportivas",
+          "href": "/outlet?category-1=esporte&facets=category-1&sort=release_desc&filter.productClusterIds=165&filter.category-1=esporte",
+          "gaEvent": {
+            "promotionName": "Descontos de até 40%_dpto-esporte"
+          }
+        }
+      ]
+    }
+  ],
+  "name": "Faixa - Dpto Casa"
+}
