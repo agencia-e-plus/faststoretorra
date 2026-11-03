@@ -302,10 +302,10 @@
           "href": "/outlet"
         }
       ],
-      "interval": 0,
-      "infinite": false,
+      "infinite": true,
       "preload": true,
-      "__resolveType": "site/sections/BannerSlider.tsx"
+      "__resolveType": "site/sections/BannerSlider.tsx",
+      "interval": 3
     },
     {
       "__resolveType": "website/flags/multivariate/section.ts",
