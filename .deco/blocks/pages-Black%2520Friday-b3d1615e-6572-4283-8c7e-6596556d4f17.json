@@ -78,7 +78,7 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "Infantil Menina do 0-16 até 39,99_home_retangulo1",
+                  "promotionName": "Infantil Menina do 0-16 até 39,99_LP_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
@@ -89,7 +89,7 @@
               },
               {
                 "gaEvent": {
-                  "promotionName": "Infantil Menino do 0-16 até R$ 39,99_home_retangulo2",
+                  "promotionName": "Infantil Menino do 0-16 até R$ 39,99_LP_retangulo2",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
@@ -100,7 +100,7 @@
               },
               {
                 "gaEvent": {
-                  "promotionName": "Feminino até R$ 49,99 _home_retangulo3",
+                  "promotionName": "Feminino até R$ 49,99 _LP_retangulo3",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
@@ -111,7 +111,7 @@
               },
               {
                 "gaEvent": {
-                  "promotionName": "Masculino até R$ 69,99_home_retangulo4",
+                  "promotionName": "Masculino até R$ 69,99_LP_retangulo4",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
