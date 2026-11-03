@@ -14,39 +14,39 @@
         "mode": "293x394 | 367x493",
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/3da2a5bc-5d14-4e27-867b-99c64add0a84/WEB-3.jpg",
-            "alt": "Cama a partir de R$24,99",
-            "href": "/casa/cama?sort=release_desc",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/bf5fa330-fb5f-49f9-97e2-455d69d74028-web-1-cama.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/09f62a0e-d7fb-4794-b776-df3150bb24c0-web-1-cama.jpg",
+            "alt": " Cama 30% Off",
+            "href": "/5928?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Cama a partir de R$24,99_dpto-casa"
+              "promotionName": " Cama 30% Off_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/789b446b-324a-4153-b68d-8b2c908e97a7/WEB-3-copiar.jpg",
-            "alt": "Banho a partir de R$9,99 ",
-            "href": "https://www.lojastorra.com.br/casa/banho",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/7c170bd8-d7dc-4e6b-8ec1-53f16e460014-web-2-decoracao.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/e5f5f296-e841-4a96-822c-1bfc1407e9b8-web-2-decoracao.jpg",
+            "alt": "Itens para decorar  30% Off",
+            "href": "/5929?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Banho a partir de R$9,99 _dpto-casa"
+              "promotionName": "Itens para decorar  30% Off_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2ec2d901-b1a2-4e3f-aa75-27ddfd33d05a/WEB-3-copiar-2.jpg",
-            "alt": "Decoração a partir de R$9,99",
-            "href": "/casa/decoracao",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/48a90fa2-3ee5-4103-b291-31c92cfc2018-web-3-travesseiros.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/aa32f9af-31d0-44b7-842f-2d7da29bdd64-web-3-travesseiros.jpg",
+            "alt": "Travesseiros a partir de R$19,99",
+            "href": "/5930?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Decoração a partir de R$9,99_dpto-casa"
+              "promotionName": "Travesseiros a partir de R$19,99_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/1e8808a8-6384-4c4e-bf80-b94a1e26d0da/WEB-3-copiar-3.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/1e8808a8-6384-4c4e-bf80-b94a1e26d0da/WEB-3-copiar-3.jpg",
-            "alt": "Infantil a partir de R$19,99",
-            "href": "/casa/infantil",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/d073e1df-3850-4ee3-9ec0-b1a164cd0cf4-web-4-cama-e-banho-infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/61560986-d806-4da1-9016-26443a1145e2-web-4-cama-e-banho-infantil.jpg",
+            "alt": "Infantil - Cama e Banho até 20% off",
+            "href": "/5935?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Decoração a partir de R$9,99_dpto-casa"
+              "promotionName": "Infantil - Cama e Banho até 20% off_dpto-casa"
             }
           }
         ]
