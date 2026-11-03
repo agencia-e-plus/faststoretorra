@@ -9,6 +9,7 @@ import type { EmailCaptureDestination, LeadUtms } from './rules';
 
 export interface Lead {
 	email: string;
+	name: string;
 	campaignId: string;
 	capturedAt: string;
 	pagePath: string;
