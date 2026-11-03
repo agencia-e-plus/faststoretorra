@@ -68,6 +68,53 @@ describe('integrations', () => {
 		).rejects.toThrow();
 	});
 
+	test('Salesforce API mode skips existing contacts instead of updating them', async () => {
+		const calls: Array<{ method?: string; url: string }> = [];
+		globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
+			calls.push({ method: init.method, url });
+			if (url.endsWith('/services/oauth2/token')) {
+				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
+			}
+			if (url.includes('/query')) {
+				return new Response(JSON.stringify({ records: [{ Id: '003000000000001' }] }));
+			}
+			throw new Error(`unexpected request: ${url}`);
+		}) as unknown as typeof fetch;
+
+		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
+		process.env.SALESFORCE_CLIENT_ID = 'id';
+		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
+
+		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Contact' });
+
+		expect(calls.some((call) => call.method === 'PATCH')).toBe(false);
+		expect(calls.some((call) => call.method === 'POST' && call.url.includes('/sobjects/'))).toBe(false);
+	});
+
+	test('Salesforce API mode creates a new contact when none exists', async () => {
+		const calls: Array<{ method?: string; url: string; body?: string }> = [];
+		globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
+			calls.push({ method: init.method, url, body: init.body as string | undefined });
+			if (url.endsWith('/services/oauth2/token')) {
+				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
+			}
+			if (url.includes('/query')) {
+				return new Response(JSON.stringify({ records: [] }));
+			}
+			return new Response(JSON.stringify({ id: '003000000000002', success: true }));
+		}) as unknown as typeof fetch;
+
+		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
+		process.env.SALESFORCE_CLIENT_ID = 'id';
+		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
+
+		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Contact' });
+
+		const create = calls.find((call) => call.method === 'POST' && call.url.includes('/sobjects/Contact'));
+		expect(create).toBeDefined();
+		expect(JSON.parse(create!.body ?? '{}')).toMatchObject({ Email: lead.email });
+	});
+
 	test('Salesforce Web-to-Lead maps configured fields', async () => {
 		let form = new URLSearchParams();
 		globalThis.fetch = (async (_url: string, init: RequestInit) => {

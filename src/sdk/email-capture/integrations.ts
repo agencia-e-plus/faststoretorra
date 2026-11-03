@@ -81,11 +81,12 @@ const googleSheets: LeadIntegration = {
 
 /**
  * Salesforce.
- * - `api` (recomendado): upsert de Lead pelo e-mail via REST, com Connected App
- *   (client credentials) em env vars do servidor: SALESFORCE_INSTANCE_URL,
- *   SALESFORCE_CLIENT_ID, SALESFORCE_CLIENT_SECRET. Atualiza o Lead existente ou cria um novo
- *   (ou Contact, se `objectType` = Contact).
- * - `webToLead`: formulário Web-to-Lead (só cria Lead; usa o OID público da org).
+ * - `api` (recomendado): cria um Lead ou Contact (via `objectType`) pelo e-mail, via REST, com
+ *   Connected App (client credentials) em env vars do servidor: SALESFORCE_INSTANCE_URL,
+ *   SALESFORCE_CLIENT_ID, SALESFORCE_CLIENT_SECRET. Se já existir um registro com esse e-mail,
+ *   não atualiza e não cria duplicado — apenas ignora o envio.
+ * - `webToLead`: formulário Web-to-Lead (só cria Lead; usa o OID público da org; não verifica
+ *   duplicidade, pois o Web-to-Lead não permite consultar registros existentes).
  * Campos de UTM/origem são mapeados para API names configuráveis no CMS.
  */
 const SALESFORCE_SAFE_FIELD = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -172,21 +173,14 @@ const salesforce: LeadIntegration = {
 		).json()) as { records?: Array<{ Id: string }> };
 		const id = found.records?.[0]?.Id;
 
-		if (id) {
-			// Não sobrescreve nome/empresa de um registro existente.
-			const { LastName: _lastName, Company: _company, ...update } = fields;
-			await request(`${instance}/services/data/v60.0/sobjects/${object}/${id}`, {
-				method: 'PATCH',
-				headers,
-				body: JSON.stringify(update),
-			});
-		} else {
-			await request(`${instance}/services/data/v60.0/sobjects/${object}`, {
-				method: 'POST',
-				headers,
-				body: JSON.stringify(fields),
-			});
-		}
+		// Já existe um registro com esse e-mail: não atualiza e não cria duplicado.
+		if (id) return;
+
+		await request(`${instance}/services/data/v60.0/sobjects/${object}`, {
+			method: 'POST',
+			headers,
+			body: JSON.stringify(fields),
+		});
 	},
 };
 
