@@ -1,0 +1,218 @@
+diff --git a/node_modules/@faststore/core/src/components/cart/CartSidebar/CartSidebar.tsx b/node_modules/@faststore/core/src/components/cart/CartSidebar/CartSidebar.tsx
+index f8d624c..5bdbbee 100644
+--- a/node_modules/@faststore/core/src/components/cart/CartSidebar/CartSidebar.tsx
++++ b/node_modules/@faststore/core/src/components/cart/CartSidebar/CartSidebar.tsx
+@@ -15,28 +15,28 @@ import { useSession } from 'src/sdk/session'
+ 
+ const UIButton = dynamic<ButtonProps>(
+   () =>
+-    import(/* webpackChunkName: "UIButton" */ '@faststore/ui').then(
++    import(/* webpackChunkName: "UIButton" */ /* webpackExports: ["Button"] */ '@faststore/ui').then(
+       (mod) => mod.Button
+     ),
+   { ssr: false }
+ )
+ const UICartSidebarFooter = dynamic<{ children: ReactNode }>(
+   () =>
+-    import(/* webpackChunkName: "UICartSidebarFooter" */ '@faststore/ui').then(
++    import(/* webpackChunkName: "UICartSidebarFooter" */ /* webpackExports: ["CartSidebarFooter"] */ '@faststore/ui').then(
+       (mod) => mod.CartSidebarFooter
+     ),
+   { ssr: false }
+ )
+ const UICartSidebarList = dynamic<{ children: ReactNode }>(
+   () =>
+-    import(/* webpackChunkName: "UICartSidebarList" */ '@faststore/ui').then(
++    import(/* webpackChunkName: "UICartSidebarList" */ /* webpackExports: ["CartSidebarList"] */ '@faststore/ui').then(
+       (mod) => mod.CartSidebarList
+     ),
+   { ssr: false }
+ )
+ const UICartSidebar = dynamic<UICartSidebarProps>(
+   () =>
+-    import(/* webpackChunkName: "UICartSidebar" */ '@faststore/ui').then(
++    import(/* webpackChunkName: "UICartSidebar" */ /* webpackExports: ["CartSidebar"] */ '@faststore/ui').then(
+       (mod) => mod.CartSidebar
+     ),
+   { ssr: false }
+diff --git a/node_modules/@faststore/core/src/components/common/Toast/Toast.tsx b/node_modules/@faststore/core/src/components/common/Toast/Toast.tsx
+index deb9537..47bbb33 100644
+--- a/node_modules/@faststore/core/src/components/common/Toast/Toast.tsx
++++ b/node_modules/@faststore/core/src/components/common/Toast/Toast.tsx
+@@ -9,7 +9,7 @@ import styles from './section.module.scss'
+ 
+ const UIToast = dynamic(
+   () =>
+-    import(/* webpackChunkName: "UIToast" */ '@faststore/ui').then((module) => {
++    import(/* webpackChunkName: "UIToast" */ /* webpackExports: ["Toast"] */ '@faststore/ui').then((module) => {
+       return module.Toast
+     }),
+   { ssr: false }
+diff --git a/node_modules/@faststore/core/src/components/region/RegionModal/RegionModal.tsx b/node_modules/@faststore/core/src/components/region/RegionModal/RegionModal.tsx
+index 47e98d7..3fbe2e5 100644
+--- a/node_modules/@faststore/core/src/components/region/RegionModal/RegionModal.tsx
++++ b/node_modules/@faststore/core/src/components/region/RegionModal/RegionModal.tsx
+@@ -15,7 +15,7 @@ import styles from './section.module.scss'
+ 
+ const UIRegionModal = dynamic<UIRegionModalProps>(
+   () =>
+-    import(/* webpackChunkName: "UIRegionModal" */ '@faststore/ui').then(
++    import(/* webpackChunkName: "UIRegionModal" */ /* webpackExports: ["RegionModal"] */ '@faststore/ui').then(
+       (mod) => mod.RegionModal
+     ),
+   { ssr: false }
+diff --git a/node_modules/@faststore/core/src/components/region/RegionSlider/RegionSlider.tsx b/node_modules/@faststore/core/src/components/region/RegionSlider/RegionSlider.tsx
+index 1b77c9f..e1a27ce 100644
+--- a/node_modules/@faststore/core/src/components/region/RegionSlider/RegionSlider.tsx
++++ b/node_modules/@faststore/core/src/components/region/RegionSlider/RegionSlider.tsx
+@@ -23,20 +23,20 @@ import styles from './section.module.scss'
+ const UIFilterSlider = dynamic<UIFilterSliderProps>(
+   () =>
+     /* webpackChunkName: "UIFilterSlider" */
+-    import('@faststore/ui').then((mod) => mod.FilterSlider),
++    import(/* webpackExports: ["FilterSlider"] */ '@faststore/ui').then((mod) => mod.FilterSlider),
+   { ssr: false }
+ )
+ const UIInputField = dynamic<UIInputFieldProps>(() =>
+   /* webpackChunkName: "UIInputField" */
+-  import('@faststore/ui').then((mod) => mod.InputField)
++  import(/* webpackExports: ["InputField"] */ '@faststore/ui').then((mod) => mod.InputField)
+ )
+ const UIIcon = dynamic<UIIconProps>(() =>
+   /* webpackChunkName: "UIIcon" */
+-  import('@faststore/ui').then((mod) => mod.Icon)
++  import(/* webpackExports: ["Icon"] */ '@faststore/ui').then((mod) => mod.Icon)
+ )
+ const UILink = dynamic(() =>
+   /* webpackChunkName: "UILink" */
+-  import('@faststore/ui').then((mod) => mod.Link)
++  import(/* webpackExports: ["Link"] */ '@faststore/ui').then((mod) => mod.Link)
+ )
+ 
+ function RegionSlider() {
+diff --git a/node_modules/@faststore/core/src/components/search/Filter/FilterSlider.tsx b/node_modules/@faststore/core/src/components/search/Filter/FilterSlider.tsx
+index f771213..def4d45 100644
+--- a/node_modules/@faststore/core/src/components/search/Filter/FilterSlider.tsx
++++ b/node_modules/@faststore/core/src/components/search/Filter/FilterSlider.tsx
+@@ -30,37 +30,37 @@ import styles from './section.module.scss'
+ 
+ const UIFilter = dynamic<{ children: React.ReactNode } & UIFilterProps>(() =>
+   /* webpackChunkName: "UIFilter" */
+-  import('@faststore/ui').then((mod) => mod.Filter)
++  import(/* webpackExports: ["Filter"] */ '@faststore/ui').then((mod) => mod.Filter)
+ )
+ const UIFilterFacetBoolean = dynamic<{ children: React.ReactNode }>(() =>
+   /* webpackChunkName: "UIFilterFacetBoolean" */
+-  import('@faststore/ui').then((mod) => mod.FilterFacetBoolean)
++  import(/* webpackExports: ["FilterFacetBoolean"] */ '@faststore/ui').then((mod) => mod.FilterFacetBoolean)
+ )
+ const UIFilterFacetBooleanItem = dynamic<UIFilterFacetBooleanItemProps>(() =>
+   /* webpackChunkName: "UIFilterFacetBooleanItem" */
+-  import('@faststore/ui').then((mod) => mod.FilterFacetBooleanItem)
++  import(/* webpackExports: ["FilterFacetBooleanItem"] */ '@faststore/ui').then((mod) => mod.FilterFacetBooleanItem)
+ )
+ const UIFilterFacetRange = dynamic<UIFilterFacetRangeProps>(() =>
+   /* webpackChunkName: "UIFilterFacetRange" */
+-  import('@faststore/ui').then((mod) => mod.FilterFacetRange)
++  import(/* webpackExports: ["FilterFacetRange"] */ '@faststore/ui').then((mod) => mod.FilterFacetRange)
+ )
+ const UIFilterFacets = dynamic<
+   { children: React.ReactNode } & UIFilterFacetsProps
+ >(() =>
+   /* webpackChunkName: "UIFilterFacets" */
+-  import('@faststore/ui').then((mod) => mod.FilterFacets)
++  import(/* webpackExports: ["FilterFacets"] */ '@faststore/ui').then((mod) => mod.FilterFacets)
+ )
+ const UIFilterSlider = dynamic<UIFilterSliderProps>(() =>
+   /* webpackChunkName: "UIFilterSlider" */
+-  import('@faststore/ui').then((mod) => mod.FilterSlider)
++  import(/* webpackExports: ["FilterSlider"] */ '@faststore/ui').then((mod) => mod.FilterSlider)
+ )
+ const UIButton = dynamic<UIButtonProps>(() =>
+   /* webpackChunkName: "UIButton" */
+-  import('@faststore/ui').then((mod) => mod.Button)
++  import(/* webpackExports: ["Button"] */ '@faststore/ui').then((mod) => mod.Button)
+ )
+ const UIIcon = dynamic<UIIconProps>(() =>
+   /* webpackChunkName: "UIIcon" */
+-  import('@faststore/ui').then((mod) => mod.Icon)
++  import(/* webpackExports: ["Icon"] */ '@faststore/ui').then((mod) => mod.Icon)
+ )
+ export interface FilterSliderProps {
+   /**
+diff --git a/node_modules/@faststore/core/src/components/search/SearchInput/SearchInput.tsx b/node_modules/@faststore/core/src/components/search/SearchInput/SearchInput.tsx
+index d3d8498..1f70ef9 100644
+--- a/node_modules/@faststore/core/src/components/search/SearchInput/SearchInput.tsx
++++ b/node_modules/@faststore/core/src/components/search/SearchInput/SearchInput.tsx
+@@ -59,7 +59,7 @@ const SearchDropdown = lazy(
+ 
+ const UISearchInputField = dynamic<UISearchInputFieldProps & any>(() =>
+   /* webpackChunkName: "UISearchInputField" */
+-  import('@faststore/ui').then((module) => module.SearchInputField)
++  import(/* webpackExports: ["SearchInputField"] */ '@faststore/ui').then((module) => module.SearchInputField)
+ )
+ const MAX_SUGGESTIONS = 5
+ 
+diff --git a/node_modules/@faststore/core/src/components/sections/BannerText/DefaultComponents.ts b/node_modules/@faststore/core/src/components/sections/BannerText/DefaultComponents.ts
+index 86481e2..2b1d031 100644
+--- a/node_modules/@faststore/core/src/components/sections/BannerText/DefaultComponents.ts
++++ b/node_modules/@faststore/core/src/components/sections/BannerText/DefaultComponents.ts
+@@ -1,12 +1,12 @@
+ import dynamic from 'next/dynamic'
+ 
+ const UIBannerText = dynamic(() =>
+-  import(/* webpackChunkName: "UIBannerText" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UIBannerText" */ /* webpackExports: ["BannerText"] */ '@faststore/ui').then(
+     (mod) => mod.BannerText
+   )
+ )
+ const UIBannerTextContent = dynamic(() =>
+-  import(/* webpackChunkName: "UIBannerTextContent" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UIBannerTextContent" */ /* webpackExports: ["BannerTextContent"] */ '@faststore/ui').then(
+     (mod) => mod.BannerTextContent
+   )
+ )
+diff --git a/node_modules/@faststore/core/src/components/sections/Navbar/DefaultComponents.ts b/node_modules/@faststore/core/src/components/sections/Navbar/DefaultComponents.ts
+index de35ee9..47e1295 100644
+--- a/node_modules/@faststore/core/src/components/sections/Navbar/DefaultComponents.ts
++++ b/node_modules/@faststore/core/src/components/sections/Navbar/DefaultComponents.ts
+@@ -17,22 +17,22 @@ const ButtonSignIn = dynamic(() =>
+ )
+ 
+ const UINavbarSlider = dynamic(() =>
+-  import(/* webpackChunkName: "UINavbarSlider" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UINavbarSlider" */ /* webpackExports: ["NavbarSlider"] */ '@faststore/ui').then(
+     (module) => module.NavbarSlider
+   )
+ )
+ const UINavbarSliderHeader = dynamic(() =>
+-  import(/* webpackChunkName: "UINavbarSliderHeader" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UINavbarSliderHeader" */ /* webpackExports: ["NavbarSliderHeader"] */ '@faststore/ui').then(
+     (module) => module.NavbarSliderHeader
+   )
+ )
+ const UINavbarSliderContent = dynamic(() =>
+-  import(/* webpackChunkName: "UINavbarSliderContent" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UINavbarSliderContent" */ /* webpackExports: ["NavbarSliderContent"] */ '@faststore/ui').then(
+     (module) => module.NavbarSliderContent
+   )
+ )
+ const UINavbarSliderFooter = dynamic(() =>
+-  import(/* webpackChunkName: "UINavbarSliderFooter" */ '@faststore/ui').then(
++  import(/* webpackChunkName: "UINavbarSliderFooter" */ /* webpackExports: ["NavbarSliderFooter"] */ '@faststore/ui').then(
+     (module) => module.NavbarSliderFooter
+   )
+ )
+diff --git a/node_modules/@faststore/core/src/components/sections/ProductShelf/DefaultComponents.ts b/node_modules/@faststore/core/src/components/sections/ProductShelf/DefaultComponents.ts
+index 32e5932..fac2ecc 100644
+--- a/node_modules/@faststore/core/src/components/sections/ProductShelf/DefaultComponents.ts
++++ b/node_modules/@faststore/core/src/components/sections/ProductShelf/DefaultComponents.ts
+@@ -1,7 +1,7 @@
+ import dynamic from 'next/dynamic'
+ const UIProductShelf = dynamic(() =>
+   /* webpackChunkName: "UIProductShelf" */
+-  import('@faststore/ui').then((mod) => mod.ProductShelf)
++  import(/* webpackExports: ["ProductShelf"] */ '@faststore/ui').then((mod) => mod.ProductShelf)
+ )
+ 
+ const Carousel = dynamic(

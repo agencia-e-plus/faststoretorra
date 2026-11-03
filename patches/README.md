@@ -6,7 +6,7 @@ Core patches are tied to 4.10.2 and use patch-package's numbered sequence. `001+
 
 The project `build` script applies patches with `--error-on-fail` before FastStore generates `.faststore/`. The CLI copies the installed Core template during generation, so build-time application is required in addition to `postinstall`. Recheck patch application whenever upgrading FastStore.
 
-`002+drop-unused-native-sections` and the `@faststore/api` patch are described below.
+`002+drop-unused-native-sections`, `003+ui-dynamic-import-exports`, the `@faststore/components` patch and the `@faststore/api` patch are described below.
 
 ## Core 4.10.2: native sections loaded with `next/dynamic`
 
@@ -15,6 +15,16 @@ Core's section registries (`src/components/cms/{global,home,plp,search}/Componen
 The patch turns those imports into `next/dynamic` (SSR kept on). Registry keys are unchanged (`getComponentKey` falls back to the same names), so if a native section is ever added in the CMS it still renders server-side; its CSS is just loaded with its chunk instead of on every page. Measured on the home page: 4 stylesheets / 699 KB raw → 2 / 253 KB raw.
 
 Static imports of the same sections elsewhere in Core (PDP `pages/[slug]/p.tsx`, the LandingPage template, search components that reuse the Navbar SCSS) are untouched. Regenerate the patch on every FastStore upgrade: edit the four files under `node_modules/@faststore/core`, run `npx patch-package @faststore/core --append drop-unused-native-sections`, and remove any `@generated/*` hunks from the result (the build's codegen writes there).
+
+## Components 4.10.2: `@faststore/ui` built from source on the client
+
+`@faststore/components` (re-exported by `@faststore/ui`) ships as a single 273 KB module, `dist/es/index.mjs`. Webpack tree-shakes unused exports, but it cannot split one module across chunks: every component used on any page (PDP, PLP, account, cart…) stayed in that module, and since Core's `_app` imports `UIProvider` from it, all of it shipped in `_app` on every page — 175 KB raw / 47 KB gzip, almost the whole library.
+
+The patch points the package's `import` condition at `src/index.ts` (one module per component, plus `sideEffects: false`), so each page's chunks only carry the components it uses. `discovery.config.js` lists the package in `experimental.transpilePackages` so Next compiles the TSX. A `node` condition keeps the server (SSR and page-data collection) on the prebuilt `dist/` files, because Node cannot strip types from files under `node_modules`. `react-dropzone` is a devDependency bundled only into `dist/`, so `src/molecules/Dropzone/Dropzone.tsx` keeps its types and re-exports the runtime component from `dist/es/index.mjs`. Measured on the home build: `_app` 336 KB raw / 95.6 KB gzip → 155 KB / 46.8 KB; local Lighthouse mobile 82–88 → 89–90.
+
+## Core 4.10.2: `webpackExports` on dynamic `@faststore/ui` imports
+
+Core loads 26 UI components as `import('@faststore/ui').then((mod) => mod.X)`. Webpack cannot tell which export such a call reads, so it treats the whole namespace as used and each of those async chunks would carry every component. `003+ui-dynamic-import-exports` adds `/* webpackExports: ["X"] */` to each call (Navbar, BannerText, Toast, RegionModal, RegionSlider, CartSidebar, FilterSlider, SearchInput and ProductShelf). It only matters together with the components patch above. On upgrade, recheck with `grep -rn "import(.*'@faststore/ui')" node_modules/@faststore/core/src` and regenerate with `npx patch-package @faststore/core --append ui-dynamic-import-exports`.
 
 ## API 4.10.2: Intelligent Search pagination without `before`/`after`
 

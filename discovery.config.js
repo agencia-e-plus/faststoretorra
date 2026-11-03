@@ -239,6 +239,9 @@ module.exports = {
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
 		// without it the catch-all pages never consult our redirect table.
 		enableRedirects: true,
+		// O patch de @faststore/components aponta o `import` para o `src/` (um módulo por
+		// componente) em vez do bundle único `dist/es/index.mjs`; precisa ser transpilado.
+		transpilePackages: ['@faststore/components'],
 		noindex: false,
 		nofollow: false,
 		noRobots: false,
