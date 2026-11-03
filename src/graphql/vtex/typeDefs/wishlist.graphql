@@ -1,39 +1,39 @@
 """
-Item da wishlist no Master Data v2 (`wishlist`), um documento por combinação userId + productId + skuId.
+Item da lista `Wishlist` guardada em `ListItemsWrapper` no Master Data (`wishlist`).
 """
 type WishlistItem {
 	"""
-	Id do documento no Master Data (quando disponível).
+	Id do item dentro de `ListItems` (índice persistido no documento).
 	"""
 	id: ID
 
 	"""
-	Id do usuário (perfil VTEX / sessão).
+	E-mail do cliente, chave do documento no Master Data.
 	"""
 	userId: String!
 
 	"""
-	Id do produto no catálogo (product / product group).
+	Id do produto no catálogo (`ProductId`).
 	"""
 	productId: String!
 
 	"""
-	Id do SKU (variante).
+	Id do SKU (`Sku`).
 	"""
 	skuId: String!
 }
 
 """
-Visão agregada da wishlist do usuário.
+Visão agregada da lista `Wishlist` do cliente.
 """
 type Wishlist {
 	"""
-	Id sintético ou nulo; favoritos vêm de vários documentos MD.
+	Id do documento no Master Data, quando a lista já existe.
 	"""
 	id: ID
 
 	"""
-	Usuário dono da lista.
+	E-mail do cliente dono da lista.
 	"""
 	userId: String!
 
@@ -50,19 +50,20 @@ input WishlistItemInput {
 
 extend type Query {
 	"""
-	Lista todos os itens da wishlist do `userId` informado (Master Data `wishlist`).
+	Lista os itens da lista `Wishlist` do e-mail informado.
+	O documento no Master Data é único por `email` e guarda os produtos em `ListItemsWrapper`.
 	"""
-	wishlist(userId: String!): Wishlist
+	wishlist(email: String!): Wishlist
 }
 
 extend type Mutation {
 	"""
-	Adiciona um favorito (cria documento se ainda não existir a mesma trinca userId/productId/skuId).
+	Adiciona um favorito na lista `Wishlist` do e-mail. Cria o documento se ele ainda não existir.
 	"""
-	addWishlistItem(userId: String!, item: WishlistItemInput!): Wishlist
+	addWishlistItem(email: String!, item: WishlistItemInput!): Wishlist
 
 	"""
-	Remove o favorito correspondente a userId, productId e skuId.
+	Remove o favorito com o mesmo produto e SKU da lista `Wishlist` do e-mail.
 	"""
-	removeWishlistItem(userId: String!, productId: String!, skuId: String!): Wishlist
+	removeWishlistItem(email: String!, productId: String!, skuId: String!): Wishlist
 }

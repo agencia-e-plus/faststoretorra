@@ -9,7 +9,22 @@
     },
     {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [],
+      "groups": [
+        {
+          "preload": false,
+          "interval": 5,
+          "images": [
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/ad35fa55-01fb-4d8e-88d3-7c49a1e53fc1-faixa-sacolinha-desk-100.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/acee4af7-ae4c-4b9d-a67d-75b68588458f-faixa-sacolinha-mobile-100.jpg",
+              "href": "",
+              "alt": "Sacolinha Solidária - Geral"
+            }
+          ],
+          "label": "Sacolinha Solidária"
+        }
+      ],
       "mode": "1920x350 | 570x650",
       "sectionProps": {
         "desktop": {
@@ -20,27 +35,22 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
       "items": [
         {
           "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-16T12:00:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
-              }
-            ]
+            "matchers": []
           },
           "sliderOptions": {
             "mode": "250x350 | 182x255",
             "itemsPerDevice": {
               "mobile": 2,
               "tablet": 3,
-              "desktop": 5
+              "desktop": 6
             },
             "arrowControl": {
               "type": "v2"
@@ -51,125 +61,100 @@
             "zoom": true,
             "banners": [
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/fd2a2bf7-8679-47a8-9371-c9bb81948fc2-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/d0f17379-250e-40ae-b341-c0bb44c69bdf-web-1.jpg",
-                "alt": "Camisetas Personagens Bebê (1 a 3) 2ª peça por R$9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/c85dd872-2e89-485b-9a76-dff90f82d2c0-web-menina-1a3.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/692de1de-40c6-4915-927f-ddf1543e33dc-web-menina-1a3.png",
+                "alt": "Retângulo 1: Bebê Menina a partir de R$13,99",
+                "href": "/5957?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Bebê (1 a 3) 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo1: Bebê Menina a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/1e00cdd4-0f86-4fb9-8da7-d37a8018260a-web-1-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/e27052c6-a0e3-4989-9035-2d227c8aff22-web-1-copiar-2.jpg",
-                "alt": "Camisetas Personagens Infantil (4 a 10) 2ª peça por R$9,99",
-                "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/ddb9b306-4375-4cdf-b7fd-b1433ff54439-web-menino-1a3.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/8fa26343-3487-4aff-a7d7-0bfc192e93e8-web-menino-1a3.png",
+                "alt": " Retângulo 2: Bebê Menino a partir de R$11,99",
+                "href": "/5958?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Infantil (4 a 10) 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo 2: Bebê Menino a partir de R$11,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/968a0543-f9b2-467b-be6f-3ef38d27fc2c-web-1-copiar-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/e1f7dcfe-1e7e-4068-b890-613711fae818-web-1-copiar-3.jpg",
-                "alt": "Camisetas Personagens Juvenil (10 a 16) 2ª peça por R$19,99",
-                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/f387043b-836a-4d11-be66-01838c9d2c31-web-menina-4a8.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/8a5a19a4-4ec4-4d7f-b307-b80b341b9fa4-web-menina-4a8.png",
+                "alt": "Retângulo 3: Infantil Menina a partir de R$13,99",
+                "href": "/5959?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Camisetas Personagens Juvenil (10 a 16) 2ª peça por R$19,99_lp-criancas"
+                  "promotionName": "Retângulo 3: Infantil Menina a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/398f9e43-bdbc-4fd2-a369-29b116f41a74-web-1-copiar.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/824ac745-5bdc-46ac-bcf8-725c51c84b80-web-1-copiar.jpg",
-                "alt": " Bermuda Personagens Bebê Menino 2ª peça por R$9,99",
-                "href": "/5894?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/3d671b08-d805-4431-9297-78848060a759-web-menino-4a8.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/1dee0af3-c30b-4ebd-a63c-80ecc00b8f69-web-menino-4a8.png",
+                "alt": "Retângulo 4: Infantil Menino a partir de R$13,99",
+                "href": "/5960?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": " Bermuda Personagens Bebê Menino 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo 4: Infantil Menino a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/ad5801d0-071c-49e2-ab06-88680c6f099b-web-1-copiar-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/e63609b3-2d57-4099-8a11-01e09ca8256b-web-1-copiar-4.jpg",
-                "alt": "Bermuda Personagens Infantil Menina 2ª peça por R$9,99",
-                "href": "/5893?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/dc8fd2a2-9fe8-4f8f-8a34-a31661f68e27-web-menina-10a16.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/2a790252-a7ad-473f-bfdc-a03ed89825be-web-menina-10a16.png",
+                "alt": "Retângulo 5: Juvenil Menina a partir de R$17,99",
+                "href": "/5961?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Bermuda Personagens Infantil Menina 2ª peça por R$9,99_lp-criancas"
+                  "promotionName": "Retângulo 5: Juvenil Menina a partir de R$17,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               },
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/d2fca91c-997d-4a78-a640-2dc1c8da2f09-web-1-copiar-5.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/31b69837-123e-45b5-bf13-84b28b779e79-web-1-copiar-5.jpg",
-                "alt": "Leve 4 Pague 3 em Moda Íntima (calcinha e cueca)",
-                "href": "/5832?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/ee5db1b9-f8bf-4ae4-adce-140a16135073-web-menino-10a16.png",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/dac239c9-b7a8-4a73-89e3-912a53e7e677-web-menino-10a16.png",
+                "alt": "Retângulo 6: Juvenil Menino a partir de R$13,99",
+                "href": "/5962?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
                 "gaEvent": {
-                  "promotionName": "Leve 4 Pague 3 em Moda Íntima (calcinha e cueca)_lp-criancas"
+                  "promotionName": "Retângulo 6: Juvenil Menino a partir de R$13,99_lp-sacolinha"
                 },
                 "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
+                  "matchers": []
                 }
               }
-            ]
+            ],
+            "infinite": true
           },
-          "name": " "
+          "name": " ",
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            }
+          }
         }
       ],
       "sectionProps": {
         "desktop": {
-          "marginTop": "40px",
+          "marginTop": "20px",
           "marginBottom": "30px"
         },
         "mobile": {
-          "marginTop": "40px",
+          "marginTop": "20px",
           "marginBottom": "30px"
         }
       },
@@ -177,7 +162,24 @@
     },
     {
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "groups": [],
+      "groups": [
+        {
+          "preload": false,
+          "interval": 5,
+          "images": [
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/10/02dde068-0dec-4717-a2f0-f7f767581902-faixa-web-100.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/10/6a67e83f-5c07-4a74-9191-0bcb6352b6aa-mobile-faixa_1-100.jpg",
+              "alt": "Faixinha: Para os Grandinhos - Do P ao GG - a partir de R$19,99",
+              "href": "/5963?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+              "gaEvent": {
+                "promotionName": "Faixinha: Para os Grandinhos - Do P ao GG - a partir de R$19,99_lp-sacolinha"
+              }
+            }
+          ]
+        }
+      ],
       "mode": "1920x350 | 570x650",
       "sectionProps": {
         "desktop": {
@@ -188,7 +190,8 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
@@ -198,17 +201,17 @@
       "renderModalSimilars": true,
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5317",
+        "clusterId": "5964",
         "first": 36,
         "sort": "release_desc"
       },
       "sectionProps": {
         "desktop": {
-          "marginTop": "0px",
+          "marginTop": "40px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "0px",
+          "marginTop": "20px",
           "marginBottom": "0px"
         }
       },
@@ -218,7 +221,9 @@
           "title": "Sacolinha Solidária",
           "description": "<p><span style=\"color: rgb(0, 0, 0); font-size: 11pt\">Vai fazer doações neste Natal? A Torra te ajuda! Selecionamos roupinhas, calçados e moda íntima infantil com precinhos especiais para facilitar a sua compra e te ajudar a fazer a alegria da criançada que vai receber a Sacolinha Solidária da sua doação! Aproveite o espírito de solidariedade do Natal e faça uma criancinha feliz.</span></p><p><br></p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx",

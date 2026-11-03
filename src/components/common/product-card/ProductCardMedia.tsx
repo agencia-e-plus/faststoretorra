@@ -1,7 +1,7 @@
 import type { ImageProps } from 'next/image';
 import { twMerge } from 'tailwind-merge';
 
-import type { Product } from '../../../sdk/vtex/product';
+import { productImageAlt, type Product } from '../../../sdk/vtex/product';
 import { createCatalogImageLoader } from '../../../utils/catalogImage';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Image } from '../../ui/Image';
@@ -18,7 +18,6 @@ export interface ProductCardImageSource {
 export interface ProductCardMediaProps {
 	product: Product;
 	isAvailable: boolean;
-	displayName: string;
 	front: ProductCardImageSource;
 	back?: ProductCardImageSource;
 	imageWidth: number;
@@ -43,7 +42,6 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 	const {
 		product,
 		isAvailable,
-		displayName,
 		front,
 		back,
 		imageWidth,
@@ -129,7 +127,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 				{...otherImgProps}
 				loader={imageLoader}
 				src={front.url ?? ''}
-				alt={front.alternateName ?? displayName}
+				alt={productImageAlt(product, 0)}
 				width={imageWidth}
 				height={imageHeight}
 				loading={imageLoading}
@@ -142,7 +140,7 @@ export const ProductCardMedia = (props: ProductCardMediaProps) => {
 					{...otherImgProps}
 					loader={imageLoader}
 					src={back.url}
-					alt={back.alternateName ?? displayName}
+					alt={productImageAlt(product, 1)}
 					width={imageWidth}
 					height={imageHeight}
 					loading="lazy"

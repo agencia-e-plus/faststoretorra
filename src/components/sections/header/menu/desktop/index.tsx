@@ -5,7 +5,7 @@ import { Icon } from '../../../../ui/Icon';
 export const DesktopMenu = ({ items = [], gaEvent }: MenuProps) => {
 	return (
 		<div className="desktop:flex border-b-neutral-4 group-data-[micro-header=true]/header:border-neutral-4 hidden h-[70px] w-full items-center justify-center gap-0.5 border-b text-sm group-data-[micro-header=true]/header:invisible group-data-[micro-header=true]/header:absolute group-data-[micro-header=true]/header:top-[72px] group-data-[micro-header=true]/header:left-0 group-data-[micro-header=true]/header:z-50 group-data-[micro-header=true]/header:border-b group-data-[micro-header=true]/header:bg-white group-data-[micro-header=true]/header:opacity-0 peer-checked:transition-all peer-checked:duration-400 peer-checked:ease-in-out peer-checked:group-data-[micro-header=true]/header:visible! peer-checked:group-data-[micro-header=true]/header:opacity-100! peer-checked:group-data-[micro-header=true]/header:shadow-2xl">
-			{items.map((item, index) => (
+			{items.filter(Boolean).map((item, index) => (
 				<DepartmentItem key={item.label?.url ?? item.label?.text ?? `department-${index}`} {...item} />
 			))}
 		</div>
@@ -13,7 +13,8 @@ export const DesktopMenu = ({ items = [], gaEvent }: MenuProps) => {
 };
 
 export const DepartmentItem = (menuItem: ItemProps) => {
-	const { label, children = [] } = menuItem;
+	const { label, children: rawChildren } = menuItem ?? {};
+	const children = rawChildren ?? [];
 
 	const hasChildren = children.length > 0;
 
@@ -53,7 +54,8 @@ export const DepartmentItem = (menuItem: ItemProps) => {
 	);
 };
 
-export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
+export const CategoryMenu = ({ label, children: rawChildren }: ItemProps) => {
+	const children = rawChildren ?? [];
 	const { text } = label ?? {};
 	const showAnyWay = text === 'none'; // "Feminino";
 
@@ -64,7 +66,7 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 		>
 			<div className="flex w-full max-w-[1150px] flex-col gap-5">
 				<div className="scrollbar flex justify-between gap-5 overflow-auto pr-2">
-					{children.map((menuItem, index) => {
+					{children.filter(Boolean).map((menuItem, index) => {
 						return (
 							<SubCategoryMenu
 								key={menuItem.label?.url ?? menuItem.label?.text ?? `subcategory-${index}`}
@@ -81,9 +83,10 @@ export const CategoryMenu = ({ label, children = [] }: ItemProps) => {
 
 export const SubCategoryMenu = ({
 	label,
-	children = [],
+	children: rawChildren,
 	departmentLabel,
 }: ItemProps & { departmentLabel?: LabelProps }) => {
+	const children = rawChildren ?? [];
 	const { url, text } = label ?? {};
 
 	return (

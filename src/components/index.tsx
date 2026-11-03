@@ -24,7 +24,6 @@ import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { Newsletter } from './sections/newsletter';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
-import { EmailCapture } from './sections/email-capture';
 import { Loader } from './ui/Loader';
 
 const ProductShelf = dynamic(() => import('./sections/product-shelf').then((module) => module.ProductShelf), {
@@ -90,6 +89,7 @@ const DashboardFooter = dynamic(() => import('./sections/dashboard-footer').then
 const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then((module) => module.ProductAnalysis));
 const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
 const Iframe = dynamic(() => import('./sections/iframe').then((module) => module.Iframe));
+const Wishlist = dynamic(() => import('./sections/wishlist').then((module) => module.Wishlist));
 
 // Exports all sections
 
@@ -149,6 +149,6 @@ export default {
 	ProductAnalysis,
 	NoIndex,
 	Iframe,
+	Wishlist,
 	ThirdPartyScripts,
-	EmailCapture,
 };

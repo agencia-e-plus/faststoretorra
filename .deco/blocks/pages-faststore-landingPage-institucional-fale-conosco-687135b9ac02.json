@@ -114,6 +114,16 @@
               "emailType": "Loja Física"
             },
             {
+              "srcIcon": "Email",
+              "iconHeight": 16,
+              "iconWidth": 16,
+              "external": false,
+              "text": "<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\">lojavirtual@lojastorra.com.br</a></p>",
+              "hrefLink": "mailto:lojavirtual@lojastorra.com.br",
+              "emailType": "Loja Virtual",
+              "featured": true
+            },
+            {
               "srcIcon": "Chat",
               "iconHeight": 12,
               "iconWidth": 16,

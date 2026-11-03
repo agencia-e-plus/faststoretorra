@@ -11,7 +11,7 @@ import { useModalBuy } from '../../../../hooks/useModalBuy';
 import { useUI } from '../../../../hooks/useUI';
 import { formatPrice } from '../../../../sdk/format';
 import { productLink } from '../../../../sdk/productLink';
-import { Product, getProductPricing, getProductSizes } from '../../../../sdk/vtex/product';
+import { Product, getProductPricing, getProductSizes, productImageAlt } from '../../../../sdk/vtex/product';
 import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
 import { Image } from '../../../ui/Image';
@@ -48,7 +48,7 @@ const ModalBuyProductImages = ({ product }: { product: Product }) => {
 								<Image
 									loader={imageLoader}
 									src={image.url}
-									alt={image.alternateName ?? product.name}
+									alt={productImageAlt(product, index)}
 									width={IMAGE_WIDTH}
 									height={IMAGE_HEIGHT}
 								/>

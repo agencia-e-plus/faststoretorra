@@ -195,7 +195,14 @@ export const DesktopFacets = ({
 		return acc.filter((c) => c.category !== 'available');
 	}, [availableFacets, priceFilterMode, selectedFacets]);
 
-	const onToggleBoolean = (key: string, value: string) => toggleFacet({ key, value });
+	const closeIfDrawer = () => {
+		if (variant === 'drawer') onClose?.();
+	};
+
+	const onToggleBoolean = (key: string, value: string) => {
+		toggleFacet({ key, value });
+		closeIfDrawer();
+	};
 
 	const onRemoveChip = (facet: SelectedFacet) => removeFacet(facet);
 
@@ -308,12 +315,18 @@ export const DesktopFacets = ({
 											facetLabel={facet.label}
 											ranges={readPriceRanges(facet)}
 											selectedFacets={selectedFacets}
-											onToggle={(from, to) => togglePriceRange(facet.key, from, to)}
+											onToggle={(from, to) => {
+												togglePriceRange(facet.key, from, to);
+												closeIfDrawer();
+											}}
 										/>
 									) : (
 										<FacetRangeBlock
 											facet={facet}
-											onApply={(min, max) => setRangeFacet(facet.key, min, max)}
+											onApply={(min, max) => {
+												setRangeFacet(facet.key, min, max);
+												closeIfDrawer();
+											}}
 										/>
 									)
 								) : facet.label === 'Categoria' || facet.label === 'Departamento' ? (

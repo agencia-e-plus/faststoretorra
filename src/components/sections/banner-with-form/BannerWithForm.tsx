@@ -1,5 +1,8 @@
 import { FormEvent, RefObject, useMemo, useRef, useState } from 'react';
 
+import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimental';
+
+import { SUBMIT_BLACK_FRIDAY_LEAD } from '../../../queries/thirdParty/black-friday-lead';
 import { Button } from '../../ui/Button';
 import { Image } from '../../ui/Image';
 import { RichText } from '../../ui/RichText';
@@ -47,7 +50,22 @@ const EMPTY_ERRORS: FormErrors = {
 
 const LOADER_GIF = 'https://decoims.com/lojastorra-2/9d378260-f65b-4c97-90e8-a452055c4600/loader.gif';
 
-const LEAD_ENDPOINT = 'https://l.lojastorra.com.br/api/sf-event/server.php';
+interface SubmitBlackFridayLeadData {
+	submitBlackFridayLead: {
+		status: string;
+		message: string;
+	} | null;
+}
+
+interface SubmitBlackFridayLeadVariables {
+	input: {
+		name: string;
+		email: string;
+		phone: string;
+		cpf: string;
+		interest: string;
+	};
+}
 
 interface FormInputProps {
 	id: string;
@@ -112,6 +130,13 @@ export const BannerWithForm = ({
 	const [errors, setErrors] = useState<FormErrors>(EMPTY_ERRORS);
 	const [feedBackMessage, setFeedBackMessage] = useState('');
 	const [isLoading, setIsLoading] = useState(false);
+	const [submitLead] = useLazyQuery<SubmitBlackFridayLeadData, SubmitBlackFridayLeadVariables>(
+		SUBMIT_BLACK_FRIDAY_LEAD,
+		{
+			input: { name: '', email: '', phone: '', cpf: '', interest: '' },
+		},
+		{ fetchOptions: { method: 'POST' } },
+	);
 
 	const headerVisibilityClass = active?.status === 'sim' ? 'block' : active?.status === 'nao' ? 'hidden' : 'hidden';
 
@@ -186,37 +211,23 @@ export const BannerWithForm = ({
 
 		setIsLoading(true);
 
-		const payload = {
-			NOME: name,
-			EMAIL: email,
-			PHONE: phone,
-			CPF: cpf,
-			PERGUNTA_1: pergunta,
-		};
-
 		try {
-			const response = await fetch(LEAD_ENDPOINT, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(payload),
+			const result = await submitLead({
+				input: {
+					name,
+					email,
+					phone,
+					cpf,
+					interest: pergunta,
+				},
 			});
+			const payload = result?.submitBlackFridayLead;
 
-			const text = await response.text();
-
-			if (response.ok) {
-				setFeedBackMessage('Cadastro realizado com sucesso!');
+			if (payload?.status === 'success') {
+				setFeedBackMessage(payload.message);
 				dispatchLeadEvents();
 			} else {
-				try {
-					const json = JSON.parse(text) as { message?: string };
-					if (json.message?.includes('duplicate value for an existing primary key')) {
-						setFeedBackMessage('Esse cadastro já existe');
-					} else {
-						setFeedBackMessage('Falha ao enviar dados');
-					}
-				} catch {
-					setFeedBackMessage('Falha ao enviar dados');
-				}
+				setFeedBackMessage(payload?.message || 'Falha ao enviar dados');
 			}
 		} catch {
 			setFeedBackMessage('Erro ao cadastrar.');

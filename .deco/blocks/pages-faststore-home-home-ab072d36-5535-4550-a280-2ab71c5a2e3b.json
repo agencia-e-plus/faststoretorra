@@ -24,248 +24,288 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "lp-dia-das-criancas_rotativo1",
+            "promotionName": "Black Friday - Lar com 20% off_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/a38aa229-71a8-4acb-a8cf-c710bfafeebb-1920x550_brinde_desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/e1ea7527-f9e3-446c-899d-86b3e6a31da9-570_650_brinde_app.jpg",
-          "alt": "Dia das Crianças",
-          "href": "/dia-das-criancas"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/51e422f6-85ac-4a68-81f4-3059dbc7fda3-1920x550px-desk_black_friday_lar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/081f8fec-5b1d-41fb-966a-7d05dbd3c0fb-570x650px-mobile.jpg",
+          "alt": "Black Friday - Lar com 20% off",
+          "href": "/5979?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Chegou! a partir de R$13,99_rotativo3",
+            "promotionName": "Sacolinha de Natal_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-28T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2a15d1ed-a843-4ac7-8ce8-cae4b29ca2fe-1920x550px-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/27e3dfe8-5789-474e-a872-57a661be389f-570x650px-mobile-copiar.jpg",
-          "alt": "Chegou! a partir de R$13,99",
-          "href": "/5902?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
+          "alt": "Sacolinha de Natal",
+          "href": "/sacolinha-solidaria"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Vestidos a partir de R$ 39,99_rotativo3",
+            "promotionName": "Esporte a partir de R$ 29,99_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/49644d3a-ad7d-4bee-964a-298585ffc18d-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/b5d0349c-a48e-4eaf-b6d2-7b3c6650a7d6-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/df88c1ad-1870-4eb5-b5e9-6bb370c1b857-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d13e3904-1d3c-43d9-8bb9-17c81abe023b-570x650px-mobile.jpg",
+          "alt": "Esporte a partir de R$ 29,99",
+          "href": "/esporte"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Vestidos a partir de R$ 39,99_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T12:16:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/c7a4e089-81ef-4a30-99d4-76d25ee703d9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/9274667a-beae-49a6-9f69-65db16f1a95a-570x650px-mobile.jpg",
           "alt": "Vestidos a partir de R$ 39,99",
-          "href": "/feminino/vestidos-e-macacoes?page=1"
+          "href": "/feminino/vestidos-e-macacoes"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Blusas & Regatas a partir de R$19,99_rotativo4",
+            "promotionName": "Blusas & Regatas a partir de R$ 19,99_rotativo5",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/86a961d2-9507-4482-b408-d7ff0f8dfb51-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/903f8b69-fc59-47b1-b7fc-b6e980a7a537-570x650px-mobile.jpg",
-          "alt": "Blusas & Regatas a partir de R$19,99",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/f61f0445-b0c8-45b0-8060-3d4391f915b9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/57003f2b-750d-418e-8833-b1758a76067f-570x650px-mobile.jpg",
+          "alt": "Blusas & Regatas a partir de R$ 19,99",
           "href": "/feminino/blusas"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Calçados da Estação a partir de R$29,99_rotativo5",
+            "promotionName": "Camisetas & Polos a partir de R$ 19,99_rotativo6",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/97ce4792-a938-4a36-9d75-a89ea92b419c-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/ea64b68b-8fb1-4fbc-9ff3-f9f272698e83-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/6b5a7b30-1e3e-44a4-8ded-b53f205d9c71-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/97c78be5-c21e-4784-b599-e3b4ecdc3199-570x650px-mobile.jpg",
+          "alt": "Camisetas & Polos a partir de R$ 19,99",
+          "href": "/masculino?category-1=Masculino&fuzzy=0&operator=and&subcategorias=blusoes&subcategorias=camisas&subcategorias=camisetas&subcategorias=coletes&subcategorias=polos&subcategorias=regatas&subcategorias=sueteres&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Calçados da Estação a partir de R$29,99_rotativo7",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T11:59:00.000Z",
+                "end": "2026-11-03T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/7a874ff5-b32c-4c2d-beb7-caef06a686b9-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/817392f3-bafe-4d97-a91b-b64c1d4eac8d-570x650px-mobile.jpg",
           "alt": "Calçados da Estação a partir de R$29,99",
-          "href": "/5913?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&genero=feminino&genero=masculino&subcategorias=tenis&subcategorias=tamancos&subcategorias=scarpins&subcategorias=sapatos&subcategorias=sapatilhas&subcategorias=sapatenis&subcategorias=sandalias&subcategorias=rasteirinhas&subcategorias=mules&subcategorias=mocassins&facets=category-1%2Cfuzzy%2Coperator%2Cgenero%2Csubcategorias&sort=release_desc&page=0"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Snoopy a partir de R$29,99_rotativo6",
+            "promotionName": "Black Friday - Infantil até 19,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-28T11:59:00.000Z",
-                "end": "2026-10-05T11:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/24dd967a-ec9e-4305-9ce3-d5ef4ccdb7c3-1920x550px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/e903fc54-398a-42fb-bbf1-5fc8cd0e8a26-570x650px-mob.jpg",
-          "alt": "Snoopy a partir de R$29,99",
-          "href": "/snoopy"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/86960b46-2cf3-4fb7-8ecc-2cc9ac88c238-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/d0d25389-339b-4972-b67a-f8b76dad5e98-570x650px-mobile.jpg",
+          "alt": "Black Friday - Infantil até 19,99",
+          "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "lp-dia-das-criancas_rotativo1",
+            "promotionName": "Black Friday - 3 Bodies por R$29,99_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T02:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/b8a87c9f-3675-4831-abf5-12dc3bafb2ec-1920x550_brinde_desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/fbb4e4d6-0526-4e9e-bd46-0f45ad6f0760-570_650_brinde_app.jpg",
-          "alt": "Dia das Crianças",
-          "href": "/dia-das-criancas"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/bf6c98c4-f7c4-428e-b095-1bb8b6608847-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/167d4f5b-ee58-422a-88d7-b1f2d796a149-570x650px-mobile.jpg",
+          "alt": "Black Friday - 3 Bodies por R$29,99",
+          "href": "/201?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Pequenos Fashionistas_rotativo1",
+            "promotionName": "Novidades de Verão Feminino por R$29,99_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/000aa32d-38a0-4a0f-878e-3c76fcd989c9-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/6287bcd6-2ce1-472a-b973-790960e3da44-570x650px-mobile.jpg",
-          "alt": "Pequenos Fashionistas a partir de R$12,99",
-          "href": "/5922?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/eca3c59f-f5c3-40e6-9af8-46b837308867-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/c4f1c9e7-2cae-4bef-b2dc-887aca897a5a-570x650px-mobile.jpg",
+          "alt": "Novidades de Verão Feminino por R$29,99",
+          "href": "/5996?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Primavera Verão a partir de R$29,99_rotativo3",
+            "promotionName": "Novidades de Verão Masculino por R$29,99_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/3530b819-d8fe-423b-bbeb-6276beef6c9e-1920x550px-copiar-3.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/859125ee-11da-4713-ba6d-2c4c3e7cbac4-570x650px-mobile-copiar.jpg",
-          "alt": "Primavera Verão a partir de R$29,99",
-          "href": "/5920?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/98894b95-7ad0-4a64-9a05-2ad82bc29504-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/c7b791c4-f283-44d3-8dfa-2413c682341e-570x650px-mobile.jpg",
+          "alt": "Novidades de Verão Masculino por R$29,99",
+          "href": "/5997?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Jeans pra toda família a partir de R$39,99_rotativo4",
+            "promotionName": "Campanha Plus Size por R$29,99_rotativo5",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/af232fd9-6007-418f-9aca-20ad881acd55-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/46e7c095-12c8-4ddc-b6b4-b5a8f3a88466-570x650px-mobile.jpg",
-          "alt": "Jeans pra toda família a partir de R$39,99",
-          "href": "/jeans"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/da82cdd0-7389-453b-87fc-e0fb89fa365c-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/81bb1e92-3781-4832-9d1d-3cfe5ba04459-570x650px-mobile.jpg",
+          "alt": "Campanha Plus Size por R$29,99",
+          "href": "/plus-size"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Calçados a partir de R$29,99_rotativo5",
+            "promotionName": "Hello Kitty a partir de R$19,99_rotativo6",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-11-04T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/e54b3052-4453-4f41-b3fd-d3f5c9ddf0ea-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/0059cc0b-e71b-44b4-918e-25dd7ea81c7b-570x650px-mobile.jpg",
-          "alt": "Calçados a partir de R$29,99",
-          "href": "/calcados"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/c7826024-e5f9-482b-9d71-aeb51a82e8e5-1920x550px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/24594b64-4f63-4b05-af22-f6ae9b081d18-570x650px-mob.png",
+          "alt": "Hello Kitty a partir de R$19,99",
+          "href": "/hello-kitty"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Tudo para o Lar a partir de R$9,99_rotativo6",
+            "promotionName": " Black Friday - Outlet até 50% off_rotativo7",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-05T11:59:00.000Z",
-                "end": "2026-10-13T11:59:00.000Z"
+                "start": "2026-11-03T11:59:00.000Z",
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/f0660af6-2c8a-4557-806d-4de2bc8b7712-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/bbb47048-dd02-4437-9c0f-721c5a9e4fe6-570x650px-mobile.jpg",
-          "alt": "Tudo para o Lar a partir de R$9,99",
-          "href": "/casa"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/91c9bd4a-9634-40a2-94c5-5387880c4159-1920x550px-rotativo.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/67505b63-d98c-4709-99d3-8aa531f824c3-570x650px-mobile.jpg",
+          "alt": " Black Friday - Outlet até 50% off",
+          "href": "/outlet"
         }
       ],
-      "interval": 0,
-      "infinite": false,
+      "infinite": true,
       "preload": true,
-      "__resolveType": "site/sections/BannerSlider.tsx"
+      "__resolveType": "site/sections/BannerSlider.tsx",
+      "interval": 3
     },
     {
       "__resolveType": "website/flags/multivariate/section.ts",
@@ -749,426 +789,7 @@
       "__resolveType": "site/sections/Benefits.tsx"
     },
     {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "15px",
-          "marginBottom": "15px"
-        },
-        "desktop": {
-          "marginTop": "15px",
-          "marginBottom": "15px"
-        }
-      },
-      "items": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/"
-              },
-              {
-                "start": "2026-09-28T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-05T11:59:00.000Z"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "banners": [
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/7c75903e-cbe7-405d-91dd-f3dc2dd437e9-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/170a17d1-d748-4c58-82e1-93a88c27bfe6-web-1.jpg",
-                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas 4-12 de R$19,99 > 2° peça por R$9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/701912cc-58be-46dd-b608-b434b2ac0690-web-1-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/6909cd41-57b0-49d6-92a9-3c404c9b4a52-web-1-copiar-2.jpg",
-                "alt": "Camisetas 4-12 de R$19,99 > 2° peça por R$9,99",
-                "href": "/5829?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
-                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
-                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Bodies > 3 por 29,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/6acd9532-81c2-4a13-8cad-379a11e0dd5f-web-1-copiar-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/9d02154d-3c2f-4e43-b51f-cff9c351f649-web-1-copiar-4.jpg",
-                "alt": "Bodies > 3 por 29,99",
-                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 4
-            },
-            "arrowControl": {
-              "hideControls": {},
-              "type": "v3"
-            },
-            "dotsControl": {
-              "hideControls": {}
-            },
-            "mode": "293x394 | 367x493",
-            "infinite": true,
-            "zoom": true
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "size": "Grande"
-            },
-            "desktop": {
-              "center": true,
-              "size": "Grande"
-            },
-            "title": "DIA DAS CRIANÇAS"
-          },
-          "name": "28/09 a 05/09"
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/"
-              },
-              {
-                "start": "2026-10-05T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-10-13T02:59:00.000Z"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "banners": [
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/7c75903e-cbe7-405d-91dd-f3dc2dd437e9-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/170a17d1-d748-4c58-82e1-93a88c27bfe6-web-1.jpg",
-                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas 4-12 de R$19,99 > 2° peça por R$9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/701912cc-58be-46dd-b608-b434b2ac0690-web-1-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/6909cd41-57b0-49d6-92a9-3c404c9b4a52-web-1-copiar-2.jpg",
-                "alt": "Camisetas 4-12 de R$19,99 > 2° peça por R$9,99",
-                "href": "/5829?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
-                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
-                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Jeans Infantil - 2° peça com 25% Off_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/ea4cc990-b5b0-4277-9e07-1f8fbe3f6a58-web-1-copiar-vestidos.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/012d8760-55d7-428f-ba9a-fe4c1a549fb0-web-1-copiar-vestidos.jpg",
-                "alt": "Jeans Infantil - 2° peça com 25% Off",
-                "href": "/5910?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 4
-            },
-            "arrowControl": {
-              "hideControls": {},
-              "type": "v3"
-            },
-            "dotsControl": {
-              "hideControls": {}
-            },
-            "mode": "293x394 | 367x493",
-            "infinite": true,
-            "zoom": true
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "size": "Grande"
-            },
-            "desktop": {
-              "center": true,
-              "size": "Grande"
-            },
-            "title": "DIA DAS CRIANÇAS"
-          },
-          "name": "05/10a 12/10"
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/"
-              },
-              {
-                "start": "2026-09-16T11:59:00.000Z",
-                "matcherType": "date",
-                "end": "2026-09-21T11:59:00.000Z"
-              }
-            ]
-          },
-          "sliderOptions": {
-            "banners": [
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Juvenil - 1° 29,99 > 2° 19,99_home_retangulo1",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/9d5e2153-fa4f-4a5e-9b36-80c0726f0c51-web-1-copiar-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/8de071bb-5b42-4aed-a2c4-e22fa969251d-web-1-copiar-3.jpg",
-                "alt": "Camisetas Juvenil - 1° 29,99 > 2° 19,99",
-                "href": "/5831?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Infantil - 1° 19,99 > 2° 9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/4c5a5a2f-cf38-4ebd-bb60-d3e44e8554a6-web-1-copiar-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/89fdc60e-1db4-44ec-a97c-93b5ced921c1-web-1-copiar-2.jpg",
-                "alt": "Camisetas Infantil - 1° 19,99 > 2° 9,99",
-                "href": "/5829?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Conjuntinhos a partir de R$19,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/cf7003fe-60c9-45aa-8387-4ea7a6b39ef7-web-1-copiar-6.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/5e6467fa-82b5-48fd-a12a-a87d1d5e31c3-web-1-copiar-6.jpg",
-                "alt": "Conjuntinhos a partir de R$19,99",
-                "href": "/infantil?sort=release%3Adesc&filter.category-1=infantil&filter.subcategorias=conjuntos&page=1"
-              },
-              {
-                "gaEvent": {
-                  "promotionName": "Camisetas Bebê - 1° 17,99 > 2° 9,99_home_retangulo",
-                  "locationID": "Banner_Carrossel"
-                },
-                "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/eec5e2b6-7115-4642-bad7-497c8aab4d18-web-1-copiar-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/76dfae68-8e5d-473f-8266-f7378441c0cd-web-1-copiar-4.jpg",
-                "alt": "Camisetas Bebê - 1° 17,99 > 2° 9,99",
-                "href": "/5830?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              }
-            ],
-            "itemsPerDevice": {
-              "mobile": 2,
-              "tablet": 3,
-              "desktop": 4
-            },
-            "arrowControl": {
-              "hideControls": {},
-              "type": "v3"
-            },
-            "dotsControl": {
-              "hideControls": {}
-            },
-            "mode": "293x394 | 367x493",
-            "infinite": true,
-            "zoom": true
-          },
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "size": "Grande"
-            },
-            "desktop": {
-              "center": true,
-              "size": "Grande"
-            },
-            "title": "DIA DAS CRIANÇAS"
-          }
-        }
-      ],
-      "sliderOptions": {
-        "banners": [
-          {
-            "gaEvent": {
-              "promotionName": "mosaico_pequenos_camisetas_menina",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-04-23T12:00:00Z"
-                }
-              ]
-            },
-            "desktop": "https://assets.decocache.com/lojastorra-2/3b4a4a72-b323-4156-9b05-29a64ed828af/WEB---Meninas-Camisetas.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/118b6eb2-60f7-4ee8-98d6-1ee12667095f/WEB---Meninas-Camisetas.jpg",
-            "alt": "Camisetas Menina (do 1 a 16 anos) - A partir de R$13,99",
-            "href": "https://www.lojastorra.com.br/5459?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "mosaico_pequenos_shorts_leggings",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-04-23T12:00:00Z"
-                }
-              ]
-            },
-            "desktop": "https://assets.decocache.com/lojastorra-2/d514fca7-f85c-4aa9-9d00-b2d2d2df55d0/WEB---Meninas-Shorts-e-Leggings.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/b178f47d-0a22-4b86-87fd-267c511829b5/WEB---Meninas-Shorts-e-Leggings.jpg",
-            "alt": "Shorts e Leggings a partir de R$13,99 (do 1 a 16 anos)",
-            "href": "https://www.lojastorra.com.br/5460?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "mosaico_pequenos_calca_jeans_menina",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-04-23T12:00:00Z"
-                }
-              ]
-            },
-            "desktop": "https://assets.decocache.com/lojastorra-2/cad84978-e509-494f-a8bf-071fb020836d/WEB---Meninas-Calca-Jeans.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/cfa27e3b-ea38-442f-98e8-2ccfacde57a2/WEB---Meninas-Calca-Jeans.jpg",
-            "alt": "Calça Jeans a partir de R$69,99 (do 1 a 16 anos)",
-            "href": "https://www.lojastorra.com.br/5461?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "mosaico_pequenos_camisetas_menino",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-04-23T12:00:00Z"
-                }
-              ]
-            },
-            "desktop": "https://assets.decocache.com/lojastorra-2/140c5087-4de4-4be9-926d-bc0d7e1c8580/WEB---Meninos-Camisetas.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/af094207-dcb4-4ecc-ae84-5bfce10c7f54/WEB---Meninos-Camisetas.jpg",
-            "alt": "Camisetas menino",
-            "href": "https://www.lojastorra.com.br/5463?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-          },
-          {
-            "gaEvent": {
-              "promotionName": "mosaico_pequenos_bermudas_menino",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-04-23T12:00:00Z"
-                }
-              ]
-            },
-            "desktop": "https://assets.decocache.com/lojastorra-2/77961fc1-b945-4707-ba5c-bbda9aafafab/WEB---Meninos-Bermudas.jpg",
-            "mobile": "https://assets.decocache.com/lojastorra-2/43929208-afb4-499c-a367-63794d29a3b2/WEB---Meninos-Bermudas.jpg",
-            "alt": "Bermuda menino",
-            "href": "https://www.lojastorra.com.br/5464?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-          }
-        ],
-        "itemsPerDevice": {
-          "mobile": 2,
-          "tablet": 3,
-          "desktop": 4
-        },
-        "arrowControl": {
-          "hideControls": {
-            "mobile": false,
-            "desktop": true
-          },
-          "type": "v3"
-        },
-        "dotsControl": {
-          "hideControls": {
-            "mobile": false,
-            "desktop": true
-          },
-          "type": "v1"
-        },
-        "mode": "293x394 | 367x493",
-        "infinite": true,
-        "brightness": false,
-        "zoom": true,
-        "breathing": false,
-        "center": false,
-        "showAllButton": false,
-        "interval": 0
-      },
-      "titleOptions": {
-        "mobile": {
-          "center": true,
-          "line": false,
-          "uppercase": false,
-          "size": "Grande"
-        },
-        "desktop": {
-          "center": true,
-          "line": false,
-          "uppercase": false,
-          "size": "Grande"
-        },
-        "title": "PARA OS PEQUENOS"
-      },
-      "preload": false,
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "skipLazyLoadingSection": true
+      "__resolveType": "BannerMosaic - HOME"
     },
     {
       "skipLazyLoadingSection": false,
@@ -1187,40 +808,40 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Masculino Prim/Verão a partir de R$29,99_home-middle"
+            "promotionName": "Black Friday - Leve 3 Pague 2_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-28T11:59:00.000Z",
+                "start": "2026-10-26T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-05T11:59:00.000Z"
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/9d24209a-6449-4d5e-a16c-19e9b6df9499-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/9e2bebbc-1bec-4e3b-87d5-5b1a35a581cc-570x650px-mobile.jpg",
-          "href": "/5889?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-          "alt": "Masculino Prim/Verão a partir de R$29,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/d1f70940-df7d-499e-bb28-ec1605293962-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bea381bd-ec77-43a0-a9a5-5191816c9cd5-570x650px-mobile.jpg",
+          "href": "/5980?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+          "alt": "Black Friday - Leve 3 Pague 2"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Especial 20% off = pedidos acima de 199,99_home-middle1"
+            "promotionName": "Quinzena Lar a partir de R$ 29,99_home-middle"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-05T11:59:00.000Z",
+                "start": "2026-11-03T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/2da4aecb-c492-43c0-a66b-278c12887504-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/0a0191e4-da76-4286-9858-fff65727dd33-570x650px-mobile.jpg",
-          "href": "/5919?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-          "alt": "Especial 20% off = pedidos acima de 199,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/0d51fbf2-539d-473e-875d-08475531144f-1920x350px-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/bed00cfb-a739-453e-8f1c-c6dbdb2a14f5-570x650px-mobile.jpg",
+          "href": "/casa",
+          "alt": "Quinzena Lar a partir de R$ 29,99"
         }
       ],
       "interval": 0,
@@ -1242,16 +863,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "TÁ EM ALTA",
+      "title": "NO SEU RITMO",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5688?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
       },
-      "itemListId": "Tá em alta_home_bottom",
-      "itemListName": "Tá em alta_Home Button",
+      "itemListId": "noseuritmo_home_bottom",
+      "itemListName": "noseuritmo_Home Button",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5688",
+        "clusterId": "5891",
         "first": 9,
         "sort": "release_desc"
       },
@@ -1294,69 +915,40 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "QUARTO DOS SONHOS 2 PEÇA COM 20% OFF_home-full"
+            "promotionName": "Black Friday - Outlet até 40% Off_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-09-16T11:59:00.000Z",
+                "start": "2026-10-26T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-05T11:59:00.000Z"
+                "end": "2026-11-02T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/7542c7de-04ee-404d-b7df-45cb21dc3161-1920x550px-copiar-2.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/0bb7d78c-8eb4-44a1-b538-0fa057a08eb2-570x650px-mobile.jpg",
-          "alt": "QUARTO DOS SONHOS 2 PEÇA COM 20% OFF",
-          "href": "/5898?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-        },
-        {
-          "__resolveType": "website/flags/multivariate.ts",
-          "variants": [
-            {
-              "value": {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "Esporte - 2° peça com 20%Off_home-full"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-08T11:59:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-09-16T11:59:00.000Z"
-                    }
-                  ]
-                },
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/ff99c1d5-e5e5-4c7b-a420-8ed1ccd72969-1920x350px.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/eee2f132-cf4c-4b10-87c3-787a5056f60e-570x650px-mob.jpg",
-                "alt": "Esporte - 2° peça com 20%Off",
-                "href": "/esporte"
-              },
-              "rule": {
-                "__resolveType": "website/matchers/never.ts"
-              }
-            }
-          ]
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/b0b2f91c-4ede-4d4c-a81c-54c6f213fb7e-1920x350px-full_middle-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/428d00aa-4731-41fd-80ba-299a464d3037-570x650px-mobile.jpg",
+          "alt": "Black Friday - Outlet até 40% Off",
+          "href": "https://www.lojastorra.com.br/outlet"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Camebinha a partir de R$9,99_home-full"
+            "promotionName": "Sacolinha Solidária a partir de 9,99_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-05T11:59:00.000Z",
+                "start": "2026-11-03T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-10-13T11:59:00.000Z"
+                "end": "2026-11-09T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/cb4eedaf-5cbd-477a-8c2a-78bd8ffe5a4a-1920x550px_renove_sua_casa-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/d9c48280-cb53-44d1-af1b-ff67ee74fc98-570x650px-mobile.jpg",
-          "alt": "Camebinha a partir de R$9,99",
-          "href": "/casa/infantil"
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/dcb8ccd5-0344-4c25-a69f-fd8002341065-1920x350px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/3f5e24b6-4211-4e16-9c03-93b202a92111-570x650px-mob-20.jpg",
+          "alt": "Sacolinha Solidária a partir de 9,99",
+          "href": "/sacolinha-solidaria"
         }
       ],
       "interval": 0,
@@ -1388,7 +980,8 @@
       },
       "itemListId": "personalized_shelf_home",
       "itemListName": "Vitrine Personalizada Home",
-      "__resolveType": "site/sections/PersonalizedShelf.tsx"
+      "__resolveType": "site/sections/PersonalizedShelf.tsx",
+      "excludeCurrentProduct": true
     },
     {
       "__resolveType": "BannerNewsCarrousel"

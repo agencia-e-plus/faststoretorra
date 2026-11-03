@@ -1,3 +1,6 @@
+import { useEffect } from 'react';
+
+import { usePDPContext } from '../../../hooks/usePDPContext';
 import { Section, SectionProps } from '../../ui/Section';
 
 export interface KonfidencyReviewsProps {
@@ -7,6 +10,15 @@ export interface KonfidencyReviewsProps {
 
 export const KonfidencyReviews = (props: KonfidencyReviewsProps) => {
 	const { sectionProps } = props;
+	const { product } = usePDPContext();
+	const productGroupID = product?.isVariantOf?.productGroupID;
+
+	// Garante re-anexo dos widgets ao montar a seção (loader já pode ter rodado antes do mount).
+	useEffect(() => {
+		if (!productGroupID) return;
+		window.konfidencyLoader?.load?.();
+	}, [productGroupID]);
+
 	return (
 		<Section {...sectionProps}>
 			<div

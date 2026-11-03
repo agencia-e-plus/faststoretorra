@@ -1,12 +1,8 @@
-// CSV de redirects (de,para), lido por `redirects()` no start do dev e no build.
-// Agora: `public/redirects.csv` no disco (o Next lê antes de existir servidor,
-// e o CLI não copia `.csv` para o `public` gerado).
-// Depois: preencha PATH_REDIRECTS_CSV_URL (ou REDIRECTS_CSV_URL) com uma URL HTTP
-// para usar um arquivo externo no lugar do arquivo local.
-// URLs absolutas da loja ou paths `/de,/para`. Não use o export da Deco (~15 mil
-// linhas): o Next avisa acima de 1.000 redirects.
-const PATH_REDIRECTS_CSV_URL = '';
-const REDIRECTS_CSV_FILENAME = 'redirects.csv';
+// Planilha publicada (de,para). O Next baixa no start do dev e no build.
+// Editar a planilha não muda o site até reiniciar o dev ou fazer um novo deploy.
+// URLs absolutas da loja ou paths `/de,/para`. REDIRECTS_CSV_URL sobrescreve esta URL.
+const PATH_REDIRECTS_CSV_URL =
+	'https://docs.google.com/spreadsheets/d/e/2PACX-1vS9yj7pV8_PcOe8MfiyEhFWCz5-Bo7aONIQZQug5SJTy-0DOX-KP6HwXf2q6RLKVJmVIgmplZxtkzu8/pub?output=csv';
 
 const REDIRECTS_CSV_HOST = 'www.lojastorra.com.br';
 const REDIRECTS_CSV_MAX = 1000;
@@ -101,30 +97,9 @@ function parseRedirectsCsv(text) {
 	return { redirects, skipped };
 }
 
-function readLocalRedirectsCsv() {
-	// Este arquivo entra no bundle do browser/middleware. Um require estático de
-	// `node:fs` quebra esse build; o eval esconde o require do parser do webpack.
-	// `redirects()` só roda no Node, quando o Next carrega o config.
-	const nodeRequire = eval('require');
-	const fs = nodeRequire('node:fs');
-	const path = nodeRequire('node:path');
-	const candidates = [
-		path.resolve(__dirname, 'public', REDIRECTS_CSV_FILENAME),
-		path.resolve(__dirname, '../../../public', REDIRECTS_CSV_FILENAME),
-		path.resolve(process.cwd(), 'public', REDIRECTS_CSV_FILENAME),
-		path.resolve(process.cwd(), '../public', REDIRECTS_CSV_FILENAME),
-	];
-	const file = candidates.find((candidate) => fs.existsSync(candidate));
-	if (!file) {
-		console.warn(`[redirects] public/${REDIRECTS_CSV_FILENAME} não encontrado. Tentativas: ${candidates.join(', ')}`);
-		return '';
-	}
-	return fs.readFileSync(file, 'utf8');
-}
-
 async function loadRedirectsCsvText() {
 	const url = redirectsCsvUrl();
-	if (!url) return readLocalRedirectsCsv();
+	if (!url) throw new Error('[redirects] PATH_REDIRECTS_CSV_URL vazio.');
 
 	const response = await fetch(url);
 	if (!response.ok) {
@@ -137,7 +112,7 @@ async function loadPublicCsvRedirects() {
 	const text = await loadRedirectsCsvText();
 	if (!text) return [];
 
-	const source = redirectsCsvUrl() || `public/${REDIRECTS_CSV_FILENAME}`;
+	const source = redirectsCsvUrl();
 	const { redirects, skipped } = parseRedirectsCsv(text);
 	if (redirects.length > REDIRECTS_CSV_MAX) {
 		throw new Error(
@@ -179,9 +154,10 @@ module.exports = {
 
 	// Platform specific configs for API
 	api: {
-		// Conta de catálogo/IS da loja (paridade com Deco/produção). O projeto CP/WebOps
-		// continua em `contentSource.project: torrafaststore`.
-		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torrafaststore',
+		// Conta de comércio (catálogo, busca, sessão, login, promoções e clusters).
+		// O CMS continua em `contentSource.project: torrafaststore`.
+		// No WebOps, `NEXT_PUBLIC_STORE_ID` sobrescreve este fallback.
+		storeId: process.env.NEXT_PUBLIC_STORE_ID || 'torratorra',
 		workspace: 'master',
 		environment: 'vtexcommercestable',
 		hideUnavailableItems: true,
@@ -300,7 +276,7 @@ module.exports = {
 			permanent: true,
 		}));
 
-		// CSV público (PATH_REDIRECTS_CSV_URL). O Next avalia isto antes da página,
+		// Planilha publicada (PATH_REDIRECTS_CSV_URL). O Next avalia isto antes da página,
 		// então a URL antiga redireciona mesmo quando ainda resolve um PLP/PDP. 308.
 		// O sort legado fica na frente para continuar ganhando quando os dois casam.
 		const csvRedirects = await loadPublicCsvRedirects();

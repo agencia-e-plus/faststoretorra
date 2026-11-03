@@ -28,8 +28,8 @@ import {
 	type SearchResultSearchProps,
 } from '../sdk/vtex/search';
 import type { AlgoliaInsights } from '../sdk/algolia';
-import { landingSearchHadSort } from '../sdk/search/captureLandingSearchParams';
 import { formatPriceFacetValue, priceFacetValuesMatch } from '../sdk/vtex/search/priceFacet';
+import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
@@ -42,13 +42,27 @@ export type SearchSort = SearchState['sort'];
 const DEFAULT_ITEMS_PER_PAGE = 24;
 const MANDATORY_SELECTED_FACETS: SelectedFacet[] = [];
 
+/** A listagem usa infinite scroll; ao mudar filtro o usuário pode estar no meio da página. */
+function scrollPageToTop() {
+	if (typeof window === 'undefined') return;
+	const root = document.documentElement;
+	const previous = root.style.scrollBehavior;
+	// O CSS global usa scroll-behavior: smooth; `auto` herdaria a animação.
+	root.style.scrollBehavior = 'auto';
+	window.scrollTo(0, 0);
+	root.style.scrollBehavior = previous;
+}
+
 export const DEFAULT_CONTEXT_DATA: ContextData = {
 	isLoading: true,
 	isLoadingMore: false,
 	isLoadingPrevious: false,
 	availableFacets: [],
 	selectedFacets: [],
+	pageFacets: [],
 	products: [],
+	productSearchIds: [],
+	searchId: undefined,
 	totalCount: 0,
 	currentPage: 0,
 	itemsPerPage: DEFAULT_ITEMS_PER_PAGE,
@@ -76,7 +90,13 @@ export type ContextData = {
 	isLoadingPrevious: boolean;
 	availableFacets: Facet[];
 	selectedFacets: SelectedFacet[];
+	/** Facets da rota e do CMS. Não são filtro do usuário. */
+	pageFacets: SelectedFacet[];
 	products: Product[];
+	/** searchId (Intelligent Search) da página de onde veio cada produto, alinhado a `products`. */
+	productSearchIds: (string | undefined)[];
+	/** searchId da primeira página carregada (impressões do grid no Activity Flow). */
+	searchId?: string;
 	totalCount: number;
 	currentPage: number;
 	itemsPerPage: number;
@@ -100,6 +120,7 @@ export type ContextData = {
 };
 
 type FetchedPages = Record<number, Product[]>;
+type FetchedSearchIds = Record<number, string | undefined>;
 type FetchedInsightHits = Record<number, NonNullable<AlgoliaInsights['hits']>>;
 
 const buildProductSearchProps = (
@@ -151,6 +172,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const plpContext = usePLP();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const [fetchedInsightHits, setFetchedInsightHits] = useState<FetchedInsightHits>({});
+	const [fetchedSearchIds, setFetchedSearchIds] = useState<FetchedSearchIds>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
 			.sort((a, b) => Number(a) - Number(b))
@@ -198,9 +220,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			itemsPerPage,
 		);
 
-		// Template Search do FastStore materializa score_desc; Deco/PLP usam release_desc.
-		// Só força o default da loja quando a URL de entrada não trazia sort explícito.
-		if (pageKind === 'search' && !landingSearchHadSort()) {
+		// O template /s do core grava `sort=score_desc` via history.replaceState antes do
+		// chunk da SearchResult carregar em produção. `window.location` já vem poluído;
+		// `asPath` do Next não é atualizado por esse replace, então é a URL de entrada.
+		const explicitSort = normalizeSearchSort(new URL(asPath, 'http://localhost').searchParams.get('sort'));
+		if (pageKind === 'search' && !explicitSort) {
 			initialState.sort = DEFAULT_PLP_SORT;
 		}
 
@@ -221,7 +245,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 					: {}),
 			});
 		}
-	}, [searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
+	}, [asPath, searchProps, plpContext, setItemsPerPage, setState, sort, itemsPerPage, pageKind]);
 
 	const pageFromUrl = useMemo(() => {
 		const url = new URL(asPath, 'http://localhost');
@@ -266,6 +290,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			setIsQueryPending(true);
 			setFetchedPages({});
 			setFetchedInsightHits({});
+			setFetchedSearchIds({});
 			setFetchPage(null);
 		}
 
@@ -310,7 +335,8 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		isLoading: isProductsLoading,
 		products: isProducts,
 		totalCount: isTotalCount,
-	} = useProducts(productSearchProps, { doNotRun: useAlgolia });
+		searchId: isSearchId,
+	} = useProducts(productSearchProps, { doNotRun: useAlgolia, withSearchId: true });
 
 	const isLoading = useAlgolia ? algoliaListing.isLoading : isProductsLoading;
 	const pageProducts = useAlgolia ? algoliaListing.products : isProducts;
@@ -342,6 +368,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	}, [pageProducts, pageToFetch, isLoading, isQueryPending]);
 
 	useEffect(() => {
+		if (useAlgolia || isLoading || !isSearchId) return;
+		setFetchedSearchIds((prev) => (prev[pageToFetch] === isSearchId ? prev : { ...prev, [pageToFetch]: isSearchId }));
+	}, [useAlgolia, isLoading, isSearchId, pageToFetch]);
+
+	useEffect(() => {
 		if (!useAlgolia || isLoading || isQueryPending) return;
 		const hits = pageAlgoliaInsights?.hits;
 		if (!hits?.length) return;
@@ -366,7 +397,28 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			: totalCount > 0 || !(isLoading || isQueryPending)
 				? totalCount
 				: totalCountRef.current;
-	const displayedProducts = allProducts;
+	// A primeira página da PLP já vem em `data.pages[0]` (SSR). O cache local só é
+	// preenchido num efeito, então sem este fallback o HTML inicial sai só com o esqueleto.
+	const serverFirstPage = !useAlgolia ? plpContext.data?.pages?.[0]?.search?.products : undefined;
+	const serverEdges = (serverFirstPage?.edges ?? []) as Array<{ node?: Product | null } | null>;
+	const serverFirstPageProducts = serverEdges.flatMap((edge) => (edge?.node ? [edge.node] : []));
+	const serverTotalCount = serverFirstPage?.pageInfo?.totalCount ?? 0;
+	const showingServerFirstPage =
+		pageToFetch === 0 &&
+		!isQueryPending &&
+		Object.keys(fetchedPages).length === 0 &&
+		serverFirstPageProducts.length > 0;
+	const displayedProducts = showingServerFirstPage ? serverFirstPageProducts : allProducts;
+	const displayedTotalCount =
+		stableTotalCount > 0 ? stableTotalCount : showingServerFirstPage ? serverTotalCount : stableTotalCount;
+	const productSearchIds = useMemo(() => {
+		if (useAlgolia) return [];
+		if (showingServerFirstPage) return displayedProducts.map(() => fetchedSearchIds[0]);
+		return Object.keys(fetchedPages)
+			.sort((a, b) => Number(a) - Number(b))
+			.flatMap((pageKey) => fetchedPages[Number(pageKey)].map(() => fetchedSearchIds[Number(pageKey)]));
+	}, [useAlgolia, showingServerFirstPage, displayedProducts, fetchedPages, fetchedSearchIds]);
+	const searchId = productSearchIds.find(Boolean);
 	const loadedPageNumbers = useMemo(
 		() =>
 			Object.keys(fetchedPages)
@@ -376,7 +428,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 	const minLoadedPage = loadedPageNumbers[0] ?? pageToFetch;
 	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? pageToFetch;
-	const totalPages = itemsPerPage > 0 ? Math.ceil(stableTotalCount / itemsPerPage) : 0;
+	const totalPages = itemsPerPage > 0 ? Math.ceil(displayedTotalCount / itemsPerPage) : 0;
 	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
 	const nextPage = maxLoadedPage + 1;
@@ -400,6 +452,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet, unique = false) => {
 			const newSelectedFacets = coreToggleFacet(selectedFacets, facet, unique);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -413,6 +466,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		(facet: SelectedFacet) => {
 			const newSelectedFacets = coreRemoveFacet(selectedFacets, facet);
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: newSelectedFacets,
@@ -424,6 +478,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 	const removeAllFacets = useCallback(() => {
 		setFetchPage(null);
+		scrollPageToTop();
 		setState({
 			...state,
 			selectedFacets: defaultSelectedFacets,
@@ -434,6 +489,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const setRangeFacet = useCallback(
 		(facetKey: string, min: number, max: number) => {
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: coreSetFacet(
@@ -454,6 +510,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			);
 
 			setFetchPage(null);
+			scrollPageToTop();
 			setState({
 				...state,
 				selectedFacets: existing
@@ -491,9 +548,12 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		isLoadingPrevious,
 		availableFacets,
 		selectedFacets,
+		pageFacets: defaultSelectedFacets,
 		currentPage: pageToFetch,
 		products: displayedProducts,
-		totalCount: stableTotalCount,
+		productSearchIds,
+		searchId,
+		totalCount: displayedTotalCount,
 		sort: resolvedConfig.sort,
 		setSort,
 		toggleFacet,

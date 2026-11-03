@@ -14,7 +14,7 @@ import { RichText } from '../../../ui/RichText';
 const COUPONS_ERRORS = new Set(['couponExpired', 'couponNotFound']);
 
 const DEFAULT_COUPON_MESSAGES =
-	'<h3><span style="font-size: 25px">Valide este cupom</span></h3><p><span style="font-size: 12px">Você está tentando usar um cupom específico Por favor, realize seu login e tente novamente:</span></p><p><br><a href="/login"><span style="font-size: 14px">Login / Cadastrar</span></a></p>';
+	'<h3><span style="font-size: 25px">Valide este cupom</span></h3><p><span style="font-size: 12px">Você está tentando usar um cupom específico Por favor, realize seu login e tente novamente:</span></p><p><br><a href="/entrar"><span style="font-size: 14px">Login / Cadastrar</span></a></p>';
 
 export interface CouponProps {
 	couponMessages?: string;
@@ -248,7 +248,7 @@ export const Coupon = ({ couponMessages = DEFAULT_COUPON_MESSAGES, currency, loc
 								/>
 							</svg>
 							<div className="coupon-message flex w-full shrink-0 flex-col items-center gap-[12px]">
-								<RichText content={couponMessages} />
+								<RichText content={couponMessages.replaceAll('href="/login"', 'href="/entrar"')} />
 							</div>
 						</div>
 					</div>

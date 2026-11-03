@@ -73,6 +73,109 @@
           "matcherConfig": {
             "matchers": [
               {
+                "matcherType": "date",
+                "start": "2026-10-26T12:00:00.000Z",
+                "end": "2026-11-02T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5979"
+              }
+            ]
+          },
+          "label": "Esquenta BF 🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-26T12:00:00.000Z",
+                "end": "2026-11-02T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5980"
+              }
+            ]
+          },
+          "label": "Leve 3 | Pague 2🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-03T12:00:00.000Z",
+                "end": "2026-11-09T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "201"
+              }
+            ]
+          },
+          "label": "3 por R$29,99🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-03T12:00:00.000Z",
+                "end": "2026-11-09T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5998"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "5999"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6000"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6001"
+              }
+            ]
+          },
+          "label": "50% OFF na 2ª Peça🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
                 "matcherType": "cluster",
                 "id": "3284"
               }
@@ -588,24 +691,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5728",
-                "matcherType": "cluster",
-                "value": "5559"
-              }
-            ]
-          },
-          "label": "3 por R$19,99",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
                 "matcherType": "cluster",
                 "id": "5683"
               }
@@ -679,47 +764,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5781",
-                "matcherType": "cluster",
-                "value": "5859"
-              }
-            ]
-          },
-          "label": "2ª Peça 25% OFF",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "id": "5781",
-                "matcherType": "cluster",
-                "value": "5898"
-              },
-              {
-                "start": "",
-                "matcherType": "date",
-                "end": ""
-              }
-            ]
-          },
-          "label": "2ª Peça 20% OFF",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
                 "matcherType": "date",
                 "start": "2026-08-10T12:00:00.000Z",
                 "end": "2027-01-01T02:59:00.000Z"
@@ -732,29 +776,6 @@
             ]
           },
           "label": "Leve 3 | Pague 2",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-08-03T12:00:00.000Z",
-                "end": "2026-11-02T02:59:00.000Z"
-              },
-              {
-                "id": "165",
-                "matcherType": "cluster",
-                "value": "201"
-              }
-            ]
-          },
-          "label": "3 por R$29,99",
           "bgColor": "#f53d00",
           "bgTransparent": false,
           "color": "#ffffff",
@@ -928,6 +949,80 @@
             "matchers": [
               {
                 "matcherType": "date",
+                "start": "2026-11-03T12:00:00.000Z",
+                "end": "2026-11-18T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5936"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5859"
+              }
+            ]
+          },
+          "label": "Leve 4 | Pague 3",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-03T12:00:00.000Z",
+                "end": "2026-11-18T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5927"
+              }
+            ]
+          },
+          "label": "2ª por R$9,99",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-03T12:00:00.000Z",
+                "end": "2026-11-18T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "6004"
+              }
+            ]
+          },
+          "label": "1 R$9,99 | 3 R$19,99",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
                 "start": "2026-09-23T12:00:00.000Z",
                 "end": "2026-10-12T02:59:00.000Z"
               },
@@ -939,6 +1034,24 @@
             ]
           },
           "label": "2º com 25%",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "5983"
+              }
+            ]
+          },
+          "label": "Produto Sortido",
           "bgColor": "#f53d00",
           "bgTransparent": false,
           "color": "#ffffff",
@@ -1008,41 +1121,6 @@
       "__resolveType": "site/sections/ThirdPartyScripts.tsx"
     },
     {
-      "skipLazyLoadingSection": true,
-      "campaigns": [
-        {
-          "id": "colecao-exclusiva",
-          "active": true,
-          "paths": [
-            {
-              "path": "/"
-            }
-          ],
-          "content": {
-            "title": "Conteúdo exclusivo",
-            "subtitle": "Acesso liberado para quem é Torra",
-            "description": "Informe seu e-mail para ver a coleção completa.",
-            "emailPlaceholder": "Digite seu e-mail",
-            "ctaText": "Quero acessar",
-            "successMessage": "Pronto! Conteúdo liberado.",
-            "errorMessage": "Não foi possível concluir o cadastro. Tente novamente."
-          },
-          "protection": {
-            "blockContent": true,
-            "blur": true,
-            "allowClose": false
-          },
-          "recurrence": "30d",
-          "integration": {
-            "destination": "googleSheets",
-            "webAppUrl": "https://script.google.com/macros/s/TESTE123/exec",
-            "sheetName": "Leads"
-          }
-        }
-      ],
-      "__resolveType": "site/sections/EmailCapture.tsx"
-    },
-    {
       "items": [
         {
           "matcherConfig": {},
@@ -1075,7 +1153,16 @@
           "src": "//campaignstudio.lojastorra.com.br/embed/torra-stories.js?v=20261002-1",
           "name": "TorraStories",
           "delay": 3500,
-          "htmlId": "torrastories"
+          "htmlId": "torrastories",
+          "active": false
+        },
+        {
+          "type": "js",
+          "active": true,
+          "delay": 3500,
+          "htmlId": "abandonocarrinho",
+          "name": " Abandono de carrinho",
+          "src": "//carrinhosabandonados.grupotorra.com.br/vtex-cart-tracker.js?v=20261026"
         }
       ],
       "skipLazyLoadingSection": true,

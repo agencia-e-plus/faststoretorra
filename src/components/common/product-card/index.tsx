@@ -192,7 +192,6 @@ export const ProductCard = (props: ProductCardProps) => {
 				<ProductCardMedia
 					product={product}
 					isAvailable={available}
-					displayName={displayName}
 					front={front}
 					back={back}
 					imageWidth={imageWidth}

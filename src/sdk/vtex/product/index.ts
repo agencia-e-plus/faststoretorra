@@ -127,6 +127,31 @@ const normalizePropertyValues = (values: unknown): string[] => {
 	return [];
 };
 
+const specificationText = (value: unknown): string | undefined => {
+	if (typeof value !== 'string') return undefined;
+
+	const trimmed = value.trim();
+	return trimmed.length > 0 ? trimmed : undefined;
+};
+
+/**
+ * ALT de foto de catálogo: nome comercial, cor quando não está no nome, e o número da foto.
+ * Ignora `alternateName`, que na VTEX costuma ser o rótulo interno do arquivo.
+ */
+export const productImageAlt = (product: Product, photoIndex: number): string => {
+	const name = product.isVariantOf?.name?.trim() || product.name?.trim() || 'Produto';
+	const color =
+		specificationText(
+			product.additionalProperty?.find((property) => property.name?.trim().toLowerCase() === 'cor')?.value,
+		) ??
+		normalizePropertyValues(
+			product.customProperties?.find((property) => property.name?.trim().toLowerCase() === 'cor')?.values,
+		)[0];
+	const description = color && !name.toLowerCase().includes(color.toLowerCase()) ? `${name}, ${color}` : name;
+
+	return `${description} - foto ${Math.max(0, photoIndex) + 1}`;
+};
+
 export const getProductProperties = <T extends string>(
 	product: Product | undefined,
 	dictionary: PropertiesDictionary<T>,

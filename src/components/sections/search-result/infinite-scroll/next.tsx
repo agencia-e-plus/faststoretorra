@@ -5,8 +5,10 @@ import { getSearchPageHref } from '../../../../sdk/search/searchPageUrl';
 
 declare global {
 	interface Window {
-		konfidencyLoader: {
+		konfidencyLoader?: {
+			load: () => void;
 			loadShowcase: () => void;
+			attachAllReviews: () => void;
 		};
 	}
 }

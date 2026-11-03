@@ -176,14 +176,6 @@
         "children": []
       },
       {
-        "children": [],
-        "label": {
-          "text": "Dia das Crianças",
-          "url": "/dia-das-criancas",
-          "highlightType": "regular"
-        }
-      },
-      {
         "label": {
           "highlightType": "regular",
           "text": "Feminino",
@@ -3039,7 +3031,7 @@
           {
             "label": {
               "text": "Maquiagem",
-              "url": "beleza/maquiagem",
+              "url": "/beleza/maquiagem",
               "highlightType": "regular"
             },
             "children": [

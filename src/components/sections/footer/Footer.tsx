@@ -59,7 +59,7 @@ export const Footer = (props: FooterProps) => {
 	if (hideGlobalChrome) return null;
 
 	return (
-		<Section {...sectionProps} className="flex flex-col" data-global-chrome="footer">
+		<Section {...sectionProps} className="flex flex-col">
 			<HiBotScript />
 			<footer className="flex w-full flex-col">
 				<FooterBrandStrip seo={seo} />

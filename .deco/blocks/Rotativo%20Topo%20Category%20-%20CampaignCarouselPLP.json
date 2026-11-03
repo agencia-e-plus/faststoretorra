@@ -56,23 +56,33 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-infantil"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-09-10T03:00:00.000Z",
-                "matcherType": "date",
-                "end": "2026-09-16T12:00:00.000Z"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-infantil"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-09-10T03:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2026-09-16T12:00:00.000Z"
+                    }
+                  ]
+                }
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
               }
-            ]
-          }
+            }
+          ]
         },
         {
           "__resolveType": "website/flags/multivariate.ts",
@@ -483,14 +493,24 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-bebe-infantil-menino"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-bebe-infantil-menino"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         }
       ],
       "preload": false,
@@ -508,14 +528,24 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "body12,99_dpto-bebe-infantil-menina"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
-          "alt": "Body por R$12,99",
-          "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "body12,99_dpto-bebe-infantil-menina"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/2c53f8aa-3cde-4851-ad4d-4f67e6c83037-1920x350px-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/eceb2464-4933-4475-9c41-605e24e4c3d1-570x650px-mobile.jpg",
+                "alt": "Body por R$12,99",
+                "href": "/201?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         }
       ],
       "preload": false,
@@ -750,20 +780,20 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "liquida50%off_dpto-casa"
+            "promotionName": "Quinzena renove sua casa_dpto-casa"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "end": "2026-08-10T11:59:00.000Z"
+                "end": "2026-11-17T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/f83bb22c-4901-4a45-88c8-92842a44206b/1920x350px--full_middle-copiar-9.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/5d12a26c-2331-4c3e-ad1e-cf7265bbc9dc/570x650px-mobile-copiar-9.jpg",
-          "alt": "Liquida Inverno Lar até 50% Off",
-          "href": "https://www.lojastorra.com.br/outlet?sort=release%3Adesc&filter.productClusterIds=165&filter.category-1=casa"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/aeb98a51-616d-408c-b084-eb9bf3113592-1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/13e1f5cc-c308-4021-b0a3-41d9608cfd42-570x650px-mobile.jpg",
+          "alt": "Quinzena renove sua casa a partir de R$ 29,99",
+          "href": "/casa"
         }
       ],
       "preload": false,
@@ -1727,6 +1757,25 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/09/af3d1c98-b396-475b-bdd8-bc6b6be6c737-570x650px-mobile.jpg",
           "alt": "L3P2 1 - Esporte Fem, Masc, TG",
           "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/8ec9cdf3-1aa7-4877-ba08-22b6cb34ccd0-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/5a583407-b366-4094-88c4-2ef9f3665765-1920x350px-full_middle.jpg",
+          "alt": "Mais estilo pro seu treino a partir de R$39,99",
+          "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+          "gaEvent": {
+            "promotionName": "Mais estilo pro seu treino a partir de R$39,99_lp-esporte"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-10-13T12:00:00.000Z",
+                "matcherType": "date",
+                "end": "2027-03-31T12:59:00.000Z"
+              }
+            ]
+          }
         }
       ],
       "preload": false,
