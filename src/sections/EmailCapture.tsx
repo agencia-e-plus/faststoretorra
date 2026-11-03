@@ -96,6 +96,11 @@ export interface Campaign {
 		 * @default Informe um e-mail válido.
 		 */
 		invalidEmailMessage?: string;
+		/**
+		 * @title Mensagem de nome inválido
+		 * @default Informe seu nome.
+		 */
+		invalidNameMessage?: string;
 	};
 	/** @title Imagens */
 	images?: {

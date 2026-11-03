@@ -5,6 +5,7 @@ import { emailCaptureBootstrapScript, isCaptureStillValid, matchesPath, normaliz
 
 const lead: Lead = {
 	email: 'qa@lojastorra.com.br',
+	name: 'QA Torra',
 	campaignId: 'colecao-exclusiva',
 	capturedAt: '2026-10-07T12:00:00.000Z',
 	pagePath: '/colecao-exclusiva',
@@ -48,7 +49,13 @@ describe('integrations', () => {
 	test('Google Sheets posts the row with UTMs and requires ok', async () => {
 		const fetchMock = mock(async (_url: string, init: RequestInit) => {
 			const body = JSON.parse(String(init.body));
-			expect(body.row).toMatchObject({ email: lead.email, utm_source: 'ig', utm_campaign: 'ec', utm_id: '42' });
+			expect(body.row).toMatchObject({
+				email: lead.email,
+				nome: lead.name,
+				utm_source: 'ig',
+				utm_campaign: 'ec',
+				utm_id: '42',
+			});
 			return new Response(JSON.stringify({ ok: true }));
 		});
 		globalThis.fetch = fetchMock as unknown as typeof fetch;
@@ -68,67 +75,39 @@ describe('integrations', () => {
 		).rejects.toThrow();
 	});
 
-	test('Salesforce API mode skips existing contacts instead of updating them', async () => {
-		const calls: Array<{ method?: string; url: string }> = [];
+	test('Salesforce Marketing Cloud sends an event with EMAIL and NOME', async () => {
+		const calls: Array<{ url: string; method?: string; body?: string }> = [];
 		globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
-			calls.push({ method: init.method, url });
-			if (url.endsWith('/services/oauth2/token')) {
-				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
+			calls.push({ url, method: init.method, body: init.body as string | undefined });
+			if (url.includes('.auth.marketingcloudapis.com')) {
+				return new Response(JSON.stringify({ access_token: 'tok' }));
 			}
-			if (url.includes('/query')) {
-				return new Response(JSON.stringify({ records: [{ Id: '003000000000001' }] }));
-			}
-			throw new Error(`unexpected request: ${url}`);
+			return new Response(JSON.stringify({ eventInstanceId: 'abc' }));
 		}) as unknown as typeof fetch;
 
-		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
-		process.env.SALESFORCE_CLIENT_ID = 'id';
-		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
+		process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID = 'id';
+		process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET = 'secret';
+		process.env.EMAIL_CAPTURE_SFMC_AUTH_URL = 'https://mc9x1q77.auth.marketingcloudapis.com/v2/token';
+		process.env.EMAIL_CAPTURE_SFMC_EVENTS_URL = 'https://mc9x1q77.rest.marketingcloudapis.com/interaction/v1/events';
+		process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY = 'C3449743-EE57-4C46-BFDD-56CA5F85CD02';
 
-		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Contact' });
+		await LEAD_INTEGRATIONS.salesforce.send(lead, {});
 
-		expect(calls.some((call) => call.method === 'PATCH')).toBe(false);
-		expect(calls.some((call) => call.method === 'POST' && call.url.includes('/sobjects/'))).toBe(false);
-	});
-
-	test('Salesforce API mode creates a new contact when none exists', async () => {
-		const calls: Array<{ method?: string; url: string; body?: string }> = [];
-		globalThis.fetch = (async (url: string, init: RequestInit = {}) => {
-			calls.push({ method: init.method, url, body: init.body as string | undefined });
-			if (url.endsWith('/services/oauth2/token')) {
-				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
-			}
-			if (url.includes('/query')) {
-				return new Response(JSON.stringify({ records: [] }));
-			}
-			return new Response(JSON.stringify({ id: '003000000000002', success: true }));
-		}) as unknown as typeof fetch;
-
-		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
-		process.env.SALESFORCE_CLIENT_ID = 'id';
-		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
-
-		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Contact' });
-
-		const create = calls.find((call) => call.method === 'POST' && call.url.includes('/sobjects/Contact'));
-		expect(create).toBeDefined();
-		expect(JSON.parse(create!.body ?? '{}')).toMatchObject({ Email: lead.email });
-	});
-
-	test('Salesforce Web-to-Lead maps configured fields', async () => {
-		let form = new URLSearchParams();
-		globalThis.fetch = (async (_url: string, init: RequestInit) => {
-			form = init.body as URLSearchParams;
-			return new Response('ok');
-		}) as unknown as typeof fetch;
-		await LEAD_INTEGRATIONS.salesforce.send(lead, {
-			mode: 'webToLead',
-			orgId: '00D000000000001',
-			fieldUtmSource: 'UTM_Source__c',
-			fieldPageOrigin: 'bad field;',
+		const event = calls.find((call) => call.url.includes('/interaction/v1/events'));
+		expect(event).toBeDefined();
+		expect(JSON.parse(event!.body ?? '{}')).toMatchObject({
+			EventDefinitionKey: 'C3449743-EE57-4C46-BFDD-56CA5F85CD02',
+			Data: { EMAIL: lead.email, NOME: lead.name },
 		});
-		expect(form.get('email')).toBe(lead.email);
-		expect(form.get('UTM_Source__c')).toBe('ig');
-		expect(form.has('bad field;')).toBe(false);
+	});
+
+	test('Salesforce Marketing Cloud throws without configured credentials', async () => {
+		delete process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID;
+		delete process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET;
+		delete process.env.EMAIL_CAPTURE_SFMC_AUTH_URL;
+		delete process.env.EMAIL_CAPTURE_SFMC_EVENTS_URL;
+		delete process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY;
+
+		await expect(LEAD_INTEGRATIONS.salesforce.send(lead, {})).rejects.toThrow();
 	});
 });

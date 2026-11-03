@@ -1,19 +1,20 @@
 /**
- * Smoke test local da integração Salesforce (Contact, modo `api`) usada pela
+ * Smoke test local da integração Salesforce Marketing Cloud (REST Event API) usada pela
  * captação de e-mail — ver `src/sdk/email-capture/integrations.ts`.
  *
- * Nunca imprime SALESFORCE_CLIENT_ID / SALESFORCE_CLIENT_SECRET nem o access
- * token por completo — só uma prévia mascarada. Qualquer mensagem de erro
- * passa por `sanitize()` antes de ir pro console, para o caso de a API
- * ecoar algum desses valores de volta.
+ * Nunca imprime EMAIL_CAPTURE_SFMC_CLIENT_ID / EMAIL_CAPTURE_SFMC_CLIENT_SECRET nem o
+ * access token por completo — só uma prévia mascarada. Qualquer mensagem de erro passa
+ * por `sanitize()` antes de ir pro console, para o caso de a API ecoar algum desses
+ * valores de volta.
  *
- * As credenciais vêm só do ambiente (bun carrega `.env` sozinho) — nunca as
- * passe como argumento de linha de comando, pois isso vaza no histórico do
- * shell e em `ps`.
+ * As credenciais vêm só do ambiente (bun carrega `.env` sozinho) — nunca as passe como
+ * argumento de linha de comando, pois isso vaza no histórico do shell e em `ps`.
+ *
+ * Não existe consulta prévia: a deduplicação é feita pela Data Extension (chave primária
+ * única em Email) do lado do Marketing Cloud. Rodar este script sempre envia o evento.
  *
  * Uso:
- *   bun scripts/email-capture/test-salesforce.ts voce@example.com             # dry run (não grava nada)
- *   bun scripts/email-capture/test-salesforce.ts voce@example.com --create    # cria um Contact de teste se não existir
+ *   bun scripts/email-capture/test-salesforce.ts voce@example.com "Seu Nome"
  */
 
 function mask(value: string | undefined): string {
@@ -30,46 +31,63 @@ function sanitize(input: unknown, secrets: string[]): string {
 	return message;
 }
 
+function isMarketingCloudUrl(value: string) {
+	try {
+		const url = new URL(value);
+		return url.protocol === 'https:' && url.hostname.endsWith('.marketingcloudapis.com');
+	} catch {
+		return false;
+	}
+}
+
 async function main() {
-	const [email, ...flags] = process.argv.slice(2);
-	if (!email) {
-		console.error('Uso: bun scripts/email-capture/test-salesforce.ts <email> [--create]');
+	const [email, name] = process.argv.slice(2);
+	if (!email || !name) {
+		console.error('Uso: bun scripts/email-capture/test-salesforce.ts <email> <nome>');
 		process.exit(1);
 	}
-	const shouldCreate = flags.includes('--create');
 
-	const instance = process.env.SALESFORCE_INSTANCE_URL;
-	const clientId = process.env.SALESFORCE_CLIENT_ID;
-	const clientSecret = process.env.SALESFORCE_CLIENT_SECRET;
+	const authUrl = process.env.EMAIL_CAPTURE_SFMC_AUTH_URL;
+	const eventsUrl = process.env.EMAIL_CAPTURE_SFMC_EVENTS_URL;
+	const eventDefinitionKey = process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY;
+	const clientId = process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID;
+	const clientSecret = process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET;
 	// Tudo que não pode aparecer no output, nem por acidente em uma mensagem de erro.
 	const secrets = [clientId, clientSecret].filter((value): value is string => Boolean(value));
 
 	console.log('Config lida do ambiente (nenhum valor é exibido por completo):');
-	console.log(`  SALESFORCE_INSTANCE_URL : ${instance ?? '(não definido)'}`);
-	console.log(`  SALESFORCE_CLIENT_ID    : ${mask(clientId)}`);
-	console.log(`  SALESFORCE_CLIENT_SECRET: ${mask(clientSecret)}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_AUTH_URL          : ${authUrl ?? '(não definido)'}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_EVENTS_URL         : ${eventsUrl ?? '(não definido)'}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY: ${eventDefinitionKey ?? '(não definido)'}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_CLIENT_ID          : ${mask(clientId)}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_CLIENT_SECRET      : ${mask(clientSecret)}`);
 
-	if (!instance || !clientId || !clientSecret) {
+	if (
+		!authUrl ||
+		!eventsUrl ||
+		!eventDefinitionKey ||
+		!clientId ||
+		!clientSecret ||
+		!isMarketingCloudUrl(authUrl) ||
+		!isMarketingCloudUrl(eventsUrl)
+	) {
 		console.error(
-			'\nFaltam variáveis de ambiente. Configure SALESFORCE_INSTANCE_URL, SALESFORCE_CLIENT_ID e ' +
-				'SALESFORCE_CLIENT_SECRET no seu .env local (nunca commitado) antes de rodar este script.',
+			'\nFaltam (ou são inválidas) as variáveis de ambiente. Configure EMAIL_CAPTURE_SFMC_AUTH_URL, ' +
+				'EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY, EMAIL_CAPTURE_SFMC_CLIENT_ID e ' +
+				'EMAIL_CAPTURE_SFMC_CLIENT_SECRET no seu .env local (nunca commitado) antes de rodar este script. As URLs ' +
+				'precisam terminar em .marketingcloudapis.com.',
 		);
 		process.exit(1);
 	}
 
 	try {
 		console.log('\n1) Obtendo token OAuth (client_credentials)...');
-		const tokenResponse = await fetch(`${instance.replace(/\/$/, '')}/services/oauth2/token`, {
+		const tokenResponse = await fetch(authUrl, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: new URLSearchParams({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
 		});
-		const tokenBody = (await tokenResponse.json()) as {
-			access_token?: string;
-			instance_url?: string;
-			error?: string;
-			error_description?: string;
-		};
+		const tokenBody = (await tokenResponse.json()) as { access_token?: string; error?: string; error_description?: string };
 		if (!tokenResponse.ok || !tokenBody.access_token) {
 			throw new Error(
 				`token request falhou (${tokenResponse.status}): ${tokenBody.error_description ?? tokenBody.error ?? 'erro desconhecido'}`,
@@ -78,43 +96,25 @@ async function main() {
 		secrets.push(tokenBody.access_token);
 		console.log(`   OK — token obtido (${mask(tokenBody.access_token)})`);
 
-		const resolvedInstance = (tokenBody.instance_url ?? instance).replace(/\/$/, '');
-		const headers = { Authorization: `Bearer ${tokenBody.access_token}`, 'Content-Type': 'application/json' };
-
-		console.log(`\n2) Consultando Contact por e-mail (${email})...`);
-		const soql = `SELECT Id FROM Contact WHERE Email = '${email.replace(/['\\]/g, '\\$&')}' LIMIT 1`;
-		const queryResponse = await fetch(`${resolvedInstance}/services/data/v60.0/query?q=${encodeURIComponent(soql)}`, {
-			headers,
-		});
-		const queryBody = (await queryResponse.json()) as { records?: Array<{ Id: string }> };
-		if (!queryResponse.ok) throw new Error(`query falhou (${queryResponse.status}): ${JSON.stringify(queryBody)}`);
-
-		const existingId = queryBody.records?.[0]?.Id;
-		if (existingId) {
-			console.log(`   Já existe: ${existingId} — a integração não atualiza nem duplica, então não faria nada.`);
-			console.log('\nResultado: OK, nenhuma ação necessária.');
-			return;
-		}
-		console.log('   Não encontrado — seria criado.');
-
-		if (!shouldCreate) {
-			console.log('\nDry run (padrão): nenhuma gravação feita. Rode com --create para criar o Contact de teste de fato.');
-			return;
-		}
-
-		console.log('\n3) Criando Contact de teste...');
-		const createResponse = await fetch(`${resolvedInstance}/services/data/v60.0/sobjects/Contact`, {
+		console.log(`\n2) Enviando evento (EventDefinitionKey ${eventDefinitionKey}) para ${email}...`);
+		const payload = {
+			ContactKey: email.toLowerCase(),
+			EventDefinitionKey: eventDefinitionKey,
+			Data: { EMAIL: email, NOME: name },
+		};
+		const eventResponse = await fetch(eventsUrl, {
 			method: 'POST',
-			headers,
-			body: JSON.stringify({
-				Email: email,
-				LastName: email.split('@')[0],
-				Description: 'Teste manual — integração email-capture (scripts/email-capture/test-salesforce.ts)',
-			}),
+			headers: { Authorization: `Bearer ${tokenBody.access_token}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload),
 		});
-		const createBody = await createResponse.json();
-		if (!createResponse.ok) throw new Error(`create falhou (${createResponse.status}): ${JSON.stringify(createBody)}`);
-		console.log(`   OK — Contact criado: ${JSON.stringify(createBody)}`);
+		const eventBody = await eventResponse.text();
+		if (!eventResponse.ok) {
+			throw new Error(`event request falhou (${eventResponse.status}): ${sanitize(eventBody, secrets)}`);
+		}
+		console.log(`   OK — evento aceito: ${sanitize(eventBody, secrets)}`);
+		console.log(
+			'\nResultado: OK. A deduplicação é feita pela Data Extension (chave única em Email) do lado do Marketing Cloud.',
+		);
 	} catch (error) {
 		console.error(`\nFalhou: ${sanitize(error, secrets)}`);
 		process.exit(1);
