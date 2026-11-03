@@ -6,7 +6,11 @@ Core patches are tied to 4.10.2 and use patch-package's numbered sequence. `001+
 
 The project `build` script applies patches with `--error-on-fail` before FastStore generates `.faststore/`. The CLI copies the installed Core template during generation, so build-time application is required in addition to `postinstall`. Recheck patch application whenever upgrading FastStore.
 
-`002+drop-unused-native-sections`, `003+ui-dynamic-import-exports`, the `@faststore/components` patch and the `@faststore/api` patch are described below.
+`002+drop-unused-native-sections`, `003+ui-dynamic-import-exports`, `004+jwt-without-buffer`, the `@faststore/components` patch and the `@faststore/api` patch are described below.
+
+## Core 4.10.2: `parseJwt` without `Buffer`
+
+`src/utils/getCookie.ts` holds both `getCookie` (used by client analytics, so it is in `_app`) and `parseJwt`, which decoded with `Buffer.from(…, 'base64')`. Any `Buffer` reference makes webpack inject the Node `buffer` polyfill (plus `base64-js` and `ieee754`) into the module, so every page shipped it even though the client never calls `parseJwt`. `004+jwt-without-buffer` decodes with `atob` + `TextDecoder` (global in browsers and in Node 16+), converting base64url to base64 first because `atob`, unlike `Buffer`, rejects `-`/`_`. Measured on the home build: `_app` 46.7 KB → 37.8 KB gzip, together with the two store changes in the same commit (`src/fonts/WebFonts.tsx` loads its head markup only on the server, and `discovery.config.js` drops `redirects` from the client bundle). Regenerate on upgrade with `npx patch-package @faststore/core --append jwt-without-buffer` if Core still references `Buffer` there.
 
 ## Core 4.10.2: native sections loaded with `next/dynamic`
 

@@ -261,7 +261,11 @@ module.exports = {
 	// URL limpa e o core nunca vê o token inválido. 308 canoniza p/ SEO. Só cold loads / URLs
 	// externas passam por aqui; navegação client-side (Link) não dispara redirects e já é coberta
 	// pelo patch de history em `src/sdk/search/normalizeLegacySortParam.ts`.
-	redirects: async () => {
+	//
+	// Só o servidor (next.config) usa `redirects`, mas o core importa este arquivo no `_app` do
+	// cliente. No build do cliente o Next troca `typeof window` por `"object"`; o ramo vira
+	// `undefined` e o minificador descarta a função e o parser da planilha (~2 KB gzip a menos).
+	redirects: typeof window !== 'undefined' ? undefined : async () => {
 		const LEGACY_SORTS = {
 			'release:desc': 'release_desc',
 			'price:desc': 'price_desc',
