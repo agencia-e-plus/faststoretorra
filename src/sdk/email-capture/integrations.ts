@@ -60,6 +60,7 @@ const googleSheets: LeadIntegration = {
 
 		const row: Record<string, string> = {
 			email: lead.email,
+			nome: lead.name,
 			data_hora: lead.capturedAt,
 			campanha: lead.campaignId,
 			pagina_origem: lead.pageTitle ? `${lead.pageTitle} (${lead.pagePath})` : lead.pagePath,
@@ -81,106 +82,58 @@ const googleSheets: LeadIntegration = {
 };
 
 /**
- * Salesforce.
- * - `api` (recomendado): cria um Lead ou Contact (via `objectType`) pelo e-mail, via REST, com
- *   Connected App (client credentials) em env vars do servidor: SALESFORCE_INSTANCE_URL,
- *   SALESFORCE_CLIENT_ID, SALESFORCE_CLIENT_SECRET. Se já existir um registro com esse e-mail,
- *   não atualiza e não cria duplicado — apenas ignora o envio.
- * - `webToLead`: formulário Web-to-Lead (só cria Lead; usa o OID público da org; não verifica
- *   duplicidade, pois o Web-to-Lead não permite consultar registros existentes).
- * Campos de UTM/origem são mapeados para API names configuráveis no CMS.
+ * Salesforce Marketing Cloud (Journey Builder REST Event API).
+ * Dispara um evento (`EventDefinitionKey`) com `{ EMAIL, NOME }`; a deduplicação é feita pela
+ * Data Extension do lado do Marketing Cloud (chave primária única em Email) — não há consulta
+ * prévia nem update aqui. Credenciais e URLs vêm de env vars do servidor:
+ * EMAIL_CAPTURE_SFMC_CLIENT_ID, EMAIL_CAPTURE_SFMC_CLIENT_SECRET, EMAIL_CAPTURE_SFMC_AUTH_URL,
+ * EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY.
  */
-const SALESFORCE_SAFE_FIELD = /^[A-Za-z][A-Za-z0-9_]*$/;
-const SALESFORCE_OID = /^[A-Za-z0-9]{15,18}$/;
-
-function salesforceFields(lead: Lead, config: IntegrationConfig): Record<string, string> {
-	const mapping: Array<[string | undefined, string]> = [
-		[config.fieldPageOrigin, lead.pagePath],
-		[config.fieldUrl, lead.url],
-		[config.fieldConvertedAt, lead.capturedAt],
-		[config.fieldUtmSource, lead.utms.utm_source ?? ''],
-		[config.fieldUtmMedium, lead.utms.utm_medium ?? ''],
-		[config.fieldUtmCampaign, lead.utms.utm_campaign ?? ''],
-		[config.fieldUtmTerm, lead.utms.utm_term ?? ''],
-		[config.fieldUtmContent, lead.utms.utm_content ?? ''],
-	];
-	const fields: Record<string, string> = {};
-	for (const [name, value] of mapping) {
-		if (name && SALESFORCE_SAFE_FIELD.test(name) && value) fields[name] = value;
+function isMarketingCloudUrl(value: string) {
+	try {
+		const url = new URL(value);
+		return url.protocol === 'https:' && url.hostname.endsWith('.marketingcloudapis.com');
+	} catch {
+		return false;
 	}
-	return fields;
 }
 
-async function salesforceToken() {
-	const instance = process.env.SALESFORCE_INSTANCE_URL;
-	const clientId = process.env.SALESFORCE_CLIENT_ID;
-	const clientSecret = process.env.SALESFORCE_CLIENT_SECRET;
-	if (!instance || !clientId || !clientSecret) throw new Error('Salesforce: credenciais da API não configuradas');
+async function salesforceMarketingCloudToken() {
+	const authUrl = process.env.EMAIL_CAPTURE_SFMC_AUTH_URL;
+	const clientId = process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID;
+	const clientSecret = process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET;
+	if (!authUrl || !clientId || !clientSecret || !isMarketingCloudUrl(authUrl)) {
+		throw new Error('Salesforce Marketing Cloud: credenciais não configuradas');
+	}
 
-	const response = await request(`${instance.replace(/\/$/, '')}/services/oauth2/token`, {
+	const response = await request(authUrl, {
 		method: 'POST',
-		headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-		body: new URLSearchParams({
-			grant_type: 'client_credentials',
-			client_id: clientId,
-			client_secret: clientSecret,
-		}),
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
 	});
-	const body = (await response.json()) as { access_token: string; instance_url?: string };
-	return { token: body.access_token, instance: (body.instance_url ?? instance).replace(/\/$/, '') };
+	const body = (await response.json()) as { access_token: string };
+	return body.access_token;
 }
 
 const salesforce: LeadIntegration = {
-	async send(lead, config) {
-		const description = `Captação "${lead.campaignId}" em ${lead.url}`;
-
-		if (config.mode === 'webToLead') {
-			const oid = config.orgId?.trim() ?? '';
-			if (!SALESFORCE_OID.test(oid)) throw new Error('Salesforce: OID inválido');
-			const form = new URLSearchParams({
-				oid,
-				email: lead.email,
-				last_name: lead.email.split('@')[0],
-				lead_source: config.leadSource || 'Site',
-				description,
-				...salesforceFields(lead, config),
-			});
-			await request('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-				body: form,
-				redirect: 'manual',
-			}).catch((error) => {
-				// Web-to-Lead responde com redirect (status 0 em `manual`) quando aceita o lead.
-				if (!(error instanceof Error && / respondeu (0|30\d)$/.test(error.message))) throw error;
-			});
-			return;
+	async send(lead) {
+		const eventsUrl = process.env.EMAIL_CAPTURE_SFMC_EVENTS_URL;
+		const eventDefinitionKey = process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY;
+		if (!eventsUrl || !eventDefinitionKey || !isMarketingCloudUrl(eventsUrl)) {
+			throw new Error('Salesforce Marketing Cloud: credenciais não configuradas');
 		}
 
-		const object = config.objectType === 'Contact' ? 'Contact' : 'Lead';
-		const { token, instance } = await salesforceToken();
-		const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-		const fields: Record<string, string> = {
-			Email: lead.email,
-			LastName: lead.email.split('@')[0],
-			Description: description,
-			...(object === 'Lead' ? { LeadSource: config.leadSource || 'Site', Company: 'Site' } : {}),
-			...salesforceFields(lead, config),
+		const token = await salesforceMarketingCloudToken();
+		const payload = {
+			ContactKey: lead.email.toLowerCase(),
+			EventDefinitionKey: eventDefinitionKey,
+			Data: { EMAIL: lead.email, NOME: lead.name },
 		};
 
-		const soql = `SELECT Id FROM ${object} WHERE Email = '${lead.email.replace(/['\\]/g, '\\$&')}' LIMIT 1`;
-		const found = (await (
-			await request(`${instance}/services/data/v60.0/query?q=${encodeURIComponent(soql)}`, { headers })
-		).json()) as { records?: Array<{ Id: string }> };
-		const id = found.records?.[0]?.Id;
-
-		// Já existe um registro com esse e-mail: não atualiza e não cria duplicado.
-		if (id) return;
-
-		await request(`${instance}/services/data/v60.0/sobjects/${object}`, {
+		await request(eventsUrl, {
 			method: 'POST',
-			headers,
-			body: JSON.stringify(fields),
+			headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload),
 		});
 	},
 };

@@ -44,11 +44,13 @@ export interface EmailCaptureCampaign {
 		title?: string;
 		subtitle?: string;
 		description?: string;
+		namePlaceholder?: string;
 		emailPlaceholder?: string;
 		ctaText?: string;
 		successMessage?: string;
 		errorMessage?: string;
 		invalidEmailMessage?: string;
+		invalidNameMessage?: string;
 	};
 	images?: { desktop?: string; mobile?: string; alt?: string };
 	layout?: {
@@ -129,6 +131,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 	const [message, setMessage] = useState('');
 	const submitting = useRef(false);
 	const dialogRef = useRef<HTMLDivElement>(null);
+	const nameInputRef = useRef<HTMLInputElement>(null);
 	const inputRef = useRef<HTMLInputElement>(null);
 	const previousFocus = useRef<HTMLElement | null>(null);
 	const fingerprintRef = useRef<string>('');
@@ -234,7 +237,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 	useEffect(() => {
 		if (!open) return;
 		previousFocus.current = document.activeElement as HTMLElement | null;
-		inputRef.current?.focus({ preventScroll: true });
+		(nameInputRef.current ?? inputRef.current)?.focus({ preventScroll: true });
 		return () => previousFocus.current?.focus?.({ preventScroll: true });
 	}, [open]);
 
@@ -262,7 +265,15 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 		event.preventDefault();
 		if (!campaign || submitting.current) return;
 		const content = campaign.content ?? {};
+		const name = nameInputRef.current?.value.trim() ?? '';
 		const email = inputRef.current?.value.trim() ?? '';
+
+		if (!name) {
+			setStatus('error');
+			setMessage(content.invalidNameMessage || 'Informe seu nome.');
+			nameInputRef.current?.focus();
+			return;
+		}
 
 		if (!email || !isValidEmail(email)) {
 			setStatus('error');
@@ -280,6 +291,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 			const result = await sendLead({
 				input: {
 					email,
+					name,
 					campaignId: campaign.id,
 					destination: destination ?? '',
 					config,
@@ -387,6 +399,21 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 								</p>
 							) : (
 								<form onSubmit={onSubmit} noValidate className="mt-2 flex flex-col gap-3">
+									<label htmlFor={`${titleId}-name`} className="sr-only">
+										Nome
+									</label>
+									<input
+										ref={nameInputRef}
+										id={`${titleId}-name`}
+										type="text"
+										name="name"
+										autoComplete="name"
+										required
+										placeholder={content.namePlaceholder || 'Digite seu nome'}
+										aria-invalid={status === 'error'}
+										aria-describedby={message ? messageId : undefined}
+										className="h-12 w-full rounded-md border border-gray-300 bg-white px-4 text-base text-black"
+									/>
 									<label htmlFor={`${titleId}-email`} className="sr-only">
 										E-mail
 									</label>

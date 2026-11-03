@@ -8,6 +8,7 @@ import { resolveOrFallback } from '../resolveOrFallback';
 
 interface EmailLeadInput {
 	email: string;
+	name: string;
 	campaignId: string;
 	destination: string;
 	config?: IntegrationConfig | null;
@@ -56,6 +57,9 @@ export const emailCaptureResolver = {
 			const email = input.email.trim().toLowerCase();
 			if (!isValidEmail(email)) return { success: false, error: 'invalid_email' };
 
+			const name = clip(input.name, 200).trim();
+			if (!name) return { success: false, error: 'invalid_name' };
+
 			const integration = LEAD_INTEGRATIONS[input.destination as EmailCaptureDestination];
 			if (!integration) return { success: false, error: 'unknown_destination' };
 
@@ -66,6 +70,7 @@ export const emailCaptureResolver = {
 				await integration.send(
 					{
 						email,
+						name,
 						campaignId,
 						capturedAt,
 						pagePath: clip(input.pagePath),

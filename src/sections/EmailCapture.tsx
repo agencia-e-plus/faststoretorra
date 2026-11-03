@@ -28,7 +28,7 @@ export interface GoogleSheetsIntegration {
 	sheetName?: string;
 }
 
-/** @title Salesforce */
+/** @title Salesforce Marketing Cloud */
 export interface SalesforceIntegration {
 	/**
 	 * @title Destino
@@ -36,42 +36,6 @@ export interface SalesforceIntegration {
 	 * @default salesforce
 	 */
 	destination: 'salesforce';
-	/**
-	 * @title Modo
-	 * @description API: cria ou atualiza o Lead/Contact pelo e-mail (credenciais SALESFORCE_* no servidor). Web-to-Lead: apenas cria Lead.
-	 * @default api
-	 */
-	mode?: 'api' | 'webToLead';
-	/**
-	 * @title Objeto (modo API)
-	 * @default Lead
-	 */
-	objectType?: 'Lead' | 'Contact';
-	/**
-	 * @title OID da organização (modo Web-to-Lead)
-	 */
-	orgId?: string;
-	/**
-	 * @title Lead Source
-	 * @default Site
-	 */
-	leadSource?: string;
-	/** @title Campo: página de origem (API name) */
-	fieldPageOrigin?: string;
-	/** @title Campo: URL (API name) */
-	fieldUrl?: string;
-	/** @title Campo: data/hora da conversão (API name) */
-	fieldConvertedAt?: string;
-	/** @title Campo: UTM Source (API name) */
-	fieldUtmSource?: string;
-	/** @title Campo: UTM Medium (API name) */
-	fieldUtmMedium?: string;
-	/** @title Campo: UTM Campaign (API name) */
-	fieldUtmCampaign?: string;
-	/** @title Campo: UTM Term (API name) */
-	fieldUtmTerm?: string;
-	/** @title Campo: UTM Content (API name) */
-	fieldUtmContent?: string;
 }
 
 /** @title {{{id}}} */
@@ -102,6 +66,11 @@ export interface Campaign {
 		subtitle?: string;
 		/** @title Descrição */
 		description?: string;
+		/**
+		 * @title Placeholder do nome
+		 * @default Digite seu nome
+		 */
+		namePlaceholder?: string;
 		/**
 		 * @title Placeholder do e-mail
 		 * @default Digite seu e-mail

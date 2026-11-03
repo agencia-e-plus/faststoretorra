@@ -4,22 +4,11 @@ Configuração do destino do lead (campos variam por integração).
 input EmailLeadIntegrationInput {
 	webAppUrl: String
 	sheetName: String
-	mode: String
-	orgId: String
-	objectType: String
-	leadSource: String
-	fieldPageOrigin: String
-	fieldUrl: String
-	fieldConvertedAt: String
-	fieldUtmSource: String
-	fieldUtmMedium: String
-	fieldUtmCampaign: String
-	fieldUtmTerm: String
-	fieldUtmContent: String
 }
 
 input EmailLeadInput {
 	email: String!
+	name: String!
 	campaignId: String!
 	"""
 	Destino: googleSheets | salesforce.
