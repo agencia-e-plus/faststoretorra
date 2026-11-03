@@ -166,19 +166,19 @@
           {
             "desktop": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
             "mobile": "https://decoims.com/lojastorra-2/41e97f43-0e65-4c3c-a5af-1e4918bdd53e/Banho-2Peca-com-25.jpg",
-            "alt": "Banho 2°Peça com 25%",
-            "href": "/5859?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+            "alt": "Toalhas de Banho, Banhão e Rosto - L4P3",
+            "href": "/5859?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Banho 2°Peça com 25% _dpto-banho"
+              "promotionName": "Toalhas de Banho, Banhão e Rosto - L4P3_dpto-banho"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2999b942-73ed-4233-a842-0fa50436a687/infantil.jpg",
-            "alt": "Infantill  por 39,99",
-            "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/11711385-6f5a-4a2e-ad41-a935714bff5e-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/4d583096-728c-4b59-9069-41253fcc8591-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
+            "alt": "Toalha de Banho Buddemeyer - a partir de R$49,99",
+            "href": "/5630?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Infantil 2°Peça por 39,99_dpto-banho"
+              "promotionName": "Toalha de Banho Buddemeyer - a partir de R$49,99_dpto-banho"
             }
           },
           {
