@@ -28,6 +28,24 @@ export interface ProductGalleryProps {
 }
 
 const GALLERY_SKELETON_COUNT = 8;
+
+/** Atributos de clique do Activity Flow (VTEX) no card; posição começa em 1. */
+const getActivityFlowProductProps = (
+	product: { id: string; isVariantOf?: { productGroupID?: string | null } | null },
+	index: number,
+	searchId?: string,
+) => {
+	const productId = product.isVariantOf?.productGroupID || product.id;
+	if (!searchId || !productId) return {};
+
+	return {
+		'data-af-element': 'search-result',
+		'data-af-onclick': true,
+		'data-af-search-id': searchId,
+		'data-af-product-position': index + 1,
+		'data-af-product-id': productId,
+	};
+};
 /** Mesma moldura 4:5 do ProductCard (DEFAULT 320×400). */
 const SKELETON_IMAGE_ASPECT = '320 / 400';
 
@@ -90,6 +108,8 @@ const ProductGalleryContent = ({
 		enableInfiniteScroll,
 		algoliaInsights,
 		searchEngine,
+		searchId,
+		productSearchIds,
 		hasNextPage,
 		hasPreviousPage,
 		nextPage,
@@ -145,6 +165,10 @@ const ProductGalleryContent = ({
 						data-mobile-cols={galleryMobileCols}
 						data-mosaico-mobile={galleryMosaicoMobile ? 'true' : 'false'}
 						data-search-engine={searchEngine}
+						// Activity Flow (VTEX): impressões da vitrine de resultados no painel de busca.
+						data-af-element={searchId ? 'search-result' : undefined}
+						data-af-onimpression={searchId ? true : undefined}
+						data-af-search-id={searchId}
 						aria-busy={showGridSkeleton || undefined}
 						aria-label={showGridSkeleton ? 'Carregando produtos' : undefined}
 					>
@@ -169,6 +193,7 @@ const ProductGalleryContent = ({
 													: undefined
 											}
 											algoliaHit={getAlgoliaHitInsight(algoliaInsights, index)}
+											{...getActivityFlowProductProps(product, index, productSearchIds[index])}
 										/>
 									</div>
 								))}
