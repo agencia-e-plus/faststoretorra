@@ -76,40 +76,50 @@
         "mode": "293x394 | 367x493",
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/d16d25e7-8967-4ff2-a853-fb2e242e512b/avulsos.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/d16d25e7-8967-4ff2-a853-fb2e242e512b/avulsos.jpg",
-            "alt": "Avulsos a partir de R$7,99 ",
-            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=lencois&subcategorias=fronhas&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/d7195d16-ed16-4e76-a031-b614dc9899dc-web-1-cama.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/ba6619d3-582a-4167-83eb-2ad1da987b13-web-1-cama.jpg",
+            "alt": "Cama 30% OFF",
+            "href": "/5928?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Avulsos a partir de R$7,99 _dpto-casa"
+              "promotionName": "Cama 30% OFF_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/34f8b82e-84f0-4200-9303-9a6586b29dc0/jogo-de-cama.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/34f8b82e-84f0-4200-9303-9a6586b29dc0/jogo-de-cama.jpg",
-            "alt": "Jogos de Cama a partir de R$24,99",
-            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=jogos-de-cama&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/016fbe5f-35ec-41b8-b737-c2bcbf0eeeab-web-3-travesseiros.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/1517653b-c19e-4b27-b0da-3cc98973bef0-web-3-travesseiros.jpg",
+            "alt": "Travesseiros a partir de R$19,99",
+            "href": "/casa/cama/travesseiros",
             "gaEvent": {
-              "promotionName": "Jogos de Cama a partir de R$24,99_dpto-casa"
+              "promotionName": "Travesseiros a partir de R$19,99_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/8521a8a5-7b41-4f8d-a811-75d2e9fa7a1a/acessorios.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/8521a8a5-7b41-4f8d-a811-75d2e9fa7a1a/acessorios.jpg",
-            "alt": "Acessórios a partir de 24,99",
-            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=porta-travesseiros&subcategorias=protetores-de-colchao&subcategorias=travesseiros&subcategorias=capas-de-colchao&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/1749d169-2d6c-4932-82b0-1858b95d3145-web-4-cama-e-banho-infantil.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/58992ae2-9a63-4afc-bf4a-c0c8f07e56b9-web-4-cama-e-banho-infantil.jpg",
+            "alt": "Cama e banho infantil 20% OFF",
+            "href": "/5935?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
             "gaEvent": {
-              "promotionName": "Acessórios a partir de 24,99_dpto-casa"
+              "promotionName": "Cama e banho infantil 20% OFF_dpto-casa"
             }
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
-            "alt": "Mantas e Cobertas a partir de R$39,99",
-            "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=coberdrons&subcategorias=colchas&subcategorias=mantas&subcategorias=edredons&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-            "gaEvent": {
-              "promotionName": "Mantas e Cobertas a partir de R$39,99_dpto-casa"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/527fefc9-6335-4adb-96cc-5bf975fadcd6/manta-e-coberta.jpg",
+                  "alt": "Mantas e Cobertas a partir de R$39,99",
+                  "href": "/casa/cama?category-1=casa&category-2=cama&fuzzy=0&operator=and&subcategorias=coberdrons&subcategorias=colchas&subcategorias=mantas&subcategorias=edredons&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+                  "gaEvent": {
+                    "promotionName": "Mantas e Cobertas a partir de R$39,99_dpto-casa"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           }
         ],
         "infinite": true,
