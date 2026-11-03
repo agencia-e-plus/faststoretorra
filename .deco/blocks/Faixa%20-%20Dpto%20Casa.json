@@ -23,7 +23,7 @@
             "urlRegex": "/casa$"
           },
           {
-            "start": "2026-10-13T12:00:00.000Z",
+            "start": "2026-11-03T12:00:00.000Z",
             "matcherType": "date",
             "end": "2026-10-01T12:00:00.000Z"
           }
@@ -33,12 +33,12 @@
       "images": [
         {
           "target": false,
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/438a14d4-88a3-4076-93c9-9052b9b7fd57-1920x150px_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/ff0803f1-775a-4dbd-92f8-4d2415333162-500x150px_.jpg",
-          "alt": "Descontos de até 40% em roupas esportivas",
-          "href": "/outlet?category-1=esporte&facets=category-1&sort=release_desc&filter.productClusterIds=165&filter.category-1=esporte",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/e114bf6b-ad29-4e6e-ba0f-487b2c4824ae-1920x150.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/7a39a3f3-0093-462a-993f-893017d33cb4-500x150.jpg",
+          "alt": " Panos de copas - LEVE 4 E PAGUE 3",
+          "href": "/5936?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
           "gaEvent": {
-            "promotionName": "Descontos de até 40%_dpto-esporte"
+            "promotionName": " Panos de copas - LEVE 4 E PAGUE 3_dpto-casa"
           }
         }
       ]
