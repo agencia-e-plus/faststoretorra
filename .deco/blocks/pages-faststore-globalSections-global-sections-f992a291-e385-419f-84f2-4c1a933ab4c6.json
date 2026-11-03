@@ -691,24 +691,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5728",
-                "matcherType": "cluster",
-                "value": "5559"
-              }
-            ]
-          },
-          "label": "3 por R$19,99",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
                 "matcherType": "cluster",
                 "id": "5683"
               }
