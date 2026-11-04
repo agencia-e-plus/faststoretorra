@@ -97,7 +97,7 @@ describe('integrations', () => {
 		expect(event).toBeDefined();
 		expect(JSON.parse(event!.body ?? '{}')).toMatchObject({
 			EventDefinitionKey: 'C3449743-EE57-4C46-BFDD-56CA5F85CD02',
-			Data: { EMAIL: lead.email, NOME: lead.name },
+			Data: { EMAIL: lead.email, NOME: lead.name, dt_entrada: lead.capturedAt },
 		});
 	});
 
