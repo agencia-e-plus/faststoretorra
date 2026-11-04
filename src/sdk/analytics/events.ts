@@ -292,3 +292,13 @@ export type TopFilterClickPayload = {
 /** Evento "flat" (fora de `ecommerce`). Clique numa opção da seção Top Filters (`result_count` = total após a listagem atualizar). */
 export const sendTopFilterClickEvent = (payload: TopFilterClickPayload) =>
 	sendAnalyticsEvent<UnknownEvent>({ name: 'top_filter_click', isEcommerceEvent: false, params: compact(payload) });
+
+export type GenerateLeadPayload = {
+	campaign_id: string;
+	destination: string;
+	page_path: string;
+};
+
+/** Evento "flat" (fora de `ecommerce`). Disparado quando a seção EmailCapture confirma o cadastro do lead na integração configurada. */
+export const sendGenerateLeadEvent = (payload: GenerateLeadPayload) =>
+	sendAnalyticsEvent<UnknownEvent>({ name: 'generate_lead', isEcommerceEvent: false, params: compact(payload) });
