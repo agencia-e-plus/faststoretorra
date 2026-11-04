@@ -1146,6 +1146,11 @@
       "__resolveType": "site/sections/CodePlayer.tsx"
     },
     {
+      "skipLazyLoadingSection": true,
+      "campaigns": [],
+      "__resolveType": "site/sections/EmailCapture.tsx"
+    },
+    {
       "__resolveType": "header"
     },
     {
