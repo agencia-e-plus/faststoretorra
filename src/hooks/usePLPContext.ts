@@ -61,6 +61,8 @@ export const DEFAULT_CONTEXT_DATA: ContextData = {
 	selectedFacets: [],
 	pageFacets: [],
 	products: [],
+	productSearchIds: [],
+	searchId: undefined,
 	totalCount: 0,
 	currentPage: 0,
 	itemsPerPage: DEFAULT_ITEMS_PER_PAGE,
@@ -91,6 +93,10 @@ export type ContextData = {
 	/** Facets da rota e do CMS. Não são filtro do usuário. */
 	pageFacets: SelectedFacet[];
 	products: Product[];
+	/** searchId (Intelligent Search) da página de onde veio cada produto, alinhado a `products`. */
+	productSearchIds: (string | undefined)[];
+	/** searchId da primeira página carregada (impressões do grid no Activity Flow). */
+	searchId?: string;
 	totalCount: number;
 	currentPage: number;
 	itemsPerPage: number;
@@ -114,6 +120,7 @@ export type ContextData = {
 };
 
 type FetchedPages = Record<number, Product[]>;
+type FetchedSearchIds = Record<number, string | undefined>;
 type FetchedInsightHits = Record<number, NonNullable<AlgoliaInsights['hits']>>;
 
 const buildProductSearchProps = (
@@ -165,6 +172,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const plpContext = usePLP();
 	const [fetchedPages, setFetchedPages] = useState<FetchedPages>({});
 	const [fetchedInsightHits, setFetchedInsightHits] = useState<FetchedInsightHits>({});
+	const [fetchedSearchIds, setFetchedSearchIds] = useState<FetchedSearchIds>({});
 	const allProducts = useMemo(() => {
 		return Object.keys(fetchedPages)
 			.sort((a, b) => Number(a) - Number(b))
@@ -282,6 +290,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 			setIsQueryPending(true);
 			setFetchedPages({});
 			setFetchedInsightHits({});
+			setFetchedSearchIds({});
 			setFetchPage(null);
 		}
 
@@ -326,7 +335,8 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		isLoading: isProductsLoading,
 		products: isProducts,
 		totalCount: isTotalCount,
-	} = useProducts(productSearchProps, { doNotRun: useAlgolia });
+		searchId: isSearchId,
+	} = useProducts(productSearchProps, { doNotRun: useAlgolia, withSearchId: true });
 
 	const isLoading = useAlgolia ? algoliaListing.isLoading : isProductsLoading;
 	const pageProducts = useAlgolia ? algoliaListing.products : isProducts;
@@ -356,6 +366,11 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 
 		if (isQueryPending) setIsQueryPending(false);
 	}, [pageProducts, pageToFetch, isLoading, isQueryPending]);
+
+	useEffect(() => {
+		if (useAlgolia || isLoading || !isSearchId) return;
+		setFetchedSearchIds((prev) => (prev[pageToFetch] === isSearchId ? prev : { ...prev, [pageToFetch]: isSearchId }));
+	}, [useAlgolia, isLoading, isSearchId, pageToFetch]);
 
 	useEffect(() => {
 		if (!useAlgolia || isLoading || isQueryPending) return;
@@ -396,6 +411,14 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const displayedProducts = showingServerFirstPage ? serverFirstPageProducts : allProducts;
 	const displayedTotalCount =
 		stableTotalCount > 0 ? stableTotalCount : showingServerFirstPage ? serverTotalCount : stableTotalCount;
+	const productSearchIds = useMemo(() => {
+		if (useAlgolia) return [];
+		if (showingServerFirstPage) return displayedProducts.map(() => fetchedSearchIds[0]);
+		return Object.keys(fetchedPages)
+			.sort((a, b) => Number(a) - Number(b))
+			.flatMap((pageKey) => fetchedPages[Number(pageKey)].map(() => fetchedSearchIds[Number(pageKey)]));
+	}, [useAlgolia, showingServerFirstPage, displayedProducts, fetchedPages, fetchedSearchIds]);
+	const searchId = productSearchIds.find(Boolean);
 	const loadedPageNumbers = useMemo(
 		() =>
 			Object.keys(fetchedPages)
@@ -528,6 +551,8 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		pageFacets: defaultSelectedFacets,
 		currentPage: pageToFetch,
 		products: displayedProducts,
+		productSearchIds,
+		searchId,
 		totalCount: displayedTotalCount,
 		sort: resolvedConfig.sort,
 		setSort,

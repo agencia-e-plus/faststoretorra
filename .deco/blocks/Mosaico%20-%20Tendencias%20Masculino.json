@@ -74,6 +74,30 @@
             }
           },
           {
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/0f68ad25-ac17-4f6d-bd55-e5927661ccae-5.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/ff26379b-0a88-4249-b459-863ef439939a-5.jpg",
+            "alt": "Marcas",
+            "href": "/masculino?category-1=Masculino&fuzzy=0&operator=and&brand=biotipo&brand=fatal&brand=gangster&brand=ecko-unlimited&brand=nba&brand=overcore&brand=dixie&facets=category-1%2Cfuzzy%2Coperator%2Cbrand&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Marcas_dpto-masculino"
+            },
+            "matcherConfig": {
+              "matchers": []
+            }
+          },
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/bc653703-04b8-4734-9e27-7d4811616b5e-6.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/c49cb704-4baf-430a-9b3b-f93f517fc0b7-6.jpg",
+            "alt": "Personagens",
+            "href": "/masculino?category-1=Masculino&category-2=masculino-personagens&fuzzy=0&operator=and&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator&sort=release_desc&page=0",
+            "gaEvent": {
+              "promotionName": "Personagens_dpto-masculino"
+            },
+            "matcherConfig": {
+              "matchers": []
+            }
+          },
+          {
             "desktop": "https://decoims.com/lojastorra-2/2026/09/852f74c3-9746-4b0a-b20f-201520248d42-3.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/09/20e1764b-b21c-4822-a4bd-f1d43e5f6093-3.jpg",
             "alt": "Calçados",

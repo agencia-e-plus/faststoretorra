@@ -414,5 +414,6 @@
   ],
   "__resolveType": "site/sections/BannerRow.tsx",
   "name": "BannerRow - Categories",
-  "skipLazyLoadingSection": true
+  "skipLazyLoadingSection": true,
+  "interval": 0
 }

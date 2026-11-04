@@ -691,24 +691,6 @@
           "matcherConfig": {
             "matchers": [
               {
-                "id": "5728",
-                "matcherType": "cluster",
-                "value": "5559"
-              }
-            ]
-          },
-          "label": "3 por R$19,99",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
                 "matcherType": "cluster",
                 "id": "5683"
               }
@@ -777,29 +759,6 @@
           "position": "bottom-left",
           "showInShelf": false,
           "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-08-10T12:00:00.000Z",
-                "end": "2027-01-01T02:59:00.000Z"
-              },
-              {
-                "id": "165",
-                "matcherType": "cluster",
-                "value": "5848"
-              }
-            ]
-          },
-          "label": "Leve 3 | Pague 2",
-          "bgColor": "#f53d00",
-          "bgTransparent": false,
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
         },
         {
           "matcherConfig": {
@@ -1164,7 +1123,7 @@
           "name": "Sizebay",
           "htmlId": "sizebay-vfr-v4",
           "delay": 3500,
-          "active": true
+          "active": false
         },
         {
           "type": "js",
