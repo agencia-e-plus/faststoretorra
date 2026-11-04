@@ -11,7 +11,7 @@
       "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
       "groups": [
         {
-          "preload": false,
+          "preload": true,
           "interval": 3,
           "images": [
             {
