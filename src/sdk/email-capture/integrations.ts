@@ -83,7 +83,7 @@ const googleSheets: LeadIntegration = {
 
 /**
  * Salesforce Marketing Cloud (Journey Builder REST Event API).
- * Dispara um evento (`EventDefinitionKey`) com `{ EMAIL, NOME }`; a deduplicação é feita pela
+ * Dispara um evento (`EventDefinitionKey`) com `{ EMAIL, NOME, dt_entrada }`; a deduplicação é feita pela
  * Data Extension do lado do Marketing Cloud (chave primária única em Email) — não há consulta
  * prévia nem update aqui. Credenciais e URLs vêm de env vars do servidor:
  * EMAIL_CAPTURE_SFMC_CLIENT_ID, EMAIL_CAPTURE_SFMC_CLIENT_SECRET, EMAIL_CAPTURE_SFMC_AUTH_URL,
@@ -134,7 +134,7 @@ const salesforce: LeadIntegration = {
 		const payload = {
 			ContactKey: lead.email.toLowerCase(),
 			EventDefinitionKey: eventDefinitionKey,
-			Data: { EMAIL: lead.email, NOME: lead.name },
+			Data: { EMAIL: lead.email, NOME: lead.name, dt_entrada: lead.capturedAt },
 		};
 
 		await request(eventsUrl, {

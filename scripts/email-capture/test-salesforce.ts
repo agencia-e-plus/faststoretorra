@@ -107,7 +107,7 @@ async function main() {
 		const payload = {
 			ContactKey: email.toLowerCase(),
 			EventDefinitionKey: eventDefinitionKey,
-			Data: { EMAIL: email, NOME: name },
+			Data: { EMAIL: email, NOME: name, dt_entrada: new Date().toISOString() },
 		};
 		const eventResponse = await fetch(eventsUrl, {
 			method: 'POST',
