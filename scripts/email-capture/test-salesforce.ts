@@ -52,6 +52,7 @@ async function main() {
 	const eventDefinitionKey = process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY;
 	const clientId = process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID;
 	const clientSecret = process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET;
+	const accountId = process.env.EMAIL_CAPTURE_SFMC_ACCOUNT_ID;
 	// Tudo que não pode aparecer no output, nem por acidente em uma mensagem de erro.
 	const secrets = [clientId, clientSecret].filter((value): value is string => Boolean(value));
 
@@ -61,6 +62,7 @@ async function main() {
 	console.log(`  EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY: ${eventDefinitionKey ?? '(não definido)'}`);
 	console.log(`  EMAIL_CAPTURE_SFMC_CLIENT_ID          : ${mask(clientId)}`);
 	console.log(`  EMAIL_CAPTURE_SFMC_CLIENT_SECRET      : ${mask(clientSecret)}`);
+	console.log(`  EMAIL_CAPTURE_SFMC_ACCOUNT_ID (MID)   : ${accountId ?? '(não definido)'}`);
 
 	if (
 		!authUrl ||
@@ -85,7 +87,12 @@ async function main() {
 		const tokenResponse = await fetch(authUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
+			body: JSON.stringify({
+				grant_type: 'client_credentials',
+				client_id: clientId,
+				client_secret: clientSecret,
+				...(accountId ? { account_id: accountId } : {}),
+			}),
 		});
 		const tokenBody = (await tokenResponse.json()) as { access_token?: string; error?: string; error_description?: string };
 		if (!tokenResponse.ok || !tokenBody.access_token) {

@@ -87,7 +87,8 @@ const googleSheets: LeadIntegration = {
  * Data Extension do lado do Marketing Cloud (chave primária única em Email) — não há consulta
  * prévia nem update aqui. Credenciais e URLs vêm de env vars do servidor:
  * EMAIL_CAPTURE_SFMC_CLIENT_ID, EMAIL_CAPTURE_SFMC_CLIENT_SECRET, EMAIL_CAPTURE_SFMC_AUTH_URL,
- * EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY.
+ * EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY. EMAIL_CAPTURE_SFMC_ACCOUNT_ID
+ * (MID) é opcional, mas algumas contas MC exigem-no na requisição de token.
  */
 function isMarketingCloudUrl(value: string) {
 	try {
@@ -106,10 +107,16 @@ async function salesforceMarketingCloudToken() {
 		throw new Error('Salesforce Marketing Cloud: credenciais não configuradas');
 	}
 
+	const accountId = process.env.EMAIL_CAPTURE_SFMC_ACCOUNT_ID;
 	const response = await request(authUrl, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify({ grant_type: 'client_credentials', client_id: clientId, client_secret: clientSecret }),
+		body: JSON.stringify({
+			grant_type: 'client_credentials',
+			client_id: clientId,
+			client_secret: clientSecret,
+			...(accountId ? { account_id: accountId } : {}),
+		}),
 	});
 	const body = (await response.json()) as { access_token: string };
 	return body.access_token;
