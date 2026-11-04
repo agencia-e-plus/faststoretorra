@@ -611,6 +611,24 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		// missed; stealing the route would hide the editor's page.
 		if (view.pages.some((candidate) => candidate.slug === normalized)) return null;
 
+		// PLP: answer the per-slug lookup with the generic template so FastStore takes its
+		// `directMatch` path. Otherwise it falls back to `getMultipleContent`, whose list cache
+		// is keyed WITHOUT the slug — the first category rendered in a 5-min window fixed the
+		// URL-matched trim and Match rules for every other PLP (SEO descriptions vanished).
+		// Only when no PLP declares a `template`, so this equals `findBestPLPTemplate`.
+		if (contentType === 'plp') {
+			const plps = view.pages.filter((candidate) => candidate.type === 'plp');
+			const hasTemplates = plps.some((candidate) => {
+				const template = settingsFor(candidate.block).template;
+				return isRecord(template) && !!template.value;
+			});
+			if (plps.length && !hasTemplates) {
+				const docs = await Promise.all(plps.map((candidate) => resolveDoc(view, candidate)));
+				const generic = docs.sort((left, right) => left.sourceOrder - right.sourceOrder)[0];
+				return composePageContent(view, generic, normalized);
+			}
+		}
+
 		// No CMS page at this slug. If it's a bare numeric path (a legacy VTEX product-cluster
 		// URL), synthesize a cluster PLP so it renders instead of 404ing — but only when VTEX
 		// actually has that collection (empty IS breadcrumb ⇒ not a cluster, stay 404 so a

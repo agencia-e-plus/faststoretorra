@@ -109,6 +109,20 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		expect(page.name).toBe('Tendência Acessórios');
 	});
 
+	test('resolves the generic PLP by category slug, trimming SEO descriptions to that slug', async () => {
+		const seoRegexes = async (slug: string) => {
+			const page = await clientCreatedBeforePatch.getEntryBySlug(params('plp', { slug }));
+			const seo = page.sections.find(({ $componentKey }: { $componentKey: string }) => $componentKey === 'DescriptionSEOPLP');
+			return seo.data.descriptionsSEOPLPs.map(
+				(entry: { matcherConfig: { matchers: { urlRegex: string }[] } }) => entry.matcherConfig.matchers[0].urlRegex,
+			);
+		};
+
+		expect(await seoRegexes('feminino')).toContain('/feminino$');
+		expect(await seoRegexes('feminino/calcas')).toContain('/feminino/calcas$');
+		expect(await seoRegexes('feminino')).not.toContain('/feminino/calcas$');
+	});
+
 	test('synthesizes a cluster PLP for a bare numeric slug (legacy VTEX product-cluster URL)', async () => {
 		// `/5843?map=productClusterIds` has no CMS page; the adapter renders a cluster PLP so the
 		// legacy "Ver tudo" / indexed URLs work instead of 404ing.
