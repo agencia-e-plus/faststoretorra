@@ -52,12 +52,16 @@ export const CartBody = ({
 	const orderFormItemsTotal = useOrderFormTotalsStore((state) => state.itemsTotal);
 	const isSyncingTotals = useOrderFormTotalsStore((state) => state.isSyncing) || isSyncing;
 
+	// Discounts totalizer = cupons / promoções de taxa. Remarcação lives on item prices
+	// (listPrice → price). Prefer the lower net between orderForm Items and cart subtotal
+	// so a list-priced Items totalizer can't inflate the footer back to the "De" value.
 	const couponDiscount = orderFormDiscounts != null && orderFormDiscounts > 0 ? orderFormDiscounts : 0;
-	const displayDiscounts = couponDiscount;
+	const netFromOrderForm =
+		orderFormItemsTotal != null ? Math.max(0, orderFormItemsTotal - couponDiscount) : null;
 	const netItemsTotal =
-		orderFormItemsTotal != null
-			? Math.max(0, orderFormItemsTotal - couponDiscount)
-			: Math.max(0, subtotal - couponDiscount);
+		netFromOrderForm != null ? Math.min(netFromOrderForm, subtotal) : Math.max(0, subtotal - couponDiscount);
+	// Close the footer equation: Valor da compra − Descontos = Subtotal (itens).
+	const displayDiscounts = Math.max(0, total - netItemsTotal);
 
 	const isEmpty = items.length === 0;
 	// Shipping simulation expects the SKU id — cart `item.id` is a composite

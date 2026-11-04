@@ -16,12 +16,35 @@ function sameSkuSeller(left: CartItemProps, item: OrderFormItem) {
 	return left.itemOffered?.sku === item.sku && left.seller?.identifier === item.seller;
 }
 
+/**
+ * Checkout snapshots can briefly return list-only prices while the PDP / validateCart
+ * already had remarcação (listPrice > price). Keep the lower selling price when the
+ * list price matches so the minicart doesn't jump back to the full "De" value.
+ */
+function resolveCartPrices(item: OrderFormItem, previous?: CartItemProps) {
+	let price = item.price;
+	let listPrice = item.listPrice > 0 ? item.listPrice : (previous?.listPrice ?? item.price);
+
+	if (
+		previous &&
+		previous.listPrice > previous.price + 0.001 &&
+		price >= listPrice - 0.001 &&
+		Math.abs(listPrice - previous.listPrice) < 0.02
+	) {
+		price = previous.price;
+		listPrice = previous.listPrice;
+	}
+
+	return { price, listPrice };
+}
+
 function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProps {
 	const seller = { identifier: item.seller };
 	const previousOffered = previous?.itemOffered;
 	const image = item.imageUrl
 		? [{ url: item.imageUrl, alternateName: item.name ?? item.skuName ?? '' }]
 		: (previousOffered?.image ?? []);
+	const { price, listPrice } = resolveCartPrices(item, previous);
 
 	const itemOffered: CartItemOffered = {
 		sku: item.sku,
@@ -47,12 +70,12 @@ function toCartItem(item: OrderFormItem, previous?: CartItemProps): CartItemProp
 	};
 
 	return {
-		id: getItemId({ itemOffered, seller, price: item.price }),
+		id: getItemId({ itemOffered, seller, price }),
 		quantity: item.quantity,
-		price: item.price,
-		listPrice: item.listPrice,
-		priceWithTaxes: previous?.priceWithTaxes ?? item.price,
-		listPriceWithTaxes: previous?.listPriceWithTaxes ?? item.listPrice,
+		price,
+		listPrice,
+		priceWithTaxes: previous?.priceWithTaxes ?? price,
+		listPriceWithTaxes: previous?.listPriceWithTaxes ?? listPrice,
 		priceToken: previous?.priceToken,
 		seller,
 		itemOffered,
@@ -92,14 +115,23 @@ function joinSplitItems(items: OrderFormItem[]): OrderFormItem[] {
 	return Array.from(joined.values());
 }
 
+/** Prefer the hint that still carries remarcação (lower selling price for the same list). */
+function pickPriceHint(left?: CartItemProps, right?: CartItemProps): CartItemProps | undefined {
+	if (!left) return right;
+	if (!right) return left;
+	if (left.price <= right.price) return left;
+	return right;
+}
+
 export function snapshotToCart(snapshot: OrderFormSnapshot, current: CartProps, hint?: CartProps): CartProps {
 	return {
 		...current,
 		id: snapshot.orderFormId,
 		items: joinSplitItems(snapshot.items).map((item) => {
-			const previous =
-				current.items.find((candidate) => sameSkuSeller(candidate, item)) ??
-				hint?.items.find((candidate) => sameSkuSeller(candidate, item));
+			const previous = pickPriceHint(
+				current.items.find((candidate) => sameSkuSeller(candidate, item)),
+				hint?.items.find((candidate) => sameSkuSeller(candidate, item)),
+			);
 			return toCartItem(item, previous);
 		}),
 	};

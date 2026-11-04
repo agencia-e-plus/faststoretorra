@@ -58,6 +58,12 @@ interface OrderFormPayloadItem {
 	price?: number;
 	listPrice?: number;
 	sellingPrice?: number;
+	manualPrice?: number | null;
+	priceDefinition?: {
+		calculatedSellingPrice?: number;
+		total?: number;
+		sellingPrices?: Array<{ value?: number; quantity?: number }>;
+	};
 	imageUrl?: string;
 	detailUrl?: string;
 	additionalInfo?: { brandName?: string };
@@ -94,6 +100,20 @@ function centsToAmount(value?: number): number {
 	return typeof value === 'number' ? value / 100 : 0;
 }
 
+/** Unit selling price in cents — prefers priceDefinition, then sellingPrice, manualPrice, price. */
+function unitSellingPriceCents(item: OrderFormPayloadItem): number {
+	const fromDefinition = item.priceDefinition?.calculatedSellingPrice;
+	if (typeof fromDefinition === 'number') return fromDefinition;
+
+	if (typeof item.sellingPrice === 'number') return item.sellingPrice;
+
+	if (typeof item.manualPrice === 'number') return item.manualPrice;
+
+	if (typeof item.price === 'number') return item.price;
+
+	return 0;
+}
+
 /** Parses VTEX orderForm totalizers into display-friendly currency values. */
 export function parseOrderFormTotals(orderForm: OrderFormPayload): OrderFormTotals {
 	const totalizers = orderForm.totalizers ?? [];
@@ -121,7 +141,7 @@ export function parseOrderFormItems(orderForm: OrderFormPayload): OrderFormItem[
 			sku: String(item.id),
 			quantity: item.quantity ?? 0,
 			seller: String(item.seller ?? '1'),
-			price: centsToAmount(item.sellingPrice ?? item.price),
+			price: centsToAmount(unitSellingPriceCents(item)),
 			listPrice: centsToAmount(item.listPrice ?? item.price),
 			name: item.name ?? null,
 			skuName: item.skuName ?? null,

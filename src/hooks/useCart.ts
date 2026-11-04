@@ -284,11 +284,23 @@ async function commitProposed(proposed: CartProps): Promise<CommitResult> {
 		if (validated.items.length > 0) {
 			if (validated.id) {
 				try {
-					const fromVtex = await pullFromVtex(validated.id, proposed);
+					// Prefer validateCart prices as hint — they use sellingPrice and keep
+					// remarcação when a raw orderForm snapshot briefly returns list-only.
+					const hint = {
+						...proposed,
+						items: validated.items.length > 0 ? validated.items : proposed.items,
+					};
+					const fromVtex = await pullFromVtex(validated.id, hint);
 					if (fromVtex.items.length > 0) {
 						const cart = liftStalePullQuantities(fromVtex, validated);
 						if (cart !== fromVtex) {
-							applyAuthoritativeCart(cart, null);
+							// Quantity-only lift — keep totals already applied by pullFromVtex.
+							torraCart.applyingAuthoritative = true;
+							try {
+								cartStore.set(cart);
+							} finally {
+								torraCart.applyingAuthoritative = false;
+							}
 						}
 						return { cart, platformCart: validated };
 					}
