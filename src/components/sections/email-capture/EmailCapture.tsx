@@ -14,6 +14,7 @@ import { useLazyQuery_unstable as useLazyQuery } from '@faststore/core/experimen
 
 import { CAPTURE_EMAIL_LEAD_MUTATION, EMAIL_CAPTURE_DEVICE_STATUS_QUERY } from '../../../queries/vtex/email-capture';
 import { getDeviceFingerprint } from '../../../sdk/email-capture/fingerprint';
+import { sendGenerateLeadEvent } from '../../../sdk/analytics/events';
 import {
 	EMAIL_CAPTURE_LOCK_ATTR,
 	EMAIL_CAPTURE_LOCK_CSS,
@@ -295,6 +296,11 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 
 			saveCapturedAt(campaign.id);
 			setContentLocked(null);
+			sendGenerateLeadEvent({
+				campaign_id: campaign.id,
+				destination: destination ?? '',
+				page_path: window.location.pathname,
+			});
 			setStatus('success');
 			setMessage(content.successMessage || 'E-mail cadastrado com sucesso!');
 			window.setTimeout(() => setOpen(false), 3000);
