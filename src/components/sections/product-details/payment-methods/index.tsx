@@ -103,7 +103,7 @@ export const PaymentMethodsModal = ({ product, configs, open, onClose }: Payment
 			<div className="w-full max-w-[580px]">
 				{/* Header */}
 				<div className="bg-primary-700 flex h-12 w-full items-center px-4 text-white">
-					<span className="ml-auto block text-lg font-bold">Formas s de pagamento</span>
+					<span className="ml-auto block text-lg font-bold">Formas de pagamento</span>
 					<label
 						className="ml-auto block cursor-pointer p-2"
 						aria-label="Fechar o modal de formas de pagamento"
