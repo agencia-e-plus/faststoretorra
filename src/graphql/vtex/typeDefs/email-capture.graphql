@@ -1,0 +1,71 @@
+"""
+Configuração do destino do lead (campos variam por integração).
+"""
+input EmailLeadIntegrationInput {
+	webAppUrl: String
+	sheetName: String
+	mode: String
+	orgId: String
+	objectType: String
+	leadSource: String
+	fieldPageOrigin: String
+	fieldUrl: String
+	fieldConvertedAt: String
+	fieldUtmSource: String
+	fieldUtmMedium: String
+	fieldUtmCampaign: String
+	fieldUtmTerm: String
+	fieldUtmContent: String
+}
+
+input EmailLeadInput {
+	email: String!
+	campaignId: String!
+	"""
+	Destino: googleSheets | salesforce.
+	"""
+	destination: String!
+	config: EmailLeadIntegrationInput
+	pagePath: String!
+	pageTitle: String
+	url: String!
+	referrer: String
+	"""
+	Objeto JSON com os parâmetros utm_* da visita.
+	"""
+	utms: String
+	"""
+	Identificador do device (ver `src/sdk/email-capture/fingerprint.ts`). Opcional;
+	quando enviado, o BFF registra a conversão por device no Master Data, para não
+	repetir o modal mesmo que o usuário limpe o localStorage/cache do navegador.
+	"""
+	fingerprint: String
+}
+
+type EmailLeadResult {
+	success: Boolean!
+	error: String
+}
+
+"""
+Situação de captação de um device (Master Data), independente do localStorage.
+"""
+type EmailCaptureDeviceStatus {
+	captured: Boolean!
+	capturedAt: String
+}
+
+extend type Query {
+	"""
+	Consulta se este device já converteu nesta captação (Master Data), para decidir
+	se o modal deve aparecer mesmo quando o localStorage foi limpo.
+	"""
+	emailCaptureDeviceStatus(fingerprint: String!, campaignId: String!): EmailCaptureDeviceStatus!
+}
+
+extend type Mutation {
+	"""
+	Envia um lead da seção EmailCapture para a integração configurada (server-side).
+	"""
+	captureEmailLead(input: EmailLeadInput!): EmailLeadResult!
+}
