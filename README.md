@@ -1,6 +1,6 @@
-# Lojas Torra — VTEX FastStore 
+# Lojas Torra — VTEX FastStore
 
-Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`). 
+Loja headless **Lojas Torra** com **[VTEX FastStore](https://developers.vtex.com/docs/guides/faststore/)**: **Next.js** e **React**, CLI `@faststore/cli`, estilos com **Tailwind CSS** e conteúdo configurável no admin VTEX via **JSON Schema** (`sections.json`).
 
 - **Frontend**: componentes React e CSS gerado a partir de `tailwind.css`.
 - **CMS**: seções descritas por schemas nos componentes; o arquivo `cms/faststore/sections.json` é gerado para o fluxo FastStore.
@@ -201,14 +201,15 @@ https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>?tok
 O storefront lê esse `?__draft=` **no servidor** e renderiza a página real contra o decofile de
 draft puxado do Studio (não-publicado), sem `/api/preview` e sem reescrever páginas. `?__draft=off`
 volta pro conteúdo publicado. Implementação em `src/server/deco-draft.ts` (parse + allowlist + fetch),
-`src/server/deco-draft-next-patch.ts` (patch em `tryGetPreviewData` do Next: bypassa o cache SSG e
+`src/server/deco-draft-next-patch.ts` (patch no `prepare()` do route module do Next: bypassa o cache SSG e
 injeta o pointer como `previewData`) e `src/server/deco-cms-adapter.ts` (resolve o draft via
 `withBlocksOverride`, sem mexer no conteúdo publicado).
 
-**É inerte até ser habilitado por host** (upgrade do pacote nunca liga preview sozinho):
+Só renderiza draft nos hosts permitidos: os domínios da loja já vêm em `BUILT_IN_ALLOWED_PREVIEW_HOSTS`
+(`src/server/deco-draft.ts`), porque o runtime da VTEX não carrega `vtex.env`; as envs abaixo adicionam ou desligam.
 
 | Env                          | Efeito                                                                                    |
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts que podem renderizar draft (CSV). `none` = kill switch. Vazio = preview desligado.  |
+| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts adicionais que podem renderizar draft (CSV). `none` = kill switch.                  |
 | `DECO_SITE_NAME`             | Opcional: infere `<site>.deco.site` e `envs-<site>--*.decocdn.com` como hosts de preview. |
 | `DECO_PREVIEW_API_DOMAINS`   | Opcional: sobrescreve os domínios da API de decofile aceitos (default deco/localhost).    |
