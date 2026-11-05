@@ -3,8 +3,10 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { createDecoCmsHandler } from '../../src/server/deco-cms-adapter';
 import {
 	clearDraftCache,
+	clearedDraftCookie,
 	draftCookie,
 	draftFromRequest,
+	draftHostsFromHeaders,
 	isDraftHostAllowed,
 	parseDraftPointer,
 	previewApiOriginForHost,
@@ -153,6 +155,37 @@ describe('draftFromRequest', () => {
 		const cookie = draftCookie(pointer, true);
 		const value = cookie.slice('__deco_draft='.length, cookie.indexOf(';'));
 		expect(draftFromRequest('/p', `__deco_draft=${value}`)).toEqual({ kind: 'pointer', pointer, fromParam: false });
+	});
+
+	test('https cookie survives the cross-site Studio iframe; http stays same-site', () => {
+		expect(draftCookie('a/b@v1', true)).toContain('SameSite=None; Secure; Partitioned');
+		expect(draftCookie('a/b@v1', false)).toContain('SameSite=Lax');
+		expect(draftCookie('a/b@v1', false)).not.toContain('Secure');
+	});
+
+	test('clearing repeats the attributes of the cookie it replaces', () => {
+		expect(clearedDraftCookie(true)).toContain('SameSite=None; Secure; Partitioned; Max-Age=0');
+		expect(clearedDraftCookie(false)).toContain('SameSite=Lax; Max-Age=0');
+	});
+});
+
+describe('draft host gate', () => {
+	test('the vtex.app domain is allowed without any env configuration', () => {
+		expect(isDraftHostAllowed('torrafaststore.vtex.app', {})).toBe(true);
+		expect(isDraftHostAllowed('evil.example.com', {})).toBe(false);
+	});
+
+	test('the kill switch still wins over the built-in hosts', () => {
+		expect(isDraftHostAllowed('torrafaststore.vtex.app', { DECO_ALLOWED_PREVIEW_HOSTS: 'none' })).toBe(false);
+	});
+
+	test('candidates: first entry of the forwarded chain, then host', () => {
+		expect(draftHostsFromHeaders({ 'x-forwarded-host': 'a.com, b.internal', host: 'c.internal' })).toEqual([
+			'a.com',
+			'c.internal',
+		]);
+		expect(draftHostsFromHeaders({ host: 'c.com' })).toEqual(['c.com']);
+		expect(draftHostsFromHeaders({})).toEqual([]);
 	});
 });
 
