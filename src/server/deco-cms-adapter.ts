@@ -661,7 +661,7 @@ function patchClientCP(handler: DecoCmsHandler): void {
 		// instead of crashing the page — matching the real Data Plane's 404 behaviour.
 		new Error(`Deco CMS adapter: 404 not found (${what})`);
 
-	// Fast Preview: the `tryGetPreviewData` patch (deco-draft-next-patch.ts) hands
+	// Fast Preview: the Next route-module patch (deco-draft-next-patch.ts) hands
 	// the `?__draft=` pointer to `@faststore/core` as `previewData.releaseId`,
 	// which the content service forwards as `branchId`. When it parses as a draft
 	// pointer, resolve against the pulled draft snapshot; otherwise (a real branch
