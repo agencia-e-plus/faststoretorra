@@ -16,6 +16,7 @@ input EmailLeadIntegrationInput {
 	fieldUtmCampaign: String
 	fieldUtmTerm: String
 	fieldUtmContent: String
+	eventDefinitionKey: String
 }
 
 input EmailLeadInput {
