@@ -20,7 +20,15 @@
       },
       "imagesOneToFour": false,
       "imagesFiveToEightRender": false,
-      "__resolveType": "site/sections/ProductDetails.tsx"
+      "__resolveType": "site/sections/ProductDetails.tsx",
+      "shippingTexts": {
+        "label": "Calcule o frete",
+        "placeholder": "Digite seu CEP",
+        "button": "Simular",
+        "dontKnowCEP": "Não sei meu CEP"
+      },
+      "shippingVariant": "open",
+      "renderOnlyShipping": false
     },
     {
       "sectionProps": {
