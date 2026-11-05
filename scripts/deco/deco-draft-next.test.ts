@@ -105,6 +105,29 @@ describe('?__draft= on a real Next build', () => {
 		expect(props.previewData).toBeNull();
 	});
 
+	test('a WebOps preview deploy host renders the draft', async () => {
+		const { res, props } = await get(`/?__draft=${encodeURIComponent(POINTER)}`, {
+			'x-forwarded-host': 'sfj-f88ac51--torrafaststore.preview.vtex.app',
+		});
+		expect(res.headers.get('cache-control')).toContain('no-store');
+		expect(props.previewData).toEqual({ releaseId: POINTER });
+	});
+
+	// The VTEX proxy chain does not report https to the app, so the public host decides.
+	test('a public host gets the cross-site cookie even when the proxy reports http', async () => {
+		const set = await get(`/?__draft=${encodeURIComponent(POINTER)}`, { 'x-forwarded-proto': 'http' });
+		expect(set.res.headers.get('set-cookie')).toContain('SameSite=None; Secure; Partitioned');
+		const clear = await get('/?__draft=off', { 'x-forwarded-proto': 'http' });
+		expect(clear.res.headers.get('set-cookie')).toContain('SameSite=None; Secure; Partitioned; Max-Age=0');
+	});
+
+	test('a local host keeps the same-site cookie even when the proxy reports https', async () => {
+		const { res } = await get('/?__draft=off', { 'x-forwarded-host': 'localhost:3000' });
+		const setCookie = res.headers.get('set-cookie') ?? '';
+		expect(setCookie).toContain('SameSite=Lax');
+		expect(setCookie).not.toContain('Secure');
+	});
+
 	test('a malformed pointer stays published', async () => {
 		const { res, props } = await get('/?__draft=garbage');
 		expect(res.headers.get('set-cookie')).toBeNull();

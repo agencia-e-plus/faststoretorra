@@ -175,6 +175,9 @@ const DEPLOY_HASH_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
  */
 const BUILT_IN_ALLOWED_PREVIEW_HOSTS = ['torrafaststore.vtex.app', 'faststore.lojastorra.com.br'];
 
+/** Suffix of this store's per-deploy WebOps previews (`<deploy>--torrafaststore.preview.vtex.app`). */
+const WEBOPS_PREVIEW_SUFFIX = '--torrafaststore.preview.vtex.app';
+
 function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: string | null } {
 	const fromEnv = (env.DECO_ALLOWED_PREVIEW_HOSTS ?? '')
 		.split(',')
@@ -193,11 +196,9 @@ function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: st
 	};
 }
 
-function matchesDeployPreview(host: string, prefix: string | null): boolean {
-	if (!prefix) return false;
-	if (!host.startsWith(prefix) || !host.endsWith(DEPLOY_PREVIEW_SUFFIX)) return false;
-	const hash = host.slice(prefix.length, -DEPLOY_PREVIEW_SUFFIX.length);
-	return DEPLOY_HASH_RE.test(hash);
+function matchesDeployPreview(host: string, prefix: string, suffix: string): boolean {
+	if (!host.startsWith(prefix) || !host.endsWith(suffix)) return false;
+	return DEPLOY_HASH_RE.test(host.slice(prefix.length, -suffix.length));
 }
 
 function readAllowedHosts(env: EnvLike): string[] {
@@ -209,7 +210,13 @@ export function isDraftHostAllowed(host: string | null | undefined, env: EnvLike
 	if (!host) return false;
 	const h = host.trim().toLowerCase();
 	const cfg = previewConfig(env);
-	return cfg.hosts.includes(h) || matchesDeployPreview(h, cfg.deployPreviewPrefix);
+	// An empty list means the `none` kill switch, which also covers the deploy previews.
+	if (cfg.hosts.length === 0) return false;
+	return (
+		cfg.hosts.includes(h) ||
+		matchesDeployPreview(h, '', WEBOPS_PREVIEW_SUFFIX) ||
+		(cfg.deployPreviewPrefix !== null && matchesDeployPreview(h, cfg.deployPreviewPrefix, DEPLOY_PREVIEW_SUFFIX))
+	);
 }
 
 /** True when any host is allowed to preview. A cheap read to gate before touching the network. */
@@ -368,6 +375,18 @@ export function draftHostsFromHeaders(headers: Record<string, string | string[] 
 	return [pick(headers['x-forwarded-host'])?.split(',')[0]?.trim(), pick(headers.host)?.trim()].filter(
 		(h): h is string => Boolean(h),
 	);
+}
+
+/**
+ * Whether the client-facing host is a local dev one. The cookie attributes hang
+ * on this rather than on `x-forwarded-proto`, because the VTEX proxy chain does
+ * not report https to the app even when the browser is on https.
+ */
+export function isLocalDraftRequest(headers: Record<string, string | string[] | undefined>): boolean {
+	const [host] = draftHostsFromHeaders(headers);
+	if (!host) return false;
+	const name = (host.startsWith('[') ? host.slice(0, host.indexOf(']') + 1) : host.split(':')[0]).toLowerCase();
+	return name === 'localhost' || name === '127.0.0.1' || name === '[::1]' || name.endsWith('.localhost');
 }
 
 /**

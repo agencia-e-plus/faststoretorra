@@ -207,6 +207,7 @@ injeta o pointer como `previewData`) e `src/server/deco-cms-adapter.ts` (resolve
 
 Só renderiza draft nos hosts permitidos: os domínios da loja já vêm em `BUILT_IN_ALLOWED_PREVIEW_HOSTS`
 (`src/server/deco-draft.ts`), porque o runtime da VTEX não carrega `vtex.env`; as envs abaixo adicionam ou desligam.
+Os previews do WebOps (`<deploy>--torrafaststore.preview.vtex.app`) também são aceitos, para testar um draft antes do merge.
 
 | Env                          | Efeito                                                                                    |
 | ---------------------------- | ----------------------------------------------------------------------------------------- |

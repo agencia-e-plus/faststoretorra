@@ -32,6 +32,7 @@ import {
 	draftFromRequest,
 	draftHostsFromHeaders,
 	isDraftHostAllowed,
+	isLocalDraftRequest,
 	parseDraftPointer,
 } from './deco-draft';
 
@@ -56,7 +57,6 @@ const COOKIE_NAME_PRERENDER_DATA = '__next_preview_data';
 type NodeReq = {
 	url?: string;
 	headers?: Record<string, string | string[] | undefined>;
-	socket?: { encrypted?: boolean };
 };
 type NodeRes = { getHeader(name: string): unknown; setHeader(name: string, value: unknown): void };
 type PreviewProps = { previewModeId: string; previewModeSigningKey: string; previewModeEncryptionKey: string };
@@ -87,13 +87,6 @@ function appendSetCookie(res: NodeRes, cookie: string): void {
 		// A response that rejects header writes (already sent) just means no
 		// persistence cookie — the `?__draft=` param still works this request.
 	}
-}
-
-function isSecureRequest(req: NodeReq): boolean {
-	const proto = req.headers?.['x-forwarded-proto'];
-	const value = Array.isArray(proto) ? proto[0] : proto;
-	if (typeof value === 'string') return value.split(',')[0].trim() === 'https';
-	return Boolean(req.socket?.encrypted);
 }
 
 function findPrepareOwner(start: object | null): { prepare: Prepare } | null {
@@ -145,7 +138,7 @@ export function patchNextPreviewForDraft(): void {
 			if (!result || !res) return result;
 
 			if (draft.kind === 'off') {
-				appendSetCookie(res, clearedDraftCookie(isSecureRequest(req)));
+				appendSetCookie(res, clearedDraftCookie(!isLocalDraftRequest(req.headers ?? {})));
 				return result;
 			}
 			// A revalidation must regenerate published HTML, and a native preview
@@ -172,7 +165,7 @@ export function patchNextPreviewForDraft(): void {
 					.filter(Boolean)
 					.join('; ');
 				result.isDraftMode = true;
-				if (draft.fromParam) appendSetCookie(res, draftCookie(draft.pointer, isSecureRequest(req)));
+				if (draft.fromParam) appendSetCookie(res, draftCookie(draft.pointer, !isLocalDraftRequest(headers)));
 			} catch {
 				// A draft that cannot be set up degrades to published.
 			}

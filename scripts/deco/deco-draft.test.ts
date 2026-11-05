@@ -8,6 +8,7 @@ import {
 	draftFromRequest,
 	draftHostsFromHeaders,
 	isDraftHostAllowed,
+	isLocalDraftRequest,
 	parseDraftPointer,
 	previewApiOriginForHost,
 	resolveDraftDecofile,
@@ -177,6 +178,36 @@ describe('draft host gate', () => {
 
 	test('the kill switch still wins over the built-in hosts', () => {
 		expect(isDraftHostAllowed('torrafaststore.vtex.app', { DECO_ALLOWED_PREVIEW_HOSTS: 'none' })).toBe(false);
+	});
+
+	test('the store WebOps preview deploys are allowed, one DNS label only', () => {
+		const deploy = 'sfj-f88ac51--torrafaststore.preview.vtex.app';
+		expect(isDraftHostAllowed(deploy, {})).toBe(true);
+		expect(isDraftHostAllowed(deploy.toUpperCase(), {})).toBe(true);
+		expect(isDraftHostAllowed('torrafaststore.preview.vtex.app', {})).toBe(false);
+		expect(isDraftHostAllowed('--torrafaststore.preview.vtex.app', {})).toBe(false);
+		expect(isDraftHostAllowed('a.b--torrafaststore.preview.vtex.app', {})).toBe(false);
+		expect(isDraftHostAllowed('sfj-f88ac51--otherstore.preview.vtex.app', {})).toBe(false);
+		expect(isDraftHostAllowed(`${deploy}.evil.example.com`, {})).toBe(false);
+	});
+
+	test('the kill switch also wins over the WebOps preview deploys', () => {
+		expect(
+			isDraftHostAllowed('sfj-f88ac51--torrafaststore.preview.vtex.app', { DECO_ALLOWED_PREVIEW_HOSTS: 'none' }),
+		).toBe(false);
+	});
+
+	test('a request is local only when its client-facing host is', () => {
+		for (const host of ['localhost', 'localhost:3000', '127.0.0.1:3000', '[::1]:3000', 'loja.localhost:3000']) {
+			expect(isLocalDraftRequest({ host })).toBe(true);
+		}
+		for (const host of ['torrafaststore.vtex.app', 'localhost.example.com', 'evillocalhost', '127.0.0.1.example.com']) {
+			expect(isLocalDraftRequest({ host })).toBe(false);
+		}
+		expect(isLocalDraftRequest({})).toBe(false);
+		// A public hostname behind a local router, and the reverse, follow the client-facing one.
+		expect(isLocalDraftRequest({ host: 'localhost:3000', 'x-forwarded-host': 'torrafaststore.vtex.app' })).toBe(false);
+		expect(isLocalDraftRequest({ host: 'pod.internal', 'x-forwarded-host': 'localhost:3000' })).toBe(true);
 	});
 
 	test('candidates: first entry of the forwarded chain, then host', () => {
