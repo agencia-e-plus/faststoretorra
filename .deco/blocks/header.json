@@ -178,6 +178,14 @@
       {
         "label": {
           "highlightType": "regular",
+          "text": "Black Friday",
+          "url": "/black-friday"
+        },
+        "children": []
+      },
+      {
+        "label": {
+          "highlightType": "regular",
           "text": "Feminino",
           "url": "/feminino"
         },
