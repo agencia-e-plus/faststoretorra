@@ -7,58 +7,71 @@
  * a `middleware`/`proxy` or an `/api/*` route, so there is no place to enable
  * Next Preview Mode from the storefront itself.
  *
- * The seam that IS reachable: Next decides "serve from cache vs render fresh"
- * from `tryGetPreviewData(req, …)` — in `route-modules/pages/route-module.ts`'s
- * `prepare()`, `isDraftMode = previewData !== false`, and the pages handler only
- * computes an SSG `cacheKey` when `!isDraftMode`. So a non-`false` return
- * bypasses the SSG cache AND makes `getStaticProps` run per-request with that
- * value as `context.previewData`.
+ * The seam that IS reachable: the route module's `prepare()`, whose `isDraftMode`
+ * tells the pages handler to skip the SSG cache. Pages run from a precompiled
+ * runtime (`next/dist/compiled/next-server/pages.runtime.*.js`) holding private
+ * copies of `tryGetPreviewData` and its `req` memo symbol, so neither can be
+ * replaced from outside. We wrap `prepare()` on that runtime's class instead:
+ * for a valid `?__draft=<pointer>` on an allowed host it sets `isDraftMode` and
+ * adds real Preview Mode cookies to this request's headers. Render then validates
+ * them and passes `{ releaseId: <pointer> }` as `context.previewData`, which
+ * `@faststore/core`'s content service (`isBranchPreview` →
+ * `previewEntryBySlug({ branchId: <pointer> })`) hands to the CMS client patch.
  *
- * We monkey-patch that function (same technique the adapter uses for
- * `@vtex/client-cp`): when the request carries a valid `?__draft=<pointer>` on
- * an allowed host, we return a synthetic previewData `{ releaseId: <pointer> }`.
- * That flows through `@faststore/core`'s content service (`isBranchPreview` →
- * `previewEntryBySlug({ branchId: <pointer> })`) into the CMS client patch,
- * which resolves the pulled draft decofile. No `/api/preview`, no cookie
- * signing, no page rewrite — `?__draft=` is read directly, server-side.
+ * The cookies only live on the in-process request; they are never sent to the
+ * browser, which only carries `__deco_draft`.
  *
- * The pointer is also stamped onto the request via `SYMBOL_PREVIEW_DATA`, the
- * same per-request memo the original reads first — so whichever copy of
- * `tryGetPreviewData` the render path captured (route-module re-requires it per
- * request; `render.ts` caches it in a module local) returns the same draft.
+ * `scripts/deco/deco-draft-next.test.ts` runs this against a real Next build, so
+ * a Next upgrade that moves the seam fails there instead of silently serving
+ * published content.
  */
 
 import {
 	clearedDraftCookie,
 	draftCookie,
 	draftFromRequest,
-	draftHostFromHeaders,
+	draftHostsFromHeaders,
 	isDraftHostAllowed,
 	parseDraftPointer,
 } from './deco-draft';
 
 // Resolve the REAL Node require even when this module is webpack-bundled into
 // the Next server build (`__non_webpack_require__` is injected by webpack; the
-// `typeof` guard keeps it safe when running un-bundled). `require.cache` and
-// `require.resolve` below are the Node CommonJS registry Next itself uses for
-// its `dist/server/*` modules, which are externalised (never webpacked).
+// `typeof` guard keeps it safe when running un-bundled). Next externalises its
+// compiled runtime, so this loads the same instance the page's route module uses.
 declare const __non_webpack_require__: NodeRequire | undefined;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const nodeRequire: NodeRequire = typeof __non_webpack_require__ !== 'undefined' ? __non_webpack_require__ : require;
 
 const PATCH_KEY = Symbol.for('faststore.decoCms.nextPreviewPatch');
 
-const TRY_GET_PREVIEW_DATA = 'next/dist/server/api-utils/node/try-get-preview-data';
-const API_UTILS = 'next/dist/server/api-utils';
+// Picks the same runtime bundle the page's route module was built against.
+const PAGES_ROUTE_MODULE = 'next/dist/server/route-modules/pages/module.compiled';
+const JSON_WEB_TOKEN = 'next/dist/compiled/jsonwebtoken';
+const CRYPTO_UTILS = 'next/dist/server/crypto-utils';
+
+const COOKIE_NAME_PRERENDER_BYPASS = '__prerender_bypass';
+const COOKIE_NAME_PRERENDER_DATA = '__next_preview_data';
 
 type NodeReq = {
 	url?: string;
 	headers?: Record<string, string | string[] | undefined>;
 	socket?: { encrypted?: boolean };
-	[key: PropertyKey]: unknown;
 };
 type NodeRes = { getHeader(name: string): unknown; setHeader(name: string, value: unknown): void };
-type TryGetPreviewData = (req: NodeReq, res: NodeRes, options: unknown, multiZoneDraftMode?: boolean) => unknown;
+type PreviewProps = { previewModeId: string; previewModeSigningKey: string; previewModeEncryptionKey: string };
+type PrepareResult = {
+	isDraftMode?: boolean;
+	isOnDemandRevalidate?: boolean;
+	prerenderManifest: { preview: PreviewProps };
+};
+type Prepare = (
+	this: unknown,
+	req: NodeReq,
+	res: NodeRes | undefined,
+	options: unknown,
+) => Promise<PrepareResult | undefined>;
+type SignPreviewData = (data: object, preview: PreviewProps) => string;
 
 function appendSetCookie(res: NodeRes, cookie: string): void {
 	try {
@@ -83,87 +96,91 @@ function isSecureRequest(req: NodeReq): boolean {
 	return Boolean(req.socket?.encrypted);
 }
 
+function findPrepareOwner(start: object | null): { prepare: Prepare } | null {
+	for (let proto = start; proto; proto = Object.getPrototypeOf(proto)) {
+		if (Object.prototype.hasOwnProperty.call(proto, 'prepare')) return proto as { prepare: Prepare };
+	}
+	return null;
+}
+
 /**
- * Install the `tryGetPreviewData` monkey-patch. Idempotent, best-effort: any
- * failure leaves Next untouched (draft preview simply stays off) rather than
- * breaking page rendering.
+ * Install the `prepare()` wrapper. Idempotent, best-effort: any failure leaves
+ * Next untouched (draft preview simply stays off) rather than breaking page
+ * rendering.
  */
 export function patchNextPreviewForDraft(): void {
 	const globalState = globalThis as typeof globalThis & Record<PropertyKey, unknown>;
 	if (globalState[PATCH_KEY]) return;
 
 	try {
-		const modPath = nodeRequire.resolve(TRY_GET_PREVIEW_DATA);
-		// Ensure the module is loaded so it has a `require.cache` entry to swap.
-		nodeRequire(modPath);
-		const cacheEntry = nodeRequire.cache?.[modPath];
-		if (!cacheEntry) {
-			console.warn('[deco-cms] Next preview module not in require.cache; ?__draft= disabled');
+		const { PagesRouteModule } = nodeRequire(PAGES_ROUTE_MODULE) as { PagesRouteModule?: { prototype: object } };
+		const owner = findPrepareOwner(PagesRouteModule?.prototype ?? null);
+		if (!owner) {
+			console.warn('[deco-cms] Next route module has no prepare(); ?__draft= disabled');
 			return;
 		}
 
-		const origExports = cacheEntry.exports as Record<string, unknown>;
-		const origFn = origExports.tryGetPreviewData as TryGetPreviewData | undefined;
-		if (typeof origFn !== 'function') {
-			console.warn('[deco-cms] tryGetPreviewData not found; ?__draft= disabled');
-			return;
-		}
+		const jwt = nodeRequire(JSON_WEB_TOKEN) as { sign(payload: object, key: string, options: object): string };
+		const { encryptWithSecret } = nodeRequire(CRYPTO_UTILS) as {
+			encryptWithSecret(secret: Buffer, data: string): string;
+		};
+		const signPreviewData: SignPreviewData = (data, preview) =>
+			jwt.sign(
+				{ data: encryptWithSecret(Buffer.from(preview.previewModeEncryptionKey), JSON.stringify(data)) },
+				preview.previewModeSigningKey,
+				{ algorithm: 'HS256' },
+			);
 
-		const { SYMBOL_PREVIEW_DATA } = nodeRequire(API_UTILS) as { SYMBOL_PREVIEW_DATA: symbol };
-
-		const wrapped: TryGetPreviewData = (req, res, options, multiZoneDraftMode) => {
+		const original = owner.prepare;
+		owner.prepare = async function prepare(req, res, options) {
+			// Read before `prepare()`, which normalizes the request URL.
+			let draft: ReturnType<typeof draftFromRequest> = { kind: 'none' };
 			try {
-				// Mirror the original's per-request memo.
-				if (SYMBOL_PREVIEW_DATA in req) return req[SYMBOL_PREVIEW_DATA];
-
-				const draft = draftFromRequest(req?.url ?? '', req?.headers?.cookie as string | undefined);
-				if (draft.kind === 'off') {
-					appendSetCookie(res, clearedDraftCookie());
-					// fall through → published render
-				} else if (
-					draft.kind === 'pointer' &&
-					parseDraftPointer(draft.pointer) &&
-					isDraftHostAllowed(draftHostFromHeaders(req?.headers ?? {}))
-				) {
-					if (draft.fromParam) appendSetCookie(res, draftCookie(draft.pointer, isSecureRequest(req)));
-					// Synthetic previewData: `releaseId` is what @faststore/core maps to
-					// the CMS `branchId`, which the client patch reads as the draft pointer.
-					const data = { releaseId: draft.pointer };
-					try {
-						Object.defineProperty(req, SYMBOL_PREVIEW_DATA, {
-							value: data,
-							enumerable: false,
-							configurable: true,
-						});
-					} catch {
-						// Non-extensible request — returning `data` still drives THIS call.
-					}
-					return data;
-				}
+				draft = draftFromRequest(req?.url ?? '', req?.headers?.cookie as string | undefined);
 			} catch {
-				// Any parsing/validation error → behave exactly like vanilla Next.
+				// Any parsing error → behave exactly like vanilla Next.
 			}
-			return origFn(req, res, options, multiZoneDraftMode);
+
+			const result = await original.call(this, req, res, options);
+			if (!result || !res) return result;
+
+			if (draft.kind === 'off') {
+				appendSetCookie(res, clearedDraftCookie(isSecureRequest(req)));
+				return result;
+			}
+			// A revalidation must regenerate published HTML, and a native preview
+			// session already has its data memoized on `req`.
+			if (draft.kind !== 'pointer' || result.isDraftMode || result.isOnDemandRevalidate) return result;
+
+			try {
+				const headers = req.headers ?? {};
+				if (
+					!parseDraftPointer(draft.pointer) ||
+					!draftHostsFromHeaders(headers).some((h) => isDraftHostAllowed(h))
+				) {
+					return result;
+				}
+				const { preview } = result.prerenderManifest;
+				// `releaseId` is what @faststore/core maps to the CMS `branchId`, which
+				// the client patch reads as the draft pointer.
+				const token = signPreviewData({ releaseId: draft.pointer }, preview);
+				headers.cookie = [
+					headers.cookie,
+					`${COOKIE_NAME_PRERENDER_BYPASS}=${preview.previewModeId}`,
+					`${COOKIE_NAME_PRERENDER_DATA}=${token}`,
+				]
+					.filter(Boolean)
+					.join('; ');
+				result.isDraftMode = true;
+				if (draft.fromParam) appendSetCookie(res, draftCookie(draft.pointer, isSecureRequest(req)));
+			} catch {
+				// A draft that cannot be set up degrades to published.
+			}
+			return result;
 		};
 
-		// The export is a non-configurable getter, so it can't be redefined in
-		// place. Swap the whole module.exports for a copy that keeps every other
-		// export and replaces just `tryGetPreviewData`. `route-module` re-requires
-		// this module per request, so the swap takes effect on the next call.
-		const descriptors = Object.getOwnPropertyDescriptors(origExports);
-		delete descriptors.tryGetPreviewData;
-		const newExports: Record<string, unknown> = {};
-		Object.defineProperties(newExports, descriptors);
-		Object.defineProperty(newExports, 'tryGetPreviewData', {
-			value: wrapped,
-			enumerable: true,
-			configurable: true,
-			writable: true,
-		});
-		cacheEntry.exports = newExports;
-
 		globalState[PATCH_KEY] = true;
-		console.log('[deco-cms] patched Next tryGetPreviewData for ?__draft= fast preview');
+		console.log('[deco-cms] patched Next route module prepare() for ?__draft= fast preview');
 	} catch (error) {
 		console.warn('[deco-cms] could not patch Next preview for ?__draft=:', error);
 	}
