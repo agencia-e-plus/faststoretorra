@@ -9,7 +9,7 @@
     },
     {
       "__resolveType": "site/sections/EmailCapture.tsx",
-      "skipLazyLoadingSection": true,
+      "skipLazyLoadingSection": false,
       "campaigns": [
         {
           "active": true,
