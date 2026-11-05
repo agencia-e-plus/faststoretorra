@@ -22,6 +22,7 @@ import { Footer } from './sections/footer';
 import { Header } from './sections/header';
 import { CodePlayer } from './sections/code-player';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
+import { EmailCapture } from './sections/email-capture';
 import { Newsletter } from './sections/newsletter';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
 import { Loader } from './ui/Loader';
@@ -120,6 +121,7 @@ export default {
 	StaticBreadcrumb,
 	AboutUs,
 	Newsletter,
+	EmailCapture,
 	ContactUs,
 	ExchangesAndReturns,
 	BannerCompreERetire,
