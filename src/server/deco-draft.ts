@@ -12,7 +12,7 @@
  * This module is the framework-agnostic half: token parsing, origin
  * validation, fetching, and version caching. Wiring a resolved draft into a
  * FastStore request is done by the adapter (src/server/deco-cms-adapter.ts):
- * the `tryGetPreviewData` patch reads `?__draft=` off the request and the CMS
+ * the route-module patch reads `?__draft=` off the request and the CMS
  * client patch resolves the pulled draft.
  *
  * Host-scoped: only requests whose host is in the built-in allowlist
@@ -175,6 +175,9 @@ const DEPLOY_HASH_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/;
  */
 const BUILT_IN_ALLOWED_PREVIEW_HOSTS = ['torrafaststore.vtex.app', 'faststore.lojastorra.com.br'];
 
+/** Suffix of this store's per-deploy WebOps previews (`<deploy>--torrafaststore.preview.vtex.app`). */
+const WEBOPS_PREVIEW_SUFFIX = '--torrafaststore.preview.vtex.app';
+
 function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: string | null } {
 	const fromEnv = (env.DECO_ALLOWED_PREVIEW_HOSTS ?? '')
 		.split(',')
@@ -193,11 +196,9 @@ function previewConfig(env: EnvLike): { hosts: string[]; deployPreviewPrefix: st
 	};
 }
 
-function matchesDeployPreview(host: string, prefix: string | null): boolean {
-	if (!prefix) return false;
-	if (!host.startsWith(prefix) || !host.endsWith(DEPLOY_PREVIEW_SUFFIX)) return false;
-	const hash = host.slice(prefix.length, -DEPLOY_PREVIEW_SUFFIX.length);
-	return DEPLOY_HASH_RE.test(hash);
+function matchesDeployPreview(host: string, prefix: string, suffix: string): boolean {
+	if (!host.startsWith(prefix) || !host.endsWith(suffix)) return false;
+	return DEPLOY_HASH_RE.test(host.slice(prefix.length, -suffix.length));
 }
 
 function readAllowedHosts(env: EnvLike): string[] {
@@ -209,7 +210,13 @@ export function isDraftHostAllowed(host: string | null | undefined, env: EnvLike
 	if (!host) return false;
 	const h = host.trim().toLowerCase();
 	const cfg = previewConfig(env);
-	return cfg.hosts.includes(h) || matchesDeployPreview(h, cfg.deployPreviewPrefix);
+	// An empty list means the `none` kill switch, which also covers the deploy previews.
+	if (cfg.hosts.length === 0) return false;
+	return (
+		cfg.hosts.includes(h) ||
+		matchesDeployPreview(h, '', WEBOPS_PREVIEW_SUFFIX) ||
+		(cfg.deployPreviewPrefix !== null && matchesDeployPreview(h, cfg.deployPreviewPrefix, DEPLOY_PREVIEW_SUFFIX))
+	);
 }
 
 /** True when any host is allowed to preview. A cheap read to gate before touching the network. */
@@ -357,20 +364,49 @@ export function draftFromRequest(url: string, cookieHeader: string | null | unde
 	return { kind: 'none' };
 }
 
-/** The request host to gate on, honouring the standard forwarding header. */
-export function draftHostFromHeaders(headers: Record<string, string | string[] | undefined>): string | null {
-	const pick = (v: string | string[] | undefined): string | null => (Array.isArray(v) ? (v[0] ?? null) : (v ?? null));
-	return pick(headers['x-forwarded-host']) ?? pick(headers.host);
+/**
+ * The hosts a request may be addressed to, most specific first. The CDN and the
+ * platform router can each rewrite either header, so the gate accepts a match on
+ * any of them; `x-forwarded-host` may be a comma-separated proxy chain whose first
+ * entry is the client-facing host.
+ */
+export function draftHostsFromHeaders(headers: Record<string, string | string[] | undefined>): string[] {
+	const pick = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v);
+	return [pick(headers['x-forwarded-host'])?.split(',')[0]?.trim(), pick(headers.host)?.trim()].filter(
+		(h): h is string => Boolean(h),
+	);
+}
+
+/**
+ * Whether the client-facing host is a local dev one. The cookie attributes hang
+ * on this rather than on `x-forwarded-proto`, because the VTEX proxy chain does
+ * not report https to the app even when the browser is on https.
+ */
+export function isLocalDraftRequest(headers: Record<string, string | string[] | undefined>): boolean {
+	const [host] = draftHostsFromHeaders(headers);
+	if (!host) return false;
+	const name = (host.startsWith('[') ? host.slice(0, host.indexOf(']') + 1) : host.split(':')[0]).toLowerCase();
+	return name === 'localhost' || name === '127.0.0.1' || name === '[::1]' || name.endsWith('.localhost');
+}
+
+/**
+ * Attributes for the persistence cookie. Studio renders the preview in a
+ * cross-site iframe, where a `SameSite=Lax` cookie is never sent, so navigation
+ * inside the frame would drop out of the draft. `SameSite=None` requires
+ * `Secure`; `Partitioned` keeps it working where third-party cookies are blocked.
+ * Plain http (local dev) is same-site and cannot use any of those.
+ */
+function draftCookieAttrs(secure: boolean): string[] {
+	const attrs = ['Path=/', 'HttpOnly'];
+	return secure ? [...attrs, 'SameSite=None', 'Secure', 'Partitioned'] : [...attrs, 'SameSite=Lax'];
 }
 
 /** Build a `Set-Cookie` header value persisting the pointer for navigation. */
 export function draftCookie(pointer: string, secure: boolean): string {
-	const attrs = ['Path=/', 'HttpOnly', 'SameSite=Lax'];
-	if (secure) attrs.push('Secure');
-	return `${DRAFT_COOKIE_NAME}=${encodeURIComponent(pointer)}; ${attrs.join('; ')}`;
+	return `${DRAFT_COOKIE_NAME}=${encodeURIComponent(pointer)}; ${draftCookieAttrs(secure).join('; ')}`;
 }
 
-/** Build a `Set-Cookie` header value clearing the persistence cookie. */
-export function clearedDraftCookie(): string {
-	return `${DRAFT_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`;
+/** Build a `Set-Cookie` header value clearing the persistence cookie; attributes must match the one it replaces. */
+export function clearedDraftCookie(secure: boolean): string {
+	return `${DRAFT_COOKIE_NAME}=; ${draftCookieAttrs(secure).join('; ')}; Max-Age=0`;
 }
