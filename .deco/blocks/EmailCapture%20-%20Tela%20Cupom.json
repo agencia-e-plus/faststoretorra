@@ -41,6 +41,9 @@
       "paths": [
         {
           "path": "/model-page"
+        },
+        {
+          "path": "/cupons-torra-teste-modal"
         }
       ]
     }
