@@ -51,6 +51,7 @@ export const Header = memo((props: HeaderProps) => {
 		<Section
 			{...sectionProps}
 			className="group/header border-primary-500 z-header"
+			data-global-chrome="header"
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
 			{!disableTrinioCheckout && <TrinioCheckoutProvider />}
