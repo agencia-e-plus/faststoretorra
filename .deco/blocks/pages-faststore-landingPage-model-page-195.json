@@ -46,7 +46,12 @@
           "images": {
             "desktop": "https://decoims.com/lojastorra-2/2026/11/72cac9ba-6bc4-44bf-9f8e-433c15907aed-camiseta-torra-day_v2.png",
             "mobile": "https://decoims.com/lojastorra-2/2026/11/840275e3-25d3-4391-aa2c-ac9fdca83e24-camiseta-torra-day_v2.png"
-          }
+          },
+          "paths": [
+            {
+              "path": "/model-page"
+            }
+          ]
         }
       ]
     },
