@@ -16,13 +16,14 @@ input EmailLeadIntegrationInput {
 	fieldUtmCampaign: String
 	fieldUtmTerm: String
 	fieldUtmContent: String
+	eventDefinitionKey: String
 }
 
 input EmailLeadInput {
 	email: String!
 	campaignId: String!
 	"""
-	Destino: googleSheets | salesforce.
+	Destino: googleSheets | salesforce | salesforceMarketingCloud.
 	"""
 	destination: String!
 	config: EmailLeadIntegrationInput

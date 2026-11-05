@@ -74,6 +74,35 @@ export interface SalesforceIntegration {
 	fieldUtmContent?: string;
 }
 
+/** @title Salesforce Marketing Cloud */
+export interface SalesforceMarketingCloudIntegration {
+	/**
+	 * @title Destino
+	 * @readOnly
+	 * @default salesforceMarketingCloud
+	 */
+	destination: 'salesforceMarketingCloud';
+	/**
+	 * @title Event Definition Key (opcional)
+	 * @description Chave do API Event do Journey Builder. Vazio = usa a chave configurada no servidor (EMAIL_CAPTURE_SFMC_*).
+	 */
+	eventDefinitionKey?: string;
+	/** @title Coluna: página de origem */
+	fieldPageOrigin?: string;
+	/** @title Coluna: URL */
+	fieldUrl?: string;
+	/** @title Coluna: UTM Source */
+	fieldUtmSource?: string;
+	/** @title Coluna: UTM Medium */
+	fieldUtmMedium?: string;
+	/** @title Coluna: UTM Campaign */
+	fieldUtmCampaign?: string;
+	/** @title Coluna: UTM Term */
+	fieldUtmTerm?: string;
+	/** @title Coluna: UTM Content */
+	fieldUtmContent?: string;
+}
+
 /** @title {{{id}}} */
 export interface Campaign {
 	/**
@@ -209,7 +238,7 @@ export interface Campaign {
 	 */
 	recurrence?: 'always' | '1d' | '7d' | '30d' | 'never';
 	/** @title Integração */
-	integration: GoogleSheetsIntegration | SalesforceIntegration;
+	integration: GoogleSheetsIntegration | SalesforceIntegration | SalesforceMarketingCloudIntegration;
 }
 
 /**

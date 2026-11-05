@@ -184,7 +184,64 @@ const salesforce: LeadIntegration = {
 	},
 };
 
+/**
+ * Salesforce Marketing Cloud (Journey Builder API Event). Dispara o evento configurado, que grava
+ * o lead na Data Extension vinculada (colunas EMAIL, NOME, DT_ENTRADA). Credenciais em env vars do
+ * servidor: EMAIL_CAPTURE_SFMC_CLIENT_ID, EMAIL_CAPTURE_SFMC_CLIENT_SECRET,
+ * EMAIL_CAPTURE_SFMC_AUTH_URL, EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY
+ * e EMAIL_CAPTURE_SFMC_ACCOUNT_ID (opcional, MID da Business Unit). A chave do evento pode ser
+ * sobrescrita pelo CMS. Colunas extras (UTMs/origem) são mapeadas pelos mesmos campos do Salesforce.
+ */
+const MARKETING_CLOUD_URL = /^https:\/\/[\w-]+\.(auth|rest)\.marketingcloudapis\.com\//;
+
+const salesforceMarketingCloud: LeadIntegration = {
+	async send(lead, config) {
+		const env = process.env;
+		const clientId = env.EMAIL_CAPTURE_SFMC_CLIENT_ID?.trim();
+		const clientSecret = env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET?.trim();
+		const authUrl = env.EMAIL_CAPTURE_SFMC_AUTH_URL?.trim() ?? '';
+		const eventsUrl = env.EMAIL_CAPTURE_SFMC_EVENTS_URL?.trim() ?? '';
+		const accountId = env.EMAIL_CAPTURE_SFMC_ACCOUNT_ID?.trim();
+		const eventDefinitionKey = config.eventDefinitionKey?.trim() || env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY?.trim();
+		if (!clientId || !clientSecret || !eventDefinitionKey) {
+			throw new Error('Marketing Cloud: credenciais não configuradas');
+		}
+		if (!MARKETING_CLOUD_URL.test(authUrl) || !MARKETING_CLOUD_URL.test(eventsUrl)) {
+			throw new Error('Marketing Cloud: URLs inválidas');
+		}
+
+		const auth = (await (
+			await request(authUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					grant_type: 'client_credentials',
+					client_id: clientId,
+					client_secret: clientSecret,
+					...(accountId ? { account_id: accountId } : {}),
+				}),
+			})
+		).json()) as { access_token?: string };
+		if (!auth.access_token) throw new Error('Marketing Cloud: token não retornado');
+
+		await request(eventsUrl, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${auth.access_token}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				ContactKey: lead.email,
+				EventDefinitionKey: eventDefinitionKey,
+				Data: {
+					EMAIL: lead.email,
+					DT_ENTRADA: lead.capturedAt,
+					...salesforceFields(lead, config),
+				},
+			}),
+		});
+	},
+};
+
 export const LEAD_INTEGRATIONS: Record<EmailCaptureDestination, LeadIntegration> = {
 	googleSheets,
 	salesforce,
+	salesforceMarketingCloud,
 };
