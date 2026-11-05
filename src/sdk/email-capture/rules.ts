@@ -4,7 +4,7 @@
  */
 
 export type EmailCaptureRecurrence = 'always' | '1d' | '7d' | '30d' | 'never';
-export type EmailCaptureDestination = 'googleSheets' | 'salesforce';
+export type EmailCaptureDestination = 'googleSheets' | 'salesforce' | 'salesforceMarketingCloud';
 
 export interface EmailCaptureLockRule {
 	id: string;

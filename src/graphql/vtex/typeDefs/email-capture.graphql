@@ -22,7 +22,7 @@ input EmailLeadInput {
 	email: String!
 	campaignId: String!
 	"""
-	Destino: googleSheets | salesforce.
+	Destino: googleSheets | salesforce | salesforceMarketingCloud.
 	"""
 	destination: String!
 	config: EmailLeadIntegrationInput
