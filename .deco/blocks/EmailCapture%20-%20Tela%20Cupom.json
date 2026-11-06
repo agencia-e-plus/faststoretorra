@@ -29,7 +29,7 @@
       "recurrence": "30d",
       "integration": {
         "destination": "salesforceMarketingCloud",
-        "eventDefinitionKey": "vzq7mdbvvt5bky7k8qowjvjg"
+        "eventDefinitionKey": ""
       },
       "id": "lead_cupom",
       "images": {
