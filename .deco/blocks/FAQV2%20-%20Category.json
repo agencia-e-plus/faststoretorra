@@ -650,6 +650,51 @@
         "matchers": [
           {
             "matcherType": "url",
+            "urlRegex": "/basicos$"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "question": "O que são as roupas básicas da Torra?",
+          "answer": "<p><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">São peças sem muitos detalhes, em cores neutras e modelagens atemporais, pensadas para combinar facilmente com outras roupas do seu guarda-roupa, sem sair de moda.&nbsp;</span></p>"
+        },
+        {
+          "question": "A Torra tem básicos plus size? ",
+          "answer": "<p><span style=\"font-size: 16px; color: rgb(255, 255, 255);\">Sim! A linha básicos plus size segue a mesma proposta de simplicidade e conforto das demais coleções, com modelagens pensadas para valorizar cada corpo.</span></p>"
+        },
+        {
+          "question": "Como usar peças básicas sem parecer sem estilo?",
+          "answer": "<p><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">O segredo é a combinação: use acessórios, calçados diferentes e camadas — como jaquetas e blazers — para dar personalidade a um look montado só com peças básicas.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais formas de pagamento posso usar para comprar básicos na Torra?",
+          "answer": "<p><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">As compras podem ser feitas em até 10 vezes sem juros com o Cartão Torra, além de outras formas de pagamento como cartões de crédito e com desconto no Pix. Consulte nossa </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW177445654 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\"><u>política de pagamento</u></span></a><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "Como faço para trocar uma peça básica comprada na Torra?",
+          "answer": "<p><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">As trocas podem ser feitas seguindo as orientações da </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW142015680 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">, disponível no site, ou diretamente em uma das lojas físicas mais próximas de você.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais são as opções de frete e entrega do site da Torra? ",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Veja as opções de frete, entrega ou retirada disponíveis:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Frete e entrega para todo o território nacional.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW170749330 BCX0\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 12pt;\"><u>Clique e Retire</u></span></a><span style=\"font-size: 12pt;\">: compre online e retire gratuitamente na loja da Torra mais perto de você.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Consulte as </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW170749330 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 12pt;\"><u>Política de Entrega</u></span></a><span style=\"font-size: 12pt;\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "O site Lojas Torra é seguro?",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas, calçados, cama, mesa e banho, além de itens e decoração.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Nós temos mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 12pt;\"><u>https://www.lojastorra.com.br/</u></span></a><span style=\"font-size: 12pt;\"> ou baixe o aplicativo oficial </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW78270831 BCX0\" href=\"https://www.lojastorra.com.br/app-torra?is_retargeting=true&amp;source_caller=ui&amp;shortlink=6o8muno3&amp;c=Baixe%20o%20App%20-%20Home%20Inferior&amp;pid=QR_code&amp;deep_link_value=torratorra%3A%2F%2F&amp;af_xp=qr\"><span style=\"font-size: 12pt;\"><u>aqui</u></span></a><span style=\"font-size: 12pt;\"> e garanta compras ainda mais seguras.</span></p>"
+        },
+        {
+          "question": "Onde consigo atendimento sobre uma compra online? ",
+          "answer": "<p><span style=\"font-size: 12pt;\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido, os produtos ou ajudar com algum problema.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Telefone: (11) 4020-9766 - Opção 2&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 12pt;\">lojavirtual@lojastorra.com.br</span></a><span style=\"font-size: 12pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 12pt;\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW215395501 BCX0\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 12pt;\"><u>Fale Conosco</u></span></a><span style=\"font-size: 12pt;\">.&nbsp;</span></p>"
+        }
+      ],
+      "title": "FAQ – Basicos | Lojas Torra"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
             "urlRegex": "/infantil/meninos--4---8-anos-/calcas$"
           }
         ]
