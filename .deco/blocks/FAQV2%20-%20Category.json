@@ -589,6 +589,51 @@
         "matchers": [
           {
             "matcherType": "url",
+            "urlRegex": "/calcados$"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "question": "Quais tamanhos de calçados a Torra oferece?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Torra trabalha com uma ampla faixa de numerações<u> que vai do 17 ao 44</u>, tanto para adultos quanto para crianças e bebês, variando conforme o modelo e a categoria do calçado.&nbsp;</span></p>"
+        },
+        {
+          "question": "A Torra tem calçados infantis com personagens?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Sim! A seleção infantil conta com tênis, sandálias e chinelos oficiais de personagens queridinhos, como Heróis da&nbsp; Marvel, Hello Kitty, Stitch e outros personagens favoritos da Disney e muitos outros.&nbsp;</span></p>"
+        },
+        {
+          "question": "Como faço para trocar um calçado comprado na Torra? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As trocas podem ser feitas seguindo as orientações da </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW165951588 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">, em até 30 dias, ou diretamente em uma das lojas físicas mais próximas de você.</span></p>"
+        },
+        {
+          "question": "A Torra tem calçados de marcas conhecidas?",
+          "answer": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">Sim! Além da linha própria Torra, a seção de calçados conta com marcas como Havaianas, Vizzano, Olympikus, Nike, Lacoste, Rider, Ipanema e muitas outras.</span></p>"
+        },
+        {
+          "question": "Quais formas de pagamento posso usar para comprar calçados na Torra? ",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Com a Torra você pode comprar os produtos da linha de calçados e ainda aproveitar as condições facilitadas para pagamento:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 10x sem juros no Cartão Torra.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 6x sem juros em outros cartões de crédito.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Desconto no pagamento com Pix.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">PicPay.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira as condições completas em nossa </span><span style=\"font-size: 11pt; color: rgb(209, 52, 56);\"><s>Política de Pagamento</s></span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink TrackedChange TrackChangeHyperlinkInstruction SCXW225572097 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 11pt; color: rgb(245, 245, 245) !important;\"><u>Política de Pagamento</u></span></a><span style=\"font-size: 11pt;\">.</span><span style=\"font-size: 11pt; color: rgb(209, 52, 56);\">&nbsp;</span></p>"
+        },
+        {
+          "question": "Posso trocar a roupa que comprei no site da Torra?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim, você pode trocar as roupas compradas no site da Torra. Você pode solicitar o envio pelos Correios pelo site ou trocar em uma loja física da Torra. A troca é gratuita e o prazo é de 30 dias após o recebimento do pedido.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW160035792 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique aqui para solicitar uma troca ou devolução.</u></span></a><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte a </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW160035792 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 11pt;\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "O site Lojas Torra é seguro?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim! O site e o aplicativo da Torra são seguros para comprar calçados masculinos, femininos e infantis, além dos demais produtos.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Nós temos mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 11pt;\">https://www.lojastorra.com.br/</span></a><span style=\"font-size: 11pt;\"> ou baixe o aplicativo oficial &lt; </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW17047134 BCX0\" href=\"https://www.lojastorra.com.br/app-torra\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>aqui </u></span></a><span style=\"font-size: 11pt;\">&gt;&nbsp; e garanta compras ainda mais seguras.</span></p>"
+        },
+        {
+          "question": "Onde consigo atendimento sobre uma compra online?",
+          "answer": "<p><span style=\"font-size: 11pt;\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido, os produtos ou ajudar com algum problema.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Telefone: (11) 4020-9766 - Opção 2&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 11pt;\">lojavirtual@lojastorra.com.br</span></a><span style=\"font-size: 11pt;\">&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW97459034 BCX0\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 11pt;\">.</span></p>"
+        }
+      ],
+      "title": "FAQ – Calçados | Lojas Torra"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
             "urlRegex": "/jeans/infantil--4--8-anos--jeans$"
           }
         ]
@@ -667,7 +712,8 @@
       ],
       "description": "",
       "title": "FAQ –  Jeans | Lojas Torra"
-    }
+    },
+    {}
   ],
   "__resolveType": "site/sections/FAQV2.tsx",
   "name": "FAQV2 - Category",
