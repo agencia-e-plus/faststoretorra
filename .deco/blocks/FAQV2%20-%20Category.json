@@ -232,6 +232,55 @@
         "matchers": [
           {
             "matcherType": "url",
+            "urlRegex": "/casa$"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "question": "Quais tamanhos de roupa de cama a Torra oferece? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Torra trabalha com roupas de cama para os tamanhos solteiro, casal, queen e king, além de opções para berço na linha infantil.&nbsp;</span></p>"
+        },
+        {
+          "question": "A moda plus size da Torra segue as mesmas tendências das demais coleções? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Sim! As peças plus size seguem as mesmas tendências das coleções tradicionais, sempre com modelagens pensadas para valorizar cada corpo.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais materiais são usados nos produtos de cama, mesa e banho da Torra? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A seleção conta com tecidos como algodão, microfibra, poliéster e viscose, sempre escolhidos para oferecer conforto e durabilidade no dia a dia.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais formas de pagamento posso usar para comprar produtos para casa na Torra? ",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">A Torra oferece formas flexíveis de pagamento para a categoria Casa e você pode escolher o que for melhor para a sua organização pessoal:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 10x sem juros no Cartão Torra.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 6x sem juros em outros cartões de crédito.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Desconto no pagamento com Pix.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">PicPay.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira as condições completas em nossa Política de Pagamento.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais são as opções de frete e entrega do site da Torra?",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Veja as opções de frete, entrega ou retirada disponíveis:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete e entrega para todo o território nacional.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW152943654 BCX0\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique e Retire:</u></span></a><span style=\"font-size: 11pt;\"> compre online e retire gratuitamente na loja da Torra mais perto de você.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte as </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW152943654 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Entrega</u></span></a><span style=\"font-size: 11pt;\">.</span></p>"
+        },
+        {
+          "question": "Como faço para trocar um produto de casa comprado na Torra? ",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Sim, você pode trocar as roupas compradas no site da Torra. Você pode solicitar o envio pelos Correios pelo site ou trocar em uma loja física da Torra. A troca é gratuita e o prazo é de 30 dias após o recebimento do pedido.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW255512687 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique aqui para solicitar uma troca ou devolução.</u></span></a><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte a </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW255512687 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 11pt;\">.</span></p>"
+        },
+        {
+          "question": "O site Lojas Torra é seguro?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas plus size e demais produtos incríveis.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">São mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 11pt;\">https://www.lojastorra.com.br/</span></a><span style=\"font-size: 11pt;\"> ou baixe o aplicativo oficial &lt;</span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW20361271 BCX0\" href=\"https://www.lojastorra.com.br/app-torra\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u> aqui </u></span></a><span style=\"font-size: 11pt;\">&gt;&nbsp; e garanta compras ainda mais seguras.&nbsp;</span></p>"
+        },
+        {
+          "question": "Onde consigo atendimento sobre uma compra online? ",
+          "answer": "<p><span style=\"font-size: 11pt;\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido de produtos Plus Size:&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Telefone: (11) 4020-9766 - Opção 2&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 11pt;\">lojavirtual@lojastorra.com.br</span></a><span style=\"font-size: 11pt;\">&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW52744970 BCX0\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 11pt;\">.</span></p>"
+        },
+        {
+          "question": "Compre itens para Casa e Decoração na Torra",
+          "answer": "<p><span style=\"font-size: 11pt;\">Na Torra, você encontra variedade de produtos para casa, escolhidos para deixar cada ambiente mais bonito e aconchegante, com o preço baixo que todo mundo conhece e ama.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">São itens para todos os cômodos e estilos: tem jogo de cama, edredom e cobertor para o quarto, toalhas e tapetes para o banheiro, toalhas de mesa e jogos de lugar americano para a cozinha, além de almofadas, mantas, cortinas e uma linha infantil com os personagens que a criançada adora.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Além disso, quem compra online, pelo site ou pelo APP, conta com mais benefícios: pagamento em até 10x sem juros no Cartão Torra, trocas disponíveis em até 30 dias e diversas opções de entrega e retirada, como o Clique e Retire, que é gratuito.</span></p>"
+        }
+      ],
+      "title": "FAQ – Casa | Lojas Torra"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
             "urlRegex": "/infantil/juvenil-masculino--10---16-anos-/moda-praia$"
           }
         ]
