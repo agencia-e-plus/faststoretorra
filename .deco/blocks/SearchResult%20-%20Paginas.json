@@ -104,8 +104,8 @@
           }
         ]
       },
-      "title": "Novidades",
-      "description": "<p>Confira todas as novidades que a Lojas Torra oferece para você. Navegue pela nossa página de Novidades e encontre tudo que precisa em roupas, lingeries, calçados e itens para casa. Faça como os clientes que já amam a Lojas Torra e compre agora!</p>",
+      "title": "Novidades em Moda Feminina, Masculina, Infantil e Decoração ",
+      "description": "<p><span style=\"font-size: 13.3333px; color: rgb(255, 255, 255);\">Confira tudo em Novidades Torra. Aqui você encontra os melhores produtos da moda feminina, masculina, infantil e novidades para a sua casa! Compre online pelo melhor preço! Acesse!</span></p>",
       "showMore": true
     },
     {
@@ -185,5 +185,6 @@
       "label": "Moda Íntima"
     }
   ],
-  "name": "SearchResult - Paginas"
+  "name": "SearchResult - Paginas",
+  "priceFilter": "ranges"
 }
