@@ -59,7 +59,9 @@
           "title": "OUTLET FEMININO",
           "description": "<p>Ofertas em acessórios, calçados e roupas femininas. Preço baixo e design moderno para renovar o guarda-roupa. Compre agora!</p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
