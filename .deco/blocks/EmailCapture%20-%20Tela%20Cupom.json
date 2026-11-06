@@ -28,10 +28,8 @@
       },
       "recurrence": "30d",
       "integration": {
-        "destination": "salesforce",
-        "mode": "api",
-        "objectType": "Lead",
-        "leadSource": "Site"
+        "destination": "salesforceMarketingCloud",
+        "eventDefinitionKey": "vzq7mdbvvt5bky7k8qowjvjg"
       },
       "id": "lead_cupom",
       "images": {
