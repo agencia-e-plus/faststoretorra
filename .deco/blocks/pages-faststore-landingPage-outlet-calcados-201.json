@@ -240,7 +240,8 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "footer",
