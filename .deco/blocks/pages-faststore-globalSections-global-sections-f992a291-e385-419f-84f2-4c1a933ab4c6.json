@@ -53,27 +53,6 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2025-11-27T13:00:00Z",
-                "end": "2025-12-01T02:59:00Z"
-              },
-              {
-                "matcherType": "cluster",
-                "id": "5413"
-              }
-            ]
-          },
-          "label": "Oferta Black 🔥",
-          "bgColor": "#000000",
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
                 "start": "2026-10-26T12:00:00.000Z",
                 "end": "2026-11-02T02:59:00.000Z"
               },
@@ -166,6 +145,50 @@
             ]
           },
           "label": "50% OFF na 2ª Peça🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-16T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6045"
+              }
+            ]
+          },
+          "label": "Oferta Black🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-16T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6030"
+              }
+            ]
+          },
+          "label": "2 por R$99,99🔥",
           "bgColor": "#000000",
           "color": "#ffffff",
           "position": "top-left",
