@@ -118,7 +118,9 @@
           "title": "OUTLET CALÇADOS",
           "description": "<p>Encontre sapatos para você e a sua família. Aproveite a excelente qualidade dos calçados e economize com a promoção. Compre agora!</p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
