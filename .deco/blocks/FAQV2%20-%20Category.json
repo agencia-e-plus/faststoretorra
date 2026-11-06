@@ -556,6 +556,63 @@
         "matchers": [
           {
             "matcherType": "url",
+            "urlRegex": "/infantil$"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "question": "Quais faixas etárias a moda infantil da Torra atende?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Torra tem roupinhas para bebês de 1 a 12 meses e de 0 a 3 anos, crianças de 4 a 8 anos e adolescentes de 10 a 16 anos, tanto para meninas quanto para meninos.&nbsp;</span></p>"
+        },
+        {
+          "question": "As roupas infantis da Torra têm opções de personagens?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Sim! A seleção infantil conta com peças oficiais de personagens queridinhos, como Disney, Marvel, Looney Tunes, Hello Kitty e muitos outros, em diferentes fases e categorias.&nbsp;</span></p>"
+        },
+        {
+          "question": "Como lavar roupa infantil?",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Lave as peças na máquina, no ciclo delicado, com água fria ou morna (até 30°C), usando sabão neutro e sem fragrância forte. Sempre que possível, lave a roupa infantil separada das demais roupas da casa, principalmente nas primeiras semanas de vida do bebê. Evite ou reduza o uso de amaciante, pois pode irritar a pele sensível das crianças. Para manchas, trate a área com água fria e um pouco de sabão antes de colocar na máquina, evitando água quente. Prefira secar as peças à sombra, para preservar estampas e bordados, e lembre-se de lavar toda roupa nova antes do primeiro uso.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Além disso, sempre consulte as orientações de cuidados na etiqueta interna das peças, elas são pensadas para garantir maior durabilidade da roupa.&nbsp;</span></p>"
+        },
+        {
+          "question": "A Torra tem moda íntima e pijamas para crianças? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Sim! Além das roupas do dia a dia, a Torra conta com pijamas, camisolas e </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW56365246 BCX0\" href=\"https://www.lojastorra.com.br/moda-intima/infantil-menina-moda-intima?sort=release%3Adesc&amp;filter.category-1=moda-intima&amp;filter.category-2=infantil-menina-moda-intima&amp;filter.idade=4-a-8-anos\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>moda íntima infantil </u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">para todas as fases, do bebê ao juvenil.</span></p>"
+        },
+        {
+          "question": "Qual roupa comprar para o meu filho passear?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Na hora de passear, as crianças precisam de roupas arrumadinhas e que as deixem confortáveis. Peças como calças jeans, casacos e jaquetas são excelentes para deixar os pequenos adequados para um passeio com a família ou, até mesmo, um aniversário infantil.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Em nossa seleção, você encontra outras alternativas que podem ser usadas tanto no dia a dia quanto em ocasiões especiais. Continue navegando e monte o guarda-roupa das criançascom a Torra!&nbsp;</span></p>"
+        },
+        {
+          "question": "Onde comprar roupa infantil barata pela internet?",
+          "answer": "<p><span style=\"font-size: 11pt;\">A Torra é o melhor lugar para comprar roupa infantil com preços baixos e acessíveis. As nossas roupas, além de baratas, são fabricadas com tecidos de qualidade, como o algodão, o jeans e o elastano, que garantem a durabilidade de cada uma delas. Tudo o que você, mamãe, precisa, não acha?&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Então, não perca essa oportunidade. Desfrute de toda a nossa seleção e compre roupas infantis online sem gastar muito!&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais são as formas de pagamento disponíveis no site da Torra?",
+          "answer": "<p><span style=\"font-size: 11pt;\">A Torra oferece pagamentos flexíveis:&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 10x sem juros no Cartão Torra.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Parcelamento em até 6x sem juros em outros cartões de crédito.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Desconto no pagamento com Pix.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">PicPay.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira as condições completas em nossa </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW189769471 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 11pt; color: rgb(245, 245, 245) !important;\"><u>Política de Pagamento</u></span></a><span style=\"font-size: 11pt;\"> e escolha a melhor opção para você!</span></p>"
+        },
+        {
+          "question": "Quais são as opções de frete e entrega do site da Torra?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Veja as opções de frete, entrega ou retirada disponíveis:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete e entrega para todo o território nacional.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW55383915 BCX0\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique e Retire:</u></span></a><span style=\"font-size: 11pt;\"> compre online e retire gratuitamente na loja da Torra mais perto de você.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte as </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW55383915 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Entrega</u></span></a></p>"
+        },
+        {
+          "question": "Posso trocar a roupa que comprei no site da Torra?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim, você pode trocar as roupas infantis compradas no site da Torra. Você pode solicitar o envio pelos Correios pelo site ou trocar em uma loja física da Torra. A troca é gratuita e o prazo é de 30 dias após o recebimento do pedido.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW72449795 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique aqui para solicitar uma troca ou devolução.</u></span></a><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte a </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW72449795 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 11pt;\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "O site Lojas Torra é seguro?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas, calçados, cama, mesa e banho, além de itens e decoração.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Nós temos mais de 30 anos no mercado nacional, fazemos entrega para todo o Brasil, além de oferecer troca em até 30 dias, caso a numeração não dê certo ou você simplesmente não gostar da compra.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 11pt;\">https://www.lojastorra.com.br/</span></a><span style=\"font-size: 11pt;\"> ou baixe o aplicativo oficial &lt; </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW185297386 BCX0\" href=\"https://www.lojastorra.com.br/app-torra\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>aqui </u></span></a><span style=\"font-size: 11pt;\">&gt;&nbsp; e garanta compras ainda mais seguras.</span></p>"
+        },
+        {
+          "question": "Onde consigo atendimento sobre uma compra online?",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Entre em contato pelos canais abaixo e tire dúvidas sobre os pedidos e produtos Torra:&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Telefone: (11) 4020-9766 - Opção 2&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 11pt;\">lojavirtual@lojastorra.com.br</span></a><span style=\"font-size: 11pt;\">&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW186519468 BCX0\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 11pt;\">.&nbsp;</span></p>"
+        }
+      ],
+      "title": "FAQ – Infantil  | Lojas Torra"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
             "urlRegex": "/esporte$"
           }
         ]
