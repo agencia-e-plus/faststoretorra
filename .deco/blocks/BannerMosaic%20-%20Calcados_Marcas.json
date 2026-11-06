@@ -116,8 +116,19 @@
           "type": "v1"
         }
       },
-      "preload": false
+      "preload": false,
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        }
+      }
     }
   ],
-  "name": "BannerMosaic - Calcados_Marcas"
+  "name": "BannerMosaic - Calcados_Marcas",
+  "skipLazyLoadingSection": true
 }
