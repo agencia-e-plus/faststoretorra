@@ -9,7 +9,7 @@ export interface ClusterMatcherProps {
 export const clusterMatcher: Matcher<ClusterMatcherProps> = (matcher, context) => {
 	const value = (matcher as ClusterMatcherProps & { id?: string }).value ?? (matcher as { id?: string }).id;
 	return (
-		context.product?.additionalProperty.some(
+		context.product?.additionalProperty?.some(
 			(ap) => ap.name === 'cluster' && String(ap.propertyID) === String(value),
 		) ?? false
 	);
