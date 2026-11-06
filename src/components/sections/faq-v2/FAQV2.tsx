@@ -78,7 +78,10 @@ const FAQV2JsonLd = ({ faqList }: { faqList: FAQV2Entry[] }) => {
 };
 
 export const FAQV2 = ({ sectionProps, faqList }: FAQV2Props) => {
-	const matchedFaqs = useMatching(faqList ?? EMPTY_FAQ_LIST);
+	// Item recém-criado no CMS chega como `{}`: sem matcher casa com toda URL e, sem `questions`,
+	// derrubaria o SSR de todas as páginas que usam o bloco.
+	const validFaqs = useMemo(() => (faqList ?? EMPTY_FAQ_LIST).filter((faq) => faq?.questions?.length), [faqList]);
+	const matchedFaqs = useMatching(validFaqs);
 
 	if (!matchedFaqs.length) {
 		return null;
