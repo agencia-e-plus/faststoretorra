@@ -61,6 +61,60 @@
         "matchers": [
           {
             "matcherType": "url",
+            "urlRegex": "/masculino$"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "question": "Quais tamanhos de roupas masculinas a Torra oferece? ",
+          "answer": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">A Torra trabalha com uma ampla faixa de tamanhos, do P ao GG, incluindo também a linha plus size, que vai até o G5, para que cada pessoa encontre a peça ideal para o seu corpo.</span></p>"
+        },
+        {
+          "question": "A moda plus size masculina da Torra tem as mesmas opções que a linha tradicional?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Sim! A </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW13855177 BCX0\" href=\"https://www.lojastorra.com.br/plus-size/masculino-plus-size\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>linha plus size</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> conta com camisetas, polos, camisas, calças, moletons e casacos com as mesmas estampas e tendências das demais coleções, sempre com boa modelagem e conforto.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais formas de pagamento posso usar para comprar roupas masculinas na Torra?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As compras podem ser feitas em até 10 vezes sem juros com o Cartão Torra, além de outras formas de pagamento como cartões de crédito e com desconto no Pix. Consulte nossa </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW179408193 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-pagamento\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>política de pagamento</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "Como faço para trocar uma peça masculina comprada na Torra?",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As trocas podem ser feitas seguindo as orientações da </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW25445089 BCX0\" href=\"https://www.lojastorra.com.br/institucional/trocas-e-devolucoes\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Política de Trocas e Devoluções</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">, disponível no site, ou diretamente em uma das lojas físicas mais próximas de você.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais calçados combinam melhor com as roupas masculinas da Torra? ",
+          "answer": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Depende da ocasião: tênis para o dia a dia, mocassim ou sapatênis para looks mais sociais, chinelo ou sandália para os dias quentes e botas para os dias mais frios.&nbsp;</span></p>"
+        },
+        {
+          "question": "A Torra tem roupas para o dia a dia sem parecer uniforme?",
+          "answer": "<p><span style=\"font-size: 10.5pt; color: rgb(255, 255, 255);\">Sim, a Torra tem roupas masculinas práticas e versáteis para facilitar a rotina, mas sem ficar com aspecto de uniforme. São peças com detalhes como estampas, texturas e tendências que dão mais atitude e personalidade ao seu visual.</span><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">&nbsp;&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais são as opções de frete e entrega do site da Torra?",
+          "answer": "<p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Veja as opções de frete, entrega ou retirada disponíveis:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete e entrega para todo o território nacional.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99* - exceto na categoria Casa.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW42812962 BCX0\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique e Retire</u></span></a><span style=\"font-size: 11pt;\">: compre online e retire gratuitamente na loja da Torra mais perto de você.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte as </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW42812962 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Entrega</u></span></a><span style=\"font-size: 11pt;\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "Quais são as opções de frete e entrega do site da Torra?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Veja as opções de frete, entrega ou retirada disponíveis:&nbsp;</span></p><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete e entrega para todo o território nacional.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Frete grátis para regiões Sul e Sudeste em compras a partir de R$199,99 - exceto na categoria Casa.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW160558243 BCX0\" href=\"https://www.lojastorra.com.br/clique-e-retire\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Clique e Retire:</u></span></a><span style=\"font-size: 11pt;\"> compre online e retire gratuitamente na loja da Torra mais perto de você.&nbsp;</span></p></li></ul><ul><li><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Entrega Turbo: compre até o meio-dia e receba no mesmo dia. Entrega rápida para alguns CEPs na cidade de São Paulo. Consulte a disponibilidade.&nbsp;</span></p></li></ul><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte as </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW160558243 BCX0\" href=\"https://www.lojastorra.com.br/institucional/politica-de-entrega\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Política de Entrega</u></span></a><span style=\"font-size: 11pt;\">.&nbsp;</span></p>"
+        },
+        {
+          "question": "O site Lojas Torra é seguro?",
+          "answer": "<p><span style=\"font-size: 11pt;\">Sim! O site e o aplicativo da Torra são seguros para comprar roupas, calçados, cama, mesa e banho, além de itens e decoração.&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Confira se você está no site correto: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 11pt;\">https://www.lojastorra.com.br/</span></a><span style=\"font-size: 11pt;\"> ou baixe o aplicativo oficial &lt; </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW100615151 BCX0\" href=\"https://www.lojastorra.com.br/app-torra\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>aqui</u></span></a><span style=\"font-size: 11pt;\"> &gt;&nbsp; e garanta compras ainda mais seguras.</span></p>"
+        },
+        {
+          "question": "Onde consigo atendimento sobre uma compra online?",
+          "answer": "<p><span style=\"font-size: 11pt;\">A Torra tem opções de contato de fácil acesso e estamos disponíveis para tirar dúvidas sobre o pedido, os produtos ou ajudar com algum problema.&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Telefone: (11) 4020-9766 - Opção 2&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">E-mail: </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"font-size: 11pt;\">lojavirtual@lojastorra.com.br</span></a><span style=\"font-size: 11pt;\">&nbsp;&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">&nbsp;</span></p><p style=\"text-align: left;\"><span style=\"font-size: 11pt;\">Consulte todas as opções ou acesse o nosso Chat no link </span><a target=\"_blank\" rel=\"noreferrer noopener\" class=\"Hyperlink SCXW2210296 BCX0\" href=\"https://www.lojastorra.com.br/institucional/fale-conosco\"><span style=\"font-size: 11pt; color: rgb(17, 85, 204);\"><u>Fale Conosco</u></span></a><span style=\"font-size: 11pt;\">.</span></p>"
+        }
+      ],
+      "title": "FAQ – Categoria Masculina | Lojas Torra",
+      "description": "Vejas as principais dúvidas sobre roupas femininas"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
             "urlRegex": "/infantil/juvenil-feminino--10---16-anos-/vestidos$"
           }
         ]
