@@ -285,7 +285,7 @@
       "infinite": true,
       "preload": true,
       "__resolveType": "site/sections/BannerSlider.tsx",
-      "interval": 3
+      "interval": 6
     },
     {
       "__resolveType": "website/flags/multivariate/section.ts",

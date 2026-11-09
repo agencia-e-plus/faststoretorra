@@ -12,7 +12,7 @@
       "groups": [
         {
           "preload": true,
-          "interval": 3,
+          "interval": 6,
           "images": [
             {
               "target": false,
@@ -32,7 +32,7 @@
               "alt": "Black Friday - Infantil até R$19,99",
               "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
-                "promotionID": "Black Friday - Infantil até R$19,99_rotativo2",
+                "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo1",
                 "promotionName": "Top_Full_Banner"
               }
             },
@@ -43,7 +43,7 @@
               "alt": "Black Friday - Vestidos Descontos a partir de 40%off",
               "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
-                "promotionName": "Black Friday - Vestidos Descontos a partir de 40%off_rotativo2",
+                "promotionName": "Black Friday - Vestidos Descontos a partir de 40%off_LP_rotativo3",
                 "locationID": "Top_Full_Banner"
               }
             },
@@ -54,7 +54,7 @@
               "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
               "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
-                "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_rotativo3",
+                "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_LP_rotativo4",
                 "locationID": "Top_Full_Banner"
               }
             },
@@ -69,7 +69,8 @@
                 "locationID": "Top_Full_Banner"
               }
             }
-          ]
+          ],
+          "label": "Black 09 a 16/11"
         }
       ],
       "mode": "1920x550 | 570x650",
