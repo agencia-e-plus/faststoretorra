@@ -11349,6 +11349,27 @@ html, body {
   transform: none !important;
 }
 
+.similars-drawer > .drawer-toggle:checked ~ .drawer-side {
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+.similars-drawer .drawer-overlay, .similars-drawer .drawer-side > :not(.drawer-overlay), .similars-drawer .drawer-side > :not(.drawer-overlay) * {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+.similars-drawer .drawer-side .similars-drawer-scroll, .similars-drawer .drawer-side .similars-drawer-scroll * {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+@starting-style {
+  .similars-drawer > .drawer-toggle:checked ~ .drawer-side > :not(.drawer-overlay) {
+    translate: 100%;
+  }
+}
+
 @media (max-width: 1023px) {
   @supports (-webkit-touch-callout: none) {
     .buy-button-product {
