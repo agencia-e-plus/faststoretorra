@@ -31,12 +31,12 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-09T11:59:00.000Z",
+                "start": "2026-11-09T12:07:00.000Z",
                 "end": "2026-11-16T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/601c17bd-e89c-4572-b4dd-b95f5bde602c-1920x550px-desk.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/eb464c83-fca1-49a5-8a27-bd3f4fc60187-1920x550px-desk.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/11/c3846ce5-c787-432e-a77d-9e8a31388e6c-570x650px-mobile.jpg",
           "alt": "Black Friday - 2 jeans por 99,99",
           "href": "/6030?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
