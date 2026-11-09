@@ -24,22 +24,22 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Black Friday - Lar com 20% off_rotativo1",
+            "promotionName": "Black Friday - 2 jeans por 99,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-10-26T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
+                "start": "2026-11-09T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/51e422f6-85ac-4a68-81f4-3059dbc7fda3-1920x550px-desk_black_friday_lar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/081f8fec-5b1d-41fb-966a-7d05dbd3c0fb-570x650px-mobile.jpg",
-          "alt": "Black Friday - Lar com 20% off",
-          "href": "/5979?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/8c9d1de7-eca6-483d-b004-24d38d515231-800x300-px_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/c3846ce5-c787-432e-a77d-9e8a31388e6c-570x650px-mobile.jpg",
+          "alt": "Black Friday - 2 jeans por 99,99",
+          "href": "/6030?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
