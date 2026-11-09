@@ -768,21 +768,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Black Friday - Leve 3 Pague 2_home-middle1"
+            "promotionName": "Quinzena Lar_home-middle1"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-26T11:59:00.000Z",
+                "start": "2026-11-09T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-02T11:59:00.000Z"
+                "end": "2026-11-16T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/d1f70940-df7d-499e-bb28-ec1605293962-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/bea381bd-ec77-43a0-a9a5-5191816c9cd5-570x650px-mobile.jpg",
-          "href": "/5980?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-          "alt": "Black Friday - Leve 3 Pague 2"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/edc58c22-4c2f-43ee-81eb-7d38ec4b7e5f-1920x350px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/5efd79d8-d284-4cfe-91e9-fb37f3244e56-570x650px-mobile.jpg",
+          "href": "/casa",
+          "alt": "Quinzena Lar"
         },
         {
           "target": false,
@@ -875,21 +875,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Black Friday - Outlet até 40% Off_home-full"
+            "promotionName": "Black Friday - Outlet até 60% Off_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-10-26T11:59:00.000Z",
+                "start": "2026-11-09T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-02T11:59:00.000Z"
+                "end": "2026-11-16T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/b0b2f91c-4ede-4d4c-a81c-54c6f213fb7e-1920x350px-full_middle-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/428d00aa-4731-41fd-80ba-299a464d3037-570x650px-mobile.jpg",
-          "alt": "Black Friday - Outlet até 40% Off",
-          "href": "https://www.lojastorra.com.br/outlet"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/4b82bac7-80b1-447f-b3bc-ed6f48db46db-1920x350px-full_middle-copiar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/52a8e6ed-4acb-466f-b768-49051810ea63-570x650px-mobile.jpg",
+          "alt": "Black Friday - Outlet até 60% Off",
+          "href": "/outlet"
         },
         {
           "target": false,
