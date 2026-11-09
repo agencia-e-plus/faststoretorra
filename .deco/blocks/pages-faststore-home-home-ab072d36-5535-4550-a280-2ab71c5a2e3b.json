@@ -84,7 +84,7 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Black Friday - Vestidos Descontos a partir de 40%off_rotativo4",
+            "promotionName": "Black Friday - Vestidos Descontos a partir de 60%off_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
@@ -96,9 +96,9 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/b53fddc4-fa54-43aa-86d3-1143b9b1797f-1920x550px-desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/c801bcb9-4124-43cf-a3a0-0d330586f3ab-570x650px-mobile.jpg",
-          "alt": "Black Friday - Vestidos Descontos a partir de 40%off",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/099441d4-7ff1-43d1-9633-191f49ef95cf-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/caa89b36-2a5d-41d4-b41f-24844c9dad9b-570x650px-mobile.jpg",
+          "alt": "Black Friday - Vestidos Descontos a partir de 60%off",
           "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
