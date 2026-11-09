@@ -124,6 +124,26 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/eb2a9452-469d-4bd5-82ba-b4e3a33dcc30-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/6fd00590-2e83-4e1c-b996-3eb81963c373-570x650px-mobile.jpg",
+          "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
+          "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Camisetinhas a partir de R$9,99_rotativo7",
             "locationID": "Top_Full_Banner"
           },
