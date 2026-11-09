@@ -12,14 +12,14 @@
       "hideHome": false,
       "items": [
         {
-          "label": "Básicos",
-          "url": "/basicos"
+          "label": "2 Jeans por R$99,99 - Black Friday",
+          "url": "/promo-jeans"
         }
       ],
       "sectionProps": {
         "desktop": {
           "marginTop": "0px",
-          "marginBottom": "32px"
+          "marginBottom": "16px"
         },
         "mobile": {
           "marginTop": "0px",
@@ -33,18 +33,18 @@
       "sectionProps": {
         "desktop": {
           "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginBottom": "32px"
         },
         "mobile": {
           "marginTop": "0px",
-          "marginBottom": "0px"
+          "marginBottom": "16px"
         }
       },
       "configs": [
         {
           "pageType": "all",
           "layout": "cards",
-          "align": "left",
+          "align": "center",
           "title": {
             "show": true,
             "align": "left",
@@ -56,31 +56,7 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/jeans/feminino-jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/feminino-plus-size-jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/masculino-jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/masculino-plus-size-jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/bebes--0---3-anos--jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/infantil--4--8-anos--jeans$"
-              },
-              {
-                "matcherType": "url",
-                "urlRegex": "/jeans/juvenil---10---16-anos--jeans$"
+                "urlRegex": "/promo-jeans$"
               }
             ]
           }
