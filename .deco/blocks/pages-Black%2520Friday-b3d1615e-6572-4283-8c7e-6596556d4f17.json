@@ -38,8 +38,8 @@
             },
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/3ef765eb-fa25-4236-a78d-0dcdd82df169-1920x550px-desk.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/2d06c373-f41b-4ec4-9334-0083d5f920b4-570x650px-mobile.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/9ec6e430-d703-4c8b-8810-733aafbf1c38-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/f301aa4c-b147-4acd-9971-5f226839eb54-570x650px-mobile.jpg",
               "alt": "Black Friday - Vestidos Descontos a partir de 40%off",
               "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
@@ -49,12 +49,23 @@
             },
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/eb9ba563-81bb-4137-a2f5-e9d6286d3c3f-1920x550px-desk.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/4f42ad04-3cdc-4bd2-8380-208f8fcd715c-570x650px-mobile.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/53bce5ea-64b0-40f2-9bc1-42bbc2ead2e0-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/a59ed458-f6e9-4125-9d0c-43df10f3214a-570x650px-mobile.jpg",
               "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
               "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
                 "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_rotativo3",
+                "locationID": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/e1682970-d939-4836-904a-9be91e1743d6-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/6ba18781-016f-4532-95cb-6c7dbf8094d8-570x650px-mobile.jpg",
+              "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
+              "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+              "gaEvent": {
+                "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_rotativo5",
                 "locationID": "Top_Full_Banner"
               }
             }
