@@ -6,12 +6,13 @@
       "active": true,
       "content": {
         "emailPlaceholder": "Digite seu e-mail",
-        "ctaText": "Quero acessar",
+        "ctaText": "QUERO APROVEITAR",
         "successMessage": "E-mail cadastrado com sucesso!",
         "errorMessage": "Não foi possível concluir o cadastro. Tente novamente.",
         "invalidEmailMessage": "Informe um e-mail válido.",
-        "title": "Cupons Lojas Torra",
-        "subtitle": "Exclusivo Web e APP"
+        "title": "Ofertas incríveis esperam por você!",
+        "subtitle": "Exclusivo para Web e APP",
+        "description": "Cadastre seu e-mail e fique por dentro de descontos e ofertas especiais para aproveitar ainda mais!"
       },
       "layout": {
         "backgroundColor": "#ffffff",
