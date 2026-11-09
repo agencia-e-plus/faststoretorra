@@ -115,6 +115,24 @@ describe('integrations', () => {
 		expect(JSON.parse(create!.body ?? '{}')).toMatchObject({ Email: lead.email });
 	});
 
+	test('Salesforce API mode treats a duplicate-rule rejection as already registered', async () => {
+		globalThis.fetch = (async (url: string) => {
+			if (url.endsWith('/services/oauth2/token')) {
+				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
+			}
+			if (url.includes('/query')) return new Response(JSON.stringify({ records: [] }));
+			return new Response(JSON.stringify([{ errorCode: 'DUPLICATES_DETECTED', message: 'duplicate' }]), {
+				status: 400,
+			});
+		}) as unknown as typeof fetch;
+
+		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
+		process.env.SALESFORCE_CLIENT_ID = 'id';
+		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
+
+		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Lead' });
+	});
+
 	test('Salesforce Web-to-Lead maps configured fields', async () => {
 		let form = new URLSearchParams();
 		globalThis.fetch = (async (_url: string, init: RequestInit) => {
