@@ -62,24 +62,34 @@
           "href": "/promo-infantil"
         },
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Sacolinha de Natal_rotativo2",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-28T11:59:00.000Z",
-                "end": "2026-11-16T11:59:00.000Z"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "Sacolinha de Natal_rotativo2",
+                  "locationID": "Top_Full_Banner"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "date",
+                      "start": "2026-10-28T11:59:00.000Z",
+                      "end": "2026-11-16T11:59:00.000Z"
+                    }
+                  ]
+                },
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
+                "alt": "Sacolinha de Natal",
+                "href": "/sacolinha-solidaria"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
               }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
-          "alt": "Sacolinha de Natal",
-          "href": "/sacolinha-solidaria"
+            }
+          ]
         },
         {
           "target": false,
