@@ -16,12 +16,12 @@
           "images": [
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/86960b46-2cf3-4fb7-8ecc-2cc9ac88c238-1920x550px-desk.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/c99f7306-5799-495d-81da-3f8d5b5349de-d0d25389-339b-4972-b67a-f8b76dad5e98-570x650px-mobile.avif",
-              "alt": "Black Friday - Infantil até 19,99",
-              "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/af15f8e0-1f6f-4c3d-a5b2-8f03ec1c9c42-04d2dfbd-e8ad-4490-887f-9c7a8e634371-1920x550px-desk.avif",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/b5195461-6934-4fd9-a07e-2c8e1a75938b-9cd81359-67b7-49ad-b1b1-58e2e9e411e1-570x650px-mobile.avif",
+              "alt": "Black Friday - 2 jeans por 99,99",
+              "href": "/6030?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
               "gaEvent": {
-                "promotionID": "LP Black Friday - Infantil até 19,99_rotativo1",
+                "promotionID": "LP Black Friday - 2 jeans por 99,99",
                 "promotionName": "Top_Full_Banner"
               }
             },
