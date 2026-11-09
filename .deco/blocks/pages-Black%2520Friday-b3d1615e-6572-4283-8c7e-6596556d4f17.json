@@ -24,19 +24,9 @@
                 "promotionID": "LP Black Friday - 2 jeans por 99,99",
                 "promotionName": "Top_Full_Banner"
               }
-            },
-            {
-              "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/9cfb661f-81e7-4d6e-ad07-cc8e42270aca-bf6c98c4-f7c4-428e-b095-1bb8b6608847-1920x550px-desk.avif",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/8a9bbde8-e94a-4faf-9b1b-8ba9e1cf043a-167d4f5b-ee58-422a-88d7-b1f2d796a149-570x650px-mobile.avif",
-              "alt": "Black Friday - 3 Bodies por R$29,99",
-              "href": "/201?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-              "gaEvent": {
-                "promotionName": "LP Black Friday - 3 Bodies por R$29,99_rotativo2",
-                "locationID": "Top_Full_Banner"
-              }
             }
-          ]
+          ],
+          "label": "LP Black Friday"
         }
       ],
       "mode": "1920x550 | 570x650",
