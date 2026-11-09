@@ -44,126 +44,6 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Sacolinha de Natal_rotativo2",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-28T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
-          "alt": "Sacolinha de Natal",
-          "href": "/sacolinha-solidaria"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Esporte a partir de R$ 29,99_rotativo3",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-26T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/df88c1ad-1870-4eb5-b5e9-6bb370c1b857-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/d13e3904-1d3c-43d9-8bb9-17c81abe023b-570x650px-mobile.jpg",
-          "alt": "Esporte a partir de R$ 29,99",
-          "href": "/esporte"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Vestidos a partir de R$ 39,99_rotativo4",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-26T12:16:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/c7a4e089-81ef-4a30-99d4-76d25ee703d9-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/9274667a-beae-49a6-9f69-65db16f1a95a-570x650px-mobile.jpg",
-          "alt": "Vestidos a partir de R$ 39,99",
-          "href": "/feminino/vestidos-e-macacoes"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Blusas & Regatas a partir de R$ 19,99_rotativo5",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-26T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/f61f0445-b0c8-45b0-8060-3d4391f915b9-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/57003f2b-750d-418e-8833-b1758a76067f-570x650px-mobile.jpg",
-          "alt": "Blusas & Regatas a partir de R$ 19,99",
-          "href": "/feminino/blusas"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Camisetas & Polos a partir de R$ 19,99_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-26T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/6b5a7b30-1e3e-44a4-8ded-b53f205d9c71-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/97c78be5-c21e-4784-b599-e3b4ecdc3199-570x650px-mobile.jpg",
-          "alt": "Camisetas & Polos a partir de R$ 19,99",
-          "href": "/masculino?category-1=Masculino&fuzzy=0&operator=and&subcategorias=blusoes&subcategorias=camisas&subcategorias=camisetas&subcategorias=coletes&subcategorias=polos&subcategorias=regatas&subcategorias=sueteres&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Calçados da Estação a partir de R$29,99_rotativo7",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-10-26T11:59:00.000Z",
-                "end": "2026-11-03T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/7a874ff5-b32c-4c2d-beb7-caef06a686b9-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/817392f3-bafe-4d97-a91b-b64c1d4eac8d-570x650px-mobile.jpg",
-          "alt": "Calçados da Estação a partir de R$29,99",
-          "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&genero=feminino&genero=masculino&subcategorias=tenis&subcategorias=tamancos&subcategorias=scarpins&subcategorias=sapatos&subcategorias=sapatilhas&subcategorias=sapatenis&subcategorias=sandalias&subcategorias=rasteirinhas&subcategorias=mules&subcategorias=mocassins&facets=category-1%2Cfuzzy%2Coperator%2Cgenero%2Csubcategorias&sort=release_desc&page=0"
-        },
-        {
-          "target": false,
-          "gaEvent": {
             "promotionName": "Black Friday - Infantil até 19,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
@@ -180,6 +60,86 @@
           "mobile": "https://decoims.com/lojastorra-2/2026/10/d0d25389-339b-4972-b67a-f8b76dad5e98-570x650px-mobile.jpg",
           "alt": "Black Friday - Infantil até 19,99",
           "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Sacolinha de Natal_rotativo2",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-10-28T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
+          "alt": "Sacolinha de Natal",
+          "href": "/sacolinha-solidaria"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Black Friday - Vestidos Descontos a partir de 40%off_rotativo4",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/ee6f6008-59f9-48bc-bc1f-8f458f95101a-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/c864fe9a-25e8-41c1-a9fb-4e53de917906-570x650px-mobile.jpg",
+          "alt": "Black Friday - Vestidos Descontos a partir de 40%off",
+          "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_rotativo5",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/6bb1c392-35ad-4ccf-9fd3-fa475eb06c6f-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/ed5b6cc7-72ea-4b0b-b680-5afc8cc91c44-570x650px-mobile.jpg",
+          "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
+          "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Camisetinhas a partir de R$9,99_rotativo7",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T11:59:00.000Z",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/9f1374ec-cb0c-4cac-b7ee-2ac1311d53aa-1920x550px-_.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/a5ba873f-5b10-496f-b739-7dd8e87eb083-570x650px-mobile.jpg",
+          "alt": "Camisetinhas a partir de R$9,99",
+          "href": "/infantil?category-1=Infantil&fuzzy=0&operator=and&subcategorias=blusas&subcategorias=camisetas&subcategorias=regatas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0"
         },
         {
           "target": false,
