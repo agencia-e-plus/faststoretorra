@@ -301,9 +301,9 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 				destination: destination ?? '',
 				page_path: window.location.pathname,
 			});
+			// Libera o conteúdo e fecha o modal juntos, sem atraso.
 			setStatus('success');
-			setMessage(content.successMessage || 'E-mail cadastrado com sucesso!');
-			window.setTimeout(() => setOpen(false), 3000);
+			setOpen(false);
 		} catch {
 			setStatus('error');
 			setMessage(content.errorMessage || 'Não foi possível concluir o cadastro. Tente novamente.');

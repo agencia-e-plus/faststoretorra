@@ -28,9 +28,31 @@ const TIMEOUT_MS = 10_000;
 
 async function request(url: string, init: RequestInit) {
 	const response = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
-	if (!response.ok) throw new Error(`${new URL(url).host} respondeu ${response.status}`);
+	if (!response.ok) {
+		const body = await response.text().catch(() => '');
+		throw new RequestError(`${new URL(url).host} respondeu ${response.status}`, response.status, body.slice(0, 2000));
+	}
 	return response;
 }
+
+class RequestError extends Error {
+	constructor(
+		message: string,
+		readonly status: number,
+		readonly body: string,
+	) {
+		super(message);
+	}
+}
+
+/**
+ * E-mail já cadastrado no destino (regra de duplicidade do Salesforce, unique field ou contato já
+ * presente na jornada do Marketing Cloud). Para a captação isso é sucesso: a pessoa já é lead e só
+ * precisa ter o conteúdo liberado de novo (cache limpo, outro computador).
+ */
+const DUPLICATE_PATTERN = /DUPLICATE|already exists|already in|já existe/i;
+const isDuplicateError = (error: unknown) =>
+	error instanceof RequestError && error.status >= 400 && error.status < 500 && DUPLICATE_PATTERN.test(error.body);
 
 const UTM_BASE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
@@ -180,6 +202,8 @@ const salesforce: LeadIntegration = {
 			method: 'POST',
 			headers,
 			body: JSON.stringify(fields),
+		}).catch((error) => {
+			if (!isDuplicateError(error)) throw error;
 		});
 	},
 };
@@ -236,6 +260,8 @@ const salesforceMarketingCloud: LeadIntegration = {
 					...salesforceFields(lead, config),
 				},
 			}),
+		}).catch((error) => {
+			if (!isDuplicateError(error)) throw error;
 		});
 	},
 };
