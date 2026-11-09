@@ -817,6 +817,25 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Sacolinha Solidária a partir de 9,99_home-middle1"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-09T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/2cf1444b-10a5-4171-96f4-0226d8f27eb1-1920x350px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/ed2b4d6b-e730-440e-8983-928ad3b172ce-570x650px-mob-20.jpg",
+          "href": "/sacolinha-solidaria",
+          "alt": "Sacolinha Solidária a partir de 9,99"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "Quinzena Lar a partir de R$ 29,99_home-middle"
           },
           "matcherConfig": {
