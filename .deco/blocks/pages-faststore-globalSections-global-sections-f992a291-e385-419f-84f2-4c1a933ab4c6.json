@@ -233,71 +233,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3418"
-              }
-            ]
-          },
-          "label": "Com Linho",
-          "bgColor": "#ffffff",
-          "bgTransparent": false,
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3418"
-              }
-            ]
-          },
-          "label": "Com Linho",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3413"
-              }
-            ]
-          },
-          "label": "Canelado",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3413"
-              }
-            ]
-          },
-          "label": "Canelado",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
                 "id": "3412"
               }
             ]
@@ -346,102 +281,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3985"
-              }
-            ]
-          },
-          "label": "Algodão Premium",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3985"
-              }
-            ]
-          },
-          "label": "Algodão Premium",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3466"
-              }
-            ]
-          },
-          "label": "Dupla Face",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3466"
-              }
-            ]
-          },
-          "label": "Dupla Face",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3469"
-              }
-            ]
-          },
-          "label": "Poliamida",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3469"
-              }
-            ]
-          },
-          "label": "Poliamida",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
                 "id": "4470"
               }
             ]
@@ -495,6 +334,167 @@
             ]
           },
           "label": "Felpado",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3413"
+              }
+            ]
+          },
+          "label": "Canelado",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3413"
+              }
+            ]
+          },
+          "label": "Canelado",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3469"
+              }
+            ]
+          },
+          "label": "Poliamida",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3469"
+              }
+            ]
+          },
+          "label": "Poliamida",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3418"
+              }
+            ]
+          },
+          "label": "Com Linho",
+          "bgColor": "#ffffff",
+          "bgTransparent": false,
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3418"
+              }
+            ]
+          },
+          "label": "Com Linho",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3466"
+              }
+            ]
+          },
+          "label": "Dupla Face",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3466"
+              }
+            ]
+          },
+          "label": "Dupla Face",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3985"
+              }
+            ]
+          },
+          "label": "Algodão Premium",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3985"
+              }
+            ]
+          },
+          "label": "Algodão Premium",
           "bgColor": "#ebebeb",
           "color": "#000000",
           "position": "bottom-right",
