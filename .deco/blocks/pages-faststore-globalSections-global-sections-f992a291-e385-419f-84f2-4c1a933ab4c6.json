@@ -1193,7 +1193,7 @@
           "name": "Sizebay",
           "htmlId": "sizebay-vfr-v4",
           "delay": 3500,
-          "active": false
+          "active": true
         },
         {
           "type": "js",
