@@ -216,6 +216,20 @@ export const sendSelectItemEvent = ({
 			items: [mapProductToAnalyticsItem({ product, index, item_list_id, item_list_name, categories })],
 		}),
 	});
+
+	// Intelligent Search `search.click`: o handler VTEX do core só envia em `/s?q=` e exige
+	// `item_id` = productGroupID e `index` truthy (posição 1-based).
+	const productGroupID = product.isVariantOf?.productGroupID;
+	if (!productGroupID || typeof window === 'undefined') return;
+
+	sendAnalyticsEvent<UnknownEvent>({
+		name: 'search_select_item',
+		isEcommerceEvent: false,
+		params: {
+			url: window.location.href,
+			items: [{ item_id: productGroupID, item_variant: product.sku, index: index + 1 }],
+		},
+	});
 };
 
 export const sendViewItemListEvent = ({
