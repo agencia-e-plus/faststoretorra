@@ -191,7 +191,7 @@
           "label": "2 por R$99,99🔥",
           "bgColor": "#000000",
           "color": "#ffffff",
-          "position": "top-left",
+          "position": "bottom-left",
           "showInShelf": true,
           "showInPDP": true
         },
