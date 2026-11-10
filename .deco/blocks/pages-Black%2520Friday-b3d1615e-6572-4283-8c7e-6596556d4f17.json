@@ -19,9 +19,9 @@
               "desktop": "https://decoims.com/lojastorra-2/2026/11/2e76d598-9e73-41ff-9482-28f2cfdeb2d3-1920x550px-desk.jpg",
               "mobile": "https://decoims.com/lojastorra-2/2026/11/aea0c682-bc42-49a7-8b04-50a40ac8ed8b-570x650px-mobile.jpg",
               "alt": "Black Friday - 2 jeans por 99,99",
-              "href": "/6030?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "href": "/promo-jeans",
               "gaEvent": {
-                "promotionID": "Black Friday - 2 jeans por 99,99_rotativo1",
+                "promotionID": "Black Friday - 2 jeans por 99,99_LP_rotativo1",
                 "promotionName": "Top_Full_Banner"
               }
             },
@@ -30,9 +30,9 @@
               "desktop": "https://decoims.com/lojastorra-2/2026/11/a12ae9a2-1c11-4252-ac7c-1de388250573-1920x550px-desk.jpg",
               "mobile": "https://decoims.com/lojastorra-2/2026/11/15d96a5e-82e7-4be8-a432-72ea66020b46-570x650px-mobile.jpg",
               "alt": "Black Friday - Infantil até R$19,99",
-              "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "href": "/promo-infantil",
               "gaEvent": {
-                "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo1",
+                "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo2",
                 "promotionName": "Top_Full_Banner"
               }
             },
@@ -63,9 +63,9 @@
               "desktop": "https://decoims.com/lojastorra-2/2026/11/e1682970-d939-4836-904a-9be91e1743d6-1920x550px-desk.jpg",
               "mobile": "https://decoims.com/lojastorra-2/2026/11/6ba18781-016f-4532-95cb-6c7dbf8094d8-570x650px-mobile.jpg",
               "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
-              "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+              "href": "/promo-moda-intima",
               "gaEvent": {
-                "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_rotativo5",
+                "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_LP_rotativo5",
                 "locationID": "Top_Full_Banner"
               }
             }
