@@ -269,6 +269,7 @@
     "title": "Calçados de Inverno Femininos, Masculinos e Infantis ",
     "description": "Compre calçados masculinos e femininos com preços e condições incríveis. Acesse a Lojas Torra e veja alpargatas, botas, tênis e mais. Confira!",
     "type": "/adidas",
-    "canonical": "https://www.lojastorra.com.br/adidas"
+    "canonical": "https://www.lojastorra.com.br/adidas",
+    "noIndexing": true
   }
 }
