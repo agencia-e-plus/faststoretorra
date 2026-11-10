@@ -32,12 +32,32 @@
               {
                 "matcherType": "date",
                 "start": "2026-11-10T19:00:00.000Z",
-                "end": "2026-11-12T02:59:00.000Z"
+                "end": "2026-11-11T02:59:00.000Z"
               }
             ]
           },
           "desktop": "https://decoims.com/lojastorra-2/2026/11/d9ecaa9d-4190-4278-a6a3-9a891628b7d8-1920x550px-desk.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/11/f5f54974-d156-4d80-86da-ed0ab67ed5f8-570x650px-mobile.png",
+          "alt": "Data dupla 11.11",
+          "href": "/outlet"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Data dupla 11.11_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-11T03:01:00.000Z",
+                "end": "2026-11-12T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/096f20e9-5680-4189-bae9-36790332e8b0-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/251859ee-5ef9-4ef2-8ef6-2954d2d8b550-570x650px-mobile.png",
           "alt": "Data dupla 11.11",
           "href": "/outlet"
         },
