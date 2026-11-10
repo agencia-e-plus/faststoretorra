@@ -1,7 +1,5 @@
 'use client';
 
-import { useEffect } from 'react';
-
 import { useCrossSellingProducts } from '../../../../hooks/useCrossSellingProducts';
 import { useDevice } from '../../../../hooks/useDevice';
 import { useModalSimilars } from '../../../../hooks/useModalSimilars';
@@ -26,9 +24,9 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 	});
 
 	return (
-		<div className="fixed right-0 bottom-0 h-full w-[95%] max-w-[1052px] bg-white px-[14px] py-10 transition-transform duration-300 md:w-4/5 lg:px-6 lg:py-7">
-			<div className="flex h-full max-h-none flex-col md:max-h-[874px]">
-				<h3 className="text-neutral-0 mb-2 flex h-[36px] w-full items-center justify-between text-base font-bold lg:text-2xl">
+		<div className="flex h-dvh w-[95%] max-w-[1052px] flex-col overflow-hidden bg-white px-[14px] py-10 md:w-4/5 lg:px-6 lg:py-7">
+			<div className="flex h-full min-h-0 max-h-none flex-col md:max-h-[874px]">
+				<h3 className="text-neutral-0 mb-2 flex h-[36px] w-full shrink-0 items-center justify-between text-base font-bold lg:text-2xl">
 					<span>Resultado do Filtro</span>
 
 					<Button
@@ -40,8 +38,8 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 					</Button>
 				</h3>
 
-				<div className="flex h-full w-full flex-col lg:flex-row lg:justify-between">
-					<div className="mb-[14px] flex w-full max-w-[379px] flex-col lg:mr-7 lg:max-w-[321px] lg:min-w-[321px]">
+				<div className="flex min-h-0 w-full flex-1 flex-col lg:flex-row lg:justify-between">
+					<div className="mb-[14px] flex w-full max-w-[379px] shrink-0 flex-col lg:mr-7 lg:max-w-[321px] lg:min-w-[321px]">
 						<div className="w-full bg-[#F2F2F2] p-2 lg:px-[14px] lg:pt-3 lg:pb-5">
 							<ProductCard
 								product={product}
@@ -51,7 +49,7 @@ const SimilarsDrawerContent = ({ product, onClose, isMobileViewport }: SimilarsD
 						</div>
 					</div>
 
-					<div className="flex h-full w-full flex-col justify-between overflow-y-auto">
+					<div className="similars-drawer-scroll flex min-h-0 w-full flex-1 flex-col justify-between overflow-y-auto">
 						<div
 							data-similars={true}
 							data-scrolling={
@@ -84,21 +82,8 @@ export const ModalSimilars = () => {
 	const isOpen = selectedProduct !== null;
 	const isMobileViewport = !isDeviceLoading && isMobile;
 
-	useEffect(() => {
-		if (!isOpen) {
-			document.documentElement.classList.remove('overflow-hidden');
-			return;
-		}
-
-		document.documentElement.classList.add('overflow-hidden');
-
-		return () => {
-			document.documentElement.classList.remove('overflow-hidden');
-		};
-	}, [isOpen]);
-
 	return (
-		<Drawer open={isOpen} openMode="rtl" onClose={closeModal}>
+		<Drawer className="similars-drawer" open={isOpen} openMode="rtl" onClose={closeModal}>
 			{selectedProduct ? (
 				<SimilarsDrawerContent
 					product={selectedProduct}

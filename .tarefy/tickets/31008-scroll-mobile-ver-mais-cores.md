@@ -4,7 +4,7 @@ url: https://app.tarefy.com/task/31008
 title: "Scroll Mobile - Ver mais Cores"
 client: "Lojas Torra"
 classification: ajuste
-status: analisado
+status: aguardando-validacao
 opened_at: 2026-10-30
 analyzed_at: 2026-11-05
 analysis_commit:
@@ -50,15 +50,26 @@ Anexo: `ScreenRecording_10-30-2026_12-27-19_1.mp4` (iPhone, Safari, 16 s), no co
   - Qual é a data exata do Go Live?
   - O menu mobile e o carrinho apresentam o mesmo problema?
 
+### Revisado em 2026-11-09
+
+A hipótese foi confirmada no código. O painel do drawer usava `position: fixed`, fora do fluxo do `.drawer-side`, e o gesto de toque passava para a página. Menu e carrinho não usam esse `fixed`.
+
+### Revisado em 2026-11-09 (fechamento)
+
+A trava com `position: fixed` no `body` e `scrollTo` ao fechar mandava a página ao topo e, por causa de `scroll-behavior: smooth` no `html`, rolava de volta até a posição anterior. Essa trava em JavaScript foi removida. O gesto fica no drawer só com CSS, em `tailwind.css` (classe `similars-drawer`): `touch-action: none` no painel e no overlay, `touch-action: pan-y` e `overscroll-behavior: contain` na lista de cores. No localhost, fechar o drawer manteve o `scrollY` (1100 antes, durante e depois).
+
 ## Desenvolvimento
 
 | Commit | Data | Resumo |
 |--------|------|--------|
+| pendente de commit | 2026-11-09 | Trava o scroll da página atrás do drawer Ver mais cores só com CSS (`tailwind.css`, classe `similars-drawer`). Sem JavaScript no fechamento. |
 
 ## Validação
 
 | Data | Pergunta | Resposta |
 |------|----------|----------|
+| 2026-11-09 | O problema foi resolvido? | Resolvido. Em seguida a pessoa usuária apontou que, ao fechar, a página ia ao topo e voltava. |
+| 2026-11-09 | O fechamento ficou parado? | Ajuste em CSS feito. No localhost, em desktop e celular (emulado), o `scrollY` ficou igual ao fechar nas rodadas de 1100 e 900/1400. Em uma rodada, com `scroll-behavior` forçado para `auto`, o `scrollY` foi a 0 logo após fechar; não foi reproduzido depois. Gesto de toque real no iPhone não testado. Aguardando confirmação na tela da pessoa usuária. |
 
 ## Uso de IA
 
@@ -67,8 +78,10 @@ Estimativa a partir dos transcripts do Cursor (`ai-usage.mjs`); tokens são um p
 | Chat | Fase | Última atividade | Turnos | Ferramentas | Tokens (est.) |
 |------|------|------------------|--------|-------------|---------------|
 | 64b2b464 | análise | 2026-11-05 | 8 | 79 | ~14.600 |
+| 142a5952 | análise | 2026-11-06 | 1 | 9 | ~230 |
+| 1f69e772 | análise | 2026-11-06 | 1 | 102 | ~10.200 |
 
-Total: 1 chat, 8 turnos, 79 chamadas de ferramenta, ~14.600 tokens. Custo real (dashboard do Cursor): não informado.
+Total registrado: 3 chats, 10 turnos, 190 chamadas de ferramenta, ~25.000 tokens. O chat deste desenvolvimento ainda não entrou na contagem. Custo real (dashboard do Cursor): não informado.
 
 ## Comentário interno no Tarefy
 
@@ -86,3 +99,7 @@ Só depois do aceite. Invisível para o cliente. O texto informa que veio de fer
 - 2026-11-05 — Comentários internos de resumo do vídeo e de orientação publicados (depois editados para espaçamento).
 - 2026-11-05 — Investigação em código: trava de scroll do framework já existe (`:root:has(.drawer-toggle:checked)`). Hipótese do WebKit segue sem reprodução.
 - 2026-11-05 — Comentário interno 4396069 editado: a correção deixa de ser travar o `body`. A hipótese mais provável é o gesto de toque no iOS Safari. O comentário 4396068 (resumo do vídeo) permanece, porque descreve o que foi gravado e não traz causa.
+- 2026-11-09 — Plano aceito e ajuste feito em `src/components/common/product-card/similars-drawer/index.tsx`. No localhost (mobile e desktop) o drawer abre alinhado à direita, a página não rola enquanto ele está aberto e a posição volta ao fechar. Código pendente de commit. Comentário interno do desenvolvimento não enviado, por escolha da pessoa usuária.
+- 2026-11-09 — Validação: a pessoa usuária confirmou que o problema foi resolvido.
+- 2026-11-09 — A pessoa usuária relatou que, ao fechar, a página ia ao topo e depois rolava de volta. A trava em JavaScript foi removida. O bloqueio do gesto ficou só no CSS de `tailwind.css`. No localhost o scroll permaneceu no mesmo ponto ao fechar.
+- 2026-11-09 — A abertura do drawer voltou a deslizar. O painel entra no DOM já aberto, então o CSS usa `@starting-style` com `translate: 100%` para a transição de 0.3s. No localhost o painel saiu da direita até a posição final em cerca de 240 ms.

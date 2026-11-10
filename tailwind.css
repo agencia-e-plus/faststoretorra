@@ -881,6 +881,34 @@ body {
 	transform: none !important;
 }
 
+/* #31008: o toque no drawer de similares não rola a página. Sem position:fixed no body,
+   fechar o drawer não manda o scroll para o topo. touch-action não é herdado. */
+.similars-drawer > .drawer-toggle:checked ~ .drawer-side {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+.similars-drawer .drawer-overlay,
+.similars-drawer .drawer-side > :not(.drawer-overlay),
+.similars-drawer .drawer-side > :not(.drawer-overlay) * {
+	touch-action: none;
+	overscroll-behavior: none;
+}
+
+.similars-drawer .drawer-side .similars-drawer-scroll,
+.similars-drawer .drawer-side .similars-drawer-scroll * {
+	touch-action: pan-y;
+	overscroll-behavior: contain;
+}
+
+/* O painel só entra no DOM quando o drawer abre, então o translate precisa de um
+   estado inicial para a transição de 0.3s acontecer. */
+@starting-style {
+	.similars-drawer > .drawer-toggle:checked ~ .drawer-side > :not(.drawer-overlay) {
+		translate: 100%;
+	}
+}
+
 @media (max-width: 1023px) {
 	@supports (-webkit-touch-callout: none) {
 		.buy-button-product {
