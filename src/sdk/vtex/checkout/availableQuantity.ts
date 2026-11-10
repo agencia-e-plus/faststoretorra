@@ -67,7 +67,20 @@ export async function getCheckoutAvailableQuantities(
 
 	return unique.map((skuId) => {
 		const match = items.find((item) => String(item.id) === skuId);
-		const quantity = match?.quantity;
+
+		// Missing row or explicit OOS flags from Checkout — treat as zero (not "enough stock").
+		const availability = match?.availability?.toLowerCase() ?? '';
+		const isUnavailable =
+			!match ||
+			availability.includes('withoutstock') ||
+			availability.includes('cannotbedelivered') ||
+			availability.includes('unavailable');
+
+		if (isUnavailable) {
+			return { skuId, quantity: 0 };
+		}
+
+		const quantity = match.quantity;
 
 		if (typeof quantity !== 'number' || !Number.isFinite(quantity)) {
 			return { skuId, quantity: null };

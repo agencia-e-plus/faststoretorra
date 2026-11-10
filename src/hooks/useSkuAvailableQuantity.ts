@@ -3,6 +3,9 @@ import { create } from 'zustand';
 
 import { SKU_AVAILABLE_QUANTITIES_QUERY } from '../queries/vtex/availableQuantity';
 
+/** Soft TTL — Checkout stock changes often; avoid sticky SPA session values. */
+const CACHE_TTL_MS = 45_000;
+
 interface SkuAvailableQuantityItem {
 	skuId: string;
 	quantity: number | null;
@@ -12,16 +15,27 @@ interface SkuAvailableQuantitiesData {
 	skuAvailableQuantities: SkuAvailableQuantityItem[];
 }
 
+/** Per-SKU probe result. `quantity: null` means “enough stock” (≥ threshold) or unknown after a successful probe. */
+interface SkuQuantityEntry {
+	quantity: number | null;
+	fetchedAt: number;
+}
+
 interface SkuQuantitiesState {
-	cacheKey?: string;
-	quantities: Record<string, number>;
+	/** Key: `${sellerId}::${skuId}` */
+	entries: Record<string, SkuQuantityEntry>;
 }
 
 const useSkuQuantitiesStore = create<SkuQuantitiesState>(() => ({
-	quantities: {},
+	entries: {},
 }));
 
-let inflightKey: string | undefined;
+const inflight = new Set<string>();
+
+const entryKey = (sellerId: string, skuId: string) => `${sellerId}::${skuId}`;
+
+const isFresh = (entry: SkuQuantityEntry | undefined, now = Date.now()) =>
+	Boolean(entry && now - entry.fetchedAt < CACHE_TTL_MS);
 
 const getQueryMeta = () => {
 	const operation = SKU_AVAILABLE_QUANTITIES_QUERY as unknown as {
@@ -31,16 +45,18 @@ const getQueryMeta = () => {
 	return operation.__meta__;
 };
 
-const toQuantityMap = (rows: SkuAvailableQuantityItem[] | undefined) => {
-	const quantities: Record<string, number> = {};
+const toEntries = (rows: SkuAvailableQuantityItem[] | undefined, sellerId: string, fetchedAt: number) => {
+	const entries: Record<string, SkuQuantityEntry> = {};
 
 	for (const row of rows ?? []) {
-		if (typeof row.quantity === 'number') {
-			quantities[row.skuId] = row.quantity;
-		}
+		if (!row.skuId) continue;
+		entries[entryKey(sellerId, row.skuId)] = {
+			quantity: typeof row.quantity === 'number' && Number.isFinite(row.quantity) ? row.quantity : null,
+			fetchedAt,
+		};
 	}
 
-	return quantities;
+	return entries;
 };
 
 async function fetchSkuAvailableQuantities(skuIds: string[], sellerId: string) {
@@ -70,48 +86,76 @@ async function fetchSkuAvailableQuantities(skuIds: string[], sellerId: string) {
 		throw new Error(json.errors[0]?.message ?? 'Failed to fetch SKU quantities');
 	}
 
-	return toQuantityMap(json.data?.skuAvailableQuantities);
+	return toEntries(json.data?.skuAvailableQuantities, sellerId, Date.now());
 }
 
 export function useSkuAvailableQuantities(skuIds: string[], sellerId = '1') {
 	const skuIdsKey = skuIds.join('|');
-	const cacheKey = `${sellerId}::${skuIdsKey}`;
-	const storedKey = useSkuQuantitiesStore((state) => state.cacheKey);
-	const quantities = useSkuQuantitiesStore((state) => state.quantities);
-	const ready = storedKey === cacheKey;
+	const entries = useSkuQuantitiesStore((state) => state.entries);
 
 	useEffect(() => {
 		if (!skuIdsKey) return;
-		if (useSkuQuantitiesStore.getState().cacheKey === cacheKey) return;
-		if (inflightKey === cacheKey) return;
 
-		inflightKey = cacheKey;
-		const ids = skuIdsKey.split('|');
+		const ids = skuIdsKey.split('|').filter(Boolean);
+		const now = Date.now();
+		const missing = ids.filter((skuId) => {
+			const key = entryKey(sellerId, skuId);
+			if (inflight.has(key)) return false;
+			return !isFresh(useSkuQuantitiesStore.getState().entries[key], now);
+		});
 
-		void fetchSkuAvailableQuantities(ids, sellerId)
-			.then((nextQuantities) => {
-				useSkuQuantitiesStore.setState({ cacheKey, quantities: nextQuantities });
+		if (missing.length === 0) return;
+
+		for (const skuId of missing) inflight.add(entryKey(sellerId, skuId));
+
+		void fetchSkuAvailableQuantities(missing, sellerId)
+			.then((nextEntries) => {
+				useSkuQuantitiesStore.setState((state) => ({
+					entries: { ...state.entries, ...nextEntries },
+				}));
 			})
 			.catch((error) => {
 				console.error(error);
 			})
 			.finally(() => {
-				if (inflightKey === cacheKey) inflightKey = undefined;
+				for (const skuId of missing) inflight.delete(entryKey(sellerId, skuId));
 			});
-	}, [cacheKey, sellerId, skuIdsKey]);
+	}, [sellerId, skuIdsKey]);
 
-	return {
-		quantities: ready ? quantities : {},
-		getQuantity: (skuId?: string) => (ready && skuId ? quantities[skuId] : undefined),
-	};
+	return useMemo(() => {
+		const getEntry = (skuId?: string) => {
+			if (!skuId) return undefined;
+			const entry = entries[entryKey(sellerId, skuId)];
+			return isFresh(entry) ? entry : undefined;
+		};
+
+		return {
+			/** Numeric probe result only (includes `0`). `undefined` = not ready or enough stock (null probe). */
+			getQuantity: (skuId?: string) => {
+				const entry = getEntry(skuId);
+				return typeof entry?.quantity === 'number' ? entry.quantity : undefined;
+			},
+			/**
+			 * Checkout verdict when the probe is fresh.
+			 * `undefined` = not ready yet (fall back to catalog/IS).
+			 * `true` = in stock (qty > 0 or null / enough stock).
+			 * `false` = sold out (qty === 0).
+			 */
+			isCheckoutAvailable: (skuId?: string): boolean | undefined => {
+				const entry = getEntry(skuId);
+				if (!entry) return undefined;
+				return entry.quantity !== 0;
+			},
+		};
+	}, [entries, sellerId]);
 }
 
 export function useSkuAvailableQuantity(skuId?: string, sellerId = '1') {
 	const skuIds = useMemo(() => (skuId ? [skuId] : []), [skuId]);
-	const { getQuantity } = useSkuAvailableQuantities(skuIds, sellerId);
+	const { getQuantity, isCheckoutAvailable } = useSkuAvailableQuantities(skuIds, sellerId);
 
 	return {
 		availableQuantity: getQuantity(skuId),
-		isLoading: Boolean(skuId) && getQuantity(skuId) == null,
+		isLoading: Boolean(skuId) && isCheckoutAvailable(skuId) === undefined,
 	};
 }

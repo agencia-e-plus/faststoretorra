@@ -418,6 +418,13 @@ export function useCart() {
 			availableQuantity?: number,
 			analytics?: AddToCartAnalyticsContext,
 		) => {
+			const current = cartStore.read() as CartProps;
+
+			// Checkout / catalog reported zero — never open a cart line for this SKU.
+			if (availableQuantity === 0) {
+				return current;
+			}
+
 			const cartItem = parseProduct(product, selectedSkuId, availableQuantity);
 			const sellerId = cartItem.seller.identifier;
 			const sessionCap = resolveSessionStockCap(availableQuantity);
@@ -426,17 +433,18 @@ export function useCart() {
 				useStockLimitsStore.getState().setLimit(selectedSkuId, sellerId, sessionCap);
 			}
 
-			const current = cartStore.read() as CartProps;
 			const existing = current.items.find(
 				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
 			);
 			const limit = useStockLimitsStore.getState().getLimit(selectedSkuId, sellerId);
 
-			if (existing && limit != null && existing.quantity >= limit) {
+			// Blocks first add when limit is 0, and further adds when already at/above cap.
+			if (limit != null && (existing?.quantity ?? 0) >= limit) {
 				return current;
 			}
 
 			const quantityBefore = existing?.quantity ?? 0;
+			const proposedQty = quantityBefore + cartItem.quantity;
 
 			const { cart: result, platformCart } = await enqueue(() =>
 				commitProposed(withAddedItem(cartStore.read() as CartProps, cartItem)),
@@ -449,6 +457,19 @@ export function useCart() {
 				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
 			);
 			const quantityAdded = (confirmedItem?.quantity ?? 0) - quantityBefore;
+			const platformQty = platformItem?.quantity;
+
+			// validateCart refused the SKU — keep local cart as-is and lock the session cap.
+			if (platformQty == null || platformQty <= 0) {
+				useStockLimitsStore.getState().tightenLimit(selectedSkuId, sellerId, 0);
+				return result;
+			}
+
+			if (platformQty < proposedQty) {
+				useStockLimitsStore.getState().tightenLimit(selectedSkuId, sellerId, platformQty);
+			} else {
+				useStockLimitsStore.getState().clearLimitWhenExceeded(selectedSkuId, sellerId, platformQty);
+			}
 
 			if (quantityAdded > 0) {
 				sendAddToCartEvent({
@@ -457,19 +478,6 @@ export function useCart() {
 					quantity: quantityAdded,
 					...analytics,
 				});
-			}
-
-			if (platformItem) {
-				const proposedQty = (existing?.quantity ?? 0) + cartItem.quantity;
-				if (platformItem.quantity < proposedQty) {
-					useStockLimitsStore
-						.getState()
-						.tightenLimit(selectedSkuId, sellerId, platformItem.quantity);
-				} else {
-					useStockLimitsStore
-						.getState()
-						.clearLimitWhenExceeded(selectedSkuId, sellerId, platformItem.quantity);
-				}
 			}
 
 			return result;
