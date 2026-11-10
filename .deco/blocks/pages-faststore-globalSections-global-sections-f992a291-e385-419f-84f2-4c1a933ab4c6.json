@@ -736,8 +736,9 @@
                 "end": "2027-01-01T13:00:00Z"
               },
               {
+                "id": "5688",
                 "matcherType": "cluster",
-                "id": "5688"
+                "value": "5688"
               }
             ]
           },
@@ -745,7 +746,7 @@
           "image": "https://assets.decocache.com/lojastorra-2/583b4181-5cfa-44de-a675-2cf8f696227b/EM-ALTA-SELO.svg",
           "size": "95x30",
           "bgTransparent": true,
-          "position": "bottom-left",
+          "position": "top-left",
           "showInShelf": true,
           "showInPDP": false
         },
