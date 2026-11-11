@@ -35,8 +35,15 @@
  * - every request routed only by `*.vtex.app` names (`UNCACHED_HOST_SUFFIX`): `torrafaststore.vtex.app`
  *   and the WebOps previews render the release as it is now. www arrives with
  *   `X-Forwarded-Host: www.lojastorra.com.br` and keeps the cache.
- * `DECO_ALLOWED_PREVIEW_HOSTS=none` turns all of it off. A draft that cannot be set up renders the
- * release; this module never throws into the proxy.
+ * Only page and page-data requests get Next's preview cookies: `/api/*` and the store's external
+ * rewrites (`/sitemap…`, `/.well-known/…`, discovery.config.js) forward request headers to VTEX and
+ * other origins, and the bypass cookie is this build's secret. `DECO_ALLOWED_PREVIEW_HOSTS=none`
+ * turns all of it off. A draft that cannot be set up renders the release; this module never throws
+ * into the proxy.
+ *
+ * FastStore's own preview route (`/api/preview`, Content Platform previews, which mean nothing
+ * here) is not served (`isRetiredPreviewRoute`): it signs Next's preview cookies for any visitor,
+ * and paths the proxy never sees (a last segment with a dot) would honour them.
  *
  * `scripts/deco/deco-draft-proxy.test.ts` runs it in a real `next build` + `next start`.
  */
@@ -57,6 +64,24 @@ const DRAFT_PARAM = '__draft';
 const DRAFT_COOKIE = '__deco_draft';
 /** Next's on-demand revalidation: it must regenerate published HTML. */
 const REVALIDATE_HEADER = 'x-prerender-revalidate';
+/** Paths that never render a page here: API routes and the external rewrites of discovery.config.js. */
+const NOT_A_PAGE = /^\/(?:api(?:\/|$)|sitemap(?:\.xml$|\/|$)|\.well-known\/)/;
+/** FastStore's Content Platform preview route (core `src/pages/api/preview.ts`). */
+const FASTSTORE_PREVIEW_ROUTE = /^\/api\/preview(?:\/|$)/;
+
+/** Whether the proxy must answer 404 for `pathname`: FastStore's preview route, which Deco drafts replace. */
+export function isRetiredPreviewRoute(pathname: string): boolean {
+	return FASTSTORE_PREVIEW_ROUTE.test(pathname);
+}
+
+/** The request's pathname (`/` when its URL can't be read). */
+function pathnameOf(request: ProxyRequest): string {
+	try {
+		return new URL(request.url).pathname;
+	} catch {
+		return '/';
+	}
+}
 
 type HeadersLike = { get(name: string): string | null };
 /** The request as the proxy hands it over (a `NextRequest` is one). */
@@ -280,7 +305,9 @@ function strippedOnly(request: ProxyRequest): DraftForward {
 
 /** What to forward for `request`, decided by `decider` (exported for tests; the proxy calls `decoDraftFor`). */
 export async function draftForward(decider: DraftDecider, request: ProxyRequest): Promise<DraftForward> {
-	if (PREVIEWS_DISABLED || request.headers.get(REVALIDATE_HEADER)) return strippedOnly(request);
+	if (PREVIEWS_DISABLED || request.headers.get(REVALIDATE_HEADER) || NOT_A_PAGE.test(pathnameOf(request))) {
+		return strippedOnly(request);
+	}
 	let [pointer, setCookie] = hasDraftSignal(request) ? await decideDraft(decider, request) : NO_DRAFT;
 	if (pointer === null && setCookie === null && !rendersUncachedOn(request)) return strippedOnly(request);
 

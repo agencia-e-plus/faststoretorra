@@ -249,6 +249,9 @@ release e os de `PREVIEW_HOSTS`:
   renderiza sem cache do ISR, com ou sem draft, para quem edita ver o release atual (o FastStore
   mostra ali a etiqueta "Preview" e não aplica o `applySearchState` da PLP);
 - resposta com draft: `private, no-store` e `X-Robots-Tag: noindex`; `?__draft=off` encerra.
+- só páginas e `/_next/data` recebem os cookies de preview do Next (nunca `/api/*` nem os rewrites
+  externos do `discovery.config.js`), e o `/api/preview` do FastStore (preview do Content Platform)
+  responde 404: ele assinava esses cookies para qualquer visitante.
 
 `scripts/deco/deco-draft-proxy.test.ts` prova isso num `next build` + `next start` reais. Os redirects
 de um draft não entram no preview (o matcher lê sempre o release).

@@ -20,11 +20,12 @@ const HOME = 'pages-faststore-home-home-ab072d36-5535-4550-a280-2ab71c5a2e3b';
 
 const PROXY = `
 import { NextResponse } from 'next/server';
-import { decoDraftFor } from './lib/deco-draft-proxy';
+import { decoDraftFor, isRetiredPreviewRoute } from './lib/deco-draft-proxy';
 
 globalThis[Symbol.for('decocms.blocks.test.deliveryOrigin')] = process.env.DECO_DELIVERY_ORIGIN;
 
 export async function proxy(request) {
+	if (isRetiredPreviewRoute(request.nextUrl.pathname)) return new NextResponse(null, { status: 404 });
 	const draft = await decoDraftFor(request);
 	const response = NextResponse.next(draft.requestHeaders ? { request: { headers: draft.requestHeaders } } : undefined);
 	return draft.apply(response);
@@ -40,13 +41,18 @@ export async function getStaticProps({ previewData }) {
 }
 `;
 
+// An API route that shows the Cookie header it got, and a stand-in for FastStore's preview route
+// (core src/pages/api/preview.ts signs Next's preview cookies for whoever asks).
+const ECHO = `export default function handler(req, res) { res.json({ cookie: req.headers.cookie ?? null }); }`;
+const MINT = `export default function handler(req, res) { res.setPreviewData({ releaseId: 'minted' }); res.end('minted'); }`;
+
 let fixture: string;
 const servers: ChildProcess[] = [];
 let delivery: Delivery;
 let POINTER: string;
 
 type Rendered = { previewData: { releaseId?: string } | null; renderedAt: number };
-type Reply = { status: number; headers: Record<string, string | string[] | undefined>; props: Rendered };
+type Reply = { status: number; headers: Record<string, string | string[] | undefined>; props: Rendered; body: string };
 
 /** A GET with the headers a VTEX edge sends (`Host` included, which `fetch` can't set). */
 function get(path: string, headers: Record<string, string> = {}, port = PORT): Promise<Reply> {
@@ -60,7 +66,7 @@ function get(path: string, headers: Record<string, string> = {}, port = PORT): P
 					const html = body.match(/<pre id="props">([^<]*)/)?.[1]?.replaceAll('&quot;', '"');
 					// `/_next/data/<build>/index.json` answers the props as JSON.
 					const props = html ? JSON.parse(html) : body.startsWith('{') ? JSON.parse(body).pageProps : null;
-					done({ status: res.statusCode ?? 0, headers: res.headers, props });
+					done({ status: res.statusCode ?? 0, headers: res.headers, props, body });
 				});
 			},
 		);
@@ -97,6 +103,9 @@ beforeAll(async () => {
 	copyFileSync(join(ROOT, 'src/server/vendor/deco-cms.cjs'), join(fixture, 'lib/vendor/deco-cms.cjs'));
 	writeFileSync(join(fixture, 'proxy.ts'), PROXY);
 	writeFileSync(join(fixture, 'pages/index.tsx'), PAGE);
+	mkdirSync(join(fixture, 'pages/api'));
+	writeFileSync(join(fixture, 'pages/api/echo.js'), ECHO);
+	writeFileSync(join(fixture, 'pages/api/preview.js'), MINT);
 	writeFileSync(join(fixture, 'next.config.js'), 'module.exports = { typescript: { ignoreBuildErrors: true } };');
 
 	const env = { ...process.env, DECO_DELIVERY_ORIGIN: delivery.origin };
@@ -251,5 +260,23 @@ describe('?__draft= through the request proxy, on a real Next build', () => {
 		const vtex = await get('/', { host: 'torrafaststore.vtex.app' }, OFF_PORT);
 		expect(vtex.props.previewData).toBeNull();
 		expect(cacheControl(vtex)).toContain('s-maxage');
+	});
+
+	test('API routes never get the preview secret, not even on *.vtex.app with a draft', async () => {
+		const cookie = `__deco_draft=${encodeURIComponent(POINTER)}; __prerender_bypass=forged; a=1`;
+		const reply = await get('/api/echo', { host: 'torrafaststore.vtex.app', cookie });
+		const forwarded = JSON.parse(reply.body).cookie as string;
+		expect(forwarded).toContain('a=1');
+		expect(forwarded).toContain('__deco_draft=');
+		expect(forwarded).not.toContain('__prerender_bypass');
+		expect(forwarded).not.toContain('__next_preview_data');
+	});
+
+	test("FastStore's preview route is not served, so nobody gets Next's preview cookies from it", async () => {
+		const reply = await get('/api/preview?contentType=home&documentId=x&releaseId=y', {
+			host: 'www.lojastorra.com.br',
+		});
+		expect(reply.status).toBe(404);
+		expect(reply.headers['set-cookie']).toBeUndefined();
 	});
 });

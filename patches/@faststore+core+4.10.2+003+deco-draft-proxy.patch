@@ -1,20 +1,23 @@
 diff --git a/node_modules/@faststore/core/src/proxy.ts b/node_modules/@faststore/core/src/proxy.ts
-index 7676dfa..27f6908 100644
+index 7676dfa..381c04d 100644
 --- a/node_modules/@faststore/core/src/proxy.ts
 +++ b/node_modules/@faststore/core/src/proxy.ts
-@@ -8,6 +8,11 @@ import {
+@@ -8,6 +8,14 @@ import {
  } from 'src/utils/localization/bindingPaths'
  
  import { PasswordProtectionService } from './server/password-protection-service'
 +// Deco CMS draft previews: the store's own module (src/server/deco-draft-proxy.ts).
-+import { decoDraftFor } from 'src/customizations/src/server/deco-draft-proxy'
++import {
++  decoDraftFor,
++  isRetiredPreviewRoute,
++} from 'src/customizations/src/server/deco-draft-proxy'
 +
 +/** What every response this proxy lets through forwards: the request headers to send on. */
 +type Forward = { request: { headers: Headers } } | undefined
  
  type RewriteRule = {
    regex: RegExp
-@@ -82,7 +87,8 @@ function getActiveLocaleFromRequest(request: NextRequest): string | undefined {
+@@ -82,7 +90,8 @@ function getActiveLocaleFromRequest(request: NextRequest): string | undefined {
   */
  function rewriteSubdomainRequest(
    request: NextRequest,
@@ -24,7 +27,7 @@ index 7676dfa..27f6908 100644
  ): NextResponse | null {
    const activeLocale = getActiveLocaleFromRequest(request)
  
-@@ -109,7 +115,7 @@ function rewriteSubdomainRequest(
+@@ -109,7 +118,7 @@ function rewriteSubdomainRequest(
        url.pathname = pathname.replace(`/${currentLocale}/`, `/${locale}/`)
        url.search = search
  
@@ -33,7 +36,7 @@ index 7676dfa..27f6908 100644
      }
  
      return null
-@@ -125,15 +131,18 @@ function rewriteSubdomainRequest(
+@@ -125,15 +134,18 @@ function rewriteSubdomainRequest(
      url.pathname = normalizedPath
      url.search = search
  
@@ -55,7 +58,7 @@ index 7676dfa..27f6908 100644
    }
  
    const { pathname, search } = request.nextUrl
-@@ -151,7 +160,11 @@ function localizationRewrite(request: NextRequest): NextResponse {
+@@ -151,7 +163,11 @@ function localizationRewrite(request: NextRequest): NextResponse {
    const subdomainMatch = subdomainBindings.find((b) => b.hostname === hostname)
  
    if (subdomainMatch && isValidLocale(subdomainMatch.locale)) {
@@ -68,7 +71,7 @@ index 7676dfa..27f6908 100644
  
      if (result) {
        return result
-@@ -178,10 +191,10 @@ function localizationRewrite(request: NextRequest): NextResponse {
+@@ -178,13 +194,19 @@ function localizationRewrite(request: NextRequest): NextResponse {
      url.pathname = normalizedPath
      url.search = search
  
@@ -81,7 +84,16 @@ index 7676dfa..27f6908 100644
  }
  
  export async function proxy(request: NextRequest) {
-@@ -201,13 +214,21 @@ export async function proxy(request: NextRequest) {
++  // Previews are Deco CMS drafts (`?__draft=`): FastStore's Content Platform
++  // preview route would sign Next's preview cookies for any visitor.
++  if (isRetiredPreviewRoute(request.nextUrl.pathname)) {
++    return new NextResponse(null, { status: 404 })
++  }
++
+   let storeProtectionResult: Awaited<
+     ReturnType<PasswordProtectionService['checkStoreProtection']>
+   >
+@@ -201,13 +223,21 @@ export async function proxy(request: NextRequest) {
      return storeProtectionResult.response
    }
  

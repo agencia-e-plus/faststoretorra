@@ -37,6 +37,18 @@ const ALLOWED_PREVIEW_HOSTS_ENV = (process.env.DECO_ALLOWED_PREVIEW_HOSTS ?? '')
 	.map((host) => host.trim().toLowerCase())
 	.filter(Boolean);
 
+/**
+ * The env's extra names, plain host names only (`[:port]` allowed), as v7 compared them: a URL, a
+ * path or a pattern (`*`, `*.x`) would either fail `createCMS` (every page with it) or open drafts
+ * to more hosts than named, so it is left out, with a warning.
+ */
+const EXTRA_PREVIEW_HOSTS = ALLOWED_PREVIEW_HOSTS_ENV.filter((host) => {
+	if (host === 'none') return false;
+	const plain = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/.test(host);
+	if (!plain) console.warn(`[deco-cms] DECO_ALLOWED_PREVIEW_HOSTS: "${host}" is not a host name; ignored`);
+	return plain;
+});
+
 /** The kill switch: `DECO_ALLOWED_PREVIEW_HOSTS=none`. */
 export const PREVIEWS_DISABLED = ALLOWED_PREVIEW_HOSTS_ENV.includes('none');
 
@@ -139,7 +151,7 @@ export const DECO_CMS_OPTIONS = {
 	site: DECO_CMS_SITE,
 	...(DECO_TELEMETRY_TOKEN !== undefined ? { token: DECO_TELEMETRY_TOKEN } : { telemetry: false as const }),
 	preview: {
-		hosts: Array.from(new Set([...PREVIEW_HOSTS, ...ALLOWED_PREVIEW_HOSTS_ENV.filter((host) => host !== 'none')])),
+		hosts: Array.from(new Set([...PREVIEW_HOSTS, ...EXTRA_PREVIEW_HOSTS])),
 		...draftHostsFromEnv(),
 	},
 };
