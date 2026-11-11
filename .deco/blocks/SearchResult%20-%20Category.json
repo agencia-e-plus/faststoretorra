@@ -3094,6 +3094,17 @@
             ]
           },
           "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "hide": true
         }
       ],
       "label": "Categoria"
