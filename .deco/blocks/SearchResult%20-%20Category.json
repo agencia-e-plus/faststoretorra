@@ -3102,7 +3102,31 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/masculino"
+                "urlRegex": "/jeans/feminino-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/feminino-plus-size-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/masculino-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/masculino-plus-size-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/bebes--0---3-anos--jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/infantil--4--8-anos--jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/juvenil---10---16-anos--jeans"
               }
             ]
           },
