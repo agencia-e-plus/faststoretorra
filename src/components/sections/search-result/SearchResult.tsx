@@ -94,8 +94,8 @@ export const SearchResult = (props: SearchResultProps) => {
 	return (
 		<>
 			{hasFilters ? <NextSeo noindex nofollow /> : null}
-			{renderModalBuy ? <ModalBuy /> : null}
-			{renderModalSimilars ? <ModalSimilars /> : null}
+			{/* The section's own root comes first: Studio's editor marks a section's first element. The
+			    modals are position: fixed, so their place in the DOM changes no layout. */}
 			<Section {...sectionProps} className="z-normal flex w-full justify-center">
 				<div className="flex w-full flex-col items-center gap-6">
 					{hasBreadcrumb ? (
@@ -130,6 +130,8 @@ export const SearchResult = (props: SearchResultProps) => {
 					{totalCount === 0 && !isLoading && <EmptySearch notFoundBanners={notFoundBanners} />}
 				</div>
 			</Section>
+			{renderModalBuy ? <ModalBuy /> : null}
+			{renderModalSimilars ? <ModalSimilars /> : null}
 		</>
 	);
 };

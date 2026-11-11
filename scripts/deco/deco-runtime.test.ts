@@ -46,8 +46,8 @@ describe('the vendored runtime (scripts/deco/build-runtime.ts)', () => {
 		expect(types.length).toBeGreaterThan(50);
 		const registry = read('src/components/index.tsx');
 		const exported = registry.slice(registry.indexOf('export default'));
-		// Rendered by FastStore itself (Children, EmptyState) or only nested in another section's props.
-		const notRegistered = new Set(['Children', 'EmptyState', 'BannerWithButton', 'SocialMedia']);
+		// Children is where FastStore renders the page itself; the other two only nest in another section's props.
+		const notRegistered = new Set(['Children', 'BannerWithButton', 'SocialMedia']);
 		const renderNoMarkup = new Set(['GlobalConfig', 'ThirdPartyScripts']);
 		for (const type of types) {
 			if (notRegistered.has(type)) continue;

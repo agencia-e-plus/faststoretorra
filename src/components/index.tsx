@@ -23,6 +23,7 @@ import { ThirdPartyScripts } from './sections/third-party-scripts';
 import { Loader } from './ui/Loader';
 import { DecoStudio } from './deco/studio-bridge';
 import { withStudioMarker } from './deco/studio-marker';
+import { EmptyState as NativeEmptyState, getOverriddenSection } from '@faststore/core';
 
 const ProductShelf = dynamic(
 	() => import('./sections/product-shelf').then((module) => withStudioMarker(module.ProductShelf, 'ProductShelf')),
@@ -180,6 +181,10 @@ const Wishlist = dynamic(() =>
 	import('./sections/wishlist').then((module) => withStudioMarker(module.Wishlist, 'Wishlist')),
 );
 
+// FastStore's own EmptyState (the 404, 500 and login pages), registered here only to carry
+// Studio's marker; a key in this map replaces the native one.
+const EmptyState = getOverriddenSection({ Section: NativeEmptyState });
+
 // Exports all sections. Each one that renders markup is marked for Studio's site editor
 // (`withStudioMarker`, src/components/deco/studio-marker.tsx); GlobalConfig, NoIndex and
 // ThirdPartyScripts render none, and DecoStudio is the editor's bridge itself.
@@ -243,5 +248,6 @@ export default {
 	Iframe,
 	Wishlist,
 	ThirdPartyScripts,
+	EmptyState: withStudioMarker(EmptyState, 'EmptyState'),
 	DecoStudio,
 };
