@@ -13,7 +13,10 @@
   "searchProps": {
     "type": "advanced",
     "first": 36,
-    "sort": "release_desc"
+    "sort": "release_desc",
+    "selectedFacets": [
+      {}
+    ]
   },
   "titlesSEOPLPs": [
     {
@@ -3089,6 +3092,17 @@
               {
                 "matcherType": "url",
                 "urlRegex": "/plus-size"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
               }
             ]
           },
