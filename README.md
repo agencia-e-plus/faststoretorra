@@ -196,7 +196,9 @@ O conteúdo das páginas vem do **release publicado** do site do Studio, lido em
 CDN de entrega (`https://delivery.decocms.com/sites/<site>/`): `createCMS({ blocks, site })` no
 runtime empacotado (`src/server/vendor/deco-cms.cjs`, gerado por `scripts/deco/build-runtime.ts` a
 partir do `@decocms/blocks` publicado). Nada de `.deco/blocks` vai no bundle: uma publicação no
-Studio entra no ar sem deploy (o SDK confere o `latest.json` a cada minuto). O nome do site está em
+Studio entra no ar sem deploy: o SDK confere o `latest.json` a cada minuto, e as páginas do CMS são ISR
+(`experimental.revalidate: 600` no `discovery.config.js`, estendido pelo patch
+`patches/@faststore+core+4.10.2+002+cms-revalidate.patch` às páginas que o FastStore deixava estáticas). O nome do site está em
 `src/server/deco-cms-options.ts` (`DECO_CMS_SITE`; `DECO_SITE` sobrescreve).
 
 O FastStore é dono do app Next, então a integração é cola do próprio site:
