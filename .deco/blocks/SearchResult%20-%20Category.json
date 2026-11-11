@@ -3154,6 +3154,28 @@
             ]
           },
           "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/relogios"
+              }
+            ]
+          },
+          "startOpen": true
         }
       ],
       "label": "Categoria"
