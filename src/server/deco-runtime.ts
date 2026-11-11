@@ -41,4 +41,6 @@ export interface DecoRuntime {
 	createCMS(config: Record<string, unknown> & { blocks: unknown }): DecoCms;
 	matchRoute(url: string, items: { routes: unknown[]; redirects?: unknown[] }): DecoMatch;
 	parseDraftPointer(raw: string): unknown;
+	/** Whether a `?__draft=` value is a release revision id (`@decocms/blocks/protocol`). */
+	isRevisionId(raw: string): boolean;
 }

@@ -4,4 +4,5 @@
 // src/server directly; the adapter `require`s this bundle instead (src/server/deco-runtime.ts
 // types it). No content is bundled: `createCMS({ site })` reads the hosted release at runtime.
 export { createCMS, matchRoute, parseDraftPointer } from '@decocms/blocks';
+export { isRevisionId } from '@decocms/blocks/protocol';
 export { default as blocks } from '../../.deco/index';

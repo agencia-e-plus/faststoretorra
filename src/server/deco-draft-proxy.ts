@@ -329,7 +329,7 @@ export async function decoDraftFor(request: ProxyRequest): Promise<DraftForward>
 			const cms = decoCms();
 			// Only a draft of this store's Studio site renders: the SDK accepts any site's pointer on
 			// an allowed draft host, and a draft renders, raw HTML fields included, on the preview hosts.
-			decider = createDraftDecider(cms, decoRuntime().parseDraftPointer, () => releaseHeld(cms));
+			decider = createDraftDecider(cms, decoRuntime(), () => releaseHeld(cms));
 		}
 		return await draftForward(decider, request);
 	} catch (error) {

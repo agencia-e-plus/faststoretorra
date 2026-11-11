@@ -41,6 +41,7 @@ var runtime_entry_exports = {};
 __export(runtime_entry_exports, {
   blocks: () => index_default,
   createCMS: () => createCMS,
+  isRevisionId: () => isRevisionId,
   matchRoute: () => matchRoute,
   parseDraftPointer: () => parseDraftPointer
 });
@@ -3745,6 +3746,39 @@ function buildLocation({ value: redirect2, params, rest }, search) {
   return `${filled}${query ? `?${query}` : ""}${hash}`;
 }
 
+// node_modules/@decocms/blocks/dist/protocol/channel.js
+var DEFAULT_STUDIO_ORIGIN = "https://studio.decocms.com";
+var DEFAULT_STUDIO_ORIGINS = Object.freeze([
+  DEFAULT_STUDIO_ORIGIN,
+  "https://studio-stg.decocms.com"
+]);
+var CHANNEL_MESSAGE = Object.freeze({
+  ready: "deco:ready",
+  load: "deco:load",
+  loaded: "deco:loaded",
+  loadError: "deco:load-error"
+});
+
+// node_modules/@decocms/blocks/dist/protocol/types.js
+var PROTOCOL_NAME = "deco-content";
+var PROTOCOL_VERSION = { major: 1, minor: 2 };
+var REQUIRED_PROTOCOL_MINOR = 1;
+
+// node_modules/@decocms/blocks/dist/protocol/client.js
+var REQUIRED_VERSION = { major: PROTOCOL_VERSION.major, minor: REQUIRED_PROTOCOL_MINOR };
+var OUTDATED_MESSAGE = `the endpoint speaks an older ${PROTOCOL_NAME} than this client needs (${REQUIRED_VERSION.major}.${REQUIRED_VERSION.minor} or newer): update @decocms/blocks (8.2.0 or newer) where the endpoint runs`;
+
+// node_modules/@decocms/blocks/dist/protocol/keys.js
+var WINDOWS_DEVICE_NAMES = /* @__PURE__ */ new Set([
+  "CON",
+  "PRN",
+  "AUX",
+  "NUL",
+  ...Array.from({ length: 9 }, (_, i) => `COM${i + 1}`),
+  ...Array.from({ length: 9 }, (_, i) => `LPT${i + 1}`)
+]);
+var utf8 = new TextEncoder();
+
 // .deco/index.ts
 var section = (component) => (props) => ({ component, props });
 var page2 = (input) => input;
@@ -3907,6 +3941,7 @@ var index_default = {
 0 && (module.exports = {
   blocks,
   createCMS,
+  isRevisionId,
   matchRoute,
   parseDraftPointer
 });

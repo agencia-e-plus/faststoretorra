@@ -120,11 +120,17 @@ describe('draft hosts (src/server/deco-draft-proxy.ts)', () => {
 });
 
 describe('own-site draft pointers (src/server/deco-cms-options.ts)', () => {
-	const runtime = require('../../src/server/vendor/deco-cms.cjs') as { parseDraftPointer(raw: string): unknown };
-	const own = (path: string) => isOwnDraftPointer(`delivery.decocms.com${path}@v1`, runtime.parseDraftPointer);
+	const runtime = require('../../src/server/vendor/deco-cms.cjs') as {
+		parseDraftPointer(raw: string): unknown;
+		isRevisionId(raw: string): boolean;
+	};
+	const own = (path: string) => isOwnDraftPointer(`delivery.decocms.com${path}@v1`, runtime);
 
-	test("a draft of this site's Studio folder passes", () => {
+	test("a draft of this site's Studio folder passes, and so does a revision of its release", () => {
 		expect(own('/sites/faststoretorra/drafts/my-draft/index.json')).toBe(true);
+		// The SDK reads a revision id from this site's own `revisions/` folder.
+		expect(isOwnDraftPointer('aa159c9879fd-da18a8b1-181f-7116-8b52-f8745d0b8d9e', runtime)).toBe(true);
+		expect(isOwnDraftPointer('not-a-revision', runtime)).toBe(false);
 	});
 
 	test('another site, or a path that climbs out of the drafts folder, never passes', () => {

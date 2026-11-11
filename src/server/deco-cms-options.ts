@@ -55,16 +55,21 @@ export const DRAFT_REFUSED_HOSTS: ReadonlySet<string> = new Set(['www.lojastorra
  */
 export const UNCACHED_HOST_SUFFIX = '.vtex.app';
 
+/** What the own-site check needs from the SDK (src/server/deco-runtime.ts). */
+type PointerParser = { parseDraftPointer(raw: string): unknown; isRevisionId(raw: string): boolean };
+
 /**
  * Whether a draft pointer names a draft of this store's Studio site: its path is under
- * `/sites/<site>/drafts/` (Studio's hosted drafts, `<draft host>/sites/<site>/drafts/<slug>/index.json@<version>`).
+ * `/sites/<site>/drafts/` (Studio's hosted drafts, `<draft host>/sites/<site>/drafts/<slug>/index.json@<version>`),
+ * or it is a release revision id (the SDK reads those from this site's own `revisions/` folder).
  * The SDK checks the pointer's host against the draft hosts only, so another site's draft would
  * otherwise render here. The path is checked as the CDN will resolve it: decoded once, and refused
  * outright if any segment could climb out of the folder (`.`, `..`, still-encoded dots or slashes,
  * backslashes), so `/sites/<site>/drafts/../../<other site>/…` never passes.
  */
-export function isOwnDraftPointer(pointer: string, parse: (raw: string) => unknown): boolean {
-	const parsed = parse(pointer) as { path?: unknown } | null;
+export function isOwnDraftPointer(pointer: string, sdk: PointerParser): boolean {
+	if (sdk.isRevisionId(pointer)) return true;
+	const parsed = sdk.parseDraftPointer(pointer) as { path?: unknown } | null;
 	if (!parsed || typeof parsed.path !== 'string') return false;
 	const pathname = parsed.path.split(/[?#]/, 1)[0];
 	let decoded: string;
@@ -93,12 +98,12 @@ export function createDraftDecider(
 		draftPointer(request: DraftRequest): Promise<string | null>;
 		draftCookie(request: DraftRequest): Promise<string | null>;
 	},
-	parse: (raw: string) => unknown,
+	sdk: PointerParser,
 	releaseReady: () => Promise<boolean>,
 ) {
 	const ownDraft = async (request: DraftRequest): Promise<string | null> => {
 		const pointer = await cms.draftPointer(request);
-		return pointer && isOwnDraftPointer(pointer, parse) ? pointer : null;
+		return pointer && isOwnDraftPointer(pointer, sdk) ? pointer : null;
 	};
 	return {
 		draftPointer: ownDraft,

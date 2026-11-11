@@ -672,7 +672,7 @@ function patchClientCP(handler: DecoCmsHandler, runtime: DecoRuntime): void {
 	// content service forwards as `branchId`. Anything else, a draft of another Studio site
 	// included, reads the release.
 	const draftPointerOf = ({ branchId }: EntryPathParams): string | null =>
-		branchId && isOwnDraftPointer(branchId, runtime.parseDraftPointer) ? branchId : null;
+		branchId && isOwnDraftPointer(branchId, runtime) ? branchId : null;
 
 	// FastStore's redirect matcher runs synchronously after a page's content reads: on a cold
 	// process, the first reads wait for the redirect rules too (src/server/deco-redirects.ts).
