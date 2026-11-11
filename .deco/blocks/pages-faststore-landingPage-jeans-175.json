@@ -66,12 +66,18 @@
           "label": "Departamento",
           "configs": [
             {
-              "startOpen": true
+              "startOpen": false,
+              "hide": true
             }
           ]
         },
         {
-          "label": "Subcategorias"
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "startOpen": true
+            }
+          ]
         },
         {
           "label": "Categoria",
@@ -83,6 +89,12 @@
               "hide": true
             }
           ]
+        },
+        {
+          "label": "Tamanho"
+        },
+        {
+          "label": "Gênero"
         }
       ],
       "floatingControls": true,
