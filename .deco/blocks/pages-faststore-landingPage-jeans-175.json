@@ -71,17 +71,18 @@
           ]
         },
         {
+          "label": "Subcategorias"
+        },
+        {
           "label": "Categoria",
           "configs": [
             {
               "matcherConfig": {
                 "matchers": []
-              }
+              },
+              "hide": true
             }
           ]
-        },
-        {
-          "label": "Subcategorias"
         }
       ],
       "floatingControls": true,
