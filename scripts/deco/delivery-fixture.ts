@@ -89,7 +89,12 @@ export type Delivery = {
 
 export function serveDelivery(
 	release: Release,
-	options: { port?: number; site?: string; log?: (line: string) => void } = {},
+	options: {
+		port?: number;
+		site?: string;
+		log?: (line: string) => void;
+		delayMs?: (pathname: string) => number;
+	} = {},
 ): Delivery {
 	const site = options.site ?? DECO_CMS_SITE;
 	const prefix = `/sites/${encodeURIComponent(site)}/`;
@@ -102,8 +107,10 @@ export function serveDelivery(
 	const server = Bun.serve({
 		port: options.port ?? 0,
 		hostname: '127.0.0.1',
-		fetch(request) {
+		async fetch(request) {
 			const { pathname } = new URL(request.url);
+			const delay = options.delayMs?.(pathname) ?? 0;
+			if (delay > 0) await Bun.sleep(delay);
 			const logged = request.headers.has('if-none-match') ? `${pathname} (conditional)` : pathname;
 			requests.push(logged);
 			options.log?.(`${request.method} ${logged}`);

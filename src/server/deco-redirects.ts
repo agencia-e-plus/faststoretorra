@@ -23,6 +23,8 @@ type Holder = {
 	revision: string | null;
 	checkedAt: number;
 	loading: Promise<void> | null;
+	/** The first read of the rules, settled (read or failed). */
+	first: Promise<void>;
 	refresh(): void;
 	matchRoute: DecoRuntime['matchRoute'];
 };
@@ -41,6 +43,7 @@ export function installRedirects(cms: Pick<DecoCms, 'forRelease'>, runtime: Pick
 		revision: null,
 		checkedAt: 0,
 		loading: null,
+		first: Promise.resolve(),
 		matchRoute: runtime.matchRoute,
 		refresh() {
 			if (held.loading) return;
@@ -65,6 +68,7 @@ export function installRedirects(cms: Pick<DecoCms, 'forRelease'>, runtime: Pick
 	};
 	globalState[HOLDER_KEY] = held;
 	held.refresh();
+	held.first = held.loading ?? Promise.resolve();
 }
 
 /** The redirect for `pathname`, from the rules held in memory; null when none applies (or none are held yet). */
@@ -76,6 +80,16 @@ export function matchRedirect(pathname: string): RedirectMatch | null {
 	const match = held.matchRoute(pathname, { routes: NO_ROUTES, redirects: held.rules });
 	if (match.kind !== 'redirect') return null;
 	return { destination: match.location, permanent: match.status === 301 || match.status === 308 };
+}
+
+/**
+ * Settles once the first read of the rules has (read or failed; the SDK gives each fetch 10 s).
+ * FastStore calls its matcher synchronously, from `getStaticProps`, after the page's content
+ * reads: the content patch (src/server/deco-cms-adapter.ts) waits on this, so a cold process
+ * never answers a redirect path with a 404 the ISR cache would keep. Resolved from then on.
+ */
+export function redirectsLoaded(): Promise<void> {
+	return holder()?.first ?? Promise.resolve();
 }
 
 /** Test hook: wait for the load in flight, if any. */

@@ -24,6 +24,7 @@ let redirects: typeof import('../../src/server/deco-redirects');
 let client: InstanceType<typeof ClientCP>;
 /** Requests the cold start and the first home render made, before any other test ran. */
 let coldStart: string[] = [];
+let redirectAfterFirstRead: unknown = null;
 
 const params = (contentType: string, extra: Record<string, string> = {}) => ({
 	accountName: ACCOUNT,
@@ -60,7 +61,9 @@ const fetchedBlocks = (requests: string[]) =>
 beforeAll(async () => {
 	const release = await releaseFromBlocks();
 	index = JSON.parse(release.latest);
-	delivery = serveDelivery(release);
+	// The Redirects body arrives late, as from a slow CDN edge: the first page read must still wait.
+	const redirectsBody = `/blocks/${index.blocks.Redirects.version}.json`;
+	delivery = serveDelivery(release, { delayMs: (pathname) => (pathname.endsWith(redirectsBody) ? 400 : 0) });
 	(globalThis as Record<symbol, unknown>)[DELIVERY_ORIGIN] = delivery.origin;
 	// Created BEFORE the adapter patches ClientCP.prototype, to prove the patch applies to instances
 	// @faststore/core built at import time.
@@ -69,6 +72,8 @@ beforeAll(async () => {
 	redirects = await import('../../src/server/deco-redirects');
 	adapter.installDecoCmsAdapter();
 	await firstEntry('globalSections');
+	// FastStore calls its (synchronous) redirect matcher right after a page's first content reads.
+	redirectAfterFirstRead = redirects.matchRedirect('/lar');
 	await firstEntry('home');
 	await redirects.redirectsSettled();
 	coldStart = [...delivery.requests];
@@ -276,6 +281,10 @@ describe('drafts through the adapter', () => {
 });
 
 describe('redirects from the release', () => {
+	test('are held by the time a cold process finishes its first content read', () => {
+		expect(redirectAfterFirstRead).toEqual({ destination: '/casa', permanent: true });
+	});
+
 	test('match on the pathname, with v7 status semantics', () => {
 		// A folded v7 redirect block and a row of the spreadsheet.
 		expect(redirects.matchRedirect('/plus-size/feminino/cardigans-e-sueteres')).toEqual({

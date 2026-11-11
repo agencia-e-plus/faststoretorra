@@ -20,7 +20,7 @@
  */
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
 import { DECO_CMS_OPTIONS } from './deco-cms-options';
-import { installRedirects } from './deco-redirects';
+import { installRedirects, redirectsLoaded } from './deco-redirects';
 import type { DecoClient, DecoCms, DecoError, DecoRuntime } from './deco-runtime';
 import { testUrlPattern } from '../sdk/matcher/url';
 import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
@@ -564,16 +564,22 @@ function patchClientCP(handler: DecoCmsHandler, runtime: DecoRuntime): void {
 	const draftPointerOf = ({ branchId }: EntryPathParams): string | null =>
 		branchId && runtime.parseDraftPointer(branchId) ? branchId : null;
 
-	const listEntries = (params: EntryPathParams): Promise<EntriesList> =>
-		handler.listEntries(params.contentType, params.accountName, params.storeId, draftPointerOf(params));
+	// FastStore's redirect matcher runs synchronously after a page's content reads: on a cold
+	// process, the first reads wait for the redirect rules too (src/server/deco-redirects.ts).
+	const listEntries = async (params: EntryPathParams): Promise<EntriesList> => {
+		await redirectsLoaded();
+		return handler.listEntries(params.contentType, params.accountName, params.storeId, draftPointerOf(params));
+	};
 
 	const getEntry = async (params: EntryPathParams): Promise<PageContent> => {
+		await redirectsLoaded();
 		const page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
 		if (!page) throw notFound(`entry ${params.entryId}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
 
 	const getEntryBySlug = async (params: EntryPathParams): Promise<PageContent> => {
+		await redirectsLoaded();
 		const page = params.slug
 			? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
 			: null;
