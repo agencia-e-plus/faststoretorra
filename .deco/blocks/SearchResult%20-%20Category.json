@@ -2938,6 +2938,17 @@
       }
     },
     {
+      "label": "/calcados/meninos-calcados/botas",
+      "title": "Botas Infantis para Meninos Confortáveis",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "product"
+          }
+        ]
+      }
+    },
+    {
       "title": "Sandálias e papetes Infantis para Meninos",
       "label": "/calcados/meninos-calcados/sandalias-e-papetes",
       "matcherConfig": {
@@ -2945,17 +2956,6 @@
           {
             "matcherType": "url",
             "urlRegex": "/calcados/meninos-calcados/sandalias-e-papetes$"
-          }
-        ]
-      }
-    },
-    {
-      "label": "/calcados/meninos-calcados/botas",
-      "title": "Botas Infantis para Meninos Confortáveis",
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "product"
           }
         ]
       }
