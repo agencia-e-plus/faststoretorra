@@ -350,7 +350,7 @@
       "titlesSEOPLPs": [
         {
           "matcherConfig": {},
-          "title": "Esquenta Black Friday",
+          "title": "Black Friday 2026",
           "description": "<p dir=\"ltr\">Essa é a sua chance de aproveitar nosso super esquenta Black Friday e encontrar peças incríveis com preços imperdíveis. A Lojas Torra pensou em tudo e preparou uma seleção exclusiva de peças para você montar seus looks com muito estilo, design moderno e o melhor: peças superconfortáveis!</p><p dir=\"ltr\">Encontre blusas, saias, croppeds, moletons, shorts, bermudas, camisas e jeans em todos os tamanhos, inclusive o plus size!</p>"
         }
       ],
@@ -381,7 +381,8 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "footer",
