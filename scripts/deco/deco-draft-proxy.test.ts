@@ -264,19 +264,31 @@ describe('?__draft= through the request proxy, on a real Next build', () => {
 
 	test('API routes never get the preview secret, not even on *.vtex.app with a draft', async () => {
 		const cookie = `__deco_draft=${encodeURIComponent(POINTER)}; __prerender_bypass=forged; a=1`;
-		const reply = await get('/api/echo', { host: 'torrafaststore.vtex.app', cookie });
-		const forwarded = JSON.parse(reply.body).cookie as string;
-		expect(forwarded).toContain('a=1');
-		expect(forwarded).toContain('__deco_draft=');
-		expect(forwarded).not.toContain('__prerender_bypass');
-		expect(forwarded).not.toContain('__next_preview_data');
+		let routed = 0;
+		for (const path of ['/api/echo', '/%61pi/echo']) {
+			const reply = await get(path, { host: 'torrafaststore.vtex.app', cookie });
+			// An encoded spelling may not reach the route at all (Next answers its 404 page then).
+			if (!reply.body.startsWith('{')) continue;
+			routed++;
+			const forwarded = JSON.parse(reply.body).cookie as string;
+			expect(forwarded).toContain('a=1');
+			expect(forwarded).toContain('__deco_draft=');
+			expect(forwarded).not.toContain('__prerender_bypass');
+			expect(forwarded).not.toContain('__next_preview_data');
+		}
+		expect(routed).toBeGreaterThan(0);
 	});
 
 	test("FastStore's preview route is not served, so nobody gets Next's preview cookies from it", async () => {
-		const reply = await get('/api/preview?contentType=home&documentId=x&releaseId=y', {
-			host: 'www.lojastorra.com.br',
-		});
-		expect(reply.status).toBe(404);
-		expect(reply.headers['set-cookie']).toBeUndefined();
+		const query = '?contentType=home&documentId=x&releaseId=y';
+		const literal = await get(`/api/preview${query}`, { host: 'www.lojastorra.com.br' });
+		expect(literal.status).toBe(404);
+		expect(literal.headers['set-cookie']).toBeUndefined();
+		// Encoded spellings and a trailing slash never reach the handler either.
+		for (const path of ['/api/%70review', '/%61pi/preview', '/api/preview/', '/api/%2570review']) {
+			const reply = await get(`${path}${query}`, { host: 'www.lojastorra.com.br' });
+			expect(reply.body).not.toBe('minted');
+			expect(reply.headers['set-cookie']).toBeUndefined();
+		}
 	});
 });

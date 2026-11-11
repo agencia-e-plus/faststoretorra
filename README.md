@@ -209,7 +209,9 @@ partir do release, no formato de seções do FastStore (`{ $componentKey, data, 
   usa (`site/sections/X.tsx`, `website/pages/Page.tsx`); nunca renomeie um tipo. Uma seção nova são
   três edições: o tipo em `src/sections/`, a entrada no block map e o registro em
   `src/components/index.tsx`. Depois, `deco schema` (escreve o `.deco/schema.gen.json` commitado,
-  com `"blocksMajor": 8`) e reinicie o dev.
+  com `"blocksMajor": 8`) e reinicie o dev. O Studio só desenha os formulários do schema que
+  recebeu: `.github/workflows/deco-schema-push.yml` roda `deco schema push` a cada push na `main`
+  (precisa do secret `DECO_TOKEN`; sem ele o job avisa e passa).
 - **O que uma requisição lê**: o índice (`latest.json`, uma vez por processo e por revisão), a página
   pedida (pelo caminho, a partir do índice) e só os blocos que ela referencia, mais os blocos de
   configuração com nome: `site` (as `globalSections`) e `Redirects`. Nunca `list()`, nunca todos os
@@ -219,7 +221,11 @@ partir do release, no formato de seções do FastStore (`{ $componentKey, data, 
   `deco schema` e mostra o resultado do `deco check` sem parar o build: as páginas leem o release,
   não esta pasta, e o editor v7 ainda pode commitar nela até os editores passarem para o Studio.
   Antes de publicar a pasta, `yarn deco:check` precisa passar (0 erros; ele também recusa blocos
-  cujos nomes só diferem por maiúsculas/minúsculas).
+  cujos nomes só diferem por maiúsculas/minúsculas). Atenção: com um site configurado (`DECO_SITE`
+  ou `.env`) o `deco check` confere o release em produção, não a pasta. Para publicar:
+  `deco push --draft=<nome>`, `deco check --draft=<nome>` até 0 erros, e `deco publish`. Um PR que
+  muda Props ou o block map deve rodar `DECO_SITE=faststoretorra deco check` (o release no ar contra
+  o schema novo) quando o site tiver release.
 - **Redirects**: o bloco `Redirects` do release (`src/server/deco-redirects.ts`, via
   `client.redirects()` + `matchRoute` do SDK), lido uma vez por revisão e consultado pelo matcher do
   FastStore (`src/redirects/index.ts`) antes do redirect-evaluate da VTEX. A planilha antiga
@@ -243,7 +249,8 @@ release e os de `PREVIEW_HOSTS`:
 
 - nunca em produção (`www.lojastorra.com.br`, também quando chega via `torrafaststore.vtex.app` com
   `X-Forwarded-Host`), e nunca enquanto o processo não tem o índice do release;
-- só drafts deste site do Studio (`/sites/<site>/drafts/…`, sem segmentos `.`/`..`);
+- só drafts deste site do Studio (`/sites/<site>/drafts/…`, sem segmentos `.`/`..`) ou um id de
+  revisão do seu release (`?__draft=<revisão>`, lido da pasta `revisions/` do próprio site);
 - o host que vale é o `Host` cru da requisição; `X-Forwarded-Host` só pode recusar;
 - toda requisição roteada só por nomes `*.vtex.app` (`torrafaststore.vtex.app`, previews do WebOps)
   renderiza sem cache do ISR, com ou sem draft, para quem edita ver o release atual (o FastStore

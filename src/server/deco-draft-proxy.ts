@@ -69,9 +69,27 @@ const NOT_A_PAGE = /^\/(?:api(?:\/|$)|sitemap(?:\.xml$|\/|$)|\.well-known\/)/;
 /** FastStore's Content Platform preview route (core `src/pages/api/preview.ts`). */
 const FASTSTORE_PREVIEW_ROUTE = /^\/api\/preview(?:\/|$)/;
 
+/**
+ * `pathname` as the proxy sees it and as Next may route it: Next percent-decodes a path when it
+ * looks the page up, so `/api/%70review` is `/api/preview` (decoded twice, to fail closed).
+ */
+function routedForms(pathname: string): string[] {
+	const forms = [pathname];
+	for (let i = 0; i < 2; i++) {
+		try {
+			const decoded = decodeURIComponent(forms[forms.length - 1]);
+			if (decoded === forms[forms.length - 1]) break;
+			forms.push(decoded);
+		} catch {
+			break;
+		}
+	}
+	return forms;
+}
+
 /** Whether the proxy must answer 404 for `pathname`: FastStore's preview route, which Deco drafts replace. */
 export function isRetiredPreviewRoute(pathname: string): boolean {
-	return FASTSTORE_PREVIEW_ROUTE.test(pathname);
+	return routedForms(pathname).some((form) => FASTSTORE_PREVIEW_ROUTE.test(form));
 }
 
 /** The request's pathname (`/` when its URL can't be read). */
@@ -305,7 +323,8 @@ function strippedOnly(request: ProxyRequest): DraftForward {
 
 /** What to forward for `request`, decided by `decider` (exported for tests; the proxy calls `decoDraftFor`). */
 export async function draftForward(decider: DraftDecider, request: ProxyRequest): Promise<DraftForward> {
-	if (PREVIEWS_DISABLED || request.headers.get(REVALIDATE_HEADER) || NOT_A_PAGE.test(pathnameOf(request))) {
+	const notAPage = routedForms(pathnameOf(request)).some((form) => NOT_A_PAGE.test(form));
+	if (PREVIEWS_DISABLED || request.headers.get(REVALIDATE_HEADER) || notAPage) {
 		return strippedOnly(request);
 	}
 	let [pointer, setCookie] = hasDraftSignal(request) ? await decideDraft(decider, request) : NO_DRAFT;

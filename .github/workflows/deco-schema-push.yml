@@ -1,0 +1,60 @@
+# Uploads .deco/schema.gen.json to Studio, so the site editor draws its forms from the block types
+# of the code that is live. Deco CMS v8 (@decocms/blocks 8.18) reads content from the site's hosted
+# release, and Studio no longer reads the schema from the repository: `deco schema push` is how it
+# learns about new or changed sections. Runs on main only, since WebOps deploys every main commit.
+#
+# Needs the repository secret DECO_TOKEN (a Studio token with write access to the site). Without
+# it the job says so and passes, before installing anything, so a missing secret never blocks main.
+name: Push the CMS schema to Studio
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - '.deco/index.ts'
+            - '.deco/schema.gen.json'
+            - 'src/sections/**'
+            - 'package.json'
+            - 'yarn.lock'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deco-schema-push
+    cancel-in-progress: true
+
+jobs:
+    schema-push:
+        name: Push the CMS schema
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            DECO_SITE: faststoretorra
+            DECO_TOKEN: ${{ secrets.DECO_TOKEN }}
+        steps:
+            - name: Check for the Studio token
+              id: token
+              run: |
+                  if [ -z "$DECO_TOKEN" ]; then
+                    echo "::warning::DECO_TOKEN is not set; the schema was not pushed to Studio."
+                    echo "present=false" >> "$GITHUB_OUTPUT"
+                  else
+                    echo "present=true" >> "$GITHUB_OUTPUT"
+                  fi
+            - uses: actions/checkout@v6
+              if: steps.token.outputs.present == 'true'
+            - uses: actions/setup-node@v6
+              if: steps.token.outputs.present == 'true'
+              with:
+                  node-version: 24
+            # The same yarn.lock WebOps installs from; scripts skipped (the schema needs no patches).
+            - name: Install dependencies
+              if: steps.token.outputs.present == 'true'
+              run: npx -y yarn@1.22.22 install --frozen-lockfile --ignore-scripts --non-interactive
+              env:
+                  CYPRESS_INSTALL_BINARY: '0'
+            - name: Generate the schema and upload it to Studio
+              if: steps.token.outputs.present == 'true'
+              run: npx deco schema && npx deco schema push

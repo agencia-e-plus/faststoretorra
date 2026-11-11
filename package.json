@@ -22,7 +22,7 @@
 		"fmt": "prettier --write .",
 		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail",
 		"predev": "deco schema",
-		"prebuild": "deco schema && (deco check || echo '[deco] deco check reported errors in .deco/blocks (above). The build goes on: pages render the hosted release, not this folder. Run yarn deco:check before publishing it.')",
+		"prebuild": "deco schema && (deco check || echo '[deco] deco check reported errors (above). The build goes on: without DECO_SITE it checks .deco/blocks, which no page reads (README, Deco CMS).')",
 		"deco:check": "deco schema --check && deco check && node scripts/deco/build-runtime.ts --strict"
 	},
 	"dependencies": {

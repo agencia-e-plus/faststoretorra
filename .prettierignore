@@ -14,6 +14,8 @@ vtex.env
 .gitignore
 # committed Deco runtime bundle (byte-identical to `deco:runtime` output)
 src/server/vendor
+# `deco schema` output, compared byte for byte by `deco schema --check`
+.deco/schema.gen.json
 # the v7 redirect spreadsheet (folded into the Redirects block; scripts/deco/fold-redirects-csv.ts)
 .deco/redirects.csv
 patches/

@@ -147,11 +147,17 @@ function draftHostsFromEnv(): { draftHosts?: string[] } {
  */
 const DECO_TELEMETRY_TOKEN = process.env.DECO_TELEMETRY_TOKEN || undefined;
 
-export const DECO_CMS_OPTIONS = {
+/** The options with the env's extra preview hosts left out (src/server/deco-cms.ts falls back to them). */
+export const DECO_CMS_BASE_OPTIONS = {
 	site: DECO_CMS_SITE,
 	...(DECO_TELEMETRY_TOKEN !== undefined ? { token: DECO_TELEMETRY_TOKEN } : { telemetry: false as const }),
+	preview: { hosts: [...PREVIEW_HOSTS], ...draftHostsFromEnv() },
+};
+
+export const DECO_CMS_OPTIONS = {
+	...DECO_CMS_BASE_OPTIONS,
 	preview: {
+		...DECO_CMS_BASE_OPTIONS.preview,
 		hosts: Array.from(new Set([...PREVIEW_HOSTS, ...EXTRA_PREVIEW_HOSTS])),
-		...draftHostsFromEnv(),
 	},
 };

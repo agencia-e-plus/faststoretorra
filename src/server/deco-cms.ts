@@ -14,7 +14,7 @@
  * time. Once an index is held the SDK never drops it (it re-checks it in the background every
  * `interval`), and the gate gets out of the way.
  */
-import { DECO_CMS_OPTIONS, DECO_CMS_SITE } from './deco-cms-options';
+import { DECO_CMS_BASE_OPTIONS, DECO_CMS_OPTIONS, DECO_CMS_SITE } from './deco-cms-options';
 import type { DecoClient, DecoCms, DecoRuntime } from './deco-runtime';
 
 const GATE_KEY = Symbol.for('faststore.decoCms.releaseGate');
@@ -29,10 +29,23 @@ export function decoRuntime(): DecoRuntime {
 	return require('./vendor/deco-cms.cjs') as DecoRuntime;
 }
 
-/** The CMS over the site's hosted release: the same instance on every call, in every bundle. */
+/**
+ * The CMS over the site's hosted release: the same instance on every call, in every bundle. A
+ * `DECO_ALLOWED_PREVIEW_HOSTS` name the SDK rejects (`createCMS` throws on a bad host pattern) costs
+ * those extra preview hosts, never the storefront.
+ */
 export function decoCms(): DecoCms {
 	const runtime = decoRuntime();
-	return runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_OPTIONS });
+	try {
+		return runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_OPTIONS });
+	} catch (error) {
+		if (DECO_CMS_OPTIONS.preview.hosts.length === DECO_CMS_BASE_OPTIONS.preview.hosts.length) throw error;
+		console.warn(
+			'[deco-cms] DECO_ALLOWED_PREVIEW_HOSTS rejected by the SDK; previewing on the built-in hosts:',
+			error,
+		);
+		return runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_BASE_OPTIONS });
+	}
 }
 
 type Gate = {
