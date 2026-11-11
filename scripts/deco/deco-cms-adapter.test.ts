@@ -150,6 +150,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 			'Header',
 			'Children',
 			'Footer',
+			'DecoStudio',
 		]);
 	});
 

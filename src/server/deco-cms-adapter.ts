@@ -103,6 +103,15 @@ const GLOBAL_SECTIONS_TYPE = 'globalSections';
  * show twice.
  */
 const GLOBAL_ONLY_SECTIONS = new Set(['Header', 'Footer']);
+/**
+ * Deco Studio's bridge (src/components/deco/studio-bridge.tsx), appended to the global sections so
+ * it is on every page FastStore serves, server-rendered (two inline scripts, no markup).
+ */
+const STUDIO_BRIDGE_SECTION: FastStoreSection = {
+	$componentKey: 'DecoStudio',
+	data: { skipLazyLoadingSection: true },
+	name: 'DecoStudio',
+};
 /** v7's per-section skip flag, still honoured if some content carries it. */
 const FASTSTORE_SKIP_RENDER = '__faststoreSkipRender';
 
@@ -453,7 +462,12 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 		return {
 			id: doc.id,
 			name: doc.name,
-			sections: [...noIndexSectionsFor(doc.settings), ...globalSections, ...doc.sections],
+			sections: [
+				...noIndexSectionsFor(doc.settings),
+				...globalSections,
+				...doc.sections,
+				...(doc.type === GLOBAL_SECTIONS_TYPE ? [STUDIO_BRIDGE_SECTION] : []),
+			],
 			settings: doc.settings,
 			status: 'published',
 			type: doc.type,

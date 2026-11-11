@@ -220,6 +220,9 @@ partir do release, no formato de seções do FastStore (`{ $componentKey, data, 
   FastStore (`src/redirects/index.ts`) antes do redirect-evaluate da VTEX. A planilha antiga
   (`.deco/redirects.csv`) foi incorporada a ele (`scripts/deco/fold-redirects-csv.ts`) e não é mais
   lida. Os redirects do `discovery.config.js` (planilha publicada do Google) continuam no Next.
+- **Studio**: o `StudioBridge` do `@decocms/nextjs` (`src/components/deco/studio-bridge.tsx`) entra
+  nas seções globais de toda página, e cada seção marca seu elemento raiz com `data-manifest-key`
+  (`src/components/deco/studio-marker.tsx`), que é como o editor do Studio encontra as seções.
 
 ### Preview de draft (`?__draft=`)
 

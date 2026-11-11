@@ -15,7 +15,8 @@
 		"jsx": "preserve",
 		"incremental": true,
 		"paths": {
-			"@faststore/core/experimental": ["./node_modules/@faststore/core/src/experimental"]
+			"@faststore/core/experimental": ["./node_modules/@faststore/core/src/experimental"],
+			"@decocms/nextjs/studio-bridge": ["./node_modules/@decocms/nextjs/dist/StudioBridge.d.ts"]
 		}
 	},
 	"include": ["*.d.ts", "**/*.ts", "**/*.tsx"],
