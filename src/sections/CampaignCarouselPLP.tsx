@@ -1,6 +1,6 @@
 /**
  * Deco section for `CampaignCarouselPLP`. The exported `Props` interface IS the CMS
- * schema — Deco infers `.deco/meta.gen.json` from these types. Edit the types
+ * schema — `deco schema` writes `.deco/schema.gen.json` from these types. Edit the types
  * here to change the section's CMS form; do not replace `Props` with
  * React.ComponentProps or Parameters<typeof CampaignCarouselPLP>.
  */
@@ -186,16 +186,16 @@ export interface Slide {
 	 * @title Imagem desktop
 	 * @format image-uri
 	 */
-	desktop: string;
+	desktop?: string;
 	/**
 	 * @title Imagem mobile
 	 * @format image-uri
 	 */
-	mobile: string;
+	mobile?: string;
 	/**
 	 * @title Texto alternativo
 	 */
-	alt: string;
+	alt?: string;
 	/**
 	 * @title URL de destino (opcional)
 	 */
