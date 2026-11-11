@@ -17,7 +17,11 @@
 
 # Deco content module (deco content): generated, never read by the app
 /.deco/blocks.gen.ts
-# skipLazy section defaults generated from .deco/meta.gen.json by scripts/deco/build-runtime.ts
+# What the v7 integration generated (gone): kept ignored so existing working copies stay clean
+/.deco/blocks.gen.json
+/src/server/vendor/deco-blocks.json
+/src/server/redirects.generated.json
+# skipLazy section defaults generated from .deco/schema.gen.json by scripts/deco/build-runtime.ts
 /src/server/skip-lazy.generated.json
 
 # misc

@@ -84,9 +84,7 @@ function parseRedirectsCsv(text) {
 			continue;
 		}
 		if (REDIRECTS_UNSAFE_PATH.test(source) || REDIRECTS_UNSAFE_PATH.test(destination)) {
-			throw new Error(
-				`[redirects] caminho com caractere especial do Next na linha ${index + 1}: ${source} → ${destination}`,
-			);
+			throw new Error(`[redirects] caminho com caractere especial do Next na linha ${index + 1}: ${source} → ${destination}`);
 		}
 		if (seen.has(source)) {
 			skipped++;
