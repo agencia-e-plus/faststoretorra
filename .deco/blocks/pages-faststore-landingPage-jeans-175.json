@@ -83,6 +83,25 @@
               "hide": true
             }
           ]
+        },
+        {
+          "label": "Categoria",
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": []
+              },
+              "hide": true
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "startOpen": true
+            }
+          ]
         }
       ],
       "floatingControls": true,
