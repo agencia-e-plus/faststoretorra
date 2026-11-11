@@ -1,20 +1,10 @@
 import type { ClientManyProductsQueryQueryVariables, IStoreSelectedFacet } from '@faststore/core/api';
 import type { SearchState } from '@faststore/sdk';
 import { isPLP, type PLPContext } from '@faststore/core';
-import { getCmsSearchOverrides, type SearchProps } from './index';
+import { getCmsSearchOverrides, getFlattenSelectedFacets, type SearchProps } from './index';
 
 const DEFAULT_PLP_SORT = 'release_desc' as const;
 const DEFAULT_ITEMS_PER_PAGE = 24;
-
-const getFlattenSelectedFacets = (
-	selectedFacets: IStoreSelectedFacet[] | IStoreSelectedFacet | undefined,
-): IStoreSelectedFacet[] => {
-	if (!selectedFacets) return [];
-
-	if (!Array.isArray(selectedFacets)) return [selectedFacets];
-
-	return selectedFacets.flatMap((item) => (!item ? [] : Array.isArray(item) ? item : [item]));
-};
 
 export type VtexSearchDefaults = Partial<ClientManyProductsQueryQueryVariables>;
 
