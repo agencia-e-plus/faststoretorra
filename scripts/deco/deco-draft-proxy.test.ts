@@ -1,30 +1,37 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { releaseFromBlocks, serveDelivery, type Delivery } from './delivery-fixture';
 
-// Next runs pages from a precompiled runtime, so stubbing or swapping Next's `dist` modules cannot
-// prove this patch works: only a real build and server can. The CMS deciding the drafts is the
-// real SDK (the vendored runtime) over the local delivery fixture.
+// Draft Mode is switched on by FastStore's request proxy (patches/@faststore+core+4.10.2+003+deco-draft-proxy.patch),
+// which forwards what src/server/deco-draft-proxy.ts answers. Only a real build and server prove
+// that Next honours the forwarded headers: the proxy below is the patched Core proxy's draft part,
+// line for line, over the real SDK (the vendored runtime) and the local delivery fixture.
 const ROOT = resolve(import.meta.dir, '../..');
 const NEXT_BIN = join(ROOT, 'node_modules/next/dist/bin/next');
 const PORT = Number(process.env.DECO_DRAFT_TEST_PORT ?? 4103);
+/** A second server of the same build, with previews turned off (`DECO_ALLOWED_PREVIEW_HOSTS=none`). */
+const OFF_PORT = PORT + 1;
 const HOME = 'pages-faststore-home-home-ab072d36-5535-4550-a280-2ab71c5a2e3b';
 
-const PAGE = `
-import { patchNextPreviewForDraft } from '../lib/deco-draft-next-patch';
-import { createDraftDecider, DECO_CMS_OPTIONS } from '../lib/deco-cms-options';
+const PROXY = `
+import { NextResponse } from 'next/server';
+import { decoDraftFor } from './lib/deco-draft-proxy';
 
-const runtime = __non_webpack_require__(process.env.DECO_RUNTIME);
 globalThis[Symbol.for('decocms.blocks.test.deliveryOrigin')] = process.env.DECO_DELIVERY_ORIGIN;
-const cms = runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_OPTIONS });
-// What src/server/deco-cms-adapter.ts installs.
-patchNextPreviewForDraft(createDraftDecider(cms, runtime.parseDraftPointer));
 
+export async function proxy(request) {
+	const draft = await decoDraftFor(request);
+	const response = NextResponse.next(draft.requestHeaders ? { request: { headers: draft.requestHeaders } } : undefined);
+	return draft.apply(response);
+}
+`;
+
+const PAGE = `
 export default function Page(props) {
 	return <pre id="props">{JSON.stringify(props)}</pre>;
 }
@@ -34,7 +41,7 @@ export async function getStaticProps({ previewData }) {
 `;
 
 let fixture: string;
-let server: ChildProcess | undefined;
+const servers: ChildProcess[] = [];
 let delivery: Delivery;
 let POINTER: string;
 
@@ -42,16 +49,18 @@ type Rendered = { previewData: { releaseId?: string } | null; renderedAt: number
 type Reply = { status: number; headers: Record<string, string | string[] | undefined>; props: Rendered };
 
 /** A GET with the headers a VTEX edge sends (`Host` included, which `fetch` can't set). */
-function get(path: string, headers: Record<string, string> = {}): Promise<Reply> {
+function get(path: string, headers: Record<string, string> = {}, port = PORT): Promise<Reply> {
 	return new Promise((done, fail) => {
 		const req = httpRequest(
-			{ host: '127.0.0.1', port: PORT, path, headers: { host: `localhost:${PORT}`, ...headers } },
+			{ host: '127.0.0.1', port, path, headers: { host: `localhost:${port}`, ...headers } },
 			(res) => {
-				let html = '';
-				res.on('data', (chunk) => (html += chunk));
+				let body = '';
+				res.on('data', (chunk) => (body += chunk));
 				res.on('end', () => {
-					const json = html.match(/<pre id="props">([^<]*)/)?.[1]?.replaceAll('&quot;', '"');
-					done({ status: res.statusCode ?? 0, headers: res.headers, props: JSON.parse(json ?? 'null') });
+					const html = body.match(/<pre id="props">([^<]*)/)?.[1]?.replaceAll('&quot;', '"');
+					// `/_next/data/<build>/index.json` answers the props as JSON.
+					const props = html ? JSON.parse(html) : body.startsWith('{') ? JSON.parse(body).pageProps : null;
+					done({ status: res.statusCode ?? 0, headers: res.headers, props });
 				});
 			},
 		);
@@ -64,44 +73,47 @@ const setCookie = (reply: Reply) => [reply.headers['set-cookie'] ?? []].flat().j
 const cacheControl = (reply: Reply) => String(reply.headers['cache-control'] ?? '');
 const draft = (pointer: string) => `/?__draft=${encodeURIComponent(pointer)}`;
 
+async function start(port: number, env: NodeJS.ProcessEnv): Promise<void> {
+	const server = spawn('node', [NEXT_BIN, 'start', '-p', String(port)], { cwd: fixture, stdio: 'ignore', env });
+	servers.push(server);
+	for (let i = 0; i < 80; i++) {
+		if (await get('/', {}, port).catch(() => null)) return;
+		await Bun.sleep(250);
+	}
+	throw new Error(`next start did not come up on ${port}`);
+}
+
 beforeAll(async () => {
 	delivery = serveDelivery(await releaseFromBlocks());
 	POINTER = delivery.setDraft('next-draft', { [HOME]: { name: 'Home (draft)', path: '/', sections: [] } });
 
-	fixture = mkdtempSync(join(tmpdir(), 'deco-draft-next-'));
+	fixture = mkdtempSync(join(tmpdir(), 'deco-draft-proxy-'));
 	mkdirSync(join(fixture, 'pages'));
-	mkdirSync(join(fixture, 'lib'));
+	mkdirSync(join(fixture, 'lib', 'vendor'), { recursive: true });
 	symlinkSync(join(ROOT, 'node_modules'), join(fixture, 'node_modules'));
-	for (const file of ['deco-draft-next-patch.ts', 'deco-cms-options.ts']) {
+	for (const file of ['deco-draft-proxy.ts', 'deco-cms-options.ts', 'deco-cms.ts', 'deco-runtime.ts']) {
 		copyFileSync(join(ROOT, 'src/server', file), join(fixture, 'lib', file));
 	}
+	copyFileSync(join(ROOT, 'src/server/vendor/deco-cms.cjs'), join(fixture, 'lib/vendor/deco-cms.cjs'));
+	writeFileSync(join(fixture, 'proxy.ts'), PROXY);
 	writeFileSync(join(fixture, 'pages/index.tsx'), PAGE);
 	writeFileSync(join(fixture, 'next.config.js'), 'module.exports = { typescript: { ignoreBuildErrors: true } };');
 
-	const env = {
-		...process.env,
-		DECO_RUNTIME: join(ROOT, 'src/server/vendor/deco-cms.cjs'),
-		DECO_DELIVERY_ORIGIN: delivery.origin,
-	};
-	// FastStore's CLI builds with webpack, which selects this same runtime bundle.
+	const env = { ...process.env, DECO_DELIVERY_ORIGIN: delivery.origin };
+	// FastStore's CLI builds with webpack.
 	const build = spawnSync('node', [NEXT_BIN, 'build', '--webpack'], { cwd: fixture, encoding: 'utf8', env });
 	if (build.status !== 0) throw new Error(`next build failed:\n${build.stdout}\n${build.stderr}`);
-
-	server = spawn('node', [NEXT_BIN, 'start', '-p', String(PORT)], { cwd: fixture, stdio: 'ignore', env });
-	for (let i = 0; i < 80; i++) {
-		if (await get('/').catch(() => null)) return;
-		await Bun.sleep(250);
-	}
-	throw new Error('next start did not come up');
-}, 240_000);
+	await start(PORT, env);
+	await start(OFF_PORT, { ...env, DECO_ALLOWED_PREVIEW_HOSTS: 'none' });
+}, 300_000);
 
 afterAll(() => {
-	server?.kill();
+	for (const server of servers) server.kill();
 	delivery?.stop();
 	if (fixture) rmSync(fixture, { recursive: true, force: true });
 });
 
-describe('?__draft= on a real Next build', () => {
+describe('?__draft= through the request proxy, on a real Next build', () => {
 	test('a request without a draft is served from the ISR cache', async () => {
 		const reply = await get('/');
 		expect(cacheControl(reply)).toContain('s-maxage');
@@ -115,14 +127,19 @@ describe('?__draft= on a real Next build', () => {
 		expect(reply.props.previewData).toEqual({ releaseId: POINTER });
 		expect(reply.headers['x-robots-tag']).toBe('noindex, nofollow');
 		expect(setCookie(reply)).toContain('__deco_draft=');
+		// Draft Mode lives in the forwarded request only: Next's cookies never reach the browser.
 		expect(setCookie(reply)).not.toContain('__prerender_bypass');
 		expect(setCookie(reply)).not.toContain('__next_preview_data');
 	});
 
-	test('the draft cookie carries navigation', async () => {
-		const reply = await get('/', { cookie: `__deco_draft=${encodeURIComponent(POINTER)}` });
+	test('the draft cookie carries navigation, page data requests included', async () => {
+		const cookie = `__deco_draft=${encodeURIComponent(POINTER)}`;
+		const reply = await get('/', { cookie });
 		expect(cacheControl(reply)).toContain('no-store');
 		expect(reply.props.previewData).toEqual({ releaseId: POINTER });
+		const buildId = readFileSync(join(fixture, '.next/BUILD_ID'), 'utf8').trim();
+		const data = await get(`/_next/data/${buildId}/index.json`, { cookie, 'x-nextjs-data': '1' });
+		expect(data.props.previewData).toEqual({ releaseId: POINTER });
 	});
 
 	test('a draft render does not poison the published cache', async () => {
@@ -187,12 +204,15 @@ describe('?__draft= on a real Next build', () => {
 		expect(setCookie(reply)).toMatch(/^__deco_draft=[^;]+; Path=\/; HttpOnly; Secure; SameSite=None; Partitioned$/);
 	});
 
-	test('a draft of another Studio site never renders', async () => {
+	test('a draft of another Studio site never renders, dot segments included', async () => {
 		const foreign = POINTER.replace('/sites/faststoretorra/', '/sites/someone-else/');
-		const reply = await get(draft(foreign));
-		expect(reply.headers['set-cookie']).toBeUndefined();
-		expect(reply.props.previewData).toBeNull();
-		expect(cacheControl(reply)).toContain('s-maxage');
+		const climbing = POINTER.replace('/drafts/next-draft/', '/drafts/../../someone-else/drafts/next-draft/');
+		for (const pointer of [foreign, climbing]) {
+			const reply = await get(draft(pointer));
+			expect(reply.headers['set-cookie']).toBeUndefined();
+			expect(reply.props.previewData).toBeNull();
+			expect(cacheControl(reply)).toContain('s-maxage');
+		}
 	});
 
 	test('a malformed pointer stays published and sets nothing', async () => {
@@ -210,9 +230,26 @@ describe('?__draft= on a real Next build', () => {
 		expect(cacheControl(reply)).toContain('no-store');
 	});
 
-	test('a client-sent bypass cookie never turns Draft Mode on', async () => {
-		const reply = await get('/', { cookie: '__prerender_bypass=forged; __next_preview_data=forged' });
-		expect(reply.props.previewData).toBeNull();
-		expect(cacheControl(reply)).toContain('s-maxage');
+	test('a client-sent bypass cookie never turns Draft Mode on, not even with the real id', async () => {
+		const { preview } = JSON.parse(readFileSync(join(fixture, '.next/prerender-manifest.json'), 'utf8'));
+		for (const cookie of [
+			'__prerender_bypass=forged; __next_preview_data=forged',
+			`__prerender_bypass=${preview.previewModeId}`,
+			`a=1; __prerender_bypass=${preview.previewModeId}; b=2`,
+		]) {
+			const reply = await get('/', { cookie });
+			expect(reply.props.previewData).toBeNull();
+			expect(cacheControl(reply)).toContain('s-maxage');
+		}
+	});
+
+	test('DECO_ALLOWED_PREVIEW_HOSTS=none turns previews off everywhere', async () => {
+		const drafted = await get(draft(POINTER), {}, OFF_PORT);
+		expect(drafted.headers['set-cookie']).toBeUndefined();
+		expect(drafted.props.previewData).toBeNull();
+		expect(cacheControl(drafted)).toContain('s-maxage');
+		const vtex = await get('/', { host: 'torrafaststore.vtex.app' }, OFF_PORT);
+		expect(vtex.props.previewData).toBeNull();
+		expect(cacheControl(vtex)).toContain('s-maxage');
 	});
 });

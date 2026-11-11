@@ -1,8 +1,8 @@
 /**
- * The options every `createCMS` call in this store passes (src/server/deco-cms-adapter.ts), and the
- * host rules the draft patch applies (src/server/deco-draft-next-patch.ts). `createCMS` keeps one
- * instance per site and process, so the release index and every block body are held once, whoever
- * reads them (pages, the redirect matcher, the draft patch).
+ * The options the store's `createCMS` call passes (src/server/deco-cms.ts), and the host rules the
+ * draft proxy applies (src/server/deco-draft-proxy.ts). `createCMS` keeps one instance per site and
+ * process, so the release index and every block body are held once, whoever reads them (pages, the
+ * redirect matcher, the draft proxy).
  *
  * The VTEX runtime doesn't load `vtex.env`, so what the store needs everywhere is a constant here;
  * the environment only overrides it.
@@ -28,6 +28,19 @@ export const DECO_CMS_SITE = process.env.DECO_SITE?.trim() || 'faststoretorra';
 export const PREVIEW_HOSTS: readonly string[] = ['*.vtex.app', 'faststore.lojastorra.com.br', 'localhost', '127.0.0.1'];
 
 /**
+ * `DECO_ALLOWED_PREVIEW_HOSTS`, as v7 read it (comma-separated): `none` turns previews off
+ * everywhere (no draft, and no uncached `*.vtex.app` renders: every request reads the ISR cache);
+ * other names are previewed on too, next to `PREVIEW_HOSTS`.
+ */
+const ALLOWED_PREVIEW_HOSTS_ENV = (process.env.DECO_ALLOWED_PREVIEW_HOSTS ?? '')
+	.split(',')
+	.map((host) => host.trim().toLowerCase())
+	.filter(Boolean);
+
+/** The kill switch: `DECO_ALLOWED_PREVIEW_HOSTS=none`. */
+export const PREVIEWS_DISABLED = ALLOWED_PREVIEW_HOSTS_ENV.includes('none');
+
+/**
  * Hosts that never render a draft, whatever the release says (a `latest.json` read as a 404 opens
  * previews to every host): a draft on the production host could land in a shared cache or a search
  * index. Checked against the request URL, its `Host` and its `X-Forwarded-Host`: www reaches the
@@ -46,28 +59,42 @@ export const UNCACHED_HOST_SUFFIX = '.vtex.app';
  * Whether a draft pointer names a draft of this store's Studio site: its path is under
  * `/sites/<site>/drafts/` (Studio's hosted drafts, `<draft host>/sites/<site>/drafts/<slug>/index.json@<version>`).
  * The SDK checks the pointer's host against the draft hosts only, so another site's draft would
- * otherwise render here.
+ * otherwise render here. The path is checked as the CDN will resolve it: decoded once, and refused
+ * outright if any segment could climb out of the folder (`.`, `..`, still-encoded dots or slashes,
+ * backslashes), so `/sites/<site>/drafts/../../<other site>/…` never passes.
  */
 export function isOwnDraftPointer(pointer: string, parse: (raw: string) => unknown): boolean {
 	const parsed = parse(pointer) as { path?: unknown } | null;
 	if (!parsed || typeof parsed.path !== 'string') return false;
-	return parsed.path.startsWith(`/sites/${encodeURIComponent(DECO_CMS_SITE)}/drafts/`);
+	const pathname = parsed.path.split(/[?#]/, 1)[0];
+	let decoded: string;
+	try {
+		decoded = decodeURIComponent(pathname);
+	} catch {
+		return false;
+	}
+	if (/[\\\0]|%(2e|2f|5c|25)/i.test(decoded)) return false;
+	const segments = decoded.split('/');
+	if (segments.some((segment) => segment === '.' || segment === '..')) return false;
+	const prefix = `/sites/${DECO_CMS_SITE}/drafts/`;
+	return decoded.startsWith(prefix) && decoded.length > prefix.length;
 }
 
 type DraftRequest = { url: string; headers: { get(name: string): string | null } };
 
 /**
- * What the draft patch (src/server/deco-draft-next-patch.ts) asks the CMS, with this store's
- * policy on top: only a draft of this Studio site renders, and nothing previews while the process
- * holds no release index (the SDK would then answer from a `latest.json` it couldn't read).
+ * What the draft proxy (src/server/deco-draft-proxy.ts) asks the CMS, with this store's policy on
+ * top: only a draft of this Studio site renders, and nothing previews while the process holds no
+ * release index (the SDK would then answer from a `latest.json` it couldn't read). `releaseReady`
+ * is the release gate (src/server/deco-cms.ts `releaseHeld`): no fetch while it backs off.
  */
 export function createDraftDecider(
 	cms: {
 		draftPointer(request: DraftRequest): Promise<string | null>;
 		draftCookie(request: DraftRequest): Promise<string | null>;
-		forRelease(): { revision(): Promise<string> };
 	},
 	parse: (raw: string) => unknown,
+	releaseReady: () => Promise<boolean>,
 ) {
 	const ownDraft = async (request: DraftRequest): Promise<string | null> => {
 		const pointer = await cms.draftPointer(request);
@@ -80,15 +107,7 @@ export function createDraftDecider(
 			(await cms.draftPointer(request)) === null || (await ownDraft(request)) !== null
 				? cms.draftCookie(request)
 				: null,
-		// The index read every page needs anyway (memoised); a failed read answers false.
-		releaseReady: (): Promise<boolean> =>
-			cms
-				.forRelease()
-				.revision()
-				.then(
-					() => true,
-					() => false,
-				),
+		releaseReady: (): Promise<boolean> => releaseReady().catch(() => false),
 	};
 }
 
@@ -114,5 +133,8 @@ const DECO_TELEMETRY_TOKEN = process.env.DECO_TELEMETRY_TOKEN || undefined;
 export const DECO_CMS_OPTIONS = {
 	site: DECO_CMS_SITE,
 	...(DECO_TELEMETRY_TOKEN !== undefined ? { token: DECO_TELEMETRY_TOKEN } : { telemetry: false as const }),
-	preview: { hosts: [...PREVIEW_HOSTS], ...draftHostsFromEnv() },
+	preview: {
+		hosts: Array.from(new Set([...PREVIEW_HOSTS, ...ALLOWED_PREVIEW_HOSTS_ENV.filter((host) => host !== 'none')])),
+		...draftHostsFromEnv(),
+	},
 };

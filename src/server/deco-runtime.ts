@@ -25,6 +25,8 @@ export type DecoRequest = { url: string; headers: { get(name: string): string | 
 export interface DecoCms {
 	forRelease(): DecoClient;
 	forDraft(pointer: string): DecoClient;
+	/** Re-checks the release index now (what the SDK does in the background every `interval`). */
+	update(): Promise<{ updated: boolean }>;
 	draftPointer(request: DecoRequest): Promise<string | null>;
 	draftCookie(request: DecoRequest): Promise<string | null>;
 }

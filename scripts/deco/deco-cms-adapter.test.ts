@@ -125,6 +125,27 @@ describe('the CMS fetch budget', () => {
 		expect(delivery.requests.slice(before).some((request) => request.endsWith('/latest.json'))).toBe(false);
 	});
 
+	test('a PLP and a PDP read only their template and the blocks it references', async () => {
+		for (const contentType of ['plp', 'pdp']) {
+			const before = delivery.requests.length;
+			const templates = Object.keys(index.blocks).filter((key) =>
+				index.blocks[key].meta?.path?.startsWith(`/__faststore-cms/${contentType}/`),
+			);
+			expect(templates.length).toBeGreaterThan(0);
+			await firstEntry(contentType, contentType === 'plp' ? { slug: '/masculino' } : {});
+			const read = delivery.requests.slice(before);
+			const fetched = fetchedBlocks(read);
+			expect(fetched.length).toBeGreaterThan(0);
+			const allowed = hashesOf(closure(...templates));
+			for (const hash of fetched) expect(allowed.has(hash)).toBe(true);
+			expect(read.some((request) => request.endsWith('/latest.json'))).toBe(false);
+			// Rendering it again reads nothing.
+			const again = delivery.requests.length;
+			await firstEntry(contentType, contentType === 'plp' ? { slug: '/feminino' } : {});
+			expect(delivery.requests.slice(again)).toEqual([]);
+		}
+	});
+
 	test('the store code never lists blocks (client.list() is gone in v8)', () => {
 		const roots = ['src/server', 'src/redirects', 'src/components/deco'].map((dir) =>
 			path.resolve(import.meta.dir, '../..', dir),
@@ -162,6 +183,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 			'Footer',
 			'DecoStudio',
 		]);
+		expect(global.sections.at(-1)?.data.site).toBe('faststoretorra');
 	});
 
 	test('resolves the home entry into FastStore sections, schema defaults applied', async () => {
@@ -232,21 +254,33 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		await expect(client.getEntryBySlug(params('landingPage', { slug: '/1' }))).rejects.toThrow('404');
 	});
 
-	test('a body the CDN fails to serve is an error, not "not found", and the next call reads it', async () => {
+	test('a body the CDN fails to serve is an error, not "not found", remembered for a pause', async () => {
+		adapter.setFailedReadRetryMs(300);
 		const name = Object.keys(index.blocks).find((key) => index.blocks[key].meta?.path === '/barbie')!;
-		failing.add(`${index.blocks[name].version}.json`);
-		let message = '';
-		try {
-			await client.getEntryBySlug(params('landingPage', { slug: '/barbie' }));
-		} catch (error) {
-			message = (error as Error).message;
-		}
+		const body = `${index.blocks[name].version}.json`;
+		failing.add(body);
+		const messageOf = async () => {
+			try {
+				await client.getEntryBySlug(params('landingPage', { slug: '/barbie' }));
+				return '';
+			} catch (error) {
+				return (error as Error).message;
+			}
+		};
+		const message = await messageOf();
 		// FastStore renders (and caches) a page without content for /\b404\b/; this stays a 500.
 		expect(message).toContain('content unavailable');
 		expect(message).not.toMatch(/\b404\b/);
+		// Asked again within the pause: answered from memory, the CDN is not asked again.
+		const before = delivery.requests.length;
+		expect(await messageOf()).toContain('content unavailable');
+		expect(delivery.requests.slice(before).filter((request) => request.endsWith(body))).toEqual([]);
+		// After it, the next call reads the body again.
 		failing.clear();
+		await Bun.sleep(350);
 		const page = (await client.getEntryBySlug(params('landingPage', { slug: '/barbie' }))) as Page;
 		expect(page.settings.seo.slug).toBe('/barbie');
+		adapter.setFailedReadRetryMs();
 	});
 
 	test('an unknown slug is a 404 FastStore turns into its not-found page', async () => {
@@ -348,5 +382,28 @@ describe('redirects from the release', () => {
 		const { matcher } = await import('../../src/redirects');
 		expect(matcher({ pathname: '/lar' })).toEqual({ destination: '/casa', permanent: true });
 		expect(matcher({ pathname: '/tendencia-acessorios' })).toBeNull();
+	});
+});
+
+// Last: it publishes a new release, which every later read would see.
+describe('a new release', () => {
+	test('is read once, and only its changed bodies are fetched', async () => {
+		const body = JSON.parse(readFileSync(path.resolve(import.meta.dir, `../../.deco/blocks/${HOME}.json`), 'utf8'));
+		await firstEntry('home');
+		const next = await releaseFromBlocks({ sequence: 2, changes: { [HOME]: { ...body, name: 'Home (v2)' } } });
+		delivery.setRelease(next);
+		const before = delivery.requests.length;
+		// What the SDK's background check does every minute.
+		await (await import('../../src/server/deco-cms')).decoCms().update();
+		const home = await firstEntry('home');
+		const global = await firstEntry('globalSections');
+		expect(home.name).toBe('Home (v2)');
+		expect(global.sections.map(({ name }) => name)).toContain('Header');
+		const read = delivery.requests.slice(before);
+		expect(read.filter((request) => request.includes('/latest.json'))).toHaveLength(1);
+		// Only the changed page: the header, footer, site and the rest are held by hash.
+		const changed = JSON.parse(next.latest).blocks[HOME].version;
+		expect(fetchedBlocks(read)).toEqual([changed]);
+		expect(redirects.matchRedirect('/lar')).toEqual({ destination: '/casa', permanent: true });
 	});
 });

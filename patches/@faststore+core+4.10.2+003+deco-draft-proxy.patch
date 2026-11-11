@@ -1,0 +1,107 @@
+diff --git a/node_modules/@faststore/core/src/proxy.ts b/node_modules/@faststore/core/src/proxy.ts
+index 7676dfa..27f6908 100644
+--- a/node_modules/@faststore/core/src/proxy.ts
++++ b/node_modules/@faststore/core/src/proxy.ts
+@@ -8,6 +8,11 @@ import {
+ } from 'src/utils/localization/bindingPaths'
+ 
+ import { PasswordProtectionService } from './server/password-protection-service'
++// Deco CMS draft previews: the store's own module (src/server/deco-draft-proxy.ts).
++import { decoDraftFor } from 'src/customizations/src/server/deco-draft-proxy'
++
++/** What every response this proxy lets through forwards: the request headers to send on. */
++type Forward = { request: { headers: Headers } } | undefined
+ 
+ type RewriteRule = {
+   regex: RegExp
+@@ -82,7 +87,8 @@ function getActiveLocaleFromRequest(request: NextRequest): string | undefined {
+  */
+ function rewriteSubdomainRequest(
+   request: NextRequest,
+-  locale: string
++  locale: string,
++  forward: Forward
+ ): NextResponse | null {
+   const activeLocale = getActiveLocaleFromRequest(request)
+ 
+@@ -109,7 +115,7 @@ function rewriteSubdomainRequest(
+       url.pathname = pathname.replace(`/${currentLocale}/`, `/${locale}/`)
+       url.search = search
+ 
+-      return NextResponse.rewrite(url)
++      return NextResponse.rewrite(url, forward)
+     }
+ 
+     return null
+@@ -125,15 +131,18 @@ function rewriteSubdomainRequest(
+     url.pathname = normalizedPath
+     url.search = search
+ 
+-    return NextResponse.rewrite(url)
++    return NextResponse.rewrite(url, forward)
+   }
+ 
+   return null
+ }
+ 
+-function localizationRewrite(request: NextRequest): NextResponse {
++function localizationRewrite(
++  request: NextRequest,
++  forward: Forward
++): NextResponse {
+   if (!storeConfig.localization?.enabled) {
+-    return NextResponse.next()
++    return NextResponse.next(forward)
+   }
+ 
+   const { pathname, search } = request.nextUrl
+@@ -151,7 +160,11 @@ function localizationRewrite(request: NextRequest): NextResponse {
+   const subdomainMatch = subdomainBindings.find((b) => b.hostname === hostname)
+ 
+   if (subdomainMatch && isValidLocale(subdomainMatch.locale)) {
+-    const result = rewriteSubdomainRequest(request, subdomainMatch.locale)
++    const result = rewriteSubdomainRequest(
++      request,
++      subdomainMatch.locale,
++      forward
++    )
+ 
+     if (result) {
+       return result
+@@ -178,10 +191,10 @@ function localizationRewrite(request: NextRequest): NextResponse {
+     url.pathname = normalizedPath
+     url.search = search
+ 
+-    return NextResponse.rewrite(url)
++    return NextResponse.rewrite(url, forward)
+   }
+ 
+-  return NextResponse.next()
++  return NextResponse.next(forward)
+ }
+ 
+ export async function proxy(request: NextRequest) {
+@@ -201,13 +214,21 @@ export async function proxy(request: NextRequest) {
+     return storeProtectionResult.response
+   }
+ 
+-  const response = localizationRewrite(request)
++  // Deco CMS drafts: Draft Mode for this request only, switched on in the
++  // Cookie header it forwards (client-sent preview cookies always dropped).
++  const draft = await decoDraftFor(request)
++  const response = localizationRewrite(
++    request,
++    draft.requestHeaders
++      ? { request: { headers: draft.requestHeaders } }
++      : undefined
++  )
+ 
+   for (const cookie of storeProtectionResult.response.cookies.getAll()) {
+     response.cookies.set(cookie)
+   }
+ 
+-  return response
++  return draft.apply(response)
+ }
+ 
+ export const config = {

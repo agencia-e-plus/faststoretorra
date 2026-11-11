@@ -2,7 +2,8 @@ import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { refusesDraftsOn, rendersUncachedOn, requestLike } from '../../src/server/deco-draft-next-patch';
+import { isOwnDraftPointer } from '../../src/server/deco-cms-options';
+import { refusesDraftsOn, rendersUncachedOn, requestLike } from '../../src/server/deco-draft-proxy';
 
 const ROOT = path.resolve(import.meta.dir, '../..');
 const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
@@ -58,8 +59,12 @@ describe('the vendored runtime (scripts/deco/build-runtime.ts)', () => {
 	});
 });
 
-describe('draft hosts (src/server/deco-draft-next-patch.ts)', () => {
-	const req = (headers: Record<string, string>, url = '/') => ({ url, headers });
+describe('draft hosts (src/server/deco-draft-proxy.ts)', () => {
+	// What the proxy sees under `next start`: the URL names the server's bind address.
+	const req = (headers: Record<string, string>, url = '/') => ({
+		url: `http://0.0.0.0:3000${url}`,
+		headers: new Headers(headers),
+	});
 
 	test('the SDK sees the request on its raw Host, never X-Forwarded-Host', () => {
 		const request = requestLike(
@@ -111,5 +116,26 @@ describe('draft hosts (src/server/deco-draft-next-patch.ts)', () => {
 		expect(rendersUncachedOn(req({ host: 'evilvtex.app' }))).toBe(false);
 		expect(rendersUncachedOn(req({ host: 'localhost:3000' }))).toBe(false);
 		expect(rendersUncachedOn(req({}))).toBe(false);
+	});
+});
+
+describe('own-site draft pointers (src/server/deco-cms-options.ts)', () => {
+	const runtime = require('../../src/server/vendor/deco-cms.cjs') as { parseDraftPointer(raw: string): unknown };
+	const own = (path: string) => isOwnDraftPointer(`delivery.decocms.com${path}@v1`, runtime.parseDraftPointer);
+
+	test("a draft of this site's Studio folder passes", () => {
+		expect(own('/sites/faststoretorra/drafts/my-draft/index.json')).toBe(true);
+	});
+
+	test('another site, or a path that climbs out of the drafts folder, never passes', () => {
+		expect(own('/sites/someone-else/drafts/x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/../../othersite/drafts/x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/x/../../../othersite/drafts/x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/%2e%2e/%2e%2e/othersite/drafts/x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/%252e%252e/x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/x%2f..%2f..%2fothersite/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/./x/index.json')).toBe(false);
+		expect(own('/sites/faststoretorra/drafts/')).toBe(false);
+		expect(own('/sites/faststoretorra-evil/drafts/x/index.json')).toBe(false);
 	});
 });

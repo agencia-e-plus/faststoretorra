@@ -231,27 +231,34 @@ partir do release, no formato de seções do FastStore (`{ $componentKey, data, 
 
 ### Preview de draft (`?__draft=`)
 
-O Studio abre a página com `?__draft=<pointer>` (e depois o cookie `__deco_draft`). Como o FastStore
-não permite proxy/middleware, `src/server/deco-draft-next-patch.ts` envolve o `prepare()` do route
-module do Next e liga o Draft Mode **só na requisição encaminhada** (remove os cookies de preview que
-o cliente mandou e acrescenta `__prerender_bypass` deste build; nunca grava esses cookies na
+O Studio abre a página com `?__draft=<pointer>` (e depois o cookie `__deco_draft`). O store não pode
+ter proxy próprio, mas o `@faststore/core` tem um (`src/proxy.ts`: senha e locales), que o Next 16
+roda no runtime Node.js. O patch `patches/@faststore+core+4.10.2+003+deco-draft-proxy.patch` faz esse
+proxy perguntar a `src/server/deco-draft-proxy.ts` sobre cada requisição e encaminhar a resposta com
+`NextResponse.next({ request: { headers } })`: o Draft Mode do Next liga **só na requisição
+encaminhada** (remove os cookies de preview que o cliente mandou e acrescenta `__prerender_bypass`
+deste build, mais o ponteiro do draft como `__next_preview_data` assinado; nunca grava esses cookies na
 resposta). Quem decide é o SDK (`cms.draftPointer` / `cms.draftCookie`), sobre os hosts de preview do
 release e os de `PREVIEW_HOSTS`:
 
 - nunca em produção (`www.lojastorra.com.br`, também quando chega via `torrafaststore.vtex.app` com
   `X-Forwarded-Host`), e nunca enquanto o processo não tem o índice do release;
+- só drafts deste site do Studio (`/sites/<site>/drafts/…`, sem segmentos `.`/`..`);
 - o host que vale é o `Host` cru da requisição; `X-Forwarded-Host` só pode recusar;
 - toda requisição roteada só por nomes `*.vtex.app` (`torrafaststore.vtex.app`, previews do WebOps)
-  renderiza sem cache do ISR, com ou sem draft, para quem edita ver o release atual;
+  renderiza sem cache do ISR, com ou sem draft, para quem edita ver o release atual (o FastStore
+  mostra ali a etiqueta "Preview" e não aplica o `applySearchState` da PLP);
 - resposta com draft: `private, no-store` e `X-Robots-Tag: noindex`; `?__draft=off` encerra.
 
-`scripts/deco/deco-draft-next.test.ts` prova isso num `next build` + `next start` reais.
+`scripts/deco/deco-draft-proxy.test.ts` prova isso num `next build` + `next start` reais. Os redirects
+de um draft não entram no preview (o matcher lê sempre o release).
 
-| Env                        | Efeito                                                                                           |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| `DECO_SITE`                | Opcional: o site do Studio (padrão em `src/server/deco-cms-options.ts`). O `deco` CLI também lê. |
-| `DECO_TELEMETRY_TOKEN`     | Segredo opcional: envia a telemetria do CMS para o Studio (sem ele, nada é enviado).             |
-| `DECO_PREVIEW_API_DOMAINS` | Opcional: troca os domínios de onde um draft pode ser lido (padrão `.decocms.com` e local).      |
+| Env                          | Efeito                                                                                                                             |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `DECO_SITE`                  | Opcional: o site do Studio (padrão em `src/server/deco-cms-options.ts`). O `deco` CLI também lê.                                   |
+| `DECO_TELEMETRY_TOKEN`       | Segredo opcional: envia a telemetria do CMS para o Studio (sem ele, nada é enviado).                                               |
+| `DECO_PREVIEW_API_DOMAINS`   | Opcional: troca os domínios de onde um draft pode ser lido (padrão `.decocms.com` e local).                                        |
+| `DECO_ALLOWED_PREVIEW_HOSTS` | Opcional, como no v7: `none` desliga todo preview (draft e o sem-cache dos `*.vtex.app`); outros nomes (vírgula) também previewam. |
 
 ### Rodar com o conteúdo local (antes de publicar)
 

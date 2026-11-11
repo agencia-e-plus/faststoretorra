@@ -45,15 +45,16 @@ function revisionIdFor(seed: string): string {
 	return `${hex.slice(0, 12)}-${hex.slice(12, 20)}-${hex.slice(20, 24)}-7${hex.slice(25, 28)}-8${hex.slice(29, 32)}-${hex.slice(32, 44)}`;
 }
 
-/** The release `.deco/blocks` would publish. */
+/** The release `.deco/blocks` would publish (`changes`: block bodies to publish instead, by name). */
 export async function releaseFromBlocks(
-	options: { dir?: string; previewHosts?: string[]; sequence?: number } = {},
+	options: { dir?: string; previewHosts?: string[]; sequence?: number; changes?: Record<string, unknown> } = {},
 ): Promise<Release> {
 	const dir = options.dir ?? path.join(projectRoot, '.deco/blocks');
 	const files = (await readdir(dir)).filter((file) => file.endsWith('.json')).sort();
 	const bodies = new Map<string, unknown>();
 	for (const file of files)
 		bodies.set(blockNameFromFile(file), JSON.parse(await readFile(path.join(dir, file), 'utf8')));
+	for (const [name, body] of Object.entries(options.changes ?? {})) bodies.set(name, body);
 	const names = new Set(bodies.keys());
 	const blocks: Record<string, unknown> = {};
 	const byHash = new Map<string, string>();
@@ -84,6 +85,8 @@ export type Delivery = {
 	requests: string[];
 	/** Registers a draft: returns its pointer (`127.0.0.1:<port>/sites/<site>/drafts/<slug>/index.json@<version>`). */
 	setDraft(slug: string, changes: Record<string, unknown>, version?: string): string;
+	/** Publishes another release: `latest.json` answers it from now on; earlier bodies stay served, as on the CDN. */
+	setRelease(release: Release): void;
 	stop(): void;
 };
 
@@ -100,7 +103,9 @@ export function serveDelivery(
 ): Delivery {
 	const site = options.site ?? DECO_CMS_SITE;
 	const prefix = `/sites/${encodeURIComponent(site)}/`;
-	const etag = `"${createHash('sha1').update(release.latest).digest('hex')}"`;
+	const etagOf = (current: Release) => `"${createHash('sha1').update(current.latest).digest('hex')}"`;
+	let etag = etagOf(release);
+	const bodies = new Map(release.bodies);
 	const drafts = new Map<string, Record<string, unknown>>();
 	const requests: string[] = [];
 	const json = (body: string, init: ResponseInit = {}) =>
@@ -127,7 +132,7 @@ export function serveDelivery(
 			}
 			const block = /^blocks\/([A-Za-z0-9_-]{22})\.json$/.exec(rest);
 			if (block) {
-				const body = release.bodies.get(block[1]);
+				const body = bodies.get(block[1]);
 				return body === undefined ? new Response('not found', { status: 404 }) : json(body);
 			}
 			const draft = /^drafts\/([^/]+)\/(.+)$/.exec(rest);
@@ -153,6 +158,11 @@ export function serveDelivery(
 		setDraft(slug, changes, version = 'v1') {
 			drafts.set(slug, changes);
 			return `127.0.0.1:${port}${prefix}drafts/${slug}/index.json@${version}`;
+		},
+		setRelease(next) {
+			release = next;
+			etag = etagOf(next);
+			for (const [hash, body] of Array.from(next.bodies)) bodies.set(hash, body);
 		},
 		stop() {
 			server.stop(true);

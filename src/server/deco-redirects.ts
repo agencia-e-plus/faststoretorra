@@ -8,8 +8,11 @@
  * server start, next to the index read every page needs anyway) and swapped when the release's
  * revision changes (the SDK re-checks the index in the background). Until the first load ends
  * (a cold start's first request, or a CDN outage) the matcher answers no match, and FastStore asks
- * VTEX's redirect-evaluate as it does for every path no rule covers.
+ * VTEX's redirect-evaluate as it does for every path no rule covers. A failed read keeps the rules
+ * already held (if any) and is tried again at most every `REVISION_CHECK_MS`. A draft's rules are
+ * never applied: previews redirect as the release does.
  */
+import { releaseClient } from './deco-cms';
 import type { DecoCms, DecoRuntime } from './deco-runtime';
 
 const HOLDER_KEY = Symbol.for('faststore.decoCms.redirects');
@@ -49,7 +52,8 @@ export function installRedirects(cms: Pick<DecoCms, 'forRelease'>, runtime: Pick
 			if (held.loading) return;
 			held.checkedAt = Date.now();
 			held.loading = (async () => {
-				const client = cms.forRelease();
+				// Through the release gate: a failed index read is not fetched again per match.
+				const client = await releaseClient(cms);
 				const revision = await client.revision();
 				if (revision === held.revision && held.rules) return;
 				const [rules, error] = await client.redirects();
