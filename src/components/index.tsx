@@ -2,15 +2,10 @@ import dynamic from 'next/dynamic';
 
 if (typeof window === 'undefined') {
 	// This runs before FastStore imports its Content Platform client. The adapter patches
-	// ClientCP.prototype, so page content is served from `.deco/blocks` instead of the remote
-	// CP Data Plane — keeping the store's content editable through the Deco CMS.
+	// ClientCP.prototype, so page content is served from the Deco CMS release (read at runtime from
+	// the delivery CDN) instead of the remote CP Data Plane.
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	require('../server/deco-cms-adapter').installDecoCmsAdapter();
-} else if (process.env.NODE_ENV === 'development') {
-	// Dev-only: auto-reload the page when a `.deco/blocks/*.json` file changes, driven by the
-	// adapter's live-reload SSE server. Loaded as a split chunk under the client branch so the
-	// production build tree-shakes it away entirely.
-	void import('./dev/deco-live-reload').then(({ startDecoLiveReload }) => startDecoLiveReload());
 }
 
 import { BannerMosaic } from './sections/banner-mosaic';

@@ -1,0 +1,92 @@
+import { describe, expect, test } from 'bun:test';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
+import { refusesDraftsOn, rendersUncachedOn, requestLike } from '../../src/server/deco-draft-next-patch';
+
+const ROOT = path.resolve(import.meta.dir, '../..');
+const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
+
+describe('the vendored runtime (scripts/deco/build-runtime.ts)', () => {
+	const bundle = read('src/server/vendor/deco-cms.cjs');
+
+	test('carries the SDK and the block map, never content', () => {
+		expect(bundle).toContain('function createCMS(');
+		expect(bundle).toContain('"site/sections/Header.tsx"');
+		const names = readdirSync(path.join(ROOT, '.deco/blocks')).map((file) =>
+			decodeURIComponent(file.replace(/\.json$/, '')),
+		);
+		expect(names.length).toBeGreaterThan(300);
+		for (const name of names.filter((name) => name.startsWith('pages-'))) expect(bundle).not.toContain(name);
+		expect(bundle).not.toContain('/plus-size/feminino-plus-size/cardigans-e-sueteres');
+	});
+
+	test('server-renders every section whose schema defaults skipLazyLoadingSection to true', () => {
+		const schema = JSON.parse(read('.deco/schema.gen.json')) as {
+			schema: { definitions: Record<string, { properties?: Record<string, { default?: unknown }> }> };
+		};
+		const expected = Object.entries(schema.schema.definitions)
+			.filter(([key, def]) => key.endsWith('@Props') && def.properties?.skipLazyLoadingSection?.default === true)
+			.map(([key]) => /^site\/sections\/(.+)\.tsx$/.exec(Buffer.from(key.slice(0, -6), 'base64').toString())?.[1])
+			.filter(Boolean)
+			.sort();
+		expect(expected.length).toBeGreaterThan(10);
+		expect(JSON.parse(read('src/server/skip-lazy.generated.json'))).toEqual(expected);
+		// Registered over several lines in the block map: a source-text parse used to miss them.
+		for (const section of ['CampaignCarouselPLP', 'DescriptionSEOPLP', 'KonfidencyReviews', 'ThirdPartyScripts']) {
+			expect(expected).toContain(section);
+		}
+	});
+});
+
+describe('draft hosts (src/server/deco-draft-next-patch.ts)', () => {
+	const req = (headers: Record<string, string>, url = '/') => ({ url, headers });
+
+	test('the SDK sees the request on its raw Host, never X-Forwarded-Host', () => {
+		const request = requestLike(
+			req(
+				{
+					host: 'shop.example.com',
+					'x-forwarded-host': 'torrafaststore.vtex.app',
+					'x-forwarded-proto': 'https',
+				},
+				'/p?__draft=x',
+			),
+		);
+		expect(request.url).toBe('https://shop.example.com/p?__draft=x');
+		expect(request.headers.get('X-Forwarded-Host')).toBe('torrafaststore.vtex.app');
+	});
+
+	test('production names refuse drafts wherever they appear', () => {
+		expect(refusesDraftsOn(req({ host: 'www.lojastorra.com.br' }))).toBe(true);
+		expect(
+			refusesDraftsOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'www.lojastorra.com.br' })),
+		).toBe(true);
+		expect(
+			refusesDraftsOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'a.b, lojastorra.com.br' })),
+		).toBe(true);
+		expect(refusesDraftsOn(req({ host: 'torrafaststore.vtex.app' }))).toBe(false);
+		expect(refusesDraftsOn(req({ host: 'localhost:3000' }))).toBe(false);
+	});
+
+	test('only requests routed by *.vtex.app names alone render uncached', () => {
+		expect(rendersUncachedOn(req({ host: 'torrafaststore.vtex.app' }))).toBe(true);
+		expect(rendersUncachedOn(req({ host: 'sfj-1a2b3c--torrafaststore.preview.vtex.app' }))).toBe(true);
+		expect(
+			rendersUncachedOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'torrafaststore.vtex.app' })),
+		).toBe(true);
+		// www arrives through torrafaststore.vtex.app with its own name forwarded: cached.
+		expect(
+			rendersUncachedOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'www.lojastorra.com.br' })),
+		).toBe(false);
+		expect(rendersUncachedOn(req({ host: 'torrafaststore.vtex.app', origin: 'https://evil.example.com' }))).toBe(
+			false,
+		);
+		expect(rendersUncachedOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'not a host' }))).toBe(
+			false,
+		);
+		expect(rendersUncachedOn(req({ host: 'evilvtex.app' }))).toBe(false);
+		expect(rendersUncachedOn(req({ host: 'localhost:3000' }))).toBe(false);
+		expect(rendersUncachedOn(req({}))).toBe(false);
+	});
+});

@@ -15,12 +15,8 @@
 # production
 /build
 
-/.deco/blocks.gen.json
 # Deco content module (deco content): generated, never read by the app
 /.deco/blocks.gen.ts
-/src/server/vendor/deco-blocks.json
-# Next redirect table generated from .deco/redirects.json by scripts/deco/build-runtime.ts
-/src/server/redirects.generated.json
 # skipLazy section defaults generated from .deco/meta.gen.json by scripts/deco/build-runtime.ts
 /src/server/skip-lazy.generated.json
 

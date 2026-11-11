@@ -1,0 +1,68 @@
+/**
+ * The options every `createCMS` call in this store passes (src/server/deco-cms-adapter.ts), and the
+ * host rules the draft patch applies (src/server/deco-draft-next-patch.ts). `createCMS` keeps one
+ * instance per site and process, so the release index and every block body are held once, whoever
+ * reads them (pages, the redirect matcher, the draft patch).
+ *
+ * The VTEX runtime doesn't load `vtex.env`, so what the store needs everywhere is a constant here;
+ * the environment only overrides it.
+ */
+
+/**
+ * The Studio site this storefront's content is published to. Its releases are served from the
+ * delivery CDN (`https://delivery.decocms.com/sites/<site>/`) and read at runtime: `latest.json`
+ * (conditional, re-checked in the background every minute) and each block body by hash, only when
+ * a request reads it. Nothing from `.deco/blocks` is bundled: `.deco/blocks` is what gets published
+ * to Studio, and what `deco check` validates while `DECO_SITE` is unset. `DECO_SITE` (the variable
+ * the `deco` CLI reads too) overrides the name.
+ */
+export const DECO_CMS_SITE = process.env.DECO_SITE?.trim() || 'faststoretorra';
+
+/**
+ * Hosts drafts may be previewed on besides the release's own `previewHosts` (Studio writes those
+ * into `latest.json`), in the SDK's host pattern format: every VTEX-hosted name (`*.` matches any
+ * depth: `torrafaststore.vtex.app`, the WebOps deploy previews
+ * `<deploy>--torrafaststore.preview.vtex.app`), the FastStore host v7 previewed on, and the dev
+ * server.
+ */
+export const PREVIEW_HOSTS: readonly string[] = ['*.vtex.app', 'faststore.lojastorra.com.br', 'localhost', '127.0.0.1'];
+
+/**
+ * Hosts that never render a draft, whatever the release says (a `latest.json` read as a 404 opens
+ * previews to every host): a draft on the production host could land in a shared cache or a search
+ * index. Checked against the request URL, its `Host` and its `X-Forwarded-Host`: www reaches the
+ * app as `Host: torrafaststore.vtex.app` with `X-Forwarded-Host: www.lojastorra.com.br`.
+ */
+export const DRAFT_REFUSED_HOSTS: ReadonlySet<string> = new Set(['www.lojastorra.com.br', 'lojastorra.com.br']);
+
+/**
+ * Requests routed only by names under this suffix render in Next's Draft Mode, draft or not: no
+ * ISR cache read or written, so an editor or QA on `torrafaststore.vtex.app` or a WebOps preview
+ * sees the release as it is now, not as the last regeneration left it.
+ */
+export const UNCACHED_HOST_SUFFIX = '.vtex.app';
+
+/**
+ * `preview.draftHosts` from `DECO_PREVIEW_API_DOMAINS` (comma-separated), as v7 read it. Unset or
+ * empty keeps the SDK's defaults (`.decocms.com` and the loopback hosts).
+ */
+function draftHostsFromEnv(): { draftHosts?: string[] } {
+	const hosts = (process.env.DECO_PREVIEW_API_DOMAINS ?? '')
+		.split(',')
+		.map((host) => host.trim().toLowerCase())
+		.filter(Boolean);
+	return hosts.length > 0 ? { draftHosts: hosts } : {};
+}
+
+/**
+ * The Studio site token (a server-only secret): with it, `createCMS` sends block runs and CMS
+ * errors to the hosted Deco CMS collector. v7 sent no Deco telemetry from this store, so without
+ * it nothing is sent. Releases and drafts never use it.
+ */
+const DECO_TELEMETRY_TOKEN = process.env.DECO_TELEMETRY_TOKEN || undefined;
+
+export const DECO_CMS_OPTIONS = {
+	site: DECO_CMS_SITE,
+	...(DECO_TELEMETRY_TOKEN !== undefined ? { token: DECO_TELEMETRY_TOKEN } : { telemetry: false as const }),
+	preview: { hosts: [...PREVIEW_HOSTS], ...draftHostsFromEnv() },
+};
