@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/calcados/bebes-calcados/sapatilhas",
-		"to": "/calcados/bebes-calcados",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/institucional/quem-somos",
-		"from": "/institucional",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/jeans/feminino-plus-size-jeans/saia",
-		"to": "/jeans/feminino-plus-size-jeans/bermudas-shorts-e-saias",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

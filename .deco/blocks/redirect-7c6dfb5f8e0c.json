@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/masculino-plus-size/camisetas",
-		"from": "/plus-size/masculino/camisetas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

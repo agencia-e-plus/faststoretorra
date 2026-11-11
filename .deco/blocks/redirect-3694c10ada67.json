@@ -1,4 +1,0 @@
-{
-	"redirect": { "to": "/masculino", "from": "/masculinoconforto", "type": "permanent" },
-	"__resolveType": "website/loaders/redirect.ts"
-}

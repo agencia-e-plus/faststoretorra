@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/moda-intima/infantil-menina-moda-intima/tops",
-		"to": "/moda-intima/infantil-menina-moda-intima/moda-intima",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

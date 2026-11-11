@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/feminino-plus-size/shorts-e-bermudas",
-		"from": "/plus-size/feminino/shorts-e-bermudas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

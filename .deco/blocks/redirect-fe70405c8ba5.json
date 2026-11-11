@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/masculino-plus-size/surf-e-praia",
-		"from": "/plus-size/masculino/surf-e-praia",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

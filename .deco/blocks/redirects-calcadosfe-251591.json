@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/calcados/feminino-calcados/espadrille_inativa",
-		"to": "/calcados/feminino-calcados/sandalias",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

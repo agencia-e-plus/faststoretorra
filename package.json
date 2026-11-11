@@ -21,7 +21,9 @@
 		"icons": "bun scripts/generate-icons.ts",
 		"prepub": "bun run tailwind && bun run icons && bun run deco:runtime && bun fmt",
 		"fmt": "prettier --write .",
-		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail"
+		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail",
+		"predev": "deco schema && deco content",
+		"prebuild": "deco schema && deco content && deco check"
 	},
 	"dependencies": {
 		"@faststore/cli": "^4.10.2",
@@ -44,7 +46,7 @@
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
-		"@decocms/blocks": "7.20.7",
+		"@decocms/blocks": "8.18.0",
 		"@decocms/blocks-cli": "7.20.7",
 		"@lhci/cli": "^0.9.0",
 		"@tailwindcss/cli": "^4.2.2",

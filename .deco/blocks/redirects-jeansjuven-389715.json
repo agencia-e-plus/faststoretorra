@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/jeans/juvenil-feminino-10-16-anos_-teste",
-		"to": "/jeans/juvenil---10---16-anos--jeans",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

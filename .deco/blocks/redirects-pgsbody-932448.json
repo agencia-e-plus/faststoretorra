@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/pgs/body",
-		"to": "/feminino/blusas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

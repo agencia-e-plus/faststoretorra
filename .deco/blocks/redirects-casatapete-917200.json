@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/casa/tapetes/banheiro",
-		"to": "/casa/tapetes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

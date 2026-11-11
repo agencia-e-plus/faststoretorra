@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/jeans/feminino-plus-size-jeans/jaquetas-e-camisas",
-		"to": "/jeans/feminino-plus-size-jeans/vestidos-macacoes-e-tops",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

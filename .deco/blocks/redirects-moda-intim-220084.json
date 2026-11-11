@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/moda-intima/infantil-menino-moda-intima/samba-cancao",
-		"to": "/moda-intima/infantil-menino-moda-intima/cuecas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

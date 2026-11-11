@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/casa/mesa/kits",
-		"to": "/casa/mesa",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

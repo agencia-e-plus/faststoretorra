@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/infantil/juvenil-masculino--10---16-anos-/conjuntos",
-		"to": "/infantil/juvenil-masculino--10---16-anos-",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

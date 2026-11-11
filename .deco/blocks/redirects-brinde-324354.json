@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/brinde",
-		"to": "/regulamento-dia-das-criancas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

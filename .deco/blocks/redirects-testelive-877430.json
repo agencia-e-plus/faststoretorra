@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/testelive",
-		"to": "/jeans/masculino-plus-size/bermuda",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/volta-as-aulas",
-		"to": "/infantil",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

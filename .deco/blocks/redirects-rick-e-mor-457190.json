@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/rick-e-morty",
-		"to": "/rick-and-morty",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

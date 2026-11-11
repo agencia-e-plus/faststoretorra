@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/feminino/casacos---jaquetas",
-		"to": "/feminino/casacos-e-jaquetas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

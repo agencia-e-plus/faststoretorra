@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/institucional/troca-e-devolucoes",
-		"to": "/institucional/trocas-e-devolucoes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

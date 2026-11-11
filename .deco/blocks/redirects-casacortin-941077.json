@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/casa/cortinas/salas---quartos",
-		"to": "/casa/cortinas/sala-e-quarto",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

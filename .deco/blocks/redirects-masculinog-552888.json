@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/masculino/gangster",
-		"to": "/gangster",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

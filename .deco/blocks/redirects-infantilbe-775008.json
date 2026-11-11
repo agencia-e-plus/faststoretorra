@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/infantil/bebe-menina--0---3-anos-/macacoes-jardineiras-e-salopetes",
-		"to": "/infantil/bebe-menina--0---3-anos-/vestidos-e-macacoes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

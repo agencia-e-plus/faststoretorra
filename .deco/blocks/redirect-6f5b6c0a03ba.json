@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/feminino-plus-size/moda-praia",
-		"from": "/plus-size/feminino/moda-praia",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

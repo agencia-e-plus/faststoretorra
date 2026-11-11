@@ -1,4 +1,0 @@
-{
-	"redirect": { "to": "/", "from": "/torra", "type": "permanent" },
-	"__resolveType": "website/loaders/redirect.ts"
-}

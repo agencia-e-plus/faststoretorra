@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/calca-jeans",
-		"to": "/jeans/feminino-jeans/calcas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

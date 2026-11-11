@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/infantil/meninas--4---8-anos-/vestidos",
-		"to": "/infantil/meninas--4---8-anos-/vestidos-e-macacoes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/basicos/masculino-basicos/casacos-e-jaquetas",
-		"to": "/basicos/masculino",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/feminino-plus-size/blusas",
-		"from": "/plus-size/feminino/blusas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/basicos/bebes--0-3-anos--basicos/bodies",
-		"to": "/basicos/infantil",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}
