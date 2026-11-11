@@ -95,14 +95,14 @@ function header(headers: NodeHeaders, name: string): string | null {
 	return (Array.isArray(value) ? value[0] : value) ?? null;
 }
 
-/** The hostname in a `Host`-style value, lowercased, or null if it is not one. */
+/** The hostname in a `Host`-style value, lowercased, without a trailing dot, or null if it is not one. */
 function hostnameOf(value: string | null | undefined): string | null {
 	const raw = value?.trim();
 	if (!raw) return null;
 	try {
 		const parsed = new URL(`http://${raw}`);
 		if (parsed.pathname !== '/' || parsed.username || parsed.search) return null;
-		return parsed.hostname.toLowerCase();
+		return parsed.hostname.toLowerCase().replace(/\.$/, '');
 	} catch {
 		return null;
 	}
@@ -134,17 +134,13 @@ export function requestLike(req: NodeReq): DraftRequest {
 	};
 }
 
-/** Whether a draft must never be honoured: the request names a production host anywhere. */
+/**
+ * Whether a draft must never be honoured: the request names a production host anywhere, or a name
+ * that can't be read (fail closed: it might be one).
+ */
 export function refusesDraftsOn(req: NodeReq): boolean {
-	const headers = req.headers ?? {};
-	const names: string[] = [];
-	const host = hostnameOf(header(headers, 'host'));
-	if (host) names.push(host);
-	for (const value of (header(headers, 'x-forwarded-host') ?? '').split(',')) {
-		const name = hostnameOf(value);
-		if (name) names.push(name);
-	}
-	return names.some((name) => DRAFT_REFUSED_HOSTS.has(name));
+	const names = routedNames(req.headers ?? {});
+	return names === null || names.some((name) => DRAFT_REFUSED_HOSTS.has(name));
 }
 
 /**

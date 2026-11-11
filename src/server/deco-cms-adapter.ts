@@ -19,7 +19,7 @@
  * once per hash (the SDK dedupes and keeps them), and every resolved page is kept per revision.
  */
 import { patchNextPreviewForDraft } from './deco-draft-next-patch';
-import { DECO_CMS_OPTIONS } from './deco-cms-options';
+import { createDraftDecider, DECO_CMS_OPTIONS, isOwnDraftPointer } from './deco-cms-options';
 import { installRedirects, redirectsLoaded } from './deco-redirects';
 import type { DecoClient, DecoCms, DecoError, DecoRuntime } from './deco-runtime';
 import { testUrlPattern } from '../sdk/matcher/url';
@@ -88,6 +88,8 @@ type EntryPathParams = {
 
 const INSTALL_KEY = Symbol.for('faststore.decoCms.adapter');
 const CLIENT_PATCH_KEY = Symbol.for('faststore.decoCms.clientPatch');
+/** Marks the one error that means "no such page" (see `patchClientCP`). */
+const NOT_FOUND = Symbol('deco-cms.notFound');
 /** FastStore's template pages (PDP, PLP, search, 404, global sections, ...): `/__faststore-cms/<type>/<id>`. */
 const SYNTHETIC_PATH_PREFIX = '/__faststore-cms/';
 // Content Platform entries expose timestamps; nothing reads them, so a fixed value keeps the
@@ -291,7 +293,6 @@ type IndexedPage = { docId: string; name: string; path: string; type: string };
 
 /** One revision of the content (the release's, or a draft's), and what was resolved from it. */
 type View = {
-	client: DecoClient;
 	byId: Map<string, IndexedPage>;
 	/** `<type> <path>` -> page. */
 	bySlug: Map<string, IndexedPage>;
@@ -302,6 +303,9 @@ type View = {
 	docs: Map<string, Promise<ResolvedDoc>>;
 	globalSections: Promise<FastStoreSection[]> | null;
 };
+
+/** What one call reads with: the view of its revision, and the SDK client it resolves bodies with. */
+type Read = { view: View; client: DecoClient };
 
 export type DecoCmsHandler = {
 	getEntryById(entryId: string, draftPointer?: string | null, slug?: string): Promise<PageContent | null>;
@@ -319,21 +323,20 @@ const MAX_RELEASE_VIEWS = 2;
 const MAX_DRAFT_VIEWS = 3;
 /**
  * One preview load asks for a draft many times at once (the page, then Next's data prefetch of
- * every link on it). A draft's view is shared per pointer and revision for this long, in flight
- * included, so an edit under an unchanged pointer still shows on the next load.
+ * every link on it). A draft is read once per pointer for this long, in flight included, before
+ * anything is fetched again; a save moves the pointer, so the next load reads the new draft.
  */
 const DRAFT_VIEW_TTL_MS = 5_000;
 
 export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 	const releaseViews = new Map<string, Promise<View>>();
-	const draftViews = new Map<string, { at: number; view: Promise<View> }>();
+	const draftReads = new Map<string, { at: number; read: Promise<Read> }>();
 
 	const buildView = async (client: DecoClient): Promise<View> => {
 		// The index alone: names, types and paths of every saved block, no body read.
 		const [entries, error] = await client.entries();
 		if (error) throw new Error(`Deco index could not be read: ${errorMessage(error)}`);
 		const view: View = {
-			client,
 			byId: new Map(),
 			bySlug: new Map(),
 			paths: new Set(),
@@ -368,7 +371,9 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 		while (map.size > max) map.delete(map.keys().next().value as K);
 	};
 
-	const releaseView = async (): Promise<View> => {
+	// A client per call, as the SDK expects (it pins the index the call started with; a body that
+	// failed to load is retried by the next call's client). The view is shared per revision.
+	const releaseRead = async (): Promise<Read> => {
 		const client = cms.forRelease();
 		const revision = await client.revision();
 		let view = releaseViews.get(revision);
@@ -377,29 +382,32 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 			remember(releaseViews, revision, view, MAX_RELEASE_VIEWS);
 			view.catch(() => releaseViews.get(revision) === view && releaseViews.delete(revision));
 		}
-		return view;
+		return { view: await view, client };
 	};
 
-	const draftView = async (pointer: string): Promise<View> => {
-		const client = cms.forDraft(pointer);
-		const revision = await client.revision();
-		const key = `${pointer}\n${revision}`;
+	// Looked up before anything is fetched: the draft's folder and its release check are read once
+	// per pointer and TTL, not once per content call.
+	const draftRead = (pointer: string): Promise<Read> => {
 		const now = Date.now();
-		draftViews.forEach((entry, k) => now - entry.at > DRAFT_VIEW_TTL_MS && draftViews.delete(k));
-		const held = draftViews.get(key);
-		if (held) return held.view;
-		const view = buildView(client);
-		remember(draftViews, key, { at: now, view }, MAX_DRAFT_VIEWS);
-		view.catch(() => draftViews.get(key)?.view === view && draftViews.delete(key));
-		return view;
+		draftReads.forEach((entry, key) => now - entry.at > DRAFT_VIEW_TTL_MS && draftReads.delete(key));
+		const held = draftReads.get(pointer);
+		if (held) return held.read;
+		const read = (async (): Promise<Read> => {
+			const client = cms.forDraft(pointer);
+			await client.revision();
+			return { view: await buildView(client), client };
+		})();
+		remember(draftReads, pointer, { at: now, read }, MAX_DRAFT_VIEWS);
+		read.catch(() => draftReads.get(pointer)?.read === read && draftReads.delete(pointer));
+		return read;
 	};
 
-	// The view a request reads: the release, or the draft a pointer names. A draft that can't load
-	// (expired token, unreachable Studio) renders the release, as v7 did, rather than an error.
-	const read = async (draftPointer?: string | null): Promise<View> => {
+	// What a call reads: the release, or the draft a pointer names. A draft that can't load
+	// (expired, deleted, unreachable) renders the release, as v7 did, rather than an error.
+	const read = async (draftPointer?: string | null): Promise<Read> => {
 		if (draftPointer) {
 			try {
-				return await draftView(draftPointer);
+				return await draftRead(draftPointer);
 			} catch (error) {
 				console.warn(
 					'[deco-cms] draft could not load; serving the release:',
@@ -407,45 +415,81 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 				);
 			}
 		}
-		return releaseView();
+		return releaseRead();
 	};
 
+	/**
+	 * A page's sections, resolved one by one from the saved page (references expanded, nothing run):
+	 * a section that fails (a deleted saved block it references, a type the code doesn't have yet)
+	 * is logged and left out, and the rest of the page renders, as on v7. Resolving the page whole
+	 * would fail it, and the header or footer would fail every page. `skip` leaves sections out
+	 * before resolving them. No body is fetched here: the expanded page holds them all.
+	 */
+	const resolveSections = async (
+		client: DecoClient,
+		value: unknown,
+		where: string,
+		skip?: (type: string) => boolean,
+	): Promise<unknown[]> => {
+		if (!Array.isArray(value)) {
+			// A list chosen by a variant: resolved as one block.
+			if (!isRecord(value)) return [];
+			const [resolved, error] = await client.resolve(value);
+			if (error) console.error(`[deco-cms] ${where}: sections left out: ${errorMessage(error)}`);
+			return Array.isArray(resolved) ? resolved : [];
+		}
+		return Promise.all(
+			value.map(async (item, index) => {
+				if (isRecord(item) && typeof item.__resolveType === 'string' && skip?.(item.__resolveType)) return null;
+				const [resolved, error] = await client.resolve(item);
+				if (!error) return resolved;
+				console.error(`[deco-cms] ${where}: sections[${index}] left out: ${errorMessage(error)}`);
+				return null;
+			}),
+		);
+	};
+
+	/** The header and footer every page lists render from the global sections only. */
+	const globalOnlyOutside =
+		(contentType: string) =>
+		(type: string): boolean =>
+			contentType !== GLOBAL_SECTIONS_TYPE && GLOBAL_ONLY_SECTIONS.has(sectionName(type));
+
 	/** `site.globalSections`: one explicitly named config block, resolved once per revision. */
-	const resolveGlobalSections = (view: View): Promise<FastStoreSection[]> => {
+	const resolveGlobalSections = ({ view, client }: Read): Promise<FastStoreSection[]> => {
 		if (!view.hasSiteBlock) return Promise.resolve([]);
 		if (!view.globalSections) {
-			const resolving = view.client.resolve<{ globalSections?: unknown }>(SITE_BLOCK).then(([value, error]) => {
-				if (error) throw new Error(`Deco global sections failed to resolve: ${errorMessage(error)}`);
-				return toFastStoreSections(value?.globalSections, GLOBAL_SECTIONS_TYPE);
-			});
+			const resolving = client
+				.resolve<{ globalSections?: unknown }>(SITE_BLOCK, { run: false })
+				.then(async ([value, error]) => {
+					if (error) throw new Error(`Deco global sections failed to resolve: ${errorMessage(error)}`);
+					const sections = await resolveSections(client, value?.globalSections, SITE_BLOCK);
+					return toFastStoreSections(sections, GLOBAL_SECTIONS_TYPE);
+				});
 			view.globalSections = resolving;
 			resolving.catch(() => view.globalSections === resolving && (view.globalSections = null));
 		}
 		return view.globalSections;
 	};
 
-	const resolveDoc = (view: View, page: IndexedPage): Promise<ResolvedDoc> => {
+	const resolveDoc = ({ view, client }: Read, page: IndexedPage): Promise<ResolvedDoc> => {
 		const cached = view.docs.get(page.name);
 		if (cached) return cached;
 		const resolving = (async () => {
-			// The saved page (references expanded, nothing run) for what the resolved page drops
-			// (FastStore's imported `__settings`), and the page resolved for its sections. Same
-			// bodies: the SDK fetches each block once.
-			const [[raw, rawError], [resolved, error]] = await Promise.all([
-				view.client.resolve<PageBlock>(page.name, { run: false }),
-				view.client.resolve<{ sections?: unknown }>(page.name),
-			]);
-			const failure = rawError ?? error;
+			// The saved page with its references expanded (its blocks fetched in one wave, nothing
+			// run): its settings (FastStore's imported `__settings`, the SEO form), then its sections.
+			const [raw, failure] = await client.resolve<PageBlock>(page.name, { run: false });
 			if (failure) {
 				throw new Error(
 					`Deco page ${JSON.stringify(page.name)} at ${JSON.stringify(page.path)} failed to resolve: ${errorMessage(failure)}`,
 				);
 			}
 			const block = isRecord(raw) ? (raw as PageBlock) : {};
+			const sections = await resolveSections(client, block.sections, page.name, globalOnlyOutside(page.type));
 			return {
 				id: page.docId,
 				name: typeof block.name === 'string' ? block.name : page.name,
-				sections: toFastStoreSections(resolved?.sections, page.type),
+				sections: toFastStoreSections(sections, page.type),
 				settings: settingsFor({ ...block, path: page.path }),
 				slug: page.path,
 				type: page.type,
@@ -457,8 +501,8 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 		return resolving;
 	};
 
-	const composePageContent = async (view: View, doc: ResolvedDoc): Promise<PageContent> => {
-		const globalSections = await resolveGlobalSections(view);
+	const composePageContent = async (current: Read, doc: ResolvedDoc): Promise<PageContent> => {
+		const globalSections = await resolveGlobalSections(current);
 		return {
 			id: doc.id,
 			name: doc.name,
@@ -482,7 +526,7 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 		draftPointer?: string | null,
 	): Promise<EntriesList> => {
 		// From the index alone: FastStore then asks for the entries it needs, one by one.
-		const view = await read(draftPointer);
+		const { view } = await read(draftPointer);
 		const entries = (view.byType.get(contentType) ?? []).map(
 			(page): ContentEntry => ({
 				account: accountName,
@@ -501,10 +545,10 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 	};
 
 	const getEntryById = async (entryId: string, draftPointer?: string | null): Promise<PageContent | null> => {
-		const view = await read(draftPointer);
-		const page = view.byId.get(entryId);
+		const current = await read(draftPointer);
+		const page = current.view.byId.get(entryId);
 		if (!page) return null;
-		return composePageContent(view, await resolveDoc(view, page));
+		return composePageContent(current, await resolveDoc(current, page));
 	};
 
 	const getEntryBySlug = async (
@@ -512,20 +556,20 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 		slug: string,
 		draftPointer?: string | null,
 	): Promise<PageContent | null> => {
-		const view = await read(draftPointer);
+		const current = await read(draftPointer);
 		const normalized = normalizeSlug(slug);
-		const page = view.bySlug.get(`${contentType} ${normalized}`);
-		if (page) return composePageContent(view, await resolveDoc(view, page));
+		const page = current.view.bySlug.get(`${contentType} ${normalized}`);
+		if (page) return composePageContent(current, await resolveDoc(current, page));
 
 		// A CMS page of another type already owns this slug: never synthesize over it.
-		if (view.paths.has(normalized)) return null;
+		if (current.view.paths.has(normalized)) return null;
 
 		const cluster = contentType === 'landingPage' ? CLUSTER_SLUG_RE.exec(normalized) : null;
 		if (!cluster) return null;
 		const clusterId = cluster[1];
 		const clusterName = await resolveClusterName(clusterId);
 		if (!clusterName) return null;
-		const globalSections = await resolveGlobalSections(view);
+		const globalSections = await resolveGlobalSections(current);
 		return {
 			id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
 			name: clusterName,
@@ -555,34 +599,65 @@ function patchClientCP(handler: DecoCmsHandler, runtime: DecoRuntime): void {
 	const prototype = ClientCP.prototype;
 	if (prototype[CLIENT_PATCH_KEY]) return;
 
-	// `service.ts` treats a message containing `404` as "content not found".
-	const notFound = (what: string): Error => new Error(`Deco CMS adapter: 404 not found (${what})`);
+	// `service.ts` treats a message matching /\b404\b/ as "content not found" and renders, and caches,
+	// the page without it. Only a page the release doesn't have is that; any other failure (the
+	// CDN unreachable, a body that failed to load) must stay an error, so Next keeps the last good
+	// page and the next request tries again.
+	const notFound = (what: string): Error =>
+		Object.assign(new Error(`Deco CMS adapter: 404 not found (${what})`), { [NOT_FOUND]: true });
+	const unavailable = (error: unknown): Error =>
+		error instanceof Error && (error as Error & { [NOT_FOUND]?: boolean })[NOT_FOUND]
+			? error
+			: new Error(
+					`Deco CMS adapter: content unavailable: ${String((error as Error)?.message ?? error).replace(/\b(\d{3})\b/g, 'HTTP_$1')}`,
+					{ cause: error },
+				);
 
 	// Draft preview: the Next route-module patch (deco-draft-next-patch.ts) hands a pointer the
 	// CMS accepted for the request's host to FastStore as signed `previewData.releaseId`, which
-	// the content service forwards as `branchId`. Anything else reads the release.
+	// the content service forwards as `branchId`. Anything else, a draft of another Studio site
+	// included, reads the release.
 	const draftPointerOf = ({ branchId }: EntryPathParams): string | null =>
-		branchId && runtime.parseDraftPointer(branchId) ? branchId : null;
+		branchId && isOwnDraftPointer(branchId, runtime.parseDraftPointer) ? branchId : null;
 
 	// FastStore's redirect matcher runs synchronously after a page's content reads: on a cold
 	// process, the first reads wait for the redirect rules too (src/server/deco-redirects.ts).
 	const listEntries = async (params: EntryPathParams): Promise<EntriesList> => {
 		await redirectsLoaded();
-		return handler.listEntries(params.contentType, params.accountName, params.storeId, draftPointerOf(params));
+		try {
+			return await handler.listEntries(
+				params.contentType,
+				params.accountName,
+				params.storeId,
+				draftPointerOf(params),
+			);
+		} catch (error) {
+			throw unavailable(error);
+		}
 	};
 
 	const getEntry = async (params: EntryPathParams): Promise<PageContent> => {
 		await redirectsLoaded();
-		const page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
+		let page: PageContent | null;
+		try {
+			page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
+		} catch (error) {
+			throw unavailable(error);
+		}
 		if (!page) throw notFound(`entry ${params.entryId}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
 
 	const getEntryBySlug = async (params: EntryPathParams): Promise<PageContent> => {
 		await redirectsLoaded();
-		const page = params.slug
-			? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
-			: null;
+		let page: PageContent | null;
+		try {
+			page = params.slug
+				? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
+				: null;
+		} catch (error) {
+			throw unavailable(error);
+		}
 		if (!page) throw notFound(`slug ${params.slug}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
@@ -607,19 +682,9 @@ export function installDecoCmsAdapter(): void {
 	const cms = runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_OPTIONS });
 	patchClientCP(createDecoCmsHandler(cms), runtime);
 	installRedirects(cms, runtime);
-	patchNextPreviewForDraft({
-		draftPointer: (request) => cms.draftPointer(request),
-		draftCookie: (request) => cms.draftCookie(request),
-		// The index read every page needs anyway (memoised); a failed read answers false.
-		releaseReady: () =>
-			cms
-				.forRelease()
-				.revision()
-				.then(
-					() => true,
-					() => false,
-				),
-	});
+	// Only a draft of this store's Studio site renders: the SDK accepts any site's pointer on an
+	// allowed draft host, and a draft renders, raw HTML fields included, on the preview hosts.
+	patchNextPreviewForDraft(createDraftDecider(cms, runtime.parseDraftPointer));
 	globalState[INSTALL_KEY] = true;
 	console.log(`[deco-cms] serving FastStore content from the Deco CMS site "${DECO_CMS_OPTIONS.site}"`);
 }

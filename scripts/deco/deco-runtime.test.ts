@@ -39,7 +39,8 @@ describe('the vendored runtime (scripts/deco/build-runtime.ts)', () => {
 	});
 
 	test('every rendered section type of the block map has its FastStore section, marked for Studio', () => {
-		const types = [...read('.deco/index.ts').matchAll(/'site\/sections\/([^.']+)\.tsx'\s*,?\s*\)/g)].map(
+		const types = Array.from(
+			read('.deco/index.ts').matchAll(/'site\/sections\/([^.']+)\.tsx'\s*,?\s*\)/g),
 			(m) => m[1],
 		);
 		expect(types.length).toBeGreaterThan(50);
@@ -83,6 +84,10 @@ describe('draft hosts (src/server/deco-draft-next-patch.ts)', () => {
 		expect(
 			refusesDraftsOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'a.b, lojastorra.com.br' })),
 		).toBe(true);
+		// Spellings of the same name, and names that can't be read, refuse too.
+		expect(refusesDraftsOn(req({ host: 'www.lojastorra.com.br.' }))).toBe(true);
+		expect(refusesDraftsOn(req({ host: 'WWW.LOJASTORRA.COM.BR:443' }))).toBe(true);
+		expect(refusesDraftsOn(req({ host: 'torrafaststore.vtex.app', 'x-forwarded-host': 'not a host' }))).toBe(true);
 		expect(refusesDraftsOn(req({ host: 'torrafaststore.vtex.app' }))).toBe(false);
 		expect(refusesDraftsOn(req({ host: 'localhost:3000' }))).toBe(false);
 	});

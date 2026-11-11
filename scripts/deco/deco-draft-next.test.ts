@@ -17,16 +17,13 @@ const HOME = 'pages-faststore-home-home-ab072d36-5535-4550-a280-2ab71c5a2e3b';
 
 const PAGE = `
 import { patchNextPreviewForDraft } from '../lib/deco-draft-next-patch';
-import { DECO_CMS_OPTIONS } from '../lib/deco-cms-options';
+import { createDraftDecider, DECO_CMS_OPTIONS } from '../lib/deco-cms-options';
 
 const runtime = __non_webpack_require__(process.env.DECO_RUNTIME);
 globalThis[Symbol.for('decocms.blocks.test.deliveryOrigin')] = process.env.DECO_DELIVERY_ORIGIN;
 const cms = runtime.createCMS({ blocks: runtime.blocks, ...DECO_CMS_OPTIONS });
-patchNextPreviewForDraft({
-	draftPointer: (request) => cms.draftPointer(request),
-	draftCookie: (request) => cms.draftCookie(request),
-	releaseReady: () => cms.forRelease().revision().then(() => true, () => false),
-});
+// What src/server/deco-cms-adapter.ts installs.
+patchNextPreviewForDraft(createDraftDecider(cms, runtime.parseDraftPointer));
 
 export default function Page(props) {
 	return <pre id="props">{JSON.stringify(props)}</pre>;
@@ -188,6 +185,14 @@ describe('?__draft= on a real Next build', () => {
 		// v7 wrote a same-site cookie on localhost; v8's is always the cross-site one Studio's frame needs.
 		const reply = await get(draft(POINTER));
 		expect(setCookie(reply)).toMatch(/^__deco_draft=[^;]+; Path=\/; HttpOnly; Secure; SameSite=None; Partitioned$/);
+	});
+
+	test('a draft of another Studio site never renders', async () => {
+		const foreign = POINTER.replace('/sites/faststoretorra/', '/sites/someone-else/');
+		const reply = await get(draft(foreign));
+		expect(reply.headers['set-cookie']).toBeUndefined();
+		expect(reply.props.previewData).toBeNull();
+		expect(cacheControl(reply)).toContain('s-maxage');
 	});
 
 	test('a malformed pointer stays published and sets nothing', async () => {

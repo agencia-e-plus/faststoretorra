@@ -57,8 +57,8 @@ export async function releaseFromBlocks(
 	const names = new Set(bodies.keys());
 	const blocks: Record<string, unknown> = {};
 	const byHash = new Map<string, string>();
-	for (const [name, body] of bodies) {
-		const entry = await indexEntry(name, body, names, (other) => bodies.get(other));
+	for (const [name, body] of Array.from(bodies)) {
+		const entry = await indexEntry(name, body, names, (other: string) => bodies.get(other));
 		blocks[name] = entry;
 		byHash.set(entry.version, JSON.stringify(body));
 	}
@@ -70,7 +70,7 @@ export async function releaseFromBlocks(
 		previewHosts: options.previewHosts ?? ['127.0.0.1', '[::1]', 'localhost', 'torrafaststore.vtex.app'],
 		blocks,
 	});
-	return { latest, bodies: byHash, names: [...names], revision };
+	return { latest, bodies: byHash, names: Array.from(names), revision };
 }
 
 export type Delivery = {
@@ -94,6 +94,8 @@ export function serveDelivery(
 		site?: string;
 		log?: (line: string) => void;
 		delayMs?: (pathname: string) => number;
+		/** A status to answer instead of the body (a failing CDN edge), when it returns one. */
+		fail?: (pathname: string) => number | undefined;
 	} = {},
 ): Delivery {
 	const site = options.site ?? DECO_CMS_SITE;
@@ -111,9 +113,11 @@ export function serveDelivery(
 			const { pathname } = new URL(request.url);
 			const delay = options.delayMs?.(pathname) ?? 0;
 			if (delay > 0) await Bun.sleep(delay);
+			const failure = options.fail?.(pathname);
 			const logged = request.headers.has('if-none-match') ? `${pathname} (conditional)` : pathname;
 			requests.push(logged);
 			options.log?.(`${request.method} ${logged}`);
+			if (failure) return new Response('failing', { status: failure });
 			if (!pathname.startsWith(prefix)) return new Response('not found', { status: 404 });
 			const rest = pathname.slice(prefix.length);
 			if (rest === 'latest.json') {
@@ -159,10 +163,11 @@ export function serveDelivery(
 if (import.meta.main) {
 	const portArg = process.argv.indexOf('--port');
 	const port = portArg > -1 ? Number(process.argv[portArg + 1]) : 4102;
-	const release = await releaseFromBlocks();
-	const delivery = serveDelivery(release, { port, log: (line) => console.log(line) });
-	console.log(
-		`delivery fixture: ${release.names.length} blocks of ${path.relative(projectRoot, path.join(projectRoot, '.deco/blocks'))} ` +
-			`as site "${DECO_CMS_SITE}" (revision ${release.revision}) at ${delivery.origin}`,
-	);
+	void releaseFromBlocks().then((release) => {
+		const delivery = serveDelivery(release, { port, log: (line) => console.log(line) });
+		console.log(
+			`delivery fixture: ${release.names.length} blocks of .deco/blocks as site "${DECO_CMS_SITE}" ` +
+				`(revision ${release.revision}) at ${delivery.origin}`,
+		);
+	});
 }

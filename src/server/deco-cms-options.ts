@@ -43,6 +43,56 @@ export const DRAFT_REFUSED_HOSTS: ReadonlySet<string> = new Set(['www.lojastorra
 export const UNCACHED_HOST_SUFFIX = '.vtex.app';
 
 /**
+ * Whether a draft pointer names a draft of this store's Studio site: its path is under
+ * `/sites/<site>/drafts/` (Studio's hosted drafts, `<draft host>/sites/<site>/drafts/<slug>/index.json@<version>`).
+ * The SDK checks the pointer's host against the draft hosts only, so another site's draft would
+ * otherwise render here.
+ */
+export function isOwnDraftPointer(pointer: string, parse: (raw: string) => unknown): boolean {
+	const parsed = parse(pointer) as { path?: unknown } | null;
+	if (!parsed || typeof parsed.path !== 'string') return false;
+	return parsed.path.startsWith(`/sites/${encodeURIComponent(DECO_CMS_SITE)}/drafts/`);
+}
+
+type DraftRequest = { url: string; headers: { get(name: string): string | null } };
+
+/**
+ * What the draft patch (src/server/deco-draft-next-patch.ts) asks the CMS, with this store's
+ * policy on top: only a draft of this Studio site renders, and nothing previews while the process
+ * holds no release index (the SDK would then answer from a `latest.json` it couldn't read).
+ */
+export function createDraftDecider(
+	cms: {
+		draftPointer(request: DraftRequest): Promise<string | null>;
+		draftCookie(request: DraftRequest): Promise<string | null>;
+		forRelease(): { revision(): Promise<string> };
+	},
+	parse: (raw: string) => unknown,
+) {
+	const ownDraft = async (request: DraftRequest): Promise<string | null> => {
+		const pointer = await cms.draftPointer(request);
+		return pointer && isOwnDraftPointer(pointer, parse) ? pointer : null;
+	};
+	return {
+		draftPointer: ownDraft,
+		// Starting a preview needs a draft of this site; ending one (`?__draft=off`) doesn't.
+		draftCookie: async (request: DraftRequest): Promise<string | null> =>
+			(await cms.draftPointer(request)) === null || (await ownDraft(request)) !== null
+				? cms.draftCookie(request)
+				: null,
+		// The index read every page needs anyway (memoised); a failed read answers false.
+		releaseReady: (): Promise<boolean> =>
+			cms
+				.forRelease()
+				.revision()
+				.then(
+					() => true,
+					() => false,
+				),
+	};
+}
+
+/**
  * `preview.draftHosts` from `DECO_PREVIEW_API_DOMAINS` (comma-separated), as v7 read it. Unset or
  * empty keeps the SDK's defaults (`.decocms.com` and the loopback hosts).
  */

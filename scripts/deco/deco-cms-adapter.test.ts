@@ -25,6 +25,8 @@ let client: InstanceType<typeof ClientCP>;
 /** Requests the cold start and the first home render made, before any other test ran. */
 let coldStart: string[] = [];
 let redirectAfterFirstRead: unknown = null;
+/** Block bodies (`<hash>.json`) the CDN fixture answers 404 for, as a failing edge would. */
+const failing = new Set<string>();
 
 const params = (contentType: string, extra: Record<string, string> = {}) => ({
 	accountName: ACCOUNT,
@@ -52,7 +54,7 @@ function closure(...roots: string[]): Set<string> {
 	return seen;
 }
 
-const hashesOf = (names: Iterable<string>) => new Set([...names].map((name) => index.blocks[name].version));
+const hashesOf = (names: Set<string>) => new Set(Array.from(names, (name) => index.blocks[name].version));
 const fetchedBlocks = (requests: string[]) =>
 	requests
 		.filter((request) => request.includes('/blocks/'))
@@ -63,7 +65,10 @@ beforeAll(async () => {
 	index = JSON.parse(release.latest);
 	// The Redirects body arrives late, as from a slow CDN edge: the first page read must still wait.
 	const redirectsBody = `/blocks/${index.blocks.Redirects.version}.json`;
-	delivery = serveDelivery(release, { delayMs: (pathname) => (pathname.endsWith(redirectsBody) ? 400 : 0) });
+	delivery = serveDelivery(release, {
+		delayMs: (pathname) => (pathname.endsWith(redirectsBody) ? 400 : 0),
+		fail: (pathname) => (failing.has(pathname.split('/').pop()!) ? 404 : undefined),
+	});
 	(globalThis as Record<symbol, unknown>)[DELIVERY_ORIGIN] = delivery.origin;
 	// Created BEFORE the adapter patches ClientCP.prototype, to prove the patch applies to instances
 	// @faststore/core built at import time.
@@ -160,8 +165,8 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 	});
 
 	test('resolves the home entry into FastStore sections, schema defaults applied', async () => {
-		const { totalItems } = await client.listEntries(params('home'));
-		expect(totalItems).toBe(1);
+		const { entries } = await client.listEntries(params('home'));
+		expect(entries).toHaveLength(1);
 		const home = await firstEntry('home');
 		// The two `never` variants (a BannerSlider and a BannerShelf) render nothing, as on v7.
 		expect(home.sections.map(({ name }) => name)).toEqual([
@@ -192,7 +197,7 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 				meta.path !== '/' &&
 				!meta.path?.startsWith('/__faststore-cms/'),
 		);
-		expect(all.totalItems).toBe(landingPages.length);
+		expect(all.entries).toHaveLength(landingPages.length);
 		const page = (await client.getEntryBySlug(params('landingPage', { slug: '/tendencia-acessorios' }))) as Page;
 		expect(page.name).toBe('Tendência Acessórios');
 		expect(page.settings.seo.slug).toBe('/tendencia-acessorios');
@@ -225,6 +230,23 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 
 	test('does not synthesize a cluster PLP for a numeric slug VTEX has no collection for', async () => {
 		await expect(client.getEntryBySlug(params('landingPage', { slug: '/1' }))).rejects.toThrow('404');
+	});
+
+	test('a body the CDN fails to serve is an error, not "not found", and the next call reads it', async () => {
+		const name = Object.keys(index.blocks).find((key) => index.blocks[key].meta?.path === '/barbie')!;
+		failing.add(`${index.blocks[name].version}.json`);
+		let message = '';
+		try {
+			await client.getEntryBySlug(params('landingPage', { slug: '/barbie' }));
+		} catch (error) {
+			message = (error as Error).message;
+		}
+		// FastStore renders (and caches) a page without content for /\b404\b/; this stays a 500.
+		expect(message).toContain('content unavailable');
+		expect(message).not.toMatch(/\b404\b/);
+		failing.clear();
+		const page = (await client.getEntryBySlug(params('landingPage', { slug: '/barbie' }))) as Page;
+		expect(page.settings.seo.slug).toBe('/barbie');
 	});
 
 	test('an unknown slug is a 404 FastStore turns into its not-found page', async () => {
@@ -268,6 +290,27 @@ describe('drafts through the adapter', () => {
 		const page = (await client.getEntryBySlug(params('landingPage', { slug: '/1234', branchId: pointer }))) as Page;
 		expect(page.name).toBe('Landing 1234');
 		expect(page.id).not.toContain('deco-legacy-cluster');
+	});
+
+	test('a section that cannot resolve is left out and the rest of the page renders', async () => {
+		const body = homeBody();
+		const broken = [
+			{ __resolveType: 'A deleted saved block' },
+			{ __resolveType: 'site/sections/NotInThisBuild.tsx' },
+		];
+		const pointer = delivery.setDraft('broken-sections', {
+			[HOME]: { ...body, sections: [...body.sections.slice(0, 3), ...broken, ...body.sections.slice(3)] },
+		});
+		const drafted = (await firstEntry('home', { branchId: pointer })) as Page;
+		const release = await firstEntry('home');
+		expect(drafted.sections.map(({ name }) => name)).toEqual(release.sections.map(({ name }) => name));
+	});
+
+	test('a draft of another Studio site reads the release', async () => {
+		const pointer = delivery
+			.setDraft('foreign', { [HOME]: { ...homeBody(), name: 'Home (foreign)' } })
+			.replace('/sites/faststoretorra/', '/sites/someone-else/');
+		expect((await firstEntry('home', { branchId: pointer })).name).toBe('Home');
 	});
 
 	test('a branch id that is not a draft pointer reads the release', async () => {
