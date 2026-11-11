@@ -305,11 +305,12 @@ async function main(): Promise<void> {
 	const duplicateSlugs = Array.from(landingSlugCounts.values()).filter((count) => count > 1).length;
 
 	console.log(`deco import: wrote ${blocks.size} FastStore CMS document(s) → ${OUT_DIR}`);
-	// The build runs `deco check`; fail here, not at deploy, when the import wrote content it rejects.
+	// Studio validates published content as `deco check` does: fail here, before anything is
+	// committed or published, when the import wrote content it rejects.
 	const check = Bun.spawnSync(['bunx', 'deco', 'check'], { cwd: projectRoot, stdout: 'inherit', stderr: 'inherit' });
 	if (check.exitCode !== 0) {
 		throw new Error(
-			'deco import: `deco check` rejects the imported content (the build would fail); fix it before committing',
+			'deco import: `deco check` rejects the imported content (it could not be published); fix it before committing',
 		);
 	}
 	console.log(`deco import: converted ${convertedDraftValues} Draft.js value(s) to HTML`);

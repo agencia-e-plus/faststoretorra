@@ -216,7 +216,10 @@ partir do release, no formato de seções do FastStore (`{ $componentKey, data, 
   blocos (`scripts/deco/deco-cms-adapter.test.ts` mede isso).
 - **`.deco/blocks`** é o conteúdo a publicar, e o que o `deco check` valida enquanto `DECO_SITE` não
   está definido (com `DECO_SITE`, ele confere o release em produção). O `prebuild` roda
-  `deco schema && deco check`: conteúdo que o check rejeita quebra o build.
+  `deco schema` e mostra o resultado do `deco check` sem parar o build: as páginas leem o release,
+  não esta pasta, e o editor v7 ainda pode commitar nela até os editores passarem para o Studio.
+  Antes de publicar a pasta, `yarn deco:check` precisa passar (0 erros; ele também recusa blocos
+  cujos nomes só diferem por maiúsculas/minúsculas).
 - **Redirects**: o bloco `Redirects` do release (`src/server/deco-redirects.ts`, via
   `client.redirects()` + `matchRoute` do SDK), lido uma vez por revisão e consultado pelo matcher do
   FastStore (`src/redirects/index.ts`) antes do redirect-evaluate da VTEX. A planilha antiga

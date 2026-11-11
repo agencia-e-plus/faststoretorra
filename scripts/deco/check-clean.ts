@@ -1,8 +1,8 @@
 /**
  * Rules that keep imported FastStore CMS section data acceptable to `deco check` without
- * changing what renders. The build runs `deco check`, so content it rejects fails the deploy:
- * the importer applies these to every section it writes (the same rules the one-time content
- * cleanup applied to the saved blocks when the store moved to Deco CMS v8).
+ * changing what renders. Content `deco check` rejects can't be published to Studio: the importer
+ * applies these to every section it writes (the same rules the one-time content cleanup applied
+ * to the saved blocks when the store moved to Deco CMS v8).
  *
  * Each rule drops a field no component reads, a value equal to the component default, or
  * rewrites a value into the type the section's `Props` declares, keeping what it parses to.
