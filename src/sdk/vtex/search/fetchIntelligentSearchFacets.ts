@@ -81,8 +81,8 @@ export const filterIntelligentSearchFacets = (
 	const isCollectionPage = !searchArgs.query;
 	const selectedFacets = searchArgs.selectedFacets ?? [];
 
-	const isDepartment = selectedFacets.length ? selectedFacets[0].key === 'category-1' : false;
-	const isBrand = selectedFacets.length ? selectedFacets[0].key === 'brand' : false;
+	const isDepartment = selectedFacets.some((facet) => facet.key === 'category-1');
+	const isBrand = selectedFacets.some((facet) => facet.key === 'brand');
 
 	return facets.filter((facet) => !isCollectionPage || !isRootFacet(facet, isDepartment, isBrand));
 };
