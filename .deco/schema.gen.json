@@ -329,6 +329,10 @@
           "$ref": "#/definitions/c2l0ZS9hcHBzL3NpdGUudHM=",
           "namespace": "site"
         },
+        "website/sections/Seo/SeoV2.tsx": {
+          "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4",
+          "namespace": "website"
+        },
         "cms-settings": {
           "$ref": "#/definitions/Y21zLXNldHRpbmdz",
           "namespace": "deco"
@@ -372,6 +376,120 @@
           }
         }
       },
+      "LmRlY28vaW5kZXgudHM=@PageSeo": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "title": "Description"
+          },
+          "titleTemplate": {
+            "type": "string",
+            "nullable": true,
+            "title": "Title template"
+          },
+          "canonical": {
+            "type": "string",
+            "nullable": true,
+            "title": "Canonical URL"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true,
+            "title": "Slug",
+            "description": "Ignored: the page's path is its slug."
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "title": "Type"
+          },
+          "noIndexing": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "No indexing",
+            "description": "Adds `noindex, nofollow` to the page."
+          },
+          "organization": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "title": "Name"
+              },
+              "legalName": {
+                "type": "string",
+                "nullable": true,
+                "title": "Legal Name"
+              },
+              "url": {
+                "type": "string",
+                "nullable": true,
+                "title": "Url"
+              },
+              "image": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Url"
+                  },
+                  "caption": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Caption"
+                  }
+                },
+                "nullable": true,
+                "title": "Image"
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "streetAddress": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Street Address"
+                  },
+                  "addressLocality": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Locality"
+                  },
+                  "addressRegion": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Region"
+                  },
+                  "postalCode": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Postal Code"
+                  },
+                  "addressCountry": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Country"
+                  }
+                },
+                "nullable": true,
+                "title": "Address"
+              }
+            },
+            "nullable": true,
+            "title": "Organization"
+          }
+        },
+        "description": "The page's SEO, as FastStore reads it (`settings.seo` of a Content Platform entry). Pages\nimported from FastStore's CMS store it as a plain object; the adapter always overrides `slug`\nwith the page's path."
+      },
       "cGFnZQ==": {
         "title": "page",
         "type": "object",
@@ -389,118 +507,18 @@
             "default": "page"
           },
           "seo": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title"
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Resolvable"
               },
-              "description": {
-                "type": "string",
-                "nullable": true,
-                "title": "Description"
+              {
+                "$ref": "#/definitions/LmRlY28vaW5kZXgudHM=@PageSeo",
+                "title": "Inline data"
               },
-              "titleTemplate": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title template"
-              },
-              "canonical": {
-                "type": "string",
-                "nullable": true,
-                "title": "Canonical URL"
-              },
-              "slug": {
-                "type": "string",
-                "nullable": true,
-                "title": "Slug",
-                "description": "Ignored: the page's path is its slug."
-              },
-              "type": {
-                "type": "string",
-                "nullable": true,
-                "title": "Type"
-              },
-              "noIndexing": {
-                "type": "boolean",
-                "nullable": true,
-                "title": "No indexing",
-                "description": "Adds `noindex, nofollow` to the page."
-              },
-              "organization": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Name"
-                  },
-                  "legalName": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Legal Name"
-                  },
-                  "url": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Url"
-                  },
-                  "image": {
-                    "type": "object",
-                    "properties": {
-                      "url": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Url"
-                      },
-                      "caption": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Caption"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Image"
-                  },
-                  "address": {
-                    "type": "object",
-                    "properties": {
-                      "streetAddress": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Street Address"
-                      },
-                      "addressLocality": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Locality"
-                      },
-                      "addressRegion": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Region"
-                      },
-                      "postalCode": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Postal Code"
-                      },
-                      "addressCountry": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Country"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Address"
-                  }
-                },
-                "nullable": true,
-                "title": "Organization"
+              {
+                "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4"
               }
-            },
-            "description": "The page's SEO, as FastStore reads it (`settings.seo` of a Content Platform entry). Pages\nimported from FastStore's CMS store it as a plain object; the adapter always overrides `slug`\nwith the page's path.",
+            ],
             "nullable": true,
             "title": "SEO"
           },
@@ -3399,6 +3417,18 @@
                       "gaEvent": {
                         "type": "object",
                         "properties": {
+                          "eventType": {
+                            "type": "string",
+                            "enum": [
+                              "click",
+                              "view",
+                              "both",
+                              "none"
+                            ],
+                            "nullable": true,
+                            "title": "Tipo de evento",
+                            "default": "both"
+                          },
                           "promotionID": {
                             "type": "string",
                             "nullable": true,
@@ -4209,6 +4239,18 @@
                       "gaEvent": {
                         "type": "object",
                         "properties": {
+                          "eventType": {
+                            "type": "string",
+                            "enum": [
+                              "click",
+                              "view",
+                              "both",
+                              "none"
+                            ],
+                            "nullable": true,
+                            "title": "Tipo de evento",
+                            "default": "both"
+                          },
                           "promotionID": {
                             "type": "string",
                             "nullable": true,
@@ -9120,6 +9162,18 @@
                 "gaEvent": {
                   "type": "object",
                   "properties": {
+                    "eventType": {
+                      "type": "string",
+                      "enum": [
+                        "click",
+                        "view",
+                        "both",
+                        "none"
+                      ],
+                      "nullable": true,
+                      "title": "Tipo de evento",
+                      "default": "both"
+                    },
                     "promotionID": {
                       "type": "string",
                       "nullable": true,
@@ -14179,6 +14233,130 @@
           }
         }
       },
+      "d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4": {
+        "title": "website/sections/Seo/SeoV2.tsx",
+        "type": "object",
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "website/sections/Seo/SeoV2.tsx"
+            ],
+            "default": "website/sections/Seo/SeoV2.tsx"
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "title": "Description"
+          },
+          "titleTemplate": {
+            "type": "string",
+            "nullable": true,
+            "title": "Title template"
+          },
+          "canonical": {
+            "type": "string",
+            "nullable": true,
+            "title": "Canonical URL"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true,
+            "title": "Slug",
+            "description": "Ignored: the page's path is its slug."
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "title": "Type"
+          },
+          "noIndexing": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "No indexing",
+            "description": "Adds `noindex, nofollow` to the page."
+          },
+          "organization": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "title": "Name"
+              },
+              "legalName": {
+                "type": "string",
+                "nullable": true,
+                "title": "Legal Name"
+              },
+              "url": {
+                "type": "string",
+                "nullable": true,
+                "title": "Url"
+              },
+              "image": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Url"
+                  },
+                  "caption": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Caption"
+                  }
+                },
+                "nullable": true,
+                "title": "Image"
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "streetAddress": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Street Address"
+                  },
+                  "addressLocality": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Locality"
+                  },
+                  "addressRegion": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Region"
+                  },
+                  "postalCode": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Postal Code"
+                  },
+                  "addressCountry": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Address Country"
+                  }
+                },
+                "nullable": true,
+                "title": "Address"
+              }
+            },
+            "nullable": true,
+            "title": "Organization"
+          }
+        }
+      },
       "bGF6eQ==": {
         "title": "lazy",
         "description": "Resolves its value only when the function calls it",
@@ -14600,118 +14778,18 @@
             "default": "website/pages/Page.tsx"
           },
           "seo": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title"
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Resolvable"
               },
-              "description": {
-                "type": "string",
-                "nullable": true,
-                "title": "Description"
+              {
+                "$ref": "#/definitions/LmRlY28vaW5kZXgudHM=@PageSeo",
+                "title": "Inline data"
               },
-              "titleTemplate": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title template"
-              },
-              "canonical": {
-                "type": "string",
-                "nullable": true,
-                "title": "Canonical URL"
-              },
-              "slug": {
-                "type": "string",
-                "nullable": true,
-                "title": "Slug",
-                "description": "Ignored: the page's path is its slug."
-              },
-              "type": {
-                "type": "string",
-                "nullable": true,
-                "title": "Type"
-              },
-              "noIndexing": {
-                "type": "boolean",
-                "nullable": true,
-                "title": "No indexing",
-                "description": "Adds `noindex, nofollow` to the page."
-              },
-              "organization": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Name"
-                  },
-                  "legalName": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Legal Name"
-                  },
-                  "url": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Url"
-                  },
-                  "image": {
-                    "type": "object",
-                    "properties": {
-                      "url": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Url"
-                      },
-                      "caption": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Caption"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Image"
-                  },
-                  "address": {
-                    "type": "object",
-                    "properties": {
-                      "streetAddress": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Street Address"
-                      },
-                      "addressLocality": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Locality"
-                      },
-                      "addressRegion": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Region"
-                      },
-                      "postalCode": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Postal Code"
-                      },
-                      "addressCountry": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Country"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Address"
-                  }
-                },
-                "nullable": true,
-                "title": "Organization"
+              {
+                "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4"
               }
-            },
-            "description": "The page's SEO, as FastStore reads it (`settings.seo` of a Content Platform entry). Pages\nimported from FastStore's CMS store it as a plain object; the adapter always overrides `slug`\nwith the page's path.",
+            ],
             "nullable": true,
             "title": "SEO"
           },
@@ -14750,118 +14828,18 @@
             "default": "$live/pages/LivePage.tsx"
           },
           "seo": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title"
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Resolvable"
               },
-              "description": {
-                "type": "string",
-                "nullable": true,
-                "title": "Description"
+              {
+                "$ref": "#/definitions/LmRlY28vaW5kZXgudHM=@PageSeo",
+                "title": "Inline data"
               },
-              "titleTemplate": {
-                "type": "string",
-                "nullable": true,
-                "title": "Title template"
-              },
-              "canonical": {
-                "type": "string",
-                "nullable": true,
-                "title": "Canonical URL"
-              },
-              "slug": {
-                "type": "string",
-                "nullable": true,
-                "title": "Slug",
-                "description": "Ignored: the page's path is its slug."
-              },
-              "type": {
-                "type": "string",
-                "nullable": true,
-                "title": "Type"
-              },
-              "noIndexing": {
-                "type": "boolean",
-                "nullable": true,
-                "title": "No indexing",
-                "description": "Adds `noindex, nofollow` to the page."
-              },
-              "organization": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Name"
-                  },
-                  "legalName": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Legal Name"
-                  },
-                  "url": {
-                    "type": "string",
-                    "nullable": true,
-                    "title": "Url"
-                  },
-                  "image": {
-                    "type": "object",
-                    "properties": {
-                      "url": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Url"
-                      },
-                      "caption": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Caption"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Image"
-                  },
-                  "address": {
-                    "type": "object",
-                    "properties": {
-                      "streetAddress": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Street Address"
-                      },
-                      "addressLocality": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Locality"
-                      },
-                      "addressRegion": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Region"
-                      },
-                      "postalCode": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Postal Code"
-                      },
-                      "addressCountry": {
-                        "type": "string",
-                        "nullable": true,
-                        "title": "Address Country"
-                      }
-                    },
-                    "nullable": true,
-                    "title": "Address"
-                  }
-                },
-                "nullable": true,
-                "title": "Organization"
+              {
+                "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4"
               }
-            },
-            "description": "The page's SEO, as FastStore reads it (`settings.seo` of a Content Platform entry). Pages\nimported from FastStore's CMS store it as a plain object; the adapter always overrides `slug`\nwith the page's path.",
+            ],
             "nullable": true,
             "title": "SEO"
           },
@@ -15623,6 +15601,9 @@
           },
           {
             "$ref": "#/definitions/c2l0ZS9hcHBzL3NpdGUudHM="
+          },
+          {
+            "$ref": "#/definitions/d2Vic2l0ZS9zZWN0aW9ucy9TZW8vU2VvVjIudHN4"
           },
           {
             "$ref": "#/definitions/Y21zLXNldHRpbmdz"

@@ -519,12 +519,19 @@ export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
 				);
 			}
 			const block = isRecord(raw) ? (raw as PageBlock) : {};
+			// A page still saving its SEO as a v7 section (`website/sections/Seo/SeoV2.tsx`) gets its fields.
+			let seo = block.seo;
+			if (isRecord(seo) && typeof seo.__resolveType === 'string') {
+				const [resolved, error] = await client.resolve<Record<string, unknown>>(seo);
+				if (error) console.error(`[deco-cms] ${page.name}: seo left out: ${errorMessage(error)}`);
+				seo = isRecord(resolved) ? resolved : undefined;
+			}
 			const sections = await resolveSections(client, block.sections, page.name, globalOnlyOutside(page.type));
 			return {
 				id: page.docId,
 				name: typeof block.name === 'string' ? block.name : page.name,
 				sections: toFastStoreSections(sections, page.type),
-				settings: settingsFor({ ...block, path: page.path }),
+				settings: settingsFor({ ...block, seo, path: page.path }),
 				slug: page.path,
 				type: page.type,
 			};

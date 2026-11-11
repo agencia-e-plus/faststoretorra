@@ -93,6 +93,11 @@ const section =
 
 const page = (input: Page): Page => input;
 const globalSections = (input: GlobalSections): GlobalSections => input;
+/**
+ * @title SEO
+ * @description A page's SEO saved as v7's `SeoV2` section (the Cashback page still saves one): its fields, as FastStore reads them.
+ */
+const seoV2 = (input: PageSeo): PageSeo => input;
 
 const aboutUs = section<typeof import('../src/sections/AboutUs')>('site/sections/AboutUs.tsx');
 const adminLinks = section<typeof import('../src/sections/AdminLinks')>('site/sections/AdminLinks.tsx');
@@ -246,4 +251,5 @@ export default {
 	'site/sections/TopFilters.tsx': topFilters,
 	'site/sections/VideoGrid.tsx': videoGrid,
 	'site/sections/Wishlist.tsx': wishlist,
+	'website/sections/Seo/SeoV2.tsx': seoV2,
 } satisfies Blocks;

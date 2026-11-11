@@ -18,6 +18,7 @@
 							"mobile": "https://decoims.com/lojastorra-2/7ba25e80-ca32-4a69-ab31-71785bb83019/1742418309999-d4b9b658-b516-4cc3-afe4-0083b3b00237.jpg",
 							"desktop": "https://decoims.com/lojastorra-2/17dba07c-9717-4d5c-8361-26497c3d4866/1742418311529-ba5100ca-9aee-4385-a225-0e382dc00b82.jpg",
 							"gaEvent": {
+								"eventType": "both",
 								"promotionName": "descontos-especiais-outono_lp-outono-inverno_rotativo"
 							}
 						},
@@ -27,6 +28,7 @@
 							"mobile": "https://decoims.com/lojastorra-2/e10c02e6-7e77-46ce-8a11-eb0b93e08322/1742418313240-4d7ae447-46e0-4857-9a04-767294bca208.jpg",
 							"desktop": "https://decoims.com/lojastorra-2/3c061092-8334-429c-aaaf-99a08e1fd6cb/1742418314676-a4103514-b80a-46f8-b019-639e2b421844.jpg",
 							"gaEvent": {
+								"eventType": "both",
 								"promotionName": "inverno-infantil_outono-inverno-24_rotativo"
 							}
 						}

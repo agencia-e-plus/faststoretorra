@@ -3487,11 +3487,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/analogy",
-			"to": "/analogy",
-			"permanent": true
-		},
-		{
 			"from": "/banho",
 			"to": "/casa/banho",
 			"permanent": true
@@ -4289,11 +4284,6 @@
 		{
 			"from": "/calca-sarja-infantil-skkiny-preta-39721000358/p",
 			"to": "/calca-sarja-infantil-skinny-preta-39721000358/p",
-			"permanent": true
-		},
-		{
-			"from": "/calcados/",
-			"to": "/calcados",
 			"permanent": true
 		},
 		{
@@ -10777,11 +10767,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/casa/cama/jogos-de-cama",
-			"to": "/casa/cama/jogos-de-cama",
-			"permanent": true
-		},
-		{
 			"from": "/casa/cama/lencol/138",
 			"to": "/casa/cama/lencol/",
 			"permanent": true
@@ -11519,11 +11504,6 @@
 		{
 			"from": "/feminino-virada-verao/",
 			"to": "/",
-			"permanent": true
-		},
-		{
-			"from": "/feminino/",
-			"to": "/feminino",
 			"permanent": true
 		},
 		{
@@ -16277,11 +16257,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/feminino/casacos-e-jaquetas",
-			"to": "/feminino/casacos-e-jaquetas",
-			"permanent": true
-		},
-		{
 			"from": "/feminino/Cinza",
 			"to": "/feminino/",
 			"permanent": true
@@ -16609,11 +16584,6 @@
 		{
 			"from": "/feminino/moda-praia/torra/biquini",
 			"to": "/feminino/moda-praia",
-			"permanent": true
-		},
-		{
-			"from": "/feminino/moletons",
-			"to": "/feminino/moletons",
 			"permanent": true
 		},
 		{
@@ -20842,11 +20812,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/infantil/bebe-menino--0---3-anos-/calcas",
-			"to": "/infantil/bebe-menino--0---3-anos-/calcas",
-			"permanent": true
-		},
-		{
 			"from": "/infantil/bebe-menino/bermudas",
 			"to": "/infantil/bebe-menino--0---3-anos-/bermudas",
 			"permanent": true
@@ -21587,11 +21552,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/infantil/meninos--4---8-anos-/conjuntos",
-			"to": "/infantil/meninos--4---8-anos-/conjuntos",
-			"permanent": true
-		},
-		{
 			"from": "/infantil/meninos/bermudas---shorts",
 			"to": "/infantil/meninos--4---8-anos-/bermudas-e-shorts",
 			"permanent": true
@@ -21979,11 +21939,6 @@
 		{
 			"from": "/jeans/feminino-plus-size/jaquetas-e-camisas",
 			"to": "/jeans/feminino-plus-size-jeans/jaquetas-e-camisas",
-			"permanent": true
-		},
-		{
-			"from": "/jeans/feminino-plus-size/shorts-e-bermudas",
-			"to": "/jeans/feminino-plus-size/shorts-e-bermudas",
 			"permanent": true
 		},
 		{
@@ -22729,11 +22684,6 @@
 		{
 			"from": "/masculino-jeans",
 			"to": "/masculino/jeans",
-			"permanent": true
-		},
-		{
-			"from": "/masculino/",
-			"to": "/masculino",
 			"permanent": true
 		},
 		{
@@ -27117,11 +27067,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/masculino/estilo-fashion",
-			"to": "/masculino/estilo-fashion",
-			"permanent": true
-		},
-		{
 			"from": "/masculino/fitness",
 			"to": "/masculino/esporte---fitness",
 			"permanent": true
@@ -27474,11 +27419,6 @@
 		{
 			"from": "/mesa",
 			"to": "/casa/mesa",
-			"permanent": true
-		},
-		{
-			"from": "/mickey",
-			"to": "/mickey",
 			"permanent": true
 		},
 		{
@@ -30847,11 +30787,6 @@
 			"permanent": true
 		},
 		{
-			"from": "/moda-intima/masculino/cuecas",
-			"to": "/moda-intima/masculino/cuecas",
-			"permanent": true
-		},
-		{
 			"from": "/moda-intima/masculino/meias/138",
 			"to": "/moda-intima/masculino/meias/",
 			"permanent": true
@@ -31014,11 +30949,6 @@
 		{
 			"from": "/novocartao/modal-4",
 			"to": "/",
-			"permanent": true
-		},
-		{
-			"from": "/outlet/plus-size",
-			"to": "/outlet/plus-size",
 			"permanent": true
 		},
 		{

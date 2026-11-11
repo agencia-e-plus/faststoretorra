@@ -210,6 +210,11 @@ export interface Slide {
 	 */
 	gaEvent?: {
 		/**
+		 * @title Tipo de evento
+		 * @default both
+		 */
+		eventType?: 'click' | 'view' | 'both' | 'none';
+		/**
 		 * @title promotion-id
 		 */
 		promotionID?: string;

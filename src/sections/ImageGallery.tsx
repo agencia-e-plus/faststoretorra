@@ -79,6 +79,11 @@ export interface Banner {
  * @title Evento do analytics
  */
 export interface GaEvent {
+	/**
+	 * @title Tipo de evento
+	 * @default both
+	 */
+	eventType?: 'click' | 'view' | 'both' | 'none';
 	promotionID?: string;
 	promotionName?: string;
 	locationID?: string;

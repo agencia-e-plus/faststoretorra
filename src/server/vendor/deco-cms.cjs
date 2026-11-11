@@ -3749,6 +3749,7 @@ function buildLocation({ value: redirect2, params, rest }, search) {
 var section = (component) => (props) => ({ component, props });
 var page2 = (input) => input;
 var globalSections = (input) => input;
+var seoV2 = (input) => input;
 var aboutUs = section("site/sections/AboutUs.tsx");
 var adminLinks = section("site/sections/AdminLinks.tsx");
 var appBenefits = section("site/sections/AppBenefits.tsx");
@@ -3899,7 +3900,8 @@ var index_default = {
   "site/sections/ThreeBannerGrid.tsx": threeBannerGrid,
   "site/sections/TopFilters.tsx": topFilters,
   "site/sections/VideoGrid.tsx": videoGrid,
-  "site/sections/Wishlist.tsx": wishlist
+  "site/sections/Wishlist.tsx": wishlist,
+  "website/sections/Seo/SeoV2.tsx": seoV2
 };
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

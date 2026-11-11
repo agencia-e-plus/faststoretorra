@@ -13,26 +13,10 @@ type Data = Record<string, unknown>;
 const isRecord = (value: unknown): value is Data =>
 	value !== null && typeof value === 'object' && !Array.isArray(value);
 
-function walk(value: unknown, visit: (node: Data) => void): void {
-	if (Array.isArray(value)) value.forEach((child) => walk(child, visit));
-	else if (isRecord(value)) {
-		visit(value);
-		Object.values(value).forEach((child) => walk(child, visit));
-	}
-}
-
 const drop = (node: Data, ...keys: string[]) => keys.forEach((key) => delete node[key]);
-
-/** Sections whose `gaEvent.eventType` defaults to `'both'` (resolvePromotion), a value Props don't list. */
-const GA_EVENT_DEFAULT_BOTH = new Set(['CampaignCarouselPLP', 'BannerWithButton', 'ImageGallery']);
 
 /** Normalise one FastStore section's data (by its section name) in place, and return it. */
 export function checkCleanSectionData(section: string, data: Data): Data {
-	if (GA_EVENT_DEFAULT_BOTH.has(section)) {
-		walk(data, (node) => {
-			if (isRecord(node.gaEvent) && node.gaEvent.eventType === 'both') delete node.gaEvent.eventType;
-		});
-	}
 	switch (section) {
 		case 'Header': {
 			if (data.useAlgoliaAutocomplete === false) drop(data, 'useAlgoliaAutocomplete');

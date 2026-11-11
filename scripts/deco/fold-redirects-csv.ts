@@ -15,8 +15,9 @@
  * - a rule the `Redirects` block already has for a path wins over every row for it (v7: the
  *   blocks were read first).
  * Paths compare as `matchRoute` reads them (segments, percent-decoded), so no two rules reach the
- * same route (`deco check` rejects that). A same-site target (`https://www.lojastorra.com.br/x`)
- * is written relative (`/x`).
+ * same route (`deco check` rejects that), and a rule whose target is its own route (`/x/` -> `/x`,
+ * which Next already redirects, or `/x` -> `/x`) is left out: `matchRoute` drops it anyway. A
+ * same-site target (`https://www.lojastorra.com.br/x`) is written relative (`/x`).
  *
  * Usage: `bun scripts/deco/fold-redirects-csv.ts` (rewrites `.deco/blocks/Redirects.json`).
  */
@@ -80,13 +81,19 @@ const relative = (to: string): string => {
 	return local === to ? to : local.startsWith('/') ? local : `/${local}`;
 };
 
+/** Whether a rule sends its route to itself (a relative target on the same route). */
+const selfLoop = (from: string, to: string): boolean => to.startsWith('/') && routeKey(to) === routeKey(from);
+
 async function main(): Promise<void> {
 	const block = JSON.parse(await readFile(blockFile, 'utf8')) as { __resolveType: string; redirects: Rule[] };
 	const seen = new Set<string>();
 	const rules: Rule[] = [];
+	let loops = 0;
 	for (const rule of block.redirects) {
 		seen.add(routeKey(rule.from));
-		rules.push({ ...rule, to: relative(rule.to) });
+		const to = relative(rule.to);
+		if (selfLoop(rule.from, to)) loops++;
+		else rules.push({ ...rule, to });
 	}
 	const fromBlock = rules.length;
 
@@ -113,14 +120,18 @@ async function main(): Promise<void> {
 			continue;
 		}
 		seen.add(key);
+		if (selfLoop(pathname, relative(to))) {
+			loops++;
+			continue;
+		}
 		rules.push({ from: pathname, to: relative(to), permanent: type !== 'temporary' });
 	}
 
-	await writeFile(blockFile, `${JSON.stringify({ ...block, redirects: rules }, null, 2)}\n`);
+	await writeFile(blockFile, `${JSON.stringify({ ...block, redirects: rules }, null, '\t')}\n`);
 	console.log(
 		`fold-redirects-csv: ${rules.length} rules in ${path.relative(projectRoot, blockFile)} ` +
 			`(${fromBlock} from the block, ${rules.length - fromBlock} from the CSV; ` +
-			`${collapsed} CSV rows collapsed onto a path already covered, ${skipped} skipped)`,
+			`${collapsed} CSV rows collapsed onto a path already covered, ${loops} self-loops and ${skipped} rows skipped)`,
 	);
 }
 

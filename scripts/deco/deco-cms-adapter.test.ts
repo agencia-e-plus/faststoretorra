@@ -283,6 +283,15 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		adapter.setFailedReadRetryMs();
 	});
 
+	test("a page saving its SEO as v7's SeoV2 section gets that section's fields", async () => {
+		const name = Object.keys(index.blocks).find((key) => key.startsWith('pages-Cashback'))!;
+		const page = (await client.getEntryBySlug(
+			params('landingPage', { slug: index.blocks[name].meta!.path! }),
+		)) as Page;
+		expect(page.settings.seo).toEqual({ slug: index.blocks[name].meta!.path });
+		expect(page.sections.length).toBeGreaterThan(0);
+	});
+
 	test('an unknown slug is a 404 FastStore turns into its not-found page', async () => {
 		await expect(
 			client.getEntryBySlug(params('landingPage', { slug: '/this-slug-does-not-exist' })),
