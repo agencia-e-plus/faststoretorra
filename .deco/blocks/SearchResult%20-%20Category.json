@@ -2963,9 +2963,7 @@
     {
       "image": {
         "src": "https://assets.decocache.com/lojastorra-2/4bf9fca0-a996-420a-bbad-c04f54918795/1742417827010-563ab279-99e4-4273-ad68-c209d7e3233d",
-        "alt": "Mulher de conjunto de moletom verde",
-        "width": 140,
-        "height": 189
+        "alt": "Mulher de conjunto de moletom verde"
       },
       "link": {
         "url": "/feminino"
@@ -2975,9 +2973,7 @@
     {
       "image": {
         "src": "https://assets.decocache.com/lojastorra-2/2a063acc-53c5-459c-9daa-8fe513dc1095/1742417828413-44ada12a-a629-4e63-9ca6-51e276300096",
-        "alt": "Homem de camiseta preta do Batman ",
-        "width": 140,
-        "height": 189
+        "alt": "Homem de camiseta preta do Batman "
       },
       "link": {
         "url": "/masculino"
@@ -2987,9 +2983,7 @@
     {
       "image": {
         "src": "https://assets.decocache.com/lojastorra-2/7d0c9db9-c546-4b03-af9b-f8807dd50265/1742417829675-0eca9ebf-c13d-4884-9ade-4a247b2140e7",
-        "alt": "Duas crianças felizes com jaqueta e vestido",
-        "width": 140,
-        "height": 189
+        "alt": "Duas crianças felizes com jaqueta e vestido"
       },
       "link": {
         "url": "/infantil"
@@ -2999,9 +2993,7 @@
     {
       "image": {
         "src": "https://assets.decocache.com/lojastorra-2/c1e287c8-c44f-4e7e-90c9-77393ae37375/1742417831160-37751727-8eac-4619-b4bc-1a4425f9fe77",
-        "alt": "Homen e mulher plus size com roupas de tons terrosos",
-        "width": 140,
-        "height": 189
+        "alt": "Homen e mulher plus size com roupas de tons terrosos"
       },
       "link": {
         "url": "/plus-size/feminino"
@@ -3011,9 +3003,7 @@
     {
       "image": {
         "src": "https://assets.decocache.com/lojastorra-2/fe834f1c-6552-4e28-8f12-0b6715969821/1742417832525-2bb94c82-2087-4d0c-b31f-d31123955d71",
-        "alt": "Homem e mulher com roupas íntimas sorrindo",
-        "width": 140,
-        "height": 189
+        "alt": "Homem e mulher com roupas íntimas sorrindo"
       },
       "link": {
         "url": "/moda-intima"
@@ -3320,54 +3310,7 @@
   "floatingControls": true,
   "renderModalBuy": true,
   "renderModalSimilars": true,
-  "seals": [
-    {
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-04-01T03:00:00Z",
-            "end": "2026-08-10T03:00:00Z"
-          },
-          {
-            "matcherType": "cluster",
-            "id": "5608"
-          }
-        ]
-      },
-      "label": "Exemplo",
-      "position": "top-left",
-      "showInShelf": true,
-      "showInPDP": true
-    }
-  ],
-  "timers": [
-    {
-      "layout": {
-        "bgColor": "#b85656",
-        "textColor": "#39779d"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2226-05-14T16:00:00Z",
-            "end": "2027-07-15T03:00:00Z"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/*"
-          }
-        ]
-      },
-      "start": "2226-05-14T16:00:00Z",
-      "end": "2027-07-15T03:00:00Z",
-      "showInShelf": true,
-      "showInPDP": true
-    }
-  ],
   "__resolveType": "site/sections/SearchResult.tsx",
-  "name": "SearchResult - Category",
   "skipLazyLoadingSection": true,
   "priceFilter": "ranges"
 }

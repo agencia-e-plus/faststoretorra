@@ -1,6 +1,5 @@
 {
 	"__resolveType": "site/sections/BannerNewsCarrousel.tsx",
-	"name": "BannerNewsCarrousel - Personagens",
 	"sectionProps": {
 		"mobile": {
 			"marginTop": "10px"

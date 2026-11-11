@@ -4,8 +4,7 @@
 	"path": "/encontre-uma-loja",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/OurStores.tsx",
@@ -25,8 +24,7 @@
 			"preload": true
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

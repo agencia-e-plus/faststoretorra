@@ -23,6 +23,5 @@
 		"first": 6,
 		"sort": "price_desc"
 	},
-	"__resolveType": "site/sections/BannerShelf.tsx",
-	"name": "BannerShelf - Home"
+	"__resolveType": "site/sections/BannerShelf.tsx"
 }

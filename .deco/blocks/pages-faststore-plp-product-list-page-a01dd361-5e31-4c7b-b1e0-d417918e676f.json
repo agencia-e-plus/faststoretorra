@@ -4,8 +4,7 @@
   "path": "/__faststore-cms/plp/a01dd361-5e31-4c7b-b1e0-d417918e676f",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "__resolveType": "Rotativo Topo Category - CampaignCarouselPLP"
@@ -137,8 +136,7 @@
       "__resolveType": "FAQV2 - Category"
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "__settings": {

@@ -75,6 +75,5 @@
       "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
     }
   ],
-  "__resolveType": "site/sections/BannerNewsCarrousel.tsx",
-  "name": "BannerNewsCarrousel"
+  "__resolveType": "site/sections/BannerNewsCarrousel.tsx"
 }

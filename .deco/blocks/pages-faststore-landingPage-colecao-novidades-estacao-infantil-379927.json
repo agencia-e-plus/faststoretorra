@@ -4,8 +4,7 @@
 	"path": "/colecao-novidades-estacao-infantil",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -36,17 +35,13 @@
 							"alt": "liquidação",
 							"mobile": "https://decoims.com/lojastorra-2/071612de-1d0e-46ae-807e-1e6ccea76040/f05dedd1_f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
 							"desktop": "https://decoims.com/lojastorra-2/611e15a3-f3f9-4a30-b19d-efb10c3ab416/1072f7cb_1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
+							"gaEvent": {}
 						},
 						{
 							"alt": "liquidação",
 							"mobile": "https://decoims.com/lojastorra-2/071612de-1d0e-46ae-807e-1e6ccea76040/f05dedd1_f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
 							"desktop": "https://decoims.com/lojastorra-2/611e15a3-f3f9-4a30-b19d-efb10c3ab416/1072f7cb_1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
+							"gaEvent": {}
 						}
 					],
 					"label": "/feminino/*",
@@ -65,17 +60,13 @@
 							"alt": "liquidação",
 							"mobile": "https://decoims.com/lojastorra-2/201bafd2-e385-4ae0-b3fd-80e1ae17b685/107a14b2_107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
 							"desktop": "https://decoims.com/lojastorra-2/63146ba0-f6e7-4e64-81e6-1c2f48fa08ae/faec1548_faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
+							"gaEvent": {}
 						},
 						{
 							"alt": "liquidação",
 							"mobile": "https://decoims.com/lojastorra-2/201bafd2-e385-4ae0-b3fd-80e1ae17b685/107a14b2_107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
 							"desktop": "https://decoims.com/lojastorra-2/63146ba0-f6e7-4e64-81e6-1c2f48fa08ae/faec1548_faec1548-8b84-459f-b58d-233d53b1d487.jpg",
-							"gaEvent": {
-								"eventType": "both"
-							}
+							"gaEvent": {}
 						}
 					],
 					"label": "/masculino/*",
@@ -252,8 +243,7 @@
 			}
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

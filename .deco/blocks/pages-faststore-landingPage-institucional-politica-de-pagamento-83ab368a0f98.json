@@ -4,8 +4,7 @@
 	"path": "/institucional/politica-de-pagamento",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -56,8 +55,7 @@
 			"section": "<p>A loja virtual Torra aceita cartões Mastercard, Visa, Hipercard, Elo e American Express, além do Cartão Torra e pagamento via PIX com aprovação imediata!</p><p><br>Não existe a opção débito ou dinheiro na compra online. <br><strong>É importante lembrar que não aceitamos pagamentos com cartões emitidos fora do Brasil.</strong></p><p></p><h1><strong>Parcelamento:</strong></h1><p>Com o Cartão Torra, é possível parcelar em até 10x sem juros, com parcela mínima de R$15,00.<br>Mastercard, Visa e demais cartões aceitos podem ser parcelados em até 6x sem juros, com parcela mínima de R$30,00.<br>Em algumas campanhas, é possível ter mais parcelamentos sem/com juros, informados em cada campanha ou produto.</p><p> <br>O prazo para cancelamento de um pedido por arrependimento é de até 7 dias corridos, a partir da data do recebimento do produto. <strong>Importante:</strong> O pagamento poderá não ser aprovado em razão de divergência de dados do titular do cartão junto à instituição financeira. Não são aceitas compras com cartões de crédito emitidos fora do Brasil. </p><p><br>A equipe de análise financeira da empresa, poderá entrar em contato para confirmação de dados cadastrais e aprovação do pedido. </p><p><br>O prazo para aprovação de pagamento, pode ocorrer em até 2 dias úteis.<br><strong>DÚVIDAS? ENTRE EM CONTATO COM A CENTRAL DE ATENDIMENTO AO CLIENTE!</strong></p>"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

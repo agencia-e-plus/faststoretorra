@@ -413,7 +413,6 @@
     }
   ],
   "__resolveType": "site/sections/BannerRow.tsx",
-  "name": "BannerRow - Categories",
   "skipLazyLoadingSection": true,
   "interval": 0
 }

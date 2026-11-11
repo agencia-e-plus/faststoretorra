@@ -4,8 +4,7 @@
   "path": "/tendencias-de-moda",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "__resolveType": "site/sections/Paragraph.tsx",
@@ -72,7 +71,6 @@
           "alt": "Fashion",
           "href": "/5670?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=price%3Adesc",
           "gaEvent": {
-            "eventType": "both",
             "promotionName": "fashion_lp-tendendcias"
           }
         },
@@ -82,7 +80,6 @@
           "alt": "Urbano",
           "href": "/5556?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1",
           "gaEvent": {
-            "eventType": "both",
             "promotionName": "jeans_lp-tendencias"
           }
         },
@@ -92,7 +89,6 @@
           "alt": "Contempo",
           "href": "/5566?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1",
           "gaEvent": {
-            "eventType": "both",
             "promotionName": "contempo_lp-tendencias"
           }
         },
@@ -102,7 +98,6 @@
           "alt": "Fitness",
           "href": "/esporte/esporte-feminino?page=1",
           "gaEvent": {
-            "eventType": "both",
             "promotionName": "fitness_lp-tendencias"
           }
         }
@@ -324,8 +319,7 @@
       ]
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {

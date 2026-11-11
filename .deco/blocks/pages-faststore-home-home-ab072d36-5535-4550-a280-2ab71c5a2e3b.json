@@ -4,8 +4,7 @@
   "path": "/",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "skipLazyLoadingSection": true,
@@ -811,11 +810,6 @@
           "link": "/app-torra"
         }
       ],
-      "layout": {
-        "variation": "default",
-        "headerAlignment": "center"
-      },
-      "carouselIntervalSeconds": 5,
       "__resolveType": "site/sections/Benefits.tsx"
     },
     {
@@ -926,12 +920,6 @@
         "sort": "release_desc"
       },
       "skipLazyLoadingSection": false,
-      "seals": [],
-      "timers": [],
-      "backgroundColors": {
-        "backgroundColor": "#37bc8c",
-        "hoverBackgroundColor": "#1A9C6D"
-      },
       "__resolveType": "site/sections/ProductShelf.tsx"
     },
     {
@@ -1052,8 +1040,7 @@
       "__resolveType": "Newsletter"
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {

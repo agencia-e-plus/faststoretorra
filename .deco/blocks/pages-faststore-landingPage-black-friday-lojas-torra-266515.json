@@ -4,8 +4,7 @@
 	"path": "/black-friday-lojas-torra",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/BannerWithForm.tsx",
@@ -161,8 +160,7 @@
 			"socialLinks": "<a href=\"https://www.instagram.com/lojastorra/\" target=\"_blank\" rel=\"noreferrer\">Instagram</a> <a href=\"https://pt-br.facebook.com/LojasTorra\" target=\"_blank\" rel=\"noreferrer\">Facebook</a> <a href=\"https://www.youtube.com/channel/UCmR9GomJR7Cs-PTipnDdseg\" target=\"_blank\" rel=\"noreferrer\">YouTube</a> <a href=\"https://br.linkedin.com/company/lojastorra\" target=\"_blank\" rel=\"noreferrer\">LinkedIn</a> <a href=\"https://www.tiktok.com/@lojastorra\" target=\"_blank\" rel=\"noreferrer\">TikTok</a>"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

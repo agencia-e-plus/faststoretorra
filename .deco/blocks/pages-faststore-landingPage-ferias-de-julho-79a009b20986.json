@@ -4,8 +4,7 @@
 	"path": "/ferias-de-julho",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
@@ -19,7 +18,6 @@
 							"mobile": "https://decoims.com/lojastorra-2/636615c3-d6e4-4a46-a6ab-73f7acf1311f/570x650px-mob.jpg",
 							"desktop": "https://decoims.com/lojastorra-2/ca13cddd-dd0d-4039-be18-972822aaac31/1920x550px-.jpg",
 							"gaEvent": {
-								"eventType": "both",
 								"promotionName": "play-nas-férias_lp-férias_rotativo1"
 							}
 						}
@@ -231,8 +229,7 @@
 			]
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

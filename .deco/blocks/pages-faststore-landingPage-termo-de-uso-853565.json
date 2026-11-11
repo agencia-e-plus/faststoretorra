@@ -4,8 +4,7 @@
 	"path": "/termo-de-uso",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -47,8 +46,7 @@
 			"section": "<embed src=\"https://decoims.com/lojastorra-2/4e6fbf93-177f-4213-8f6f-9a110b844a78/Grupo-Torra_Termos-de-Uso.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" />"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

@@ -4,8 +4,7 @@
   "path": "/relatorio-de-transparencia",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -75,8 +74,7 @@
       "section": "<pre><code>&lt;embed src=\"https://studio.decocms.com/api/lojas-torra/fs/uploads/read?path=relatorios%2FRelat%C3%B3rio+de+Igualdade+Salarial+-+Magazine.pdf\" type=\"application/pdf\" width=\"100%\" height=\"600px\" title=\"Embedded PDF Viewer\" /&gt;</code></pre><p></p>"
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {

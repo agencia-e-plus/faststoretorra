@@ -4,8 +4,7 @@
   "path": "/novidades",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "__resolveType": "site/sections/BannerMosaic.tsx",
@@ -245,9 +244,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -256,9 +253,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/eec04fc2-2246-4e37-8335-c75e25e46a96/1742417322818-8dd158b6-302b-4e03-8092-288d6f0234d5.png",
@@ -267,9 +262,7 @@
               "alt": "sueters",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/8ecffc22-ca0f-4b16-8d66-d6fa64869f60/1742417324307-47f6897b-4247-4511-8344-0725b6e56513.png",
@@ -278,9 +271,7 @@
               "alt": "blusas",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/0c2cb79c-8388-4dd3-894f-d4e81e6195fc/1742417319299-c50138be-7cef-49a5-b989-9cf8e206e30b.png",
@@ -289,9 +280,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -300,9 +289,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             }
           ]
         },
@@ -323,9 +310,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -334,9 +319,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/eec04fc2-2246-4e37-8335-c75e25e46a96/1742417322818-8dd158b6-302b-4e03-8092-288d6f0234d5.png",
@@ -345,9 +328,7 @@
               "alt": "sueters",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/8ecffc22-ca0f-4b16-8d66-d6fa64869f60/1742417324307-47f6897b-4247-4511-8344-0725b6e56513.png",
@@ -356,9 +337,7 @@
               "alt": "blusas",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/0c2cb79c-8388-4dd3-894f-d4e81e6195fc/1742417319299-c50138be-7cef-49a5-b989-9cf8e206e30b.png",
@@ -367,9 +346,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -378,9 +355,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             }
           ]
         },
@@ -401,9 +376,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -412,9 +385,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/eec04fc2-2246-4e37-8335-c75e25e46a96/1742417322818-8dd158b6-302b-4e03-8092-288d6f0234d5.png",
@@ -423,9 +394,7 @@
               "alt": "sueters",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/8ecffc22-ca0f-4b16-8d66-d6fa64869f60/1742417324307-47f6897b-4247-4511-8344-0725b6e56513.png",
@@ -434,9 +403,7 @@
               "alt": "blusas",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/0c2cb79c-8388-4dd3-894f-d4e81e6195fc/1742417319299-c50138be-7cef-49a5-b989-9cf8e206e30b.png",
@@ -445,9 +412,7 @@
               "alt": "moletons",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             },
             {
               "src": "https://decoims.com/lojastorra-2/7d08d898-ec07-4b2c-a0c4-145eadf0a7f8/1742417321109-5d716051-1120-4fd2-97e8-030a2886980c.png",
@@ -456,9 +421,7 @@
               "alt": "personagens",
               "href": "*",
               "label": "Ver tudo",
-              "gaEvent": {
-                "eventType": "both"
-              }
+              "gaEvent": {}
             }
           ]
         }
@@ -677,8 +640,7 @@
       }
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {
