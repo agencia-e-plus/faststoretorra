@@ -11,7 +11,7 @@
 - [Home](https://www.lojastorra.com.br/): página inicial com campanhas e destaques
 - [Novidades](https://www.lojastorra.com.br/novidades): lançamentos e produtos da estação
 - [Black Friday](https://www.lojastorra.com.br/black-friday): principais ofertas e promoções da temporada
-- [Quem Somos](https://www.lojastorra.com.br/quem-somos): informações institucionais sobre a marca
+- [Quem Somos](https://www.lojastorra.com.br/institucional/quem-somos): informações institucionais sobre a marca
 - [Fale Conosco](https://www.lojastorra.com.br/fale-conosco): atendimento ao cliente e correções de conteúdo
 - [Encontre uma Loja](https://www.lojastorra.com.br/encontre-uma-loja): lojas físicas por região
 
@@ -22,7 +22,7 @@
 - [Infantil](https://www.lojastorra.com.br/infantil)
 - [Plus Size](https://www.lojastorra.com.br/plus-size): linha dedicada com numeração estendida
 - [Moda Praia](https://www.lojastorra.com.br/moda-praia)
-- [Calçados e Bolsas](https://www.lojastorra.com.br/calcados-e-bolsas)
+- [Calçados](https://www.lojastorra.com.br/calcados)
 - [Moda Íntima](https://www.lojastorra.com.br/moda-intima)
 - [Personagens](https://www.lojastorra.com.br/personagens): produtos licenciados (Disney, Marvel, DC, etc.)
 
@@ -33,20 +33,19 @@
 - [Calça Jeans](https://www.lojastorra.com.br/calca-jeans)
 - [Vestido Longo](https://www.lojastorra.com.br/vestido-longo)
 - [Pijama Infantil](https://www.lojastorra.com.br/pijama-infantil)
-- [Jaqueta Infantil](https://www.lojastorra.com.br/jaqueta-infantil)
+- [Jaqueta Infantil](https://www.lojastorra.com.br/s?q=jaqueta+infantil)
 
 ## Informações e políticas
 
-- [Trocas e Devoluções](https://www.lojastorra.com.br/trocas-e-devolucoes)
+- [Trocas e Devoluções](https://www.lojastorra.com.br/institucional/trocas-e-devolucoes)
 - [Política de Privacidade](https://www.lojastorra.com.br/politica-de-privacidade)
-- [Política de Entrega](https://www.lojastorra.com.br/politica-de-entrega)
-- [Política de Pagamento](https://www.lojastorra.com.br/politica-de-pagamento)
-- [Termos de Uso](https://www.lojastorra.com.br/termos-de-uso)
+- [Política de Entrega](https://www.lojastorra.com.br/institucional/politica-de-entrega)
+- [Política de Pagamento](https://www.lojastorra.com.br/institucional/politica-de-pagamento)
+- [Termos de Uso](https://www.lojastorra.com.br/termo-de-uso)
 
 ## Sitemaps
 
-- [Sitemap principal](https://www.lojastorra.com.br/sitemap.xml)
-- [Sitemap de produtos](https://www.lojastorra.com.br/sitemap/products.xml)
+- [Sitemap principal](https://www.lojastorra.com.br/sitemap.xml): índice com os sitemaps de marcas, categorias e produtos
 
 ## Benefícios e serviços
 
@@ -70,7 +69,7 @@ O site utiliza Schema.org nas páginas de produto, com preço e disponibilidade,
 ## Perguntas frequentes
 
 - "Qual o prazo de entrega para meu CEP?" — consulte o simulador de frete na página do produto.
-- "Como funciona a política de troca?" — veja [Trocas e Devoluções](https://www.lojastorra.com.br/trocas-e-devolucoes).
+- "Como funciona a política de troca?" — veja [Trocas e Devoluções](https://www.lojastorra.com.br/institucional/trocas-e-devolucoes).
 - "Qual o desconto do PIX?" — 3% de desconto em pagamentos via PIX.
 - "Tem frete grátis?" — sim, para compras acima de R$ 199,99 (Sul e Sudeste).
 - "Onde tem loja física?" — veja [Encontre uma Loja](https://www.lojastorra.com.br/encontre-uma-loja).

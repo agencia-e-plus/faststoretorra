@@ -7,7 +7,6 @@ import { normalizeUrlPattern } from '../../../sdk/matcher/url';
 import { BannerSliderSlideItem } from '../banner-slider/BannerSliderSlideItem';
 import type { BannerSliderSlide } from '../banner-slider/banner-slider.types';
 import { resolveSlides } from '../banner-slider/resolve-slides';
-import { dimensionPresets } from '../banner-slider/banner-slider-dimension-presets';
 import { Section } from '../../ui/Section';
 import { Icon } from '../../ui/Icon';
 import { NextButton, PrevButton, Slider } from '../../ui/slider';
@@ -122,23 +121,23 @@ export const CampaignCarouselPLP = (props: CampaignCarouselPLPProps) => {
 	const shouldRenderControls = images.length > 1;
 	const shouldRenderDots = images.length > 1;
 	const intervalMs = intervalSec > 0 ? intervalSec * 1000 : undefined;
-	const preset = dimensionPresets[mode];
 
 	return (
 		<Section {...sectionProps}>
-			{/* Reserva a caixa pelo `mode`: sem isso, os slides com `src` adiado caem no
-			    width/height mobile do <img> e o carrossel fica com a altura mobile no desktop
-			    até o autoplay carregá-los. */}
+			{/* A altura vem da imagem real do 1º slide (o CMS usa este carrossel também para
+			    faixas fora dos presets de `mode`, ex. 1920x150). Os demais slides não entram no
+			    cálculo: com `src` adiado, o <img> cairia no width/height mobile e esticaria o
+			    carrossel no desktop até o autoplay carregá-los. */}
 			<style
 				dangerouslySetInnerHTML={{
-					__html: `#${sliderId}{aspect-ratio:${preset.mobile.width}/${preset.mobile.height};width:100%}@media (min-width:768px){#${sliderId}{aspect-ratio:${preset.desktop.width}/${preset.desktop.height}}}`,
+					__html: `#${sliderId} [data-slider-item]:not(:first-child) picture{position:absolute;inset:0}`,
 				}}
 			/>
 			<div
 				id={sliderId}
-				className="relative grid grid-cols-[48px_1fr_48px] grid-rows-[1fr_48px_1fr_64px] overflow-hidden sm:grid-cols-[120px_1fr_120px]"
+				className="relative grid grid-cols-[48px_1fr_48px] grid-rows-[1fr_48px_1fr_64px] sm:grid-cols-[120px_1fr_120px]"
 			>
-				<Slider className="carousel carousel-center col-span-full row-span-full h-full w-full">
+				<Slider className="carousel carousel-center col-span-full row-span-full w-full">
 					{images.map((image, idx) => (
 						<BannerSliderSlideItem
 							key={`${image.desktop}-${image.mobile}-${idx}`}

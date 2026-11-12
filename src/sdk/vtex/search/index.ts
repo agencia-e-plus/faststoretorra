@@ -110,14 +110,27 @@ export type {
 	IntelligentSearchFacetValueRange,
 } from './types';
 
+/**
+ * `IStoreSelectedFacet` exige `key` e `value` (String!). O CMS da Deco grava `{}` quando um
+ * item de "Filtros base" é adicionado e deixado vazio — um único facet assim derruba a
+ * query inteira com 500 e a vitrine fica sem produtos. Descartamos esses itens aqui.
+ */
+const isCompleteSelectedFacet = (facet: unknown): facet is IStoreSelectedFacet => {
+	if (!facet || typeof facet !== 'object') return false;
+
+	const { key, value } = facet as Partial<IStoreSelectedFacet>;
+
+	return typeof key === 'string' && key.trim() !== '' && typeof value === 'string' && value.trim() !== '';
+};
+
 export const getFlattenSelectedFacets = (
 	selectedFacets: IStoreSelectedFacet[] | IStoreSelectedFacet | undefined,
 ): IStoreSelectedFacet[] => {
 	if (!selectedFacets) return [];
 
-	if (!Array.isArray(selectedFacets)) return [selectedFacets];
+	const items: unknown[] = Array.isArray(selectedFacets) ? selectedFacets : [selectedFacets];
 
-	return selectedFacets.flatMap((item) => (!item ? [] : Array.isArray(item) ? item : [item]));
+	return items.flatMap((item) => (Array.isArray(item) ? item : [item])).filter(isCompleteSelectedFacet);
 };
 
 export const mergeDefaultVariables = (

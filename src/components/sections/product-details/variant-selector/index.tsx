@@ -45,7 +45,7 @@ const SizeItem = ({
 };
 
 export const VariantSelector = ({ product }: VariantSelectorProps) => {
-	const { selectedSkuId, setSelectedSkuId, availableQuantity } = usePDPContext();
+	const { selectedSkuId, setSelectedSkuId, availableQuantity, isSkuCheckoutAvailable } = usePDPContext();
 	const [lowStockTip, setLowStockTip] = useState<string>();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
 
@@ -55,7 +55,10 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 			return;
 		}
 
-		if (typeof availableQuantity !== 'number') return;
+		if (typeof availableQuantity !== 'number') {
+			setLowStockTip(undefined);
+			return;
+		}
 
 		setLowStockTip(isLowStock(availableQuantity) ? getLowStockMessage(availableQuantity) : undefined);
 	}, [availableQuantity, selectedSkuId]);
@@ -91,6 +94,9 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 						>
 							{sortedSizes.map(({ size, inStock, skuId }) => {
 								const isSelected = skuId === selectedSkuId;
+								const checkoutAvailable = isSkuCheckoutAvailable(skuId);
+								// Checkout wins both ways; catalog/IS only while the probe is loading.
+								const sizeInStock = checkoutAvailable ?? inStock;
 								const onSelect = () => {
 									setSelectedSkuId(skuId);
 									setShowSizeAlert(0);
@@ -100,7 +106,7 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 									<SizeItem
 										key={`size-${size}`}
 										size={size}
-										inStock={inStock}
+										inStock={sizeInStock}
 										isSelected={isSelected}
 										onSelect={onSelect}
 									/>

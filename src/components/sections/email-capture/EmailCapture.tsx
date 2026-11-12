@@ -301,9 +301,9 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 				destination: destination ?? '',
 				page_path: window.location.pathname,
 			});
+			// Libera o conteúdo e fecha o modal juntos, sem atraso.
 			setStatus('success');
-			setMessage(content.successMessage || 'E-mail cadastrado com sucesso!');
-			window.setTimeout(() => setOpen(false), 3000);
+			setOpen(false);
 		} catch {
 			setStatus('error');
 			setMessage(content.errorMessage || 'Não foi possível concluir o cadastro. Tente novamente.');
@@ -343,7 +343,7 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 						aria-describedby={content.description ? descriptionId : undefined}
 						onKeyDown={onKeyDown}
 						onClick={(event) => event.stopPropagation()}
-						className="pointer-events-auto relative flex max-h-[calc(100vh-2rem)] w-full max-w-[400px] flex-col overflow-y-auto shadow-2xl lg:max-w-[720px] lg:flex-row"
+						className="pointer-events-auto relative flex max-h-[calc(100vh-2rem)] w-full max-w-[400px] flex-col overflow-y-auto shadow-2xl lg:max-w-[900px] lg:flex-row"
 						style={{
 							backgroundColor: layout.backgroundColor || '#ffffff',
 							color: textColor,
@@ -363,12 +363,12 @@ export const EmailCapture = ({ campaigns }: EmailCaptureProps) => {
 						)}
 
 						{desktop && (
-							<picture className="block shrink-0 lg:w-1/2">
+							<picture className="block shrink-0 lg:w-3/5 lg:self-center">
 								<source media="(min-width: 1024px)" srcSet={desktop} />
 								<img
 									src={mobile}
 									alt={campaign.images?.alt ?? ''}
-									className="h-auto max-h-[200px] w-full object-cover lg:h-full lg:max-h-none"
+									className="h-auto max-h-[200px] w-full object-cover lg:max-h-none lg:object-contain"
 									decoding="async"
 								/>
 							</picture>

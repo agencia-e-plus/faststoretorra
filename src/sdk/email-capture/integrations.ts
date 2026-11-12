@@ -28,9 +28,31 @@ const TIMEOUT_MS = 10_000;
 
 async function request(url: string, init: RequestInit) {
 	const response = await fetch(url, { ...init, signal: AbortSignal.timeout(TIMEOUT_MS) });
-	if (!response.ok) throw new Error(`${new URL(url).host} respondeu ${response.status}`);
+	if (!response.ok) {
+		const body = await response.text().catch(() => '');
+		throw new RequestError(`${new URL(url).host} respondeu ${response.status}`, response.status, body.slice(0, 2000));
+	}
 	return response;
 }
+
+class RequestError extends Error {
+	constructor(
+		message: string,
+		readonly status: number,
+		readonly body: string,
+	) {
+		super(message);
+	}
+}
+
+/**
+ * E-mail já cadastrado no destino (regra de duplicidade do Salesforce, unique field ou contato já
+ * presente na jornada do Marketing Cloud). Para a captação isso é sucesso: a pessoa já é lead e só
+ * precisa ter o conteúdo liberado de novo (cache limpo, outro computador).
+ */
+const DUPLICATE_PATTERN = /DUPLICATE|already exists|already in|já existe/i;
+const isDuplicateError = (error: unknown) =>
+	error instanceof RequestError && error.status >= 400 && error.status < 500 && DUPLICATE_PATTERN.test(error.body);
 
 const UTM_BASE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
@@ -180,6 +202,66 @@ const salesforce: LeadIntegration = {
 			method: 'POST',
 			headers,
 			body: JSON.stringify(fields),
+		}).catch((error) => {
+			if (!isDuplicateError(error)) throw error;
+		});
+	},
+};
+
+/**
+ * Salesforce Marketing Cloud (Journey Builder API Event). Dispara o evento configurado, que grava
+ * o lead na Data Extension vinculada (colunas EMAIL, NOME, DT_ENTRADA). Credenciais em env vars do
+ * servidor: EMAIL_CAPTURE_SFMC_CLIENT_ID, EMAIL_CAPTURE_SFMC_CLIENT_SECRET,
+ * EMAIL_CAPTURE_SFMC_AUTH_URL, EMAIL_CAPTURE_SFMC_EVENTS_URL, EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY
+ * e EMAIL_CAPTURE_SFMC_ACCOUNT_ID (opcional, MID da Business Unit). A chave do evento pode ser
+ * sobrescrita pelo CMS. Colunas extras (UTMs/origem) são mapeadas pelos mesmos campos do Salesforce.
+ */
+const MARKETING_CLOUD_URL = /^https:\/\/[\w-]+\.(auth|rest)\.marketingcloudapis\.com\//;
+
+const salesforceMarketingCloud: LeadIntegration = {
+	async send(lead, config) {
+		const env = process.env;
+		const clientId = env.EMAIL_CAPTURE_SFMC_CLIENT_ID?.trim();
+		const clientSecret = env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET?.trim();
+		const authUrl = env.EMAIL_CAPTURE_SFMC_AUTH_URL?.trim() ?? '';
+		const eventsUrl = env.EMAIL_CAPTURE_SFMC_EVENTS_URL?.trim() ?? '';
+		const accountId = env.EMAIL_CAPTURE_SFMC_ACCOUNT_ID?.trim();
+		const eventDefinitionKey = config.eventDefinitionKey?.trim() || env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY?.trim();
+		if (!clientId || !clientSecret || !eventDefinitionKey) {
+			throw new Error('Marketing Cloud: credenciais não configuradas');
+		}
+		if (!MARKETING_CLOUD_URL.test(authUrl) || !MARKETING_CLOUD_URL.test(eventsUrl)) {
+			throw new Error('Marketing Cloud: URLs inválidas');
+		}
+
+		const auth = (await (
+			await request(authUrl, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					grant_type: 'client_credentials',
+					client_id: clientId,
+					client_secret: clientSecret,
+					...(accountId ? { account_id: accountId } : {}),
+				}),
+			})
+		).json()) as { access_token?: string };
+		if (!auth.access_token) throw new Error('Marketing Cloud: token não retornado');
+
+		await request(eventsUrl, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${auth.access_token}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				ContactKey: lead.email,
+				EventDefinitionKey: eventDefinitionKey,
+				Data: {
+					EMAIL: lead.email,
+					DT_ENTRADA: lead.capturedAt,
+					...salesforceFields(lead, config),
+				},
+			}),
+		}).catch((error) => {
+			if (!isDuplicateError(error)) throw error;
 		});
 	},
 };
@@ -187,4 +269,5 @@ const salesforce: LeadIntegration = {
 export const LEAD_INTEGRATIONS: Record<EmailCaptureDestination, LeadIntegration> = {
 	googleSheets,
 	salesforce,
+	salesforceMarketingCloud,
 };

@@ -1188,7 +1188,7 @@ function getRuleOverrideId(blocks, rule) {
 // node_modules/@decocms/blocks/src/middleware/observability.ts
 var asyncHooks = __toESM(require("node:async_hooks"), 1);
 
-// node_modules/@opentelemetry/semantic-conventions/build/esm/stable_metrics.js
+// node_modules/@opentelemetry/semantic-conventions/dist/stable_metrics.mjs
 var METRIC_HTTP_CLIENT_REQUEST_DURATION = "http.client.request.duration";
 var METRIC_HTTP_SERVER_REQUEST_DURATION = "http.server.request.duration";
 

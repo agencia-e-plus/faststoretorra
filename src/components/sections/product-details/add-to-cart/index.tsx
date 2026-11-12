@@ -7,6 +7,7 @@ import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { useCart } from '../../../../hooks/useCart';
 import { useBreadcrumb } from '../../../../hooks/useBreadcrumb';
 import { getCategoriesFromBreadcrumb } from '../../../../sdk/analytics';
+import { getProductPricing } from '../../../../sdk/vtex/product';
 
 export interface PDPAddToCartButtonProps extends HTMLAttributes<HTMLButtonElement> {}
 
@@ -14,7 +15,7 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 	const { setShowSizeAlert, setCartVisible } = useUI();
 	const { selectedSkuId, product, availableQuantity } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
-	const { addItem, isSyncing } = useCart();
+	const { addItem, isSyncing, items } = useCart();
 
 	const handleAddToCart = async () => {
 		if (!product || isSyncing) return;
@@ -24,10 +25,24 @@ export const PDPAddToCartButton = ({ className, ...props }: PDPAddToCartButtonPr
 			return;
 		}
 
+		if (availableQuantity === 0) return;
+
+		const sellerId = getProductPricing(product).defaultOffer?.seller?.identifier ?? '1';
+		const quantityBefore =
+			items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			)?.quantity ?? 0;
+
 		const next = await addItem(product, selectedSkuId, availableQuantity, {
 			categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
 		});
-		if (next.items.length > 0) {
+
+		const quantityAfter =
+			next.items.find(
+				(item) => item.itemOffered.sku === selectedSkuId && item.seller.identifier === sellerId,
+			)?.quantity ?? 0;
+
+		if (quantityAfter > quantityBefore) {
 			setCartVisible(true);
 		}
 	};

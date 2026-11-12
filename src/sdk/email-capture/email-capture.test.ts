@@ -115,6 +115,24 @@ describe('integrations', () => {
 		expect(JSON.parse(create!.body ?? '{}')).toMatchObject({ Email: lead.email });
 	});
 
+	test('Salesforce API mode treats a duplicate-rule rejection as already registered', async () => {
+		globalThis.fetch = (async (url: string) => {
+			if (url.endsWith('/services/oauth2/token')) {
+				return new Response(JSON.stringify({ access_token: 'tok', instance_url: 'https://instance' }));
+			}
+			if (url.includes('/query')) return new Response(JSON.stringify({ records: [] }));
+			return new Response(JSON.stringify([{ errorCode: 'DUPLICATES_DETECTED', message: 'duplicate' }]), {
+				status: 400,
+			});
+		}) as unknown as typeof fetch;
+
+		process.env.SALESFORCE_INSTANCE_URL = 'https://instance';
+		process.env.SALESFORCE_CLIENT_ID = 'id';
+		process.env.SALESFORCE_CLIENT_SECRET = 'secret';
+
+		await LEAD_INTEGRATIONS.salesforce.send(lead, { mode: 'api', objectType: 'Lead' });
+	});
+
 	test('Salesforce Web-to-Lead maps configured fields', async () => {
 		let form = new URLSearchParams();
 		globalThis.fetch = (async (_url: string, init: RequestInit) => {
@@ -130,5 +148,28 @@ describe('integrations', () => {
 		expect(form.get('email')).toBe(lead.email);
 		expect(form.get('UTM_Source__c')).toBe('ig');
 		expect(form.has('bad field;')).toBe(false);
+	});
+
+	test('Salesforce Marketing Cloud fires the API event with the lead', async () => {
+		const calls: Array<{ url: string; body?: string }> = [];
+		globalThis.fetch = (async (url: string, init: RequestInit) => {
+			calls.push({ url, body: init.body as string });
+			if (url.includes('/v2/token')) return new Response(JSON.stringify({ access_token: 'tok' }));
+			return new Response(JSON.stringify({ eventInstanceId: 'x' }), { status: 201 });
+		}) as unknown as typeof fetch;
+
+		process.env.EMAIL_CAPTURE_SFMC_CLIENT_ID = 'id';
+		process.env.EMAIL_CAPTURE_SFMC_CLIENT_SECRET = 'secret';
+		process.env.EMAIL_CAPTURE_SFMC_AUTH_URL = 'https://mc1.auth.marketingcloudapis.com/v2/token';
+		process.env.EMAIL_CAPTURE_SFMC_EVENTS_URL = 'https://mc1.rest.marketingcloudapis.com/interaction/v1/events';
+		process.env.EMAIL_CAPTURE_SFMC_EVENT_DEFINITION_KEY = 'APIEvent-1';
+
+		await LEAD_INTEGRATIONS.salesforceMarketingCloud.send(lead, { fieldUtmSource: 'UTM_SOURCE' });
+
+		expect(JSON.parse(calls[1].body ?? '{}')).toEqual({
+			ContactKey: lead.email,
+			EventDefinitionKey: 'APIEvent-1',
+			Data: { EMAIL: lead.email, DT_ENTRADA: lead.capturedAt, UTM_SOURCE: 'ig' },
+		});
 	});
 });

@@ -31,15 +31,6 @@
           "link": {
             "url": "/institucional/politica-de-entrega"
           }
-        },
-        {
-          "link": {
-            "url": "https://www.reclameaqui.com.br/premio/votacao/empresa/magazine-torra-torra/"
-          },
-          "image": {
-            "alt": "Vote na Torra no Prêmio Reclame Aqui ",
-            "src": "https://decoims.com/lojastorra-2/2026/09/a1c19cfb-ed60-4d62-9949-272e6d7be228-648x66-mobile.png"
-          }
         }
       ],
       "width": 324,
@@ -60,19 +51,10 @@
         {
           "image": {
             "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b4eb3b98-5960-44b2-a0f3-1c50e483afc6___01843d8be2d745c3dcad9c8007ea890b.webp",
-            "alt": "Entrega turbo"
+            "alt": "Entrega No Mesmo Dia"
           },
           "link": {
             "url": "/institucional/politica-de-entrega"
-          }
-        },
-        {
-          "image": {
-            "src": "https://decoims.com/lojastorra-2/2026/10/23038f1b-cff2-4e63-94d0-799755f96737-vote-reclame_aqui.png",
-            "alt": "Vote na Torra no Prêmio Reclame Aqui"
-          },
-          "link": {
-            "url": "https://www.reclameaqui.com.br/premio/votacao/empresa/magazine-torra-torra/"
           }
         }
       ],
@@ -178,7 +160,7 @@
       {
         "label": {
           "highlightType": "regular",
-          "text": "Black Friday",
+          "text": "Black Friday 🔥",
           "url": "/black-friday"
         },
         "children": []

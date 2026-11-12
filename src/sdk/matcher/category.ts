@@ -9,7 +9,7 @@ export interface CategoryMatcherProps {
 export const categoryMatcher: Matcher<CategoryMatcherProps> = (matcher, context) => {
 	const value = (matcher as CategoryMatcherProps & { id?: string }).value ?? (matcher as { id?: string }).id;
 	return (
-		context.product?.additionalProperty.some(
+		context.product?.additionalProperty?.some(
 			(ap) => ap.name === 'category' && String(ap.propertyID) === String(value),
 		) ?? false
 	);

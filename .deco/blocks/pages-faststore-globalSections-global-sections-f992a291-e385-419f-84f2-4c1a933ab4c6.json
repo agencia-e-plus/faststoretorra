@@ -53,27 +53,6 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2025-11-27T13:00:00Z",
-                "end": "2025-12-01T02:59:00Z"
-              },
-              {
-                "matcherType": "cluster",
-                "id": "5413"
-              }
-            ]
-          },
-          "label": "Oferta Black 🔥",
-          "bgColor": "#000000",
-          "color": "#ffffff",
-          "position": "top-left",
-          "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
                 "start": "2026-10-26T12:00:00.000Z",
                 "end": "2026-11-02T02:59:00.000Z"
               },
@@ -176,6 +155,50 @@
           "matcherConfig": {
             "matchers": [
               {
+                "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-16T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6045"
+              }
+            ]
+          },
+          "label": "Oferta Black🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-16T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6030"
+              }
+            ]
+          },
+          "label": "2 por R$99,99🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "bottom-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
                 "matcherType": "cluster",
                 "id": "3284"
               }
@@ -203,71 +226,6 @@
           "color": "#ffffff",
           "position": "bottom-right",
           "showInShelf": true,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3418"
-              }
-            ]
-          },
-          "label": "Com Linho",
-          "bgColor": "#ffffff",
-          "bgTransparent": false,
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3418"
-              }
-            ]
-          },
-          "label": "Com Linho",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3413"
-              }
-            ]
-          },
-          "label": "Canelado",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3413"
-              }
-            ]
-          },
-          "label": "Canelado",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
           "showInPDP": true
         },
         {
@@ -323,102 +281,6 @@
             "matchers": [
               {
                 "matcherType": "cluster",
-                "id": "3985"
-              }
-            ]
-          },
-          "label": "Algodão Premium",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3985"
-              }
-            ]
-          },
-          "label": "Algodão Premium",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3466"
-              }
-            ]
-          },
-          "label": "Dupla Face",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3466"
-              }
-            ]
-          },
-          "label": "Dupla Face",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3469"
-              }
-            ]
-          },
-          "label": "Poliamida",
-          "bgColor": "#ffffff",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": true,
-          "showInPDP": false
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
-                "id": "3469"
-              }
-            ]
-          },
-          "label": "Poliamida",
-          "bgColor": "#ebebeb",
-          "color": "#000000",
-          "position": "bottom-right",
-          "showInShelf": false,
-          "showInPDP": true
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "cluster",
                 "id": "4470"
               }
             ]
@@ -472,6 +334,167 @@
             ]
           },
           "label": "Felpado",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3413"
+              }
+            ]
+          },
+          "label": "Canelado",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3413"
+              }
+            ]
+          },
+          "label": "Canelado",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3469"
+              }
+            ]
+          },
+          "label": "Poliamida",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3469"
+              }
+            ]
+          },
+          "label": "Poliamida",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3418"
+              }
+            ]
+          },
+          "label": "Com Linho",
+          "bgColor": "#ffffff",
+          "bgTransparent": false,
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3418"
+              }
+            ]
+          },
+          "label": "Com Linho",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3466"
+              }
+            ]
+          },
+          "label": "Dupla Face",
+          "bgColor": "#ebebeb",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": false,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3466"
+              }
+            ]
+          },
+          "label": "Dupla Face",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3985"
+              }
+            ]
+          },
+          "label": "Algodão Premium",
+          "bgColor": "#ffffff",
+          "color": "#000000",
+          "position": "bottom-right",
+          "showInShelf": true,
+          "showInPDP": false
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "cluster",
+                "id": "3985"
+              }
+            ]
+          },
+          "label": "Algodão Premium",
           "bgColor": "#ebebeb",
           "color": "#000000",
           "position": "bottom-right",
@@ -713,8 +736,9 @@
                 "end": "2027-01-01T13:00:00Z"
               },
               {
+                "id": "5688",
                 "matcherType": "cluster",
-                "id": "5688"
+                "value": "5688"
               }
             ]
           },
@@ -722,7 +746,7 @@
           "image": "https://assets.decocache.com/lojastorra-2/583b4181-5cfa-44de-a675-2cf8f696227b/EM-ALTA-SELO.svg",
           "size": "95x30",
           "bgTransparent": true,
-          "position": "bottom-left",
+          "position": "top-left",
           "showInShelf": true,
           "showInPDP": false
         },
@@ -954,6 +978,29 @@
             "matchers": [
               {
                 "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-16T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "6031"
+              }
+            ]
+          },
+          "label": "Leve 4 | Pague 3",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
                 "start": "2026-11-03T12:00:00.000Z",
                 "end": "2026-11-18T02:59:00.000Z"
               },
@@ -988,6 +1035,29 @@
             ]
           },
           "label": "1 R$9,99 | 3 R$19,99",
+          "bgColor": "#f53d00",
+          "bgTransparent": false,
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-10T19:00:00.000Z",
+                "end": "2026-11-12T02:59:00.000Z"
+              },
+              {
+                "id": "165",
+                "matcherType": "cluster",
+                "value": "165"
+              }
+            ]
+          },
+          "label": "2ªPç 15%| 3ªPç 20%",
           "bgColor": "#f53d00",
           "bgTransparent": false,
           "color": "#ffffff",
@@ -1123,7 +1193,7 @@
           "name": "Sizebay",
           "htmlId": "sizebay-vfr-v4",
           "delay": 3500,
-          "active": false
+          "active": true
         },
         {
           "type": "js",

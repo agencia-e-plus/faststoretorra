@@ -21,6 +21,7 @@ import { GlobalConfig } from './sections/global-config';
 import { Footer } from './sections/footer';
 import { Header } from './sections/header';
 import { CodePlayer } from './sections/code-player';
+import { EmailCapture } from './sections/email-capture';
 import { KonfidencyReviews } from './sections/konfidency-reviews';
 import { Newsletter } from './sections/newsletter';
 import { ThirdPartyScripts } from './sections/third-party-scripts';
@@ -114,6 +115,7 @@ export default {
 	BuyTogether,
 	Footer,
 	CodePlayer,
+	EmailCapture,
 	KonfidencyReviews,
 	KonfidencyStoreReviewCarousel,
 	InstitutionalMenu,

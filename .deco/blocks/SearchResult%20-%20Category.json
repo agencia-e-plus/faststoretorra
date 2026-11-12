@@ -13,7 +13,8 @@
   "searchProps": {
     "type": "advanced",
     "first": 36,
-    "sort": "release_desc"
+    "sort": "release_desc",
+    "selectedFacets": []
   },
   "titlesSEOPLPs": [
     {
@@ -26,8 +27,8 @@
         ]
       },
       "label": "/feminino",
-      "title": "Roupas Femininas",
-      "description": "<p>Procurando por <strong>roupas femininas</strong> com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>"
+      "title": "Roupas Femininas Black Friday",
+      "description": "<p><span style=\"font-size: 10pt; color: rgb(255, 255, 255);\">Compre roupas femininas online e aproveite a facilidade de receber seu produto em casa ou retirar em uma das lojas físicas<s>,</s> Torra. Aproveite a nossa variedade em peças!&nbsp;</span></p>"
     },
     {
       "matcherConfig": {
@@ -303,8 +304,8 @@
         ]
       },
       "label": "/masculino",
-      "title": "Roupas Masculinas",
-      "description": "<p>Aqui na seção de roupas masculinas da Lojas Torra, selecionamos centenas de produtos de acordo com o seu estilo: <a href=\"https://www.lojastorra.com.br/masculino/camisetas\" target=\"_self\">camisetas</a>, polos, calças, moletons, peças para a prática de <strong>esportes e academia, moda praia, </strong><a href=\"https://www.lojastorra.com.br/plus-size/masculino\" target=\"_self\"><strong>moda plus size</strong></a> e muito mais. Aproveite as ofertas e condições de pagamento exclusivas.</p>\n"
+      "title": "Roupas Masculinas: Calça, Camisetas e mais",
+      "description": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">A categoria de moda masculina da Torra apresenta uma variedade de camisetas, calças, moletons e muito mais. Encontre sua peça favorita e aproveite as condições especiais de pagamento!&nbsp;</span></p>"
     },
     {
       "matcherConfig": {
@@ -747,8 +748,8 @@
         ]
       },
       "label": "/infantil",
-      "title": "Roupas Infantis para Meninas e Meninos",
-      "description": "<p></p><p></p>"
+      "title": "Roupa infantil para meninas e meninos",
+      "description": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Compre roupa infantil para meninas e meninos na Torra. São conjuntos de moletom, calças e uma seleção de peças com os melhores preços. Acesse!&nbsp;</span></p><p></p>"
     },
     {
       "matcherConfig": {
@@ -1618,8 +1619,8 @@
         ]
       },
       "label": "/plus-size",
-      "title": "Roupas Plus Size para Homens e Mulheres",
-      "description": ""
+      "title": "Roupa Plus Size em Promoção | Lojas Torra",
+      "description": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Compre roupa plus size em promoção, na Torra! Encontre uma variedade de camisetas, vestidos, saias e conjuntos com preço acessível! <u>Confira </u>agora!&nbsp;&nbsp;</span></p>"
     },
     {
       "matcherConfig": {
@@ -1930,8 +1931,8 @@
         ]
       },
       "label": "/casa",
-      "title": "Cama, Mesa e Banho",
-      "description": ""
+      "title": "Cama, Mesa,  Banho e Decoração",
+      "description": "<p><span style=\"font-size: 13.3333px; color: rgb(255, 255, 255);\">Quer comprar itens de cama, mesa, banho e decoração com preço acessível e condições especiais para pagamento? A Torra é o melhor lugar. Navegue pelo nosso site e aproveite!</span></p>"
     },
     {
       "matcherConfig": {
@@ -2652,7 +2653,8 @@
         ]
       },
       "label": "/esporte",
-      "title": "Roupas Fitness e Esportivas"
+      "title": " Roupas de Esporte e Fitness Feminina, Masculina e Plus Size",
+      "description": "<p><span style=\"font-size: 16px; color: rgb(255, 255, 255);\">Encontre roupas de esporte e fitness femininas, masculinas e plus size na Torra, com preço baixo, parcelamento facilitado e troca em até 30 dias.</span></p>"
     },
     {
       "matcherConfig": {
@@ -2664,7 +2666,8 @@
         ]
       },
       "label": "/calcados",
-      "title": "Calçados Femininos, Masculinos e Infantis"
+      "title": "Calçados Femininos, Masculinos e Infantis",
+      "description": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">Conheça os calçados femininos, masculinos&nbsp; e infantis, Torra. Aqui você encontra produtos das melhores marcas, variedade em tamanhos e preço acessível! Acesse agora!</span></p>"
     },
     {
       "matcherConfig": {
@@ -3091,6 +3094,88 @@
             ]
           },
           "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/feminino-jeans"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/feminino-plus-size-jeans"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/masculino-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/masculino-plus-size-jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/bebes--0---3-anos--jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/infantil--4--8-anos--jeans"
+              },
+              {
+                "matcherType": "url",
+                "urlRegex": "/jeans/juvenil---10---16-anos--jeans"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/moda-intima"
+              }
+            ]
+          },
+          "hide": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/relogios"
+              }
+            ]
+          },
+          "startOpen": true
         }
       ],
       "label": "Categoria"

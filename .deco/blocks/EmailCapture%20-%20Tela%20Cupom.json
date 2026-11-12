@@ -1,0 +1,51 @@
+{
+  "__resolveType": "site/sections/EmailCapture.tsx",
+  "skipLazyLoadingSection": false,
+  "campaigns": [
+    {
+      "active": true,
+      "content": {
+        "emailPlaceholder": "Digite seu e-mail",
+        "ctaText": "QUERO APROVEITAR",
+        "successMessage": "E-mail cadastrado com sucesso!",
+        "errorMessage": "Não foi possível concluir o cadastro. Tente novamente.",
+        "invalidEmailMessage": "Informe um e-mail válido.",
+        "title": "Ofertas incríveis esperam por você!",
+        "subtitle": "Exclusivo para Web e APP",
+        "description": "Cadastre seu e-mail e fique por dentro de descontos e ofertas especiais para aproveitar ainda mais!"
+      },
+      "layout": {
+        "backgroundColor": "#ffffff",
+        "textColor": "#1a1a1a",
+        "buttonColor": "#e30613",
+        "buttonTextColor": "#ffffff",
+        "borderRadius": "12px",
+        "textAlign": "center"
+      },
+      "protection": {
+        "blockContent": true,
+        "blur": true,
+        "allowClose": true
+      },
+      "recurrence": "30d",
+      "integration": {
+        "destination": "salesforceMarketingCloud",
+        "eventDefinitionKey": ""
+      },
+      "id": "lead_cupom",
+      "images": {
+        "desktop": "https://decoims.com/lojastorra-2/2026/11/cecbd60c-411f-4bb6-8af3-806e78080a50-modal_cadastro_email_salesforce_cupom.png",
+        "mobile": "https://decoims.com/lojastorra-2/2026/11/ad9b47b2-9bff-4710-9f5f-a014b50d8a55-modal_cadastro_email_salesforce_cupom_mobile.png"
+      },
+      "paths": [
+        {
+          "path": "/model-page"
+        },
+        {
+          "path": "/cupons-torra-teste-modal"
+        }
+      ]
+    }
+  ],
+  "name": "EmailCapture - Tela Cupom"
+}

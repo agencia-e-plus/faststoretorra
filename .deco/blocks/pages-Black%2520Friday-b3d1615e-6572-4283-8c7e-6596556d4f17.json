@@ -12,31 +12,65 @@
       "groups": [
         {
           "preload": true,
-          "interval": 3,
+          "interval": 6,
           "images": [
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/86960b46-2cf3-4fb7-8ecc-2cc9ac88c238-1920x550px-desk.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/c99f7306-5799-495d-81da-3f8d5b5349de-d0d25389-339b-4972-b67a-f8b76dad5e98-570x650px-mobile.avif",
-              "alt": "Black Friday - Infantil até 19,99",
-              "href": "/5995?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/2e76d598-9e73-41ff-9482-28f2cfdeb2d3-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/aea0c682-bc42-49a7-8b04-50a40ac8ed8b-570x650px-mobile.jpg",
+              "alt": "Black Friday - 2 jeans por 99,99",
+              "href": "/promo-jeans",
               "gaEvent": {
-                "promotionID": "LP Black Friday - Infantil até 19,99_rotativo1",
+                "promotionID": "Black Friday - 2 jeans por 99,99_LP_rotativo1",
                 "promotionName": "Top_Full_Banner"
               }
             },
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/9cfb661f-81e7-4d6e-ad07-cc8e42270aca-bf6c98c4-f7c4-428e-b095-1bb8b6608847-1920x550px-desk.avif",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/8a9bbde8-e94a-4faf-9b1b-8ba9e1cf043a-167d4f5b-ee58-422a-88d7-b1f2d796a149-570x650px-mobile.avif",
-              "alt": "Black Friday - 3 Bodies por R$29,99",
-              "href": "/201?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/a12ae9a2-1c11-4252-ac7c-1de388250573-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/15d96a5e-82e7-4be8-a432-72ea66020b46-570x650px-mobile.jpg",
+              "alt": "Black Friday - Infantil até R$19,99",
+              "href": "/promo-infantil",
               "gaEvent": {
-                "promotionName": "LP Black Friday - 3 Bodies por R$29,99_rotativo2",
+                "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo2",
+                "promotionName": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/98e91dca-580e-4a3d-bb29-db0abbe28dfe-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/2a4507cc-1259-4e37-81c7-c45f474f11d8-570x650px-mobile.jpg",
+              "alt": "Black Friday - Vestidos Descontos a partir de 60%off",
+              "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "gaEvent": {
+                "promotionName": "Black Friday - Vestidos Descontos a partir de 60%off_LP_rotativo3",
+                "locationID": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/53bce5ea-64b0-40f2-9bc1-42bbc2ead2e0-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/a59ed458-f6e9-4125-9d0c-43df10f3214a-570x650px-mobile.jpg",
+              "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
+              "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "gaEvent": {
+                "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_LP_rotativo4",
+                "locationID": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/e1682970-d939-4836-904a-9be91e1743d6-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/6ba18781-016f-4532-95cb-6c7dbf8094d8-570x650px-mobile.jpg",
+              "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
+              "href": "/promo-moda-intima",
+              "gaEvent": {
+                "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_LP_rotativo5",
                 "locationID": "Top_Full_Banner"
               }
             }
-          ]
+          ],
+          "label": "Black 09 a 16/11"
         }
       ],
       "mode": "1920x550 | 570x650",
@@ -68,9 +102,9 @@
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-11-03T11:59:00.000Z",
+                "start": "2026-11-09T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-09T11:59:00.000Z"
+                "end": "2026-11-16T11:59:00.000Z"
               }
             ]
           },
@@ -78,47 +112,47 @@
             "banners": [
               {
                 "gaEvent": {
-                  "promotionName": "Infantil Menina do 0-16 até 39,99_LP_retangulo1",
+                  "promotionName": "Black Friday - Novidades Feminino Tudo com 20% Off_LP_retangulo1",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/09c7e8b0-3138-4426-9ec2-ea47c6fa7427-web-1.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/09c7e8b0-3138-4426-9ec2-ea47c6fa7427-web-1.jpg",
-                "alt": "Black Friday - Básicos 2ª peça 50% off",
-                "href": "/5998?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/27fa1099-aff0-41b4-8d9d-8e90e181033e-web-1-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/87f5189c-9b71-4981-80b0-b4599f4f813f-web-1-copiar.jpg",
+                "alt": "Black Friday - Novidades Feminino Tudo com 20% Off",
+                "href": "/6021?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Infantil Menino do 0-16 até R$ 39,99_LP_retangulo2",
+                  "promotionName": "Black Friday - Novidades Masculino Tudo com 20% Off_LP_retangulo2",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/e728d66d-3b17-4ecd-8b28-a98998bfa5ec-web-2.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/e728d66d-3b17-4ecd-8b28-a98998bfa5ec-web-2.jpg",
-                "alt": "Black Friday - Personagens 2ª peça 50% off",
-                "href": "/5999?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/83406142-f8cf-4593-a282-40a338a5d765-web-2-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/7698489a-13d2-4221-ac6d-0a793dfe2184-web-2-copiar.jpg",
+                "alt": "Black Friday - Novidades Masculino Tudo com 20% Off",
+                "href": "/6023?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Feminino até R$ 49,99 _LP_retangulo3",
+                  "promotionName": "Black Friday - Novidades Infantil Tudo com 20% Off _LP_retangulo3",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/7479c741-3524-477b-852a-526b7e33ab92-web-3.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/7479c741-3524-477b-852a-526b7e33ab92-web-3.jpg",
-                "alt": "Black Friday -  Esporte 2ª peça 50% off",
-                "href": "/6000?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/d085c35e-6120-4741-b878-460443857510-web-3-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/2ffabdd2-2260-4e3a-ad3b-24d0b61d1aa0-web-3-copiar.jpg",
+                "alt": "Black Friday - Novidades Infantil Tudo com 20% Off",
+                "href": "/6025?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               },
               {
                 "gaEvent": {
-                  "promotionName": "Masculino até R$ 69,99_LP_retangulo4",
+                  "promotionName": "Black Friday - Novidades  Calçados Tudo com 20% Off_LP_retangulo4",
                   "locationID": "Banner_Carrossel"
                 },
                 "matcherConfig": {},
-                "desktop": "https://decoims.com/lojastorra-2/2026/10/2587d404-6eb9-4af4-8084-3d0b51ec87f4-web-4.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/10/d93815ca-a37c-404f-8356-52e62399876e-web-4.jpg",
-                "alt": "Black Friday - Calçados 2ª peça 50% off",
-                "href": "/6001?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/09124192-092e-4247-a7c9-bd8c602c80e1-web-4-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/0e4e47c1-2e6c-4d6d-9013-bef92b06d14c-web-4-copiar.jpg",
+                "alt": "Black Friday - Novidades  Calçados Tudo com 20% Off",
+                "href": "/6027?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
               }
             ],
             "itemsPerDevice": {
@@ -148,7 +182,7 @@
             },
             "title": "ACHADINHOS"
           },
-          "name": "03 a 09/11/2026"
+          "name": "09 a 16/11/2026"
         }
       ],
       "sliderOptions": {
@@ -293,7 +327,72 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "startOpen": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ],
+          "label": "Subcategorias"
+        },
+        {
+          "label": "Categoria",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tendências",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
@@ -316,7 +415,7 @@
       "titlesSEOPLPs": [
         {
           "matcherConfig": {},
-          "title": "Esquenta Black Friday",
+          "title": "Black Friday 2026",
           "description": "<p dir=\"ltr\">Essa é a sua chance de aproveitar nosso super esquenta Black Friday e encontrar peças incríveis com preços imperdíveis. A Lojas Torra pensou em tudo e preparou uma seleção exclusiva de peças para você montar seus looks com muito estilo, design moderno e o melhor: peças superconfortáveis!</p><p dir=\"ltr\">Encontre blusas, saias, croppeds, moletons, shorts, bermudas, camisas e jeans em todos os tamanhos, inclusive o plus size!</p>"
         }
       ],
@@ -347,7 +446,8 @@
           "marginTop": "0px",
           "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "footer",
