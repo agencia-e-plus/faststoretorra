@@ -18,6 +18,10 @@
           "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
           "namespace": "site"
         },
+        "site/sections/WishListShelf.tsx": {
+          "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+          "namespace": "site"
+        },
         "site/sections/FAQ.tsx": {
           "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
           "namespace": "site"
@@ -868,6 +872,10 @@
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
               },
               {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
+              },
+              {
                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
               },
@@ -1281,6 +1289,10 @@
                       "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
                     },
                     {
+                      "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                      "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
+                    },
+                    {
                       "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
                       "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
                     },
@@ -1552,6 +1564,10 @@
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
               },
               {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
+              },
+              {
                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
               },
@@ -1811,6 +1827,10 @@
                     {
                       "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
                       "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
+                    },
+                    {
+                      "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                      "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
                     },
                     {
                       "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
@@ -2102,6 +2122,10 @@
                               {
                                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
                                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
+                              },
+                              {
+                                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
                               },
                               {
                                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
@@ -2830,6 +2854,108 @@
               "site/sections/ExchangesAndReturns.tsx"
             ],
             "default": "site/sections/ExchangesAndReturns.tsx"
+          }
+        }
+      },
+      "c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props": {
+        "type": "object",
+        "properties": {
+          "sectionProps": {
+            "type": "object",
+            "properties": {
+              "mobile": {
+                "type": "object",
+                "properties": {
+                  "marginTop": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem superior",
+                    "default": "0px"
+                  },
+                  "marginBottom": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem inferior",
+                    "default": "0px"
+                  }
+                },
+                "nullable": true,
+                "title": "Margens mobile"
+              },
+              "desktop": {
+                "type": "object",
+                "properties": {
+                  "marginTop": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem superior",
+                    "default": "0px"
+                  },
+                  "marginBottom": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Margem inferior",
+                    "default": "0px"
+                  }
+                },
+                "nullable": true,
+                "title": "Margens desktop"
+              }
+            },
+            "nullable": true,
+            "title": "Propriedades da seção"
+          },
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "title": "Título",
+            "default": "Seus favoritos"
+          },
+          "quantity": {
+            "type": "number",
+            "nullable": true,
+            "title": "Quantidade de produtos",
+            "default": 8
+          },
+          "carousel": {
+            "type": "boolean",
+            "nullable": true,
+            "title": "Exibir como carrossel",
+            "description": "Desmarcado exibe em grade (2 colunas mobile, 4 desktop).",
+            "default": true
+          },
+          "itemListId": {
+            "type": "string",
+            "nullable": true,
+            "title": "ID da lista (analytics)"
+          },
+          "itemListName": {
+            "type": "string",
+            "nullable": true,
+            "title": "Nome da lista (analytics)"
+          }
+        },
+        "title": "Vitrine de Favoritos - Lojas Torra",
+        "description": "Mostra os produtos que o usuário logado salvou na lista de favoritos. Não aparece para visitantes ou quando a lista está vazia."
+      },
+      "c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==": {
+        "title": "site/sections/WishListShelf.tsx",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "site/sections/WishListShelf.tsx"
+            ],
+            "default": "site/sections/WishListShelf.tsx"
           }
         }
       },
@@ -16114,6 +16240,10 @@
             "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
           },
           {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
+          },
+          {
             "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
             "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0ZBUS50c3g=@Props"
           },
@@ -16375,6 +16505,10 @@
                 {
                   "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
                   "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
                 },
                 {
                   "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
@@ -16656,6 +16790,10 @@
           {
             "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9FeGNoYW5nZXNBbmRSZXR1cm5zLnRzeA==",
             "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0V4Y2hhbmdlc0FuZFJldHVybnMudHN4@Props"
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XaXNoTGlzdFNoZWxmLnRzeA==",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dpc2hMaXN0U2hlbGYudHN4@Props"
           },
           {
             "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9GQVEudHN4",
