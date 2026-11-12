@@ -51,8 +51,6 @@ export interface Props {
 	loginLabel?: string;
 	/** @title Link do botão de login */
 	loginHref?: string;
-	/** @title Título dos itens que vieram do carrinho @default Você já colocou no carrinho */
-	cartTitle?: string;
 }
 
 const FastStoreSection = Wishlist as ComponentType<Props>;

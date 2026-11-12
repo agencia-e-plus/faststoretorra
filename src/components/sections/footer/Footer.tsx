@@ -61,7 +61,7 @@ export const Footer = (props: FooterProps) => {
 	return (
 		<Section {...sectionProps} className="flex flex-col" data-global-chrome="footer">
 			<HiBotScript />
-			<footer role="contentinfo" className="flex w-full flex-col">
+			<footer className="flex w-full flex-col">
 				<FooterBrandStrip seo={seo} />
 				<div className="bg-neutral-5 w-full">
 					{isMobile ? (

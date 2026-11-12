@@ -565,6 +565,25 @@
         {
           "target": false,
           "gaEvent": {
+            "promotionName": "Moda íntima L3P2_dpto-modaintima"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-09-14T11:59:00.000Z",
+                "end": "2026-10-26T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/6db6520e-1126-49b8-a17d-0181c58433c9/1920x350px--full_middle_moda_intima.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/80be3e00-d0c8-4a6e-a9c0-677a8ffa1181/570x650px-mobile_moda_intima.jpg",
+          "alt": "Moda íntima L3P2",
+          "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+        },
+        {
+          "target": false,
+          "gaEvent": {
             "promotionName": "kits-e-combos_camapanhalingerie_rotativo1"
           },
           "matcherConfig": {
@@ -904,24 +923,14 @@
       },
       "images": [
         {
-          "__resolveType": "website/flags/multivariate.ts",
-          "variants": [
-            {
-              "value": {
-                "target": false,
-                "gaEvent": {
-                  "promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
-                },
-                "desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
-                "alt": "Toalhas de personagens a partir de R$39,99",
-                "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
-              },
-              "rule": {
-                "__resolveType": "website/matchers/never.ts"
-              }
-            }
-          ]
+          "target": false,
+          "gaEvent": {
+            "promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
+          },
+          "desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
+          "alt": "Toalhas de personagens a partir de R$39,99",
+          "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
           "target": false,
@@ -2421,8 +2430,8 @@
           "gaEvent": {
             "promotionName": "monte-seu-biquini_dep-praia-fem_rotativo1"
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/e80466ec-865e-4862-b198-cfc96db7e3a8-1920x350px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/1484dc82-618e-466a-8315-c5f590177e98-570x650px-mob.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/b5ac3a65-c08b-44a7-9549-3fa505c1d74d/1920x350px-.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/3b8ded14-e265-436c-9066-fcd1ebc95ff4/570x650px-mob.jpg",
           "alt": "Monte seu biquini",
           "href": "/biquini"
         }

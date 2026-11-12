@@ -14,8 +14,6 @@ export interface WishlistItem {
 	userId: string;
 	productId: string;
 	skuId: string;
-	/** `cart` quando entrou automaticamente ao ir para o carrinho. */
-	source: 'favorite' | 'cart';
 }
 
 export interface UseWishlistResult {
@@ -25,7 +23,7 @@ export interface UseWishlistResult {
 	error: Error | null;
 	refetch: () => void;
 	isLoggedIn: boolean;
-	addItem: (input: { productId: string; skuId: string; source?: 'favorite' | 'cart' }) => Promise<void>;
+	addItem: (input: { productId: string; skuId: string }) => Promise<void>;
 	removeItem: (input: { productId: string; skuId: string }) => Promise<void>;
 }
 
@@ -34,7 +32,6 @@ interface WishlistQueryItem {
 	userId: string;
 	productId: string;
 	skuId: string;
-	source?: string | null;
 }
 
 interface WishlistQueryData {
@@ -57,7 +54,6 @@ interface AddWishlistItemVariables {
 	item: {
 		productId: string;
 		skuId: string;
-		source?: string;
 	};
 }
 
@@ -84,7 +80,6 @@ const wishlistQuery = gql(`
         userId
         productId
         skuId
-        source
       }
     }
   }
@@ -144,11 +139,10 @@ export function useWishlist(): UseWishlistResult {
 			userId: item.userId,
 			productId: item.productId,
 			skuId: item.skuId,
-			source: item.source === 'cart' ? 'cart' : 'favorite',
 		})) ?? [];
 
 	const addItem = useCallback(
-		async ({ productId, skuId, source }: { productId: string; skuId: string; source?: 'favorite' | 'cart' }) => {
+		async ({ productId, skuId }: { productId: string; skuId: string }) => {
 			if (!email) {
 				throw new Error('Usuário não logado');
 			}
@@ -158,7 +152,6 @@ export function useWishlist(): UseWishlistResult {
 				item: {
 					productId,
 					skuId,
-					...(source ? { source } : {}),
 				},
 			});
 		},

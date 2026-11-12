@@ -21,11 +21,6 @@ type WishlistItem {
 	Id do SKU (`Sku`).
 	"""
 	skuId: String!
-
-	"""
-	Origem do item: `favorite` (favoritado pelo cliente) ou `cart` (entrou ao ir para o carrinho).
-	"""
-	source: String!
 }
 
 """
@@ -51,10 +46,6 @@ type Wishlist {
 input WishlistItemInput {
 	productId: String!
 	skuId: String!
-	"""
-	`cart` quando adicionado automaticamente pelo carrinho; padrão `favorite`.
-	"""
-	source: String
 }
 
 extend type Query {

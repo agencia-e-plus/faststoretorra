@@ -23,8 +23,6 @@ export interface WishlistProps {
 	loginMessage?: string;
 	loginLabel?: string;
 	loginHref?: string;
-	/** Título do grupo de itens que entraram pelo carrinho. */
-	cartTitle?: string;
 	/** Lido pelo FastStore (ViewportObserver). Não vai para o DOM. */
 	skipLazyLoadingSection?: boolean;
 }
@@ -99,7 +97,6 @@ export const Wishlist = ({
 	loginMessage = 'Faça login para acessar os produtos que você salvou.',
 	loginLabel = 'Entrar',
 	loginHref = '/entrar?returnUrl=/wishlist',
-	cartTitle = 'Você já colocou no carrinho',
 }: WishlistProps) => {
 	const gridRef = useRef<HTMLDivElement>(null);
 	const { items, loading, isLoggedIn, error } = useWishlist();
@@ -119,22 +116,6 @@ export const Wishlist = ({
 		() => orderWishlistProducts(products, productIds, skuByProductId),
 		[products, productIds, skuByProductId],
 	);
-
-	const { favoriteProducts, cartProducts } = useMemo(() => {
-		const cartProductIds = new Set(items.filter((item) => item.source === 'cart').map((item) => item.productId));
-		const favoriteProductIds = new Set(
-			items.filter((item) => item.source !== 'cart').map((item) => item.productId),
-		);
-		const isCartOnly = (product: Product) => {
-			const groupId = product.isVariantOf?.productGroupID ?? '';
-			return cartProductIds.has(groupId) && !favoriteProductIds.has(groupId);
-		};
-
-		return {
-			favoriteProducts: orderedProducts.filter((product) => !isCartOnly(product)),
-			cartProducts: orderedProducts.filter(isCartOnly),
-		};
-	}, [items, orderedProducts]);
 
 	const itemList = useShelfItemList(gridRef, orderedProducts, {
 		title,
@@ -210,66 +191,37 @@ export const Wishlist = ({
 							{orderedProducts.length === 1 ? 'produto' : 'produtos'}
 							{truncated ? ` (mostrando os ${MAX_PRODUCTS} mais recentes)` : null}
 						</p>
-						{favoriteProducts.length > 0 ? (
-							<WishlistGrid products={favoriteProducts} indexOffset={0} itemList={itemList} />
-						) : null}
-						{cartProducts.length > 0 ? (
-							<>
-								<h2
-									className={`text-neutral-0 mb-6 text-2xl font-extrabold ${favoriteProducts.length > 0 ? 'mt-12' : ''}`}
+						<div className="grid w-full grid-cols-2 items-stretch gap-2 gap-y-6 lg:grid-cols-4 lg:gap-3 lg:gap-y-5">
+							{orderedProducts.map((product, index) => (
+								<div
+									key={product.isVariantOf?.productGroupID ?? product.id}
+									className="flex h-full min-w-0"
 								>
-									{cartTitle}
-								</h2>
-								<WishlistGrid
-									products={cartProducts}
-									indexOffset={favoriteProducts.length}
-									itemList={itemList}
-								/>
-							</>
-						) : null}
+									<ProductCard
+										product={product}
+										index={index}
+										preload={index === 0}
+										renderSimilars
+										renderModalBuy
+										selectItemList={itemList}
+										onWishlistAdd={() =>
+											sendAddToWishlistEvent({
+												product,
+												index,
+												item_list_id: itemList.id,
+												item_list_name: itemList.name,
+											})
+										}
+									/>
+								</div>
+							))}
+						</div>
 					</>
 				) : null}
 			</div>
 		</Section>
 	);
 };
-
-const WishlistGrid = ({
-	products,
-	indexOffset,
-	itemList,
-}: {
-	products: Product[];
-	indexOffset: number;
-	itemList: ReturnType<typeof useShelfItemList>;
-}) => (
-	<div className="grid w-full grid-cols-2 items-stretch gap-2 gap-y-6 lg:grid-cols-4 lg:gap-3 lg:gap-y-5">
-		{products.map((product, position) => {
-			const index = indexOffset + position;
-
-			return (
-				<div key={product.isVariantOf?.productGroupID ?? product.id} className="flex h-full min-w-0">
-					<ProductCard
-						product={product}
-						index={index}
-						preload={index === 0}
-						renderSimilars
-						renderModalBuy
-						selectItemList={itemList}
-						onWishlistAdd={() =>
-							sendAddToWishlistEvent({
-								product,
-								index,
-								item_list_id: itemList.id,
-								item_list_name: itemList.name,
-							})
-						}
-					/>
-				</div>
-			);
-		})}
-	</div>
-);
 
 const WishlistNotice = ({
 	title,

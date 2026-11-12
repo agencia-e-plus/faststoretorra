@@ -57,11 +57,9 @@
         {
           "matcherConfig": {},
           "title": "Roupas Básicas Masculinas",
-          "description": "<p>&nbsp;</p>"
+          "description": "<p>Procurando por roupas básicas masculinas com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados.&nbsp;</p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

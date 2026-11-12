@@ -167,11 +167,9 @@
         {
           "matcherConfig": {},
           "title": "Coleção Havaianas",
-          "description": ""
+          "description": "<p>Sinônimo de qualidade, conforto e estilo, a Havaianas é muito mais do que uma simples marca de chinelos. É um ícone que acompanha você em todos os momentos, da praia à cidade, oferecendo sempre aquele toque especial ao seu visual. Com designs que vão do clássico ao moderno, cada par é uma celebração do jeito brasileiro de viver e se sentir bem.</p><p>Na Lojas Torra, você encontra uma seleção incrível de <a href=\"https://www.lojastorra.com.br/calcados\" target=\"_blank\" rel=\"noopener\" data-mce-href=\"https://www.lojastorra.com.br/calcados\">calçados</a> da Havaianas para toda a família: femininos, masculinos e infantis. Temos opções para garantir conforto e estilo para todos, com <strong>tamanhos que variam do 23 ao 46</strong>. Não perca essa chance, garanta o seu com as melhores condições!</p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

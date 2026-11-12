@@ -1,325 +1,158 @@
 {
-  "__resolveType": "website/pages/Page.tsx",
-  "name": "Verão/Praia",
-  "path": "/verao",
-  "sections": [
-    {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "mode": "1920x550 | 570x650",
-      "groups": [
-        {
-          "preload": false,
-          "interval": 5,
-          "images": [
-            {
-              "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/e703a7cc-5f36-456d-9965-c3831b89f5c3-1920x550px-.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/858274fa-2243-4e48-a90d-b62d6caad58a-570x650px-mob.jpg",
-              "alt": "Monte seu biquini",
-              "gaEvent": {
-                "promotionID": "LP Monte seu biquini",
-                "promotionName": "Top_Full_Banner - LP_monte_seu_biquini"
-              },
-              "href": "/biquini"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/BannerMosaic.tsx",
-      "items": [
-        {
-          "matcherConfig": {
-            "matchers": []
-          },
-          "sliderOptions": {
-            "mode": "293x394 | 367x493",
-            "banners": [
-              {
-                "desktop": "https://decoims.com/lojastorra-2/2026/11/543f8f9d-651e-4112-94bf-1a07830d1fd1-web-1.png",
-                "mobile": "https://decoims.com/lojastorra-2/2026/11/0e4cd1e7-9ba4-4c96-a9c3-fb659d7bed08-web-1.png",
-                "alt": "Praia Feminino",
-                "href": "/5914?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-                "gaEvent": {
-                  "promotionName": "Praia Feminino"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/2026/11/03e68b0f-9eea-44bc-b351-8130c3b58836-web-2.png",
-                "mobile": "https://decoims.com/lojastorra-2/2026/11/67991479-b12f-49d7-9c21-272af5789da0-web-2.png",
-                "alt": "Praia Masculino",
-                "href": "/5915?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-                "gaEvent": {
-                  "promotionName": "Praia Masculino"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/2026/11/bfa9981c-9164-4b53-8830-2a7dc4f03228-web-3.png",
-                "mobile": "https://decoims.com/lojastorra-2/2026/11/ab2168c0-a773-4184-ba2f-8f6a454f6e7d-web-3.png",
-                "alt": "Praia Infantil",
-                "href": "/5916?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-                "gaEvent": {
-                  "promotionName": "Praia Infantil"
-                }
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/2026/11/32f41d49-f34f-41fc-af6d-9bd753187b53-web-4.png",
-                "mobile": "https://decoims.com/lojastorra-2/2026/11/f4f70831-0fb9-4b1b-8ac0-271839f52248-web-4.png",
-                "alt": "Esporte",
-                "href": "/esporte",
-                "gaEvent": {
-                  "promotionName": "esporte_LP_verao"
-                }
-              }
-            ]
-          },
-          "name": "/verao$",
-          "titleOptions": {
-            "mobile": {
-              "center": true,
-              "size": "Grande"
-            },
-            "desktop": {
-              "center": true,
-              "size": "Grande"
-            }
-          }
-        }
-      ],
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        }
-      },
-      "skipLazyLoadingSection": true
-    },
-    {
-      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "mode": "1920x350 | 570x650",
-      "groups": [
-        {
-          "preload": false,
-          "interval": 5,
-          "matcherConfig": {
-            "matchers": []
-          },
-          "label": "Faixa LP Verao",
-          "images": [
-            {
-              "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/5fd7c94a-90c6-4b8e-815b-6164f8eea67d-1920x150px-copiar.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/19c2d630-987b-4067-b6cb-ecb9cb7c57ac-570x250px-mob.jpg",
-              "alt": "Chinelos - a partir de R$16,99",
-              "href": "/calcados?category-1=calcados&fuzzy=0&operator=and&subcategorias=chinelos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
-              "gaEvent": {
-                "promotionName": "LP_Verao-Chinelos - a partir de R$16,99"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        }
-      },
-      "hideHome": false,
-      "items": [
-        {
-          "label": "Verão",
-          "url": "/verao"
-        }
-      ]
-    },
-    {
-      "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
-      "floatingControls": true,
-      "renderModalBuy": true,
-      "renderModalSimilars": true,
-      "searchProps": {
-        "type": "cluster",
-        "clusterId": "5260",
-        "first": 36,
-        "sort": "release_desc"
-      },
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "titlesSEOPLPs": [
-        {
-          "matcherConfig": {},
-          "title": "Roupas de Verão",
-          "description": "<p><br></p>"
-        }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
-    },
-    {
-      "__resolveType": "site/sections/SuggestionsPLP.tsx",
-      "groups": [
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/feminino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Cropped Preto"
-            },
-            {
-              "href": "*",
-              "title": "Vestido Azul"
-            },
-            {
-              "href": "*",
-              "title": "Calça preta"
-            },
-            {
-              "href": "*",
-              "title": "Saia Jeans"
-            },
-            {
-              "href": "*",
-              "title": "Bolsa Rosa"
-            },
-            {
-              "href": "*",
-              "title": "Sapato Branco"
-            }
-          ]
-        },
-        {
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/masculino"
-              }
-            ]
-          },
-          "suggestions": [
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            },
-            {
-              "href": "*",
-              "title": "Tênis preto"
-            },
-            {
-              "href": "*",
-              "title": "Calça Preta"
-            },
-            {
-              "href": "*",
-              "title": "Camisa Branca"
-            }
-          ]
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      }
-    },
-    {
-      "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
-      "descriptionsSEOPLPs": [
-        {
-          "description": "<p>Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.&nbsp;</p><p>As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.&nbsp;</p><p>Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!</p>",
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/verao"
-              }
-            ]
-          }
-        }
-      ],
-      "sectionProps": {
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "skipLazyLoadingSection": true
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    }
-  ],
-  "seo": {
-    "title": "Verão/Praia",
-    "description": ""
-  }
+	"__resolveType": "website/pages/Page.tsx",
+	"name": "Verão/Praia",
+	"path": "/verao",
+	"sections": [
+		{
+			"__resolveType": "header",
+			"__faststoreSkipRender": true
+		},
+		{
+			"__resolveType": "site/sections/SearchResult.tsx",
+			"filterSetup": [],
+			"floatingControls": true,
+			"renderModalBuy": true,
+			"renderModalSimilars": true,
+			"searchProps": {
+				"type": "cluster",
+				"clusterId": "5260",
+				"first": 36,
+				"sort": "release_desc"
+			},
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			},
+			"titlesSEOPLPs": [
+				{
+					"matcherConfig": {},
+					"title": "Roupas de Verão",
+					"description": "<p><br></p>"
+				}
+			]
+		},
+		{
+			"__resolveType": "site/sections/SuggestionsPLP.tsx",
+			"groups": [
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/feminino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Cropped Preto"
+						},
+						{
+							"href": "*",
+							"title": "Vestido Azul"
+						},
+						{
+							"href": "*",
+							"title": "Calça preta"
+						},
+						{
+							"href": "*",
+							"title": "Saia Jeans"
+						},
+						{
+							"href": "*",
+							"title": "Bolsa Rosa"
+						},
+						{
+							"href": "*",
+							"title": "Sapato Branco"
+						}
+					]
+				},
+				{
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/masculino"
+							}
+						]
+					},
+					"suggestions": [
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						},
+						{
+							"href": "*",
+							"title": "Tênis preto"
+						},
+						{
+							"href": "*",
+							"title": "Calça Preta"
+						},
+						{
+							"href": "*",
+							"title": "Camisa Branca"
+						}
+					]
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+			"descriptionsSEOPLPs": [
+				{
+					"description": "<p>Ah, o verão! O calor, o sol, o mar ou o rio… está aberta a temporada mais animada e divertida do ano e, é claro, a mais estilosa também.&nbsp;</p><p>As roupas de banho e as roupas de verão como bermudas e shorts, blusas, regatas e vestidos são os favoritos da estação. Tudo isso com os pés à mostra em sandálias, rasteiras e chinelos para um visual ainda mais refrescante.&nbsp;</p><p>Chegou a hora de renovar o seu look de verão com as pecinhas que estão faltando e investir em algumas tendências da temporada - aproveite o novo verão!</p>",
+					"matcherConfig": {
+						"matchers": [
+							{
+								"matcherType": "url",
+								"urlRegex": "/verao"
+							}
+						]
+					}
+				}
+			],
+			"sectionProps": {
+				"desktop": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				},
+				"mobile": {
+					"marginTop": "0px",
+					"marginBottom": "0px"
+				}
+			}
+		},
+		{
+			"__resolveType": "footer",
+			"__faststoreSkipRender": true
+		}
+	],
+	"seo": {
+		"title": "Verão/Praia",
+		"description": ""
+	}
 }

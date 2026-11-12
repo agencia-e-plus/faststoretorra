@@ -8,102 +8,322 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "BannerSlider - HOME"
-    },
-    {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "groups": [
         {
-          "value": {
-            "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-            "groups": [
-              {
-                "preload": true,
-                "interval": 6,
-                "images": [
-                  {
-                    "target": false,
-                    "desktop": "https://decoims.com/lojastorra-2/2026/11/2e76d598-9e73-41ff-9482-28f2cfdeb2d3-1920x550px-desk.jpg",
-                    "mobile": "https://decoims.com/lojastorra-2/2026/11/aea0c682-bc42-49a7-8b04-50a40ac8ed8b-570x650px-mobile.jpg",
-                    "alt": "Black Friday - 2 jeans por 99,99",
-                    "href": "/promo-jeans",
-                    "gaEvent": {
-                      "promotionID": "Black Friday - 2 jeans por 99,99_LP_rotativo1",
-                      "promotionName": "Top_Full_Banner"
-                    }
-                  },
-                  {
-                    "target": false,
-                    "desktop": "https://decoims.com/lojastorra-2/2026/11/a12ae9a2-1c11-4252-ac7c-1de388250573-1920x550px-desk.jpg",
-                    "mobile": "https://decoims.com/lojastorra-2/2026/11/15d96a5e-82e7-4be8-a432-72ea66020b46-570x650px-mobile.jpg",
-                    "alt": "Black Friday - Infantil até R$19,99",
-                    "href": "/promo-infantil",
-                    "gaEvent": {
-                      "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo2",
-                      "promotionName": "Top_Full_Banner"
-                    }
-                  },
-                  {
-                    "target": false,
-                    "desktop": "https://decoims.com/lojastorra-2/2026/11/98e91dca-580e-4a3d-bb29-db0abbe28dfe-1920x550px-desk.jpg",
-                    "mobile": "https://decoims.com/lojastorra-2/2026/11/2a4507cc-1259-4e37-81c7-c45f474f11d8-570x650px-mobile.jpg",
-                    "alt": "Black Friday - Vestidos Descontos a partir de 60%off",
-                    "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-                    "gaEvent": {
-                      "promotionName": "Black Friday - Vestidos Descontos a partir de 60%off_LP_rotativo3",
-                      "locationID": "Top_Full_Banner"
-                    }
-                  },
-                  {
-                    "target": false,
-                    "desktop": "https://decoims.com/lojastorra-2/2026/11/53bce5ea-64b0-40f2-9bc1-42bbc2ead2e0-1920x550px-desk.jpg",
-                    "mobile": "https://decoims.com/lojastorra-2/2026/11/a59ed458-f6e9-4125-9d0c-43df10f3214a-570x650px-mobile.jpg",
-                    "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
-                    "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-                    "gaEvent": {
-                      "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_LP_rotativo4",
-                      "locationID": "Top_Full_Banner"
-                    }
-                  },
-                  {
-                    "target": false,
-                    "desktop": "https://decoims.com/lojastorra-2/2026/11/e1682970-d939-4836-904a-9be91e1743d6-1920x550px-desk.jpg",
-                    "mobile": "https://decoims.com/lojastorra-2/2026/11/6ba18781-016f-4532-95cb-6c7dbf8094d8-570x650px-mobile.jpg",
-                    "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
-                    "href": "/promo-moda-intima",
-                    "gaEvent": {
-                      "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_LP_rotativo5",
-                      "locationID": "Top_Full_Banner"
-                    }
-                  }
-                ],
-                "label": "Black 09 a 16/11"
-              }
-            ],
-            "mode": "1920x550 | 570x650",
-            "sectionProps": {
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
+          "preload": true,
+          "interval": 6,
+          "images": [
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/2e76d598-9e73-41ff-9482-28f2cfdeb2d3-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/aea0c682-bc42-49a7-8b04-50a40ac8ed8b-570x650px-mobile.jpg",
+              "alt": "Black Friday - 2 jeans por 99,99",
+              "href": "/promo-jeans",
+              "gaEvent": {
+                "promotionID": "Black Friday - 2 jeans por 99,99_LP_rotativo1",
+                "promotionName": "Top_Full_Banner"
               }
             },
-            "skipLazyLoadingSection": true
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/a12ae9a2-1c11-4252-ac7c-1de388250573-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/15d96a5e-82e7-4be8-a432-72ea66020b46-570x650px-mobile.jpg",
+              "alt": "Black Friday - Infantil até R$19,99",
+              "href": "/promo-infantil",
+              "gaEvent": {
+                "promotionID": "Black Friday - Infantil até R$19,99_LP_rotativo2",
+                "promotionName": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/98e91dca-580e-4a3d-bb29-db0abbe28dfe-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/2a4507cc-1259-4e37-81c7-c45f474f11d8-570x650px-mobile.jpg",
+              "alt": "Black Friday - Vestidos Descontos a partir de 60%off",
+              "href": "/5988?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "gaEvent": {
+                "promotionName": "Black Friday - Vestidos Descontos a partir de 60%off_LP_rotativo3",
+                "locationID": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/53bce5ea-64b0-40f2-9bc1-42bbc2ead2e0-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/a59ed458-f6e9-4125-9d0c-43df10f3214a-570x650px-mobile.jpg",
+              "alt": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off",
+              "href": "/5989?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+              "gaEvent": {
+                "promotionName": "Black Friday - Camisetas, Camisas e Polo descontos a partir de 35%off_LP_rotativo4",
+                "locationID": "Top_Full_Banner"
+              }
+            },
+            {
+              "target": false,
+              "desktop": "https://decoims.com/lojastorra-2/2026/11/e1682970-d939-4836-904a-9be91e1743d6-1920x550px-desk.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/11/6ba18781-016f-4532-95cb-6c7dbf8094d8-570x650px-mobile.jpg",
+              "alt": "Black Friday - L4P3 Moda Íntima Feminino e Masculino",
+              "href": "/promo-moda-intima",
+              "gaEvent": {
+                "promotionName": "Black Friday - L4P3 Moda Íntima Feminino e Masculino_LP_rotativo5",
+                "locationID": "Top_Full_Banner"
+              }
+            }
+          ],
+          "label": "Black 09 a 16/11"
         }
-      ]
+      ],
+      "mode": "1920x550 | 570x650",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "skipLazyLoadingSection": true
     },
     {
-      "__resolveType": "BannerMosaic - HOME"
-    },
-    {
-      "__resolveType": "BannerSlider - Faixa Home"
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "15px",
+          "marginBottom": "15px"
+        },
+        "desktop": {
+          "marginTop": "15px",
+          "marginBottom": "15px"
+        }
+      },
+      "items": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-09T11:59:00.000Z",
+                "matcherType": "date",
+                "end": "2026-11-16T11:59:00.000Z"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "banners": [
+              {
+                "gaEvent": {
+                  "promotionName": "Black Friday - Novidades Feminino Tudo com 20% Off_LP_retangulo1",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/27fa1099-aff0-41b4-8d9d-8e90e181033e-web-1-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/87f5189c-9b71-4981-80b0-b4599f4f813f-web-1-copiar.jpg",
+                "alt": "Black Friday - Novidades Feminino Tudo com 20% Off",
+                "href": "/6021?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Black Friday - Novidades Masculino Tudo com 20% Off_LP_retangulo2",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/83406142-f8cf-4593-a282-40a338a5d765-web-2-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/7698489a-13d2-4221-ac6d-0a793dfe2184-web-2-copiar.jpg",
+                "alt": "Black Friday - Novidades Masculino Tudo com 20% Off",
+                "href": "/6023?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Black Friday - Novidades Infantil Tudo com 20% Off _LP_retangulo3",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/d085c35e-6120-4741-b878-460443857510-web-3-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/2ffabdd2-2260-4e3a-ad3b-24d0b61d1aa0-web-3-copiar.jpg",
+                "alt": "Black Friday - Novidades Infantil Tudo com 20% Off",
+                "href": "/6025?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+              },
+              {
+                "gaEvent": {
+                  "promotionName": "Black Friday - Novidades  Calçados Tudo com 20% Off_LP_retangulo4",
+                  "locationID": "Banner_Carrossel"
+                },
+                "matcherConfig": {},
+                "desktop": "https://decoims.com/lojastorra-2/2026/11/09124192-092e-4247-a7c9-bd8c602c80e1-web-4-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/11/0e4e47c1-2e6c-4d6d-9013-bef92b06d14c-web-4-copiar.jpg",
+                "alt": "Black Friday - Novidades  Calçados Tudo com 20% Off",
+                "href": "/6027?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 2,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "hideControls": {},
+              "type": "v3"
+            },
+            "dotsControl": {
+              "hideControls": {}
+            },
+            "mode": "293x394 | 367x493",
+            "infinite": true,
+            "zoom": true
+          },
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            },
+            "title": "ACHADINHOS"
+          },
+          "name": "09 a 16/11/2026"
+        }
+      ],
+      "sliderOptions": {
+        "banners": [
+          {
+            "gaEvent": {
+              "promotionName": "mosaico_pequenos_camisetas_menina",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-04-23T12:00:00Z"
+                }
+              ]
+            },
+            "desktop": "https://assets.decocache.com/lojastorra-2/3b4a4a72-b323-4156-9b05-29a64ed828af/WEB---Meninas-Camisetas.jpg",
+            "mobile": "https://assets.decocache.com/lojastorra-2/118b6eb2-60f7-4ee8-98d6-1ee12667095f/WEB---Meninas-Camisetas.jpg",
+            "alt": "Camisetas Menina (do 1 a 16 anos) - A partir de R$13,99",
+            "href": "https://www.lojastorra.com.br/5459?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "mosaico_pequenos_shorts_leggings",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-04-23T12:00:00Z"
+                }
+              ]
+            },
+            "desktop": "https://assets.decocache.com/lojastorra-2/d514fca7-f85c-4aa9-9d00-b2d2d2df55d0/WEB---Meninas-Shorts-e-Leggings.jpg",
+            "mobile": "https://assets.decocache.com/lojastorra-2/b178f47d-0a22-4b86-87fd-267c511829b5/WEB---Meninas-Shorts-e-Leggings.jpg",
+            "alt": "Shorts e Leggings a partir de R$13,99 (do 1 a 16 anos)",
+            "href": "https://www.lojastorra.com.br/5460?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "mosaico_pequenos_calca_jeans_menina",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-04-23T12:00:00Z"
+                }
+              ]
+            },
+            "desktop": "https://assets.decocache.com/lojastorra-2/cad84978-e509-494f-a8bf-071fb020836d/WEB---Meninas-Calca-Jeans.jpg",
+            "mobile": "https://assets.decocache.com/lojastorra-2/cfa27e3b-ea38-442f-98e8-2ccfacde57a2/WEB---Meninas-Calca-Jeans.jpg",
+            "alt": "Calça Jeans a partir de R$69,99 (do 1 a 16 anos)",
+            "href": "https://www.lojastorra.com.br/5461?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "mosaico_pequenos_camisetas_menino",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-04-23T12:00:00Z"
+                }
+              ]
+            },
+            "desktop": "https://assets.decocache.com/lojastorra-2/140c5087-4de4-4be9-926d-bc0d7e1c8580/WEB---Meninos-Camisetas.jpg",
+            "mobile": "https://assets.decocache.com/lojastorra-2/af094207-dcb4-4ecc-ae84-5bfce10c7f54/WEB---Meninos-Camisetas.jpg",
+            "alt": "Camisetas menino",
+            "href": "https://www.lojastorra.com.br/5463?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "mosaico_pequenos_bermudas_menino",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-04-23T12:00:00Z"
+                }
+              ]
+            },
+            "desktop": "https://assets.decocache.com/lojastorra-2/77961fc1-b945-4707-ba5c-bbda9aafafab/WEB---Meninos-Bermudas.jpg",
+            "mobile": "https://assets.decocache.com/lojastorra-2/43929208-afb4-499c-a367-63794d29a3b2/WEB---Meninos-Bermudas.jpg",
+            "alt": "Bermuda menino",
+            "href": "https://www.lojastorra.com.br/5464?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          }
+        ],
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "hideControls": {
+            "mobile": false,
+            "desktop": true
+          },
+          "type": "v3"
+        },
+        "dotsControl": {
+          "hideControls": {
+            "mobile": false,
+            "desktop": true
+          },
+          "type": "v1"
+        },
+        "mode": "293x394 | 367x493",
+        "infinite": true,
+        "brightness": false,
+        "zoom": true,
+        "breathing": false,
+        "center": false,
+        "showAllButton": false,
+        "interval": 0
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "line": false,
+          "uppercase": false,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "line": false,
+          "uppercase": false,
+          "size": "Grande"
+        },
+        "title": "PARA OS PEQUENOS"
+      },
+      "preload": false,
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
@@ -195,8 +415,8 @@
       "titlesSEOPLPs": [
         {
           "matcherConfig": {},
-          "title": "Ofertas Black Friday 2026 Lojas Torra",
-          "description": "<p>Essa é a sua chance de aproveitar nosso super esquenta Black Friday e encontrar peças incríveis com preços imperdíveis. A Lojas Torra pensou em tudo e preparou uma seleção exclusiva de peças para você montar seus looks com muito estilo, design moderno e o melhor: peças superconfortáveis!</p><p>Encontre blusas, saias, croppeds, moletons, shorts, bermudas, camisas e jeans em todos os tamanhos, inclusive o plus size!</p>"
+          "title": "Black Friday 2026",
+          "description": "<p dir=\"ltr\">Essa é a sua chance de aproveitar nosso super esquenta Black Friday e encontrar peças incríveis com preços imperdíveis. A Lojas Torra pensou em tudo e preparou uma seleção exclusiva de peças para você montar seus looks com muito estilo, design moderno e o melhor: peças superconfortáveis!</p><p dir=\"ltr\">Encontre blusas, saias, croppeds, moletons, shorts, bermudas, camisas e jeans em todos os tamanhos, inclusive o plus size!</p>"
         }
       ],
       "skipLazyLoadingSection": true,
@@ -206,12 +426,12 @@
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
       "descriptionsSEOPLPs": [
         {
-          "description": "<h2><span style=\"font-size: 16pt; color: rgb(255, 255, 255);\">Black Friday 2026</span></h2><p><span style=\"color: rgb(255, 255, 255);\"><br></span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Black Friday 2026 Lojas Torra: ofertas até 29 de novembro. A Black Friday da Torra vai de 26 de outubro a 29 de novembro, com promoções que trocam toda semana. Tem desconto em roupas femininas, masculinas, plus size e infantis, calçados, jeans, moda fitness, roupas de frio e itens para casa. Compre no site ou no app e receba em casa ou retire grátis em uma loja Torra com o Clique e Retire .</span></p><p><span style=\"color: rgb(255, 255, 255);\"><br></span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A nossa Black Friday conta com opções para diferentes estilos, ocasiões e momentos da família. É uma ótima época para encontrar aquela peça que estava faltando no guarda-roupa, garantir roupas para o dia a dia, adiantar os presentes de Natal e aproveitar oportunidades também para o seu lar.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Roupas femininas em promoção na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Black Friday da Torra reúne </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>roupas femininas</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> em promoção para diferentes estilos e ocasiões. Tem opções para montar aquele look prático do dia a dia, produções para o trabalho, passeios, encontros com a família e momentos em que você quer apostar nas tendências atuais da moda.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Quer saber onde encontrar </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/feminino/vestidos-e-macacoes\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>vestidos baratos</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> na Black Friday? Os vestidos da Torra entram na promoção com variedade de peças, com modelos para diferentes momentos, estilos e comprimentos como vestido curto, midi e longo.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Também dá para encontrar <strong>blusas femininas com descontos</strong>, camisetas, croppeds, regatas, saias e outras peças que ajudam a renovar o guarda-roupa sem pesar no orçamento.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Para quem está procurando <strong>calças femininas na Black Friday</strong>, vale conferir a variedade de modelos e estilos disponíveis. Tem desde peças mais básicas, que combinam com tudo, até opções para deixar a produção mais atual.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Roupas masculinas baratas na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Quem está procurando </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/masculino\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>roupas masculinas baratas</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> na Black Friday também encontra variedade e descontos de verdade na Torra. A seleção reúne peças para diferentes momentos da rotina, do trabalho ao passeio, além de opções para renovar os básicos do guarda-roupa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As <strong>camisetas baratas na Black Friday</strong> são uma boa escolha para quem quer garantir peças versáteis para usar bastante. Também entram na seleção bermudas, calças, polos e outras roupas masculinas para diferentes estilos.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Para ocasiões que pedem um visual mais arrumado, também vale conferir as <strong>roupas sociais em promoção</strong>, como camisas masculinas. Assim, a Black Friday pode ser uma oportunidade para atualizar o guarda-roupa inteiro, dos básicos às peças para momentos especiais.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Jeans na Black Friday</strong></span><br></h2><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/jeans\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Jeans</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> é aquele tipo de roupa que acompanha muitos momentos da rotina. Por isso, a Black Friday é uma boa oportunidade para procurar <strong>calças jeans em promoção na Black Friday</strong> e renovar uma das peças mais versáteis do guarda-roupa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Na seleção, você pode encontrar diferentes modelagens e estilos. Para quem gosta de uma silhueta mais ajustada, a <strong>calça skinny em oferta</strong> pode ser uma opção. Já quem prefere uma modelagem mais ampla pode procurar a <strong>wide leg na promoção</strong>.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">E a oportunidade não fica só na moda feminina. Também tem <strong>promoção de jeans masculino</strong>, com opções para montar produções para o trabalho, passeios e outros momentos do dia a dia e também jeans infantil.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Então, vale a pena comprar roupa jeans na Black Friday? Sim! Principalmente quando você encontra uma peça que combina com o seu estilo, tem boa versatilidade e pode ser usada em várias ocasiões. O resultado é um investimento inteligente que rende muitos looks.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Calçados na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Black Friday também é uma oportunidade para renovar os</span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/calcados\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u> calçados</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">. Na Torra, você encontra opções femininas, masculinas e infantis para acompanhar diferentes momentos da rotina.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Os <strong>tênis entram na promoção</strong> e podem ser uma escolha prática para o dia a dia, passeios e produções mais descontraídas.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As <strong>sandálias ficam mais baratas</strong> e chegam em boa hora para quem quer preparar os looks para o verão. Tem modelos para diferentes estilos, do visual mais básico às produções que pedem um toque de moda.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Também vale conferir a variedade de <strong>calçados femininos, masculinos e infantis em promoção</strong>. E tem mais: a política de troca fácil também vale para os calçados, trazendo mais praticidade para a sua experiência de compra.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Itens para o lar na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Black Friday da Torra também pode ajudar a </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/casa\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>renovar a casa</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">. Além de roupas e calçados, você encontra itens de <strong>casa</strong> para deixar a rotina ainda mais completa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Se a busca é por <strong>onde comprar cama, mesa e banho na Black Friday</strong>, vale conferir opções como jogos de cama, toalhas e edredons.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Os <strong>jogos de cama</strong> ajudam a renovar o quarto e podem ser uma boa oportunidade para atualizar o enxoval. Já as <strong>toalhas baratas</strong> são práticas para quem quer substituir peças da rotina ou montar um conjunto novo.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Os <strong>edredons em promoção</strong> também entram na lista de compras para a casa. Aproveitar os descontos da Black Friday para renovar o enxoval pode ser um bom negócio, especialmente quando você encontra peças que unem preço e praticidade.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">E não para por aí. A seleção também conta com itens de decoração, como tapetes, almofadas e </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/casa/cortinas\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>cortinas na promoção</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">. Assim, dá para aproveitar a Black Friday para dar uma nova cara aos ambientes e decorar a casa gastando pouco.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Roupa infantil na promoção da Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Black Friday também chegou para os pequenos! Quem procura <strong>roupa infantil na promoção da Black Friday</strong> encontra opções para diferentes idades e momentos da infância.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Tem <strong>roupa para bebê na promoção</strong>, peças para crianças maiores e opções para renovar o guarda-roupa dos filhos. Como criança usa bastante as roupas no dia a dia, aproveitar uma boa oportunidade pode ajudar a montar uma variedade maior de peças para a rotina.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Os <strong>pijamas na promoção</strong> também merecem atenção. São aquelas peças que fazem parte da rotina dos pequenos e podem ser uma boa escolha para renovar o armário ou adiantar presentes.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">E, claro, tem </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/infantil\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>variedade de roupa infantil</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> para diferentes estilos, tamanhos e fases da infância.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Roupas esportivas na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Para quem curte se movimentar, a Black Friday também traz oportunidades em <strong>roupas esportivas</strong>. São peças pensadas para acompanhar atividades físicas e também aqueles looks confortáveis para a rotina.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A variedade permite encontrar opções femininas e masculinas para diferentes tipos de movimento. Afinal, </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/esporte\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>roupa esportiva</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> também pode fazer parte do dia a dia, seja para praticar exercícios, seja para montar uma produção confortável e atual.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Novidades com desconto especial</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Black Friday também é uma oportunidade para encontrar <strong>tendências de moda com desconto</strong>. Na Torra, a seleção reúne novidades para quem quer aproveitar a temporada de ofertas e já pensar nos looks do verão 2027.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Entre as tendências que podem aparecer na seleção estão: <strong>poá, renda, calça Aladin, tricô, polo masculina, regata e roupas oversized</strong>.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">É uma chance de renovar o guarda-roupa com peças que trazem as tendências atuais para diferentes estilos, sem deixar de lado a praticidade e o preço baixo que fazem parte da Torra.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Quais marcas participam da Black Friday da Torra?</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Além da variedade de produtos da Torra, a Black Friday também reúne marcas conhecidas em diferentes categorias.</span></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/havaianas\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Havaianas na Black Friday</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">: as clássicas sandálias são uma opção prática para os dias quentes, combinando com looks de verão e diferentes momentos de lazer.</span></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/ipanema\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Ipanema na Black Friday:</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> a marca traz opções de calçados para quem gosta de variar os looks de verão e encontrar modelos que acompanham a rotina com praticidade.</span></p><p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/mormaii\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Mormaii na Black Friday:</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> conhecida pela relação com o universo esportivo e de praia, a marca combina com quem busca produtos para momentos de lazer e movimento.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Vale conferir a seleção disponível durante a Black Friday e aproveitar os descontos para encontrar suas marcas favoritas.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Onde comprar roupa para o dia a dia </strong></span><br><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>gastando pouco na Black Friday?</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Se você está procurando <strong>onde comprar roupa para o dia a dia gastando pouco na Black Friday</strong>, a Torra reúne opções para diferentes momentos da rotina em um só lugar.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Tem roupa para trabalhar, passear, encontrar a família, sair com os amigos e aproveitar aquele rolê. Também tem peças básicas para quem gosta de ter opções versáteis no guarda-roupa e roupas com as tendências atuais para deixar a produção mais especial.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">As <strong>peças básicas com grandes descontos na Black Friday</strong> são uma ótima escolha para quem quer aproveitar a oportunidade para renovar aquilo que usa bastante. Camisetas, blusas, calças, bermudas e outras peças coringa ajudam a multiplicar as combinações e acompanhar a rotina.</span><br></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Também dá para encontrar <strong>promoção de roupas de trabalho</strong>, com opções para diferentes estilos profissionais. Afinal, quando a roupa faz parte de todos os dias, encontrar boas oportunidades pode fazer bastante diferença no orçamento.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Compre online na Black Friday</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Ainda não comprou roupa online com a Torra? </strong>A Black Friday pode ser uma ótima oportunidade para experimentar.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Os descontos de <strong>Black Friday 2026 da Torra são exclusivos do site e aplicativo</strong>. Você encontra a variedade, o preço baixo e a confiança que já conhece das lojas físicas também no ambiente online, com ainda mais descontos durante a campanha.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">E comprar roupa online pode ser mais simples do que parece. No site e no aplicativo da Torra, as roupas e os calçados contam com <strong>tabela de medidas</strong>, que ajuda na escolha da numeração. Assim, você pode conferir as medidas disponíveis e escolher o tamanho com mais confiança.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Também dá para fazer suas compras de onde estiver, comparar as opções com calma e aproveitar as ofertas da Black Friday sem precisar sair de casa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Para quem ainda não comprou online, fica o convite: vale experimentar a praticidade de encontrar moda para toda a família em poucos cliques.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Por que comprar na Black Friday da Torra?</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>Torra</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"> é uma das opções para quem procura <strong>onde comprar roupa na Black Friday</strong> porque os preços baixos que já fazem parte da marca ficam ainda mais baixos durante todo o mês de novembro: desde as ofertas antecipadas até a data final da Black Friday.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">É uma oportunidade de encontrar roupas, calçados, acessórios e itens para a casa com descontos e variedade para toda a família. A ideia é facilitar a compra de peças que realmente fazem parte da rotina, seja para renovar o guarda-roupa, preparar os looks do verão, adiantar os presentes de Natal ou atualizar a casa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Outro ponto importante é a praticidade da <strong>experiência de compra</strong>. A Torra conta com entrega para todo o Brasil e também oferece retirada sem cobrança de taxa na unidade de sua preferência.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">E a política de troca fácil continua disponível para as compras da promoção. Isso significa que você pode receber o produto, experimentar no conforto de casa e, se precisar ajustar o tamanho ou preferir outro modelo, contar com a política de troca de até 30 dias.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Com moda feminina, masculina e infantil na promoção, além de opções </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.lojastorra.com.br/plus-size\"><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><u>plus size</u></span></a><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">, calçados, acessórios e itens para o lar, fica mais fácil aproveitar a Black Friday para resolver várias compras em um só lugar.</span><br></p><h2><span style=\"font-size: 17pt; color: rgb(255, 255, 255);\"><strong>Como escolher a melhor loja para comprar roupas na Black Friday?</strong></span><br></h2><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Encontrar uma boa oferta é importante, mas uma boa compra vai além do preço. Na hora de escolher onde comprar roupas na Black Friday, alguns pontos ajudam a encontrar um bom <strong>custo-benefício</strong> e uma experiência de compra mais completa.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Variedade:</strong> escolher uma loja com roupas femininas, masculinas e infantis facilita quando a ideia é comprar para toda a família em um só lugar.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Diversidade de estilos:</strong> ter diferentes estilos disponíveis ajuda a encontrar roupas para a rotina e também presentes de Natal com descontos especiais.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Formas de pagamento:</strong> vale conferir as condições de pagamento e as opções de parcelamento sem juros disponíveis antes de finalizar a compra.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Trocas e devoluções:</strong> uma política clara de trocas e devoluções traz mais tranquilidade para a compra, principalmente quando você está comprando roupas e calçados online. Conte com 30 dias disponíveis para troca e flexibilidade para trocar pelo site ou diretamente em uma de nossas lojas.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Segurança:</strong> ao comprar online, confira se você está no site oficial da loja ou baixe o aplicativo oficial. Assim, você garante que está fazendo a compra no canal correto.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">A Torra está há mais de 30 anos no mercado de moda popular, nasceu no coração do Brás e conquistou clientes em todo o Brasil. Hoje, são mais de 90 lojas em diferentes regiões do país, além da loja online.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Preço baixo, variedade, praticidade e confiança:</strong> tudo isso também faz parte da escolha de onde aproveitar a Black Friday.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Na Torra, a oportunidade é aproveitar os descontos para encontrar o que você procura, descobrir novidades e renovar o que faz parte da sua rotina.</span></p><p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\"><strong>Gostou? É da Torra! 🧡</strong></span></p><p><span style=\"color: rgb(255, 255, 255);\"><br></span></p>",
+          "description": "<h2><strong id=\"docs-internal-guid-8690f6bc-7fff-59bb-f655-9eba9aaed432\">Esquenta Black Friday na Lojas Torra: seleção especial com até 70% de desconto!</strong></h2><p>Na Torra, você encontra muita variedade de peças que combinam com todos os estilos. Desde um look mais clássico até o mais despojado, todas as roupas que você procura estão aqui. Com o nosso esquenta Black Friday, ficou ainda mais fácil fazer suas comprinhas para o fim de ano e garantir looks incríveis para você e para toda a família!</p><h3 dir=\"ltr\">Blusas femininas com preços imbatíveis</h3><p dir=\"ltr\">Encontre regatas básicas que casam perfeitamente com todas as suas peças e arrase em qualquer ocasião. Também temos<a href=\"https://www.lojastorra.com.br/feminino/blusas\" data-mce-href=\"https://www.lojastorra.com.br/feminino/blusas\"> blusinhas</a> sem alças perfeitas para o verão que vão transformar um visual simples em um look deslumbrante e cheio de estilo.</p><p dir=\"ltr\">Os croppeds manga longa da Torra são o equilíbrio perfeito entre elegância e conforto, ideais para looks versáteis em qualquer estação. Combine com um short para o calor ou com uma calça<a href=\"https://www.lojastorra.com.br/jeans\" data-mce-href=\"https://www.lojastorra.com.br/jeans\"> jeans</a> no inverno e tenha um visual incrível para o ano todo.</p><p dir=\"ltr\">Já para o inverno, as blusas caneladas de manga longa e gola alta são sinônimo de sofisticação, perfeitas para um visual chique e moderno. Falando nisso, você já viu as nossas camisas? Um show!</p><h3 dir=\"ltr\">Roupas infantis com personagens e superdescontos</h3><p dir=\"ltr\">O Esquenta Black Friday da Lojas Torra chegou para transformar o guarda-roupa<a href=\"https://www.lojastorra.com.br/infantil\" data-mce-href=\"https://www.lojastorra.com.br/infantil\"> infantil</a> sem fugir do seu orçamento! Imagine seu filho esbanjando estilo com roupas incríveis e cheias de personalidade, tudo isso com descontos de cair o queixo. De conjuntinhos fofos a peças com os personagens favoritos da criançada, temos TUDO com preços que você nunca viu!</p><p dir=\"ltr\">O Esquenta Black Friday da Lojas Torra trouxe uma explosão de magia e aventura para o seu guarda-roupa! Que tal sua pequena desfilando com a fofura da Minnie ou o charme da Hello Kitty, cheia de delicadeza?</p><p dir=\"ltr\">Que tal transformar seu filho no ninja mais poderoso com roupas do Naruto, ou dar superpoderes instantâneos com peças do Homem-Aranha e The Flash? Temos uma coleção INCRÍVEL de roupas e acessórios com os personagens mais amados para deixar as crianças felizes e na moda. O esquenta Black Friday é o momento de adquirir roupas infantis com valores acessíveis para o ano todo!</p><h3 dir=\"ltr\">Looks plus size em todos os tamanhos no esquenta Black da Torra</h3><p dir=\"ltr\">Prepare-se para arrasar com nossa coleção exclusiva que abraça e celebra cada centímetro da sua beleza. De blusas deslumbrantes a vestidos que gritam \"uau\", temos várias peças<a href=\"https://www.lojastorra.com.br/plus-size\" data-mce-href=\"https://www.lojastorra.com.br/plus-size\"> plus size</a> para você brilhar em grande estilo. Imagine-se desfilando confiança com peças que combinam conforto, tendência e caimento perfeito — tudo isso com descontos de até 70% OFF!</p><h3 dir=\"ltr\">Peças masculinas imperdíveis no esquenta Black da Torra</h3><p dir=\"ltr\">Chegou a sua chance de elevar o estilo e garantir descontos arrasadores! No esquenta Black Friday da Lojas Torra, você encontra as peças masculinas que fazem a diferença no look sem pesar no bolso.</p><p dir=\"ltr\">Que tal uma camiseta oversized texturizada para aquele visual moderno e autêntico? Ou uma camiseta plus size em algodão peruano, que une conforto premium e um toque de sofisticação? Você merece o melhor, e aqui você encontra tudo isso com até 70% de desconto!</p><p dir=\"ltr\">As regatas masculinas, como a estampa Califórnia, são a escolha perfeita para quem quer se destacar nos dias quentes. Se a ideia é praticidade e conforto, as bermudas esportivas em dry fit garantem liberdade de movimento sem abrir mão do estilo.</p><p dir=\"ltr\">E tem mais: as calças jeans slim e de sarja reta, com seus cortes impecáveis, elevam qualquer produção, do casual ao social, com versatilidade e atitude. Essa é sua oportunidade de transformar o guarda-roupa com peças que valorizam o seu estilo, e o melhor de tudo, com descontos que você só encontra na Torra!</p><p dir=\"ltr\">Não perca tempo! Baixe o APP Torra agora mesmo e fique por dentro de todas as novidades e ofertas exclusivas. Visite também o Blog Torra para dicas de moda e tendências.</p><p dir=\"ltr\"><strong>Esquenta Black Friday Lojas Torra: sua porta de entrada para o estilo com economia. Compre já e renove seu guarda-roupa sem pesar no bolso!</strong></p>",
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/black-friday"
+                "urlRegex": "/esquenta-black-friday"
               }
             ]
           }
@@ -219,42 +439,15 @@
       ],
       "sectionProps": {
         "desktop": {
-          "marginTop": "32px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         },
         "mobile": {
-          "marginTop": "16px",
+          "marginTop": "0px",
           "marginBottom": "0px"
         }
       },
       "skipLazyLoadingSection": true
-    },
-    {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
-        {
-          "value": {
-            "__resolveType": "site/sections/FAQV2.tsx",
-            "skipLazyLoadingSection": true,
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
-            },
-            "faqList": [
-              {}
-            ]
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
     },
     {
       "__resolveType": "footer",
@@ -264,7 +457,6 @@
   "seo": {
     "title": "Black Friday",
     "description": "",
-    "canonical": "/black-friday",
-    "type": "/black-friday"
+    "canonical": "www.lojastorra.com.br/black-friday"
   }
 }

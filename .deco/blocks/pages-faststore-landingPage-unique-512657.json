@@ -68,9 +68,7 @@
           "title": "Unique",
           "description": "<p><br data-mce-bogus=\"1\"></p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

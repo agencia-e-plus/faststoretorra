@@ -167,11 +167,9 @@
         {
           "matcherConfig": {},
           "title": "Chinelos Ipanema: Infantis, Masculinos e Femininos",
-          "description": ""
+          "description": "<p>Compre chinelo e sandália da Ipanema e leve o frescor do verão com você. Acesse o site e descubra a coleção Ipanema na Lojas Torra. Confira!</p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

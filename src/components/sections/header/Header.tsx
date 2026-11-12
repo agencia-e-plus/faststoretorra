@@ -55,7 +55,7 @@ export const Header = memo((props: HeaderProps) => {
 			data-micro-header={showMicroHeader ? 'true' : undefined}
 		>
 			{!disableTrinioCheckout && <TrinioCheckoutProvider />}
-			<header id="header" role="banner" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
+			<header id="header" className="fixed top-0 w-full bg-white group-data-[micro-header=true]/header:shadow-lg">
 				<span className="sr-only" id={`${menuToggleId}-label`}>
 					Abrir menu
 				</span>

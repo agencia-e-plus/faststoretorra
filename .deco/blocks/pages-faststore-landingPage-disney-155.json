@@ -112,11 +112,9 @@
         {
           "matcherConfig": {},
           "title": "Coleção Personagens Disney",
-          "description": ""
+          "description": "<p>Navegue pela magia da Disney! Na Lojas Torra você encontra roupas, calçados e decoração dos seus personagens favoritos. Explore a página criada especialmente para os apaixonados pelo universo Geek e da Disney e encontre peças para reacender a nostalgia dos adultos ou alegrar a imaginação das crianças.</p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/DescriptionSEOPLP.tsx",

@@ -136,11 +136,9 @@
         {
           "matcherConfig": {},
           "title": "Coleção Olympikus",
-          "description": "<p><br></p>"
+          "description": "<p>Compre tênis da Olympikus, maior marca esportista do Brasil. Leve todo a inovação, tecnologia e alta performance diretamente para o seu treino. Acesse!</p><p><br data-mce-bogus=\"1\"></p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

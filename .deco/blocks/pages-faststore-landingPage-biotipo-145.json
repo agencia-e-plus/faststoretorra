@@ -62,11 +62,9 @@
         {
           "matcherConfig": {},
           "title": "Calças Jeans Biotipo",
-          "description": ""
+          "description": "<p>A Biotipo é uma marca que fabrica calças jeans de acordo com as tendências. Compre modelos femininos e masculinos tipo Cigarrete, Skinny e mais aqui!</p>"
         }
-      ],
-      "skipLazyLoadingSection": true,
-      "priceFilter": "ranges"
+      ]
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
