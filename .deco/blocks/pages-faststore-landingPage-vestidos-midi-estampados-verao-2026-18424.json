@@ -4,8 +4,7 @@
 	"path": "/vestidos-midi-estampados-verao-2026",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -261,8 +260,7 @@
 			}
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

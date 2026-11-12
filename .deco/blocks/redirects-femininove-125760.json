@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/feminino/vestidos",
-		"to": "/feminino/vestidos-e-macacoes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

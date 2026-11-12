@@ -4,8 +4,7 @@
 	"path": "/cupons-e-promocoes-torra",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -187,8 +186,7 @@
 			]
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

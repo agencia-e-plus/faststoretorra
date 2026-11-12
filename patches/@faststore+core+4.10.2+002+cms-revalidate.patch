@@ -1,0 +1,124 @@
+diff --git a/node_modules/@faststore/core/src/experimental/searchServerSideFunctions/getStaticProps.ts b/node_modules/@faststore/core/src/experimental/searchServerSideFunctions/getStaticProps.ts
+index e68f74d..9784b24 100644
+--- a/node_modules/@faststore/core/src/experimental/searchServerSideFunctions/getStaticProps.ts
++++ b/node_modules/@faststore/core/src/experimental/searchServerSideFunctions/getStaticProps.ts
+@@ -63,6 +63,8 @@ export const getStaticProps: GetStaticProps<
+ 
+       return {
+         props: { page: pageData, globalSections: globalSectionsResult },
++        // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++        revalidate: storeConfig.experimental.revalidate ?? false,
+       }
+     }
+   }
+@@ -89,5 +91,7 @@ export const getStaticProps: GetStaticProps<
+       page,
+       globalSections: globalSectionsResult,
+     },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+diff --git a/node_modules/@faststore/core/src/pages/404.tsx b/node_modules/@faststore/core/src/pages/404.tsx
+index 3b62d39..d0fb618 100644
+--- a/node_modules/@faststore/core/src/pages/404.tsx
++++ b/node_modules/@faststore/core/src/pages/404.tsx
+@@ -17,6 +17,7 @@ import { injectGlobalSections } from 'src/server/cms/global'
+ import { contentService } from 'src/server/content/service'
+ import type { PreviewData } from 'src/server/content/types'
+ import { getComponentKey } from 'src/utils/cms'
++import storeConfig from '../../discovery.config'
+ 
+ /* A list of components that can be used in the CMS. */
+ const COMPONENTS: Record<string, ComponentType<any>> = {
+@@ -94,6 +95,8 @@ export const getStaticProps: GetStaticProps<
+ 
+   return {
+     props: { page, globalSections: globalSectionsResult },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 
+diff --git a/node_modules/@faststore/core/src/pages/500.tsx b/node_modules/@faststore/core/src/pages/500.tsx
+index 66d3a0d..a16c8da 100644
+--- a/node_modules/@faststore/core/src/pages/500.tsx
++++ b/node_modules/@faststore/core/src/pages/500.tsx
+@@ -17,6 +17,7 @@ import { injectGlobalSections } from 'src/server/cms/global'
+ import { contentService } from 'src/server/content/service'
+ import type { PreviewData } from 'src/server/content/types'
+ import { getComponentKey } from 'src/utils/cms'
++import storeConfig from '../../discovery.config'
+ 
+ /* A list of components that can be used in the CMS. */
+ const COMPONENTS: Record<string, ComponentType<any>> = {
+@@ -95,6 +96,8 @@ export const getStaticProps: GetStaticProps<
+ 
+   return {
+     props: { page, globalSections: globalSectionsResult },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 
+diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules/@faststore/core/src/pages/[...slug].tsx
+index 92f61a2..7af7dba 100644
+--- a/node_modules/@faststore/core/src/pages/[...slug].tsx
++++ b/node_modules/@faststore/core/src/pages/[...slug].tsx
+@@ -161,6 +161,8 @@ export const getStaticProps: GetStaticProps<
+         slug,
+         serverData,
+       },
++      // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++      revalidate: storeConfig.experimental.revalidate ?? false,
+     }
+   }
+ 
+@@ -244,6 +246,8 @@ export const getStaticProps: GetStaticProps<
+       type: 'plp',
+       key: slug,
+     },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 
+diff --git a/node_modules/@faststore/core/src/pages/checkout.tsx b/node_modules/@faststore/core/src/pages/checkout.tsx
+index 4270c9b..22b4efe 100644
+--- a/node_modules/@faststore/core/src/pages/checkout.tsx
++++ b/node_modules/@faststore/core/src/pages/checkout.tsx
+@@ -81,6 +81,8 @@ export const getStaticProps: GetStaticProps<
+ 
+   return {
+     props: { globalSections: globalSectionsResult },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 
+diff --git a/node_modules/@faststore/core/src/pages/index.tsx b/node_modules/@faststore/core/src/pages/index.tsx
+index 211dc77..a97a9b3 100644
+--- a/node_modules/@faststore/core/src/pages/index.tsx
++++ b/node_modules/@faststore/core/src/pages/index.tsx
+@@ -215,6 +215,8 @@ export const getStaticProps: GetStaticProps<
+       globalSections: globalSectionsResult,
+       serverData,
+     },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 
+diff --git a/node_modules/@faststore/core/src/pages/login.tsx b/node_modules/@faststore/core/src/pages/login.tsx
+index a210c1e..5553bf2 100644
+--- a/node_modules/@faststore/core/src/pages/login.tsx
++++ b/node_modules/@faststore/core/src/pages/login.tsx
+@@ -107,6 +107,8 @@ export const getStaticProps: GetStaticProps<
+ 
+   return {
+     props: { page, globalSections: globalSectionsResult },
++    // Store patch (patches/README.md): CMS content changes without a deploy, so CMS pages are ISR.
++    revalidate: storeConfig.experimental.revalidate ?? false,
+   }
+ }
+ 

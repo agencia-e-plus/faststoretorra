@@ -1,4 +1,0 @@
-{
-	"redirect": { "to": "/basicos/feminino", "from": "/basicos-feminino", "type": "permanent" },
-	"__resolveType": "website/loaders/redirect.ts"
-}

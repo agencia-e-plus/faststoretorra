@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/jeans/masculino-jeans/jaquetas-e-camisas",
-		"to": "/jeans/masculino-jeans",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

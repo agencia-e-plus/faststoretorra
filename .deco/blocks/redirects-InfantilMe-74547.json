@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/Infantil/Meninas--4---8-anos-/Bermudas-e-Shorts",
-		"to": "/infantil/meninas--4---8-anos-/bermudas-e-shorts",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/quinzena-lar",
-		"to": "/casa",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -4,8 +4,7 @@
 	"path": "/outlet/moda-intima",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
@@ -256,8 +255,7 @@
 			}
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

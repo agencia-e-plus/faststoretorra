@@ -4,8 +4,7 @@
 	"path": "/app-torra",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -125,8 +124,7 @@
 			"href": "https://app.lojastorra.com.br/Jsk9/v5jrja93"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

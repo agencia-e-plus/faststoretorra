@@ -1,55 +1,46 @@
-import { parseDraftPointer, resolveDraftDecofile } from './deco-draft';
-import { patchNextPreviewForDraft } from './deco-draft-next-patch';
+/**
+ * FastStore's content, served by Deco CMS v8 (`@decocms/blocks`).
+ *
+ * FastStore isn't ejected: it owns the Next.js app and reads every page through the VTEX
+ * Content Platform client (`@vtex/client-cp`). This adapter patches that client so it answers
+ * from the site's hosted Deco release instead (`createCMS({ blocks, site })`, content read at
+ * runtime from `delivery.decocms.com`, nothing bundled). It is site-owned glue: neither FastStore
+ * nor `@decocms/blocks` has a binding for it.
+ *
+ * What a request reads (the CMS fetch budget, `scripts/deco/deco-cms-adapter.test.ts`):
+ * - the index (`latest.json`), loaded once per process and re-checked by the SDK in the
+ *   background every `interval` (src/server/deco-cms.ts: one instance per process, and a gate that
+ *   answers a failed read from memory, backing off, instead of fetching it again per call);
+ * - the page FastStore asks for (by slug, through a path map built from the index alone, or the
+ *   one entry of a template type) and the blocks it references;
+ * - the explicitly named config blocks: `site` (its `globalSections`) and the redirects block
+ *   (src/server/deco-redirects.ts).
+ * Never `client.list()`, never every block: listing a type (`listEntries`) reads the index's
+ * entries, and only the entries FastStore then asks for are read. Each block body is fetched
+ * once per hash (the SDK dedupes and keeps them), and every resolved page is kept per revision; a
+ * page that failed to resolve is answered from memory for a few seconds before it is read
+ * again, so a failing body costs one fetch per pause, not one per request.
+ *
+ * Drafts are switched on in FastStore's request proxy (src/server/deco-draft-proxy.ts), which hands
+ * the pointer over as Next's signed preview data; the content service passes it here as `branchId`.
+ */
+import { DECO_CMS_SITE, isOwnDraftPointer } from './deco-cms-options';
+import { decoCms, decoRuntime, releaseClient } from './deco-cms';
+import { installRedirects, redirectsLoaded } from './deco-redirects';
+import type { DecoClient, DecoCms, DecoError, DecoRuntime } from './deco-runtime';
 import { testUrlPattern } from '../sdk/matcher/url';
 import { fetchProductClusterName } from '../sdk/vtex/search/fetchProductClusterName';
 import skipLazySchemaDefaults from './skip-lazy.generated.json';
 
-type ResolvedSection = {
-	component: string;
-	index?: number;
-	props: Record<string, unknown>;
-};
+// What a section block of the block map (.deco/index.ts) resolves to: the section to render (its
+// v7 type name, `site/sections/X.tsx`) and its props.
+type BlockDescriptor = { component: string; props: Record<string, unknown> };
 
-// The shape FastStore's RenderSections consumes (resolves the component by
-// `$componentKey ?? name`).
+// The shape FastStore's RenderSections consumes (resolves the component by `$componentKey ?? name`).
 type FastStoreSection = { $componentKey: string; data: Record<string, unknown>; name: string };
 
-type DecoPageResult = {
-	blockKey?: string;
-	resolvedSections: ResolvedSection[];
-};
-
-type DecoMatcherContext = {
-	path?: string;
-	url?: string;
-};
-
-type DecoRuntime = {
-	registerSections(sections: Record<string, () => Promise<{ default: () => null }>>): void;
-	resolveDecoPage(targetPath: string): Promise<DecoPageResult | null>;
-	/** Resolve a raw section list with an explicit matcherCtx (path/url). */
-	resolvePageSections(rawSections: unknown, matcherCtx?: DecoMatcherContext): Promise<ResolvedSection[]>;
-	setBlocks(blocks: Record<string, unknown>): void;
-	// Per-request decofile overlay (AsyncLocalStorage-backed). Used to resolve a
-	// pulled draft snapshot without mutating the global published blocks, so a
-	// `?__draft=` request never races concurrent published traffic.
-	withBlocksOverride<T>(override: Record<string, unknown>, fn: () => T): T;
-};
-
-type CmsMetadata = {
-	contentType?: string;
-	documentId?: string;
-	id?: string;
-	routePrimary?: boolean;
-	sectionIds?: Array<string | null>;
-	sourceOrder?: number;
-	status?: string;
-	versionId?: string | null;
-	versionStatus?: string;
-};
-
 type PageBlock = {
-	__cms?: CmsMetadata;
+	__cms?: { sourceOrder?: number };
 	__settings?: Record<string, unknown>;
 	name?: string;
 	path?: string;
@@ -57,17 +48,12 @@ type PageBlock = {
 	seo?: Record<string, unknown>;
 };
 
-// A `.deco` page resolved into the shape the FastStore v4 Content Platform runtime
-// consumes. `sections` already carry the FastStore section `name` (RenderSections
-// resolves the component by `$componentKey ?? name`), so no parser step is needed —
-// the ClientCP patch returns this straight to `@faststore/core`.
 type ResolvedDoc = {
 	id: string;
 	name: string;
 	sections: FastStoreSection[];
 	settings: Record<string, unknown>;
 	slug: string | null;
-	sourceOrder: number;
 	type: string;
 };
 
@@ -84,18 +70,13 @@ type ContentEntry = {
 	updatedBy: string;
 };
 
-type EntriesList = {
-	entries: ContentEntry[];
-	hasNextPage: boolean;
-	totalItems: number;
-};
+type EntriesList = { entries: ContentEntry[]; hasNextPage: boolean; totalItems: number };
 
-// The already-parsed page content `@vtex/client-cp.getEntry` returns (it runs
-// `entryDataToPageContentType` internally). We build it directly from the decofile.
-type PageContent = {
+// The already-parsed page content `@vtex/client-cp.getEntry` returns.
+export type PageContent = {
 	id: string;
 	name: string;
-	sections: ResolvedDoc['sections'];
+	sections: FastStoreSection[];
 	settings: Record<string, unknown>;
 	status: string;
 	type: string;
@@ -111,39 +92,44 @@ type EntryPathParams = {
 	storeId: string;
 };
 
-const INSTALL_KEY = '__faststoreDecoCmsAdapter';
-const HANDLER_KEY = '__faststoreDecoCmsHandler';
+const INSTALL_KEY = Symbol.for('faststore.decoCms.adapter');
 const CLIENT_PATCH_KEY = Symbol.for('faststore.decoCms.clientPatch');
+/** Marks the one error that means "no such page" (see `patchClientCP`). */
+const NOT_FOUND = Symbol('deco-cms.notFound');
+/** FastStore's template pages (PDP, PLP, search, 404, global sections, ...): `/__faststore-cms/<type>/<id>`. */
 const SYNTHETIC_PATH_PREFIX = '/__faststore-cms/';
-// Content Platform entries expose timestamps; nothing in the runtime reads them, so a
-// fixed value keeps the served payload stable across reloads.
+// Content Platform entries expose timestamps; nothing reads them, so a fixed value keeps the
+// served payload stable.
 const STATIC_TIMESTAMP = '1970-01-01T00:00:00.000Z';
-
+/** The saved block holding `globalSections` (v7 type `site/apps/site.ts`). */
+const SITE_BLOCK = 'site';
+/** The content type whose page FastStore renders as the global shell (header, footer, ...). */
+const GLOBAL_SECTIONS_TYPE = 'globalSections';
 /**
- * A saved global section can be listed inside every Deco page so editors can
- * reach it from that page's block tree. FastStore renders the same section
- * from the global shell, so these references must not become page content too.
+ * Sections FastStore renders from the global sections only. Every page also lists the saved
+ * `header` and `footer` so editors reach them from the page tree; rendered there too, they would
+ * show twice.
  */
+const GLOBAL_ONLY_SECTIONS = new Set(['Header', 'Footer']);
+/**
+ * Deco Studio's bridge (src/components/deco/studio-bridge.tsx), appended to the global sections so
+ * it is on every page FastStore serves, server-rendered (two inline scripts, no markup). A release
+ * (or draft) without a global sections page still gets it: `listEntries` then answers this one
+ * synthetic page, holding the bridge alone.
+ */
+const STUDIO_BRIDGE_SECTION: FastStoreSection = {
+	$componentKey: 'DecoStudio',
+	data: { skipLazyLoadingSection: true, site: DECO_CMS_SITE },
+	name: 'DecoStudio',
+};
+const STUDIO_BRIDGE_PAGE_ID = 'deco-studio-bridge';
+/** v7's per-section skip flag, still honoured if some content carries it. */
 const FASTSTORE_SKIP_RENDER = '__faststoreSkipRender';
 
-// The `site` app block (site/apps/site.ts) may carry `globalSections` — sections
-// the editor wants on (selected) storefront pages. We resolve them per request
-// path so Deco Match (pathname / multi) sees the real URL — e.g. a mosaic gated
-// to `/dia-das-criancas` and `/infantil` appears on both without duplicating the
-// block onto Category + landing. (Resolving once against a synthetic page path
-// made every pathname Match fail.)
-const SITE_APP_RESOLVE_TYPE = 'site/apps/site.ts';
-const SITE_BLOCK_ID = 'site';
-
-// Legacy VTEX product-cluster URLs — `/{clusterId}?map=productClusterIds` (e.g. a shelf's
-// "Ver tudo", or a link indexed from the old storefront) — have no FastStore route: cluster
-// PLPs live as CMS landing pages at *named* slugs (`/basicos`, `/barbie`, …), so a bare
-// numeric path resolves to nothing and 404s. Instead of a redirect per cluster (there are
-// dozens, plus indexed URLs we don't control), we synthesize a landing page on the fly for a
-// bare numeric slug, carrying the same `SearchResult` cluster section the CMS pages use. The
-// section fetches the cluster's products client-side from `searchProps`, so a static section
-// descriptor renders identically to a hand-built page. `getStaticProps` checks the landing
-// page BEFORE the VTEX collection query, so this short-circuits the 404 and keeps the URL.
+// Legacy VTEX product-cluster URLs (`/{clusterId}?map=productClusterIds`) have no FastStore
+// route: cluster PLPs live as CMS landing pages at named slugs, so a bare numeric path is answered
+// with a synthesized landing page carrying the same `SearchResult` cluster section, when VTEX has
+// that collection.
 const CLUSTER_SLUG_RE = /^\/(\d+)$/;
 const CLUSTER_PAGE_ID_PREFIX = 'deco-legacy-cluster-';
 
@@ -151,14 +137,11 @@ export type ClusterNameResolver = (clusterId: string) => Promise<string | null>;
 
 let resolveClusterName: ClusterNameResolver = fetchProductClusterName;
 
-/** Test hook — swap the VTEX lookup so adapter tests stay offline. */
+/** Test hook: swap the VTEX lookup so adapter tests stay offline. */
 export const setClusterNameResolver = (resolver?: ClusterNameResolver): void => {
 	resolveClusterName = resolver ?? fetchProductClusterName;
 };
 
-// Mirrors the resolved shape of the `SearchResult` cluster section used by the CMS cluster
-// PLPs (props copied from a real page, e.g. `/basicos`). Kept in sync by hand — it's a small,
-// stable prop set; the section's own schema supplies defaults for anything omitted here.
 function clusterLandingSections(clusterId: string, clusterName: string): FastStoreSection[] {
 	const data = {
 		skipLazyLoadingSection: true,
@@ -176,39 +159,28 @@ function clusterLandingSections(clusterId: string, clusterName: string): FastSto
 }
 
 // FastStore section that emits `<meta name="robots" content="noindex, nofollow">`
-// (src/components/sections/no-index). Registered in src/components/index.tsx.
+// (src/components/sections/no-index). FastStore's head has no per-page noindex input, so a page
+// whose SEO says `noIndexing: true` gets this section first, server-rendered.
 const NO_INDEX_COMPONENT = 'NoIndex';
 
-// When a page's SEO settings carry `noIndexing: true` (the "No Indexing" field of
-// the CMS SEO block), prepend a synthetic section that renders `<NextSeo noindex
-// nofollow />`. The page `<head>` here is rendered by @faststore/core (next-seo),
-// which has no per-page noindex input, so we inject a next-seo section instead of
-// relying on a setting the core would ignore. `skipLazyLoadingSection` forces SSR
-// so the robots meta lands in the initial HTML (crawlers never run the deferred,
-// client-only render).
 function noIndexSectionsFor(settings: Record<string, unknown>): FastStoreSection[] {
 	const seo = isRecord(settings.seo) ? settings.seo : undefined;
 	if (!seo || seo.noIndexing !== true) return [];
 	return [{ $componentKey: NO_INDEX_COMPONENT, data: { skipLazyLoadingSection: true }, name: NO_INDEX_COMPONENT }];
 }
 
-// Sections whose props carry a list of URL-matched entries of which the client renders at
-// most one. The `DescriptionSEOPLP - Category` block holds every category's SEO text
-// (~750KB); shipping all of them on every PLP bloated each page to ~1.7MB of HTML and made
-// uncached PLP renders slow enough to time out in production.
-const URL_MATCHED_LIST_PROPS: Record<string, string> = {
-	DescriptionSEOPLP: 'descriptionsSEOPLPs',
-};
+// Sections whose props carry a list of URL-matched entries of which the client renders at most
+// one. The `DescriptionSEOPLP - Category` block holds every category's SEO text (~750KB);
+// shipping all of them on every PLP bloated each page to ~1.7MB of HTML.
+const URL_MATCHED_LIST_PROPS: Record<string, string> = { DescriptionSEOPLP: 'descriptionsSEOPLPs' };
 
-// Same test the client runs (src/sdk/matcher + filterMatching): an entry survives when
-// it has no URL matchers, or at least one URL matcher matches the path (OR within type —
-// AND with other matcher types is left to the client). Entries with a regex that fails to
-// compile are kept so the client still decides them exactly as before.
+// Same test the client runs (src/sdk/matcher + filterMatching): an entry survives when it has no
+// URL matchers, or at least one URL matcher matches the path. Entries with a regex that fails to
+// compile are kept so the client still decides them.
 function keepForPath(entry: unknown, path: string): boolean {
 	if (!isRecord(entry)) return false;
 	const matchers = isRecord(entry.matcherConfig) ? entry.matcherConfig.matchers : undefined;
 	if (!Array.isArray(matchers)) return true;
-
 	const urlMatchers = matchers.filter(
 		(matcher): matcher is Record<string, unknown> =>
 			isRecord(matcher) &&
@@ -217,10 +189,7 @@ function keepForPath(entry: unknown, path: string): boolean {
 			!!matcher.urlRegex,
 	);
 	if (!urlMatchers.length) return true;
-
 	return urlMatchers.some((matcher) => {
-		// Paridade com o client (`src/sdk/matcher/url.ts`). Regex inválida
-		// mantém o entry (o client decide), como antes.
 		try {
 			return testUrlPattern(matcher.urlRegex as string, path);
 		} catch {
@@ -229,8 +198,8 @@ function keepForPath(entry: unknown, path: string): boolean {
 	});
 }
 
-// PLP content is one memoized template shared by every category URL, so the per-URL trim is
-// applied to a copy at request time, from the slug FastStore passes along with the entry id.
+// PLP content is one template shared by every category URL, so the per-URL trim is applied to a
+// copy at request time, from the slug FastStore passes along with the entry id.
 function trimUrlMatchedLists(page: PageContent, slug: string): PageContent {
 	const path = slug.startsWith('/') ? slug : `/${slug}`;
 	let changed = false;
@@ -244,319 +213,346 @@ function trimUrlMatchedLists(page: PageContent, slug: string): PageContent {
 	return changed ? { ...page, sections } : page;
 }
 
-const state = {
-	clientCalls: 0,
-	resolvedDocuments: 0,
-};
-
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function collectSectionKeys(value: unknown, keys = new Set<string>()): Set<string> {
-	if (Array.isArray(value)) {
-		for (const child of value) collectSectionKeys(child, keys);
-		return keys;
-	}
-	if (!isRecord(value)) return keys;
-
-	if (typeof value.__resolveType === 'string' && /^site\/sections\/.+\.tsx$/.test(value.__resolveType)) {
-		keys.add(value.__resolveType);
-	}
-	for (const child of Object.values(value)) collectSectionKeys(child, keys);
-	return keys;
-}
-
-function sectionName(component: string): string {
-	const match = /^site\/sections\/(.+)\.tsx$/.exec(component);
-	return match?.[1] ?? component;
-}
-
 /**
- * Sections rendered on the server (never wrapped in FastStore's ViewportObserver) when the Deco
- * block omits `skipLazyLoadingSection` — common after import / legacy content. Explicit `false`
- * in content always wins.
- *
- * The schema half (`skipLazyLoadingSection.default === true` in `.deco/meta.gen.json`) is
- * computed by scripts/deco/build-runtime.ts and imported here so it ships inside the bundle.
- * Reading meta.gen.json from disk at runtime silently failed on WebOps (the file is not traced
- * into the build), turning every section lazy: PLP grids, SEO text and FAQ were client-only.
- *
- * `ProductDetails` is the PDP's main, above-the-fold section (price, buy button, description);
- * lazy-loading it left the PDP HTML without the product until hydration + intersection/TTI.
+ * Sections rendered on the server (never wrapped in FastStore's ViewportObserver) when content
+ * omits `skipLazyLoadingSection`: the schema half (`skipLazyLoadingSection.default === true`) is
+ * computed by scripts/deco/build-runtime.ts from `.deco/schema.gen.json` and the block map, and
+ * imported here so it ships inside the bundle. `ProductDetails` is the PDP's main section.
  */
 const ALWAYS_SSR_SECTIONS = ['ProductDetails'];
 const SKIP_LAZY_BY_SCHEMA_DEFAULT: ReadonlySet<string> = new Set([...skipLazySchemaDefaults, ...ALWAYS_SSR_SECTIONS]);
 
-/** Apply schema defaults that FastStore reads from section `data` (not Deco resolve). */
 function applySectionDataDefaults(name: string, data: Record<string, unknown>): Record<string, unknown> {
 	if (data.skipLazyLoadingSection !== undefined) return data;
 	if (!SKIP_LAZY_BY_SCHEMA_DEFAULT.has(name)) return data;
 	return { ...data, skipLazyLoadingSection: true };
 }
 
-// Map runtime-resolved sections to the shape FastStore renders, dropping the
-// ones flagged for skip-render (global sections referenced inside a page tree).
-function toFastStoreSections(resolved: ResolvedSection[]): FastStoreSection[] {
+/** The FastStore section key a v7 type name renders (`site/sections/Header.tsx` -> `Header`). */
+export function sectionName(component: string): string {
+	return /^site\/sections\/(.+)\.tsx$/.exec(component)?.[1] ?? component;
+}
+
+function isDescriptor(value: unknown): value is BlockDescriptor {
+	return isRecord(value) && typeof value.component === 'string' && isRecord(value.props);
+}
+
+/**
+ * Resolved section descriptors in FastStore's shape. `contentType` decides whether the header and
+ * footer render (only on the global sections page). Empty slots (a variant with no matching rule)
+ * and v7's skip-render flag drop out.
+ */
+function toFastStoreSections(resolved: unknown, contentType: string): FastStoreSection[] {
+	if (!Array.isArray(resolved)) return [];
 	return resolved
-		.filter(({ props }) => props[FASTSTORE_SKIP_RENDER] !== true)
-		.map((section) => {
-			const { [FASTSTORE_SKIP_RENDER]: _skipRender, ...data } = section.props;
-			const name = sectionName(section.component);
+		.filter(isDescriptor)
+		.filter(({ component, props }) => {
+			if (props[FASTSTORE_SKIP_RENDER] === true) return false;
+			return contentType === GLOBAL_SECTIONS_TYPE || !GLOBAL_ONLY_SECTIONS.has(sectionName(component));
+		})
+		.map(({ component, props }) => {
+			const name = sectionName(component);
+			const { [FASTSTORE_SKIP_RENDER]: _skipRender, ...data } = props;
 			return { $componentKey: name, data: applySectionDataDefaults(name, data), name };
 		});
 }
 
-function contentTypeFor(page: PageBlock): string | null {
-	if (page.__cms?.contentType) return page.__cms.contentType;
-	if (page.path && !page.path.startsWith(SYNTHETIC_PATH_PREFIX)) return page.path === '/' ? 'home' : 'landingPage';
-	return null;
+/** A page's content type, from its path: the declared field a site-editor save always keeps. */
+export function contentTypeOfPath(path: string): string | null {
+	if (!path.startsWith('/')) return null;
+	if (!path.startsWith(SYNTHETIC_PATH_PREFIX)) return path === '/' ? 'home' : 'landingPage';
+	return path.slice(SYNTHETIC_PATH_PREFIX.length).split('/')[0] || null;
+}
+
+/** The id FastStore addresses a page by: a template's FastStore document id, else its block name. */
+function docIdOf(name: string, path: string): string {
+	if (!path.startsWith(SYNTHETIC_PATH_PREFIX)) return name;
+	return path.slice(SYNTHETIC_PATH_PREFIX.length).split('/')[1] || name;
 }
 
 function settingsFor(block: PageBlock): Record<string, unknown> {
-	const settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
-	// `path` is the source of truth for the route, so the SEO slug handed to
-	// FastStore (canonical, og:url, ...) must mirror it — never a `seo.slug`
-	// that drifted from the real route (e.g. a page duplicated in the CMS).
-	// Synthetic system pages (pdp/plp/search templates, ...) are skipped: their
-	// path is an internal placeholder, not a canonical URL.
+	// `__settings` is FastStore's imported page settings; `seo` is what the editor's SEO form
+	// edits, so its fields win over the imported ones (otherwise an SEO edit never renders).
+	const imported = isRecord(block.__settings) ? block.__settings : {};
+	const settings: Record<string, unknown> = isRecord(block.seo)
+		? { ...imported, seo: { ...(isRecord(imported.seo) ? imported.seo : {}), ...block.seo } }
+		: imported;
+	// `path` is the route, so the SEO slug FastStore gets (canonical, og:url) mirrors it. Template
+	// pages are skipped: their path is an internal placeholder.
 	if (isRecord(settings.seo) && typeof block.path === 'string' && !block.path.startsWith(SYNTHETIC_PATH_PREFIX)) {
 		return { ...settings, seo: { ...settings.seo, slug: block.path } };
 	}
 	return settings;
 }
 
-function docIdFor(key: string, block: PageBlock): string {
-	return block.__cms?.documentId ?? block.__cms?.id ?? key;
-}
-
-function slugFor(block: PageBlock): string | null {
-	// `path` is the single source of truth for the route. `seo.slug` is a
-	// content field that can drift from `path` (e.g. a page duplicated in the
-	// CMS keeps the source page's slug), so it must not drive routing.
-	return typeof block.path === 'string' ? block.path : null;
-}
-
-type IndexedPage = {
-	block: PageBlock;
-	docId: string;
-	key: string;
-	slug: string | null;
-	type: string;
-};
-
-export type DecoCmsHandler = {
-	// `draftPointer` (a `?__draft=` token) resolves against a pulled draft
-	// snapshot instead of the published blocks; omitted/unresolvable → published.
-	// `matcherPath` is the storefront URL used to evaluate Match on site.globalSections
-	// (required for PLP templates that share one CMS doc across many slugs).
-	getEntryById(entryId: string, draftPointer?: string, matcherPath?: string): Promise<PageContent | null>;
-	getEntryBySlug(contentType: string, slug: string, draftPointer?: string): Promise<PageContent | null>;
-	listEntries(contentType: string, accountName: string, storeId: string, draftPointer?: string): Promise<EntriesList>;
-	// Swap the decofile in place without restarting the process. Used by the
-	// dev-only `.deco/blocks` watcher so edits are served immediately.
-	reload(blocks: Record<string, unknown>): void;
-};
-
-function normalizeMatcherPath(slugOrPath: string): string {
+function normalizeSlug(slugOrPath: string): string {
 	return slugOrPath.startsWith('/') ? slugOrPath : `/${slugOrPath}`;
 }
 
-/** Read `site.globalSections` from a blocks map (published or draft). */
-function readRawGlobalSections(blocks: Record<string, unknown>): unknown[] {
-	const siteEntry = Object.values(blocks).find(
-		(value) => isRecord(value) && value.__resolveType === SITE_APP_RESOLVE_TYPE,
-	);
-	const siteBlock = isRecord(siteEntry)
-		? (siteEntry as Record<string, unknown>)
-		: isRecord(blocks[SITE_BLOCK_ID])
-			? (blocks[SITE_BLOCK_ID] as Record<string, unknown>)
-			: undefined;
-	return Array.isArray(siteBlock?.globalSections) ? siteBlock!.globalSections : [];
+function errorMessage(error: DecoError): string {
+	return `${error.code} at ${JSON.stringify(error.path)}: ${error.message}`;
 }
 
-/** Build the CMS page index (by docId + ordered list) from a blocks map. */
-function indexPages(blocks: Record<string, unknown>): { byId: Map<string, IndexedPage>; pages: IndexedPage[] } {
-	const pages: IndexedPage[] = Object.entries(blocks)
-		.filter(([key, value]) => key.startsWith('pages-') && isRecord(value))
-		.map(([key, value]) => ({ key, block: value as PageBlock }))
-		.filter(({ block }) => contentTypeFor(block) !== null && typeof block.path === 'string')
-		.map(({ key, block }) => ({
-			block,
-			docId: docIdFor(key, block),
-			key,
-			slug: slugFor(block),
-			type: contentTypeFor(block)!,
-		}));
-	return { byId: new Map(pages.map((page) => [page.docId, page])), pages };
+/** What the index says about one page. */
+type IndexedPage = { docId: string; name: string; path: string; type: string };
+
+/** The global sections page `listEntries` answers when a revision has none (`STUDIO_BRIDGE_SECTION`). */
+const STUDIO_BRIDGE_PAGE: IndexedPage = {
+	docId: STUDIO_BRIDGE_PAGE_ID,
+	name: 'Deco Studio',
+	path: '',
+	type: GLOBAL_SECTIONS_TYPE,
+};
+
+/** One revision of the content (the release's, or a draft's), and what was resolved from it. */
+type View = {
+	byId: Map<string, IndexedPage>;
+	/** `<type> <path>` -> page. */
+	bySlug: Map<string, IndexedPage>;
+	/** Every page path, whatever its type. */
+	paths: Set<string>;
+	byType: Map<string, IndexedPage[]>;
+	hasSiteBlock: boolean;
+	docs: Map<string, Promise<ResolvedDoc>>;
+	globalSections: Promise<FastStoreSection[]> | null;
+};
+
+/** What one call reads with: the view of its revision, and the SDK client it resolves bodies with. */
+type Read = { view: View; client: DecoClient };
+
+export type DecoCmsHandler = {
+	getEntryById(entryId: string, draftPointer?: string | null, slug?: string): Promise<PageContent | null>;
+	getEntryBySlug(contentType: string, slug: string, draftPointer?: string | null): Promise<PageContent | null>;
+	listEntries(
+		contentType: string,
+		accountName: string,
+		storeId: string,
+		draftPointer?: string | null,
+	): Promise<EntriesList>;
+};
+
+/** Views kept per process: the current release and the one before it, plus a few drafts. */
+const MAX_RELEASE_VIEWS = 2;
+const MAX_DRAFT_VIEWS = 3;
+/**
+ * One preview load asks for a draft many times at once (the page, then Next's data prefetch of
+ * every link on it). A draft is read once per pointer for this long, in flight included, a failed
+ * read too, before anything is fetched again; a save moves the pointer, so the next load reads the
+ * new draft.
+ */
+const DRAFT_VIEW_TTL_MS = 5_000;
+/** How long a page (or the global sections) that failed to resolve is answered from memory. */
+let failedReadRetryMs = 5_000;
+
+/** Test hook: how long a failed resolve is remembered. */
+export const setFailedReadRetryMs = (ms?: number): void => {
+	failedReadRetryMs = ms ?? 5_000;
+};
+
+/** Drops `promise` from where it is kept once it rejects, after `failedReadRetryMs`. */
+function forgetFailure<T>(promise: Promise<T>, forget: () => void): void {
+	promise.catch(() => {
+		const timer = setTimeout(forget, failedReadRetryMs);
+		(timer as { unref?: () => void }).unref?.();
+	});
 }
 
-/** Register the section stubs the runtime needs to resolve a blocks map (global, additive). */
-function registerSectionsFor(runtime: DecoRuntime, runtimeBlocks: Record<string, unknown>): void {
-	const sectionKeys = collectSectionKeys(runtimeBlocks);
-	runtime.registerSections(
-		Object.fromEntries(Array.from(sectionKeys).map((key) => [key, async () => ({ default: () => null })])),
-	);
-}
+export function createDecoCmsHandler(cms: DecoCms): DecoCmsHandler {
+	const releaseViews = new Map<string, Promise<View>>();
+	const draftReads = new Map<string, { at: number; read: Promise<Read> }>();
 
-export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, runtime: DecoRuntime): DecoCmsHandler {
-	// A resolution "view" over one blocks map: the page index, a memoised
-	// resolve cache, raw `site.globalSections`, and — for a draft — the override
-	// those resolves run inside. The published view resolves against the global
-	// decofile (`override: null`); each draft view resolves inside
-	// `withBlocksOverride` so it never races concurrent published traffic.
-	type View = {
-		byId: Map<string, IndexedPage>;
-		cache: Map<string, Promise<ResolvedDoc>>;
-		/** Per storefront path — Match on global sections depends on the URL. */
-		globalSectionsByPath: Map<string, Promise<FastStoreSection[]>>;
-		rawGlobalSections: unknown[];
-		// The blocks map this view resolves against. For a draft view it is also
-		// the override that resolution runs inside; for published, resolution
-		// reads the global decofile and `override` is null.
-		override: Record<string, unknown> | null;
-		pages: IndexedPage[];
-		runtimeBlocks: Record<string, unknown>;
-	};
-
-	const makeView = (blocks: Record<string, unknown>, asOverride: boolean): View => {
-		const rawGlobalSections = readRawGlobalSections(blocks);
-		registerSectionsFor(runtime, blocks);
-		const { byId, pages } = indexPages(blocks);
-		return {
-			byId,
-			cache: new Map(),
-			globalSectionsByPath: new Map(),
-			rawGlobalSections,
-			override: asOverride ? blocks : null,
-			pages,
-			runtimeBlocks: blocks,
+	const buildView = async (client: DecoClient): Promise<View> => {
+		// The index alone: names, types and paths of every saved block, no body read.
+		const [entries, error] = await client.entries();
+		if (error) throw new Error(`Deco index could not be read: ${errorMessage(error)}`);
+		const view: View = {
+			byId: new Map(),
+			bySlug: new Map(),
+			paths: new Set(),
+			byType: new Map(),
+			hasSiteBlock: false,
+			docs: new Map(),
+			globalSections: null,
 		};
-	};
-
-	// `published` is reassigned on every reload; the read paths below capture it
-	// fresh through `getView` so a swap takes effect on the next call.
-	let published: View;
-
-	const applyBlocks = (blocks: Record<string, unknown>): void => {
-		published = makeView(blocks, false);
-		// The published view resolves against the global decofile.
-		runtime.setBlocks(published.runtimeBlocks);
-	};
-
-	// Draft views are cached per pointer and bounded — a decofile is routinely
-	// multi-megabyte, so an unbounded map would grow with every branch head.
-	const MAX_DRAFT_VIEWS = 3;
-	const draftViews = new Map<string, View>();
-
-	applyBlocks(initialBlocks);
-
-	// Resolve the view a request targets: the published one, or a draft pulled
-	// from the pointer. A pointer that cannot be resolved (disabled, disallowed
-	// host, unreachable) degrades to published rather than breaking the page.
-	const getView = async (draftPointer?: string): Promise<View> => {
-		if (!draftPointer) return published;
-		const cached = draftViews.get(draftPointer);
-		if (cached) return cached;
-		const draftBlocks = await resolveDraftDecofile({ pointer: draftPointer });
-		if (!draftBlocks) return published;
-		const view = makeView(draftBlocks, true);
-		draftViews.set(draftPointer, view);
-		while (draftViews.size > MAX_DRAFT_VIEWS) {
-			const oldest = draftViews.keys().next().value;
-			if (oldest === undefined) break;
-			draftViews.delete(oldest);
+		for (const entry of entries) {
+			if (entry.name === SITE_BLOCK) view.hasSiteBlock = true;
+			if (entry.type !== 'page' || typeof entry.path !== 'string') continue;
+			const type = contentTypeOfPath(entry.path);
+			if (!type) continue;
+			const page: IndexedPage = {
+				docId: docIdOf(entry.name, entry.path),
+				name: entry.name,
+				path: entry.path,
+				type,
+			};
+			view.byId.set(page.docId, page);
+			const slugKey = `${type} ${entry.path}`;
+			// Entries come in code-unit order of name, so the same page wins a path conflict everywhere.
+			if (!view.bySlug.has(slugKey)) view.bySlug.set(slugKey, page);
+			view.paths.add(entry.path);
+			view.byType.set(type, [...(view.byType.get(type) ?? []), page]);
 		}
 		return view;
 	};
 
-	// Resolve a page path against a view — inside the draft override when set,
-	// against the global decofile otherwise.
-	const resolvePath = (view: View, path: string): Promise<DecoPageResult | null> =>
-		view.override
-			? runtime.withBlocksOverride(view.override, () => runtime.resolveDecoPage(path))
-			: runtime.resolveDecoPage(path);
-
-	/**
-	 * Resolve `site.globalSections` for one storefront path. Multivariate Match
-	 * (pathname / multi / …) sees `matcherCtx.path === pagePath`, so a section
-	 * configured for `/dia-das-criancas` and `/infantil` appears on both and
-	 * nowhere else — without duplicating the block onto Category + landing.
-	 */
-	const resolveGlobalSectionsForPath = (view: View, pagePath: string): Promise<FastStoreSection[]> => {
-		if (!view.rawGlobalSections.length) return Promise.resolve([]);
-		const path = normalizeMatcherPath(pagePath);
-		const cached = view.globalSectionsByPath.get(path);
-		if (cached) return cached;
-
-		const matcherCtx: DecoMatcherContext = {
-			path,
-			// Origin is arbitrary — built-in pathname matchers use `path` only;
-			// queryString/host matchers need a parseable absolute URL.
-			url: `https://store.local${path}`,
-		};
-
-		const resolving = (async () => {
-			const run = () => runtime.resolvePageSections(view.rawGlobalSections, matcherCtx);
-			const resolved = view.override ? await runtime.withBlocksOverride(view.override, run) : await run();
-			return toFastStoreSections(resolved);
-		})();
-		view.globalSectionsByPath.set(path, resolving);
-		return resolving;
+	const remember = <K, V>(map: Map<K, V>, key: K, value: V, max: number): void => {
+		map.set(key, value);
+		while (map.size > max) map.delete(map.keys().next().value as K);
 	};
 
-	const resolveDoc = (view: View, page: IndexedPage): Promise<ResolvedDoc> => {
-		const cached = view.cache.get(page.key);
-		if (cached) return cached;
+	// A client per call, as the SDK expects (it pins the index the call started with; a body that
+	// failed to load is retried by the next call's client). The view is shared per revision. The
+	// gate answers a failed index read from memory while it backs off.
+	const releaseRead = async (): Promise<Read> => {
+		const client = await releaseClient(cms);
+		const revision = await client.revision();
+		let view = releaseViews.get(revision);
+		if (!view) {
+			view = buildView(client);
+			remember(releaseViews, revision, view, MAX_RELEASE_VIEWS);
+			view.catch(() => releaseViews.get(revision) === view && releaseViews.delete(revision));
+		}
+		return { view: await view, client };
+	};
 
-		const resolving = (async () => {
-			const { block, docId, key, slug, type } = page;
-			const result = await resolvePath(view, block.path!);
-			if (!result || result.blockKey !== key) {
-				throw new Error(
-					`Deco page resolution mismatch for ${JSON.stringify(key)} at ${JSON.stringify(block.path)}: ${JSON.stringify(result?.blockKey ?? null)}`,
+	// Looked up before anything is fetched: the draft's folder and its release check are read once
+	// per pointer and TTL, not once per content call.
+	const draftRead = (pointer: string): Promise<Read> => {
+		const now = Date.now();
+		draftReads.forEach((entry, key) => now - entry.at > DRAFT_VIEW_TTL_MS && draftReads.delete(key));
+		const held = draftReads.get(pointer);
+		if (held) return held.read;
+		const read = (async (): Promise<Read> => {
+			const client = cms.forDraft(pointer);
+			await client.revision();
+			return { view: await buildView(client), client };
+		})();
+		// Kept for the TTL even when it fails: a missing or broken draft costs one read per pause.
+		remember(draftReads, pointer, { at: now, read }, MAX_DRAFT_VIEWS);
+		return read;
+	};
+
+	// What a call reads: the release, or the draft a pointer names. A draft that can't load
+	// (expired, deleted, unreachable) renders the release, as v7 did, rather than an error.
+	const read = async (draftPointer?: string | null): Promise<Read> => {
+		if (draftPointer) {
+			try {
+				return await draftRead(draftPointer);
+			} catch (error) {
+				console.warn(
+					'[deco-cms] draft could not load; serving the release:',
+					(error as Error)?.message ?? error,
 				);
 			}
+		}
+		return releaseRead();
+	};
 
-			state.resolvedDocuments++;
-			const settings = settingsFor(block);
-			// Page body only — global sections are composed per request path in
-			// `composePageContent` so Match rules can differ across PLP slugs that
-			// share one CMS document.
-			const sections = toFastStoreSections(result.resolvedSections);
+	/**
+	 * A page's sections, resolved one by one from the saved page (references expanded, nothing run):
+	 * a section that fails (a deleted saved block it references, a type the code doesn't have yet)
+	 * is logged and left out, and the rest of the page renders, as on v7. Resolving the page whole
+	 * would fail it, and the header or footer would fail every page. `skip` leaves sections out
+	 * before resolving them. No body is fetched here: the expanded page holds them all.
+	 */
+	const resolveSections = async (
+		client: DecoClient,
+		value: unknown,
+		where: string,
+		skip?: (type: string) => boolean,
+	): Promise<unknown[]> => {
+		if (!Array.isArray(value)) {
+			// A list chosen by a variant: resolved as one block.
+			if (!isRecord(value)) return [];
+			const [resolved, error] = await client.resolve(value);
+			if (error) console.error(`[deco-cms] ${where}: sections left out: ${errorMessage(error)}`);
+			return Array.isArray(resolved) ? resolved : [];
+		}
+		return Promise.all(
+			value.map(async (item, index) => {
+				if (isRecord(item) && typeof item.__resolveType === 'string' && skip?.(item.__resolveType)) return null;
+				const [resolved, error] = await client.resolve(item);
+				if (!error) return resolved;
+				console.error(`[deco-cms] ${where}: sections[${index}] left out: ${errorMessage(error)}`);
+				return null;
+			}),
+		);
+	};
 
+	/** The header and footer every page lists render from the global sections only. */
+	const globalOnlyOutside =
+		(contentType: string) =>
+		(type: string): boolean =>
+			contentType !== GLOBAL_SECTIONS_TYPE && GLOBAL_ONLY_SECTIONS.has(sectionName(type));
+
+	/** `site.globalSections`: one explicitly named config block, resolved once per revision. */
+	const resolveGlobalSections = ({ view, client }: Read): Promise<FastStoreSection[]> => {
+		if (!view.hasSiteBlock) return Promise.resolve([]);
+		if (!view.globalSections) {
+			const resolving = client
+				.resolve<{ globalSections?: unknown }>(SITE_BLOCK, { run: false })
+				.then(async ([value, error]) => {
+					if (error) throw new Error(`Deco global sections failed to resolve: ${errorMessage(error)}`);
+					const sections = await resolveSections(client, value?.globalSections, SITE_BLOCK);
+					return toFastStoreSections(sections, GLOBAL_SECTIONS_TYPE);
+				});
+			view.globalSections = resolving;
+			forgetFailure(resolving, () => view.globalSections === resolving && (view.globalSections = null));
+		}
+		return view.globalSections;
+	};
+
+	const resolveDoc = ({ view, client }: Read, page: IndexedPage): Promise<ResolvedDoc> => {
+		const cached = view.docs.get(page.name);
+		if (cached) return cached;
+		const resolving = (async () => {
+			// The saved page with its references expanded (its blocks fetched in one wave, nothing
+			// run): its settings (FastStore's imported `__settings`, the SEO form), then its sections.
+			const [raw, failure] = await client.resolve<PageBlock>(page.name, { run: false });
+			if (failure) {
+				throw new Error(
+					`Deco page ${JSON.stringify(page.name)} at ${JSON.stringify(page.path)} failed to resolve: ${errorMessage(failure)}`,
+				);
+			}
+			const block = isRecord(raw) ? (raw as PageBlock) : {};
+			// A page still saving its SEO as a v7 section (`website/sections/Seo/SeoV2.tsx`) gets its fields.
+			let seo = block.seo;
+			if (isRecord(seo) && typeof seo.__resolveType === 'string') {
+				const [resolved, error] = await client.resolve<Record<string, unknown>>(seo);
+				if (error) console.error(`[deco-cms] ${page.name}: seo left out: ${errorMessage(error)}`);
+				seo = isRecord(resolved) ? resolved : undefined;
+			}
+			const sections = await resolveSections(client, block.sections, page.name, globalOnlyOutside(page.type));
 			return {
-				id: docId,
-				name: block.name ?? key,
-				sections,
-				settings,
-				slug,
-				sourceOrder: block.__cms?.sourceOrder ?? Number.MAX_SAFE_INTEGER,
-				type,
+				id: page.docId,
+				name: typeof block.name === 'string' ? block.name : page.name,
+				sections: toFastStoreSections(sections, page.type),
+				settings: settingsFor({ ...block, seo, path: page.path }),
+				slug: page.path,
+				type: page.type,
 			};
 		})();
-		view.cache.set(page.key, resolving);
+		view.docs.set(page.name, resolving);
+		// A failed resolve is kept a few seconds, then the next request tries again.
+		forgetFailure(resolving, () => view.docs.get(page.name) === resolving && view.docs.delete(page.name));
 		return resolving;
 	};
 
-	const toEntry = (doc: ResolvedDoc, accountName: string, storeId: string): ContentEntry => ({
-		account: accountName,
-		createdAt: STATIC_TIMESTAMP,
-		createdBy: 'deco-cms',
-		id: doc.id,
-		name: doc.name,
-		slug: doc.slug ?? '',
-		storeId,
-		updatedAt: STATIC_TIMESTAMP,
-		updatedBy: 'deco-cms',
-	});
-
-	const composePageContent = async (view: View, doc: ResolvedDoc, matcherPath: string): Promise<PageContent> => {
-		const globalSections = await resolveGlobalSectionsForPath(view, matcherPath);
+	const composePageContent = async (current: Read, doc: ResolvedDoc): Promise<PageContent> => {
+		const globalSections = await resolveGlobalSections(current);
 		return {
 			id: doc.id,
 			name: doc.name,
-			sections: [...noIndexSectionsFor(doc.settings), ...globalSections, ...doc.sections],
+			sections: [
+				...noIndexSectionsFor(doc.settings),
+				...globalSections,
+				...doc.sections,
+				...(doc.type === GLOBAL_SECTIONS_TYPE ? [STUDIO_BRIDGE_SECTION] : []),
+			],
 			settings: doc.settings,
 			status: 'published',
 			type: doc.type,
@@ -568,127 +564,154 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		contentType: string,
 		accountName: string,
 		storeId: string,
-		draftPointer?: string,
+		draftPointer?: string | null,
 	): Promise<EntriesList> => {
-		const view = await getView(draftPointer);
-		const docs = (
-			await Promise.all(
-				view.pages.filter((page) => page.type === contentType).map((page) => resolveDoc(view, page)),
-			)
-		).sort((left, right) => left.sourceOrder - right.sourceOrder);
-		const entries = docs.map((doc) => toEntry(doc, accountName, storeId));
+		// From the index alone: FastStore then asks for the entries it needs, one by one.
+		const { view } = await read(draftPointer);
+		const pages =
+			view.byType.get(contentType) ?? (contentType === GLOBAL_SECTIONS_TYPE ? [STUDIO_BRIDGE_PAGE] : []);
+		const entries = pages.map(
+			(page): ContentEntry => ({
+				account: accountName,
+				createdAt: STATIC_TIMESTAMP,
+				createdBy: 'deco-cms',
+				id: page.docId,
+				name: page.name,
+				// As v7 listed them: the page's path, a template's synthetic one included.
+				slug: page.path,
+				storeId,
+				updatedAt: STATIC_TIMESTAMP,
+				updatedBy: 'deco-cms',
+			}),
+		);
 		return { entries, hasNextPage: false, totalItems: entries.length };
 	};
 
-	const getEntryById = async (
-		entryId: string,
-		draftPointer?: string,
-		matcherPath?: string,
-	): Promise<PageContent | null> => {
-		const view = await getView(draftPointer);
-		const page = view.byId.get(entryId);
+	const getEntryById = async (entryId: string, draftPointer?: string | null): Promise<PageContent | null> => {
+		const current = await read(draftPointer);
+		const page = current.view.byId.get(entryId);
+		if (!page && entryId === STUDIO_BRIDGE_PAGE_ID && !current.view.byType.get(GLOBAL_SECTIONS_TYPE)?.length) {
+			return {
+				id: STUDIO_BRIDGE_PAGE_ID,
+				name: 'Deco Studio',
+				sections: [STUDIO_BRIDGE_SECTION],
+				settings: {},
+				status: 'published',
+				type: GLOBAL_SECTIONS_TYPE,
+				versionId: null,
+			};
+		}
 		if (!page) return null;
-		const doc = await resolveDoc(view, page);
-		const pathForMatchers = matcherPath ?? doc.slug ?? page.block.path ?? '/';
-		return composePageContent(view, doc, pathForMatchers);
+		return composePageContent(current, await resolveDoc(current, page));
 	};
 
 	const getEntryBySlug = async (
 		contentType: string,
 		slug: string,
-		draftPointer?: string,
+		draftPointer?: string | null,
 	): Promise<PageContent | null> => {
-		const view = await getView(draftPointer);
-		const normalized = normalizeMatcherPath(slug);
-		const page = view.pages.find((candidate) => candidate.type === contentType && candidate.slug === normalized);
-		if (page) {
-			const doc = await resolveDoc(view, page);
-			return composePageContent(view, doc, normalized);
-		}
+		const current = await read(draftPointer);
+		const normalized = normalizeSlug(slug);
+		const page = current.view.bySlug.get(`${contentType} ${normalized}`);
+		if (page) return composePageContent(current, await resolveDoc(current, page));
 
-		// A CMS page of another type already owns this slug (e.g. a landing at `/1234`).
-		// Never synthesize a cluster PLP over it — FastStore asked for `contentType` and
-		// missed; stealing the route would hide the editor's page.
-		if (view.pages.some((candidate) => candidate.slug === normalized)) return null;
+		// A CMS page of another type already owns this slug: never synthesize over it.
+		if (current.view.paths.has(normalized)) return null;
 
-		// No CMS page at this slug. If it's a bare numeric path (a legacy VTEX product-cluster
-		// URL), synthesize a cluster PLP so it renders instead of 404ing — but only when VTEX
-		// actually has that collection (empty IS breadcrumb ⇒ not a cluster, stay 404 so a
-		// future `/1234` landing page is not confused with a collection). Only landing-page
-		// lookups synthesize; `plp`/`pdp`/collection resolution is untouched. Global sections
-		// are prepended just like `composePageContent` does for real pages (header/footer come
-		// from the core's own global-sections injection).
 		const cluster = contentType === 'landingPage' ? CLUSTER_SLUG_RE.exec(normalized) : null;
-		if (cluster) {
-			const clusterId = cluster[1];
-			const clusterName = await resolveClusterName(clusterId);
-			if (!clusterName) return null;
-
-			const globalSections = await resolveGlobalSectionsForPath(view, normalized);
-			return {
-				id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
-				name: clusterName,
-				sections: [...globalSections, ...clusterLandingSections(clusterId, clusterName)],
-				settings: { seo: { slug: normalized, title: clusterName } },
-				status: 'published',
-				type: 'landingPage',
-				versionId: null,
-			};
-		}
-		return null;
+		if (!cluster) return null;
+		const clusterId = cluster[1];
+		const clusterName = await resolveClusterName(clusterId);
+		if (!clusterName) return null;
+		const globalSections = await resolveGlobalSections(current);
+		return {
+			id: `${CLUSTER_PAGE_ID_PREFIX}${clusterId}`,
+			name: clusterName,
+			sections: [...globalSections, ...clusterLandingSections(clusterId, clusterName)],
+			settings: { seo: { slug: normalized, title: clusterName } },
+			status: 'published',
+			type: 'landingPage',
+			versionId: null,
+		};
 	};
 
-	return { getEntryById, getEntryBySlug, listEntries, reload: applyBlocks };
+	return { getEntryById, getEntryBySlug, listEntries };
 }
 
 // FastStore v4 reads page content through a `@vtex/client-cp` (`ClientCP`) instance created in
-// `@faststore/core/src/server/content/service.ts`. Patching the prototype re-points every call —
-// `getEntry`, `getEntryBySlug`, `listEntries` (Data Plane) and their preview counterparts — at the
-// local decofile instead of the remote CP. `ClientCP` fetches over axios (not `globalThis.fetch`),
-// so this prototype patch is the interception point; the client is a module singleton, and a
-// prototype patch applies retroactively even if the instance was already constructed.
-function patchClientCP(handler: DecoCmsHandler): void {
+// `@faststore/core/src/server/content/service.ts`. Patching the prototype re-points every call
+// (`getEntry`, `getEntryBySlug`, `listEntries` and their preview counterparts) at the CMS. A
+// prototype patch applies even if the instance was already constructed.
+function patchClientCP(handler: DecoCmsHandler, runtime: DecoRuntime): void {
 	// eslint-disable-next-line @typescript-eslint/no-require-imports
 	const imported = require('@vtex/client-cp') as
-		{ default?: { prototype: Record<PropertyKey, unknown> } } | { prototype: Record<PropertyKey, unknown> };
-	const importedDefault = (imported as { default?: { prototype: Record<PropertyKey, unknown> } }).default;
-	const ClientCP = importedDefault ?? (imported as { prototype: Record<PropertyKey, unknown> });
-	const prototype = ClientCP.prototype as Record<PropertyKey, unknown>;
+		| { default?: { prototype: Record<PropertyKey, unknown> } }
+		| { prototype: Record<PropertyKey, unknown> };
+	const ClientCP =
+		(imported as { default?: { prototype: Record<PropertyKey, unknown> } }).default ??
+		(imported as { prototype: Record<PropertyKey, unknown> });
+	const prototype = ClientCP.prototype;
 	if (prototype[CLIENT_PATCH_KEY]) return;
 
+	// `service.ts` treats a message matching /\b404\b/ as "content not found" and renders, and caches,
+	// the page without it. Only a page the release doesn't have is that; any other failure (the
+	// CDN unreachable, a body that failed to load) must stay an error, so Next keeps the last good
+	// page and the next request tries again.
 	const notFound = (what: string): Error =>
-		// `service.ts` treats a message containing `404` as "content not found" and warns
-		// instead of crashing the page — matching the real Data Plane's 404 behaviour.
-		new Error(`Deco CMS adapter: 404 not found (${what})`);
+		Object.assign(new Error(`Deco CMS adapter: 404 not found (${what})`), { [NOT_FOUND]: true });
+	const unavailable = (error: unknown): Error =>
+		error instanceof Error && (error as Error & { [NOT_FOUND]?: boolean })[NOT_FOUND]
+			? error
+			: new Error(
+					`Deco CMS adapter: content unavailable: ${String((error as Error)?.message ?? error).replace(/\b(\d{3})\b/g, 'HTTP_$1')}`,
+					{ cause: error },
+				);
 
-	// Fast Preview: the Next route-module patch (deco-draft-next-patch.ts) hands
-	// the `?__draft=` pointer to `@faststore/core` as `previewData.releaseId`,
-	// which the content service forwards as `branchId`. When it parses as a draft
-	// pointer, resolve against the pulled draft snapshot; otherwise (a real branch
-	// id, or none) serve the published content the plain Data Plane calls return.
-	const draftPointerOf = ({ branchId }: EntryPathParams): string | undefined =>
-		branchId && parseDraftPointer(branchId) ? branchId : undefined;
+	// Draft preview: FastStore's request proxy (deco-draft-proxy.ts) hands a pointer the CMS
+	// accepted for the request's host to FastStore as signed `previewData.releaseId`, which the
+	// content service forwards as `branchId`. Anything else, a draft of another Studio site
+	// included, reads the release.
+	const draftPointerOf = ({ branchId }: EntryPathParams): string | null =>
+		branchId && isOwnDraftPointer(branchId, runtime) ? branchId : null;
 
+	// FastStore's redirect matcher runs synchronously after a page's content reads: on a cold
+	// process, the first reads wait for the redirect rules too (src/server/deco-redirects.ts).
 	const listEntries = async (params: EntryPathParams): Promise<EntriesList> => {
-		state.clientCalls++;
-		const { accountName, contentType, storeId } = params;
-		return handler.listEntries(contentType, accountName, storeId, draftPointerOf(params));
+		await redirectsLoaded();
+		try {
+			return await handler.listEntries(
+				params.contentType,
+				params.accountName,
+				params.storeId,
+				draftPointerOf(params),
+			);
+		} catch (error) {
+			throw unavailable(error);
+		}
 	};
 
 	const getEntry = async (params: EntryPathParams): Promise<PageContent> => {
-		state.clientCalls++;
-		const page = params.entryId
-			? await handler.getEntryById(params.entryId, draftPointerOf(params), params.slug)
-			: null;
+		await redirectsLoaded();
+		let page: PageContent | null;
+		try {
+			page = params.entryId ? await handler.getEntryById(params.entryId, draftPointerOf(params)) : null;
+		} catch (error) {
+			throw unavailable(error);
+		}
 		if (!page) throw notFound(`entry ${params.entryId}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
 
 	const getEntryBySlug = async (params: EntryPathParams): Promise<PageContent> => {
-		state.clientCalls++;
-		const page = params.slug
-			? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
-			: null;
+		await redirectsLoaded();
+		let page: PageContent | null;
+		try {
+			page = params.slug
+				? await handler.getEntryBySlug(params.contentType, params.slug, draftPointerOf(params))
+				: null;
+		} catch (error) {
+			throw unavailable(error);
+		}
 		if (!page) throw notFound(`slug ${params.slug}`);
 		return params.contentType === 'plp' && params.slug ? trimUrlMatchedLists(page, params.slug) : page;
 	};
@@ -702,204 +725,16 @@ function patchClientCP(handler: DecoCmsHandler): void {
 	prototype[CLIENT_PATCH_KEY] = true;
 }
 
-// Mirrors scripts/deco/build-runtime.ts: each `.deco/blocks/<id>.json` file is
-// one block, keyed by the URI-decoded stem. Kept in sync by hand because that
-// script is a build tool and must not be pulled into the server bundle.
-function blockIdFromFilename(filename: string): string {
-	const stem = filename.replace(/\.json$/, '');
-	try {
-		return decodeURIComponent(stem);
-	} catch {
-		return stem;
-	}
-}
-
-// Locate the source `.deco/blocks` the developer edits. FastStore dev copies the
-// store into `.faststore/` and may run from there, so strip that segment and
-// also walk up from cwd as a fallback. Never watch a copy under `.faststore`.
-function resolveBlocksDir(): string | null {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const fs = require('node:fs') as typeof import('node:fs');
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const path = require('node:path') as typeof import('node:path');
-	const cwd = process.cwd();
-	const candidates = [path.join(cwd.split(`${path.sep}.faststore`)[0], '.deco', 'blocks')];
-	let dir = cwd;
-	for (let depth = 0; depth < 8; depth++) {
-		candidates.push(path.join(dir, '.deco', 'blocks'));
-		const parent = path.dirname(dir);
-		if (parent === dir) break;
-		dir = parent;
-	}
-	for (const candidate of candidates) {
-		if (candidate.includes(`${path.sep}.faststore${path.sep}`)) continue;
-		try {
-			if (fs.statSync(candidate).isDirectory()) return candidate;
-		} catch {
-			// candidate does not exist — try the next one
-		}
-	}
-	return null;
-}
-
-function readBlocksFromDir(blocksDir: string): Record<string, unknown> {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const fs = require('node:fs') as typeof import('node:fs');
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const path = require('node:path') as typeof import('node:path');
-	const files = fs
-		.readdirSync(blocksDir)
-		.filter((filename) => filename.endsWith('.json'))
-		.sort();
-	return Object.fromEntries(
-		files.map((filename) => [
-			blockIdFromFilename(filename),
-			JSON.parse(fs.readFileSync(path.join(blocksDir, filename), 'utf8')),
-		]),
-	);
-}
-
-// Dev-only live-reload channel. Edited blocks are served fresh from memory (see the watcher
-// below), so the browser only needs to be told to re-request. Rather than force a webpack
-// recompile — slow, because touching any module in the section barrel's graph rebuilds
-// ~2000 modules — we push a Server-Sent Event from a tiny side-port HTTP server that a
-// dev-only client script (src/components/dev/deco-live-reload.ts) listens to. Returns a
-// `notify` that tells every connected browser to reload.
-function startLiveReloadServer(): () => void {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const http = require('node:http') as typeof import('node:http');
-	const clients = new Set<import('node:http').ServerResponse>();
-	// Derive the port from what FastStore serves on so parallel workspaces (each with its own
-	// PORT) never collide; the client derives the same `+ 1` from `window.location.port`.
-	const port = Number(process.env.PORT ?? 3000) + 1;
-
-	const server = http.createServer((req, res) => {
-		res.setHeader('Access-Control-Allow-Origin', '*');
-		if (!req.url?.startsWith('/deco-live-reload')) {
-			res.writeHead(404).end();
-			return;
-		}
-		res.writeHead(200, {
-			'Cache-Control': 'no-cache, no-transform',
-			Connection: 'keep-alive',
-			'Content-Type': 'text/event-stream',
-		});
-		res.write('retry: 1000\n\n');
-		clients.add(res);
-		req.on('close', () => clients.delete(res));
-	});
-	server.on('error', (error) => console.error('[deco-cms] live-reload server error:', error));
-	server.listen(port, () => console.log(`[deco-cms] live-reload SSE listening on :${port}`));
-	// The dev server keeps the event loop alive; don't hold it open on this socket's account.
-	server.unref();
-
-	return () => {
-		clients.forEach((res) => res.write('data: reload\n\n'));
-	};
-}
-
-// Rewrite `.deco/blocks.gen.json` from the just-read source blocks. The Deco CMS editor (a
-// separate Vite app) reads this file, so it must stay in sync as content is edited. Crucially
-// this no longer touches the Next webpack graph: the Next build bundles the sibling
-// `src/server/vendor/deco-blocks.json` (its own generated file), NOT this one — so writing it
-// costs a Vite HMR in the CMS but no Next recompile. Mirrors build-runtime.ts's prettier
-// formatting so the file matches byte-for-byte and does not churn. Best-effort: a write failure
-// only means the CMS editor lags the in-memory blocks until the next `deco:runtime`.
-async function writeBlocksGen(blocksDir: string, blocks: Record<string, unknown>): Promise<void> {
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const fs = require('node:fs') as typeof import('node:fs');
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const path = require('node:path') as typeof import('node:path');
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const prettier = require('prettier') as typeof import('prettier');
-	const genFile = path.join(blocksDir, '..', 'blocks.gen.json');
-	const formatted = await prettier.format(JSON.stringify(blocks), {
-		...(await prettier.resolveConfig(genFile)),
-		parser: 'json',
-	});
-	fs.writeFileSync(genFile, formatted);
-}
-
-function startBlocksWatcher(handler: DecoCmsHandler): void {
-	// Dev only: `faststore dev` sets NODE_ENV=development, build/start set
-	// production, and unit tests never match — so no watcher leaks in those.
-	if (process.env.NODE_ENV !== 'development') return;
-	const blocksDir = resolveBlocksDir();
-	if (!blocksDir) {
-		console.warn('[deco-cms] could not locate .deco/blocks; live reload disabled');
-		return;
-	}
-
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const fs = require('node:fs') as typeof import('node:fs');
-	const notifyBrowser = startLiveReloadServer();
-	let timer: ReturnType<typeof setTimeout> | null = null;
-	const reload = (): void => {
-		if (timer) clearTimeout(timer);
-		// Debounce: an editor save can emit several events, and coalescing also
-		// avoids reading a block mid-write (a bad parse just logs and retries).
-		timer = setTimeout(() => {
-			try {
-				const blocks = readBlocksFromDir(blocksDir);
-				handler.reload(blocks);
-				// Page content is now fresh in memory — tell the browser to re-request right away.
-				// This is a cheap SSE ping, not a webpack recompile (the old per-save rewrite of the
-				// bundled blocks.gen.json is what cost ~6s; it no longer touches the Next bundle).
-				notifyBrowser();
-				// Keep `.deco/blocks.gen.json` in sync for the Deco CMS editor (a separate Vite app
-				// that reads it). Async/best-effort so it never blocks the reload above.
-				void writeBlocksGen(blocksDir, blocks).catch((error) =>
-					console.error('[deco-cms] could not sync blocks.gen.json for the CMS editor:', error),
-				);
-				console.log(`[deco-cms] reloaded ${Object.keys(blocks).length} block(s) after change`);
-			} catch (error) {
-				console.error('[deco-cms] block reload failed; keeping previous content:', error);
-			}
-		}, 150);
-	};
-
-	// `persistent: false` keeps the watcher from holding the process open on its
-	// own; it lives as long as the dev server does.
-	const watcher = fs.watch(blocksDir, { persistent: false }, () => reload());
-	watcher.on('error', (error) => console.error('[deco-cms] block watcher error:', error));
-	console.log(`[deco-cms] watching ${blocksDir} for live block edits`);
-}
-
+/** Install the adapter once per process (src/components/index.tsx calls it on the server). */
 export function installDecoCmsAdapter(): void {
-	const globalState = globalThis as typeof globalThis & Record<string, unknown>;
+	const globalState = globalThis as typeof globalThis & Record<PropertyKey, unknown>;
 	if (globalState[INSTALL_KEY]) return;
-
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const runtime = require('./vendor/deco-cms.cjs') as DecoRuntime;
-	// `vendor/deco-blocks.json` is generated by `deco:runtime` from `.deco/blocks/*.json` (see
-	// build-runtime.ts). It is a real file — NOT a symlink to `.deco/blocks.gen.json` — so the
-	// dev watcher can keep that gen file in sync for the CMS editor without changing this
-	// bundled module (which would force a Next recompile). This static require bundles the
-	// blocks into the server build, resolving in both the source tree and FastStore's copy.
-	// eslint-disable-next-line @typescript-eslint/no-require-imports
-	const blocks = require('./vendor/deco-blocks.json') as Record<string, unknown>;
-	const handler = createDecoCmsHandler(blocks, runtime);
-	globalState[HANDLER_KEY] = handler;
-
-	patchClientCP(handler);
-	// Teach Next's Pages Router to honour `?__draft=` (bypass the SSG cache and
-	// hand the pointer to the client patch above). Best-effort — a failure just
-	// leaves fast preview off, never breaks published rendering.
-	patchNextPreviewForDraft();
+	const runtime = decoRuntime();
+	// `createCMS` keeps one instance per site and process: the index and every block body are
+	// held once, whoever reads them (pages, redirects, the draft proxy).
+	const cms = decoCms();
+	patchClientCP(createDecoCmsHandler(cms), runtime);
+	installRedirects(cms, runtime);
 	globalState[INSTALL_KEY] = true;
-	console.log(`[deco-cms] serving FastStore Content Platform from ${Object.keys(blocks).length} block file(s)`);
-	startBlocksWatcher(handler);
-}
-
-// Swap the served decofile in place. Exposed for the watcher's own reload path
-// and for tests that assert edits take effect without reinstalling the adapter.
-export function reloadDecoCmsBlocks(blocks: Record<string, unknown>): void {
-	const globalState = globalThis as typeof globalThis & Record<string, unknown>;
-	const handler = globalState[HANDLER_KEY] as DecoCmsHandler | undefined;
-	if (!handler) throw new Error('Deco CMS adapter is not installed');
-	handler.reload(blocks);
-}
-
-export function getDecoCmsAdapterStats() {
-	return { ...state };
+	console.log(`[deco-cms] serving FastStore content from the Deco CMS site "${DECO_CMS_SITE}"`);
 }

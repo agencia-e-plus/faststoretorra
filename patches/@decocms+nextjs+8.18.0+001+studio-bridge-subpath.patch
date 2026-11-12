@@ -1,0 +1,15 @@
+diff --git a/node_modules/@decocms/nextjs/package.json b/node_modules/@decocms/nextjs/package.json
+index c0e792e..a9d1d78 100644
+--- a/node_modules/@decocms/nextjs/package.json
++++ b/node_modules/@decocms/nextjs/package.json
+@@ -24,6 +24,10 @@
+       "source": "./src/index.ts",
+       "default": "./dist/index.js"
+     },
++    "./studio-bridge": {
++      "types": "./dist/StudioBridge.d.ts",
++      "default": "./dist/StudioBridge.js"
++    },
+     "./proxy": {
+       "types": "./dist/proxy/index.d.ts",
+       "source": "./src/proxy/index.ts",

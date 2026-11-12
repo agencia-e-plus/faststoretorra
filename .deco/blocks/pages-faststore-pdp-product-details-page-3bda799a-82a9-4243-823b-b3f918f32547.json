@@ -4,8 +4,7 @@
   "path": "/__faststore-cms/pdp/3bda799a-82a9-4243-823b-b3f918f32547",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "sectionProps": {
@@ -18,8 +17,6 @@
           "marginBottom": "0px"
         }
       },
-      "imagesOneToFour": false,
-      "imagesFiveToEightRender": false,
       "__resolveType": "site/sections/ProductDetails.tsx",
       "shippingTexts": {
         "label": "Calcule o frete",
@@ -85,8 +82,7 @@
       "skipLazyLoadingSection": true
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {},

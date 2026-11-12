@@ -1,6 +1,6 @@
 /**
  * Deco section for `ImageGallery`. The exported `Props` interface IS the CMS
- * schema — Deco infers `.deco/meta.gen.json` from these types.
+ * schema — `deco schema` writes `.deco/schema.gen.json` from these types.
  */
 import type { ComponentType } from 'react';
 
@@ -79,6 +79,11 @@ export interface Banner {
  * @title Evento do analytics
  */
 export interface GaEvent {
+	/**
+	 * @title Tipo de evento
+	 * @default both
+	 */
+	eventType?: 'click' | 'view' | 'both' | 'none';
 	promotionID?: string;
 	promotionName?: string;
 	locationID?: string;

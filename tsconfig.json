@@ -15,7 +15,10 @@
 		"jsx": "preserve",
 		"incremental": true,
 		"paths": {
-			"@faststore/core/experimental": ["./node_modules/@faststore/core/src/experimental"]
+			"@faststore/core/experimental": ["./node_modules/@faststore/core/src/experimental"],
+			"@decocms/nextjs/studio-bridge": ["./node_modules/@decocms/nextjs/dist/StudioBridge.d.ts"],
+			"@decocms/blocks/protocol": ["./node_modules/@decocms/blocks/dist/protocol/index.d.ts"],
+			"@decocms/blocks/protocol/keys": ["./node_modules/@decocms/blocks/dist/protocol/keys.d.ts"]
 		}
 	},
 	"include": ["*.d.ts", "**/*.ts", "**/*.tsx"],

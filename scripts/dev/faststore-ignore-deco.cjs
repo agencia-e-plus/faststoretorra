@@ -8,11 +8,11 @@
 // file change. `generate()` rewrites a build-time stamp into `.faststore` and re-copies `src/`,
 // which forces Next to recompile the entire app (~2000 modules, several seconds).
 //
-// Editing CMS content under `.deco/` does NOT need that: the Deco CMS adapter watches
-// `.deco/blocks` itself (src/server/deco-cms-adapter.ts), swaps the content in memory, keeps
-// `.deco/blocks.gen.json` in sync for the CMS editor, and reloads the browser over SSE. So we
+// Editing CMS content under `.deco/` does NOT need that: since Deco CMS v8 the app reads no file
+// there at all (pages render the site's hosted release, src/server/deco-cms-adapter.ts). So we
 // teach FastStore's chokidar to ignore `.deco`, and content edits stop triggering the recompile
-// while code edits under `src/` still rebuild normally.
+// while code edits under `src/` still rebuild normally. (Not wired into `dev` today: preload it
+// with `NODE_OPTIONS="-r ./scripts/dev/faststore-ignore-deco.cjs"` to use it.)
 //
 // This runs in the FastStore CLI process (Node, honours NODE_OPTIONS) before it requires
 // chokidar; the shared require cache means the wrapped `watch` is what `dev.js` picks up. It is
@@ -36,7 +36,7 @@ try {
 		return originalWatch.call(this, paths, { ...options, ignored });
 	};
 
-	console.log('[deco-dev] FastStore watcher will ignore .deco (live edits handled by the CMS adapter)');
+	console.log('[deco-dev] FastStore watcher will ignore .deco (the app reads none of it)');
 } catch (error) {
 	console.warn(
 		'[deco-dev] could not patch chokidar to ignore .deco; block edits may still trigger a Next recompile:',

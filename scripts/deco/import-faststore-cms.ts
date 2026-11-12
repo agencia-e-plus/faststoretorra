@@ -11,6 +11,8 @@ import path from 'node:path';
 
 import draftToHtml from 'draftjs-to-html';
 
+import { checkCleanSectionData } from './check-clean';
+
 export const CONTENT_TYPES = [
 	'home',
 	'plp',
@@ -163,10 +165,10 @@ export function documentToBlock(context: ImportContext): Record<string, unknown>
 	const settings = structuredClone(document.settings ?? {});
 
 	const sections = (document.sections ?? []).map((section, sectionIndex) => ({
-		...(convertDraftValues(section.data ?? {}, drafts, `sections[${sectionIndex}].data`) as Record<
-			string,
-			unknown
-		>),
+		...checkCleanSectionData(
+			section.name,
+			convertDraftValues(section.data ?? {}, drafts, `sections[${sectionIndex}].data`) as Record<string, unknown>,
+		),
 		__resolveType: `site/sections/${section.name}.tsx`,
 	}));
 	convertedDraftValues += drafts.length;
@@ -303,6 +305,14 @@ async function main(): Promise<void> {
 	const duplicateSlugs = Array.from(landingSlugCounts.values()).filter((count) => count > 1).length;
 
 	console.log(`deco import: wrote ${blocks.size} FastStore CMS document(s) → ${OUT_DIR}`);
+	// Studio validates published content as `deco check` does: fail here, before anything is
+	// committed or published, when the import wrote content it rejects.
+	const check = Bun.spawnSync(['bunx', 'deco', 'check'], { cwd: projectRoot, stdout: 'inherit', stderr: 'inherit' });
+	if (check.exitCode !== 0) {
+		throw new Error(
+			'deco import: `deco check` rejects the imported content (it could not be published); fix it before committing',
+		);
+	}
 	console.log(`deco import: converted ${convertedDraftValues} Draft.js value(s) to HTML`);
 	console.log(
 		`deco import: preserved ${missingSlugs} slugless landing page(s) and ${duplicateSlugs} duplicate slug group(s)`,

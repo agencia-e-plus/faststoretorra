@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/masculino-plus-size/casacos-e-jaquetas",
-		"from": "/plus-size/masculino/casacos-e-jaquetas",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

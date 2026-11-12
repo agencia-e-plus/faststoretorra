@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/outono-inverno",
-		"to": "/inverno",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

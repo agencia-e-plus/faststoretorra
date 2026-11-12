@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/plus-size/masculino-plus-size/jeans",
-		"to": "/jeans/masculino-plus-size-jeans",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

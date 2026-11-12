@@ -4,8 +4,7 @@
 	"path": "/presente-dia-dos-pais-tiktok",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/SearchResult.tsx",
@@ -32,8 +31,7 @@
 			"titlesSEOPLPs": []
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

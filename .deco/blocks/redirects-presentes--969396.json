@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/presentes-de-natal",
-		"to": "/novidades",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

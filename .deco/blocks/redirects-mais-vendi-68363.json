@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/mais-vendidos-outono-inverno",
-		"to": "/outono-inverno",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

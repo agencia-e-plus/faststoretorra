@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/body-bebe-manga-curta-estampa-sortida-lilas-37004449086/p",
-		"from": "/body-bebe-manga-curta-estampa-lilas-37004449/p",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

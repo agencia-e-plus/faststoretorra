@@ -16,14 +16,18 @@
 		"deco:import": "bun scripts/deco/import-faststore-cms.ts",
 		"deco:import-redirects": "bun scripts/deco/import-lojastorra2-redirects.ts",
 		"deco:runtime": "bun scripts/deco/build-runtime.ts",
-		"deco:generate": "bun scripts/deco/generate.ts",
 		"tailwind": "npx @tailwindcss/cli -i ./tailwind.css -o ./src/styles.generated.css --optimize",
 		"icons": "bun scripts/generate-icons.ts",
 		"prepub": "bun run tailwind && bun run icons && bun run deco:runtime && bun fmt",
 		"fmt": "prettier --write .",
-		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail"
+		"postinstall": "node -e \"if (require('node:fs').existsSync('./scripts/normalize-yarn-aliases.cjs')) require('./scripts/normalize-yarn-aliases.cjs')\" && patch-package --error-on-fail",
+		"predev": "deco schema",
+		"prebuild": "deco schema && (deco check || echo '[deco] deco check reported errors (above). The build goes on: without DECO_SITE it checks .deco/blocks, which no page reads (README, Deco CMS).')",
+		"deco:check": "deco schema --check && deco check && node scripts/deco/build-runtime.ts --strict"
 	},
 	"dependencies": {
+		"@decocms/blocks": "8.18.0",
+		"@decocms/nextjs": "8.18.0",
 		"@faststore/cli": "^4.10.2",
 		"algoliasearch": "4.24.0",
 		"autoprefixer": "^10.5.0",
@@ -44,8 +48,6 @@
 	},
 	"devDependencies": {
 		"@cypress/code-coverage": "^3.12.1",
-		"@decocms/blocks": "7.20.7",
-		"@decocms/blocks-cli": "7.20.7",
 		"@lhci/cli": "^0.9.0",
 		"@tailwindcss/cli": "^4.2.2",
 		"@testing-library/cypress": "^10.0.1",

@@ -4,8 +4,7 @@
 	"path": "/cupons-torra",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -64,7 +63,10 @@
 					"description": "Limitado à uma compra por CPF.",
 					"selectLink": "Opção de Copiar",
 					"coupon": "APP10",
-					"restrictions": ["Oferta válida apenas para 1ª compra.", "Válido até 31/01/2027"]
+					"restrictions": [
+						"Oferta válida apenas para 1ª compra.",
+						"Válido até 31/01/2027"
+					]
 				},
 				{
 					"images": {
@@ -133,8 +135,7 @@
 			]
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/flamengo",
-		"to": "/masculino",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

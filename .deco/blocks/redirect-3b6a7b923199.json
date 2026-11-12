@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/jeans/feminino",
-		"from": "/vestido-jeans-feminino-ombro-longo-azul-13241000065-13241000065046/p",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

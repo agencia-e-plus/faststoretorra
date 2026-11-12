@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/calcados/feminino-calcados/oxford",
-		"to": "/calcados/feminino-calcados",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

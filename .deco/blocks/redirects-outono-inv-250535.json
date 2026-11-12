@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/outono-inverno-24",
-		"to": "/colecao-outono-inverno",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

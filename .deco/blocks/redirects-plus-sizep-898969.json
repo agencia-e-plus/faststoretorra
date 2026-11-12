@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/plus-size/padrao",
-		"to": "/plus-size",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

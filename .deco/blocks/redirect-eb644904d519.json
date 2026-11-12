@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/feminino-plus-size",
-		"from": "/plus-size/feminino",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

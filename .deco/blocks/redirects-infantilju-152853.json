@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/infantil/juvenil-feminino--10---16-anos-/jardineiras-e-salopetes",
-		"to": "/infantil/juvenil-feminino--10---16-anos-/vestidos-e-macacoes",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

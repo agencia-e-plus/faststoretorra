@@ -239,6 +239,10 @@ module.exports = {
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
 		// without it the catch-all pages never consult our redirect table.
 		enableRedirects: true,
+		// Deco CMS v8 publishes content without a deploy, so CMS pages are ISR: home, landing pages,
+		// PLPs, PDPs, search and the 404/500/login/checkout shells regenerate at most every 10
+		// minutes. FastStore reads this for the PDP only; patches/ extends it to the others.
+		revalidate: 600,
 		noindex: false,
 		nofollow: false,
 		noRobots: false,

@@ -4,8 +4,7 @@
 	"path": "/volta-as-aulas",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/SuggestionsPLP.tsx",
@@ -178,8 +177,7 @@
 			}
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

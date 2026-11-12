@@ -744,8 +744,8 @@ const TRANSFORMERS: Record<string, (sec: Rec, pagePath: string) => Rec | null> =
 	BannerWithButton: (s) => tBannerWithButton(s),
 };
 
-const HEADER = { __resolveType: 'header', __faststoreSkipRender: true };
-const FOOTER = { __resolveType: 'footer', __faststoreSkipRender: true };
+const HEADER = { __resolveType: 'header' };
+const FOOTER = { __resolveType: 'footer' };
 
 const slugKey = (p: string): string => p.replace(/^\//, '').replace(/\//g, '-') || 'root';
 

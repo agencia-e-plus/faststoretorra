@@ -1,6 +1,6 @@
 /**
  * Deco section for `VideoGrid`. The exported `Props` interface IS the CMS
- * schema — Deco infers `.deco/meta.gen.json` from these types.
+ * schema — `deco schema` writes `.deco/schema.gen.json` from these types.
  */
 import type { ComponentType } from 'react';
 
@@ -45,7 +45,7 @@ export interface Props {
 export interface Video {
 	/** @title Key / ID do vídeo do YouTube */
 	videoKey: string;
-	/** @title Data @format datetime */
+	/** @title Data */
 	date: string;
 	/** @title Tema */
 	theme: string;

@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"from": "/esporte-e-fitness/masculino",
-		"to": "/esporte/esporte-masculino",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

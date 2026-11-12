@@ -190,27 +190,94 @@ O **`produce`** do [Immer](https://immerjs.github.io/immer/) evita clonar manual
 | Limpar + instalar + prepub                          | `bun run setup`    |
 | Build                                               | `bun run build`    |
 
-## Fast Preview (`?__draft=`)
+## Deco CMS (Blocks v8)
 
-O deco Studio gera links de preview com um pointer na URL da própria página:
+O conteúdo das páginas vem do **release publicado** do site do Studio, lido em tempo de execução do
+CDN de entrega (`https://delivery.decocms.com/sites/<site>/`): `createCMS({ blocks, site })` no
+runtime empacotado (`src/server/vendor/deco-cms.cjs`, gerado por `scripts/deco/build-runtime.ts` a
+partir do `@decocms/blocks` publicado). Nada de `.deco/blocks` vai no bundle: uma publicação no
+Studio entra no ar sem deploy: o SDK confere o `latest.json` a cada minuto, e as páginas do CMS são ISR
+(`experimental.revalidate: 600` no `discovery.config.js`, estendido pelo patch
+`patches/@faststore+core+4.10.2+002+cms-revalidate.patch` às páginas que o FastStore deixava estáticas). O nome do site está em
+`src/server/deco-cms-options.ts` (`DECO_CMS_SITE`; `DECO_SITE` sobrescreve).
 
+O FastStore é dono do app Next, então a integração é cola do próprio site:
+`src/server/deco-cms-adapter.ts` faz o client do Content Platform (`@vtex/client-cp`) responder a
+partir do release, no formato de seções do FastStore (`{ $componentKey, data, name }`).
+
+- **Block map** `.deco/index.ts`: cada bloco registrado com o nome de tipo v7 que o conteúdo salvo
+  usa (`site/sections/X.tsx`, `website/pages/Page.tsx`); nunca renomeie um tipo. Uma seção nova são
+  três edições: o tipo em `src/sections/`, a entrada no block map e o registro em
+  `src/components/index.tsx`. Depois, `deco schema` (escreve o `.deco/schema.gen.json` commitado,
+  com `"blocksMajor": 8`) e reinicie o dev. O Studio só desenha os formulários do schema que
+  recebeu: `.github/workflows/deco-schema-push.yml` roda `deco schema push` a cada push na `main`
+  (precisa do secret `DECO_TOKEN`; sem ele o job avisa e passa).
+- **O que uma requisição lê**: o índice (`latest.json`, uma vez por processo e por revisão), a página
+  pedida (pelo caminho, a partir do índice) e só os blocos que ela referencia, mais os blocos de
+  configuração com nome: `site` (as `globalSections`) e `Redirects`. Nunca `list()`, nunca todos os
+  blocos (`scripts/deco/deco-cms-adapter.test.ts` mede isso).
+- **`.deco/blocks`** é o conteúdo a publicar, e o que o `deco check` valida enquanto `DECO_SITE` não
+  está definido (com `DECO_SITE`, ele confere o release em produção). O `prebuild` roda
+  `deco schema` e mostra o resultado do `deco check` sem parar o build: as páginas leem o release,
+  não esta pasta, e o editor v7 ainda pode commitar nela até os editores passarem para o Studio.
+  Antes de publicar a pasta, `yarn deco:check` precisa passar (0 erros; ele também recusa blocos
+  cujos nomes só diferem por maiúsculas/minúsculas). Atenção: com um site configurado (`DECO_SITE`
+  ou `.env`) o `deco check` confere o release em produção, não a pasta. Para publicar:
+  `deco push --draft=<nome>`, `deco check --draft=<nome>` até 0 erros, e `deco publish`. Um PR que
+  muda Props ou o block map deve rodar `DECO_SITE=faststoretorra deco check` (o release no ar contra
+  o schema novo) quando o site tiver release.
+- **Redirects**: o bloco `Redirects` do release (`src/server/deco-redirects.ts`, via
+  `client.redirects()` + `matchRoute` do SDK), lido uma vez por revisão e consultado pelo matcher do
+  FastStore (`src/redirects/index.ts`) antes do redirect-evaluate da VTEX. A planilha antiga
+  (`.deco/redirects.csv`) foi incorporada a ele (`scripts/deco/fold-redirects-csv.ts`) e não é mais
+  lida. Os redirects do `discovery.config.js` (planilha publicada do Google) continuam no Next.
+- **Studio**: o `StudioBridge` do `@decocms/nextjs` (`src/components/deco/studio-bridge.tsx`) entra
+  nas seções globais de toda página, e cada seção marca seu elemento raiz com `data-manifest-key`
+  (`src/components/deco/studio-marker.tsx`), que é como o editor do Studio encontra as seções.
+
+### Preview de draft (`?__draft=`)
+
+O Studio abre a página com `?__draft=<pointer>` (e depois o cookie `__deco_draft`). O store não pode
+ter proxy próprio, mas o `@faststore/core` tem um (`src/proxy.ts`: senha e locales), que o Next 16
+roda no runtime Node.js. O patch `patches/@faststore+core+4.10.2+003+deco-draft-proxy.patch` faz esse
+proxy perguntar a `src/server/deco-draft-proxy.ts` sobre cada requisição e encaminhar a resposta com
+`NextResponse.next({ request: { headers } })`: o Draft Mode do Next liga **só na requisição
+encaminhada** (remove os cookies de preview que o cliente mandou e acrescenta `__prerender_bypass`
+deste build, mais o ponteiro do draft como `__next_preview_data` assinado; nunca grava esses cookies na
+resposta). Quem decide é o SDK (`cms.draftPointer` / `cms.draftCookie`), sobre os hosts de preview do
+release e os de `PREVIEW_HOSTS`:
+
+- nunca em produção (`www.lojastorra.com.br`, também quando chega via `torrafaststore.vtex.app` com
+  `X-Forwarded-Host`), e nunca enquanto o processo não tem o índice do release;
+- só drafts deste site do Studio (`/sites/<site>/drafts/…`, sem segmentos `.`/`..`) ou um id de
+  revisão do seu release (`?__draft=<revisão>`, lido da pasta `revisions/` do próprio site);
+- o host que vale é o `Host` cru da requisição; `X-Forwarded-Host` só pode recusar;
+- toda requisição roteada só por nomes `*.vtex.app` (`torrafaststore.vtex.app`, previews do WebOps)
+  renderiza sem cache do ISR, com ou sem draft, para quem edita ver o release atual (o FastStore
+  mostra ali a etiqueta "Preview" e não aplica o `applySearchState` da PLP);
+- resposta com draft: `private, no-store` e `X-Robots-Tag: noindex`; `?__draft=off` encerra.
+- só páginas e `/_next/data` recebem os cookies de preview do Next (nunca `/api/*` nem os rewrites
+  externos do `discovery.config.js`), e o `/api/preview` do FastStore (preview do Content Platform)
+  responde 404: ele assinava esses cookies para qualquer visitante.
+
+`scripts/deco/deco-draft-proxy.test.ts` prova isso num `next build` + `next start` reais. Os redirects
+de um draft não entram no preview (o matcher lê sempre o release).
+
+| Env                          | Efeito                                                                                                                             |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `DECO_SITE`                  | Opcional: o site do Studio (padrão em `src/server/deco-cms-options.ts`). O `deco` CLI também lê.                                   |
+| `DECO_TELEMETRY_TOKEN`       | Segredo opcional: envia a telemetria do CMS para o Studio (sem ele, nada é enviado).                                               |
+| `DECO_PREVIEW_API_DOMAINS`   | Opcional: troca os domínios de onde um draft pode ser lido (padrão `.decocms.com` e local).                                        |
+| `DECO_ALLOWED_PREVIEW_HOSTS` | Opcional, como no v7: `none` desliga todo preview (draft e o sem-cache dos `*.vtex.app`); outros nomes (vírgula) também previewam. |
+
+### Rodar com o conteúdo local (antes de publicar)
+
+`scripts/deco/delivery-fixture.ts` serve `.deco/blocks` no formato do CDN, e
+`scripts/deco/local-delivery-preload.cjs` aponta o SDK para ele (só QA local e testes; nunca num
+deploy):
+
+```bash
+bun scripts/deco/delivery-fixture.ts --port 4102 &
+DECO_LOCAL_DELIVERY_ORIGIN=http://127.0.0.1:4102 \
+NODE_OPTIONS="--require $PWD/scripts/deco/local-delivery-preload.cjs" yarn start
 ```
-https://<host>/<path>?__draft=<apiHost>/api/<org>/decofile/<vMcpId>/<branch>?token=…@<version>
-```
-
-O storefront lê esse `?__draft=` **no servidor** e renderiza a página real contra o decofile de
-draft puxado do Studio (não-publicado), sem `/api/preview` e sem reescrever páginas. `?__draft=off`
-volta pro conteúdo publicado. Implementação em `src/server/deco-draft.ts` (parse + allowlist + fetch),
-`src/server/deco-draft-next-patch.ts` (patch no `prepare()` do route module do Next: bypassa o cache SSG e
-injeta o pointer como `previewData`) e `src/server/deco-cms-adapter.ts` (resolve o draft via
-`withBlocksOverride`, sem mexer no conteúdo publicado).
-
-Só renderiza draft nos hosts permitidos: os domínios da loja já vêm em `BUILT_IN_ALLOWED_PREVIEW_HOSTS`
-(`src/server/deco-draft.ts`), porque o runtime da VTEX não carrega `vtex.env`; as envs abaixo adicionam ou desligam.
-Os previews do WebOps (`<deploy>--torrafaststore.preview.vtex.app`) também são aceitos, para testar um draft antes do merge.
-
-| Env                          | Efeito                                                                                    |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| `DECO_ALLOWED_PREVIEW_HOSTS` | Hosts adicionais que podem renderizar draft (CSV). `none` = kill switch.                  |
-| `DECO_SITE_NAME`             | Opcional: infere `<site>.deco.site` e `envs-<site>--*.decocdn.com` como hosts de preview. |
-| `DECO_PREVIEW_API_DOMAINS`   | Opcional: sobrescreve os domínios da API de decofile aceitos (default deco/localhost).    |

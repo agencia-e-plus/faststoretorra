@@ -4,8 +4,7 @@
 	"path": "/grupo-whatsapp",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/Paragraph.tsx",
@@ -22,8 +21,7 @@
 			"section": "<div class=\"flex flex-col lg:flex-col justify-center items-center lg:items-center relative w-full\" style=\"text-align: center;\" data-mce-style=\"text-align: center;\"><h1 class=\"font-bold text-2xl lg:text-3xl leading-none text-neutral-1 mb-3\" style=\"text-align: center;\" data-mce-style=\"text-align: center;\">Participe dos Grupos de Whatsapp</h1><h3 class=\"text-1xl lg:text-2xl leading-none text-neutral-1 mb-8\">Quais conteúdos gostaria de receber?</h3><p class=\"bg-white/90 rounded-[12px] left-0 z-[60] max-w-[680px] w-full bottom-[49px] px-0 py-0 lg:px-6 lg:py-4 flex justify-center flex-col md:flex-col justify-evenly\" style=\"text-align: center;\" data-mce-style=\"text-align: center;\"><a class=\"w-full text-primary-400 hover:text-white hover:bg-primary-700 ease-out duration-300 border border-primary-700 mb-6 p-3 rounded-full block\" href=\"https://meugrupo.vip/c/42432\" data-mce-href=\"https://meugrupo.vip/c/42432\">Feminino</a> <a class=\"w-full text-primary-400 hover:text-white hover:bg-primary-700 ease-out duration-300 border border-primary-700 mb-6 p-3 rounded-full block\" href=\"https://meugrupo.vip/c/42433\" data-mce-href=\"https://meugrupo.vip/c/42433\">Masculino</a> <a class=\"w-full text-primary-400 hover:text-white hover:bg-primary-700 ease-out duration-300 border border-primary-700 mb-6 p-3 rounded-full block\" href=\"https://meugrupo.vip/c/42434\" data-mce-href=\"https://meugrupo.vip/c/42434\">Infantil</a> <a class=\"w-full text-primary-400 hover:text-white hover:bg-primary-700 ease-out duration-300 border border-primary-700 mb-6 p-3 rounded-full block\" href=\"https://www.whatsapp.com/channel/0029VaGerW1CBtxKndbTk10d\" data-mce-href=\"https://www.whatsapp.com/channel/0029VaGerW1CBtxKndbTk10d\">Mundo Torra</a></p></div>"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

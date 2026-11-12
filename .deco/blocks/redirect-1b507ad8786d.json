@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/plus-size/masculino-plus-size",
-		"from": "/plus-size/masculino/sueteres-e-tricos",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

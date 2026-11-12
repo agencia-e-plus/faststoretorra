@@ -4,8 +4,7 @@
   "path": "/model-page",
   "sections": [
     {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
+      "__resolveType": "header"
     },
     {
       "__resolveType": "EmailCapture - Tela Cupom"
@@ -184,8 +183,7 @@
       }
     },
     {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
+      "__resolveType": "footer"
     }
   ],
   "seo": {

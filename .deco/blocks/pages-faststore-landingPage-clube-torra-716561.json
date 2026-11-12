@@ -4,8 +4,7 @@
 	"path": "/clube-torra",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/BannerSlider.tsx",
@@ -306,8 +305,7 @@
 			"href": "https://ui.awin.com/idp/br/awin/login/prelogin?redirect=%2Flogin%3FnetworkGroup%3Dawin"
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"seo": {

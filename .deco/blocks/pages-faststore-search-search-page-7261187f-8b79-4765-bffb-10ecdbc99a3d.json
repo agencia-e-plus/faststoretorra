@@ -4,8 +4,7 @@
 	"path": "/__faststore-cms/search/7261187f-8b79-4765-bffb-10ecdbc99a3d",
 	"sections": [
 		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
+			"__resolveType": "header"
 		},
 		{
 			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
@@ -28,8 +27,6 @@
 				}
 			},
 			"engine": "vtex",
-			"seals": [],
-			"timers": [],
 			"titlesSEOPLPs": [],
 			"filterSetup": [
 				{
@@ -253,8 +250,7 @@
 			}
 		},
 		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
+			"__resolveType": "footer"
 		}
 	],
 	"__settings": {
@@ -274,6 +270,11 @@
 		"sourceOrder": 3,
 		"routePrimary": true,
 		"originalSlug": null,
-		"sectionIds": [null, "7a899875-89d5-4772-b68d-4203b90cc333", "1778868282681", null]
+		"sectionIds": [
+			null,
+			"7a899875-89d5-4772-b68d-4203b90cc333",
+			"1778868282681",
+			null
+		]
 	}
 }

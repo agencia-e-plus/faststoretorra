@@ -1,8 +1,0 @@
-{
-	"redirect": {
-		"to": "/moda-intima/moda-intima-feminino-plus-size/meia-calca",
-		"from": "/moda-intima/plus-size-feminino/meia-calca",
-		"type": "permanent"
-	},
-	"__resolveType": "website/loaders/redirect.ts"
-}

@@ -1,4 +1,0 @@
-{
-	"redirect": { "to": "/basicos/infantil", "from": "/basicos-infantil", "type": "permanent" },
-	"__resolveType": "website/loaders/redirect.ts"
-}
