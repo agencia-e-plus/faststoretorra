@@ -1,164 +1,170 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Cupons Torra",
-	"path": "/cupons-torra",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Cupom Torra",
-					"url": "/cupons-torra"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/Paragraph.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"section": "<h1 class=\"font-lato text-[32px] text-center lg:text-start font-extrabold text-neutral-0 pt-8 pb-4 mt-8 mb-8\">Cupons e Promoções Lojas Torra</h1>"
-		},
-		{
-			"__resolveType": "site/sections/CouponsGallery.tsx",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"content": "<p>“Informamos que a Lojas Torra disponibiliza aos seus clientes cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que possam utilizar em suas compras exclusivamente no site. Ressaltamos que os cupons não são cumulativos com outras eventuais promoções disponíveis de acordo com o período de campanhas específicas já divulgadas. Alertamos que os cupons de descontos para serem usados no nosso site são apenas os divulgados pela Lojas Torra, não possuímos parceria com terceiros”.</p>",
-			"coupons": [
-				{
-					"images": {
-						"mobile": "https://decoims.com/lojastorra-2/9f2ca7ca-4e98-4fb6-ab5c-aaf33792f036/1742418629283-2fbb647d-c250-439e-bdde-969cd25b0440.png",
-						"desktop": "https://decoims.com/lojastorra-2/38169c49-9ff7-44e3-a543-a3fdefdfe0e0/1742418630477-658c4cb2-69e0-475f-a715-0d07efb8ec89.png"
-					},
-					"title": "<p><strong>10%OFF na primeira compra</strong></p>",
-					"description": "Limitado à uma compra por CPF.",
-					"selectLink": "Opção de Copiar",
-					"coupon": "APP10",
-					"restrictions": ["Oferta válida apenas para 1ª compra.", "Válido até 31/01/2027"]
-				},
-				{
-					"images": {
-						"mobile": "https://decoims.com/lojastorra-2/c10718d9-84dc-4fdf-843c-0c3e8d6412ba/1742418631712-ce3f4a49-4f0a-4ef1-bcaa-17b7c882744c.png",
-						"desktop": "https://decoims.com/lojastorra-2/dd0a0996-c723-4fda-932f-108f012f6d1c/1742418632910-4a975978-112c-4cf4-9927-a1d72b467a2d.png"
-					},
-					"title": "<p><strong>5%OFF na primeira compra</strong></p>",
-					"description": "Limitado à uma compra por CPF.",
-					"selectLink": "Opção de Copiar",
-					"coupon": "BEMVINDO5",
-					"restrictions": [
-						"Oferta não cumulativa.",
-						"Oferta válida apenas para 1ª compra.",
-						"Válido apenas para produtos não remarcados.",
-						"Válido até 31/01/2027"
-					]
-				},
-				{
-					"images": {
-						"mobile": "https://decoims.com/lojastorra-2/ec84d949-fdcf-4d3d-8f11-057dc1e1ef5b/1742418634085-2979df09-55e8-4b89-a977-557b4bdda2b3.png",
-						"desktop": "https://decoims.com/lojastorra-2/4fbe8ea1-3286-4212-8bea-190ab494a17c/1742418635375-5288655d-fbe5-46b8-b734-7436bcd1d3e6.png"
-					},
-					"title": "<p><strong>10%OFF na primeira compra</strong></p><p>compra para pedidos acima de R$99,00</p>",
-					"description": "Limitado à uma compra por CPF.",
-					"selectLink": "Opção de Copiar",
-					"coupon": "BEMVINDO10",
-					"restrictions": [
-						"Oferta não cumulativa.",
-						"Oferta válida apenas para 1ª compra.",
-						"Válido apenas para produtos não remarcados.",
-						"Válido até 31/01/2027"
-					]
-				},
-				{
-					"images": {
-						"mobile": "https://decoims.com/lojastorra-2/bf5d232c-beea-4dec-8629-d9f9fadd3623/1742418636488-fdb09f38-1084-4717-922d-d145429d85db.png",
-						"desktop": "https://decoims.com/lojastorra-2/bf351153-4475-4ba2-9774-b2f5d2438cfd/1742418638119-9726e36c-1f56-4b0e-9724-d787612776cd.png"
-					},
-					"title": "<p><strong>15%OFF em compras  </strong></p><p>acima de R$350,00</p>",
-					"description": "Limitado à uma compra por CPF.",
-					"selectLink": "Opção de Copiar",
-					"coupon": "TORRA15",
-					"restrictions": [
-						"Oferta não cumulativa.",
-						"Oferta válida apenas para 1ª compra.",
-						"Válido apenas para produtos não remarcados.",
-						"Válido até 31/01/2027"
-					]
-				},
-				{
-					"images": {
-						"mobile": "https://decoims.com/lojastorra-2/f29f8145-021b-46ba-a377-d69d48eb09ed/1742418639274-a497385d-498c-4738-84d4-2b05b9e5d5ea.png",
-						"desktop": "https://decoims.com/lojastorra-2/831b3642-eb35-48c2-8be1-f09421825bc1/1742418640710-20526464-1b9c-412e-ac33-29c4b4ac0aea.png"
-					},
-					"title": "<p><strong>20%OFF em compras  </strong></p><p>acima de R$450,00</p>",
-					"description": "Limitado à uma compra por CPF.",
-					"selectLink": "Opção de Copiar",
-					"coupon": "20DESCONTO",
-					"restrictions": [
-						"Oferta não cumulativa.",
-						"Oferta válida apenas para 1ª compra.",
-						"Válido apenas para produtos não remarcados",
-						"Válido até 31/01/2027"
-					]
-				}
-			]
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"slug": "/cupons-torra",
-		"title": "Cupons Torra",
-		"description": ""
-	},
-	"__settings": {
-		"seo": {
-			"slug": "/cupons-torra",
-			"title": "Cupons Torra",
-			"description": ""
-		}
-	},
-	"__cms": {
-		"source": "lojastorra-2",
-		"contentType": "landingPage",
-		"documentId": "030179fc7dc3",
-		"id": "030179fc7dc3",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 10,
-		"routePrimary": true,
-		"originalSlug": "/cupons-torra",
-		"pageKind": "content"
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Cupons Torra",
+  "path": "/cupons-torra",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "EmailCapture - Tela Cupom"
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Cupom Torra",
+          "url": "/cupons-torra"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/Paragraph.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "section": "<h1 class=\"font-lato text-[32px] text-center lg:text-start font-extrabold text-neutral-0 pt-8 pb-4 mt-8 mb-8\">Cupons e Promoções Lojas Torra</h1>"
+    },
+    {
+      "__resolveType": "site/sections/CouponsGallery.tsx",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "content": "<p>“Informamos que a Lojas Torra disponibiliza aos seus clientes cupons de desconto através da página (https://www.lojastorra.com.br/cupons-torra) para que possam utilizar em suas compras exclusivamente no site. Ressaltamos que os cupons não são cumulativos com outras eventuais promoções disponíveis de acordo com o período de campanhas específicas já divulgadas. Alertamos que os cupons de descontos para serem usados no nosso site são apenas os divulgados pela Lojas Torra, não possuímos parceria com terceiros”.</p>",
+      "coupons": [
+        {
+          "images": {
+            "mobile": "https://decoims.com/lojastorra-2/9f2ca7ca-4e98-4fb6-ab5c-aaf33792f036/1742418629283-2fbb647d-c250-439e-bdde-969cd25b0440.png",
+            "desktop": "https://decoims.com/lojastorra-2/38169c49-9ff7-44e3-a543-a3fdefdfe0e0/1742418630477-658c4cb2-69e0-475f-a715-0d07efb8ec89.png"
+          },
+          "title": "<p><strong>10%OFF na primeira compra</strong></p>",
+          "description": "Limitado à uma compra por CPF.",
+          "selectLink": "Opção de Copiar",
+          "coupon": "APP10",
+          "restrictions": [
+            "Oferta válida apenas para 1ª compra.",
+            "Válido até 31/01/2027"
+          ]
+        },
+        {
+          "images": {
+            "mobile": "https://decoims.com/lojastorra-2/c10718d9-84dc-4fdf-843c-0c3e8d6412ba/1742418631712-ce3f4a49-4f0a-4ef1-bcaa-17b7c882744c.png",
+            "desktop": "https://decoims.com/lojastorra-2/dd0a0996-c723-4fda-932f-108f012f6d1c/1742418632910-4a975978-112c-4cf4-9927-a1d72b467a2d.png"
+          },
+          "title": "<p><strong>5%OFF na primeira compra</strong></p>",
+          "description": "Limitado à uma compra por CPF.",
+          "selectLink": "Opção de Copiar",
+          "coupon": "BEMVINDO5",
+          "restrictions": [
+            "Oferta não cumulativa.",
+            "Oferta válida apenas para 1ª compra.",
+            "Válido apenas para produtos não remarcados.",
+            "Válido até 31/01/2027"
+          ]
+        },
+        {
+          "images": {
+            "mobile": "https://decoims.com/lojastorra-2/ec84d949-fdcf-4d3d-8f11-057dc1e1ef5b/1742418634085-2979df09-55e8-4b89-a977-557b4bdda2b3.png",
+            "desktop": "https://decoims.com/lojastorra-2/4fbe8ea1-3286-4212-8bea-190ab494a17c/1742418635375-5288655d-fbe5-46b8-b734-7436bcd1d3e6.png"
+          },
+          "title": "<p><strong>10%OFF na primeira compra</strong></p><p>compra para pedidos acima de R$99,00</p>",
+          "description": "Limitado à uma compra por CPF.",
+          "selectLink": "Opção de Copiar",
+          "coupon": "BEMVINDO10",
+          "restrictions": [
+            "Oferta não cumulativa.",
+            "Oferta válida apenas para 1ª compra.",
+            "Válido apenas para produtos não remarcados.",
+            "Válido até 31/01/2027"
+          ]
+        },
+        {
+          "images": {
+            "mobile": "https://decoims.com/lojastorra-2/bf5d232c-beea-4dec-8629-d9f9fadd3623/1742418636488-fdb09f38-1084-4717-922d-d145429d85db.png",
+            "desktop": "https://decoims.com/lojastorra-2/bf351153-4475-4ba2-9774-b2f5d2438cfd/1742418638119-9726e36c-1f56-4b0e-9724-d787612776cd.png"
+          },
+          "title": "<p><strong>15%OFF em compras  </strong></p><p>acima de R$350,00</p>",
+          "description": "Limitado à uma compra por CPF.",
+          "selectLink": "Opção de Copiar",
+          "coupon": "TORRA15",
+          "restrictions": [
+            "Oferta não cumulativa.",
+            "Oferta válida apenas para 1ª compra.",
+            "Válido apenas para produtos não remarcados.",
+            "Válido até 31/01/2027"
+          ]
+        },
+        {
+          "images": {
+            "mobile": "https://decoims.com/lojastorra-2/f29f8145-021b-46ba-a377-d69d48eb09ed/1742418639274-a497385d-498c-4738-84d4-2b05b9e5d5ea.png",
+            "desktop": "https://decoims.com/lojastorra-2/831b3642-eb35-48c2-8be1-f09421825bc1/1742418640710-20526464-1b9c-412e-ac33-29c4b4ac0aea.png"
+          },
+          "title": "<p><strong>20%OFF em compras  </strong></p><p>acima de R$450,00</p>",
+          "description": "Limitado à uma compra por CPF.",
+          "selectLink": "Opção de Copiar",
+          "coupon": "20DESCONTO",
+          "restrictions": [
+            "Oferta não cumulativa.",
+            "Oferta válida apenas para 1ª compra.",
+            "Válido apenas para produtos não remarcados",
+            "Válido até 31/01/2027"
+          ]
+        }
+      ]
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "slug": "/cupons-torra",
+    "title": "Cupons Torra",
+    "description": ""
+  },
+  "__settings": {
+    "seo": {
+      "slug": "/cupons-torra",
+      "title": "Cupons Torra",
+      "description": ""
+    }
+  },
+  "__cms": {
+    "source": "lojastorra-2",
+    "contentType": "landingPage",
+    "documentId": "030179fc7dc3",
+    "id": "030179fc7dc3",
+    "status": "published",
+    "versionStatus": "published",
+    "sourceOrder": 10,
+    "routePrimary": true,
+    "originalSlug": "/cupons-torra",
+    "pageKind": "content"
+  }
 }
