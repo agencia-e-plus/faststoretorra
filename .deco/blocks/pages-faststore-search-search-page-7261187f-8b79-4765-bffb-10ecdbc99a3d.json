@@ -1,279 +1,300 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Search Page",
-	"path": "/__faststore-cms/search/7261187f-8b79-4765-bffb-10ecdbc99a3d",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"items": [
-				{
-					"label": "Busca",
-					"url": ""
-				}
-			]
-		},
-		{
-			"sectionProps": {
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"desktop": {
-					"marginTop": "32px",
-					"marginBottom": "16px"
-				}
-			},
-			"engine": "vtex",
-			"seals": [],
-			"timers": [],
-			"titlesSEOPLPs": [],
-			"filterSetup": [
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"startOpen": true
-						}
-					],
-					"label": "Subcategorias"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"startOpen": false,
-							"hide": true
-						}
-					],
-					"label": "Tendências"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Subcategoria"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/calcados"
-									}
-								]
-							},
-							"startOpen": true
-						},
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/casa"
-									}
-								]
-							},
-							"startOpen": true
-						},
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/feminino"
-									}
-								]
-							},
-							"hide": true
-						},
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/plus-size"
-									}
-								]
-							},
-							"hide": true
-						}
-					],
-					"label": "Categoria"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						},
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/calcados"
-									}
-								]
-							},
-							"startOpen": true
-						},
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/casa"
-									}
-								]
-							},
-							"startOpen": true
-						}
-					],
-					"label": "Departamento"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/casa/cortinas"
-									}
-								]
-							},
-							"hide": true
-						}
-					],
-					"label": "Tamanho"
-				},
-				{
-					"configs": [],
-					"label": "Preço"
-				},
-				{
-					"configs": [],
-					"label": "Cor"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {
-								"matchers": [
-									{
-										"matcherType": "url",
-										"urlRegex": "/casa"
-									}
-								]
-							},
-							"hide": true
-						}
-					],
-					"label": "Gênero"
-				},
-				{
-					"configs": [],
-					"label": "Personagem"
-				},
-				{
-					"configs": [],
-					"label": "Mangas"
-				},
-				{
-					"configs": [],
-					"label": "Gola/Decote"
-				},
-				{
-					"configs": [],
-					"label": "Modelo"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Material"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Marcas"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Lavagem"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Cintura"
-				},
-				{
-					"configs": [],
-					"label": "Medida"
-				},
-				{
-					"configs": [
-						{
-							"matcherConfig": {},
-							"hide": true
-						}
-					],
-					"label": "Category 4"
-				}
-			],
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"searchProps": {
-				"first": 36,
-				"sort": "release_desc"
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"__settings": {
-		"productGallery": {
-			"itemsPerPage": 12,
-			"sortBySelection": "release_desc"
-		}
-	},
-	"__cms": {
-		"source": "faststore",
-		"contentType": "search",
-		"documentId": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
-		"id": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
-		"versionId": "48c7384f-a952-40b4-a727-7280c846227b",
-		"status": "published",
-		"versionStatus": "published",
-		"sourceOrder": 3,
-		"routePrimary": true,
-		"originalSlug": null,
-		"sectionIds": [null, "7a899875-89d5-4772-b68d-4203b90cc333", "1778868282681", null]
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Search Page",
+  "path": "/__faststore-cms/search/7261187f-8b79-4765-bffb-10ecdbc99a3d",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "items": [
+        {
+          "label": "Busca",
+          "url": ""
+        }
+      ],
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "hideHome": false
+    },
+    {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "32px",
+          "marginBottom": "16px"
+        }
+      },
+      "engine": "vtex",
+      "seals": [],
+      "timers": [],
+      "titlesSEOPLPs": [],
+      "filterSetup": [
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "startOpen": true
+            }
+          ],
+          "label": "Subcategorias"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "startOpen": false,
+              "hide": true
+            }
+          ],
+          "label": "Tendências"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Subcategoria"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/calcados"
+                  }
+                ]
+              },
+              "startOpen": true
+            },
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/casa"
+                  }
+                ]
+              },
+              "startOpen": true
+            },
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/feminino"
+                  }
+                ]
+              },
+              "hide": true
+            },
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/plus-size"
+                  }
+                ]
+              },
+              "hide": true
+            }
+          ],
+          "label": "Categoria"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            },
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/calcados"
+                  }
+                ]
+              },
+              "startOpen": true
+            },
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/casa"
+                  }
+                ]
+              },
+              "startOpen": true
+            }
+          ],
+          "label": "Departamento"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/casa/cortinas"
+                  }
+                ]
+              },
+              "hide": true
+            }
+          ],
+          "label": "Tamanho"
+        },
+        {
+          "configs": [],
+          "label": "Preço"
+        },
+        {
+          "configs": [],
+          "label": "Cor"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/casa"
+                  }
+                ]
+              },
+              "hide": true
+            }
+          ],
+          "label": "Gênero"
+        },
+        {
+          "configs": [],
+          "label": "Personagem"
+        },
+        {
+          "configs": [],
+          "label": "Mangas"
+        },
+        {
+          "configs": [],
+          "label": "Gola/Decote"
+        },
+        {
+          "configs": [],
+          "label": "Modelo"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Material"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Marcas"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Lavagem"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Cintura"
+        },
+        {
+          "configs": [],
+          "label": "Medida"
+        },
+        {
+          "configs": [
+            {
+              "matcherConfig": {},
+              "hide": true
+            }
+          ],
+          "label": "Category 4"
+        }
+      ],
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "searchProps": {
+        "first": 36,
+        "sort": "release_desc"
+      },
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges",
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "__settings": {
+    "productGallery": {
+      "itemsPerPage": 12,
+      "sortBySelection": "release_desc"
+    }
+  },
+  "__cms": {
+    "source": "faststore",
+    "contentType": "search",
+    "documentId": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
+    "id": "7261187f-8b79-4765-bffb-10ecdbc99a3d",
+    "versionId": "48c7384f-a952-40b4-a727-7280c846227b",
+    "status": "published",
+    "versionStatus": "published",
+    "sourceOrder": 3,
+    "routePrimary": true,
+    "originalSlug": null,
+    "sectionIds": [
+      null,
+      "7a899875-89d5-4772-b68d-4203b90cc333",
+      "1778868282681",
+      null
+    ]
+  }
 }
