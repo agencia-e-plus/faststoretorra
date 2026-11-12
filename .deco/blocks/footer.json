@@ -126,20 +126,6 @@
     {
       "label": "Cupons Torra",
       "url": "/cupons-torra"
-    },
-    {
-      "__resolveType": "website/flags/multivariate.ts",
-      "variants": [
-        {
-          "value": {
-            "label": "Promoção de Natal",
-            "url": "https://l.lojastorra.com.br/promocao-natal/"
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
     }
   ],
   "certificates": [
