@@ -11334,6 +11334,14 @@
       width: 23%;
     }
 
+    .lg\:w-\[30\%\] {
+      width: 30%;
+    }
+
+    .lg\:shrink-0 {
+      flex-shrink: 0;
+    }
+
     .lg\:w-\[35px\] {
       width: 35px;
     }
