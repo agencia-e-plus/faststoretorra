@@ -55,7 +55,7 @@ export function TitleSEO({ items }: TitleSEOProps) {
 
 	return (
 		<div className="container-center relative mt-[20px] mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
-			<h1 className="text-primary-700 text-xl font-bold uppercase lg:w-[30%] lg:shrink-0 lg:text-3xl">
+			<h1 className="text-primary-700 text-xl font-bold uppercase lg:w-1/2 lg:shrink-0 lg:text-3xl">
 				{title}
 			</h1>
 
