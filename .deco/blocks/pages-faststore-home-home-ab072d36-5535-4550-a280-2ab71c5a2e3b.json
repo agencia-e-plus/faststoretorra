@@ -1033,6 +1033,24 @@
       "excludeCurrentProduct": true
     },
     {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "48px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Seus favoritos",
+      "quantity": 8,
+      "carousel": true,
+      "itemListId": "wishlist_shelf_home",
+      "itemListName": "Vitrine de Favoritos Home",
+      "__resolveType": "site/sections/WishListShelf.tsx"
+    },
+    {
       "__resolveType": "BannerNewsCarrousel"
     },
     {

@@ -44,6 +44,9 @@ const TopFilters = dynamic(() => import('./sections/top-filters').then((module) 
 const PersonalizedShelf = dynamic(() =>
 	import('./sections/personalized-shelf').then((module) => module.PersonalizedShelf),
 );
+const WishListShelf = dynamic(() =>
+	import('./sections/wishlist-shelf').then((module) => module.WishListShelf),
+);
 const SearchResult = dynamic(() => import('./sections/search-result').then((module) => module.SearchResult));
 const ProductDetails = dynamic(() => import('./sections/product-details').then((module) => module.ProductDetails));
 const BuyTogether = dynamic(() => import('./sections/buy-together').then((module) => module.BuyTogether));
@@ -110,6 +113,7 @@ export default {
 	Benefits,
 	ProductShelf,
 	PersonalizedShelf,
+	WishListShelf,
 	SearchResult,
 	ProductDetails,
 	BuyTogether,
