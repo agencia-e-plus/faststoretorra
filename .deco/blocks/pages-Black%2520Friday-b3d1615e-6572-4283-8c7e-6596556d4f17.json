@@ -327,7 +327,72 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "startOpen": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ],
+          "label": "Subcategorias"
+        },
+        {
+          "label": "Categoria",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Tendências",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/black-friday"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
