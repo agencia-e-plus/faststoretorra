@@ -206,12 +206,15 @@
       ],
       "sectionProps": {
         "mobile": {
-          "marginTop": "16px"
+          "marginTop": "16px",
+          "marginBottom": "0px"
         },
         "desktop": {
-          "marginTop": "32px"
+          "marginTop": "32px",
+          "marginBottom": "0px"
         }
-      }
+      },
+      "skipLazyLoadingSection": true
     },
     {
       "__resolveType": "footer",
