@@ -807,7 +807,7 @@
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/c75bb7a8-4fd9-4c68-8fef-ae093488257e-1920x550px-desk.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/696c2638-8551-4210-89fa-8e80b94dc326-1920x350px-full_middle.jpg",
           "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
           "href": "/6027?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
           "alt": "Calçados 2ª peça com 50% off"
@@ -908,14 +908,14 @@
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-11-03T11:59:00.000Z",
+                "start": "2026-11-16T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-09T11:59:00.000Z"
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/dcb8ccd5-0344-4c25-a69f-fd8002341065-1920x350px-20.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/3f5e24b6-4211-4e16-9c03-93b202a92111-570x650px-mob-20.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/e51b8bb0-af1c-4f1c-ae4d-19e9dc1627cd-1920x350px-20.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/c6cbc38d-318c-4007-b0d0-c4199bce964c-570x650px-mob-20.jpg",
           "alt": "Sacolinha Solidária a partir de 9,99",
           "href": "/sacolinha-solidaria"
         }
