@@ -24,46 +24,6 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Data dupla 11.11_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-11-10T19:00:00.000Z",
-                "end": "2026-11-11T02:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/d9ecaa9d-4190-4278-a6a3-9a891628b7d8-1920x550px-desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/f5f54974-d156-4d80-86da-ed0ab67ed5f8-570x650px-mobile.png",
-          "alt": "Data dupla 11.11",
-          "href": "/outlet"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Data dupla 11.11_rotativo1",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-11-11T03:01:00.000Z",
-                "end": "2026-11-12T02:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/5276a84e-3c97-49d7-8b9a-44eb10fd8e99-1920x550px-desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/cae78605-403d-4693-8dab-2f1fe07eb64f-570x650px-mobile.png",
-          "alt": "Data dupla 11.11",
-          "href": "/outlet"
-        },
-        {
-          "target": false,
-          "gaEvent": {
             "promotionName": "Black Friday - 2 jeans por 99,99_rotativo1",
             "locationID": "Top_Full_Banner"
           },
@@ -214,122 +174,82 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Black Friday - 3 Bodies por R$29,99_rotativo2",
+            "promotionName": "BLACK - L3P2 - Infantil_rotativo1",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-03T11:59:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
+                "start": "2026-11-16T11:59:00.000Z",
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/bf6c98c4-f7c4-428e-b095-1bb8b6608847-1920x550px-desk.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/167d4f5b-ee58-422a-88d7-b1f2d796a149-570x650px-mobile.jpg",
-          "alt": "Black Friday - 3 Bodies por R$29,99",
-          "href": "/201?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/10abdcba-6895-4c91-bdcf-c6f6c783e0da-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/de9faf6b-45e0-42b9-acac-358b5ef16cad-570x650px-mobile.jpg",
+          "alt": "BLACK - L3P2 - Infantil",
+          "href": "https://www.lojastorra.com.br/6049?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Novidades de Verão Feminino por R$29,99_rotativo3",
+            "promotionName": "BLACK - Novidades com 25% off_rotativo2",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-03T11:59:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
+                "start": "2026-11-16T11:59:00.000Z",
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/eca3c59f-f5c3-40e6-9af8-46b837308867-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/c4f1c9e7-2cae-4bef-b2dc-887aca897a5a-570x650px-mobile.jpg",
-          "alt": "Novidades de Verão Feminino por R$29,99",
-          "href": "/5996?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/cae9b178-090c-4f11-9d9b-cd9447dfc9ef-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/3a5f4990-8a27-425f-ad25-7cf601bb230a-570x650px-mobile.jpg",
+          "alt": "BLACK - Novidades com 25% off",
+          "href": "/6047?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Novidades de Verão Masculino por R$29,99_rotativo4",
+            "promotionName": "BLACK - L4P3 Lar_rotativo3",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-03T11:59:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
+                "start": "2026-11-16T11:59:00.000Z",
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/98894b95-7ad0-4a64-9a05-2ad82bc29504-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/c7b791c4-f283-44d3-8dfa-2413c682341e-570x650px-mobile.jpg",
-          "alt": "Novidades de Verão Masculino por R$29,99",
-          "href": "/5997?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/ebdb70b5-42ea-4587-974b-2f43570752e3-1920x550px-desk_black_friday_lar.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/79fbc327-5681-45ca-b9c9-f900b302197c-570x650px-mobile.jpg",
+          "alt": "BLACK - L4P3 Lar",
+          "href": "/6029?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Campanha Plus Size por R$29,99_rotativo5",
+            "promotionName": "BLACK - L4P3 Moda Íntima_rotativo4",
             "locationID": "Top_Full_Banner"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-03T11:59:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
+                "start": "2026-11-16T11:59:00.000Z",
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/da82cdd0-7389-453b-87fc-e0fb89fa365c-1920x550px-_.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/81bb1e92-3781-4832-9d1d-3cfe5ba04459-570x650px-mobile.jpg",
-          "alt": "Campanha Plus Size por R$29,99",
-          "href": "/plus-size"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "Hello Kitty a partir de R$19,99_rotativo6",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-11-03T21:00:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/c7826024-e5f9-482b-9d71-aeb51a82e8e5-1920x550px-.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/24594b64-4f63-4b05-af22-f6ae9b081d18-570x650px-mob.png",
-          "alt": "Hello Kitty a partir de R$19,99",
-          "href": "/hello-kitty"
-        },
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": " Black Friday - Outlet até 50% off_rotativo7",
-            "locationID": "Top_Full_Banner"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-11-03T11:59:00.000Z",
-                "end": "2026-11-09T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/91c9bd4a-9634-40a2-94c5-5387880c4159-1920x550px-rotativo.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/67505b63-d98c-4709-99d3-8aa531f824c3-570x650px-mobile.jpg",
-          "alt": " Black Friday - Outlet até 50% off",
-          "href": "/outlet"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/868b0cbf-e5f4-4e94-804b-73efb927efcb-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/a33f63a6-85a5-4801-9f00-e6afbaf9214d-570x650px-mobile.jpg",
+          "alt": "BLACK - L4P3 Lar",
+          "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
         }
       ],
       "infinite": true,
