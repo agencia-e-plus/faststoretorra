@@ -796,21 +796,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Quinzena Lar a partir de R$ 29,99_home-middle"
+            "promotionName": "Calçados 2ª peça com 50% off_home-middle"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-11-03T11:59:00.000Z",
+                "start": "2026-11-16T11:59:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-09T11:59:00.000Z"
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/a751a6cb-aef7-4ad5-bb02-e0c2634f3cef-1920x350px-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/396f2155-6f0c-4542-b9a8-8f107e494b26-570x650px-mobile.jpg",
-          "href": "/casa",
-          "alt": "Quinzena Lar a partir de R$ 7,99"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/c75bb7a8-4fd9-4c68-8fef-ae093488257e-1920x550px-desk.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
+          "href": "/6027?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+          "alt": "Calçados 2ª peça com 50% off"
         }
       ],
       "interval": 0,
