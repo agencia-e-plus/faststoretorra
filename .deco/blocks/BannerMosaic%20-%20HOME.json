@@ -99,6 +99,96 @@
         "title": "ACHADINHOS BLACK FRIDAY"
       },
       "name": "09 a 16/11/2026"
+    },
+    {
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/"
+          },
+          {
+            "start": "2026-11-16T11:59:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-23T11:59:00.000Z"
+          }
+        ]
+      },
+      "sliderOptions": {
+        "banners": [
+          {
+            "gaEvent": {
+              "promotionName": "BLACK - Feminino até 60%_home_retangulo1",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {},
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
+            "alt": "BLACK - Feminino até 60%",
+            "href": "/outlet?genero=feminino&facets=genero&sort=release_desc"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "BLACK - Masculino até 60%_home_retangulo2",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {},
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/4262b746-4974-4b3c-8877-dcde5c5e74c6-web-2.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/4262b746-4974-4b3c-8877-dcde5c5e74c6-web-2.jpg",
+            "alt": "BLACK - Masculino até 60%",
+            "href": "/outlet?genero=masculino&facets=genero&sort=release_desc"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "BLACK - Infantil até 60% _home_retangulo3",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {},
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/42dcaee7-3312-4432-85c3-83c725cfd846-web-3.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/42dcaee7-3312-4432-85c3-83c725cfd846-web-3.jpg",
+            "alt": "BLACK - Infantil até 60%",
+            "href": "/outlet?genero=menina&genero=menino&facets=genero&sort=release_desc"
+          },
+          {
+            "gaEvent": {
+              "promotionName": "BLACK - Calçados até 60%_home_retangulo4",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {},
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/ff74af1f-7731-4917-af21-f0d7fd0f6a7a-web-4.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/d48345e9-5221-402e-a8e2-4850f22b5450-web-4.jpg",
+            "alt": "BLACK - Calçados até 60%",
+            "href": "/outlet?category-1=calcados&facets=category-1&sort=release_desc"
+          }
+        ],
+        "itemsPerDevice": {
+          "mobile": 2,
+          "tablet": 3,
+          "desktop": 4
+        },
+        "arrowControl": {
+          "hideControls": {},
+          "type": "v3"
+        },
+        "dotsControl": {
+          "hideControls": {}
+        },
+        "mode": "293x394 | 367x493",
+        "infinite": true,
+        "zoom": true
+      },
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        },
+        "title": "ACHADINHOS BLACK FRIDAY"
+      },
+      "name": "16 a 23/11/2026"
     }
   ],
   "sliderOptions": {
