@@ -585,16 +585,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "JEANS",
+      "title": "EM ALTA",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc"
+        "href": "/5688?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
       },
-      "itemListId": "jeans_home_bottom",
-      "itemListName": "jeans_Home Button",
+      "itemListId": "em_alta_home_bottom",
+      "itemListName": "em_alta_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "6005",
+        "clusterId": "5688",
         "first": 9,
         "sort": "release_desc"
       },
