@@ -230,6 +230,33 @@
       "skipLazyLoadingSection": true
     },
     {
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "site/sections/FAQV2.tsx",
+            "skipLazyLoadingSection": true,
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "faqList": [
+              {}
+            ]
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "footer",
       "__faststoreSkipRender": true
     }
