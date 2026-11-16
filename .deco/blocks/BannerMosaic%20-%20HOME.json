@@ -108,6 +108,10 @@
             "urlRegex": "/"
           },
           {
+            "matcherType": "url",
+            "urlRegex": "/black-friday"
+          },
+          {
             "start": "2026-11-16T11:59:00.000Z",
             "matcherType": "date",
             "end": "2026-11-23T11:59:00.000Z"
