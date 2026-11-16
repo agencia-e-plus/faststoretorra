@@ -103,6 +103,9 @@
       "__resolveType": "BannerMosaic - HOME"
     },
     {
+      "__resolveType": "BannerSlider - Faixa Home"
+    },
+    {
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [
         {
