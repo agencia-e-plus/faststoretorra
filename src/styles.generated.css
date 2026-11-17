@@ -9813,11 +9813,6 @@
     right: calc(var(--spacing) * 0);
   }
 
-  .after\:right-1\/2:after {
-    content: var(--tw-content);
-    right: 50%;
-  }
-
   .after\:right-auto:after {
     content: var(--tw-content);
     right: auto;
@@ -9851,12 +9846,6 @@
   .after\:origin-right:after {
     content: var(--tw-content);
     transform-origin: 100%;
-  }
-
-  .after\:translate-x-1\/2:after {
-    content: var(--tw-content);
-    --tw-translate-x: calc(1 / 2 * 100%);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
   }
 
   .after\:-rotate-45:after {
