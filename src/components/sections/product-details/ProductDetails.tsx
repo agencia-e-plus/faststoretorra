@@ -39,7 +39,7 @@ function useResetPdpScroll(productKey: string | undefined) {
 
 export const ProductDetails = (props: ProductDetailsProps) => {
 	const { sectionProps, pdpPriceBanners, shippingTexts, shippingVariant, renderOnlyShipping, layoutVersion } = props;
-	const isV2 = layoutVersion === 'v2';
+	const isV2 = true; // TEMP-LOCAL
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
