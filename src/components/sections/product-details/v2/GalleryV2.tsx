@@ -23,24 +23,35 @@ const hasVirtualTryOn = (product: Product) =>
 		(ap) => ap.name === 'cluster' && /sizebay\s*tryon/i.test(String(ap.value ?? '')),
 	);
 
-/** Selo "Provador Virtual" sobre a primeira imagem (pílula branca, ícone e texto em degradê). */
-const VirtualTryOnBadge = () => (
-	<span className="absolute top-3 left-3 z-10 flex items-center gap-1 rounded-full bg-white px-3 py-1 text-sm font-bold shadow-sm">
-		<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-			<defs>
-				<linearGradient id="pv-grad" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0%" stopColor="#ff5101" />
-					<stop offset="100%" stopColor="#a01fc1" />
-				</linearGradient>
-			</defs>
-			<path
-				fill="url(#pv-grad)"
-				d="M10 2l2.2 6.3L18.5 10.5l-6.3 2.2L10 19l-2.2-6.3L1.5 10.5l6.3-2.2zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1z"
-			/>
-		</svg>
-		<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">Provador Virtual</span>
-	</span>
-);
+/**
+ * Selo "Provador Virtual" sobre a primeira imagem (pílula branca, ícone e texto em degradê).
+ * O script da Sizebay injeta o próprio botão (`.sb-tryon-btn`) só no carrossel mobile; aqui ele
+ * fica oculto e este selo repassa o clique para ele, assim mobile e desktop têm o mesmo visual.
+ */
+const VirtualTryOnBadge = () => {
+	const gradientId = useId();
+
+	return (
+		<button
+			type="button"
+			onClick={() => document.getElementById('szb-sb-tryon-btn-overlay-button')?.click()}
+			className="absolute top-3 left-3 z-10 flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold shadow-sm"
+		>
+			<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill={`url(#${gradientId})`}>
+				<defs>
+					<linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stopColor="#ff5101" />
+						<stop offset="100%" stopColor="#a01fc1" />
+					</linearGradient>
+				</defs>
+				<path d="M19 8L20.5 4.5L22 8L25.5 9.5L22 11L20.5 14.5L19 11L15.5 9.5L19 8Z" transform="translate(-4, 0)" />
+				<path d="M9 13L11 8L13 13L18 15L13 17L11 22L9 17L4 15L9 13Z" />
+				<path d="M5 8L6.2 5L7.4 8L10.4 9.2L7.4 10.4L6.2 13.4L5 10.4L2 9.2L5 8Z" transform="translate(4, -3)" />
+			</svg>
+			<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">Provador Virtual</span>
+		</button>
+	);
+};
 
 /** Carrossel mobile da Versão 2 (Figma 903-970): imagem inteira com cantos arredondados, setas e indicadores em traço. */
 const MobileCarouselV2 = ({ product }: { product: Product }) => {
@@ -50,7 +61,7 @@ const MobileCarouselV2 = ({ product }: { product: Product }) => {
 	const tryOn = hasVirtualTryOn(product);
 
 	return (
-		<div id={rootId} className="relative w-full lg:hidden">
+		<div id={rootId} className="relative w-full lg:hidden [&_.sb-tryon-btn]:hidden!">
 			{tryOn && <VirtualTryOnBadge />}
 			<DiscountBadge discountPercent={discountPercent} />
 
