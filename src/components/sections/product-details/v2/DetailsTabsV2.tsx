@@ -43,86 +43,128 @@ const TabIcon = ({ id }: { id: TabId }) => {
 export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 	const [active, setActive] = useState<TabId>('description');
 	const [isExpanded, setIsExpanded] = useState(false);
+	const [openItem, setOpenItem] = useState<TabId | null>('description');
 	const properties = product.additionalProperty ?? [];
 	const dimensions = properties.filter(({ name }) => DIMENSION_RE.test(name ?? ''));
 	const about = properties.find(({ name }) => ABOUT_RE.test(name ?? ''))?.value;
 
-	const tabs: { id: TabId; label: string }[] = [
-		{ id: 'description', label: 'Descrição' },
-		{ id: 'dimension', label: 'Dimensão' },
-		{ id: 'about', label: 'Tudo sobre a Peça' },
+	const tabs: { id: TabId; label: string; mobileLabel: string }[] = [
+		{ id: 'description', label: 'Descrição', mobileLabel: 'Descrição do Produto' },
+		{ id: 'dimension', label: 'Dimensão', mobileLabel: 'Dimensão do Produto' },
+		{ id: 'about', label: 'Tudo sobre a Peça', mobileLabel: 'Tudo sobre a Peça' },
 	];
 
-	return (
-		<div className="border-neutral-4 mt-6 rounded border">
-			<div role="tablist" className="border-neutral-4 flex border-b">
-				{tabs.map(({ id, label }) => (
-					<button
-						key={id}
-						type="button"
-						role="tab"
-						aria-selected={active === id}
-						onClick={() => setActive(id)}
-						className={twMerge(
-							'text-neutral-1 flex flex-1 items-center justify-center gap-1.5 px-2 py-2.5 text-xs whitespace-nowrap transition-colors',
-							active === id && 'text-primary-700 border-primary-700 -mb-px border-b-2 font-semibold',
-						)}
+	const renderPanel = (id: TabId) => {
+		if (id === 'description')
+			return (
+				<>
+					<div
+						data-expanded={isExpanded ? '' : undefined}
+						className="relative max-h-24 overflow-hidden data-expanded:max-h-fit"
 					>
-						<TabIcon id={id} />
-						{label}
+						<RichText
+							content={product.description}
+							className="prose font-tt-norms text-neutral-1 text-xs leading-tight [&_p:empty]:h-[1lh]"
+						/>
+						{!isExpanded && (
+							<div className="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-linear-to-t from-white to-transparent" />
+						)}
+					</div>
+					<button
+						type="button"
+						aria-expanded={isExpanded}
+						onClick={() => setIsExpanded(!isExpanded)}
+						className="text-primary-700 mt-2 inline-flex items-center gap-1 text-xs font-semibold"
+					>
+						<span className="underline">{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
+						<Icon id={isExpanded ? 'DescChevronUp' : 'DescChevronDown'} width={13} height={7} />
 					</button>
-				))}
-			</div>
+				</>
+			);
 
-			<div role="tabpanel" className="p-3">
-				{active === 'description' && (
-					<>
-						<div
-							data-expanded={isExpanded ? '' : undefined}
-							className="relative max-h-24 overflow-hidden data-expanded:max-h-fit"
-						>
-							<RichText
-								content={product.description}
-								className="prose font-tt-norms text-neutral-1 text-xs leading-tight [&_p:empty]:h-[1lh]"
-							/>
-							{!isExpanded && (
-								<div className="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-linear-to-t from-white to-transparent" />
-							)}
-						</div>
+		if (id === 'dimension')
+			return dimensions.length > 0 ? (
+				<ul className="text-neutral-1 flex flex-col gap-1 text-xs">
+					{dimensions.map(({ name, value }) => (
+						<li key={`${name}-${value}`}>
+							<strong>{name}:</strong> {value}
+						</li>
+					))}
+				</ul>
+			) : (
+				<p className="text-neutral-2 text-xs">Informações de dimensão indisponíveis para este produto.</p>
+			);
+
+		return about ? (
+			<RichText content={about} className="prose text-neutral-1 text-xs leading-tight" />
+		) : (
+			<p className="text-neutral-2 text-xs">Em breve, mais informações sobre esta peça.</p>
+		);
+	};
+
+	return (
+		<>
+			{/* Desktop: abas */}
+			<div className="border-neutral-4 mt-6 hidden rounded border lg:block">
+				<div role="tablist" className="border-neutral-4 flex border-b">
+					{tabs.map(({ id, label }) => (
 						<button
+							key={id}
 							type="button"
-							aria-expanded={isExpanded}
-							onClick={() => setIsExpanded(!isExpanded)}
-							className="text-primary-700 mt-2 inline-flex items-center gap-1 text-xs font-semibold"
+							role="tab"
+							aria-selected={active === id}
+							onClick={() => setActive(id)}
+							className={twMerge(
+								'text-neutral-1 flex flex-1 items-center justify-center gap-1.5 px-2 py-2.5 text-xs whitespace-nowrap transition-colors',
+								active === id && 'text-primary-700 border-primary-700 -mb-px border-b-2 font-semibold',
+							)}
 						>
-							<span className="underline">{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
-							<Icon id={isExpanded ? 'DescChevronUp' : 'DescChevronDown'} width={13} height={7} />
+							<TabIcon id={id} />
+							{label}
 						</button>
-					</>
-				)}
-
-				{active === 'dimension' &&
-					(dimensions.length > 0 ? (
-						<ul className="text-neutral-1 flex flex-col gap-1 text-xs">
-							{dimensions.map(({ name, value }) => (
-								<li key={`${name}-${value}`}>
-									<strong>{name}:</strong> {value}
-								</li>
-							))}
-						</ul>
-					) : (
-						<p className="text-neutral-2 text-xs">
-							Informações de dimensão indisponíveis para este produto.
-						</p>
 					))}
+				</div>
 
-				{active === 'about' &&
-					(about ? (
-						<RichText content={about} className="prose text-neutral-1 text-xs leading-tight" />
-					) : (
-						<p className="text-neutral-2 text-xs">Em breve, mais informações sobre esta peça.</p>
-					))}
+				<div role="tabpanel" className="p-3">
+					{renderPanel(active)}
+				</div>
 			</div>
-		</div>
+
+			{/* Mobile: acordeão (Figma 903-970) */}
+			<div className="border-neutral-4 mt-6 divide-neutral-4 divide-y rounded-lg border px-4 lg:hidden">
+				{tabs.map(({ id, mobileLabel }) => {
+					const isOpen = openItem === id;
+					return (
+						<div key={id}>
+							<button
+								type="button"
+								aria-expanded={isOpen}
+								onClick={() => setOpenItem(isOpen ? null : id)}
+								className={twMerge(
+									'text-neutral-1 flex w-full items-center gap-2 py-4 text-sm',
+									isOpen && 'text-primary-700 font-semibold',
+								)}
+							>
+								<TabIcon id={id} />
+								<span className="flex-1 text-left">{mobileLabel}</span>
+								<svg
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									strokeWidth="2"
+									aria-hidden
+									className={twMerge('text-primary-700 transition-transform', isOpen && 'rotate-90')}
+								>
+									<path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+								</svg>
+							</button>
+							{isOpen && <div className="pb-4">{renderPanel(id)}</div>}
+						</div>
+					);
+				})}
+			</div>
+		</>
 	);
 };

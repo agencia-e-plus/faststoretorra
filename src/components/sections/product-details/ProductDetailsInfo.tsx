@@ -23,6 +23,7 @@ import { ShippingSimulator } from './shipping-simulator';
 import type { ShippingTexts } from './shipping-simulator/types';
 import { KitLook, isKitLookProduct } from './kit-look';
 import { DetailsTabsV2 } from './v2/DetailsTabsV2';
+import { PaymentMethodsV2 } from './v2/PaymentMethodsV2';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -192,7 +193,7 @@ export const ProductDetailsInfo = ({
 							</div>
 						)}
 
-						<PaymentMethods product={product} />
+						{isV2 ? <PaymentMethodsV2 product={product} /> : <PaymentMethods product={product} />}
 					</div>
 
 					{/* PDP price banner */}
@@ -232,7 +233,7 @@ export const ProductDetailsInfo = ({
 
 			{/* Sku Selector */}
 			<div className="mt-4 mb-4 sm:mb-6">
-				<VariantSelector product={product} />
+				<VariantSelector product={product} rounded={isV2} />
 			</div>
 
 			{/* Container do Torra Stories */}

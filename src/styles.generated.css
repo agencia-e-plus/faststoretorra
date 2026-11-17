@@ -4763,6 +4763,10 @@
     height: calc(var(--spacing) * 0);
   }
 
+  .h-0\.5 {
+    height: calc(var(--spacing) * .5);
+  }
+
   .h-1 {
     height: calc(var(--spacing) * 1);
   }
@@ -5327,6 +5331,10 @@
     width: 85%;
   }
 
+  .w-\[90vw\] {
+    width: 90vw;
+  }
+
   .w-\[95\%\] {
     width: 95%;
   }
@@ -5731,6 +5739,10 @@
     min-width: calc(var(--spacing) * 0);
   }
 
+  .min-w-10 {
+    min-width: calc(var(--spacing) * 10);
+  }
+
   .min-w-12 {
     min-width: calc(var(--spacing) * 12);
   }
@@ -5892,6 +5904,10 @@
 
   .rotate-0 {
     rotate: 0deg;
+  }
+
+  .rotate-90 {
+    rotate: 90deg;
   }
 
   .rotate-180 {
@@ -7478,6 +7494,10 @@
     padding-left: calc(var(--spacing) * 5);
   }
 
+  .pl-6 {
+    padding-left: calc(var(--spacing) * 6);
+  }
+
   .pl-\[10px\] {
     padding-left: 10px;
   }
@@ -7963,6 +7983,10 @@
 
   .opacity-10 {
     opacity: .1;
+  }
+
+  .opacity-30 {
+    opacity: .3;
   }
 
   .opacity-50 {
@@ -8749,9 +8773,24 @@
     top: calc(var(--spacing) * 0);
   }
 
+  .after\:top-1\/2:after {
+    content: var(--tw-content);
+    top: 50%;
+  }
+
   .after\:right-0:after {
     content: var(--tw-content);
     right: calc(var(--spacing) * 0);
+  }
+
+  .after\:right-auto:after {
+    content: var(--tw-content);
+    right: auto;
+  }
+
+  .after\:left-0:after {
+    content: var(--tw-content);
+    left: calc(var(--spacing) * 0);
   }
 
   .after\:h-px:after {
@@ -8762,6 +8801,16 @@
   .after\:w-\[150\%\]:after {
     content: var(--tw-content);
     width: 150%;
+  }
+
+  .after\:w-full:after {
+    content: var(--tw-content);
+    width: 100%;
+  }
+
+  .after\:origin-center:after {
+    content: var(--tw-content);
+    transform-origin: center;
   }
 
   .after\:origin-right:after {
@@ -10332,6 +10381,11 @@
 
     .lg\:rounded-none {
       border-radius: 0;
+    }
+
+    .lg\:rounded-l-2xl {
+      border-top-left-radius: var(--radius-2xl);
+      border-bottom-left-radius: var(--radius-2xl);
     }
 
     .lg\:border-none {
