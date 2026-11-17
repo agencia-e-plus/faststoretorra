@@ -17,14 +17,41 @@ const DiscountBadge = ({ discountPercent }: { discountPercent: number }) =>
 		</span>
 	) : null;
 
+/** Produtos do cluster "Sizebay Tryon" têm o Provador Virtual habilitado. */
+const hasVirtualTryOn = (product: Product) =>
+	(product.additionalProperty ?? []).some(
+		(ap) => ap.name === 'cluster' && /sizebay\s*tryon/i.test(String(ap.value ?? '')),
+	);
+
+/** Selo "Provador Virtual" sobre a primeira imagem (pílula branca, ícone e texto em degradê). */
+const VirtualTryOnBadge = () => (
+	<span className="absolute top-3 left-3 z-10 flex items-center gap-1 rounded-full bg-white px-3 py-1 text-sm font-bold shadow-sm">
+		<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+			<defs>
+				<linearGradient id="pv-grad" x1="0" y1="0" x2="1" y2="1">
+					<stop offset="0%" stopColor="#ff5101" />
+					<stop offset="100%" stopColor="#a01fc1" />
+				</linearGradient>
+			</defs>
+			<path
+				fill="url(#pv-grad)"
+				d="M10 2l2.2 6.3L18.5 10.5l-6.3 2.2L10 19l-2.2-6.3L1.5 10.5l6.3-2.2zM19 14l1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1z"
+			/>
+		</svg>
+		<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">Provador Virtual</span>
+	</span>
+);
+
 /** Carrossel mobile da Versão 2 (Figma 903-970): imagem inteira com cantos arredondados, setas e indicadores em traço. */
 const MobileCarouselV2 = ({ product }: { product: Product }) => {
 	const rootId = useId();
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
+	const tryOn = hasVirtualTryOn(product);
 
 	return (
 		<div id={rootId} className="relative w-full lg:hidden">
+			{tryOn && <VirtualTryOnBadge />}
 			<DiscountBadge discountPercent={discountPercent} />
 
 			<Slider className="carousel w-full gap-2">
@@ -83,6 +110,8 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
 
+	const tryOn = hasVirtualTryOn(product);
+
 	if (images.length === 0) return null;
 
 	return (
@@ -96,6 +125,7 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 						className="relative overflow-hidden rounded bg-[#f5eeee]"
 						style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
 					>
+						{index === 0 && tryOn && <VirtualTryOnBadge />}
 						{index === 0 && <DiscountBadge discountPercent={discountPercent} />}
 						<ZoomableImage
 							className="h-full w-full object-cover"
