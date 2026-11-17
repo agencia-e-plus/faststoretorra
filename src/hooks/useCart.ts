@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { Cart as SDKCart, CartItem as SDKCartItem } from '@faststore/sdk';
 import { cartStore_unstable } from '@faststore/core/experimental';
 import { Product, LOW_STOCK_THRESHOLD, getProductPricing, getProductSizes } from '../sdk/vtex/product';
@@ -8,6 +8,7 @@ import type { OrderFormSnapshot } from '../sdk/vtex/checkout/coupon';
 import { useApplyOrderFormCoupon } from './useMasterdataCoupons';
 import { useOrderFormTotalsStore } from './useOrderFormTotalsStore';
 import { useStockLimitsStore } from './useStockLimitsStore';
+import { useWishlist } from './useWishlist';
 import { type AddToCartAnalyticsContext, sendAddToCartEvent, sendCartItemDeltaEvent } from '../sdk/analytics';
 
 export interface CartItemImage {
@@ -396,6 +397,7 @@ export function useCart() {
 
 	const { getItem, inCart, isEmpty } = cartStore;
 	const { applyCoupon } = useApplyOrderFormCoupon();
+	const wishlist = useWishlist();
 
 	const hydrateFromVtex = useCallback(async () => {
 		return enqueue(async () => {
@@ -410,6 +412,25 @@ export function useCart() {
 			}
 		});
 	}, []);
+
+	// Logged-in shoppers: whatever goes into the cart also lands in the wishlist.
+	// Fire-and-forget so a wishlist failure never blocks add-to-cart.
+	const { isLoggedIn, items: wishlistItems, addItem: addWishlistItem, refetch: refetchWishlist } = wishlist;
+	const autoFavorite = useCallback(
+		(product: Product) => {
+			const productId = product.isVariantOf?.productGroupID;
+			const skuId = product.sku;
+			if (!isLoggedIn || !productId || !skuId) return;
+			if (wishlistItems.some((item) => item.productId === productId && item.skuId === skuId)) return;
+
+			addWishlistItem({ productId, skuId })
+				.then(() => refetchWishlist())
+				.catch(() => undefined);
+		},
+		[isLoggedIn, wishlistItems, addWishlistItem, refetchWishlist],
+	);
+	const autoFavoriteRef = useRef(autoFavorite);
+	autoFavoriteRef.current = autoFavorite;
 
 	const addItem = useCallback(
 		async (
@@ -478,6 +499,7 @@ export function useCart() {
 					quantity: quantityAdded,
 					...analytics,
 				});
+				autoFavoriteRef.current(product);
 			}
 
 			return result;
