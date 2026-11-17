@@ -4753,7 +4753,7 @@ bcrypt-pbkdf@^1.0.0:
   dependencies:
     tweetnacl "^0.14.3"
 
-"critters@npm:beasties@0.5.4":
+"beasties@npm:beasties@0.5.4":
   version "0.5.4"
   resolved "https://registry.npmjs.org/beasties/-/beasties-0.5.4.tgz"
   integrity sha512-8/lOOjT+PElYCnaUbmhgd3Uad5R1VTQ4Wg0k4rK8bX04m5WEqHNmnlLy3Q/lJ7dk25XA+72gayzc/skTfKKpcA==
