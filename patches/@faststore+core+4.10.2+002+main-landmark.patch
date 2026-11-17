@@ -1,0 +1,29 @@
+diff --git a/node_modules/@faststore/core/src/components/cms/RenderSections.tsx b/node_modules/@faststore/core/src/components/cms/RenderSections.tsx
+index aa45ee5..ddcaff9 100644
+--- a/node_modules/@faststore/core/src/components/cms/RenderSections.tsx
++++ b/node_modules/@faststore/core/src/components/cms/RenderSections.tsx
+@@ -231,14 +231,16 @@ function RenderSections({
+           isInteractive={isInteractive}
+         />
+       )}
+-      {augmentedSections.length > 0 && (
+-        <RenderSectionsBase
+-          sections={augmentedSections}
+-          components={components}
+-          isInteractive={isInteractive}
+-        />
+-      )}
+-      {children}
++      <main id="main-content">
++        {augmentedSections.length > 0 && (
++          <RenderSectionsBase
++            sections={augmentedSections}
++            components={components}
++            isInteractive={isInteractive}
++          />
++        )}
++        {children}
++      </main>
+       <LazyLoadingSection sectionName="Toast" isInteractive={isInteractive}>
+         <Toast />
+       </LazyLoadingSection>
