@@ -22,6 +22,7 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { ShippingSimulator } from './shipping-simulator';
 import type { ShippingTexts } from './shipping-simulator/types';
 import { KitLook, isKitLookProduct } from './kit-look';
+import { DetailsTabsV2 } from './v2/DetailsTabsV2';
 
 export interface PDPPriceBannerProps extends Matchable {
 	title: string;
@@ -34,6 +35,8 @@ export interface ProductDetailsInfoProps {
 	shippingTexts?: ShippingTexts;
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
+	/** Layout novo (Versão 2) da PDP. */
+	isV2?: boolean;
 }
 
 /**
@@ -45,6 +48,7 @@ export const ProductDetailsInfo = ({
 	shippingTexts,
 	shippingVariant,
 	renderOnlyShipping,
+	isV2 = false,
 }: ProductDetailsInfoProps) => {
 	const { product, isUnavailable, selectedSkuId } = usePDPContext();
 	const { data: pdpData } = usePDP() as PDPContext;
@@ -88,6 +92,7 @@ export const ProductDetailsInfo = ({
 								<li
 									className={twMerge(
 										'grid max-w-[200px] place-content-center px-2 text-xs leading-none font-bold',
+										isV2 && 'overflow-hidden rounded-full',
 										!image && 'max-w-fit px-2.5 py-1.5',
 									)}
 									style={{
@@ -104,7 +109,7 @@ export const ProductDetailsInfo = ({
 							);
 						})}
 					</ul>
-				) : (
+				) : isV2 ? null : (
 					<h1 className="mb-1" id="product-name">
 						<span className="text-neutral-0 text-2xl font-bold">{name}</span>
 					</h1>
@@ -128,9 +133,11 @@ export const ProductDetailsInfo = ({
 
 			{/* Code and name */}
 			<div className="mt-4 mb-3 sm:mt-0">
-				{filteredSeals.length > 0 && (
-					<h1 className="mb-1" id="product-name">
-						<span className="text-neutral-0 text-2xl font-bold">{name}</span>
+				{(filteredSeals.length > 0 || isV2) && (
+					<h1 className={twMerge('mb-1', isV2 && 'mt-2')} id="product-name">
+						<span className={twMerge('text-neutral-0 text-2xl font-bold', isV2 && 'text-lg leading-tight')}>
+							{name}
+						</span>
 					</h1>
 				)}
 
@@ -150,6 +157,14 @@ export const ProductDetailsInfo = ({
 			{!isUnavailable && price > 0 && (
 				<div>
 					{/* De/Por */}
+					{isV2 ? (
+						<div className="mb-2 flex items-baseline gap-x-2">
+							<p className="text-primary-700 text-2xl font-extrabold">{formatPrice(price)}</p>
+							{listPrice > price && (
+								<p className="text-neutral-2 text-xs line-through">{formatPrice(listPrice)}</p>
+							)}
+						</div>
+					) : (
 					<div className="mb-2 flex flex-col gap-y-2">
 						{/* De */}
 						{listPrice > price && (
@@ -162,9 +177,10 @@ export const ProductDetailsInfo = ({
 							{formatPrice(price)}
 						</p>
 					</div>
+					)}
 
 					{/* Payment Methods */}
-					<div className="flex items-center gap-1">
+					<div className={twMerge('flex items-center gap-1', isV2 && 'justify-between')}>
 						{/* Installments */}
 						{bestInstallment && (
 							<div className="flex items-center gap-1">
@@ -259,7 +275,7 @@ export const ProductDetailsInfo = ({
 			<div id="sizebay-container"></div>
 
 			{/* Add to Cart */}
-			{!isUnavailable && <PDPAddToCartButton />}
+			{!isUnavailable && <PDPAddToCartButton className={isV2 ? 'rounded-full' : undefined} />}
 
 			{/* OutOfStock */}
 			{isUnavailable && (
@@ -277,7 +293,7 @@ export const ProductDetailsInfo = ({
 			)}
 
 			{/* Description */}
-			<Description text={product.description} />
+			{isV2 ? <DetailsTabsV2 product={product} /> : <Description text={product.description} />}
 		</div>
 	);
 };

@@ -84,6 +84,12 @@ export interface Props {
 	 * @default false
 	 */
 	renderOnlyShipping?: boolean;
+	/**
+	 * @title Versão do layout
+	 * @description v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)
+	 * @default v1
+	 */
+	layoutVersion?: 'v1' | 'v2';
 }
 
 // FastStore component types describe their internal runtime contract and may

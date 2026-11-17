@@ -14,4 +14,5 @@ export interface ProductDetailsProps {
 	shippingTexts?: ShippingTexts;
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
+	layoutVersion?: 'v1' | 'v2';
 }
