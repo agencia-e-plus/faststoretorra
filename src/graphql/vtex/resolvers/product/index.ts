@@ -1,6 +1,8 @@
 import type { StoreOfferRoot, StoreProductRoot } from '@faststore/api';
 
 import { resolveAdditionalProperty, type AdditionalPropertyRoot } from './additionalProperty';
+import { fetchReviewsSummary } from '../../../../sdk/konfidency/reviews';
+import { resolveOrFallback } from '../resolveOrFallback';
 
 export const productResolver = {
 	StoreProduct: {
@@ -18,6 +20,9 @@ export const productResolver = {
 		 */
 		additionalProperty: (root: StoreProductRoot) =>
 			resolveAdditionalProperty(root as StoreProductRoot & AdditionalPropertyRoot),
+		/** Konfidency rating + top reviews for the PDP schema.org JSON-LD. */
+		reviewsSummary: ({ isVariantOf }: StoreProductRoot) =>
+			resolveOrFallback('reviewsSummary', null, () => fetchReviewsSummary(isVariantOf.productId)),
 	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {
