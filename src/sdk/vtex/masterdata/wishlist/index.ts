@@ -176,7 +176,7 @@ async function omsFetch<T>(path: string): Promise<T | null> {
 }
 
 /** SKUs comprados pelo cliente em pedidos criados a partir de `since`. */
-async function purchasedSkusSince(email: string, since: string): Promise<Set<string>> {
+async function purchasedSkusSince(email: string, since: string): Promise<Map<string, string>> {
 	const params = new URLSearchParams({
 		q: email,
 		f_creationDate: `creationDate:[${since} TO ${new Date().toISOString()}]`,
@@ -191,12 +191,15 @@ async function purchasedSkusSince(email: string, since: string): Promise<Set<str
 		),
 	);
 
-	const skus = new Set<string>();
-	for (const detail of details) {
+	const skus = new Map<string, string>();
+	details.forEach((detail, i) => {
+		const date = orders[i].creationDate ?? '';
 		for (const item of detail?.items ?? []) {
-			if (item.id != null) skus.add(String(item.id));
+			if (item.id == null) continue;
+			const key = String(item.id);
+			if (date > (skus.get(key) ?? '')) skus.set(key, date);
 		}
-	}
+	});
 
 	return skus;
 }
@@ -216,7 +219,11 @@ async function removePurchasedCartItems(email: string, doc: WishlistDocument): P
 		const purchased = await purchasedSkusSince(email, since);
 		if (purchased.size === 0) return doc;
 
-		const next = current.filter((entry) => !(entry.Source === 'cart' && purchased.has(String(entry.Sku))));
+		const next = current.filter((entry) => {
+			if (entry.Source !== 'cart') return true;
+			const boughtAt = purchased.get(String(entry.Sku));
+			return !(boughtAt && boughtAt >= (entry.AddedAt ?? ''));
+		});
 		if (next.length === current.length) return doc;
 
 		await saveListItems(email, doc, next);
