@@ -6,6 +6,7 @@ type PDPReviewsData = {
 	data?: {
 		product?: {
 			name?: string;
+			isVariantOf?: { name?: string };
 			seo?: { canonical?: string };
 			reviewsSummary?: ReviewsSummary | null;
 		};
@@ -28,7 +29,7 @@ export const ProductReviewsJsonLd = () => {
 		'@context': 'https://schema.org',
 		'@type': 'Product',
 		'@id': canonical,
-		name: product.name,
+		name: product.isVariantOf?.name ?? product.name,
 		aggregateRating: {
 			'@type': 'AggregateRating',
 			ratingValue: summary.ratingValue,

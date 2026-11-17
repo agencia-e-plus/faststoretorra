@@ -1,10 +1,11 @@
 import { NextSeo } from 'next-seo';
-import { storeUrl } from '../../../../discovery.config';
 
+// Store logo from the VTEX file manager (same asset as the header logo). Hosted
+// there because FastStore only copies fonts/svg/txt/json/ico from `public/`.
 const OG_IMAGE = {
-	url: `${storeUrl.replace(/\/$/, '')}/og-image.png`,
-	width: 1200,
-	height: 630,
+	url: 'https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b7f2dfcc-c1e4-4363-9423-b04221fdec84___fa12cc6854d186856082e00c7d5997c5.png',
+	width: 2038,
+	height: 986,
 	alt: 'Lojas Torra',
 	type: 'image/png',
 };
