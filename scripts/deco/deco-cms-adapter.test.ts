@@ -218,6 +218,13 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		expect(restored.sections.map(({ name }) => name)).not.toContain('NoIndex');
 	});
 
+	test('injects the HomeOpenGraph section on the home only, before NoIndex', async () => {
+		const home = await firstEntry('home');
+		const names = home.sections.map(({ name }: { name: string }) => name);
+		expect(names[0]).toBe('HomeOpenGraph');
+		expect(home.sections[0].data.skipLazyLoadingSection).toBe(true);
+	});
+
 	test('reflects block edits in place without reinstalling (hot reload)', async () => {
 		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
 		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
