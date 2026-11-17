@@ -1,0 +1,269 @@
+{
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Vai de Torra",
+  "path": "/vaidetorra",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Vai de Torra",
+          "url": "/vaidetorra"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+            "groups": [
+              {
+                "images": [
+                  {
+                    "alt": "liquidação",
+                    "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+                    "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+                    "gaEvent": {
+                      "eventType": "both"
+                    },
+                    "target": false
+                  },
+                  {
+                    "alt": "liquidação",
+                    "mobile": "https://decoims.com/lojastorra-2/9acca48f-63d9-40b5-96bc-62cc08f83bfd/1742417181622-f05dedd1-6e00-45ba-a6b6-e190d224fd5a.png",
+                    "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
+                    "gaEvent": {
+                      "eventType": "both"
+                    },
+                    "target": false
+                  }
+                ],
+                "label": "/feminino/*",
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "url",
+                      "urlRegex": "/feminino"
+                    }
+                  ]
+                },
+                "preload": false,
+                "interval": 5
+              },
+              {
+                "images": [
+                  {
+                    "alt": "liquidação",
+                    "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+                    "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+                    "gaEvent": {
+                      "eventType": "both"
+                    },
+                    "target": false
+                  },
+                  {
+                    "alt": "liquidação",
+                    "mobile": "https://decoims.com/lojastorra-2/307c1d49-b107-4c4c-a663-480664c78f39/1742417185580-107a14b2-96ab-47b8-bb89-7e5de3d6c834.png",
+                    "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
+                    "gaEvent": {
+                      "eventType": "both"
+                    },
+                    "target": false
+                  }
+                ],
+                "label": "/masculino/*",
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "matcherType": "url",
+                      "urlRegex": "/masculino"
+                    }
+                  ]
+                },
+                "preload": false,
+                "interval": 5
+              }
+            ],
+            "mode": "1920x350 | 570x650",
+            "sectionProps": {
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "skipLazyLoadingSection": true
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "4868",
+        "first": 24,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "site/sections/DescriptionSEOPLP.tsx",
+            "descriptionsSEOPLPs": [],
+            "sectionProps": {
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "mobile": {
+                "marginTop": "16px",
+                "marginBottom": "0px"
+              }
+            },
+            "skipLazyLoadingSection": true
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Vai de Torra",
+    "description": "Encontre diferentes opções de roupas. Acesse a Lojas Torra e confira!",
+    "type": "/vaidetorra",
+    "canonical": "https://www.lojastorra.com.br/vaidetorrra",
+    "noIndexing": true
+  }
+}
