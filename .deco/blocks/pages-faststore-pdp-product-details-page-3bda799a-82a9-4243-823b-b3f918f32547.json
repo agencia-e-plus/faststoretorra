@@ -28,6 +28,7 @@
         "dontKnowCEP": "Não sei meu CEP"
       },
       "shippingVariant": "open",
+      "layoutVersion": "v2",
       "renderOnlyShipping": false
     },
     {

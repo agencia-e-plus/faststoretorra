@@ -10,7 +10,15 @@ const DIMENSION_RE = /dimens|altura|largura|comprimento|profundidade|peso|medida
 const ABOUT_RE = /tudo sobre/i;
 
 const TabIcon = ({ id }: { id: TabId }) => {
-	const common = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, 'aria-hidden': true };
+	const common = {
+		width: 18,
+		height: 18,
+		viewBox: '0 0 24 24',
+		fill: 'none',
+		stroke: 'currentColor',
+		strokeWidth: 1.8,
+		'aria-hidden': true,
+	};
 	if (id === 'description')
 		return (
 			<svg {...common}>
@@ -103,7 +111,9 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 							))}
 						</ul>
 					) : (
-						<p className="text-neutral-2 text-xs">Informações de dimensão indisponíveis para este produto.</p>
+						<p className="text-neutral-2 text-xs">
+							Informações de dimensão indisponíveis para este produto.
+						</p>
 					))}
 
 				{active === 'about' &&

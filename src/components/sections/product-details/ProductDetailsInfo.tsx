@@ -147,9 +147,7 @@ export const ProductDetailsInfo = ({
 						<strong>Código:</strong> {gtin}
 					</div>
 
-					{productGroupID ? (
-						<div className="konfidency-reviews-summary" data-sku={productGroupID} />
-					) : null}
+					{productGroupID ? <div className="konfidency-reviews-summary" data-sku={productGroupID} /> : null}
 				</div>
 			</div>
 
@@ -165,18 +163,18 @@ export const ProductDetailsInfo = ({
 							)}
 						</div>
 					) : (
-					<div className="mb-2 flex flex-col gap-y-2">
-						{/* De */}
-						{listPrice > price && (
-							<p className="text-neutral-2 text-sm line-through">De: {formatPrice(listPrice)}</p>
-						)}
+						<div className="mb-2 flex flex-col gap-y-2">
+							{/* De */}
+							{listPrice > price && (
+								<p className="text-neutral-2 text-sm line-through">De: {formatPrice(listPrice)}</p>
+							)}
 
-						{/* Por */}
-						<p className="text-primary-700 text-2xl font-extrabold">
-							{listPrice > price ? 'Por: ' : ''}
-							{formatPrice(price)}
-						</p>
-					</div>
+							{/* Por */}
+							<p className="text-primary-700 text-2xl font-extrabold">
+								{listPrice > price ? 'Por: ' : ''}
+								{formatPrice(price)}
+							</p>
+						</div>
 					)}
 
 					{/* Payment Methods */}
