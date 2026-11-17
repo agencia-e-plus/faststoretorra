@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import { deferUntilInteraction } from '../../../sdk/deferUntilInteraction';
+
 declare global {
 	interface Window {
 		HiBot?: unknown;
@@ -12,7 +14,7 @@ export const HiBotScript = () => {
 	useEffect(() => {
 		if (window.HiBot || document.getElementById('dtbot-script')) return;
 
-		const timeoutId = window.setTimeout(() => {
+		return deferUntilInteraction(() => {
 			if (window.HiBot || document.getElementById('dtbot-script')) return;
 
 			const script = document.createElement('script');
@@ -20,9 +22,7 @@ export const HiBotScript = () => {
 			script.id = 'dtbot-script';
 			script.src = HIBOT_SCRIPT_URL;
 			document.body.appendChild(script);
-		}, 3000);
-
-		return () => window.clearTimeout(timeoutId);
+		});
 	}, []);
 
 	return null;

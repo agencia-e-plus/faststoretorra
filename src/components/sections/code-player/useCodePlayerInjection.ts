@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { deferUntilInteraction, THIRD_PARTY_FALLBACK_DELAY_MS } from '../../../sdk/deferUntilInteraction';
 import type { CodePlayerItem } from './code-player.types';
 
 /** Itens já injetados ou agendados nesta sessão de página (sobrevive a remounts do React). */
@@ -103,7 +104,7 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 	const matched = useMatching(items);
 
 	useEffect(() => {
-		const pendingTimeouts: number[] = [];
+		const pendingCancels: Array<() => void> = [];
 
 		matched.filter(isActiveSnippet).forEach((item, index) => {
 			const elementId = toElementId(item, index);
@@ -121,8 +122,13 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 						return;
 					}
 
-					const timeoutId = window.setTimeout(() => injectJs(elementId, item), delay);
-					pendingTimeouts.push(timeoutId);
+					// Scripts com atraso esperam a 1ª interação (ou o maior entre o atraso e o fallback).
+					pendingCancels.push(
+						deferUntilInteraction(
+							() => injectJs(elementId, item),
+							Math.max(delay, THIRD_PARTY_FALLBACK_DELAY_MS),
+						),
+					);
 				} else {
 					injectJs(elementId, item);
 				}
@@ -130,7 +136,7 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 		});
 
 		return () => {
-			pendingTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
+			pendingCancels.forEach((cancel) => cancel());
 		};
 	}, [matched]);
 };

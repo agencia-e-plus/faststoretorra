@@ -1,3 +1,5 @@
+import { THIRD_PARTY_FALLBACK_DELAY_MS } from '../../../sdk/deferUntilInteraction';
+
 const DEFAULT_GTM_CONTAINER_ID = 'GTM-PGVW3R29';
 const GTM_CONTAINER_ID_PATTERN = /^GTM-[A-Z0-9]+$/i;
 
@@ -12,7 +14,7 @@ export interface ThirdPartyScriptsProps {
  * para a 1ª interação tira esse trabalho da janela de carregamento. Eventos enviados ao
  * dataLayer antes disso ficam na fila e são processados quando o GTM carrega.
  */
-const GTM_FALLBACK_DELAY_MS = 8000;
+const GTM_FALLBACK_DELAY_MS = THIRD_PARTY_FALLBACK_DELAY_MS;
 
 const isValidGtmContainerId = (id: string) => GTM_CONTAINER_ID_PATTERN.test(id);
 
