@@ -356,9 +356,7 @@ const withAddedItem = (cart: CartProps, item: Omit<CartItemProps, 'id'>): CartPr
 
 /** Low-stock tip cap for the session store — never written onto the IDB cart item. */
 export const resolveSessionStockCap = (availableQuantity?: number) =>
-	typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD
-		? availableQuantity
-		: undefined;
+	typeof availableQuantity === 'number' && availableQuantity < LOW_STOCK_THRESHOLD ? availableQuantity : undefined;
 
 export const parseProduct = (product: Product, selectedSkuId: string, _availableQuantity?: number) => {
 	const { listPrice, price, defaultOffer } = getProductPricing(product);
@@ -423,7 +421,7 @@ export function useCart() {
 			if (!isLoggedIn || !productId || !skuId) return;
 			if (wishlistItems.some((item) => item.productId === productId && item.skuId === skuId)) return;
 
-			addWishlistItem({ productId, skuId })
+			addWishlistItem({ productId, skuId, source: 'cart' })
 				.then(() => refetchWishlist())
 				.catch(() => undefined);
 		},
@@ -536,11 +534,7 @@ export function useCart() {
 			if (proposedItem && platformItem && platformItem.quantity < proposedItem.quantity) {
 				useStockLimitsStore
 					.getState()
-					.tightenLimit(
-						platformItem.itemOffered.sku,
-						platformItem.seller.identifier,
-						platformItem.quantity,
-					);
+					.tightenLimit(platformItem.itemOffered.sku, platformItem.seller.identifier, platformItem.quantity);
 			} else if (platformItem) {
 				useStockLimitsStore
 					.getState()

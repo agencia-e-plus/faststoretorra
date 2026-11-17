@@ -1,14 +1,24 @@
+import { BASE_URL } from '../../../../constants';
+import { fetchWithTimeout } from '../../../../http-clients/fetchWithTimeout';
 import { VtexMasterDataHttpClient } from '../../../../http-clients/vtex/masterdata';
 
 import type {
 	NormalizedWishlist,
 	WishlistDocument,
 	WishlistItem,
+	WishlistItemSource,
 	WishlistStoredItem,
 	WishlistStoredList,
 } from './types';
 
-export type { NormalizedWishlist, WishlistDocument, WishlistItem, WishlistStoredItem, WishlistStoredList } from './types';
+export type {
+	NormalizedWishlist,
+	WishlistDocument,
+	WishlistItem,
+	WishlistItemSource,
+	WishlistStoredItem,
+	WishlistStoredList,
+} from './types';
 
 const WISHLIST_ENTITY = 'wishlist';
 const WISHLIST_SCHEMA = 'wishlist';
@@ -73,6 +83,7 @@ function toWishlistItems(email: string, doc: WishlistDocument | null): WishlistI
 				userId: email,
 				productId,
 				skuId,
+				source: item.Source === 'cart' ? 'cart' : 'favorite',
 			},
 		];
 	});
@@ -141,31 +152,112 @@ async function saveListItems(email: string, doc: WishlistDocument | null, items:
 	});
 }
 
+type OmsOrderSummary = { orderId: string; status?: string; creationDate?: string };
+type OmsOrderDetail = { items?: { id?: string | number; productId?: string | number }[] };
+
+const IGNORED_ORDER_STATUSES = new Set(['canceled', 'cancellation-requested', 'incomplete']);
+
+async function omsFetch<T>(path: string): Promise<T | null> {
+	const appKey = process.env.VTEX_APP_KEY;
+	const appToken = process.env.VTEX_APP_TOKEN;
+	if (!appKey || !appToken) return null;
+
+	const response = await fetchWithTimeout(`${BASE_URL}${path}`, {
+		headers: {
+			Accept: 'application/json',
+			'Content-Type': 'application/json',
+			'X-VTEX-API-AppKey': appKey,
+			'X-VTEX-API-AppToken': appToken,
+		},
+	});
+
+	if (!response.ok) return null;
+	return (await response.json()) as T;
+}
+
+/** SKUs comprados pelo cliente em pedidos criados a partir de `since`. */
+async function purchasedSkusSince(email: string, since: string): Promise<Set<string>> {
+	const params = new URLSearchParams({
+		q: email,
+		f_creationDate: `creationDate:[${since} TO ${new Date().toISOString()}]`,
+		per_page: '15',
+	});
+	const list = await omsFetch<{ list?: OmsOrderSummary[] }>(`/api/oms/pvt/orders?${params.toString()}`);
+	const orders = (list?.list ?? []).filter((order) => !IGNORED_ORDER_STATUSES.has(order.status ?? ''));
+
+	const details = await Promise.all(
+		orders.map((order) =>
+			omsFetch<OmsOrderDetail>(`/api/oms/pvt/orders/${encodeURIComponent(order.orderId)}`).catch(() => null),
+		),
+	);
+
+	const skus = new Set<string>();
+	for (const detail of details) {
+		for (const item of detail?.items ?? []) {
+			if (item.id != null) skus.add(String(item.id));
+		}
+	}
+
+	return skus;
+}
+
+/**
+ * Itens que entraram pelo carrinho saem da lista quando o cliente os compra.
+ * Falhas no OMS nunca quebram a leitura — a lista volta como está.
+ */
+async function removePurchasedCartItems(email: string, doc: WishlistDocument): Promise<WishlistDocument> {
+	const current = wishlistList(doc)?.ListItems ?? [];
+	const cartItems = current.filter((entry) => entry.Source === 'cart' && entry.AddedAt);
+	if (cartItems.length === 0) return doc;
+
+	const since = cartItems.map((entry) => entry.AddedAt as string).sort()[0];
+
+	try {
+		const purchased = await purchasedSkusSince(email, since);
+		if (purchased.size === 0) return doc;
+
+		const next = current.filter((entry) => !(entry.Source === 'cart' && purchased.has(String(entry.Sku))));
+		if (next.length === current.length) return doc;
+
+		await saveListItems(email, doc, next);
+		return { ...doc, ListItemsWrapper: replaceWishlistItems(doc, next) };
+	} catch {
+		return doc;
+	}
+}
+
 export async function getWishlistByEmail(email: string): Promise<NormalizedWishlist> {
 	const normalizedEmail = normalizeWishlistEmail(email);
-	const doc = normalizedEmail ? await findDocumentByEmail(normalizedEmail) : null;
+	const found = normalizedEmail ? await findDocumentByEmail(normalizedEmail) : null;
+	const doc = found ? await removePurchasedCartItems(normalizedEmail, found) : null;
 
 	return normalizeWishlist(normalizedEmail, doc);
 }
 
 export async function addWishlistItem(
 	email: string,
-	item: { productId: string; skuId: string },
+	item: { productId: string; skuId: string; source?: WishlistItemSource },
 ): Promise<NormalizedWishlist> {
 	const normalizedEmail = normalizeWishlistEmail(email);
 	const doc = await findDocumentByEmail(normalizedEmail);
 	const current = doc ? [...(wishlistList(doc)?.ListItems ?? [])] : [];
-	const already = current.some(
+	const index = current.findIndex(
 		(entry) => String(entry.ProductId) === item.productId && String(entry.Sku) === item.skuId,
 	);
+	const source = item.source ?? 'favorite';
 
-	if (!already) {
+	if (index === -1) {
 		current.push({
 			Id: nextItemId(current),
 			ProductId: item.productId,
 			Sku: item.skuId,
 			Title: null,
+			...(source === 'cart' ? { Source: 'cart', AddedAt: new Date().toISOString() } : {}),
 		});
+		await saveListItems(normalizedEmail, doc, current);
+	} else if (source === 'favorite' && current[index].Source === 'cart') {
+		// Favoritar de propósito um item que veio do carrinho o promove a favorito.
+		current[index] = { ...current[index], Source: null, AddedAt: null };
 		await saveListItems(normalizedEmail, doc, current);
 	}
 
