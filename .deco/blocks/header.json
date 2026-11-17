@@ -160,14 +160,6 @@
       {
         "label": {
           "highlightType": "regular",
-          "text": "Black Friday 🔥",
-          "url": "/black-friday"
-        },
-        "children": []
-      },
-      {
-        "label": {
-          "highlightType": "regular",
           "text": "Feminino",
           "url": "/feminino"
         },
@@ -3609,7 +3601,7 @@
       {
         "label": {
           "highlightType": "outlet",
-          "text": "Outlet",
+          "text": "Black Friday 🔥",
           "url": "/outlet"
         }
       }
