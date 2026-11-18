@@ -136,9 +136,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Personagens Marvel",
-          "description": "<p>Compre roupas da Marvel e leve os personagens preferidos para o seu dia a dia com peças licenciadas e oficiais. Confira os benefícios da Lojas Torra.</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
