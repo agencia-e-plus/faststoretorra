@@ -167,9 +167,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Vizzano",
-          "description": "<p>Conheça a coleção da Vizzano na Lojas Torra. Marca querida pelas brasileiras, traduz as tendências de moda para os calçados mais atuais. Confira!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
