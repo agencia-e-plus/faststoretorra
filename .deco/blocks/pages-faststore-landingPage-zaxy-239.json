@@ -167,9 +167,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Zaxy",
-          "description": "<p>O estilo jovial da Zaxy acompanha mulheres em todas as fases da sua vida, com calçados modernos e estilosos para arrasar no visual. Confira a coleção!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
