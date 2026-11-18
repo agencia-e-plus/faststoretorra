@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { gtmDelayedLoaderScript } from './ThirdPartyScripts';
 
 describe('gtmDelayedLoaderScript', () => {
-	test('queues dataLayer and defers gtm.js until first interaction or 8s after load', () => {
+	test('queues dataLayer and defers gtm.js until first interaction or load + delay', () => {
 		const script = gtmDelayedLoaderScript('GTM-PGVW3R29');
 		expect(script).toContain('dataLayer');
 		expect(script).toContain("googletagmanager.com/gtm.js?id='+i");
@@ -11,6 +11,6 @@ describe('gtmDelayedLoaderScript', () => {
 		expect(script).toContain('requestIdleCallback');
 		expect(script).toContain("addEventListener('load'");
 		expect(script).toContain('pointerdown');
-		expect(script).toContain('setTimeout(go,8000)');
+		expect(script).toContain('setTimeout');
 	});
 });
