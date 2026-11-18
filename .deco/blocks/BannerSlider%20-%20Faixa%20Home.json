@@ -68,7 +68,7 @@
           },
           {
             "matcherType": "url",
-            "urlRegex": "/black-fiday$"
+            "urlRegex": "/black-friday$"
           },
           {
             "matcherType": "url",
