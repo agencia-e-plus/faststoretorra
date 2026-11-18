@@ -121,6 +121,26 @@
       "mobile": "https://decoims.com/lojastorra-2/2026/11/a33f63a6-85a5-4801-9f00-e6afbaf9214d-570x650px-mobile.jpg",
       "alt": "BLACK - L4P3 Moda Íntima",
       "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+    },
+    {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Natal - Presentes a partir de 19,99_rotativo4",
+        "locationID": "Top_Full_Banner"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "date",
+            "start": "2026-11-16T11:59:00.000Z",
+            "end": "2026-11-23T11:59:00.000Z"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/e79167a8-7484-4209-bfa1-bda878158c16-1920x550px-_.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/ef637c34-3c10-4fd0-ae3c-b1b54acbd864-570x650px-mobile.jpg",
+      "alt": "Natal - Presentes a partir de 19,99",
+      "href": "/6060?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
     }
   ],
   "infinite": true,
