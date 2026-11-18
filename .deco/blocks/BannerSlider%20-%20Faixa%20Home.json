@@ -61,6 +61,18 @@
             "start": "2026-11-16T11:59:00.000Z",
             "matcherType": "date",
             "end": "2026-11-23T11:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/black-fiday$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
           }
         ]
       },
