@@ -323,41 +323,81 @@
         "mode": "293x394 | 367x493",
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/b382a7c5-fb43-4e0c-af83-f78f0f511803/1INFANTIL.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/bda39997-18fd-4e76-9128-17bd8421ead4/1INFANTIL.jpg",
-            "alt": "unicórnio",
-            "href": "/s?q=unicórnio&fuzzy=0&operator=and&category-2=decoracao&category-2=banho&category-2=infantil&category-2=cama&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
-            "gaEvent": {
-              "promotionName": "unicórnio_dpto-casa-infantil"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/b382a7c5-fb43-4e0c-af83-f78f0f511803/1INFANTIL.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/bda39997-18fd-4e76-9128-17bd8421ead4/1INFANTIL.jpg",
+                  "alt": "unicórnio",
+                  "href": "/s?q=unicórnio&fuzzy=0&operator=and&category-2=decoracao&category-2=banho&category-2=infantil&category-2=cama&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
+                  "gaEvent": {
+                    "promotionName": "unicórnio_dpto-casa-infantil"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
-            "alt": "dinossauro",
-            "href": "/s?q=dinossauro&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&category-2=infantil&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
-            "gaEvent": {
-              "promotionName": "dinossauro_dpto-casa-infantil"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/13143293-d67f-4536-b485-e60d548fa423/3INFANTIL.jpg",
+                  "alt": "dinossauro",
+                  "href": "/s?q=dinossauro&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&category-2=infantil&facets=fuzzy%2Coperator%2Ccategory-2&sort=release_desc&page=0",
+                  "gaEvent": {
+                    "promotionName": "dinossauro_dpto-casa-infantil"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
-            "alt": "Mickey e Minnie",
-            "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&personagem=mickey&personagem=minnie&category-2=decoracao&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
-            "gaEvent": {
-              "promotionName": "Mickey e Minnie_dpto-casa-infantil"
-            },
-            "title": ""
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/43fd4bde-c866-4edc-85a2-5f4091afbcf6/4INFANTIL.jpg",
+                  "alt": "Mickey e Minnie",
+                  "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&personagem=mickey&personagem=minnie&category-2=decoracao&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
+                  "gaEvent": {
+                    "promotionName": "Mickey e Minnie_dpto-casa-infantil"
+                  },
+                  "title": ""
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
-            "alt": "Stitch",
-            "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&personagem=stitch&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
-            "gaEvent": {
-              "promotionName": "Stitch_dpto-casa-infantil"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/e45e0b63-3e1e-4268-ac46-b971d6cd5823/2INFANTIL.jpg",
+                  "alt": "Stitch",
+                  "href": "/casa/infantil?category-1=casa&category-2=infantil&fuzzy=0&operator=and&category-2=banho&category-2=cama&category-2=decoracao&personagem=stitch&facets=category-1%2Ccategory-2%2Cfuzzy%2Coperator%2Cpersonagem&sort=release_desc&page=0",
+                  "gaEvent": {
+                    "promotionName": "Stitch_dpto-casa-infantil"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           }
         ],
         "infinite": true,
