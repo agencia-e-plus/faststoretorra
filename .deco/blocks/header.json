@@ -31,6 +31,15 @@
           "link": {
             "url": "/institucional/politica-de-entrega"
           }
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/11/5f707846-2c0f-451b-ac7c-65e5c912a012-desk_promo_1406x80.png",
+            "alt": "Presentão da Torra"
+          },
+          "link": {
+            "url": "https://l.lojastorra.com.br/promocao-natal/"
+          }
         }
       ],
       "width": 324,
@@ -46,6 +55,15 @@
           "link": {
             "url": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
             "openInNewTab": true
+          }
+        },
+        {
+          "image": {
+            "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/b4eb3b98-5960-44b2-a0f3-1c50e483afc6___01843d8be2d745c3dcad9c8007ea890b.webp",
+            "alt": "Entrega No Mesmo Dia"
+          },
+          "link": {
+            "url": "/institucional/politica-de-entrega"
           }
         },
         {
