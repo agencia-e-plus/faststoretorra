@@ -31,6 +31,15 @@
           "link": {
             "url": "/institucional/politica-de-entrega"
           }
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/11/5f707846-2c0f-451b-ac7c-65e5c912a012-desk_promo_1406x80.png",
+            "alt": "Presentão da Torra"
+          },
+          "link": {
+            "url": "https://l.lojastorra.com.br/promocao-natal/"
+          }
         }
       ],
       "width": 324,
@@ -55,6 +64,15 @@
           },
           "link": {
             "url": "/institucional/politica-de-entrega"
+          }
+        },
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/11/c61040d3-e0da-4e8c-a1ee-1df890071937-desk_promo_1406x80.png",
+            "alt": "Presentão Natal"
+          },
+          "link": {
+            "url": "https://l.lojastorra.com.br/promocao-natal/"
           }
         }
       ],
@@ -154,14 +172,6 @@
           "highlightType": "regular",
           "text": "Novidades",
           "url": "/novidades"
-        },
-        "children": []
-      },
-      {
-        "label": {
-          "highlightType": "regular",
-          "text": "Black Friday 🔥",
-          "url": "/black-friday"
         },
         "children": []
       },
@@ -3609,7 +3619,7 @@
       {
         "label": {
           "highlightType": "outlet",
-          "text": "Outlet",
+          "text": "Black Friday 🔥",
           "url": "/outlet"
         }
       }

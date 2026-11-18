@@ -11,9 +11,13 @@ export const wishlistResolver = {
 	Mutation: {
 		addWishlistItem: async (
 			_: unknown,
-			args: { email: string; item: { productId: string; skuId: string } },
+			args: { email: string; item: { productId: string; skuId: string; source?: string | null } },
 		): Promise<NormalizedWishlist> => {
-			return addWishlistItem(args.email, args.item);
+			return addWishlistItem(args.email, {
+				productId: args.item.productId,
+				skuId: args.item.skuId,
+				source: args.item.source === 'cart' ? 'cart' : 'favorite',
+			});
 		},
 		removeWishlistItem: async (
 			_: unknown,

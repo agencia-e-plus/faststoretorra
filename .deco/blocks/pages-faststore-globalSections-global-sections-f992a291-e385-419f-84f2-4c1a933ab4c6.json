@@ -156,6 +156,28 @@
             "matchers": [
               {
                 "matcherType": "date",
+                "start": "2026-11-16T12:00:00.000Z",
+                "end": "2026-11-23T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6050"
+              }
+            ]
+          },
+          "label": "50% OFF na 2ª Peça🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
                 "start": "2026-11-09T12:00:00.000Z",
                 "end": "2026-11-16T02:59:00.000Z"
               },
@@ -163,6 +185,28 @@
                 "id": "5413",
                 "matcherType": "cluster",
                 "value": "6045"
+              }
+            ]
+          },
+          "label": "Oferta Black🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-16T12:00:00.000Z",
+                "end": "2026-11-23T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6047"
               }
             ]
           },
@@ -192,6 +236,72 @@
           "bgColor": "#000000",
           "color": "#ffffff",
           "position": "bottom-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-16T12:00:00.000Z",
+                "end": "2026-11-23T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6029"
+              }
+            ]
+          },
+          "label": "Leve4 | Pague3🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-09T12:00:00.000Z",
+                "end": "2026-11-23T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6031"
+              }
+            ]
+          },
+          "label": "Leve4 | Pague3🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-16T12:00:00.000Z",
+                "end": "2026-11-23T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6049"
+              }
+            ]
+          },
+          "label": "Leve3 | Pague2🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
           "showInShelf": true,
           "showInPDP": true
         },

@@ -1,29 +1,51 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Favoritos",
-	"path": "/wishlist",
-	"sections": [
-		{
-			"__resolveType": "site/sections/Wishlist.tsx",
-			"title": "Favoritos",
-			"skipLazyLoadingSection": true,
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		}
-	],
-	"__settings": {
-		"seo": {
-			"title": "Favoritos",
-			"description": "Produtos salvos na sua lista de desejos",
-			"noIndexing": true
-		}
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Favoritos",
+  "path": "/wishlist",
+  "sections": [
+    {
+      "__resolveType": "site/sections/Wishlist.tsx",
+      "title": "Favoritos",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "loginLabel": "Entrar"
+    },
+    {
+      "__resolveType": "site/sections/PersonalizedShelf.tsx",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Vistos recentemente",
+      "order": "mostViewed",
+      "quantity": 8,
+      "carousel": true,
+      "excludeCurrentProduct": true,
+      "fallback": {
+        "type": "bestsellers"
+      }
+    }
+  ],
+  "__settings": {
+    "seo": {
+      "title": "Favoritos",
+      "description": "Produtos salvos na sua lista de desejos",
+      "noIndexing": true
+    }
+  }
 }

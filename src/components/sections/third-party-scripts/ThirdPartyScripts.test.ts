@@ -1,18 +1,98 @@
 import { describe, expect, test } from 'bun:test';
 
-import { gtmDelayedLoaderScript } from './ThirdPartyScripts';
+import { GTM_FALLBACK_AFTER_LOAD_MS, gtmDelayedLoaderScript } from './ThirdPartyScripts';
+
+type Listener = () => void;
+
+/** Roda o script inline contra um window/document falsos e devolve os controles do teste. */
+function runLoader(readyState: 'loading' | 'complete' = 'loading') {
+	const listeners = new Map<string, Set<Listener>>();
+	const timers = new Map<number, { callback: Listener; ms: number }>();
+	const injected: string[] = [];
+	let nextTimer = 1;
+
+	const setTimer = (callback: Listener, ms = 0) => {
+		const id = nextTimer++;
+		timers.set(id, { callback, ms });
+		return id;
+	};
+
+	const w: Record<string, unknown> = {
+		addEventListener: (event: string, listener: Listener) => {
+			if (!listeners.has(event)) listeners.set(event, new Set());
+			listeners.get(event)!.add(listener);
+		},
+		removeEventListener: (event: string, listener: Listener) => listeners.get(event)?.delete(listener),
+		requestIdleCallback: (callback: Listener) => setTimer(callback),
+	};
+	const d = {
+		readyState,
+		head: { appendChild: (script: { src: string }) => injected.push(script.src) },
+		createElement: () => ({ async: false, src: '' }),
+	};
+
+	// eslint-disable-next-line @typescript-eslint/no-implied-eval
+	new Function('window', 'document', 'setTimeout', 'clearTimeout', gtmDelayedLoaderScript('GTM-TEST123'))(
+		w,
+		d,
+		setTimer,
+		(id: number) => timers.delete(id),
+	);
+
+	const fire = (event: string) => [...(listeners.get(event) ?? [])].forEach((listener) => listener());
+	/** Roda só os timers com o atraso dado (ex.: o fallback de 8 s ou o idle, que é 0). */
+	const runTimers = (ms: number) => {
+		for (const [id, timer] of [...timers.entries()]) {
+			if (timer.ms === ms) {
+				timers.delete(id);
+				timer.callback();
+			}
+		}
+	};
+
+	return { w, fire, runTimers, injected, timerDelays: () => [...timers.values()].map((t) => t.ms) };
+}
 
 describe('gtmDelayedLoaderScript', () => {
-	test('queues dataLayer and defers gtm.js until the first interaction', () => {
-		const script = gtmDelayedLoaderScript('GTM-PGVW3R29');
-		expect(script).toContain('dataLayer');
-		expect(script).toContain("googletagmanager.com/gtm.js?id='+i");
-		expect(script).toContain('GTM-PGVW3R29');
-		expect(script).toContain('requestIdleCallback');
-		expect(script).toContain('"scroll"');
-		expect(script).toContain('"touchstart"');
-		expect(script).toContain('setTimeout(go,60000)');
-		expect(script).toContain('w.__torraInteracted=1');
-		expect(script).not.toContain("addEventListener('load'");
+	test('queues dataLayer on parse and requests nothing before an interaction or the fallback', () => {
+		const { w, injected, timerDelays } = runLoader();
+		expect(w.dataLayer).toEqual([expect.objectContaining({ event: 'gtm.js' })]);
+		expect(injected).toEqual([]);
+		expect(timerDelays()).toEqual([]); // the fallback only starts at `load`
+	});
+
+	test('a real interaction loads gtm.js in idle and marks the interaction flag', () => {
+		const { w, fire, runTimers, injected } = runLoader();
+		fire('pointerdown');
+		expect(w.__torraInteracted).toBe(1);
+		runTimers(0);
+		expect(injected).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-TEST123']);
+	});
+
+	test('without interaction, gtm.js loads 8 s after load without marking an interaction', () => {
+		const { w, fire, runTimers, injected, timerDelays } = runLoader();
+		fire('load');
+		expect(timerDelays()).toEqual([GTM_FALLBACK_AFTER_LOAD_MS]);
+		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
+		runTimers(0);
+		expect(injected).toHaveLength(1);
+		// autoplay/chat (onFirstInteraction) keep waiting for a real interaction
+		expect(w.__torraInteracted).toBeUndefined();
+	});
+
+	test('a page that is already loaded schedules the fallback immediately', () => {
+		const { timerDelays } = runLoader('complete');
+		expect(timerDelays()).toEqual([GTM_FALLBACK_AFTER_LOAD_MS]);
+	});
+
+	test('interaction and fallback together inject gtm.js only once', () => {
+		const { fire, runTimers, injected } = runLoader();
+		fire('scroll');
+		fire('load');
+		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
+		runTimers(0);
+		fire('touchstart');
+		runTimers(0);
+		expect(injected).toHaveLength(1);
 	});
 });
