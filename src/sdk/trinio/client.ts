@@ -1,6 +1,7 @@
 import { trackAddPaymentInfo, trackAddShippingInfo, trackBeginCheckout } from './analytics';
 import { loadTrinioSdk } from './assets';
 import { TRINIO_CONFIG } from './config';
+import { applyDeviceMarketingTag } from './marketingTags';
 import type { TrinioApp } from './types';
 
 let app: TrinioApp | null = null;
@@ -54,6 +55,14 @@ export const openTrinioCheckout = async (
 	fallbackHref: string = TRINIO_CONFIG.fallbackHref,
 	entryPoint = 'minicart',
 ) => {
+	if (orderFormId) {
+		try {
+			await applyDeviceMarketingTag(orderFormId);
+		} catch (error) {
+			console.warn('[Trinio] Could not set device marketingTag:', error);
+		}
+	}
+
 	try {
 		const checkoutApp = app ?? (await initTrinioCheckout());
 
