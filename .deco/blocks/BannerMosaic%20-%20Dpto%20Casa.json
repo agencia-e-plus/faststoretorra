@@ -204,41 +204,81 @@
         "mode": "293x394 | 367x493",
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/9db1f3c8-205a-4c96-ac54-b8e770c7375a-web-1-toalhas-de-banho-banhao-e-rosto-l4p3.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/9db1f3c8-205a-4c96-ac54-b8e770c7375a-web-1-toalhas-de-banho-banhao-e-rosto-l4p3.jpg",
-            "alt": "Toalhas de Banho, Banhão e Rosto - L4P3",
-            "href": "/5859?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-            "gaEvent": {
-              "promotionName": "Toalhas de Banho, Banhão e Rosto - L4P3_dpto-banho"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/9db1f3c8-205a-4c96-ac54-b8e770c7375a-web-1-toalhas-de-banho-banhao-e-rosto-l4p3.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/9db1f3c8-205a-4c96-ac54-b8e770c7375a-web-1-toalhas-de-banho-banhao-e-rosto-l4p3.jpg",
+                  "alt": "Toalhas de Banho, Banhão e Rosto - L4P3",
+                  "href": "/5859?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+                  "gaEvent": {
+                    "promotionName": "Toalhas de Banho, Banhão e Rosto - L4P3_dpto-banho"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/f230e412-459f-48ae-9f52-746f517cc154-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/826afe57-e907-42a4-aca2-6db962273760-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
-            "alt": "Toalha de Banho Buddemeyer - a partir de R$24,99",
-            "href": "/5630?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-            "gaEvent": {
-              "promotionName": "Toalha de Banho Buddemeyer - a partir de R$24,99_dpto-banho"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/f230e412-459f-48ae-9f52-746f517cc154-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/826afe57-e907-42a4-aca2-6db962273760-web-2-toalha-de-banho-e-rosto-buddemeyer-20-off.jpg",
+                  "alt": "Toalha de Banho Buddemeyer - a partir de R$24,99",
+                  "href": "/5630?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+                  "gaEvent": {
+                    "promotionName": "Toalha de Banho Buddemeyer - a partir de R$24,99_dpto-banho"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/d37fb20e-73de-4cbf-94df-f1d0be2cd4f2-web-3-roupao-microfibra-de-59-99-por-49-99.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/3e873d08-05a4-4a63-ba7c-c8d70c60c43b-web-3-roupao-microfibra-de-59-99-por-49-99.jpg",
-            "alt": "Roupão a partir - R$ 49,99",
-            "href": "/5926?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-            "gaEvent": {
-              "promotionName": "Roupão a partir - R$ 49,99_dpto-casa"
-            },
-            "title": ""
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/d37fb20e-73de-4cbf-94df-f1d0be2cd4f2-web-3-roupao-microfibra-de-59-99-por-49-99.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/3e873d08-05a4-4a63-ba7c-c8d70c60c43b-web-3-roupao-microfibra-de-59-99-por-49-99.jpg",
+                  "alt": "Roupão a partir - R$ 49,99",
+                  "href": "/5926?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+                  "gaEvent": {
+                    "promotionName": "Roupão a partir - R$ 49,99_dpto-casa"
+                  },
+                  "title": ""
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/37433d99-c60d-410c-952c-f12a6d08c7a8-web-4-tapete-liso-popcorn-leve-1-por-19-99-e-a-2a-peca-por-9-99.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/225bd904-1b60-422b-b75b-7c508f532a75-web-4-tapete-liso-popcorn-leve-1-por-19-99-e-a-2a-peca-por-9-99.jpg",
-            "alt": "Tapete Liso Popcorn - LEVE 1 POR 19,99 E A 2ª PEÇA POR 9,99",
-            "href": "/5927?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
-            "gaEvent": {
-              "promotionName": "Tapete Liso Popcorn - LEVE 1 POR 19,99 E A 2ª PEÇA POR 9,99_dpto-casa"
-            }
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/37433d99-c60d-410c-952c-f12a6d08c7a8-web-4-tapete-liso-popcorn-leve-1-por-19-99-e-a-2a-peca-por-9-99.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/225bd904-1b60-422b-b75b-7c508f532a75-web-4-tapete-liso-popcorn-leve-1-por-19-99-e-a-2a-peca-por-9-99.jpg",
+                  "alt": "Tapete Liso Popcorn - LEVE 1 POR 19,99 E A 2ª PEÇA POR 9,99",
+                  "href": "/5927?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+                  "gaEvent": {
+                    "promotionName": "Tapete Liso Popcorn - LEVE 1 POR 19,99 E A 2ª PEÇA POR 9,99_dpto-casa"
+                  }
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           }
         ],
         "infinite": true,
