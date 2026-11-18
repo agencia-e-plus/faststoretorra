@@ -565,21 +565,21 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Moda íntima L3P2_dpto-modaintima"
+            "promotionName": "Moda íntima L4P3_dpto-modaintima"
           },
           "matcherConfig": {
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-09-14T11:59:00.000Z",
-                "end": "2026-10-26T11:59:00.000Z"
+                "start": "2026-11-18T11:59:00.000Z",
+                "end": "2026-11-23T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/6db6520e-1126-49b8-a17d-0181c58433c9/1920x350px--full_middle_moda_intima.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/80be3e00-d0c8-4a6e-a9c0-677a8ffa1181/570x650px-mobile_moda_intima.jpg",
-          "alt": "Moda íntima L3P2",
-          "href": "/5848?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/5579dfcf-a293-4f3f-b2b9-ffdf42533c58-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/b56173f3-1f3f-4cd7-a1e1-79a8e75f4739-570x650px-mobile.jpg",
+          "alt": "Moda íntima L4P3",
+          "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
         },
         {
           "target": false,
