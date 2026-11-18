@@ -136,9 +136,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Personagens Lol Surprise",
-          "description": "<p>Encante sua pequena com roupa e decoração da LOL Surprise, as bonequinhas que conquistaram as meninas. Confira as peças originais da Lojas Torra.</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
