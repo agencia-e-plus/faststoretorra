@@ -136,9 +136,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Lacoste",
-          "description": "<p>A grande marca da moda casual masculina chegou na Lojas Torra. Compre os melhores tênis da Lacoste e parcele em até 10x no &nbsp;Cartão Torra. Confira!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
