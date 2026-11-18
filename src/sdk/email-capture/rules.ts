@@ -94,11 +94,12 @@ export function emailCaptureBootstrapScript(rules: EmailCaptureLockRule[]): stri
 
 /**
  * Conteúdo protegido = seções da página renderizadas entre o Header e o Footer
- * (`data-global-chrome`) no `#__next`. O FastStore não tem `<main>`: as seções são
- * irmãs planas, então Header, Footer, scripts e esta própria seção nunca entram no seletor.
+ * (`data-global-chrome`) no `#__next`. As seções da página ficam dentro do `<main>`
+ * (patch `002+main-landmark`); o próprio `<main>` não é bloqueado, só seus filhos, para que
+ * esta seção continue visível. Header, Footer, scripts e esta seção nunca entram no seletor.
  */
 const chrome = (name: string) => `:is([data-global-chrome=${name}],:has(>[data-global-chrome=${name}]))`;
-export const EMAIL_CAPTURE_PROTECTED_SELECTOR = `#__next>${chrome('header')}~*:has(~${chrome('footer')}):not(script,noscript,style,[data-email-capture])`;
+export const EMAIL_CAPTURE_PROTECTED_SELECTOR = `:is(#__next>${chrome('header')}~*:has(~${chrome('footer')}):not(main),#__next>main>*):not(script,noscript,style,[data-email-capture])`;
 
 /**
  * CSS do bloqueio: só o conteúdo da página é afetado — Header e Footer continuam

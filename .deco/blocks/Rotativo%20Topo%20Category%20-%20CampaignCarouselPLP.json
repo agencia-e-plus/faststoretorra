@@ -923,14 +923,24 @@
       },
       "images": [
         {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
-          },
-          "desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
-          "alt": "Toalhas de personagens a partir de R$39,99",
-          "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "gaEvent": {
+                  "promotionName": "toalhas de personagens a partir de R$39,99_dpto-casa-infantil_rotativo"
+                },
+                "desktop": "https://decoims.com/lojastorra-2/921deb5e-bcc4-4adf-b519-55d3489fe9ed/1920x350px--full_middle-copiar-2casa-infanti.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/468f9696-536a-44e1-a5cd-68d97a4eb075/570x650px-mobile-copiar-2casa-infanti.jpg",
+                "alt": "Toalhas de personagens a partir de R$39,99",
+                "href": "/5434?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
+              }
+            }
+          ]
         },
         {
           "target": false,
