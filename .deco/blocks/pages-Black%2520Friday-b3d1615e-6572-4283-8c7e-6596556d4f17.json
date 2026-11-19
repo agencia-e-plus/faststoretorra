@@ -264,6 +264,7 @@
   "seo": {
     "title": "Black Friday",
     "description": "",
-    "canonical": "https://www.lojastorra.com.br/black-friday"
+    "canonical": "/black-friday",
+    "type": "/black-friday"
   }
 }
