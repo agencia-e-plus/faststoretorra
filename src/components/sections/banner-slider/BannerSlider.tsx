@@ -15,6 +15,7 @@ import {
 import type { BannerSliderSlide } from './banner-slider.types';
 import { resolveSlides } from './resolve-slides';
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 
 export interface BannerSliderProps {
 	sectionProps: SectionProps;
@@ -44,8 +45,9 @@ export const BannerSlider = (props: BannerSliderProps) => {
 	const banners = useMatching(bannersProp);
 	const sliderId = `torra-banner-slider-${useId().replace(/:/g, '')}`;
 	const images = resolveSlides(mode, banners, preload);
+	const hasPlpFilter = usePlpQueryHasFilter();
 
-	if (!images.length) {
+	if (hasPlpFilter || !images.length) {
 		return null;
 	}
 
