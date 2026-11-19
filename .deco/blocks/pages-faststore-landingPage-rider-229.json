@@ -167,9 +167,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Rider",
-          "description": "<p>Encontre os chinelos, slides e papetes da Rider na Lojas Torra. Aposte no estilo jovial para curtir momentos descontraídos e relaxantes. Aproveite!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

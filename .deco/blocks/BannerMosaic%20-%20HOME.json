@@ -109,7 +109,11 @@
           },
           {
             "matcherType": "url",
-            "urlRegex": "/black-friday"
+            "urlRegex": "/black-friday$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
           },
           {
             "start": "2026-11-16T11:59:00.000Z",

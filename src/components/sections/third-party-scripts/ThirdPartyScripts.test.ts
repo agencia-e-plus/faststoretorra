@@ -39,10 +39,10 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading') {
 		(id: number) => timers.delete(id),
 	);
 
-	const fire = (event: string) => [...(listeners.get(event) ?? [])].forEach((listener) => listener());
+	const fire = (event: string) => Array.from(listeners.get(event) ?? []).forEach((listener) => listener());
 	/** Roda só os timers com o atraso dado (ex.: o fallback de 8 s ou o idle, que é 0). */
 	const runTimers = (ms: number) => {
-		for (const [id, timer] of [...timers.entries()]) {
+		for (const [id, timer] of Array.from(timers.entries())) {
 			if (timer.ms === ms) {
 				timers.delete(id);
 				timer.callback();
@@ -50,7 +50,7 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading') {
 		}
 	};
 
-	return { w, fire, runTimers, injected, timerDelays: () => [...timers.values()].map((t) => t.ms) };
+	return { w, fire, runTimers, injected, timerDelays: () => Array.from(timers.values()).map((t) => t.ms) };
 }
 
 describe('gtmDelayedLoaderScript', () => {

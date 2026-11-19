@@ -167,9 +167,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Moleca",
-          "description": "<p>&nbsp; Aproveite o conforto e a praticidade dos calçados Moleca. Navegue pela página e conheça toda a variedade que a Lojas Torra oferece para você. Confira!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",

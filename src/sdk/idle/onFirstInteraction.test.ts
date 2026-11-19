@@ -22,11 +22,11 @@ const fakeWindow = {
 	cancelIdleCallback: (id: number) => fakeWindow.clearTimeout(id),
 } as unknown as Window & typeof globalThis;
 
-const fire = (event: string) => [...(listeners.get(event) ?? [])].forEach((listener) => listener());
+const fire = (event: string) => Array.from(listeners.get(event) ?? []).forEach((listener) => listener());
 
 /** Roda timers pendentes (fallback de 60 s, delay e idle caem todos no mesmo mapa). */
 const flushTimers = () => {
-	const pending = [...timers.entries()];
+	const pending = Array.from(timers.entries());
 	timers.clear();
 	pending.forEach(([, callback]) => callback());
 };

@@ -136,9 +136,11 @@
         {
           "matcherConfig": {},
           "title": "Coleção Ramarim",
-          "description": "<p>Confie nos 60 anos da marca Ramarim para encontrar calçados para mulheres de todos os estilos, que buscam qualidade e beleza. Conheça a coleção!</p>"
+          "description": ""
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
