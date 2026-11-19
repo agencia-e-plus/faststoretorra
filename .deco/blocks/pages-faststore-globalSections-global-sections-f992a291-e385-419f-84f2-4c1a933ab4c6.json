@@ -119,6 +119,28 @@
             "matchers": [
               {
                 "matcherType": "date",
+                "start": "2026-11-23T12:00:00.000Z",
+                "end": "2026-11-26T13:00:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6066"
+              }
+            ]
+          },
+          "label": "3ª peça 1 REAL🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
                 "start": "2026-11-03T12:00:00.000Z",
                 "end": "2026-11-09T02:59:00.000Z"
               },
@@ -178,13 +200,35 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-09T12:00:00.000Z",
-                "end": "2026-11-16T02:59:00.000Z"
+                "start": "2026-11-26T14:00:00.000Z",
+                "end": "2026-11-30T02:59:00.000Z"
               },
               {
                 "id": "5413",
                 "matcherType": "cluster",
-                "value": "6045"
+                "value": "165"
+              }
+            ]
+          },
+          "label": "20% OFF na 2ª Peça🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-23T12:00:00.000Z",
+                "end": "2026-11-26T13:00:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6068"
               }
             ]
           },
@@ -207,6 +251,40 @@
                 "id": "5413",
                 "matcherType": "cluster",
                 "value": "6047"
+              }
+            ]
+          },
+          "label": "Oferta Black🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-26T14:00:00.000Z",
+                "end": "2026-11-30T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "6069"
+              },
+              {
+                "matcherType": "cluster",
+                "value": "6070"
+              },
+              {
+                "matcherType": "cluster",
+                "value": "6071"
+              },
+              {
+                "matcherType": "cluster",
+                "value": "6072"
               }
             ]
           },
