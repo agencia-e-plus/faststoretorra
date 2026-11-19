@@ -7,3 +7,5 @@ The patches are tied to Core 4.10.2 and uses patch-package's numbered sequence. 
 The former `002+critical-css` was removed when the CLI moved to 4.9.2. Core 4.10.2 `next.config.js` still builds its own `experimental` object and does not forward `experimental.optimizeCss`. This store keeps `optimizeCss: false` in `discovery.config.js` because the Beasties pass blocked the event loop on large PLPs. Do not restore that hunk unless the experiment is explicitly turned back on and rechecked.
 
 The project `build` script applies patches with `--error-on-fail` before FastStore generates `.faststore/`. The CLI copies the installed Core template during generation, so build-time application is required in addition to `postinstall`. Recheck patch application whenever upgrading FastStore.
+
+`002+security-headers` makes Core `next.config.js` forward `headers` from `discovery.config.js` (single place for HSTS, nosniff, Referrer-Policy, Permissions-Policy and COOP/COEP/CORP) and sets `poweredByHeader: false`.

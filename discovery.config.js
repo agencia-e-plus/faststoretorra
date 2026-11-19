@@ -283,6 +283,28 @@ module.exports = {
 		return [...sortRedirects, ...csvRedirects];
 	},
 
+	// Headers de segurança aplicados a todas as respostas (páginas, erros e
+	// estáticos). Ponto único de configuração; o Core recebe via patch 002.
+	// COEP fica `unsafe-none`: `require-corp`/`credentialless` quebraria imagens,
+	// scripts e iframes de terceiros (VTEX, GTM, pagamento) sem CORP.
+	headers: async () => [
+		{
+			source: '/:path*',
+			headers: [
+				{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+				{ key: 'X-Content-Type-Options', value: 'nosniff' },
+				{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+				{
+					key: 'Permissions-Policy',
+					value: 'camera=(), microphone=(), geolocation=(), payment=(self), interest-cohort=()',
+				},
+				{ key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+				{ key: 'Cross-Origin-Embedder-Policy', value: 'unsafe-none' },
+				{ key: 'Cross-Origin-Resource-Policy', value: 'same-site' },
+			],
+		},
+	],
+
 	rewrites: async () => ({
 		beforeFiles: [
 			{

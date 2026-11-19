@@ -1,0 +1,20 @@
+diff --git a/node_modules/@faststore/core/next.config.js b/node_modules/@faststore/core/next.config.js
+index 3ac4bd6..dafc6eb 100644
+--- a/node_modules/@faststore/core/next.config.js
++++ b/node_modules/@faststore/core/next.config.js
+@@ -21,6 +21,7 @@ console.log(`
+  * */
+ const nextConfig = {
+   /* config options here */
++  poweredByHeader: false,
+   ...(Array.isArray(storeConfig.experimental?.transpilePackages) &&
+     storeConfig.experimental.transpilePackages.length > 0 && {
+       transpilePackages: storeConfig.experimental.transpilePackages,
+@@ -106,6 +107,7 @@ const nextConfig = {
+   },
+   redirects: storeConfig.redirects,
+   rewrites: storeConfig.rewrites,
++  headers: storeConfig.headers,
+   turbopack: {
+     root: getRootFolder(),
+     // https://nextjs.org/docs/app/api-reference/turbopack#css-module-ordering
