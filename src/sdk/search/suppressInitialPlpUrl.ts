@@ -1,7 +1,8 @@
 import { parseSearchState } from '@faststore/sdk';
 
+import { getPageBaseFacets } from './pageBaseFacets';
 import { urlPageParamToSdkPage } from './pageParam';
-import { hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
+import { categoryFacetsFromPath, hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
 
 /**
  * Impede a "materialização" inicial do estado de busca na URL ao entrar numa PLP.
@@ -22,7 +23,9 @@ import { hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
  *
  * O patch é cirúrgico: só descarta escritas que (a) partem de uma URL limpa, (b) trazem o
  * estado de busca do FastStore (param `facets`) e (c) não têm nenhum filtro ativo do
- * usuário (ignora category-*, fuzzy, operator). Qualquer outra escrita passa direto. Assim
+ * usuário (ignora fuzzy, operator e os facets que são a base da página — categorias do
+ * caminho e defaults do CMS). Um `category-N` escolhido no filtro de uma coleção
+ * (/outlet, /novidades) é filtro e vai para a URL. Qualquer outra escrita passa direto. Assim
  * que o usuário aplica um filtro, a URL volta a refletir o estado completo (incl. o sort).
  */
 
@@ -37,7 +40,13 @@ function shouldSuppress(url: string | URL | null | undefined): boolean {
 		const nextSdkPage = urlPageParamToSdkPage(next.searchParams.get('page'));
 		if (nextSdkPage > 0) return false;
 		const { selectedFacets } = parseSearchState(next);
-		return !hasActivePlpFilters(selectedFacets);
+		// Base = categorias do caminho (rota de PLP de categoria, gravada pelo core antes do
+		// chunk da SearchResult) + base registrada pela SearchResult (defaults do CMS).
+		const pageFacets = [
+			...categoryFacetsFromPath(window.location.pathname),
+			...getPageBaseFacets(window.location.pathname),
+		];
+		return !hasActivePlpFilters(selectedFacets, pageFacets);
 	} catch {
 		return false;
 	}

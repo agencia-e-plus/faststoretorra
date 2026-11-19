@@ -1,6 +1,7 @@
 import { isPLP, isSearchPage, usePage } from '@faststore/core';
 import { SearchProvider } from '@faststore/sdk';
 import { createContext, useContext, useEffect } from 'react';
+import { registerPageBaseFacets } from '../../../sdk/search/pageBaseFacets';
 import { publishSearchResult } from '../../../sdk/search/searchResultBridge';
 import { useSearchParamsFromPath } from '../../../hooks/useSearchParamsFromPath';
 import { ContextData, DEFAULT_CONTEXT_DATA, usePLPContext } from '../../../hooks/usePLPContext';
@@ -24,6 +25,10 @@ const DEFAULT_ITEMS_PER_PAGE = 24;
 
 const SearchResultContextProvider = ({ children, searchProps, engine }: SearchResultProviderProps) => {
 	const plpContext = usePLPContext(searchProps, engine);
+
+	// Síncrono no render (não effect): precisa estar disponível antes de o effect de
+	// defaults do CMS disparar a primeira escrita de URL. Idempotente.
+	registerPageBaseFacets(plpContext.pageFacets);
 
 	useEffect(() => {
 		publishSearchResult(plpContext);
