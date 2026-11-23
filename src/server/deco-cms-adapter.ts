@@ -192,6 +192,22 @@ function noIndexSectionsFor(settings: Record<string, unknown>): FastStoreSection
 	return [{ $componentKey: NO_INDEX_COMPONENT, data: { skipLazyLoadingSection: true }, name: NO_INDEX_COMPONENT }];
 }
 
+// FastStore section that emits the home `og:image` (src/components/sections/home-open-graph).
+// The core home `<NextSeo>` has no image input, so the home gets it injected here. It goes
+// BEFORE the NoIndex section: next-seo always emits a robots tag and the last one wins.
+const HOME_OPEN_GRAPH_COMPONENT = 'HomeOpenGraph';
+
+function homeOpenGraphSectionsFor(type: string): FastStoreSection[] {
+	if (type !== 'home') return [];
+	return [
+		{
+			$componentKey: HOME_OPEN_GRAPH_COMPONENT,
+			data: { skipLazyLoadingSection: true },
+			name: HOME_OPEN_GRAPH_COMPONENT,
+		},
+	];
+}
+
 // Sections whose props carry a list of URL-matched entries of which the client renders at
 // most one. The `DescriptionSEOPLP - Category` block holds every category's SEO text
 // (~750KB); shipping all of them on every PLP bloated each page to ~1.7MB of HTML and made
@@ -556,7 +572,12 @@ export function createDecoCmsHandler(initialBlocks: Record<string, unknown>, run
 		return {
 			id: doc.id,
 			name: doc.name,
-			sections: [...noIndexSectionsFor(doc.settings), ...globalSections, ...doc.sections],
+			sections: [
+				...homeOpenGraphSectionsFor(doc.type),
+				...noIndexSectionsFor(doc.settings),
+				...globalSections,
+				...doc.sections,
+			],
 			settings: doc.settings,
 			status: 'published',
 			type: doc.type,

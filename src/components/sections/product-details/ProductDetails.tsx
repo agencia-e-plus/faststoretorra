@@ -5,6 +5,7 @@ import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
 import { ProductDetailsGallery } from './gallery';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
+import { ProductReviewsJsonLd } from './ProductReviewsJsonLd';
 import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
@@ -49,6 +50,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 
 	return (
 		<Section {...sectionProps} className="flex justify-center">
+			<ProductReviewsJsonLd />
 			{wasNotFound ? (
 				<NotFound />
 			) : (

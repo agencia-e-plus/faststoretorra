@@ -92,6 +92,7 @@ const DashboardHeader = dynamic(() => import('./sections/dashboard-header').then
 const DashboardFooter = dynamic(() => import('./sections/dashboard-footer').then((module) => module.DashboardFooter));
 const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then((module) => module.ProductAnalysis));
 const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
+const HomeOpenGraph = dynamic(() => import('./sections/home-open-graph').then((module) => module.HomeOpenGraph));
 const Iframe = dynamic(() => import('./sections/iframe').then((module) => module.Iframe));
 const Wishlist = dynamic(() => import('./sections/wishlist').then((module) => module.Wishlist));
 
@@ -154,6 +155,7 @@ export default {
 	DashboardFooter,
 	ProductAnalysis,
 	NoIndex,
+	HomeOpenGraph,
 	Iframe,
 	Wishlist,
 	ThirdPartyScripts,

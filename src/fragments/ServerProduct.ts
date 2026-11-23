@@ -30,6 +30,16 @@ export const fragment = gql(`
 				values
 			}
 			description
+			reviewsSummary {
+				ratingValue
+				reviewCount
+				reviews {
+					author
+					datePublished
+					reviewBody
+					ratingValue
+				}
+			}
 		}
 	}
 `);

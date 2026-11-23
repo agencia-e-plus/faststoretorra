@@ -19,3 +19,24 @@ extend type StoreProduct {
 	customProperties: [CustomProperty!]!
 	description: String!
 }
+
+type ProductReview {
+	author: String!
+	datePublished: String!
+	reviewBody: String!
+	ratingValue: Float!
+}
+
+"""
+Konfidency review summary for the product group, used for the PDP schema.org
+`Product.aggregateRating` / `Product.review` JSON-LD (rendered server-side).
+"""
+type ProductReviewsSummary {
+	ratingValue: Float!
+	reviewCount: Int!
+	reviews: [ProductReview!]!
+}
+
+extend type StoreProduct {
+	reviewsSummary: ProductReviewsSummary
+}
