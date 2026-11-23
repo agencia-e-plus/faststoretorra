@@ -18,9 +18,17 @@
             "urlRegex": "/"
           },
           {
-            "start": "2026-11-09T11:59:00.000Z",
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/black-friday$"
+          },
+          {
+            "start": "2026-11-23T11:59:00.000Z",
             "matcherType": "date",
-            "end": "2026-11-16T11:59:00.000Z"
+            "end": "2026-11-30T11:59:00.000Z"
           }
         ]
       },
@@ -32,10 +40,10 @@
               "locationID": "Banner_Carrossel"
             },
             "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/979f05ab-4ba9-43b2-8fe1-d5b12ef2a2bb-web-1-copiar.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/979f05ab-4ba9-43b2-8fe1-d5b12ef2a2bb-web-1-copiar.jpg",
-            "alt": "Black Friday - Novidades Feminino Tudo com 20% Off",
-            "href": "/6021?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/345a798b-2f81-404a-8c89-fe05afc49a3b-web-1.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/345a798b-2f81-404a-8c89-fe05afc49a3b-web-1.jpg",
+            "alt": "Black Friday - Jeans 3° peça por 1,00",
+            "href": "/6062?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
           },
           {
             "gaEvent": {
@@ -43,10 +51,10 @@
               "locationID": "Banner_Carrossel"
             },
             "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/6d7b3d63-b90c-45dd-86ee-66c1421af06b-web-2-copiar.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/f5634ec5-5b9f-49a2-ac80-0be3796fb924-web-2-copiar.jpg",
-            "alt": "Black Friday - Novidades Masculino Tudo com 20% Off",
-            "href": "/6023?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/69e188f8-83bd-490a-ac66-17bc74ae0648-web-2.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/69e188f8-83bd-490a-ac66-17bc74ae0648-web-2.jpg",
+            "alt": "Black Friday - Básicos 3° peça por 1,00",
+            "href": "/6063?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
           },
           {
             "gaEvent": {
@@ -54,10 +62,10 @@
               "locationID": "Banner_Carrossel"
             },
             "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/17696025-a19c-4c02-b7e1-23820f512152-web-3-copiar.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/046f50c1-ae6c-4928-a607-141d0b1e0239-web-3-copiar.jpg",
-            "alt": "Black Friday - Novidades Infantil Tudo com 20% Off",
-            "href": "/6025?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/ef990af2-b8ec-4dce-bc03-3a4c19a79e74-web-3.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/b5c67284-8e33-4ebc-8080-c49dad7bce3c-web-3.jpg",
+            "alt": "Black Friday - Infantil 3° peça por 1,00",
+            "href": "/6064?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
           },
           {
             "gaEvent": {
@@ -65,10 +73,10 @@
               "locationID": "Banner_Carrossel"
             },
             "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/8e3373ed-4e6e-455f-b579-1cd4479a563d-web-4-copiar.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/f8ac1fcd-18ea-4d3c-a08a-fc0c9c5b03aa-web-4-copiar.jpg",
-            "alt": "Black Friday - Novidades  Calçados Tudo com 20% Off",
-            "href": "/6027?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/0810da27-d60b-488c-ab7b-2a8b07b3f5e6-web-4.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/0810da27-d60b-488c-ab7b-2a8b07b3f5e6-web-4.jpg",
+            "alt": " Black Friday - Lar 3° peça por 1,00",
+            "href": "/6065?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
           }
         ],
         "itemsPerDevice": {
@@ -98,7 +106,7 @@
         },
         "title": "ACHADINHOS BLACK FRIDAY"
       },
-      "name": "09 a 16/11/2026"
+      "name": "23 a 30/11/2026"
     },
     {
       "matcherConfig": {

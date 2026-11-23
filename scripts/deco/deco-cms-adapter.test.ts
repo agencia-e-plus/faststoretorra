@@ -241,4 +241,31 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		const restored = await firstEntry('home');
 		expect(restored.name).toBe(originalName);
 	});
+
+	test('keeps every PLP SEO description in the shared entry, for any slug', async () => {
+		const { entries } = await clientCreatedBeforePatch.listEntries(params('plp'));
+		expect(entries.length).toBeGreaterThan(0);
+
+		const feminino = await clientCreatedBeforePatch.getEntry(
+			params('plp', { entryId: entries[0].id, slug: 'feminino' }),
+		);
+		const casa = await clientCreatedBeforePatch.getEntry(params('plp', { entryId: entries[0].id, slug: 'casa' }));
+
+		const regexesOf = (page: unknown) => {
+			const sections = (page as { sections?: Array<{ name?: string; data?: Record<string, unknown> }> }).sections;
+			const section = sections?.find(({ name }) => name === 'DescriptionSEOPLP');
+			const list = section?.data?.descriptionsSEOPLPs;
+			if (!Array.isArray(list)) return [];
+			return list.map((entry) => {
+				const matchers = (entry as { matcherConfig?: { matchers?: Array<{ urlRegex?: string }> } }).matcherConfig
+					?.matchers;
+				return matchers?.[0]?.urlRegex;
+			});
+		};
+
+		const femininoRegexes = regexesOf(feminino);
+		expect(regexesOf(casa)).toEqual(femininoRegexes);
+		expect(femininoRegexes).toContain('/feminino$');
+		expect(femininoRegexes).toContain('/casa$');
+	});
 });

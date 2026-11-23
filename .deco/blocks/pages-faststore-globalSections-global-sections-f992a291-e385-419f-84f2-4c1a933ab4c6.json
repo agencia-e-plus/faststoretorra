@@ -934,7 +934,7 @@
           "image": "https://assets.decocache.com/lojastorra-2/583b4181-5cfa-44de-a675-2cf8f696227b/EM-ALTA-SELO.svg",
           "size": "95x30",
           "bgTransparent": true,
-          "position": "top-left",
+          "position": "bottom-left",
           "showInShelf": true,
           "showInPDP": false
         },

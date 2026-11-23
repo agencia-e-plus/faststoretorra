@@ -15,44 +15,6 @@
     {
       "target": false,
       "gaEvent": {
-        "promotionName": "Quinzena Lar_home-middle1"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-09T11:59:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-16T11:59:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/edc58c22-4c2f-43ee-81eb-7d38ec4b7e5f-1920x350px-_.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/5efd79d8-d284-4cfe-91e9-fb37f3244e56-570x650px-mobile.jpg",
-      "href": "/casa",
-      "alt": "Quinzena Lar"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Sacolinha Solidária a partir de 9,99_home-middle1"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-09T11:59:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-16T11:59:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/2cf1444b-10a5-4171-96f4-0226d8f27eb1-1920x350px-20.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/ed2b4d6b-e730-440e-8983-928ad3b172ce-570x650px-mob-20.jpg",
-      "href": "/sacolinha-solidaria",
-      "alt": "Sacolinha Solidária a partir de 9,99"
-    },
-    {
-      "target": false,
-      "gaEvent": {
         "promotionName": "Calçados 2ª peça com 50% off_home-middle"
       },
       "matcherConfig": {
@@ -80,6 +42,37 @@
       "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
       "href": "/6050?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
       "alt": "Calçados 2ª peça com 50% off"
+    },
+    {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Black Friday - Novidades Fem e Masc com 25% off_home-middle"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-23T12:07:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-30T11:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/black-friday$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/e518e68a-6d03-42f8-9a1b-f76ac2b7a1da-1920x350px-full_middle.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/20e56f8e-67db-4424-9631-e7b4328876fd-570x650px-mobile.jpg",
+      "href": "/6068?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+      "alt": "Black Friday - Novidades Fem e Masc com 25% off"
     }
   ],
   "interval": 0,
