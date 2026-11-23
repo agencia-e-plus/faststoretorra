@@ -203,23 +203,33 @@
       "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Natal - Presentes a partir de 19,99_rotativo4",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "Natal - Presentes a partir de 19,99_rotativo4",
+              "locationID": "Top_Full_Banner"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/2cc8c185-e881-4cb5-b8ed-676117b75898-1920x550px-_.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/ef637c34-3c10-4fd0-ae3c-b1b54acbd864-570x650px-mobile.jpg",
+            "alt": "Natal - Presentes a partir de 19,99",
+            "href": "/6060?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/2cc8c185-e881-4cb5-b8ed-676117b75898-1920x550px-_.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/ef637c34-3c10-4fd0-ae3c-b1b54acbd864-570x650px-mobile.jpg",
-      "alt": "Natal - Presentes a partir de 19,99",
-      "href": "/6060?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        }
+      ]
     }
   ],
   "infinite": true,
