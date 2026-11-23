@@ -565,25 +565,6 @@
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Moda íntima L4P3_dpto-modaintima"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "date",
-                "start": "2026-11-18T11:59:00.000Z",
-                "end": "2026-11-30T11:59:00.000Z"
-              }
-            ]
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/5579dfcf-a293-4f3f-b2b9-ffdf42533c58-1920x350px-full_middle.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/b56173f3-1f3f-4cd7-a1e1-79a8e75f4739-570x650px-mobile.jpg",
-          "alt": "Moda íntima L4P3",
-          "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
-        },
-        {
-          "target": false,
-          "gaEvent": {
             "promotionName": "kits-e-combos_camapanhalingerie_rotativo1"
           },
           "matcherConfig": {

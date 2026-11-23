@@ -1,3 +1,5 @@
+import { sessionStore_unstable as sessionStore } from '@faststore/core/experimental';
+
 import { trackAddPaymentInfo, trackAddShippingInfo, trackBeginCheckout } from './analytics';
 import { loadTrinioSdk } from './assets';
 import { TRINIO_CONFIG } from './config';
@@ -57,7 +59,7 @@ export const openTrinioCheckout = async (
 ) => {
 	if (orderFormId) {
 		try {
-			await applyDeviceMarketingTag(orderFormId);
+			await applyDeviceMarketingTag(orderFormId, sessionStore.read()?.marketingData);
 		} catch (error) {
 			console.warn('[Trinio] Could not set device marketingTag:', error);
 		}

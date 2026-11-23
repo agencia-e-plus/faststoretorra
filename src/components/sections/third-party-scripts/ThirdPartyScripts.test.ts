@@ -5,7 +5,7 @@ import { GTM_FALLBACK_AFTER_LOAD_MS, gtmDelayedLoaderScript } from './ThirdParty
 type Listener = () => void;
 
 /** Roda o script inline contra um window/document falsos e devolve os controles do teste. */
-function runLoader(readyState: 'loading' | 'complete' = 'loading') {
+function runLoader(readyState: 'loading' | 'complete' = 'loading', search = '') {
 	const listeners = new Map<string, Set<Listener>>();
 	const timers = new Map<number, { callback: Listener; ms: number }>();
 	const injected: string[] = [];
@@ -18,6 +18,7 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading') {
 	};
 
 	const w: Record<string, unknown> = {
+		location: { search },
 		addEventListener: (event: string, listener: Listener) => {
 			if (!listeners.has(event)) listeners.set(event, new Set());
 			listeners.get(event)!.add(listener);
@@ -92,6 +93,28 @@ describe('gtmDelayedLoaderScript', () => {
 		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
 		runTimers(0);
 		fire('touchstart');
+		runTimers(0);
+		expect(injected).toHaveLength(1);
+	});
+
+	test('loads gtm.js right away when the landing URL carries campaign params', () => {
+		for (const search of ['?utm_source=meta&utm_medium=cpc', '?gclid=abc', '?q=1&fbclid=x']) {
+			const { injected, timerDelays } = runLoader('loading', search);
+			expect(injected).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-TEST123']);
+			expect(timerDelays()).toEqual([]); // no idle wait, no 8 s fallback
+		}
+
+		const organic = runLoader('loading', '?q=camiseta');
+		expect(organic.injected).toEqual([]);
+	});
+
+	test('a campaign entry still marks the interaction flag only on a real interaction, and never re-injects', () => {
+		const { w, fire, runTimers, injected } = runLoader('loading', '?utm_source=google');
+		expect(w.__torraInteracted).toBeUndefined();
+		fire('pointerdown');
+		expect(w.__torraInteracted).toBe(1);
+		fire('load');
+		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
 		runTimers(0);
 		expect(injected).toHaveLength(1);
 	});
