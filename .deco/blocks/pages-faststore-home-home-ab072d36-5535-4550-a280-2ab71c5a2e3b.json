@@ -511,16 +511,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "EM ALTA",
+      "title": "VITRINE NATAL",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5688?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        "href": "/6083?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1"
       },
-      "itemListId": "em_alta_home_bottom",
-      "itemListName": "em_alta_home_bottom",
+      "itemListId": "vitrine_natal_home_bottom",
+      "itemListName": "vitrine_natal_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5688",
+        "clusterId": "6083",
         "first": 9,
         "sort": "release_desc"
       },
