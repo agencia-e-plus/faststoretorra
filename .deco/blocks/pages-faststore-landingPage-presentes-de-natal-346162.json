@@ -8,38 +8,7 @@
       "__faststoreSkipRender": true
     },
     {
-      "skipLazyLoadingSection": true,
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "mode": "1920x550 | 570x650",
-      "banners": [
-        {
-          "target": false,
-          "gaEvent": {
-            "promotionName": "",
-            "locationID": ""
-          },
-          "matcherConfig": {
-            "matchers": []
-          },
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
-          "alt": "Sacolinha de Natal",
-          "href": "/sacolinha-solidaria"
-        }
-      ],
-      "infinite": true,
-      "preload": true,
-      "__resolveType": "site/sections/BannerSlider.tsx",
-      "interval": 6
+      "__resolveType": "BannerSlider - NATAL"
     },
     {
       "sectionProps": {
