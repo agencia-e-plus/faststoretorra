@@ -1411,7 +1411,7 @@
           "name": "TorraStories",
           "delay": 3500,
           "htmlId": "torrastories",
-          "active": false
+          "active": true
         },
         {
           "type": "js",
