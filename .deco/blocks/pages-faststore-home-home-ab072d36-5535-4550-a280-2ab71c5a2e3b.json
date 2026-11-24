@@ -498,6 +498,19 @@
       "__resolveType": "BannerSlider - Faixa Home"
     },
     {
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "CampaignCarouselPLP-Tripa Home"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "BannerMosaic - GrandesMarcas_home"
     },
     {
