@@ -60,7 +60,7 @@
       "desktop": "https://decoims.com/lojastorra-2/2026/11/086173e0-8f5b-484c-ad2e-f0cfd5a6133b-1920x550px-rotativo.jpg",
       "mobile": "https://decoims.com/lojastorra-2/2026/11/6dec8eb8-f986-4ae4-8a02-d20b113416e4-570x650px-mobile.jpg",
       "alt": "Black Friday - Outlet até 70% Off + 20% na 2 peça",
-      "href": "/outlet"
+      "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
     },
     {
       "__resolveType": "website/flags/multivariate.ts",
