@@ -47,9 +47,6 @@
       "__resolveType": "TopFilters - Calcados"
     },
     {
-      "__resolveType": "SearchResult - Category"
-    },
-    {
       "sectionProps": {
         "mobile": {
           "marginTop": "0px",
@@ -135,6 +132,9 @@
     },
     {
       "__resolveType": "FAQV2 - Category"
+    },
+    {
+      "__resolveType": "SearchResult - Category"
     },
     {
       "__resolveType": "footer",
