@@ -106,13 +106,13 @@
   },
   "links": [
     {
-      "showInDesktop": true,
+      "showInDesktop": false,
       "url": "https://l.lojastorra.com.br/promocao-natal/",
       "text": "Presentão Torra - Cadastre-se!",
       "icon": "Gift",
       "width": 30,
       "height": 20,
-      "highlightInMobile": false,
+      "highlightInMobile": true,
       "openInNewTab": true
     },
     {
