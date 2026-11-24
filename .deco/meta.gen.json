@@ -6793,7 +6793,8 @@
                           "question",
                           "answer"
                         ],
-                        "title": "Pergunta"
+                        "title": "Pergunta",
+                        "titleBy": "question"
                       },
                       "title": "Perguntas"
                     }
