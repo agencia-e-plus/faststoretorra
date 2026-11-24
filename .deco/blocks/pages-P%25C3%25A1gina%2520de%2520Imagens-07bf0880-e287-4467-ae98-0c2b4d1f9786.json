@@ -1,0 +1,37 @@
+{
+  "name": "Página de Imagens",
+  "path": "/truque-png",
+  "sections": [
+    {
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "mode": "1920x350 | 720x750",
+      "banners": [
+        {
+          "target": false,
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/1b67f540-ede1-41f8-954f-b694d6980eff-black-3.webp",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/1b67f540-ede1-41f8-954f-b694d6980eff-black-3.webp",
+          "alt": "Black das Black"
+        }
+      ],
+      "infinite": true,
+      "preload": true,
+      "__resolveType": "site/sections/BannerSlider.tsx",
+      "interval": 6
+    }
+  ],
+  "seo": {
+    "__resolveType": "website/sections/Seo/SeoV2.tsx",
+    "noIndexing": true
+  },
+  "__resolveType": "website/pages/Page.tsx"
+}
