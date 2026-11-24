@@ -10,11 +10,11 @@
           "value": {
             "__resolveType": "site/sections/BannerFullWidth.tsx",
             "desktop": {
-              "src": "https://decoims.com/lojastorra-2/2026/09/7aafbe55-b673-45bc-ab33-cacff2d97392-banner_cashback-torra.avif",
+              "src": "https://decoims.com/lojastorra-2/2026/11/d40842ef-502f-43dc-866a-5106a7dfa955-1920x350px-full_middle_vai_de_torra.jpg",
               "width": 1920
             },
             "mobile": {
-              "src": "https://decoims.com/lojastorra-2/2026/09/725e3f54-7fce-40f0-af96-fe6a2ff9086d-banner_mobile_cashback-torra.avif",
+              "src": "https://decoims.com/lojastorra-2/2026/11/7350c1a8-b011-4e82-a758-4ae2f07b8ac9-570x650px-mobile__vai_de_torra.jpg",
               "width": 570
             },
             "alt": "Cashback Torra",
