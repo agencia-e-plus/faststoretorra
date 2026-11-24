@@ -231,87 +231,77 @@
       "skipLazyLoadingSection": true
     },
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
+      "__resolveType": "site/sections/FAQV2.tsx",
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "faqList": [
         {
-          "value": {
-            "__resolveType": "site/sections/FAQV2.tsx",
-            "skipLazyLoadingSection": true,
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
+          "questions": [
+            {
+              "question": "1. Quando começa a Black Friday da Torra?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">A Black Friday 2026 Lojas Torra começou em 26 de outubro e vai até 29 de novembro, com promoções especiais que trocam toda semana e não voltam mais. As maiores promoções ficam para os dias 27, 28 e 29 de novembro.</span></p>"
             },
-            "faqList": [
-              {
-                "questions": [
-                  {
-                    "question": "1. Quando começa a Black Friday da Torra?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">A Black Friday 2026 Lojas Torra começou em 26 de outubro e vai até 29 de novembro, com promoções especiais que trocam toda semana e não voltam mais. As maiores promoções ficam para os dias 27, 28 e 29 de novembro.</span></p>"
+            {
+              "question": "2. Quais produtos entram na Black Friday?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Roupas femininas, masculinas, plus size e infantis, além de calçados, jeans, moda fitness e roupas de frio. Também tem ofertas em cama, mesa e banho e em decoração, como almofadas, cortinas e tapetes.</span></p>"
+            },
+            {
+              "question": "3. Posso comprar no site e retirar na loja?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Sim. Com o Clique e Retire você compra no site ou no app e retira o pedido de graça em uma loja Torra, sem pagar frete nem taxa de entrega.</span></p>"
+            },
+            {
+              "question": "4. Como trocar uma peça comprada em promoção?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Black Friday a política de trocas e devoluções continua igual, inclusive para peças em promoção. A troca pode ser feita em até 30 dias após o recebimento, online ou em uma loja física, mesmo em compras online.</span></p>"
+            },
+            {
+              "question": "5. Quais formas de pagamento estão disponíveis na Black Friday Lojas Torra?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">No site e no app você paga com Pix ou com cartões Mastercard, Visa, Hipercard, Elo, American Express e Cartão Torra. Com o Cartão Torra dá para parcelar em até 10x sem juros.</span></p>"
+            },
+            {
+              "question": "6. Quais são as opções de frete e entrega durante a Black Friday?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">As entregas são feitas pelos Correios e por transportadoras, e o prazo e o valor do frete aparecem na sacola ao informar o CEP. Se preferir, use o Clique e Retire e retire grátis em uma loja Torra.</span></p>"
+            },
+            {
+              "question": "7. Quais são os canais de contato para falar sobre a Black Friday da Torra?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">SAC pelo telefone (11) 4020-9766 ou pelo e-mail </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"color: rgb(0, 0, 0);\">lojavirtual@lojastorra.com.br</span></a><span style=\"color: rgb(0, 0, 0);\">, de segunda a sexta, das 8h às 17h, exceto feriados.</span></p>"
+            },
+            {
+              "question": "8. Onde comprar roupas baratas online na Black Friday?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Lojas Torra, a moda do preço baixo. São roupas para toda a família com desconto no site, no app e nas 90 lojas físicas em 17 estados.</span></p>"
+            },
+            {
+              "__resolveType": "website/flags/multivariate.ts",
+              "variants": [
+                {
+                  "value": {
+                    "question": "9. Onde encontrar roupas abaixo de R$ 50 na Black Friday?",
+                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Black Friday da Torra tem seleções de peças por faixa de preço, além de ofertas como Leve 3 Pague 2 e 3ª peça por R$ 1. Confira as ofertas da semana nesta página.</span></p>"
                   },
-                  {
-                    "question": "2. Quais produtos entram na Black Friday?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Roupas femininas, masculinas, plus size e infantis, além de calçados, jeans, moda fitness e roupas de frio. Também tem ofertas em cama, mesa e banho e em decoração, como almofadas, cortinas e tapetes.</span></p>"
-                  },
-                  {
-                    "question": "3. Posso comprar no site e retirar na loja?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Sim. Com o Clique e Retire você compra no site ou no app e retira o pedido de graça em uma loja Torra, sem pagar frete nem taxa de entrega.</span></p>"
-                  },
-                  {
-                    "question": "4. Como trocar uma peça comprada em promoção?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Black Friday a política de trocas e devoluções continua igual, inclusive para peças em promoção. A troca pode ser feita em até 30 dias após o recebimento, online ou em uma loja física, mesmo em compras online.</span></p>"
-                  },
-                  {
-                    "question": "5. Quais formas de pagamento estão disponíveis na Black Friday Lojas Torra?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">No site e no app você paga com Pix ou com cartões Mastercard, Visa, Hipercard, Elo, American Express e Cartão Torra. Com o Cartão Torra dá para parcelar em até 10x sem juros.</span></p>"
-                  },
-                  {
-                    "question": "6. Quais são as opções de frete e entrega durante a Black Friday?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">As entregas são feitas pelos Correios e por transportadoras, e o prazo e o valor do frete aparecem na sacola ao informar o CEP. Se preferir, use o Clique e Retire e retire grátis em uma loja Torra.</span></p>"
-                  },
-                  {
-                    "question": "7. Quais são os canais de contato para falar sobre a Black Friday da Torra?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">SAC pelo telefone (11) 4020-9766 ou pelo e-mail </span><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"mailto:lojavirtual@lojastorra.com.br\"><span style=\"color: rgb(0, 0, 0);\">lojavirtual@lojastorra.com.br</span></a><span style=\"color: rgb(0, 0, 0);\">, de segunda a sexta, das 8h às 17h, exceto feriados.</span></p>"
-                  },
-                  {
-                    "question": "8. Onde comprar roupas baratas online na Black Friday?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Lojas Torra, a moda do preço baixo. São roupas para toda a família com desconto no site, no app e nas 90 lojas físicas em 17 estados.</span></p>"
-                  },
-                  {
-                    "__resolveType": "website/flags/multivariate.ts",
-                    "variants": [
-                      {
-                        "value": {
-                          "question": "9. Onde encontrar roupas abaixo de R$ 50 na Black Friday?",
-                          "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Black Friday da Torra tem seleções de peças por faixa de preço, além de ofertas como Leve 3 Pague 2 e 3ª peça por R$ 1. Confira as ofertas da semana nesta página.</span></p>"
-                        },
-                        "rule": {
-                          "__resolveType": "website/matchers/never.ts"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "question": "10. Lojas Torra é um site confiável para comprar na Black Friday?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Sim. A Torra é uma rede varejista fundada há 33 anos no Brás, com 90 lojas em 17 estados e loja online oficial, no site e no app. Compras online podem ser trocadas em até 30 dias, online ou na loja.</span></p>"
-                  },
-                  {
-                    "question": "11. Como recebo as ofertas antes de todo mundo?",
-                    "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Clique e faça o seu cadastro para receber todas as ofertas da Black Friday da Torra.</span></p>"
+                  "rule": {
+                    "__resolveType": "website/matchers/never.ts"
                   }
-                ],
-                "title": "Black friday"
-              }
-            ]
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
+                }
+              ]
+            },
+            {
+              "question": "10. Lojas Torra é um site confiável para comprar na Black Friday?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Sim. A Torra é uma rede varejista fundada há 33 anos no Brás, com 90 lojas em 17 estados e loja online oficial, no site e no app. Compras online podem ser trocadas em até 30 dias, online ou na loja.</span></p>"
+            },
+            {
+              "question": "11. Como recebo as ofertas antes de todo mundo?",
+              "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Clique e faça o seu cadastro para receber todas as ofertas da Black Friday da Torra.</span></p>"
+            }
+          ],
+          "title": "Black friday"
         }
       ]
     },
