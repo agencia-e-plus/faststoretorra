@@ -38,10 +38,16 @@
       "__resolveType": "BannerMosaic - Dpto Casa"
     },
     {
+      "__resolveType": "Faixa - Dpto Casa"
+    },
+    {
       "__resolveType": "BannerMosaic - Jeans Masculino"
     },
     {
       "__resolveType": "TopFilters - Calcados"
+    },
+    {
+      "__resolveType": "SearchResult - Category"
     },
     {
       "sectionProps": {
@@ -125,16 +131,10 @@
       "__resolveType": "site/sections/SuggestionsPLP.tsx"
     },
     {
-      "__resolveType": "Faixa - Dpto Casa"
-    },
-    {
       "__resolveType": "DescriptionSEOPLP - Category"
     },
     {
       "__resolveType": "FAQV2 - Category"
-    },
-    {
-      "__resolveType": "SearchResult - Category"
     },
     {
       "__resolveType": "footer",
