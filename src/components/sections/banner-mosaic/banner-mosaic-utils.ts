@@ -1,5 +1,6 @@
 import { twMerge } from 'tailwind-merge';
 
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import type { BannerMosaicSlide, BannerMosaicSliderOptions } from './BannerMosaic';
 import type { BannerMosaicTitleOptions, BannerMosaicTitleStyles } from './BannerMosaicTitle';
 import { bannerMosaicDimensionPresets, type BannerMosaicDimensionMode } from './banner-mosaic-dimension-presets';
@@ -142,13 +143,31 @@ export function resolveMosaicSlides(
 		const isFirst = idx === 0;
 		const fetchPriority = isFirst && preload ? ('high' as const) : ('low' as const);
 		const loading = isFirst && preload ? ('eager' as const) : ('lazy' as const);
+		const desktopLayout = {
+			width: preset.desktop.width,
+			height: preset.desktop.height,
+		};
+		const mobileLayout = {
+			width: preset.mobile.width,
+			height: preset.mobile.height,
+		};
 		return {
 			...banner,
+			desktop:
+				optimizeDecoimsUrl(banner.desktop, {
+					...desktopLayout,
+					quality: 'original',
+				}) ?? banner.desktop,
+			mobile:
+				optimizeDecoimsUrl(banner.mobile, {
+					...mobileLayout,
+					quality: 'original',
+				}) ?? banner.mobile,
 			fetchPriority,
 			loading,
 			layout: {
-				desktop: { width: preset.desktop.width, height: preset.desktop.height },
-				mobile: { width: preset.mobile.width, height: preset.mobile.height },
+				desktop: desktopLayout,
+				mobile: mobileLayout,
 			},
 		};
 	});
