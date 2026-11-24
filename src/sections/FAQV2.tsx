@@ -167,6 +167,7 @@ export interface Categoria {
 }
 /**
  * @title Pergunta
+ * @titleBy question
  */
 export interface Pergunta {
 	/**
