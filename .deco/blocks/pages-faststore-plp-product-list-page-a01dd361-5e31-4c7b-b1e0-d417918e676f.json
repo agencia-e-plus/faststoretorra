@@ -38,9 +38,6 @@
       "__resolveType": "BannerMosaic - Dpto Casa"
     },
     {
-      "__resolveType": "Faixa - Dpto Casa"
-    },
-    {
       "__resolveType": "BannerMosaic - Jeans Masculino"
     },
     {
@@ -126,6 +123,9 @@
         }
       ],
       "__resolveType": "site/sections/SuggestionsPLP.tsx"
+    },
+    {
+      "__resolveType": "Faixa - Dpto Casa"
     },
     {
       "__resolveType": "DescriptionSEOPLP - Category"
