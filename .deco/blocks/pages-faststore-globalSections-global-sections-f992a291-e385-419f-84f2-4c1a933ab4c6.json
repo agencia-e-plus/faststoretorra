@@ -200,8 +200,8 @@
             "matchers": [
               {
                 "matcherType": "date",
-                "start": "2026-11-26T14:00:00.000Z",
-                "end": "2026-11-30T02:59:00.000Z"
+                "start": "2026-11-24T13:00:00.000Z",
+                "end": "2026-11-26T14:00:00.000Z"
               },
               {
                 "id": "5413",
@@ -214,6 +214,28 @@
           "bgColor": "#000000",
           "color": "#ffffff",
           "position": "top-left",
+          "showInShelf": true,
+          "showInPDP": true
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-26T14:00:00.000Z",
+                "end": "2026-11-30T02:59:00.000Z"
+              },
+              {
+                "id": "5413",
+                "matcherType": "cluster",
+                "value": "165"
+              }
+            ]
+          },
+          "label": "20% 2 pçs | 30% 3pçs🔥",
+          "bgColor": "#000000",
+          "color": "#ffffff",
+          "position": "bottom-left",
           "showInShelf": true,
           "showInPDP": true
         },
@@ -1389,7 +1411,7 @@
           "name": "TorraStories",
           "delay": 3500,
           "htmlId": "torrastories",
-          "active": false
+          "active": true
         },
         {
           "type": "js",

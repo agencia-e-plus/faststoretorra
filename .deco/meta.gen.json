@@ -261,6 +261,10 @@
         "website/flags/multivariate/section.ts": {
           "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw==",
           "namespace": "website"
+        },
+        "site/sections/WebStorie.tsx": {
+          "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+          "namespace": "site"
         }
       },
       "loaders": {},
@@ -1098,6 +1102,10 @@
               {
                 "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
                 "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+              },
+              {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
               }
             ]
           }
@@ -1515,6 +1523,10 @@
                     {
                       "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CYW5uZXJTaGVsZi50c3g=",
                       "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL0Jhbm5lclNoZWxmLnRzeA==@Props"
+                    },
+                    {
+                      "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                      "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
                     }
                   ]
                 }
@@ -1802,6 +1814,10 @@
               },
               {
                 "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+              },
+              {
+                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
               }
             ]
           },
@@ -2067,6 +2083,10 @@
                     },
                     {
                       "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+                    },
+                    {
+                      "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                      "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
                     }
                   ]
                 }
@@ -2362,6 +2382,10 @@
                               },
                               {
                                 "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+                              },
+                              {
+                                "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                                "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
                               }
                             ]
                           }
@@ -6769,7 +6793,8 @@
                           "question",
                           "answer"
                         ],
-                        "title": "Pergunta"
+                        "title": "Pergunta",
+                        "titleBy": "question"
                       },
                       "title": "Perguntas"
                     }
@@ -7705,7 +7730,8 @@
                           "src",
                           "href"
                         ],
-                        "title": "Categoria {{{id}}}"
+                        "title": "Categoria",
+                        "titleBy": "alt"
                       },
                       "title": "Categorias"
                     }
@@ -15827,6 +15853,12 @@
             "type": "string",
             "nullable": true,
             "title": "Link do botão de login"
+          },
+          "cartTitle": {
+            "type": "string",
+            "nullable": true,
+            "title": "Título dos itens que vieram do carrinho",
+            "default": "Você já colocou no carrinho"
           }
         },
         "title": "Wishlist - Lojas Torra"
@@ -16478,6 +16510,10 @@
           },
           {
             "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
           }
         ]
       },
@@ -16745,6 +16781,10 @@
                 },
                 {
                   "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+                },
+                {
+                  "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+                  "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
                 }
               ]
             }
@@ -16769,6 +16809,33 @@
               "site/apps/site.ts"
             ],
             "default": "site/apps/site.ts"
+          }
+        }
+      },
+      "c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props": {
+        "type": "object",
+        "properties": {},
+        "title": "WebStorie - Lojas Torra",
+        "description": "Exibe o Torra Stories neste lugar da página."
+      },
+      "c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4": {
+        "title": "site/sections/WebStorie.tsx",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "site/sections/WebStorie.tsx"
+            ],
+            "default": "site/sections/WebStorie.tsx"
           }
         }
       }
@@ -17030,6 +17097,10 @@
           },
           {
             "$ref": "#/definitions/d2Vic2l0ZS9mbGFncy9tdWx0aXZhcmlhdGUvc2VjdGlvbi50cw=="
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9XZWJTdG9yaWUudHN4",
+            "inputSchema": "#/definitions/c3JjL3NlY3Rpb25zL1dlYlN0b3JpZS50c3g=@Props"
           }
         ]
       },

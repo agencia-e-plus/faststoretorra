@@ -1,0 +1,11 @@
+{
+  "__resolveType": "site/sections/BannerFullWidth.tsx",
+  "desktop": {
+    "src": "https://decoims.com/lojastorra-2/2026/09/7aafbe55-b673-45bc-ab33-cacff2d97392-banner_cashback-torra.avif"
+  },
+  "mobile": {
+    "src": "https://decoims.com/lojastorra-2/2026/09/725e3f54-7fce-40f0-af96-fe6a2ff9086d-banner_mobile_cashback-torra.avif"
+  },
+  "alt": "Cashback Torra",
+  "name": "BannerFullWidth - Cashback"
+}
