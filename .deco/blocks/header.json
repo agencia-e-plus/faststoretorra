@@ -106,13 +106,13 @@
   },
   "links": [
     {
-      "showInDesktop": false,
+      "showInDesktop": true,
       "url": "https://l.lojastorra.com.br/promocao-natal/",
       "text": "Presentão Torra",
       "icon": "Wishlist",
       "width": 30,
       "height": 20,
-      "highlightInMobile": true,
+      "highlightInMobile": false,
       "openInNewTab": true
     },
     {
