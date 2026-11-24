@@ -8,6 +8,33 @@ import type { FAQV2Entry, FAQV2Props, FAQV2Question } from './faq-v2.types';
 
 const EMPTY_FAQ_LIST: FAQV2Entry[] = [];
 
+/**
+ * Pergunta escondida no CMS (flag multivariate com matcher `never`) chega como `null`, e item
+ * recém-criado chega sem `question`/`answer`. Qualquer um deles derrubava o SSR da página inteira
+ * (`item.question` / destructuring no JSON-LD), então descartamos o que não tem pergunta.
+ */
+const sanitizeQuestions = (questions: unknown): FAQV2Question[] => {
+	if (!Array.isArray(questions)) return [];
+
+	return questions.flatMap((item: Partial<FAQV2Question> | null | undefined) => {
+		const question = typeof item?.question === 'string' ? item.question.trim() : '';
+		if (!question) return [];
+
+		return [{ question, answer: typeof item?.answer === 'string' ? item.answer : '' }];
+	});
+};
+
+const sanitizeFaqList = (faqList: unknown): FAQV2Entry[] => {
+	if (!Array.isArray(faqList)) return EMPTY_FAQ_LIST;
+
+	return faqList.flatMap((faq: FAQV2Entry | null | undefined) => {
+		if (!faq || typeof faq !== 'object') return [];
+
+		const questions = sanitizeQuestions(faq.questions);
+		return questions.length ? [{ ...faq, questions }] : [];
+	});
+};
+
 const FAQV2QuestionItem = ({ question, answer }: FAQV2Question) => {
 	return (
 		<details className="group border-neutral-3 flex flex-col overflow-hidden rounded-md border">
@@ -80,7 +107,7 @@ const FAQV2JsonLd = ({ faqList }: { faqList: FAQV2Entry[] }) => {
 export const FAQV2 = ({ sectionProps, faqList }: FAQV2Props) => {
 	// Item recém-criado no CMS chega como `{}`: sem matcher casa com toda URL e, sem `questions`,
 	// derrubaria o SSR de todas as páginas que usam o bloco.
-	const validFaqs = useMemo(() => (faqList ?? EMPTY_FAQ_LIST).filter((faq) => faq?.questions?.length), [faqList]);
+	const validFaqs = useMemo(() => sanitizeFaqList(faqList), [faqList]);
 	const matchedFaqs = useMatching(validFaqs);
 
 	if (!matchedFaqs.length) {
