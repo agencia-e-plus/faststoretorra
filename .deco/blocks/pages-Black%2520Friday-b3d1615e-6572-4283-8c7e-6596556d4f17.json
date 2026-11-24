@@ -288,7 +288,7 @@
                       {
                         "value": {
                           "question": "9. Onde encontrar roupas abaixo de R$ 50 na Black Friday?",
-                          "answer": "<p><span style=\"color: rgb(0, 0, 0);\">Na Black Friday da Torra tem seleções de peças por faixa de preço, além de ofertas como Leve 3 Pague 2 e 3ª peça por R$ 1. Confira as ofertas da semana nesta página.</span></p>"
+                          "answer": "<p><span style=\"color: rgb(255, 255, 255);\">Na Black Friday da Torra tem seleções de peças por faixa de preço, além de ofertas como Leve 3 Pague 2 e 3ª peça por R$ 1. Confira as ofertas da sema</span><span style=\"color: rgb(0, 0, 0);\">na nesta página.</span></p>"
                         },
                         "rule": {
                           "__resolveType": "website/matchers/never.ts"
