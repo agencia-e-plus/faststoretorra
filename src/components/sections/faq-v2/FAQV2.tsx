@@ -79,8 +79,17 @@ const FAQV2JsonLd = ({ faqList }: { faqList: FAQV2Entry[] }) => {
 
 export const FAQV2 = ({ sectionProps, faqList }: FAQV2Props) => {
 	// Item recém-criado no CMS chega como `{}`: sem matcher casa com toda URL e, sem `questions`,
-	// derrubaria o SSR de todas as páginas que usam o bloco.
-	const validFaqs = useMemo(() => (faqList ?? EMPTY_FAQ_LIST).filter((faq) => faq?.questions?.length), [faqList]);
+	// derrubaria o SSR de todas as páginas que usam o bloco. O mesmo vale para perguntas: uma pergunta
+	// envolta em flag multivariate cuja regra não casa (ex.: `never`) chega como `null`/`undefined`.
+	const validFaqs = useMemo(
+		() =>
+			(faqList ?? EMPTY_FAQ_LIST)
+				.map((faq) =>
+					faq ? { ...faq, questions: (faq.questions ?? []).filter((item) => item?.question) } : faq,
+				)
+				.filter((faq) => faq?.questions?.length),
+		[faqList],
+	);
 	const matchedFaqs = useMatching(validFaqs);
 
 	if (!matchedFaqs.length) {
