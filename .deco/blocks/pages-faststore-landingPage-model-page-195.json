@@ -94,6 +94,9 @@
       "skipLazyLoadingSection": true
     },
     {
+      "__resolveType": "site/sections/WebStorie.tsx"
+    },
+    {
       "sectionProps": {
         "mobile": {
           "marginTop": "16px",
