@@ -21,7 +21,8 @@
               "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
               "gaEvent": {
                 "eventType": "both"
-              }
+              },
+              "target": false
             },
             {
               "alt": "liquidação",
@@ -29,7 +30,8 @@
               "desktop": "https://decoims.com/lojastorra-2/da62b4b6-e7e7-49bd-8451-577f3f5e4a1b/1742417184083-1072f7cb-fc6d-4857-a8a3-d2c11547eee0.jpg",
               "gaEvent": {
                 "eventType": "both"
-              }
+              },
+              "target": false
             }
           ],
           "label": "/feminino/*",
@@ -37,10 +39,12 @@
             "matchers": [
               {
                 "matcherType": "url",
-                "urlRegex": "/feminino"
+                "urlRegex": "/model-page$"
               }
             ]
-          }
+          },
+          "preload": false,
+          "interval": 5
         },
         {
           "images": [
@@ -50,7 +54,8 @@
               "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
               "gaEvent": {
                 "eventType": "both"
-              }
+              },
+              "target": false
             },
             {
               "alt": "liquidação",
@@ -58,7 +63,8 @@
               "desktop": "https://decoims.com/lojastorra-2/c5012f85-7f75-4988-9e4a-59af08ab0a4a/1742417186907-faec1548-8b84-459f-b58d-233d53b1d487.jpg",
               "gaEvent": {
                 "eventType": "both"
-              }
+              },
+              "target": false
             }
           ],
           "label": "/masculino/*",
@@ -69,7 +75,9 @@
                 "urlRegex": "/masculino"
               }
             ]
-          }
+          },
+          "preload": false,
+          "interval": 5
         }
       ],
       "mode": "1920x350 | 570x650",
@@ -79,6 +87,275 @@
           "marginBottom": "0px"
         },
         "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "skipLazyLoadingSection": true
+    },
+    {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "32px",
+          "marginBottom": "0px"
+        }
+      },
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/model$"
+              }
+            ]
+          },
+          "sliderOptions": {
+            "mode": "140x189 | 140x189",
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/1cb73c74-0f77-4baf-8033-40d0aa24137e-image.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/1cb73c74-0f77-4baf-8033-40d0aa24137e-image.avif",
+                "alt": "Ollie",
+                "href": "/ollie"
+              },
+              {
+                "href": "/kolosh",
+                "alt": "Kolosh",
+                "desktop": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png",
+                "mobile": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/07544800-ec0b-4a93-974e-3df7c8cde166-image.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/07544800-ec0b-4a93-974e-3df7c8cde166-image.avif",
+                "alt": "Beira Rio ",
+                "href": "/beira-rio"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/fec3686b-26d3-48a4-99ab-3a972ba91408-image.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/fec3686b-26d3-48a4-99ab-3a972ba91408-image.avif",
+                "alt": "Vizzano",
+                "href": "/vizzano"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/8ac270ef-087a-43a1-b411-c9ea2bc6eec0-image.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/8ac270ef-087a-43a1-b411-c9ea2bc6eec0-image.avif",
+                "alt": "Havaianas",
+                "href": "/havaianas"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/23ea7d41-cc64-448f-a409-fa169243371b-image.avif",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/c392373b-cbec-47dd-8f26-367b8a360328-image.avif",
+                "alt": "Ipanema",
+                "href": "/ipanema"
+              },
+              {
+                "alt": "Lacoste",
+                "href": "/lacoste",
+                "mobile": "https://decoims.com/lojastorra-2/2026/08/71bc67f7-0ad1-434f-a186-a0bc008cf3cd-image.avif",
+                "desktop": "https://decoims.com/lojastorra-2/2026/08/7bb99c46-15de-40a6-bfff-beb61dc279f2-image.avif"
+              },
+              {
+                "alt": "Moleca",
+                "href": "/moleca",
+                "desktop": "https://decoims.com/lojastorra-2/dc8ef8cd-e30f-400b-9052-31581454d72c/moleca.png",
+                "mobile": "https://decoims.com/lojastorra-2/dc8ef8cd-e30f-400b-9052-31581454d72c/moleca.png"
+              },
+              {
+                "alt": "Nike",
+                "href": "/nike",
+                "desktop": "https://decoims.com/lojastorra-2/2a33cb6b-836c-4d6f-97e4-2a97358fa6f1/Nike.png",
+                "mobile": "https://decoims.com/lojastorra-2/2a33cb6b-836c-4d6f-97e4-2a97358fa6f1/Nike.png"
+              },
+              {
+                "alt": "Olympikus",
+                "href": "/olympikus",
+                "desktop": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png",
+                "mobile": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/9a55a70b-e985-44f8-93a1-df3fdd81947b/topper.png",
+                "mobile": "https://decoims.com/lojastorra-2/9a55a70b-e985-44f8-93a1-df3fdd81947b/topper.png",
+                "alt": "Topper",
+                "href": "/topper"
+              },
+              {
+                "alt": "Oakley",
+                "href": "/oakley",
+                "desktop": "https://decoims.com/lojastorra-2/02dc7597-28f9-4fbd-8c96-987646ff4ff6/oakley.png",
+                "mobile": "https://decoims.com/lojastorra-2/02dc7597-28f9-4fbd-8c96-987646ff4ff6/oakley.png"
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png",
+                "mobile": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png",
+                "alt": "Mormaii",
+                "href": "/mormaii"
+              }
+            ],
+            "itemsPerDevice": {
+              "mobile": 4,
+              "tablet": 3,
+              "desktop": 7
+            },
+            "arrowControl": {
+              "type": "v3"
+            },
+            "infinite": true,
+            "brightness": true,
+            "dotsControl": {
+              "type": "v1"
+            }
+          },
+          "preload": false,
+          "titleOptions": {
+            "mobile": {
+              "center": true,
+              "size": "Grande"
+            },
+            "desktop": {
+              "center": true,
+              "size": "Grande"
+            }
+          }
+        }
+      ],
+      "skipLazyLoadingSection": true
+    },
+    {
+      "__resolveType": "site/sections/BannerMosaic.tsx",
+      "items": [
+        {
+          "matcherConfig": {
+            "matchers": []
+          },
+          "sliderOptions": {
+            "mode": "285x125 | 350x150",
+            "itemsPerDevice": {
+              "mobile": 1,
+              "tablet": 3,
+              "desktop": 4
+            },
+            "arrowControl": {
+              "type": "v2"
+            },
+            "dotsControl": {
+              "type": "v1"
+            },
+            "zoom": true,
+            "banners": [
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/0b9bc566-f586-43a2-92f3-971fd2afaf9f-app-1-copiar-2.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/e63ec9f1-2596-4258-b0d0-afd5d9e60579-app-1-copiar-2.jpg",
+                "alt": "Conjuntos a partir de R$19,99",
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=conjuntos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+                "gaEvent": {
+                  "promotionName": "Conjuntos a partir de R$19,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": []
+                },
+                "description": "",
+                "title": ""
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/403f03be-0d5c-4dd0-8cdf-12654a78069c-app-1-copiar-3.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/533dcecc-b577-4f24-a86d-ee614a0b4249-app-1-copiar-3.jpg",
+                "alt": "Vestidos a partir de R$19,99",
+                "href": "/infantil?category-1=infantil&fuzzy=0&operator=and&subcategorias=vestidos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+                "gaEvent": {
+                  "promotionName": "Vestidos a partir de R$19,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": []
+                },
+                "description": "",
+                "title": ""
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/9623f384-cef2-43d9-941c-cd20dbb068e7-app-1-copiar-4.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/bc7f3bce-0c5f-45f1-a601-04ab72c0c126-app-1-copiar-4.jpg",
+                "alt": "Jeans a partir de R$39,99",
+                "href": "/jeans?genero=menina&genero=menino&facets=genero&sort=release_desc",
+                "gaEvent": {
+                  "promotionName": "Jeans a partir de R$39,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": []
+                }
+              },
+              {
+                "desktop": "https://decoims.com/lojastorra-2/2026/09/114d7ca6-df9f-4011-8aea-18bab258635e-app-2-copiar.jpg",
+                "mobile": "https://decoims.com/lojastorra-2/2026/09/d548e0ec-9910-43ef-bfd2-95166acca69e-app-2-copiar.jpg",
+                "alt": "Calçados a partir de R$29,99",
+                "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
+                "gaEvent": {
+                  "promotionName": "Calçados a partir de R$29,99_lp-criancas"
+                },
+                "matcherConfig": {
+                  "matchers": []
+                }
+              },
+              {
+                "__resolveType": "website/flags/multivariate.ts",
+                "variants": [
+                  {
+                    "value": {
+                      "desktop": "https://decoims.com/lojastorra-2/2026/09/e7b2ce76-8aac-4ef9-b883-9c95166ee5a2-app-1-copiar-5.jpg",
+                      "mobile": "https://decoims.com/lojastorra-2/2026/09/4755eb05-be16-4d4b-8693-ae4b39f04520-app-1-copiar-5.jpg",
+                      "alt": "Lar Infantil a partir de R$19,99",
+                      "href": "/casa/infantil",
+                      "gaEvent": {
+                        "promotionName": "Lar Infantil a partir de R$19,99_lp-criancas"
+                      },
+                      "matcherConfig": {
+                        "matchers": [
+                          {
+                            "start": "2026-09-16T03:00:00.000Z",
+                            "matcherType": "date",
+                            "end": "2026-10-12T03:00:00.000Z"
+                          }
+                        ]
+                      }
+                    },
+                    "rule": {
+                      "__resolveType": "website/matchers/never.ts"
+                    }
+                  }
+                ]
+              }
+            ],
+            "center": true
+          },
+          "titleOptions": {
+            "title": "CONHEÇA TAMBÉM",
+            "mobile": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio",
+              "center": true
+            },
+            "desktop": {
+              "line": true,
+              "uppercase": true,
+              "size": "Médio",
+              "center": true
+            }
+          },
+          "name": "Dia das crianças"
+        }
+      ],
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
           "marginTop": "0px",
           "marginBottom": "0px"
         }
