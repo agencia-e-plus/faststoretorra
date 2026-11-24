@@ -4,36 +4,26 @@
   "path": "/vaidetorra",
   "sections": [
     {
-      "__resolveType": "website/flags/multivariate/section.ts",
-      "variants": [
-        {
-          "value": {
-            "__resolveType": "site/sections/BannerFullWidth.tsx",
-            "desktop": {
-              "src": "https://decoims.com/lojastorra-2/2026/11/d40842ef-502f-43dc-866a-5106a7dfa955-1920x350px-full_middle_vai_de_torra.jpg",
-              "width": 1920
-            },
-            "mobile": {
-              "src": "https://decoims.com/lojastorra-2/2026/11/7350c1a8-b011-4e82-a758-4ae2f07b8ac9-570x650px-mobile__vai_de_torra.jpg",
-              "width": 570
-            },
-            "alt": "Cashback Torra",
-            "sectionProps": {
-              "mobile": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              },
-              "desktop": {
-                "marginTop": "0px",
-                "marginBottom": "0px"
-              }
-            }
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
+      "__resolveType": "site/sections/BannerFullWidth.tsx",
+      "desktop": {
+        "src": "https://decoims.com/lojastorra-2/2026/11/d40842ef-502f-43dc-866a-5106a7dfa955-1920x350px-full_middle_vai_de_torra.jpg",
+        "width": 1920
+      },
+      "mobile": {
+        "src": "https://decoims.com/lojastorra-2/2026/11/7350c1a8-b011-4e82-a758-4ae2f07b8ac9-570x650px-mobile__vai_de_torra.jpg",
+        "width": 570
+      },
+      "alt": "Cashback Torra",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
         }
-      ]
+      }
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
