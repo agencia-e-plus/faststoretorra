@@ -167,7 +167,8 @@ export interface Categoria {
 	id?: string;
 }
 /**
- * @title Categoria {{{id}}}
+ * @title Categoria
+ * @titleBy alt
  */
 export interface Categoria1 {
 	/**

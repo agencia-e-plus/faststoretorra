@@ -7730,7 +7730,8 @@
                           "src",
                           "href"
                         ],
-                        "title": "Categoria {{{id}}}"
+                        "title": "Categoria",
+                        "titleBy": "alt"
                       },
                       "title": "Categorias"
                     }
