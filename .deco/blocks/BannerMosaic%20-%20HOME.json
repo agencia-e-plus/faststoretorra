@@ -221,6 +221,11 @@
       "name": "26/11 a 30/11",
       "sliderOptions": {
         "mode": "293x394 | 367x493"
+      },
+      "matcherConfig": {
+        "matchers": [
+          ""
+        ]
       }
     }
   ],
