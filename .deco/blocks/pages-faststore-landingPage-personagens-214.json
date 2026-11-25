@@ -17,10 +17,18 @@
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [
         {
+          "label": "Personagem",
+          "configs": [
+            {
+              "startOpen": true
+            }
+          ]
+        },
+        {
           "label": "Departamento",
           "configs": [
             {
-              "hide": false
+              "hide": true
             }
           ]
         },
@@ -33,12 +41,6 @@
             {
               "hide": false
             }
-          ]
-        },
-        {
-          "label": "Personagem",
-          "configs": [
-            {}
           ]
         },
         {
