@@ -125,10 +125,10 @@
           ]
         },
         {
-          "label": "Subcategorias",
+          "label": "Modelo",
           "configs": [
             {
-              "startOpen": true
+              "hide": true
             }
           ]
         },
@@ -141,10 +141,19 @@
           ]
         },
         {
-          "label": "Modelo",
+          "label": "Departamento",
+          "configs": [
+            {}
+          ]
+        },
+        {
+          "label": "Categoria"
+        },
+        {
+          "label": "Subcategorias",
           "configs": [
             {
-              "hide": true
+              "startOpen": false
             }
           ]
         }
