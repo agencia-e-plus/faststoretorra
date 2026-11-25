@@ -63,6 +63,26 @@
       "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
     },
     {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Black Friday - Outlet até 70% Off + 20% na 2 peça_rotativo1",
+        "locationID": "Top_Full_Banner"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "date",
+            "start": "2026-11-24T12:55:00.000Z",
+            "end": "2026-11-30T11:59:00.000Z"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/bb2c1bf8-1d6b-4357-9e00-019d20f5f552-1920x550px-rotativo.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/39904428-d746-4cf1-a01a-eb04a3c9ff2f-570x650px-mobile.jpg",
+      "alt": "Black Friday - Outlet até 70% Off + 20% na 2 peça +30% na 3 peça",
+      "href": "/outlet"
+    },
+    {
       "__resolveType": "website/flags/multivariate.ts",
       "variants": [
         {
