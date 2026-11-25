@@ -88,7 +88,7 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 						</button>
 					</div>
 				</div>
-				<picture className="absolute top-0 right-0 bottom-0 left-0 z-0 block">
+				<picture className="absolute top-0 right-0 bottom-0 left-0 z-0 flex justify-center">
 					<source srcSet={mobile} media="(max-width: 767px)" width={767} />
 					<source srcSet={desktop} media="(min-width: 768px)" width={1920} />
 					<img
