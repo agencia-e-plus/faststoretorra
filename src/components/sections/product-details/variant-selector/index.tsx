@@ -8,8 +8,6 @@ import { useUI } from '../../../../hooks/useUI';
 import { SizeAlert } from './SizeAlert';
 import { useEffect, useRef, useState } from 'react';
 
-const MAX_ITEMS_QUANTITY = 8;
-
 type VariantSelectorProps = {
 	product: Product;
 };
@@ -79,19 +77,14 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 		return index1 - index2;
 	});
 
-	const overflow = sortedSizes.length > MAX_ITEMS_QUANTITY;
-
 	return (
 		<div ref={skuSelectorRef} className="flex flex-col gap-2">
 			<div id="pdp-sku-selector" className="relative flex flex-col gap-y-2">
 				<div className="text-xs [&>*:empty]:h-5">Escolha seu tamanho:</div>
 
-				<div className="group flex flex-col gap-4">
+				<div className="flex flex-col gap-4">
 					<FloatingBalloon text={lowStockTip ?? ''} open={Boolean(lowStockTip)} placement="bottom" inline>
-						<ul
-							data-overflow={overflow ? '' : undefined}
-							className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden group-has-[input:checked]:h-auto data-overflow:h-9"
-						>
+						<ul className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden">
 							{sortedSizes.map(({ size, inStock, skuId }) => {
 								const isSelected = skuId === selectedSkuId;
 								const checkoutAvailable = isSkuCheckoutAvailable(skuId);
@@ -114,14 +107,6 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 							})}
 						</ul>
 					</FloatingBalloon>
-
-					{overflow && (
-						<label className="text-neutral-1 cursor-pointer bg-white text-sm font-extrabold whitespace-nowrap underline select-none">
-							<input type="checkbox" className="peer hidden" />
-							<span className="peer-checked:hidden">Ver (+)</span>
-							<span className="hidden peer-checked:inline">Ver (-)</span>
-						</label>
-					)}
 				</div>
 			</div>
 
