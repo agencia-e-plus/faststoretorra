@@ -222,7 +222,9 @@
       "sliderOptions": {
         "mode": "293x394 | 367x493",
         "banners": [
-          {}
+          {
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/f00b9056-8085-482a-a560-1d46a321298d-web-1.jpg"
+          }
         ]
       },
       "matcherConfig": {
