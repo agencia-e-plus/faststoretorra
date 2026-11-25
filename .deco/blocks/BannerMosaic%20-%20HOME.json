@@ -133,25 +133,15 @@
       "sliderOptions": {
         "banners": [
           {
-            "__resolveType": "website/flags/multivariate.ts",
-            "variants": [
-              {
-                "value": {
-                  "gaEvent": {
-                    "promotionName": "BLACK - Feminino até 60%_home_retangulo1",
-                    "locationID": "Banner_Carrossel"
-                  },
-                  "matcherConfig": {},
-                  "desktop": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
-                  "mobile": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
-                  "alt": "BLACK - Feminino até 60%",
-                  "href": "/outlet?genero=feminino&facets=genero&sort=release_desc"
-                },
-                "rule": {
-                  "__resolveType": "website/matchers/never.ts"
-                }
-              }
-            ]
+            "gaEvent": {
+              "promotionName": "BLACK - Feminino até 60%_home_retangulo1",
+              "locationID": "Banner_Carrossel"
+            },
+            "matcherConfig": {},
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/d164b897-9c86-4666-bf46-b294c5a1edde-web-1.jpg",
+            "alt": "BLACK - Feminino até 60%",
+            "href": "/outlet?genero=feminino&facets=genero&sort=release_desc"
           },
           {
             "gaEvent": {
