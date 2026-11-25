@@ -91,7 +91,7 @@ export const dropCmsFacetsOverriddenByUser = (
 	);
 };
 
-const getCollectionSelectedFacets =(plpContext?: PLPContext): IStoreSelectedFacet[] => {
+const getCollectionSelectedFacets = (plpContext?: PLPContext): IStoreSelectedFacet[] => {
 	if (!plpContext || !isPLP(plpContext)) return [];
 
 	return getFlattenSelectedFacets(plpContext.data?.collection?.meta?.selectedFacets);
