@@ -205,6 +205,18 @@
         "title": "ACHADINHOS BLACK FRIDAY"
       },
       "name": "16 a 23/11/2026"
+    },
+    {
+      "titleOptions": {
+        "mobile": {
+          "center": true,
+          "size": "Grande"
+        },
+        "desktop": {
+          "center": true,
+          "size": "Grande"
+        }
+      }
     }
   ],
   "sliderOptions": {
