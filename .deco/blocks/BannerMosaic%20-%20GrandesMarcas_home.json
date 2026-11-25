@@ -11,210 +11,220 @@
   },
   "items": [
     {
-      "matcherConfig": {
-        "matchers": []
-      },
-      "sliderOptions": {
-        "banners": [
-          {
-            "desktop": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
-            "mobile": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
-            "alt": "Ruby Rose",
-            "target": true,
-            "href": "/ruby-rose"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "matcherConfig": {
+              "matchers": []
+            },
+            "sliderOptions": {
+              "banners": [
+                {
+                  "desktop": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
+                  "mobile": "https://decoims.com/lojastorra-2/36661645-2fda-4cbb-a1ca-a2fb1c55deaa/Ruby-Rose.png",
+                  "alt": "Ruby Rose",
+                  "target": true,
+                  "href": "/ruby-rose"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6a5cce50-f0e3-4131-85c5-81ab8651fdc9___1c364b08ac9f927702e9602909f6474a.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a715002-299d-493e-acda-f2396d430a3c___1c364b08ac9f927702e9602909f6474a.png",
+                  "href": "/disney",
+                  "alt": "Disney"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c9680589-77d9-415d-842e-3bb42c844cfa___8a97131a25749ff9a7e2b15e2141c44c.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0a28f313-0166-4640-a748-c0e12c623059___8a97131a25749ff9a7e2b15e2141c44c.png",
+                  "alt": "Gangster",
+                  "href": "/gangster"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c6acd59-ec43-4422-abfb-a1274eac3dca___34508281a968469b35110ee163ab84d2.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bc7e6ec5-4540-4365-afc5-15dc6edcb9c5___34508281a968469b35110ee163ab84d2.png",
+                  "href": "/ollie",
+                  "alt": "Ollie"
+                },
+                {
+                  "href": "/olympikus",
+                  "alt": "Olympikus",
+                  "desktop": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png",
+                  "mobile": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/1086ac48-6447-47ba-accc-2d6d53a45ab6___806a2f22319c2451e2ee543fa3ff3001.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/992dad08-af28-4650-a017-26990ae78077___806a2f22319c2451e2ee543fa3ff3001.png",
+                  "href": "/havaianas",
+                  "alt": "Havaianas"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/e6f702b6-a60c-489d-bec1-e86e39d47834___f069b69c166083fe09ec608f319c8cc1.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c9e4b4d-75e8-4064-bf63-04f0794a97ae___f069b69c166083fe09ec608f319c8cc1.png",
+                  "alt": "Beira Rio",
+                  "href": "/beira-rio"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bb940399-ac4e-4c36-89ee-1be4ca58097c___eddd2a55d5e2bb1c8e3b3b74b1f00328.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c8b376a7-3409-4da4-b166-c9a016f02973___eddd2a55d5e2bb1c8e3b3b74b1f00328.png",
+                  "href": "/sawary",
+                  "alt": "Sawary"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/957d5d36-3966-4220-b059-7da87be9e3ed___87f984faf3958d505bd5e5ea6f670004.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8476251e-ecdf-463c-a206-46bc96e273a9___87f984faf3958d505bd5e5ea6f670004.png",
+                  "alt": "Vizzano",
+                  "href": "/vizzano"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c6aa46c-493a-4221-9d94-641700bca7d5___638b71317cfcfa82ff00451b3bfb7567.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6fd5fe6b-bac1-439a-abe3-e06227cf3965___638b71317cfcfa82ff00451b3bfb7567.png",
+                  "alt": "Karsten",
+                  "href": "/karsten"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9443727a-e610-4a3a-94ef-8e870da4f0d6___697eb76e203c31f88316ecbac85c6e65.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8b5dccad-3235-4d6b-bf2d-43e0cbc24ecd___697eb76e203c31f88316ecbac85c6e65.png",
+                  "href": "/quintess",
+                  "alt": "Quintess"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6cb9228e-1d7c-45f2-b356-21bb9845c0f8___49895c654abb6e192ae1371f0cb49375.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4816c880-4808-461f-8215-a8da3b98b23d___49895c654abb6e192ae1371f0cb49375.png",
+                  "href": "/biotipo",
+                  "alt": "Biotipo"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/346dcf57-f62c-4937-98a8-4ca50f39b1f0___b94565658aca2bce1aab80a4a1c520c9.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c0e831bf-1c1d-4bd5-b831-cdac4cd66b02___b94565658aca2bce1aab80a4a1c520c9.png",
+                  "alt": "Moleca",
+                  "href": "/moleca"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/68652da7-1e7a-414a-8419-ebdeed127aef___6450b3c654414a92698b844c9572e093.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0a285315-bf6e-42aa-8f65-a5f7bb4a1247___6450b3c654414a92698b844c9572e093.png",
+                  "href": "/marguerite",
+                  "alt": "Marguerite"
+                },
+                {
+                  "alt": "Modare",
+                  "href": "/modare",
+                  "desktop": "https://decoims.com/lojastorra-2/63815e3b-bbee-4cea-9692-57f15a6e27be/Modare.png",
+                  "mobile": "https://decoims.com/lojastorra-2/63815e3b-bbee-4cea-9692-57f15a6e27be/Modare.png"
+                },
+                {
+                  "alt": "Mormai",
+                  "href": "/mormaii",
+                  "desktop": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png",
+                  "mobile": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png"
+                },
+                {
+                  "alt": "Kolosh",
+                  "href": "/kolosh",
+                  "desktop": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png",
+                  "mobile": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/496eb2bf-e7e7-4a92-bf2e-4ad199aa159e___a1ba4ff4d554381d3f2fd02e96c09fab.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8f2310a5-03ed-492b-bf54-e9555ef2792e___a1ba4ff4d554381d3f2fd02e96c09fab.png",
+                  "alt": "Buddmeyer",
+                  "href": "/buddemeyer"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4ce74e98-7331-41ec-8508-21e353aa7366___cdf5743afb2ca083de990a68d48c608c.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/538c5392-a6d0-441e-8b51-dd413e1a892d___cdf5743afb2ca083de990a68d48c608c.png",
+                  "alt": "Ipanema",
+                  "href": "/ipanema"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/cbb37c57-b70f-43b2-856f-4ad266705124___f0d550e7e89e3a08686a2acf4ff99c9f.png",
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/7b824ee1-3089-4864-a148-fecb8bb594cd___f0d550e7e89e3a08686a2acf4ff99c9f.png",
+                  "alt": "Lupo",
+                  "href": "/lupo"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/05483aaf-1f02-43a5-b3ef-40fa95e66e0c___7b81dff381a5f397667c0674a60aa4bb.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9d6f620d-7436-41ad-afec-176c4e819951___7b81dff381a5f397667c0674a60aa4bb.png",
+                  "alt": "DelRio",
+                  "href": "/delrio"
+                },
+                {
+                  "gaEvent": {},
+                  "matcherConfig": {},
+                  "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4df7c052-501e-4bf8-b5a1-26eefd3225b8___f63b61605c47dbea4f78db5fcc872b16.png",
+                  "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ca067807-9c95-4efe-92a1-8644e66e895f___f63b61605c47dbea4f78db5fcc872b16.png",
+                  "alt": "Triifl",
+                  "href": "/trifil"
+                }
+              ],
+              "itemsPerDevice": {
+                "mobile": 4,
+                "tablet": 3,
+                "desktop": 7
+              },
+              "arrowControl": {
+                "hideControls": {},
+                "type": "v3"
+              },
+              "dotsControl": {
+                "hideControls": {},
+                "type": "v1"
+              },
+              "mode": "140x189 | 140x189",
+              "infinite": true,
+              "brightness": true,
+              "zoom": true
+            },
+            "titleOptions": {
+              "mobile": {
+                "center": true,
+                "uppercase": true,
+                "size": "Grande"
+              },
+              "desktop": {
+                "center": true,
+                "uppercase": true,
+                "size": "Grande"
+              },
+              "title": "GRANDES MARCAS"
+            }
           },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6a5cce50-f0e3-4131-85c5-81ab8651fdc9___1c364b08ac9f927702e9602909f6474a.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9a715002-299d-493e-acda-f2396d430a3c___1c364b08ac9f927702e9602909f6474a.png",
-            "href": "/disney",
-            "alt": "Disney"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c9680589-77d9-415d-842e-3bb42c844cfa___8a97131a25749ff9a7e2b15e2141c44c.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0a28f313-0166-4640-a748-c0e12c623059___8a97131a25749ff9a7e2b15e2141c44c.png",
-            "alt": "Gangster",
-            "href": "/gangster"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c6acd59-ec43-4422-abfb-a1274eac3dca___34508281a968469b35110ee163ab84d2.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bc7e6ec5-4540-4365-afc5-15dc6edcb9c5___34508281a968469b35110ee163ab84d2.png",
-            "href": "/ollie",
-            "alt": "Ollie"
-          },
-          {
-            "href": "/olympikus",
-            "alt": "Olympikus",
-            "desktop": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png",
-            "mobile": "https://decoims.com/lojastorra-2/8ab69e46-73ae-48c8-bfa8-320c8570d65a/Olympikus.png"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/1086ac48-6447-47ba-accc-2d6d53a45ab6___806a2f22319c2451e2ee543fa3ff3001.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/992dad08-af28-4650-a017-26990ae78077___806a2f22319c2451e2ee543fa3ff3001.png",
-            "href": "/havaianas",
-            "alt": "Havaianas"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/e6f702b6-a60c-489d-bec1-e86e39d47834___f069b69c166083fe09ec608f319c8cc1.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c9e4b4d-75e8-4064-bf63-04f0794a97ae___f069b69c166083fe09ec608f319c8cc1.png",
-            "alt": "Beira Rio",
-            "href": "/beira-rio"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/bb940399-ac4e-4c36-89ee-1be4ca58097c___eddd2a55d5e2bb1c8e3b3b74b1f00328.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c8b376a7-3409-4da4-b166-c9a016f02973___eddd2a55d5e2bb1c8e3b3b74b1f00328.png",
-            "href": "/sawary",
-            "alt": "Sawary"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/957d5d36-3966-4220-b059-7da87be9e3ed___87f984faf3958d505bd5e5ea6f670004.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8476251e-ecdf-463c-a206-46bc96e273a9___87f984faf3958d505bd5e5ea6f670004.png",
-            "alt": "Vizzano",
-            "href": "/vizzano"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4c6aa46c-493a-4221-9d94-641700bca7d5___638b71317cfcfa82ff00451b3bfb7567.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6fd5fe6b-bac1-439a-abe3-e06227cf3965___638b71317cfcfa82ff00451b3bfb7567.png",
-            "alt": "Karsten",
-            "href": "/karsten"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9443727a-e610-4a3a-94ef-8e870da4f0d6___697eb76e203c31f88316ecbac85c6e65.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8b5dccad-3235-4d6b-bf2d-43e0cbc24ecd___697eb76e203c31f88316ecbac85c6e65.png",
-            "href": "/quintess",
-            "alt": "Quintess"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/6cb9228e-1d7c-45f2-b356-21bb9845c0f8___49895c654abb6e192ae1371f0cb49375.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4816c880-4808-461f-8215-a8da3b98b23d___49895c654abb6e192ae1371f0cb49375.png",
-            "href": "/biotipo",
-            "alt": "Biotipo"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/346dcf57-f62c-4937-98a8-4ca50f39b1f0___b94565658aca2bce1aab80a4a1c520c9.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/c0e831bf-1c1d-4bd5-b831-cdac4cd66b02___b94565658aca2bce1aab80a4a1c520c9.png",
-            "alt": "Moleca",
-            "href": "/moleca"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/68652da7-1e7a-414a-8419-ebdeed127aef___6450b3c654414a92698b844c9572e093.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/0a285315-bf6e-42aa-8f65-a5f7bb4a1247___6450b3c654414a92698b844c9572e093.png",
-            "href": "/marguerite",
-            "alt": "Marguerite"
-          },
-          {
-            "alt": "Modare",
-            "href": "/modare",
-            "desktop": "https://decoims.com/lojastorra-2/63815e3b-bbee-4cea-9692-57f15a6e27be/Modare.png",
-            "mobile": "https://decoims.com/lojastorra-2/63815e3b-bbee-4cea-9692-57f15a6e27be/Modare.png"
-          },
-          {
-            "alt": "Mormai",
-            "href": "/mormaii",
-            "desktop": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png",
-            "mobile": "https://decoims.com/lojastorra-2/47eef45e-3868-4631-94fa-8a7416c95000/Mormaii.png"
-          },
-          {
-            "alt": "Kolosh",
-            "href": "/kolosh",
-            "desktop": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png",
-            "mobile": "https://decoims.com/lojastorra-2/fa564768-76d6-4b18-9b92-ccdb29d030d4/Kolosh.png"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/496eb2bf-e7e7-4a92-bf2e-4ad199aa159e___a1ba4ff4d554381d3f2fd02e96c09fab.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/8f2310a5-03ed-492b-bf54-e9555ef2792e___a1ba4ff4d554381d3f2fd02e96c09fab.png",
-            "alt": "Buddmeyer",
-            "href": "/buddemeyer"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4ce74e98-7331-41ec-8508-21e353aa7366___cdf5743afb2ca083de990a68d48c608c.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/538c5392-a6d0-441e-8b51-dd413e1a892d___cdf5743afb2ca083de990a68d48c608c.png",
-            "alt": "Ipanema",
-            "href": "/ipanema"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/cbb37c57-b70f-43b2-856f-4ad266705124___f0d550e7e89e3a08686a2acf4ff99c9f.png",
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/7b824ee1-3089-4864-a148-fecb8bb594cd___f0d550e7e89e3a08686a2acf4ff99c9f.png",
-            "alt": "Lupo",
-            "href": "/lupo"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/05483aaf-1f02-43a5-b3ef-40fa95e66e0c___7b81dff381a5f397667c0674a60aa4bb.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/9d6f620d-7436-41ad-afec-176c4e819951___7b81dff381a5f397667c0674a60aa4bb.png",
-            "alt": "DelRio",
-            "href": "/delrio"
-          },
-          {
-            "gaEvent": {},
-            "matcherConfig": {},
-            "desktop": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/4df7c052-501e-4bf8-b5a1-26eefd3225b8___f63b61605c47dbea4f78db5fcc872b16.png",
-            "mobile": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/ca067807-9c95-4efe-92a1-8644e66e895f___f63b61605c47dbea4f78db5fcc872b16.png",
-            "alt": "Triifl",
-            "href": "/trifil"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ],
-        "itemsPerDevice": {
-          "mobile": 4,
-          "tablet": 3,
-          "desktop": 7
-        },
-        "arrowControl": {
-          "hideControls": {},
-          "type": "v3"
-        },
-        "dotsControl": {
-          "hideControls": {},
-          "type": "v1"
-        },
-        "mode": "140x189 | 140x189",
-        "infinite": true,
-        "brightness": true,
-        "zoom": true
-      },
-      "titleOptions": {
-        "mobile": {
-          "center": true,
-          "uppercase": true,
-          "size": "Grande"
-        },
-        "desktop": {
-          "center": true,
-          "uppercase": true,
-          "size": "Grande"
-        },
-        "title": "GRANDES MARCAS"
-      }
+        }
+      ]
     }
   ],
   "__resolveType": "site/sections/BannerMosaic.tsx",
