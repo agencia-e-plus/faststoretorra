@@ -1024,7 +1024,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/bebe-menina--0---3-anos-/personagens"
+                  "url": "/personagens?genero=menina&idade=0-a-12-meses&idade=1-a-3-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1138,7 +1138,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=bebe-menino--0---3-anos-"
+                  "url": "/personagens?idade=0-a-12-meses&idade=1-a-3-anos&genero=menino&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
@@ -1245,7 +1245,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/meninas--4---8-anos-/personagens"
+                  "url": "/personagens?idade=4-a-8-anos&genero=menina&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
@@ -1352,7 +1352,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/meninos--4---8-anos-/personagens"
+                  "url": "/personagens?genero=menino&idade=4-a-8-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1452,7 +1452,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/juvenil-feminino--10---16-anos-/personagens"
+                  "url": "/personagens?genero=menina&idade=10-a-16-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1538,7 +1538,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/juvenil-masculino--10---16-anos-/personagens"
+                  "url": "/personagens?idade=10-a-16-anos&genero=menino&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
