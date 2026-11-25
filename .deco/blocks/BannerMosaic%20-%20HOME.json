@@ -223,7 +223,8 @@
         "mode": "293x394 | 367x493",
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/f00b9056-8085-482a-a560-1d46a321298d-web-1.jpg"
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/f00b9056-8085-482a-a560-1d46a321298d-web-1.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/260b5c78-f229-41e4-9fe8-4c902295f889-app-1.jpg"
           }
         ]
       },
