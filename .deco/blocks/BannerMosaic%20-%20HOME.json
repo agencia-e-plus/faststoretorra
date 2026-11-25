@@ -224,7 +224,10 @@
       },
       "matcherConfig": {
         "matchers": [
-          ""
+          {
+            "start": "2026-11-26T14:00:00.000Z",
+            "matcherType": "date"
+          }
         ]
       }
     }
