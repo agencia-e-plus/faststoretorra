@@ -165,6 +165,10 @@ export const useOurStores = (): UseOurStoresResult => {
 	const requestIdRef = useRef(0);
 
 	const [fetchStores] = useLazyQuery<OurStoresQueryData, OurStoresVariables>(ourStoresQuery, {});
+	// useLazyQuery returns a new function on every render; keep it in a ref so
+	// loadStores stays stable and the effect below doesn't refetch in a loop.
+	const fetchStoresRef = useRef(fetchStores);
+	fetchStoresRef.current = fetchStores;
 
 	const loadStores = useCallback(
 		(coords?: { lat: number; lon: number }) => {
@@ -172,7 +176,7 @@ export const useOurStores = (): UseOurStoresResult => {
 			setLoading(true);
 			setError(null);
 
-			void fetchStores(coords ? { lat: coords.lat, lon: coords.lon } : {})
+			void fetchStoresRef.current(coords ? { lat: coords.lat, lon: coords.lon } : {})
 				.then((result) => {
 					if (requestId !== requestIdRef.current) return;
 
@@ -190,7 +194,7 @@ export const useOurStores = (): UseOurStoresResult => {
 					}
 				});
 		},
-		[fetchStores],
+		[],
 	);
 
 	useEffect(() => {
