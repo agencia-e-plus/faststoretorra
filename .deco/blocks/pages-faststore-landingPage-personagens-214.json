@@ -15,7 +15,41 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Departamento",
+          "configs": [
+            {
+              "hide": false
+            }
+          ]
+        },
+        {
+          "label": "Categoria"
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "hide": false
+            }
+          ]
+        },
+        {
+          "label": "Personagem",
+          "configs": [
+            {}
+          ]
+        },
+        {
+          "label": "Subcategoria",
+          "configs": [
+            {
+              "hide": true
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,
@@ -46,7 +80,9 @@
           "title": "Roupas de Personagens",
           "description": "<p></p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
