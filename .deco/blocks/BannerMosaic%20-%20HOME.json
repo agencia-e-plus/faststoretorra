@@ -226,7 +226,8 @@
         "matchers": [
           {
             "start": "2026-11-26T14:00:00.000Z",
-            "matcherType": "date"
+            "matcherType": "date",
+            "end": "2026-11-30T12:00:00.000Z"
           }
         ]
       }
