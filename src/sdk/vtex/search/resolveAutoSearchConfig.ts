@@ -59,7 +59,39 @@ export const mergeSelectedFacetsByKeyPriority = (
 	return Array.from(byKey.values()).flat();
 };
 
-const getCollectionSelectedFacets = (plpContext?: PLPContext): IStoreSelectedFacet[] => {
+/**
+ * Facet fixo do CMS (ex.: `personagem=homem aranha` numa landing) é só o ponto de partida:
+ * quando o usuário marca outro valor da mesma `key`, o valor do CMS sai da busca. Sem isso a
+ * VTEX faz OR entre os dois e a página continua mostrando o personagem base.
+ * Facets da rota/coleção VTEX não são afetados.
+ */
+export const dropCmsFacetsOverriddenByUser = (
+	selectedFacets: ClientManyProductsQueryQueryVariables['selectedFacets'],
+	cmsFacets: ClientManyProductsQueryQueryVariables['selectedFacets'] | undefined,
+	vtexFacets: ClientManyProductsQueryQueryVariables['selectedFacets'] | undefined,
+	stateFacets: ClientManyProductsQueryQueryVariables['selectedFacets'] | undefined,
+): IStoreSelectedFacet[] => {
+	const facets = getFlattenSelectedFacets(selectedFacets);
+	const id = (facet: IStoreSelectedFacet) => `${facet.key}:${facet.value}`;
+	const cmsIds = new Set(getFlattenSelectedFacets(cmsFacets).map(id));
+	const vtexIds = new Set(getFlattenSelectedFacets(vtexFacets).map(id));
+
+	if (!cmsIds.size) return facets;
+
+	const overriddenKeys = new Set(
+		getFlattenSelectedFacets(stateFacets)
+			.filter((facet) => !cmsIds.has(id(facet)) && !vtexIds.has(id(facet)))
+			.map((facet) => facet.key),
+	);
+
+	if (!overriddenKeys.size) return facets;
+
+	return facets.filter(
+		(facet) => !(overriddenKeys.has(facet.key) && cmsIds.has(id(facet)) && !vtexIds.has(id(facet))),
+	);
+};
+
+const getCollectionSelectedFacets =(plpContext?: PLPContext): IStoreSelectedFacet[] => {
 	if (!plpContext || !isPLP(plpContext)) return [];
 
 	return getFlattenSelectedFacets(plpContext.data?.collection?.meta?.selectedFacets);
@@ -136,7 +168,12 @@ export const resolveAutoSearchConfig = ({
 		cmsDefaults.selectedFacets,
 	);
 
-	const selectedFacets = mergeSelectedFacets(contextualDefaults, stateFacets);
+	const selectedFacets = dropCmsFacetsOverriddenByUser(
+		mergeSelectedFacets(contextualDefaults, stateFacets),
+		cmsDefaults.selectedFacets,
+		hasVtexDefaults ? vtexDefaults?.selectedFacets : undefined,
+		stateFacets,
+	);
 
 	return {
 		hasVtexDefaults,

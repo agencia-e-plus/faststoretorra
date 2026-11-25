@@ -107,7 +107,57 @@
 		},
 		{
 			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
+			"filterSetup": [
+				{
+					"label": "Personagem",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Tendências",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Modelo",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Subcategoria",
+					"configs": [
+						{
+							"hide": true
+						}
+					]
+				},
+				{
+					"label": "Departamento",
+					"configs": [
+						{}
+					]
+				},
+				{
+					"label": "Categoria"
+				},
+				{
+					"label": "Subcategorias",
+					"configs": [
+						{
+							"startOpen": false
+						}
+					]
+				}
+			],
 			"floatingControls": true,
 			"renderModalBuy": true,
 			"renderModalSimilars": true,

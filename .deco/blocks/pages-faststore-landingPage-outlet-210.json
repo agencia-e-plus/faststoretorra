@@ -38,7 +38,40 @@
     },
     {
       "__resolveType": "site/sections/SearchResult.tsx",
-      "filterSetup": [],
+      "filterSetup": [
+        {
+          "label": "Subcategoria",
+          "configs": [
+            {
+              "hide": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/outlet$"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Subcategorias",
+          "configs": [
+            {
+              "startOpen": true,
+              "matcherConfig": {
+                "matchers": [
+                  {
+                    "matcherType": "url",
+                    "urlRegex": "/outlet$"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "floatingControls": true,
       "renderModalBuy": true,
       "renderModalSimilars": true,

@@ -1407,7 +1407,7 @@
         },
         {
           "type": "js",
-          "src": "//campaignstudio.lojastorra.com.br/embed/torra-stories.js?v=20261002-1",
+          "src": "//campaignstudio.lojastorra.com.br/embed/torra-stories.js?v=20261124-3",
           "name": "TorraStories",
           "delay": 3500,
           "htmlId": "torrastories",
