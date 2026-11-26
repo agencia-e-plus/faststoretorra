@@ -99,6 +99,22 @@
         ]
       },
       "href": "/6073?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+    },
+    {
+      "target": false,
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/3635a13b-99df-4db0-b7f5-a39e37db07f3-1920x350_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/9262b1c3-6c7d-498c-aadf-938d233cda38-570x650_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+      "alt": "Middle - Black Friday - Monte seu biquíni com 30% off",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-26T14:45:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-30T12:00:00.000Z"
+          }
+        ]
+      },
+      "href": "https://www.lojastorra.com.br/feminino/moda-praia"
     }
   ],
   "interval": 0,
