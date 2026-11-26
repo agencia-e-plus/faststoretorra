@@ -35,48 +35,88 @@
       "sliderOptions": {
         "banners": [
           {
-            "gaEvent": {
-              "promotionName": "Black Friday - Novidades Feminino Tudo com 20% Off_home_retangulo1",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/62c6d7aa-684b-4619-afcf-1d08c1666020-web-1.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/75c2f1d0-ab14-4ff6-ae68-a731171f10cf-web-1.jpg",
-            "alt": "Black Friday - Jeans 3° peça por 1,00",
-            "href": "/6062?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "gaEvent": {
+                    "promotionName": "Black Friday - Novidades Feminino Tudo com 20% Off_home_retangulo1",
+                    "locationID": "Banner_Carrossel"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/62c6d7aa-684b-4619-afcf-1d08c1666020-web-1.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/75c2f1d0-ab14-4ff6-ae68-a731171f10cf-web-1.jpg",
+                  "alt": "Black Friday - Jeans 3° peça por 1,00",
+                  "href": "/6062?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "gaEvent": {
-              "promotionName": "Infantil Menino do 0-16 até R$ 39,99_home_retangulo2",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/3f40d35c-6b12-4d36-add8-52346c79056d-web-2.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/f978f4e7-1e8e-4757-8d62-ec4bb26a2abe-web-2.jpg",
-            "alt": "Black Friday - Básicos 3° peça por 1,00",
-            "href": "/6063?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "gaEvent": {
+                    "promotionName": "Infantil Menino do 0-16 até R$ 39,99_home_retangulo2",
+                    "locationID": "Banner_Carrossel"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/3f40d35c-6b12-4d36-add8-52346c79056d-web-2.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/f978f4e7-1e8e-4757-8d62-ec4bb26a2abe-web-2.jpg",
+                  "alt": "Black Friday - Básicos 3° peça por 1,00",
+                  "href": "/6063?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "gaEvent": {
-              "promotionName": "Feminino até R$ 49,99 _home_retangulo3",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/37c564e0-b2a5-4657-8356-c14bfec7d5e1-web-3.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/82af34d6-5755-47bf-b3b6-4bfce773da92-web-3.jpg",
-            "alt": "Black Friday - Infantil 3° peça por 1,00",
-            "href": "/6064?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "gaEvent": {
+                    "promotionName": "Feminino até R$ 49,99 _home_retangulo3",
+                    "locationID": "Banner_Carrossel"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/37c564e0-b2a5-4657-8356-c14bfec7d5e1-web-3.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/82af34d6-5755-47bf-b3b6-4bfce773da92-web-3.jpg",
+                  "alt": "Black Friday - Infantil 3° peça por 1,00",
+                  "href": "/6064?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           },
           {
-            "gaEvent": {
-              "promotionName": "Masculino até R$ 69,99_home_retangulo4",
-              "locationID": "Banner_Carrossel"
-            },
-            "matcherConfig": {},
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/e555117d-66da-435f-bca4-7fd48a38efb5-web-4.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/89a57a98-99d7-4783-b814-200f4240c870-web-4.jpg",
-            "alt": " Black Friday - Lar 3° peça por 1,00",
-            "href": "/6065?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+            "__resolveType": "website/flags/multivariate.ts",
+            "variants": [
+              {
+                "value": {
+                  "gaEvent": {
+                    "promotionName": "Masculino até R$ 69,99_home_retangulo4",
+                    "locationID": "Banner_Carrossel"
+                  },
+                  "matcherConfig": {},
+                  "desktop": "https://decoims.com/lojastorra-2/2026/11/e555117d-66da-435f-bca4-7fd48a38efb5-web-4.jpg",
+                  "mobile": "https://decoims.com/lojastorra-2/2026/11/89a57a98-99d7-4783-b814-200f4240c870-web-4.jpg",
+                  "alt": " Black Friday - Lar 3° peça por 1,00",
+                  "href": "/6065?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+                },
+                "rule": {
+                  "__resolveType": "website/matchers/never.ts"
+                }
+              }
+            ]
           }
         ],
         "itemsPerDevice": {
