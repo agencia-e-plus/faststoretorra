@@ -82,7 +82,38 @@
       "desktop": "https://decoims.com/lojastorra-2/2026/11/8bc1821c-05cf-46d3-9d0f-d5ba22e299f3-1920x350px-full_middle.png",
       "mobile": "https://decoims.com/lojastorra-2/2026/11/fd46241a-4c2f-4377-896a-5dc2d1e88a65-570x650px-mobile-destaques-black.jpg",
       "href": "/6076?sort=release_desc",
-      "alt": "Calçados 2ª peça com 50% off"
+      "alt": "Destaques Live Black Friday"
+    },
+    {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Calçados 2ª peça com 50% off_home-middle"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-26T16:43:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-30T11:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/black-friday$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/11b0b061-cbc6-4d1f-9696-c163c2573333-1920x350px-full_middle-1.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/d263093d-776b-473c-9906-6abe132ea219-570x650px-mobile.jpg",
+      "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+      "alt": "Outlet 70 + 20 +30"
     }
   ],
   "interval": 0,
