@@ -88,6 +88,22 @@
           }
         ]
       }
+    },
+    {
+      "target": false,
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/6264c5f8-ed16-4597-811f-c6ce684cb47a-1920x350_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/c7b3fbee-ca38-4080-b61b-943c7a5620f1-570x650_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+      "alt": "Middle - Black Friday - Monte seu biquíni com 30% off",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-26T14:30:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-30T12:00:00.000Z"
+          }
+        ]
+      },
+      "href": "https://www.lojastorra.com.br/biquini?sort=release_desc"
     }
   ],
   "interval": 0,
