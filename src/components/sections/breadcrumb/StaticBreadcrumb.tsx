@@ -1,5 +1,6 @@
 import type { StoreBreadcrumbList } from '@faststore/api';
 
+import { stripBreadcrumbTrailingSlash } from '../../../utils/stripBreadcrumbTrailingSlash';
 import { Breadcrumb as BreadcrumbComponent } from '../../common/breadcrumb';
 import { Section, SectionProps } from '../../ui/Section';
 
@@ -22,7 +23,7 @@ export const StaticBreadcrumb = (props: StaticBreadcrumbProps) => {
 	const breadcrumbList: StoreBreadcrumbList = {
 		itemListElement: items.map((item, index) => ({
 			name: item.label,
-			item: item.url,
+			item: stripBreadcrumbTrailingSlash(item.url),
 			position: index + 1,
 		})),
 		numberOfItems: items.length,

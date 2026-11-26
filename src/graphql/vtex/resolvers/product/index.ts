@@ -1,5 +1,6 @@
 import type { StoreOfferRoot, StoreProductRoot } from '@faststore/api';
 
+import { stripBreadcrumbTrailingSlash } from '../../../../utils/stripBreadcrumbTrailingSlash';
 import { resolveAdditionalProperty, type AdditionalPropertyRoot } from './additionalProperty';
 
 export const productResolver = {
@@ -18,6 +19,13 @@ export const productResolver = {
 		 */
 		additionalProperty: (root: StoreProductRoot) =>
 			resolveAdditionalProperty(root as StoreProductRoot & AdditionalPropertyRoot),
+	},
+	/**
+	 * #31507 / AJ-04 — native FastStore breadcrumbList adds a trailing `/` on
+	 * category `item` paths. Strip it for HTML + JSON-LD BreadcrumbList.
+	 */
+	StoreListItem: {
+		item: (root: { item?: string }) => stripBreadcrumbTrailingSlash(root.item),
 	},
 	StoreOffer: {
 		priceSpecification: ({ product }: StoreOfferRoot) => {
