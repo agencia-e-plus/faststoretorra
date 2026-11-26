@@ -263,64 +263,94 @@
       ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "BLACK - Novidades com 25% off_rotativo2",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-16T11:59:00.000Z",
-            "end": "2026-11-23T11:59:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "BLACK - Novidades com 25% off_rotativo2",
+              "locationID": "Top_Full_Banner"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-11-16T11:59:00.000Z",
+                  "end": "2026-11-23T11:59:00.000Z"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/cae9b178-090c-4f11-9d9b-cd9447dfc9ef-1920x550px-desk.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/3a5f4990-8a27-425f-ad25-7cf601bb230a-570x650px-mobile.jpg",
+            "alt": "BLACK - Novidades com 25% off",
+            "href": "/6047?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/cae9b178-090c-4f11-9d9b-cd9447dfc9ef-1920x550px-desk.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/3a5f4990-8a27-425f-ad25-7cf601bb230a-570x650px-mobile.jpg",
-      "alt": "BLACK - Novidades com 25% off",
-      "href": "/6047?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        }
+      ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "BLACK - L4P3 Lar_rotativo3",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-16T11:59:00.000Z",
-            "end": "2026-11-23T11:59:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "BLACK - L4P3 Lar_rotativo3",
+              "locationID": "Top_Full_Banner"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-11-16T11:59:00.000Z",
+                  "end": "2026-11-23T11:59:00.000Z"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/ebdb70b5-42ea-4587-974b-2f43570752e3-1920x550px-desk_black_friday_lar.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/79fbc327-5681-45ca-b9c9-f900b302197c-570x650px-mobile.jpg",
+            "alt": "BLACK - L4P3 Lar",
+            "href": "/6029?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/ebdb70b5-42ea-4587-974b-2f43570752e3-1920x550px-desk_black_friday_lar.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/79fbc327-5681-45ca-b9c9-f900b302197c-570x650px-mobile.jpg",
-      "alt": "BLACK - L4P3 Lar",
-      "href": "/6029?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        }
+      ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "BLACK - L4P3 Moda Íntima_rotativo4",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-16T11:59:00.000Z",
-            "end": "2026-11-23T11:59:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "BLACK - L4P3 Moda Íntima_rotativo4",
+              "locationID": "Top_Full_Banner"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "matcherType": "date",
+                  "start": "2026-11-16T11:59:00.000Z",
+                  "end": "2026-11-23T11:59:00.000Z"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/f87faad2-9c2c-41fd-abcf-ebf202e81075-1920x550px-desk.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/a33f63a6-85a5-4801-9f00-e6afbaf9214d-570x650px-mobile.jpg",
+            "alt": "BLACK - L4P3 Moda Íntima",
+            "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/f87faad2-9c2c-41fd-abcf-ebf202e81075-1920x550px-desk.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/a33f63a6-85a5-4801-9f00-e6afbaf9214d-570x650px-mobile.jpg",
-      "alt": "BLACK - L4P3 Moda Íntima",
-      "href": "/6031?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        }
+      ]
     },
     {
       "__resolveType": "website/flags/multivariate.ts",
