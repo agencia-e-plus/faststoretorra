@@ -54,35 +54,45 @@
       ]
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Calçados 2ª peça com 50% off_home-middle"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-26T16:29:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-30T11:59:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "Calçados 2ª peça com 50% off_home-middle"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-26T16:29:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-30T11:59:00.000Z"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/black-friday$"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/outlet$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/b0fe862a-0094-46aa-b9b6-90c43b87fe04-8bc1821c-05cf-46d3-9d0f-d5ba22e299f3-1920x350px-full_middle.png",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/a65b3510-1263-4352-a5b7-a16104d174b8-fd46241a-4c2f-4377-896a-5dc2d1e88a65-570x650px-mobile-destaques-black.png",
+            "href": "/6076?sort=release_desc",
+            "alt": "Destaques Live Black Friday"
           },
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/black-friday$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/outlet$"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/b0fe862a-0094-46aa-b9b6-90c43b87fe04-8bc1821c-05cf-46d3-9d0f-d5ba22e299f3-1920x350px-full_middle.png",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/a65b3510-1263-4352-a5b7-a16104d174b8-fd46241a-4c2f-4377-896a-5dc2d1e88a65-570x650px-mobile-destaques-black.png",
-      "href": "/6076?sort=release_desc",
-      "alt": "Destaques Live Black Friday"
+        }
+      ]
     },
     {
       "target": false,
