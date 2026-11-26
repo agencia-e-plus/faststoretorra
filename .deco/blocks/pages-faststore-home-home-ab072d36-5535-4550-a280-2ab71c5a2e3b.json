@@ -524,16 +524,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "SEU LOOK DE NATAL",
+      "title": "CHINELOS ATÉ 50%",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/6083?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1"
+        "href": "/6094?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
       },
-      "itemListId": "vitrine_natal_home_bottom",
-      "itemListName": "vitrine_natal_home_bottom",
+      "itemListId": "chinelo_home_bottom",
+      "itemListName": "chinelo_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "6083",
+        "clusterId": "6094",
         "first": 9,
         "sort": "release_desc"
       },
