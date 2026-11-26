@@ -1438,21 +1438,6 @@
           "htmlId": "abandonocarrinho",
           "name": " Abandono de carrinho",
           "src": "//carrinhosabandonados.grupotorra.com.br/vtex-cart-tracker.js?v=20261026"
-        },
-        {
-          "type": "js",
-          "active": true,
-          "delay": 3000,
-          "name": "CRM - INFOBIP - LIVE CHAT",
-          "htmlId": "<script> (function(I,n,f,o,b,i,p){ I[b]=I[b]||function(){(I[b].q=I[b].q||[]).push(arguments)}; I[b].t=1*new Date();i=n.createElement(f);i.async=1;i.src=o; p=n.getElementsByTagName(f)[0];p.parentNode.insertBefore(i,p)}) (window,document,'script','https://livechat.infobip.com/widget.js','liveChat');  liveChat('init', {{infobip-14633edd-4b4c-40ab-b356-0890d00aeec9}}); </script>",
-          "matcherConfig": {
-            "matchers": [
-              {
-                "matcherType": "url",
-                "urlRegex": "/institucional/fale-conosco"
-              }
-            ]
-          }
         }
       ],
       "skipLazyLoadingSection": true,
