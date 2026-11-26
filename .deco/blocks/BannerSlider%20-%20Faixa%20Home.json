@@ -44,35 +44,45 @@
       "alt": "Calçados 2ª peça com 50% off"
     },
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Black Friday - Novidades Fem e Masc com 25% off_home-middle"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-23T12:07:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-26T14:30:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "Black Friday - Novidades Fem e Masc com 25% off_home-middle"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-23T12:07:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-26T14:30:00.000Z"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/black-friday$"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/outlet$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/e518e68a-6d03-42f8-9a1b-f76ac2b7a1da-1920x350px-full_middle.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/20e56f8e-67db-4424-9631-e7b4328876fd-570x650px-mobile.jpg",
+            "href": "/6068?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+            "alt": "Black Friday - Novidades Fem e Masc com 25% off"
           },
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/black-friday$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/outlet$"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/e518e68a-6d03-42f8-9a1b-f76ac2b7a1da-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/20e56f8e-67db-4424-9631-e7b4328876fd-570x650px-mobile.jpg",
-      "href": "/6068?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-      "alt": "Black Friday - Novidades Fem e Masc com 25% off"
+        }
+      ]
     },
     {
       "target": false,
