@@ -102,19 +102,45 @@
     },
     {
       "target": false,
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/3635a13b-99df-4db0-b7f5-a39e37db07f3-1920x350_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/9262b1c3-6c7d-498c-aadf-938d233cda38-570x650_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
-      "alt": "Middle - Black Friday - Monte seu biquíni com 30% off",
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/fc3d4553-2c48-4dcd-a13e-04d9db2d3cb7-1920x350px-full_middle-1.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/57050f5e-ece2-4339-a118-02431333d7ba-570x650px-mobile.jpg",
+      "alt": "Middle - Black Friday - Black Friday - Outlet até 70% Off + 20% 2 pç+ 30% 3 pç",
       "matcherConfig": {
         "matchers": [
           {
-            "start": "2026-11-26T14:45:00.000Z",
+            "start": "2026-11-27T13:31:00.000Z",
             "matcherType": "date",
-            "end": "2026-11-30T12:00:00.000Z"
+            "end": "2026-11-30T11:59:00.000Z"
           }
         ]
       },
-      "href": "https://www.lojastorra.com.br/feminino/moda-praia"
+      "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/3635a13b-99df-4db0-b7f5-a39e37db07f3-1920x350_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/9262b1c3-6c7d-498c-aadf-938d233cda38-570x650_rotativo-black-friday-monte-seu-biquini-com-ate-30-.gif",
+            "alt": "Middle - Black Friday - Monte seu biquíni com 30% off",
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-26T14:45:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-30T12:00:00.000Z"
+                }
+              ]
+            },
+            "href": "https://www.lojastorra.com.br/feminino/moda-praia"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
     }
   ],
   "interval": 0,
