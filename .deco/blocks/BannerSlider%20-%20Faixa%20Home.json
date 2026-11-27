@@ -85,20 +85,30 @@
       ]
     },
     {
-      "target": false,
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/b1117bab-0e7d-4957-8e3f-275eb5675f84-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/a2006186-fc14-40e0-8f88-d14161c43a76-570x650px-mobile.jpg",
-      "alt": "Middle - Black Friday - Novidades Calçados com 30% off",
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-26T18:08:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-30T12:00:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/b1117bab-0e7d-4957-8e3f-275eb5675f84-1920x350px-full_middle.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/a2006186-fc14-40e0-8f88-d14161c43a76-570x650px-mobile.jpg",
+            "alt": "Middle - Black Friday - Novidades Calçados com 30% off",
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-26T18:08:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-30T12:00:00.000Z"
+                }
+              ]
+            },
+            "href": "/6073?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "href": "/6073?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        }
+      ]
     },
     {
       "target": false,
