@@ -524,16 +524,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "CHINELOS ATÉ 50%",
+      "title": "VESTIDOS POR ATÉ 79,99",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/6094?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        "href": "/6114?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
       },
-      "itemListId": "chinelo_home_bottom",
-      "itemListName": "chinelo_home_bottom",
+      "itemListId": "vestidos_home_bottom",
+      "itemListName": "vestidos_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "6094",
+        "clusterId": "6114",
         "first": 9,
         "sort": "release_desc"
       },
