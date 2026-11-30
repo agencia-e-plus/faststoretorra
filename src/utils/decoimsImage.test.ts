@@ -26,6 +26,17 @@ describe('optimizeDecoimsUrl', () => {
 		expect(out).toContain('src=lojastorra-2%2Fhero.jpg');
 	});
 
+	test('serves AVIF assets directly (proxy answers 415 for AVIF)', () => {
+		const src = 'https://decoims.com/lojastorra-2/2026/09/app-mobile.avif';
+		expect(optimizeDecoimsUrl(src, { width: 401, height: 280, quality: 'original' })).toBe(src);
+		expect(
+			optimizeDecoimsUrl(
+				'https://decoims.com/image?fit=cover&width=800&quality=low&src=lojastorra-2%2Fapp-mobile.avif',
+				{ width: 401 },
+			),
+		).toBe('https://decoims.com/lojastorra-2/app-mobile.avif');
+	});
+
 	test('leaves non-decoims URLs unchanged', () => {
 		const src =
 			'https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/abc.webp';
