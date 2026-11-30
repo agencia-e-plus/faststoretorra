@@ -52,7 +52,7 @@
           }
         ]
       },
-      "href": "https://www.lojastorra.com.br/calcados?category-1=Calcados&fuzzy=0&operator=and&subcategorias=sandalias&subcategorias=rasteirinhas&genero=feminino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
+      "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&subcategorias=sandalias&subcategorias=rasteirinhas&genero=feminino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
     }
   ],
   "interval": 0,
