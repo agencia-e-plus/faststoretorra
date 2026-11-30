@@ -53,34 +53,24 @@
       "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
     },
     {
-      "__resolveType": "website/flags/multivariate.ts",
-      "variants": [
-        {
-          "value": {
-            "target": false,
-            "gaEvent": {
-              "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
-              "locationID": "Top_Full_Banner"
-            },
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "matcherType": "date",
-                  "start": "2026-11-30T11:59:00.000Z",
-                  "end": "2026-12-01T02:59:00.000Z"
-                }
-              ]
-            },
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/d502ed8d-4b27-4807-9a32-9d04d647f91b-1920x550px-rotativo.png",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/2de27642-6713-40c4-8cb4-a02c8fe58e3a-570x650px-mobile.png",
-            "alt": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça",
-            "href": "/outlet"
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+        "locationID": "Top_Full_Banner"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "date",
+            "start": "2026-11-30T11:59:00.000Z",
+            "end": "2026-12-01T02:59:00.000Z"
           }
-        }
-      ]
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/d502ed8d-4b27-4807-9a32-9d04d647f91b-1920x550px-rotativo.png",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/2de27642-6713-40c4-8cb4-a02c8fe58e3a-570x650px-mobile.png",
+      "alt": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça",
+      "href": "/outlet"
     }
   ],
   "infinite": true,
