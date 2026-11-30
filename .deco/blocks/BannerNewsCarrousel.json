@@ -22,7 +22,8 @@
         "eventType": "both",
         "promotionName": "tendencias-de-moda_fiquepordentro_home"
       },
-      "hrefMobile": "/tendencias-de-moda"
+      "hrefMobile": "/tendencias-de-moda",
+      "hiddenDesktop": false
     },
     {
       "alt": "Baixe o APP Torra",
@@ -35,7 +36,8 @@
       "hiddenMobile": false,
       "altMobile": "Baixe o APP Torra",
       "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
-      "mobile": "https://decoims.com/lojastorra-2/2026/09/521921dc-78f5-4dd3-966c-bae97b0759ac-app-mobile.avif"
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/521921dc-78f5-4dd3-966c-bae97b0759ac-app-mobile.avif",
+      "hiddenDesktop": false
     },
     {
       "alt": "Programa de Afiliados Clube Torra",
@@ -48,7 +50,8 @@
       "hiddenMobile": false,
       "altMobile": "Programa de Afiliados Clube Torra",
       "hrefMobile": "/clube-torra",
-      "mobile": "https://decoims.com/lojastorra-2/2026/09/b35dabc2-8b69-4e99-bfe6-b242da82c1cd-blog-copiar-2.avif"
+      "mobile": "https://decoims.com/lojastorra-2/2026/09/b35dabc2-8b69-4e99-bfe6-b242da82c1cd-blog-copiar-2.avif",
+      "hiddenDesktop": false
     },
     {
       "alt": "BLOG TORRA",
@@ -60,7 +63,9 @@
         "promotionName": "blog_fiquepordentro_home"
       },
       "hrefMobile": "https://blog.lojastorra.com.br/",
-      "altMobile": "BLOG TORRA"
+      "altMobile": "BLOG TORRA",
+      "hiddenDesktop": false,
+      "hiddenMobile": false
     },
     {
       "alt": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
@@ -72,9 +77,13 @@
       "desktop": "https://decoims.com/lojastorra-2/2026/09/75c4dbfb-c33f-4991-b8ae-1c172a818157-frete-199.avif",
       "mobile": "https://decoims.com/lojastorra-2/2026/09/75c4dbfb-c33f-4991-b8ae-1c172a818157-frete-199.avif",
       "altMobile": "Frete grátis a partir de R$ 199,99. Exceto itens da categ. Casa",
-      "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr"
+      "hrefMobile": "/app-torra?is_retargeting=true&source_caller=ui&shortlink=6o8muno3&c=Baixe%20o%20App%20-%20Home%20Inferior&pid=QR_code&deep_link_value=torratorra%3A%2F%2F&af_xp=qr",
+      "hiddenDesktop": false,
+      "hiddenMobile": false
     }
   ],
   "__resolveType": "site/sections/BannerNewsCarrousel.tsx",
-  "name": "BannerNewsCarrousel"
+  "name": "BannerNewsCarrousel",
+  "skipLazyLoadingSection": false,
+  "interval": 0
 }
