@@ -524,16 +524,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "VESTIDOS POR ATÉ 79,99",
+      "title": "FESTA JEANS E SARJA",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/6114?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        "href": "/6106?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
       },
-      "itemListId": "vestidos_home_bottom",
-      "itemListName": "vestidos_home_bottom",
+      "itemListId": "festa_home_bottom",
+      "itemListName": "festa_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "6114",
+        "clusterId": "6106",
         "first": 9,
         "sort": "release_desc"
       },
