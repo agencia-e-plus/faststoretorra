@@ -8,7 +8,184 @@
       "__faststoreSkipRender": true
     },
     {
-      "__resolveType": "BannerSlider - HOME"
+      "skipLazyLoadingSection": true,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "mode": "1920x550 | 570x650",
+      "banners": [
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Black Friday - Todo o site com mínimo de 15% até 70% OFF_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-27T13:30:00.000Z",
+                "end": "2026-11-30T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/8390f227-7b8a-4015-8b8b-99bbb788af5a-1920x550px-rotativo.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/6a962c38-751e-43c4-92ba-e3d7d20b4cda-570x650px-mobile.jpg",
+          "alt": "Black Friday - Todo o site com mínimo de 15% até 70% OFF",
+          "href": "/novidades"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Black Friday - Outlet até 70% Off + 20% na 2 peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-26T14:00:00.000Z",
+                "end": "2026-11-26T13:30:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/2aae90cd-9d2d-41e8-8c46-1185aadb468f-1920x550px-rotativo.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/381dc266-cf0d-4acd-ad7b-6bd43c823343-570x650px-mobile.jpg",
+          "alt": "Black Friday - Outlet até 70% Off + 20% na 2 peça + 30% na 3 peça",
+          "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "date",
+                "start": "2026-11-30T11:59:00.000Z",
+                "end": "2026-12-01T02:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/d502ed8d-4b27-4807-9a32-9d04d647f91b-1920x550px-rotativo.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/2de27642-6713-40c4-8cb4-a02c8fe58e3a-570x650px-mobile.png",
+          "alt": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça",
+          "href": "/outlet"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-30T12:15:00.000Z",
+                "matcherType": "date",
+                "end": "2026-12-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/30e4cd17-3bfe-4003-b188-9eaf86998c0e-1920x550px-rotativo.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/1c6aeeeb-751a-419b-bc0c-8b89199ab201-570x650px-mobile.png",
+          "alt": "NATAL - Festas a partir de R$29,99",
+          "href": "/6006?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-30T12:15:00.000Z",
+                "matcherType": "date",
+                "end": "2026-12-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/7a73d520-7432-48fe-80e2-9ec93758fd4e-1920x550px-_.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/8843c9c5-58b7-403a-82ce-d7e09b09b299-570x650px-mobile.png",
+          "alt": "NATAL - Pequenos Arrumadinhos a partir de R$29,99",
+          "href": "/6096?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-30T12:15:00.000Z",
+                "matcherType": "date",
+                "end": "2026-12-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/fc13aca0-11fe-4db0-bc9b-9e559fce94e5-1920x550px-_.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/8d75ac29-e923-4085-a5a4-b65ae539d24e-570x650px-mobile.png",
+          "alt": "NATAL - Pijamas a partir de R$29,99",
+          "href": "/6096?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-30T12:15:00.000Z",
+                "matcherType": "date",
+                "end": "2026-12-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/c7841a34-b878-4518-a0a9-0fafda392381-1920x550px-_.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/da94ef80-29b3-4f9f-a839-ea6280e7e7cc-570x650px-mobile.png",
+          "alt": "NATAL - Personagens a partir de R$17,99",
+          "href": "/personagens?genero=feminino&genero=menina&genero=masculino&genero=menino&facets=genero&sort=release_desc"
+        },
+        {
+          "target": false,
+          "gaEvent": {
+            "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
+            "locationID": "Top_Full_Banner"
+          },
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-11-30T12:15:00.000Z",
+                "matcherType": "date",
+                "end": "2026-12-07T11:59:00.000Z"
+              }
+            ]
+          },
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/c47bcfce-d467-4a50-9d3a-2135ac67162b-1920x550px-_.png",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/5ff19fb9-0913-4598-87db-553bd2871352-570x650px-mobile.png",
+          "alt": "Ano Novo, Casa Nova a patir de R$7,99",
+          "href": "https://www.lojastorra.com.br/casa"
+        }
+      ],
+      "infinite": true,
+      "preload": true,
+      "__resolveType": "site/sections/BannerSlider.tsx",
+      "interval": 6
     },
     {
       "__resolveType": "BannerMosaic - HOME"
