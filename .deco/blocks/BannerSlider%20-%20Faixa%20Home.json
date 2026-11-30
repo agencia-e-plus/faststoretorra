@@ -14,63 +14,6 @@
   "banners": [
     {
       "target": false,
-      "gaEvent": {
-        "promotionName": "Calçados 2ª peça com 50% off_home-middle"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-16T11:59:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-23T11:59:00.000Z"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/black-friday$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/outlet$"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/696c2638-8551-4210-89fa-8e80b94dc326-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
-      "href": "/6050?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-      "alt": "Calçados 2ª peça com 50% off"
-    },
-    {
-      "__resolveType": "website/flags/multivariate.ts",
-      "variants": [
-        {
-          "value": {
-            "target": false,
-            "desktop": "https://decoims.com/lojastorra-2/2026/11/b1117bab-0e7d-4957-8e3f-275eb5675f84-1920x350px-full_middle.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/11/a2006186-fc14-40e0-8f88-d14161c43a76-570x650px-mobile.jpg",
-            "alt": "Middle - Black Friday - Novidades Calçados com 30% off",
-            "matcherConfig": {
-              "matchers": [
-                {
-                  "start": "2026-11-26T18:08:00.000Z",
-                  "matcherType": "date",
-                  "end": "2026-11-30T12:00:00.000Z"
-                }
-              ]
-            },
-            "href": "/6073?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
-          },
-          "rule": {
-            "__resolveType": "website/matchers/never.ts"
-          }
-        }
-      ]
-    },
-    {
-      "target": false,
       "desktop": "https://decoims.com/lojastorra-2/2026/11/fc3d4553-2c48-4dcd-a13e-04d9db2d3cb7-1920x350px-full_middle-1.jpg",
       "mobile": "https://decoims.com/lojastorra-2/2026/11/57050f5e-ece2-4339-a118-02431333d7ba-570x650px-mobile.jpg",
       "alt": "Middle - Black Friday - Black Friday - Outlet até 70% Off + 20% 2 pç+ 30% 3 pç",
