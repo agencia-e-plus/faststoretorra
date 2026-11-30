@@ -42,7 +42,7 @@
       "target": false,
       "desktop": "https://decoims.com/lojastorra-2/2026/11/f648e85f-d086-4344-96ef-15e26501189c-1920x350px-full_middle.png",
       "mobile": "https://decoims.com/lojastorra-2/2026/11/7555e687-de81-4568-a0bc-05d3770e7f13-570x650px-mobile.png",
-      "alt": "Middle - Black Friday - Black Friday - Outlet até 70% Off + 20% 2 pç+ 30% 3 pç",
+      "alt": "NATAL - Sandálias e Rasteiras a partir de R$29,99",
       "matcherConfig": {
         "matchers": [
           {
@@ -53,6 +53,22 @@
         ]
       },
       "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&subcategorias=sandalias&subcategorias=rasteirinhas&genero=feminino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
+    },
+    {
+      "target": false,
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/b695792d-cb64-433e-98d2-e95378b28bf2-1920x350px-full.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/9fe7f481-e151-430f-a56e-4ab6aef467f3-570x650px-mob.jpg",
+      "alt": "Full - LP Prepare - se para o verão a partir de R$ 19,99",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-30T15:00:00.000Z",
+            "matcherType": "date",
+            "end": "2026-12-07T11:59:00.000Z"
+          }
+        ]
+      },
+      "href": "/verao?sort=release_desc"
     }
   ],
   "interval": 0,
