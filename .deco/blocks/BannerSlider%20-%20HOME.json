@@ -171,6 +171,26 @@
       "mobile": "https://decoims.com/lojastorra-2/2026/11/5ff19fb9-0913-4598-87db-553bd2871352-570x650px-mobile.png",
       "alt": "Ano Novo, Casa Nova a patir de R$7,99",
       "href": "https://www.lojastorra.com.br/casa"
+    },
+    {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Sacolinha de Natal_rotativo1",
+        "locationID": "Top_Full_Banner"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-30T12:15:00.000Z",
+            "matcherType": "date",
+            "end": "2026-12-07T11:59:00.000Z"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/eae1fc09-83a2-4a66-acc8-7864344890c6-1920x550px-20.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/6615f6f6-64f1-4e3c-80ef-4d17aebaa514-570x650px-mob-20.jpg",
+      "alt": "Sacolinha de Natal",
+      "href": "/infantil"
     }
   ],
   "infinite": true,
