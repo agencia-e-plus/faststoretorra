@@ -34,6 +34,8 @@ export interface ProductDetailsInfoProps {
 	shippingTexts?: ShippingTexts;
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
+	showLowStockQuantity?: boolean;
+	lowStockThreshold?: number;
 }
 
 /**
@@ -45,6 +47,8 @@ export const ProductDetailsInfo = ({
 	shippingTexts,
 	shippingVariant,
 	renderOnlyShipping,
+	showLowStockQuantity,
+	lowStockThreshold,
 }: ProductDetailsInfoProps) => {
 	const { product, isUnavailable, selectedSkuId } = usePDPContext();
 	const { data: pdpData } = usePDP() as PDPContext;
@@ -218,7 +222,11 @@ export const ProductDetailsInfo = ({
 
 			{/* Sku Selector */}
 			<div className="mt-4 mb-4 sm:mb-6">
-				<VariantSelector product={product} />
+				<VariantSelector
+					product={product}
+					showLowStockQuantity={showLowStockQuantity}
+					lowStockThreshold={lowStockThreshold}
+				/>
 			</div>
 
 			{/* Container do Torra Stories */}
