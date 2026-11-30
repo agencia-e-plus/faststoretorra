@@ -48,3 +48,25 @@ describe('resourceOrigin', () => {
 		expect(resourceOrigin(undefined)).toBeUndefined();
 	});
 });
+
+describe('resolveSlides decoims quality', () => {
+	test('rewrites decoims banner URLs through /image?quality=original', () => {
+		const [first] = resolveSlides(
+			'1920x550 | 570x650',
+			[
+				{
+					desktop: 'https://decoims.com/lojastorra-2/hero-d.jpg',
+					mobile: 'https://decoims.com/lojastorra-2/hero-m.jpg',
+					alt: 'hero',
+				},
+			],
+			true,
+		);
+
+		expect(first?.desktop).toContain('https://decoims.com/image?');
+		expect(first?.desktop).toContain('quality=original');
+		expect(first?.desktop).toContain('width=1920');
+		expect(first?.mobile).toContain('quality=original');
+		expect(first?.mobile).toContain('width=570');
+	});
+});
