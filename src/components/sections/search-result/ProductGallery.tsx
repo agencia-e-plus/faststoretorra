@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { NextSeo } from 'next-seo';
 import { useRouter } from 'next/router';
 import { useSearchResultContext } from './SearchResultContext';
@@ -90,6 +91,72 @@ const ProductCardSkeleton = () => (
 	</div>
 );
 
+const PAGINATION_WINDOW = 2;
+
+/**
+ * Storefront patch (AJ-01, SEO): paginação com links `?page=N` reais no HTML do servidor, para
+ * crawlers descobrirem as páginas seguintes. Mostra a janela ao redor da página atual, além da
+ * primeira e da última; a página 1 aponta para a URL sem `page`.
+ */
+const SearchPagination = ({
+	asPath,
+	currentPage,
+	itemsPerPage,
+	totalCount,
+}: {
+	asPath: string;
+	currentPage: number;
+	itemsPerPage: number;
+	totalCount: number;
+}) => {
+	const totalPages = itemsPerPage > 0 ? Math.ceil(totalCount / itemsPerPage) : 0;
+	if (totalPages <= 1) return null;
+
+	const linkClass = 'text-neutral-0 font-lato rounded border border-neutral-3 px-3 py-1 text-sm hover:underline';
+	const currentClass = 'bg-primary-700 border-primary-700 text-white';
+
+	const items: ReactElement[] = [];
+	let previousShown = -1;
+	for (let index = 0; index < totalPages; index++) {
+		const isEdge = index === 0 || index === totalPages - 1;
+		if (!isEdge && Math.abs(index - currentPage) > PAGINATION_WINDOW) continue;
+		if (previousShown >= 0 && index - previousShown > 1) {
+			items.push(
+				<span key={`gap-${index}`} aria-hidden className="text-neutral-0 px-1 text-sm">
+					…
+				</span>,
+			);
+		}
+		items.push(
+			<a
+				key={`page-${index}`}
+				href={getSearchPageHref(asPath, index)}
+				aria-current={index === currentPage ? 'page' : undefined}
+				className={`${linkClass} ${index === currentPage ? currentClass : ''}`}
+			>
+				{index + 1}
+			</a>,
+		);
+		previousShown = index;
+	}
+
+	return (
+		<nav aria-label="Paginação" className="flex w-full flex-wrap items-center justify-center gap-2">
+			{currentPage > 0 ? (
+				<a href={getSearchPageHref(asPath, currentPage - 1)} className={linkClass}>
+					Anterior
+				</a>
+			) : null}
+			{items}
+			{currentPage < totalPages - 1 ? (
+				<a href={getSearchPageHref(asPath, currentPage + 1)} className={linkClass}>
+					Próxima
+				</a>
+			) : null}
+		</nav>
+	);
+};
+
 const ProductGalleryContent = ({
 	filterSetup,
 	priceFilter = 'ranges',
@@ -114,6 +181,8 @@ const ProductGalleryContent = ({
 		hasPreviousPage,
 		nextPage,
 		prevPage,
+		currentPage,
+		itemsPerPage,
 	} = useSearchResultContext();
 	const paginationLinkTags = [
 		...(hasPreviousPage ? [{ rel: 'prev' as const, href: getSearchPageHref(asPath, prevPage) }] : []),
@@ -204,6 +273,15 @@ const ProductGalleryContent = ({
 							<InfiniteScrollMessage />
 							<InfiniteScrollNextButton />
 						</>
+					) : null}
+
+					{!showGridSkeleton ? (
+						<SearchPagination
+							asPath={asPath}
+							currentPage={currentPage}
+							itemsPerPage={itemsPerPage}
+							totalCount={totalCount}
+						/>
 					) : null}
 				</div>
 			</div>

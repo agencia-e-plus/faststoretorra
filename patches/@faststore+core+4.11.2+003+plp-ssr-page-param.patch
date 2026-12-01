@@ -1,0 +1,187 @@
+diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules/@faststore/core/src/pages/[...slug].tsx
+--- a/node_modules/@faststore/core/src/pages/[...slug].tsx
++++ b/node_modules/@faststore/core/src/pages/[...slug].tsx
+@@ -1,6 +1,6 @@
+ import { isNotFoundError } from '@faststore/api'
+ import storeConfig from 'discovery.config'
+-import type { GetStaticPaths, GetStaticProps } from 'next'
++import type { GetServerSideProps } from 'next'
+ 
+ import { gql } from '@generated'
+ import type {
+@@ -32,6 +32,7 @@
+ import type { PreviewData } from 'src/server/content/types'
+ import { getDynamicContent } from 'src/utils/dynamicContent'
+ import { fetchServerManyProducts } from 'src/utils/fetchProductGallerySSR'
++import { ITEMS_PER_PAGE } from 'src/constants'
+ 
+ const LandingPage = dynamic(
+   () => import('src/components/templates/LandingPage')
+@@ -115,12 +116,19 @@
+   }
+ `)
+ 
+-export const getStaticProps: GetStaticProps<
++// Storefront patch (see patches/): SSR instead of SSG so `?page=N` reaches the server and the
++// product grid of that page is in the initial HTML. The response is CDN-cacheable per full URL
++// (query included), which keeps origin load close to the former 5-minute ISR.
++export const getServerSideProps: GetServerSideProps<
+   Props,
+   { slug: string[] },
+   PreviewData
+-> = async ({ params, previewData, locale }) => {
++> = async ({ params, previewData, locale, query: urlQuery, res }) => {
+   const slug = params?.slug.join('/') ?? ''
++  res.setHeader(
++    'Cache-Control',
++    'public, s-maxage=300, stale-while-revalidate=600'
++  )
+   const rewrites = (await storeConfig.rewrites?.()) ?? []
+   const contentContext = { previewData, locale }
+ 
+@@ -200,14 +208,12 @@
+       if (redirect) {
+         return {
+           redirect,
+-          revalidate: 60 * 5, // 5 minutes
+         }
+       }
+     }
+ 
+     return {
+       notFound: true,
+-      revalidate: storeConfig.experimental.revalidate404 ?? 60 * 5, // 5 minutes
+     }
+   }
+ 
+@@ -216,15 +222,44 @@
+     throw errors[0]
+   }
+ 
++  // Storefront patch: `?page=N` is 1-based in the URL (VTEX legacy), 0-based in the search
++  // query. Only digits are accepted; anything else, or a page past the last one, is a 404 so
++  // crawlers never index empty or invented pages.
++  const rawPage = Array.isArray(urlQuery.page)
++    ? urlQuery.page[0]
++    : urlQuery.page
++  if (rawPage !== undefined && !/^[1-9]\d*$/.test(rawPage)) {
++    return { notFound: true }
++  }
++  const pageIndex = rawPage === undefined ? 0 : Number(rawPage) - 1
++  const itemsPerPage =
++    cmsPage?.settings?.productGallery?.itemsPerPage ?? ITEMS_PER_PAGE
++
++  const serverManyProductsResult = await fetchServerManyProducts({
++    itemsPerPage: cmsPage?.settings?.productGallery?.itemsPerPage,
++    sort: cmsPage?.settings?.productGallery
++      ?.sortBySelection as SearchState['sort'],
++    term: '',
++    selectedFacets: data?.collection?.meta.selectedFacets,
++    locale,
++    page: pageIndex,
++  })
++
++  // The helper logs and returns nothing when the search rejects the request, which is what
++  // a page past the end does. On a paged URL that is a 404, not a crash.
++  if (!serverManyProductsResult) {
++    if (pageIndex > 0) return { notFound: true }
++    throw new Error(`Could not load products for /${slug}`)
++  }
+   const [serverManyProductsData, serverManyProductsVariables] =
+-    await fetchServerManyProducts({
+-      itemsPerPage: cmsPage?.settings?.productGallery?.itemsPerPage,
+-      sort: cmsPage?.settings?.productGallery
+-        ?.sortBySelection as SearchState['sort'],
+-      term: '',
+-      selectedFacets: data?.collection?.meta.selectedFacets,
+-      locale,
+-    })
++    serverManyProductsResult
++
++  const totalCount =
++    serverManyProductsData?.search?.products?.pageInfo?.totalCount ?? 0
++
++  if (pageIndex > 0 && pageIndex * itemsPerPage >= totalCount) {
++    return { notFound: true }
++  }
+ 
+   const globalSectionsResult = injectGlobalSections({
+     globalSections,
+@@ -247,11 +282,4 @@
+   }
+ }
+ 
+-export const getStaticPaths: GetStaticPaths = async () => {
+-  return {
+-    paths: [],
+-    fallback: 'blocking',
+-  }
+-}
+-
+ export default Page
+diff --git a/node_modules/@faststore/core/src/utils/fetchProductGallerySSR.ts b/node_modules/@faststore/core/src/utils/fetchProductGallerySSR.ts
+--- a/node_modules/@faststore/core/src/utils/fetchProductGallerySSR.ts
++++ b/node_modules/@faststore/core/src/utils/fetchProductGallerySSR.ts
+@@ -51,6 +51,7 @@
+   sponsoredCount = 3,
+   filter = true,
+   locale,
++  page = 0,
+ }: {
+   itemsPerPage: number
+   sort: SearchState['sort']
+@@ -62,6 +63,8 @@
+   sponsoredCount?: number
+   filter?: boolean
+   locale: string
++  /** Storefront patch: 0-based page index; the first SSR page is 0. */
++  page?: number
+ }) {
+   let { channel } = storeConfig.session
+ 
+@@ -74,7 +77,7 @@
+   try {
+     const variables: ServerManyProductsQueryQueryVariables = {
+       first: itemsPerPage,
+-      after: (itemsPerPage * 0).toString(),
++      after: (itemsPerPage * page).toString(),
+       sort,
+       term,
+       selectedFacets: [
+diff --git a/node_modules/@faststore/core/src/components/templates/ProductListingPage/ProductListingPage.tsx b/node_modules/@faststore/core/src/components/templates/ProductListingPage/ProductListingPage.tsx
+--- a/node_modules/@faststore/core/src/components/templates/ProductListingPage/ProductListingPage.tsx
++++ b/node_modules/@faststore/core/src/components/templates/ProductListingPage/ProductListingPage.tsx
+@@ -60,6 +60,15 @@
+   const hrefState = useMemo(() => {
+     const url = new URL(asPath, 'http://localhost')
+ 
++    // Storefront patch: the public `page` is 1-based (VTEX legacy); the SDK state is 0-based.
++    // Without this, `?page=3` landed on the 4th page after hydration.
++    const publicPage = Number(url.searchParams.get('page') ?? 0)
++    if (Number.isFinite(publicPage) && publicPage > 1) {
++      url.searchParams.set('page', String(publicPage - 1))
++    } else {
++      url.searchParams.delete('page')
++    }
++
+     const shouldUpdateDefaultSort = sort && !url.searchParams.has('sort')
+     if (shouldUpdateDefaultSort) {
+       url.searchParams.set('sort', sort)
+@@ -117,9 +126,15 @@
+   // all. Falls back to the visited path when the backend resolves no slug.
+   const canonicalSlug = server.collection?.canonicalSlug
+   const [pathname] = router.asPath.split('?')
++  // Storefront patch: a paginated PLP canonicalizes to itself (`?page=N`); page 1 is the base URL.
++  const rawPage = Array.isArray(router.query.page)
++    ? router.query.page[0]
++    : router.query.page
++  const canonicalPageQuery =
++    rawPage && /^[1-9]\d*$/.test(rawPage) && rawPage !== '1' ? `?page=${rawPage}` : ''
+   const canonical = canonicalSlug
+-    ? `${storeURL}/${canonicalSlug}`
+-    : `${storeURL}${pathname}`
++    ? `${storeURL}/${canonicalSlug}${canonicalPageQuery}`
++    : `${storeURL}${pathname}${canonicalPageQuery}`
+ 
+   const hreflangLinks = buildHreflangLinks(otherLocales, router.locale)
+   const itemsPerPage = settings?.productGallery?.itemsPerPage ?? ITEMS_PER_PAGE

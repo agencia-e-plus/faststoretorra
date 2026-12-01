@@ -403,8 +403,13 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	const serverEdges = (serverFirstPage?.edges ?? []) as Array<{ node?: Product | null } | null>;
 	const serverFirstPageProducts = serverEdges.flatMap((edge) => (edge?.node ? [edge.node] : []));
 	const serverTotalCount = serverFirstPage?.pageInfo?.totalCount ?? 0;
+	// O SSR entrega a página pedida pela URL (`?page=N`); antes da hidratação o estado ainda está em 0.
+	// Página exibida: antes de qualquer busca no cliente, a página do SSR é a da URL (`?page=N`).
+	// O estado do SearchProvider ainda está em 0 na primeira renderização e só sincroniza no efeito.
+	const isUnsyncedInitialPage = page === 0 && fetchPage === null && Object.keys(fetchedPages).length === 0;
+	const displayPage = isUnsyncedInitialPage ? pageFromUrl : pageToFetch;
 	const showingServerFirstPage =
-		pageToFetch === 0 &&
+		displayPage === pageFromUrl &&
 		!isQueryPending &&
 		Object.keys(fetchedPages).length === 0 &&
 		serverFirstPageProducts.length > 0;
@@ -426,9 +431,12 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 				.sort((a, b) => a - b),
 		[fetchedPages],
 	);
-	const minLoadedPage = loadedPageNumbers[0] ?? pageToFetch;
-	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? pageToFetch;
-	const totalPages = itemsPerPage > 0 ? Math.ceil(displayedTotalCount / itemsPerPage) : 0;
+	const minLoadedPage = loadedPageNumbers[0] ?? displayPage;
+	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? displayPage;
+	// No SSR o estado do SearchProvider ainda pode estar com itemsPerPage 0 (é ajustado num efeito).
+	// Usa o tamanho resolvido da configuração para que links de paginação e rel=prev/next saiam no HTML.
+	const pageSize = itemsPerPage > 0 ? itemsPerPage : resolvedConfig.itemsPerPage || DEFAULT_ITEMS_PER_PAGE;
+	const totalPages = pageSize > 0 ? Math.ceil(displayedTotalCount / pageSize) : 0;
 	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
 	const nextPage = maxLoadedPage + 1;
@@ -549,7 +557,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		availableFacets,
 		selectedFacets,
 		pageFacets: defaultSelectedFacets,
-		currentPage: pageToFetch,
+		currentPage: displayPage,
 		products: displayedProducts,
 		productSearchIds,
 		searchId,
@@ -567,7 +575,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		hasPreviousPage,
 		nextPage,
 		prevPage,
-		itemsPerPage,
+		itemsPerPage: pageSize,
 		searchEngine,
 		enableInfiniteScroll: true,
 		algoliaInsights,

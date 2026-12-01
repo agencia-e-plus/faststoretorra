@@ -22,7 +22,7 @@ export function NextButton(props: ButtonProps) {
 }
 
 export function PrevButton(props: ButtonProps) {
-	return <Button data-slide="prev" aria-label="Previous item" rel="next" {...props} />;
+	return <Button data-slide="prev" aria-label="Previous item" {...props} />;
 }
 
 export type ItemProps = {
