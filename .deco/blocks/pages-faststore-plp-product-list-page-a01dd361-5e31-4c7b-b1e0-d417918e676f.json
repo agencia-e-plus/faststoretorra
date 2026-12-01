@@ -50,6 +50,7 @@
       "__resolveType": "SearchResult - Category"
     },
     {
+      "__resolveType": "site/sections/PersonalizedShelf.tsx",
       "sectionProps": {
         "mobile": {
           "marginTop": "0px",
@@ -57,6 +58,26 @@
         },
         "desktop": {
           "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "title": "Vistos recentemente",
+      "order": "mostViewed",
+      "quantity": 8,
+      "carousel": true,
+      "excludeCurrentProduct": true,
+      "fallback": {
+        "type": "bestsellers"
+      }
+    },
+    {
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "16px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "32px",
           "marginBottom": "0px"
         }
       },
@@ -129,27 +150,6 @@
         }
       ],
       "__resolveType": "site/sections/SuggestionsPLP.tsx"
-    },
-    {
-      "__resolveType": "site/sections/PersonalizedShelf.tsx",
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "title": "Vistos recentemente",
-      "order": "mostViewed",
-      "quantity": 8,
-      "carousel": true,
-      "excludeCurrentProduct": true,
-      "fallback": {
-        "type": "bestsellers"
-      }
     },
     {
       "__resolveType": "DescriptionSEOPLP - Category"
