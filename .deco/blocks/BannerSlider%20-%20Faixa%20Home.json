@@ -53,22 +53,6 @@
         ]
       },
       "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&subcategorias=sandalias&subcategorias=rasteirinhas&genero=feminino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
-    },
-    {
-      "target": false,
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/b695792d-cb64-433e-98d2-e95378b28bf2-1920x350px-full.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/9fe7f481-e151-430f-a56e-4ab6aef467f3-570x650px-mob.jpg",
-      "alt": "Full - LP Prepare - se para o verão a partir de R$ 19,99",
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-30T15:00:00.000Z",
-            "matcherType": "date",
-            "end": "2026-12-07T11:59:00.000Z"
-          }
-        ]
-      },
-      "href": "/verao?sort=release_desc"
     }
   ],
   "interval": 0,
