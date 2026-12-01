@@ -11,6 +11,7 @@ import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import type { ProductDetailsProps } from './product-details.types';
 import { DEFAULT_SHIPPING_TEXTS } from './shipping-simulator/types';
 import { trackProductView } from '../../../sdk/navigation-history';
+import { usePdpLayoutVersion } from './usePdpLayoutVersion';
 
 export type { ProductDetailsProps } from './product-details.types';
 
@@ -45,10 +46,12 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 		shippingVariant,
 		renderOnlyShipping,
 		layoutVersion,
+		abTestV2Traffic,
 		showLowStockQuantity,
 		lowStockThreshold,
 	} = props;
-	const isV2 = layoutVersion === 'v2';
+	const layout = usePdpLayoutVersion(layoutVersion === 'v2' ? 'v2' : 'v1', abTestV2Traffic);
+	const isV2 = layout.version === 'v2';
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
@@ -59,7 +62,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 	const wasNotFound = !isLoading && !product;
 
 	return (
-		<Section {...sectionProps} className="flex justify-center">
+		<Section {...sectionProps} className="flex justify-center" data-pdp-layout={layout.version}>
 			{wasNotFound ? (
 				<NotFound />
 			) : (
@@ -83,6 +86,8 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 											renderOnlyShipping={renderOnlyShipping}
 											showLowStockQuantity={showLowStockQuantity}
 											lowStockThreshold={lowStockThreshold}
+											layoutVersion={layout.version}
+											layoutReady={layout.ready}
 											isV2
 										/>
 									</div>
@@ -101,6 +106,8 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 											renderOnlyShipping={renderOnlyShipping}
 											showLowStockQuantity={showLowStockQuantity}
 											lowStockThreshold={lowStockThreshold}
+											layoutVersion={layout.version}
+											layoutReady={layout.ready}
 										/>
 									</div>
 								</div>

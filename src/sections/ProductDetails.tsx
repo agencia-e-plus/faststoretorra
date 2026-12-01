@@ -91,6 +91,13 @@ export interface Props {
 	 */
 	layoutVersion?: 'v1' | 'v2';
 	/**
+	 * @title Teste A/B: % de visitantes no layout v2
+	 * @description 0 ou vazio = teste desligado (vale a "Versão do layout"). Ex.: 20 = 20% veem a v2. O sorteio é por visitante (cookie). Para forçar: ?pdp_layout=v1 ou ?pdp_layout=v2 (?pdp_layout=auto volta ao sorteio).
+	 * @minimum 0
+	 * @maximum 100
+	 */
+	abTestV2Traffic?: number;
+	/**
 	 * @title Exibir quantidade de estoque baixo
 	 * @description Mostra o aviso "Restam X unidades" / "Última unidade disponível" no seletor de tamanho.
 	 * @default true

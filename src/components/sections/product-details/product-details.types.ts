@@ -15,6 +15,8 @@ export interface ProductDetailsProps {
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
 	layoutVersion?: 'v1' | 'v2';
+	/** % de visitantes sorteados para o layout v2 (0/vazio = teste desligado). */
+	abTestV2Traffic?: number;
 	/** When false, hides the low-stock tip on the size selector. Default true. */
 	showLowStockQuantity?: boolean;
 	/**

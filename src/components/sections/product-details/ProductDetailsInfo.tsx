@@ -40,6 +40,10 @@ export interface ProductDetailsInfoProps {
 	isV2?: boolean;
 	showLowStockQuantity?: boolean;
 	lowStockThreshold?: number;
+	/** Versão exibida (teste A/B) — vai no `view_item` como `pdp_layout`. */
+	layoutVersion?: 'v1' | 'v2';
+	/** `false` até o sorteio do teste A/B rodar no client; segura o `view_item`. */
+	layoutReady?: boolean;
 }
 
 /**
@@ -54,6 +58,8 @@ export const ProductDetailsInfo = ({
 	isV2 = false,
 	showLowStockQuantity,
 	lowStockThreshold,
+	layoutVersion,
+	layoutReady = true,
 }: ProductDetailsInfoProps) => {
 	const { product, isUnavailable, selectedSkuId } = usePDPContext();
 	const { data: pdpData } = usePDP() as PDPContext;
@@ -62,7 +68,7 @@ export const ProductDetailsInfo = ({
 	const [matchedPdpPriceBanner] = useMatching(pdpPriceBanners, product);
 	const filteredSeals = useMatching(seals, product).filter(({ showInPDP }) => showInPDP);
 
-	useViewItem(product, breadcrumbList, pdpData?.product?.sku, Boolean(pdpData?.product));
+	useViewItem(product, breadcrumbList, pdpData?.product?.sku, Boolean(pdpData?.product), layoutReady, layoutVersion);
 
 	const productGroupID = product?.isVariantOf?.productGroupID;
 

@@ -8636,6 +8636,14 @@
             "description": "v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)",
             "default": "v1"
           },
+          "abTestV2Traffic": {
+            "type": "number",
+            "nullable": true,
+            "title": "Teste A/B: % de visitantes no layout v2",
+            "description": "0 ou vazio = teste desligado (vale a \"Versão do layout\"). Ex.: 20 = 20% veem a v2. O sorteio é por visitante (cookie). Para forçar: ?pdp_layout=v1 ou ?pdp_layout=v2 (?pdp_layout=auto volta ao sorteio).",
+            "minimum": 0,
+            "maximum": 100
+          },
           "showLowStockQuantity": {
             "type": "boolean",
             "nullable": true,
