@@ -10,6 +10,8 @@ import { useEffect, useRef, useState } from 'react';
 
 type VariantSelectorProps = {
 	product: Product;
+	/** Versão 2 da PDP: tamanhos em círculo. */
+	rounded?: boolean;
 	/** When false, never shows the low-stock tip. Default true. */
 	showLowStockQuantity?: boolean;
 	/** Exclusive upper bound for the tip. Default `LOW_STOCK_THRESHOLD` (10). */
@@ -21,7 +23,9 @@ const SizeItem = ({
 	inStock,
 	isSelected,
 	onSelect,
+	rounded,
 }: {
+	rounded?: boolean;
 	size: string;
 	inStock: boolean;
 	isSelected: boolean;
@@ -38,6 +42,11 @@ const SizeItem = ({
 						'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative overflow-hidden border after:absolute after:top-0 after:right-0 after:h-px after:w-[150%] after:origin-right after:-rotate-45',
 					inStock && isSelected && 'bg-primary-700 text-white',
 					!inStock && isSelected && 'border-danger-500 border!',
+					rounded && 'h-10 min-w-10 rounded-full px-1.5',
+					rounded && inStock && isSelected && 'border-primary-700 text-primary-700 bg-white',
+					rounded &&
+						!inStock &&
+						'after:top-1/2 after:right-auto after:left-0 after:w-full after:origin-center',
 				)}
 			>
 				{size}
@@ -46,7 +55,12 @@ const SizeItem = ({
 	);
 };
 
-export const VariantSelector = ({ product, showLowStockQuantity = true, lowStockThreshold }: VariantSelectorProps) => {
+export const VariantSelector = ({
+	product,
+	rounded,
+	showLowStockQuantity = true,
+	lowStockThreshold,
+}: VariantSelectorProps) => {
 	const { selectedSkuId, setSelectedSkuId, availableQuantity, isSkuCheckoutAvailable } = usePDPContext();
 	const [lowStockTip, setLowStockTip] = useState<string>();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
@@ -108,6 +122,7 @@ export const VariantSelector = ({ product, showLowStockQuantity = true, lowStock
 										inStock={sizeInStock}
 										isSelected={isSelected}
 										onSelect={onSelect}
+										rounded={rounded}
 									/>
 								);
 							})}

@@ -85,6 +85,12 @@ export interface Props {
 	 */
 	renderOnlyShipping?: boolean;
 	/**
+	 * @title Versão do layout
+	 * @description v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)
+	 * @default v1
+	 */
+	layoutVersion?: 'v1' | 'v2';
+	/**
 	 * @title Exibir quantidade de estoque baixo
 	 * @description Mostra o aviso "Restam X unidades" / "Última unidade disponível" no seletor de tamanho.
 	 * @default true

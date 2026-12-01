@@ -8625,6 +8625,17 @@
             "title": "Exibir apenas opções de entrega",
             "default": false
           },
+          "layoutVersion": {
+            "type": "string",
+            "enum": [
+              "v1",
+              "v2"
+            ],
+            "nullable": true,
+            "title": "Versão do layout",
+            "description": "v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)",
+            "default": "v1"
+          },
           "showLowStockQuantity": {
             "type": "boolean",
             "nullable": true,
