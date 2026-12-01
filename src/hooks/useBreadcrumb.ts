@@ -1,5 +1,6 @@
 import { usePage, isPDP, isPLP, PDPContext, PLPContext } from '@faststore/core';
 import type { StoreBreadcrumbList } from '@faststore/api';
+import { stripBreadcrumbTrailingSlash } from '../utils/stripBreadcrumbTrailingSlash';
 import { EMPTY_BREADCRUMB } from './resolveSearchResultBreadcrumb';
 
 export {
@@ -8,13 +9,21 @@ export {
 	resolveSearchResultBreadcrumb,
 } from './resolveSearchResultBreadcrumb';
 
+const withoutTrailingSlash = (list: StoreBreadcrumbList): StoreBreadcrumbList => {
+	const itemListElement = (list.itemListElement ?? []).map((entry) => ({
+		...entry,
+		item: stripBreadcrumbTrailingSlash(entry.item),
+	}));
+	return { itemListElement, numberOfItems: itemListElement.length };
+};
+
 export const fromPDPContext = (context: PDPContext): StoreBreadcrumbList => {
 	const { data } = context;
 	const { product } = data ?? {};
 	const { breadcrumbList } = product ?? {};
 	const { itemListElement = [] } = breadcrumbList ?? {};
 
-	return { itemListElement, numberOfItems: itemListElement.length };
+	return withoutTrailingSlash({ itemListElement, numberOfItems: itemListElement.length });
 };
 
 export const fromPLPContext = (context: PLPContext): StoreBreadcrumbList => {
@@ -23,7 +32,7 @@ export const fromPLPContext = (context: PLPContext): StoreBreadcrumbList => {
 	const { breadcrumbList } = collection ?? {};
 	const { itemListElement = [] } = breadcrumbList ?? {};
 
-	return { itemListElement, numberOfItems: itemListElement.length };
+	return withoutTrailingSlash({ itemListElement, numberOfItems: itemListElement.length });
 };
 
 export const useBreadcrumb = (): StoreBreadcrumbList => {

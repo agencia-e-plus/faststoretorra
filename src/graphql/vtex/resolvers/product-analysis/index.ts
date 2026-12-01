@@ -1,5 +1,6 @@
 import { fetchProductAnalysisCategoryTree, searchProductAnalysisData } from '../../../../sdk/vtex/product-analysis';
 import type { AnalysisSearchResult } from '../../../../sdk/vtex/product-analysis/types';
+import { stripBreadcrumbTrailingSlash } from '../../../../utils/stripBreadcrumbTrailingSlash';
 import { resolveOrFallback } from '../resolveOrFallback';
 
 type CategoryTreeArgs = {
@@ -16,7 +17,7 @@ const mapSearchResult = (result: AnalysisSearchResult) => ({
 	breadcrumbList: {
 		itemListElement: result.breadcrumbList.itemListElement.map((item) => ({
 			name: item.name ?? '',
-			item: item.item ?? '',
+			item: stripBreadcrumbTrailingSlash(item.item ?? ''),
 			position: item.position ?? 0,
 		})),
 		numberOfItems: result.breadcrumbList.numberOfItems ?? 0,
