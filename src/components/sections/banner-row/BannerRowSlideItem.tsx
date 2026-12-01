@@ -1,5 +1,6 @@
 import { BannerLink } from '../../ui/BannerLink';
 import { SliderItem } from '../../ui/slider';
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import { gaDataAttributes } from '../banner-slider/ga-data-attributes';
 import type { BannerRowItem } from './banner-row.types';
 
@@ -14,17 +15,21 @@ export interface BannerRowSlideItemProps {
 
 export const BannerRowSlideItem = ({ item, index }: BannerRowSlideItemProps) => {
 	const gaAttrs = gaDataAttributes(item.gaEvent);
+	const desktop =
+		optimizeDecoimsUrl(item.desktop, { ...DIMENSIONS, quality: 'original' }) ?? item.desktop;
+	const mobile =
+		optimizeDecoimsUrl(item.mobile, { ...DIMENSIONS, quality: 'original' }) ?? item.mobile;
 	const picture = (
 		<picture className="block w-full">
 			<source
-				srcSet={item.desktop}
+				srcSet={desktop}
 				media="(min-width: 768px)"
 				width={DIMENSIONS.width}
 				height={DIMENSIONS.height}
 			/>
 			<img
 				className="w-full object-cover"
-				src={item.mobile}
+				src={mobile}
 				alt={item.alt}
 				width={DIMENSIONS.width}
 				height={DIMENSIONS.height}

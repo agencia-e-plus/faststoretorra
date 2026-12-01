@@ -498,6 +498,19 @@
       "__resolveType": "BannerSlider - Faixa Home"
     },
     {
+      "__resolveType": "website/flags/multivariate/section.ts",
+      "variants": [
+        {
+          "value": {
+            "__resolveType": "CampaignCarouselPLP-Tripa Home"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
       "__resolveType": "BannerMosaic - GrandesMarcas_home"
     },
     {
@@ -511,16 +524,16 @@
           "marginBottom": "0px"
         }
       },
-      "title": "EM ALTA",
+      "title": "JEANS E SARJA PARA AS SUAS FESTAS",
       "seeMore": {
         "description": "Ver tudo",
-        "href": "/5688?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC"
+        "href": "/6106?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
       },
-      "itemListId": "em_alta_home_bottom",
-      "itemListName": "em_alta_home_bottom",
+      "itemListId": "festa_home_bottom",
+      "itemListName": "festa_home_bottom",
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5688",
+        "clusterId": "6106",
         "first": 9,
         "sort": "release_desc"
       },
@@ -568,35 +581,35 @@
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-11-09T11:59:00.000Z",
+                "start": "2026-11-27T13:37:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-16T11:59:00.000Z"
+                "end": "2026-11-30T11:59:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/4b82bac7-80b1-447f-b3bc-ed6f48db46db-1920x350px-full_middle-copiar.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/52a8e6ed-4acb-466f-b768-49051810ea63-570x650px-mobile.jpg",
-          "alt": "Black Friday - Outlet até 60% Off",
-          "href": "/outlet"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/e45defab-653c-46af-b92f-582f75d8fadb-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/9979fb8f-7b43-4702-b773-2cc1440d2709-570x650px-mobile.jpg",
+          "alt": "Black Friday - Novidades Calçados com 30% off",
+          "href": "/6073?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         },
         {
           "target": false,
           "gaEvent": {
-            "promotionName": "Sacolinha Solidária a partir de 9,99_home-full"
+            "promotionName": "Natal a partir de 19,99_home-full"
           },
           "matcherConfig": {
             "matchers": [
               {
-                "start": "2026-11-16T11:59:00.000Z",
+                "start": "2026-11-23T12:10:00.000Z",
                 "matcherType": "date",
-                "end": "2026-11-23T11:59:00.000Z"
+                "end": "2026-11-27T13:38:00.000Z"
               }
             ]
           },
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/e51b8bb0-af1c-4f1c-ae4d-19e9dc1627cd-1920x350px-20.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/c6cbc38d-318c-4007-b0d0-c4199bce964c-570x650px-mob-20.jpg",
-          "alt": "Sacolinha Solidária a partir de 9,99",
-          "href": "/sacolinha-solidaria"
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/afd9be90-aba9-4559-955f-6839d91ec5ee-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/186de27f-6688-4b51-8bf4-2415021e787f-570x650px-mobile.jpg",
+          "alt": "Natal a partir de 19,99",
+          "href": "/6060?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
         }
       ],
       "interval": 0,

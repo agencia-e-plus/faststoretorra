@@ -1475,157 +1475,157 @@
   dependencies:
     fast-deep-equal "^3.1.3"
 
-"@faststore/api@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/api/-/api-4.10.2.tgz"
-  integrity sha512-lCzhlnSaTUgKs6TIxJzR54EmymhakPVQUDH8MSZvhUrDwBBnHGQ3X/zFsh04a40ArQOeIol1Tvx2uWLEyS3k4Q==
+"@faststore/api@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/api/-/api-4.11.2.tgz"
+  integrity sha512-+UVUFTror74Fj/Fr5xYChRNaI1IVWMivnmfDje/QwDFOGwz1XoPCqg0xr3DkSz5OKwwuFZfWLp1BlYv5rSTV4Q==
   dependencies:
-    "@graphql-tools/load-files" "^7.0.0"
-    "@graphql-tools/merge" "9.1.1"
-    "@graphql-tools/schema" "10.0.25"
-    "@graphql-tools/utils" "10.10.1"
     cookie "^0.7.0"
+    p-limit "^3.1.0"
     dataloader "^2.1.0"
+    sanitize-html "^2.11.0"
     fast-deep-equal "^3.1.3"
     isomorphic-unfetch "^3.1.0"
-    p-limit "^3.1.0"
-    sanitize-html "^2.11.0"
-
-"@faststore/cli@^4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/cli/-/cli-4.10.2.tgz"
-  integrity sha512-Gfcg8EgxtAEJl88WFkKdavonqUXFsmy9akXKxxsr+ueKvAP5VPsmK3dcGa6h0aL+UGk5K3JKJWtR8BYVVEmmdg==
-  dependencies:
-    "@antfu/ni" "0.21.12"
-    "@faststore/api" "4.10.2"
-    "@faststore/core" "4.10.2"
-    "@graphql-codegen/cli" "6.1.1"
     "@graphql-tools/merge" "9.1.1"
     "@graphql-tools/utils" "10.10.1"
-    "@inquirer/prompts" "^7.10.1"
-    "@oclif/core" "^4"
-    "@oclif/plugin-help" "^6"
-    "@oclif/plugin-not-found" "^3"
-    "@vtex/faststore-sdk" "0.1.1-canary.5"
-    chalk "~4.1.2"
-    chokidar "^3.5.3"
-    degit "^2.8.4"
-    dotenv "^16.4.5"
-    fs-extra "^11"
-    globby "^15.0.0"
-    oclif "^4"
-    ora "5.4.1"
-    prettier "^3.1.0"
-
-"@faststore/components@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/components/-/components-4.10.2.tgz"
-  integrity sha512-73Xdg8MvIZXcfQxC3oQ4E+zrmPHtAOD31AjuzzHI3hDsc5xn9eRj896S7HaQn6w8SYtN873vQRweCuBT9PBYwg==
-  dependencies:
-    react-intersection-observer "^8.32.5"
-    react-swipeable "^7.0.0"
-
-"@faststore/core@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/core/-/core-4.10.2.tgz"
-  integrity sha512-R1vjgI+l/f6uaVt2VEYy0wQCS/mK+6GygtuKtZHbKttGSjSqJjueqL9vpO+PrZF+awe5nyX7WqnRx1vCk1yi2w==
-  dependencies:
-    "@antfu/ni" "0.21.12"
-    "@envelop/core" "^5"
-    "@envelop/graphql-jit" "^11"
-    "@envelop/parser-cache" "^10"
-    "@envelop/validation-cache" "^10"
-    "@faststore/api" "4.10.2"
-    "@faststore/diagnostics" "4.10.2"
-    "@faststore/lighthouse" "4.10.2"
-    "@faststore/sdk" "4.10.2"
-    "@faststore/ui" "4.10.2"
-    "@graphql-codegen/cli" "6.1.1"
-    "@graphql-codegen/client-preset" "4.2.6"
-    "@graphql-codegen/typescript" "4.0.7"
-    "@graphql-codegen/typescript-operations" "4.2.1"
-    "@graphql-tools/load-files" "^7.0.0"
-    "@graphql-tools/merge" "9.1.1"
     "@graphql-tools/schema" "10.0.25"
+    "@graphql-tools/load-files" "^7.0.0"
+
+"@faststore/cli@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/cli/-/cli-4.11.2.tgz"
+  integrity sha512-sLjjw5mU2U5AaJuDgUNyIlLCkpnaq5bKj1wfDUPeullmkuIbS7khPDOruI/Lo6iZvc168QYdGD0agiB8rWGrlQ==
+  dependencies:
+    ora "5.4.1"
+    chalk "~4.1.2"
+    degit "^2.8.4"
+    oclif "^4"
+    dotenv "^16.4.5"
+    globby "^15.0.0"
+    chokidar "^3.5.3"
+    fs-extra "^11"
+    prettier "^3.1.0"
+    "@antfu/ni" "0.21.12"
+    "@oclif/core" "^4"
+    "@faststore/api" "4.11.2"
+    "@faststore/core" "4.11.2"
+    "@inquirer/prompts" "^7.10.1"
+    "@oclif/plugin-help" "^6"
+    "@vtex/faststore-sdk" "0.1.1-canary.5"
+    "@graphql-codegen/cli" "6.1.1"
+    "@graphql-tools/merge" "9.1.1"
     "@graphql-tools/utils" "10.10.1"
-    "@graphql-typed-document-node/core" "^3.2.0"
+    "@oclif/plugin-not-found" "^3"
+
+"@faststore/components@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/components/-/components-4.11.2.tgz"
+  integrity sha512-RWTdn+zK1awbvla2XElcLS+SKEDTl8TNNWUbNGi+GSrnlsHn0IaTfe/fE21A8Hf/NJJSOpiTfSeuHsWsx8CmMA==
+  dependencies:
+    react-swipeable "^7.0.0"
+    react-intersection-observer "^8.32.5"
+
+"@faststore/core@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/core/-/core-4.11.2.tgz"
+  integrity sha512-hWINanz1uWsaNEaovlFTVav7ZodecM9ySVfBpHVZH39QNeb+QFgEPFi7KqHPDDRI0SFgBc/xGrW6NHL8uy5vwg==
+  dependencies:
+    swr "^2.2.5"
+    jose "^6.2.3"
+    next "^16.2.6"
+    sass "^1.97.0"
+    sharp "^0.32.6"
+    cookie "^0.7.0"
+    lexical "^0.34.0"
+    postcss "^8.4.4"
+    fs-extra "^10.1.0"
+    next-seo "^6.6.0"
+    prettier "^2.2.0"
+    "@antfu/ni" "0.21.12"
+    "@lhci/cli" "^0.15.1"
+    deepmerge "^4.3.1"
+    css-loader "^6.7.1"
+    idb-keyval "^5.1.3"
+    sass-loader "^12.6.0"
+    "@types/react" "^18.3.27"
+    autoprefixer "^10.4.0"
+    style-loader "^3.3.1"
+    "@envelop/core" "^5"
+    "@faststore/ui" "4.11.2"
     "@lexical/code" "^0.34.0"
-    "@lexical/headless" "^0.34.0"
     "@lexical/html" "^0.34.0"
     "@lexical/link" "^0.34.0"
     "@lexical/list" "^0.34.0"
+    "@faststore/api" "4.11.2"
+    "@faststore/sdk" "4.11.2"
     "@lexical/react" "^0.34.0"
-    "@lexical/rich-text" "^0.34.0"
-    "@lhci/cli" "^0.15.1"
-    "@qwik.dev/partytown" "^0.14.0"
-    "@types/react" "^18.3.27"
-    "@vtex/client-cms" "^0.2.16"
-    "@vtex/client-cp" "0.6.0"
-    "@vtex/prettier-config" "1.0.0"
-    autoprefixer "^10.4.0"
-    cookie "^0.7.0"
-    css-loader "^6.7.1"
-    deepmerge "^4.3.1"
+    "@vtex/client-cp" "0.7.1"
     draftjs-to-html "^0.9.1"
     fast-deep-equal "^3.1.3"
-    fs-extra "^10.1.0"
-    idb-keyval "^5.1.3"
+    "@vtex/client-cms" "^0.2.16"
+    "@lexical/headless" "^0.34.0"
+    "@lexical/rich-text" "^0.34.0"
     isomorphic-unfetch "^3.1.0"
-    jose "^6.2.3"
-    lexical "^0.34.0"
-    next "^16.2.6"
-    next-seo "^6.6.0"
-    postcss "^8.4.4"
-    prettier "^2.2.0"
-    react-intersection-observer "^8.32.5"
-    sass "^1.97.0"
-    sass-loader "^12.6.0"
-    sharp "^0.32.6"
-    style-loader "^3.3.1"
-    swr "^2.2.5"
+    "@qwik.dev/partytown" "^0.14.0"
+    "@envelop/graphql-jit" "^11"
+    "@graphql-codegen/cli" "6.1.1"
+    "@graphql-tools/merge" "9.1.1"
+    "@graphql-tools/utils" "10.10.1"
+    "@envelop/parser-cache" "^10"
+    "@faststore/lighthouse" "4.11.2"
+    "@graphql-tools/schema" "10.0.25"
+    "@vtex/prettier-config" "1.0.0"
+    "@faststore/diagnostics" "4.11.2"
     use-sync-external-store "^1.6.0"
+    "@envelop/validation-cache" "^10"
+    "@graphql-tools/load-files" "^7.0.0"
+    "@graphql-codegen/typescript" "4.0.7"
+    react-intersection-observer "^8.32.5"
+    "@graphql-codegen/client-preset" "4.2.6"
+    "@graphql-typed-document-node/core" "^3.2.0"
+    "@graphql-codegen/typescript-operations" "4.2.1"
 
-"@faststore/diagnostics@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/diagnostics/-/diagnostics-4.10.2.tgz"
-  integrity sha512-KTpI1ScDCRdyhHP2ecMyEXNUYBLE/gx9BPL9vKD2PljKo7uGrcTrQzvEVOze6YQ4x8TIjnxb4xToGLL3dK4erQ==
+"@faststore/diagnostics@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/diagnostics/-/diagnostics-4.11.2.tgz"
+  integrity sha512-vY7gkPxpBFVZdGE8cnJKlzx+/9MXhDfrlt3x2CbHFpQ5nSxVSdMSUpa7We+arQwzcA+7UWjS21JRPedJtNGzUg==
   dependencies:
     "@grpc/grpc-js" "^1.14.4"
     "@opentelemetry/api" "^1.9.0"
     "@opentelemetry/api-logs" "^0.219.0"
-    "@opentelemetry/exporter-logs-otlp-grpc" "^0.219.0"
-    "@opentelemetry/exporter-trace-otlp-grpc" "^0.219.0"
-    "@opentelemetry/instrumentation-http" "^0.219.0"
-    "@opentelemetry/instrumentation-undici" "^0.29.0"
-    "@opentelemetry/resources" "^2.8.0"
     "@opentelemetry/sdk-logs" "^0.219.0"
     "@opentelemetry/sdk-node" "^0.219.0"
+    "@opentelemetry/resources" "^2.8.0"
     "@opentelemetry/sdk-trace-node" "^2.8.0"
+    "@opentelemetry/instrumentation-http" "^0.219.0"
+    "@opentelemetry/instrumentation-undici" "^0.29.0"
+    "@opentelemetry/exporter-logs-otlp-grpc" "^0.219.0"
+    "@opentelemetry/exporter-trace-otlp-grpc" "^0.219.0"
 
-"@faststore/lighthouse@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/lighthouse/-/lighthouse-4.10.2.tgz"
-  integrity sha512-2G38HzqSMCFS383E99l73wcdpasZEfAdPBbmW+Zyxq8ec1UV4mZFGzYqy65we/Rjou2bRBncDoRyC1p41ZmEaA==
+"@faststore/lighthouse@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/lighthouse/-/lighthouse-4.11.2.tgz"
+  integrity sha512-fTJRj1lnF/qBW70W3K+fAaoLJmRQg7maRsRkSSTsQWc0X2Kvt7djMlrzpA617Xi/JYjfxoS0jUkTRBMa7Hdfsg==
 
-"@faststore/sdk@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/sdk/-/sdk-4.10.2.tgz"
-  integrity sha512-+g1+94ULE6D9Zf4xE/iYAZ3k+PjCKGpwk2CJKC6RzYvQ75CeYCNnJv4HZn3LDk4i0CqqK6TpPFNGKGkSJnTq2A==
+"@faststore/sdk@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/sdk/-/sdk-4.11.2.tgz"
+  integrity sha512-7TFAL4+MrKGKoqN5tuqgDcu26gCAvBfr38xEH0iZkzD6SEhXM0v/xi7q3rJXonZOmOyCZq+0Y8e2CdKz+f0spA==
   dependencies:
-    fast-deep-equal "^3.1.3"
-    idb-keyval "^6"
     zustand "^5.0.5"
+    idb-keyval "^6"
+    fast-deep-equal "^3.1.3"
 
-"@faststore/ui@4.10.2":
-  version "4.10.2"
-  resolved "https://registry.npmjs.org/@faststore/ui/-/ui-4.10.2.tgz"
-  integrity sha512-p9MAfAafdSORUuQrzyIxVGEl3h5oWGZZLdrThs165nQudmzlfROTkdBGPk4wV+KmF/KuT++GbBmP4P5nHMnEzQ==
+"@faststore/ui@4.11.2":
+  version "4.11.2"
+  resolved "https://registry.npmjs.org/@faststore/ui/-/ui-4.11.2.tgz"
+  integrity sha512-ppjCXQeVbWbOVI+3m+MT9wAqG/DBIFfrzx2dVpXtKMuuaG13C926uCA92MkDTKXcA5laAQNms7kPqIO6T06iBA==
   dependencies:
-    "@faststore/components" "4.10.2"
-    include-media "^2.0.0"
-    modern-normalize "^1.1.0"
-    react-swipeable "^7.0.0"
     tabbable "5.2.1"
+    include-media "^2.0.0"
+    react-swipeable "^7.0.0"
+    modern-normalize "^1.1.0"
+    "@faststore/components" "4.11.2"
 
 "@floating-ui/core@^1.7.5":
   version "1.7.5"
@@ -4135,10 +4135,10 @@
     fetch-retry "^4.1.1"
     isomorphic-unfetch "^3.1.0"
 
-"@vtex/client-cp@0.6.0":
-  version "0.6.0"
-  resolved "https://registry.npmjs.org/@vtex/client-cp/-/client-cp-0.6.0.tgz"
-  integrity sha512-+ijNI8uOIB84oOSZFiEmEcjXe23sK9lwTyvyoB72y1gS7Xfqgwn93F9gzrbYjxerPNZTb8ZSlsGBLWxCx1ONBw==
+"@vtex/client-cp@0.7.1":
+  version "0.7.1"
+  resolved "https://registry.npmjs.org/@vtex/client-cp/-/client-cp-0.7.1.tgz"
+  integrity sha512-1utSv8oes+DbWcp6SdHAkfK62/mPW0x+yxl6B180bbc9qdPWMstnSLEDWKpiIlkgwtkAtY1trwfy5yjg7zeVew==
   dependencies:
     axios "^1.7.7"
 

@@ -1,3 +1,4 @@
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import { BannerLink } from '../../ui/BannerLink';
 import { Section, SectionProps } from '../../ui/Section';
 
@@ -15,13 +16,17 @@ export interface BannerFullWidthProps {
 }
 
 export const BannerFullWidth = ({ sectionProps, desktop, mobile, alt, href }: BannerFullWidthProps) => {
+	const desktopSrc =
+		optimizeDecoimsUrl(desktop.src, { width: desktop.width, quality: 'original' }) ?? desktop.src;
+	const mobileSrc =
+		optimizeDecoimsUrl(mobile.src, { width: mobile.width, quality: 'original' }) ?? mobile.src;
 	const picture = (
 		<picture className="block w-full">
-			<source srcSet={mobile.src} media="(max-width: 767px)" width={mobile.width} />
-			<source srcSet={desktop.src} media="(min-width: 768px)" width={desktop.width} />
+			<source srcSet={mobileSrc} media="(max-width: 767px)" width={mobile.width} />
+			<source srcSet={desktopSrc} media="(min-width: 768px)" width={desktop.width} />
 			<img
 				className="h-auto w-full transition-all duration-[400ms] ease-in-out md:hover:scale-[101%]"
-				src={desktop.src}
+				src={desktopSrc}
 				alt={alt ?? ''}
 				width={desktop.width}
 				loading="eager"

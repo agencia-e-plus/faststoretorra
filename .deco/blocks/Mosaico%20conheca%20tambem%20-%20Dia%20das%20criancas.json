@@ -138,17 +138,29 @@
         "mobile": {
           "line": true,
           "uppercase": true,
-          "size": "Médio"
+          "size": "Médio",
+          "center": true
         },
         "desktop": {
           "line": true,
           "uppercase": true,
-          "size": "Médio"
+          "size": "Médio",
+          "center": true
         }
       },
       "name": "Dia das crianças"
     }
   ],
   "name": "Mosaico conheca tambem - Dia das criancas",
-  "skipLazyLoadingSection": true
+  "skipLazyLoadingSection": true,
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  }
 }

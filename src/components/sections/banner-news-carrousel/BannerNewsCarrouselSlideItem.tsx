@@ -1,4 +1,5 @@
 import { gaDataAttributes } from '../../../sdk/analytics/promotion';
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import { BannerLink } from '../../ui/BannerLink';
 import { SliderItem } from '../../ui/slider';
 import type { BannerNewsCarrouselBanner } from './banner-news-carrousel.types';
@@ -14,19 +15,23 @@ export interface BannerNewsCarrouselSlideItemProps {
 export const BannerNewsCarrouselSlideItem = ({ banner, index, isMobile }: BannerNewsCarrouselSlideItemProps) => {
 	const href = isMobile ? (banner.hrefMobile ?? banner.href) : banner.href;
 	const alt = isMobile ? (banner.altMobile ?? banner.alt) : banner.alt;
-	const mobileSrc = banner.mobile || banner.desktop;
+	const mobileRaw = banner.mobile || banner.desktop;
+	const desktop =
+		optimizeDecoimsUrl(banner.desktop, { ...DIMENSIONS, quality: 'original' }) ?? banner.desktop;
+	const mobileSrc =
+		optimizeDecoimsUrl(mobileRaw, { ...DIMENSIONS, quality: 'original' }) ?? mobileRaw;
 	const gaAttrs = gaDataAttributes(banner.gaEvent);
 	const picture = (
 		<picture>
 			<source srcSet={mobileSrc} media="(max-width: 768px)" width={DIMENSIONS.width} height={DIMENSIONS.height} />
 			<source
-				srcSet={banner.desktop}
+				srcSet={desktop}
 				media="(min-width: 769px)"
 				width={DIMENSIONS.width}
 				height={DIMENSIONS.height}
 			/>
 			<img
-				src={banner.desktop}
+				src={desktop}
 				alt={alt ?? ''}
 				width={DIMENSIONS.width}
 				height={DIMENSIONS.height}

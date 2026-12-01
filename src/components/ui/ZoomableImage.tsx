@@ -88,6 +88,10 @@ export const ZoomableImage = ({
 	const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
 		if (!canHover || !containerRef.current) return;
 
+		// Slides fora da primeira posição do carrossel são medidos fora da tela no mount, e o
+		// scroll horizontal do carrossel não dispara o scroll da janela — mede de novo a cada movimento.
+		handleScroll();
+
 		const { xRatio, yRatio } = getMousePositionFromEvent(event.clientX, event.clientY);
 
 		containerRef.current.style.backgroundPosition = `${xRatio * 100}% ${yRatio * 100}%`;

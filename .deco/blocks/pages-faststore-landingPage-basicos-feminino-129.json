@@ -1,171 +1,173 @@
 {
-	"__resolveType": "website/pages/Page.tsx",
-	"name": "Básicos Feminino",
-	"path": "/basicos/feminino",
-	"sections": [
-		{
-			"__resolveType": "header",
-			"__faststoreSkipRender": true
-		},
-		{
-			"__resolveType": "site/sections/CampaignCarouselPLP.tsx",
-			"groups": [],
-			"mode": "1920x350 | 570x650",
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/StaticBreadcrumb.tsx",
-			"hideHome": false,
-			"items": [
-				{
-					"label": "Básicos",
-					"url": "/basicos"
-				},
-				{
-					"label": "Feminino",
-					"url": "/basicos/feminino"
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "32px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "16px"
-				}
-			}
-		},
-		{
-			"__resolveType": "site/sections/SearchResult.tsx",
-			"filterSetup": [],
-			"floatingControls": true,
-			"renderModalBuy": true,
-			"renderModalSimilars": true,
-			"searchProps": {
-				"type": "cluster",
-				"clusterId": "852",
-				"first": 36,
-				"sort": "release_desc"
-			},
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			},
-			"titlesSEOPLPs": [
-				{
-					"matcherConfig": {},
-					"title": "Roupas Básicas Femininas",
-					"description": "<p>Procurando por<strong>&nbsp;roupas femininas&nbsp;</strong>com qualidade, variedade, estilo e preço baixo? Nas Lojas Torra você encontra peças incríveis para todos os seus momentos, dos mais descontraídos aos mais ousados. São vestidos, camisetas, saias, calças jeans, croppeds, biquínis, tops fitness, shorts, regatas e muito mais, vem conferir!</p>"
-				}
-			]
-		},
-		{
-			"__resolveType": "site/sections/SuggestionsPLP.tsx",
-			"groups": [
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/feminino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Cropped Preto"
-						},
-						{
-							"href": "*",
-							"title": "Vestido Azul"
-						},
-						{
-							"href": "*",
-							"title": "Calça preta"
-						},
-						{
-							"href": "*",
-							"title": "Saia Jeans"
-						},
-						{
-							"href": "*",
-							"title": "Bolsa Rosa"
-						},
-						{
-							"href": "*",
-							"title": "Sapato Branco"
-						}
-					]
-				},
-				{
-					"matcherConfig": {
-						"matchers": [
-							{
-								"matcherType": "url",
-								"urlRegex": "/masculino"
-							}
-						]
-					},
-					"suggestions": [
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						},
-						{
-							"href": "*",
-							"title": "Tênis preto"
-						},
-						{
-							"href": "*",
-							"title": "Calça Preta"
-						},
-						{
-							"href": "*",
-							"title": "Camisa Branca"
-						}
-					]
-				}
-			],
-			"sectionProps": {
-				"desktop": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				},
-				"mobile": {
-					"marginTop": "0px",
-					"marginBottom": "0px"
-				}
-			}
-		},
-		{
-			"__resolveType": "footer",
-			"__faststoreSkipRender": true
-		}
-	],
-	"seo": {
-		"title": "Básicos Feminino",
-		"description": ""
-	}
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Básicos Feminino",
+  "path": "/basicos/feminino",
+  "sections": [
+    {
+      "__resolveType": "header",
+      "__faststoreSkipRender": true
+    },
+    {
+      "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+      "groups": [],
+      "mode": "1920x350 | 570x650",
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Básicos",
+          "url": "/basicos"
+        },
+        {
+          "label": "Feminino",
+          "url": "/basicos/feminino"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/SearchResult.tsx",
+      "filterSetup": [],
+      "floatingControls": true,
+      "renderModalBuy": true,
+      "renderModalSimilars": true,
+      "searchProps": {
+        "type": "cluster",
+        "clusterId": "852",
+        "first": 36,
+        "sort": "release_desc"
+      },
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      },
+      "titlesSEOPLPs": [
+        {
+          "matcherConfig": {},
+          "title": "Roupas Básicas Femininas",
+          "description": ""
+        }
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
+    },
+    {
+      "__resolveType": "site/sections/SuggestionsPLP.tsx",
+      "groups": [
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/feminino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Cropped Preto"
+            },
+            {
+              "href": "*",
+              "title": "Vestido Azul"
+            },
+            {
+              "href": "*",
+              "title": "Calça preta"
+            },
+            {
+              "href": "*",
+              "title": "Saia Jeans"
+            },
+            {
+              "href": "*",
+              "title": "Bolsa Rosa"
+            },
+            {
+              "href": "*",
+              "title": "Sapato Branco"
+            }
+          ]
+        },
+        {
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "/masculino"
+              }
+            ]
+          },
+          "suggestions": [
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            },
+            {
+              "href": "*",
+              "title": "Tênis preto"
+            },
+            {
+              "href": "*",
+              "title": "Calça Preta"
+            },
+            {
+              "href": "*",
+              "title": "Camisa Branca"
+            }
+          ]
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "footer",
+      "__faststoreSkipRender": true
+    }
+  ],
+  "seo": {
+    "title": "Básicos Feminino",
+    "description": ""
+  }
 }

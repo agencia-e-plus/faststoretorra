@@ -38,7 +38,16 @@ function useResetPdpScroll(productKey: string | undefined) {
 }
 
 export const ProductDetails = (props: ProductDetailsProps) => {
-	const { sectionProps, pdpPriceBanners, shippingTexts, shippingVariant, renderOnlyShipping, layoutVersion } = props;
+	const {
+		sectionProps,
+		pdpPriceBanners,
+		shippingTexts,
+		shippingVariant,
+		renderOnlyShipping,
+		layoutVersion,
+		showLowStockQuantity,
+		lowStockThreshold,
+	} = props;
 	const isV2 = layoutVersion === 'v2';
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
@@ -72,6 +81,8 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 											shippingTexts={shippingTexts}
 											shippingVariant={shippingVariant}
 											renderOnlyShipping={renderOnlyShipping}
+											showLowStockQuantity={showLowStockQuantity}
+											lowStockThreshold={lowStockThreshold}
 											isV2
 										/>
 									</div>
@@ -88,6 +99,8 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 											shippingTexts={shippingTexts}
 											shippingVariant={shippingVariant}
 											renderOnlyShipping={renderOnlyShipping}
+											showLowStockQuantity={showLowStockQuantity}
+											lowStockThreshold={lowStockThreshold}
 										/>
 									</div>
 								</div>

@@ -1,0 +1,71 @@
+{
+  "__resolveType": "website/pages/Page.tsx",
+  "name": "Vai de Torra",
+  "path": "/vaidetorra",
+  "sections": [
+    {
+      "__resolveType": "site/sections/BannerFullWidth.tsx",
+      "desktop": {
+        "src": "https://decoims.com/lojastorra-2/2026/11/d40842ef-502f-43dc-866a-5106a7dfa955-1920x350px-full_middle_vai_de_torra.jpg",
+        "width": 1920
+      },
+      "mobile": {
+        "src": "https://decoims.com/lojastorra-2/2026/11/7350c1a8-b011-4e82-a758-4ae2f07b8ac9-570x650px-mobile__vai_de_torra.jpg",
+        "width": 570
+      },
+      "alt": "Cashback Torra",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/StaticBreadcrumb.tsx",
+      "hideHome": false,
+      "items": [
+        {
+          "label": "Vai de Torra",
+          "url": "/vaidetorra"
+        }
+      ],
+      "sectionProps": {
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "32px"
+        },
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "16px"
+        }
+      }
+    },
+    {
+      "__resolveType": "site/sections/Paragraph.tsx",
+      "title": "TERMOS E CONDIÇÕES – CAMPANHA VAI DE TORRA!",
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "20px",
+          "marginBottom": "20px"
+        },
+        "desktop": {
+          "marginTop": "40px",
+          "marginBottom": "40px"
+        }
+      },
+      "section": "<p><span style=\"color: black;\"><strong>Faça suas compras nas Lojas Torra e ganhe um voucher de R$ 50,00 para utilizar em parceiros participantes, como </strong></span><strong>o Uber!</strong></p><p></p><p><span style=\"color: black;\">Confira abaixo as regras e condições desta campanha:</span></p><p></p><p><span style=\"font-size: 13pt;\"><strong>1. </strong></span><span style=\"font-size: 12pt; color: black;\"><strong>Participação na campanha</strong></span></p><p>• A campanha <strong>Vai de Torra!</strong> é válida exclusivamente para clientes pré-selecionados pela Lojas Torra.</p><ul><li><p>A participação é pessoal e intransferível, vinculada ao CPF do cliente elegível.</p></li><li><p>Para participar, o cliente deverá realizar uma compra acima de R$ 150,00 até o dia <strong>05/12/2026 </strong>em nossas lojas físicas, site ou app.</p></li><li><p>O valor da compra acima se refere apenas a produtos adquiridos, sem considerar juros ou outros valores.</p></li><li><p>Cada compra elegível acima de R$ 150,00 dará direito a 1 (um) voucher no valor de R$ 50,00.</p></li><li><p>Clientes que possuem o Cartão Torra deverão obrigatoriamente realizar a compra utilizando o Cartão Torra para participar da campanha.</p></li><li><p>Clientes elegíveis que não possuem o Cartão Torra poderão realizar suas compras utilizando qualquer outra forma de pagamento aceita pela Lojas Torra.</p></li></ul><p></p><p><span style=\"font-size: 13pt;\"><strong>2. </strong></span><span style=\"font-size: 12pt; color: black;\"><strong>Recebimento do voucher</strong></span></p><p>• Após a realização da compra elegível, o cliente receberá, em até 4 (quatro) dias, uma mensagem SMS no mesmo número de telefone celular onde recebeu a divulgação da campanha..</p><ul><li><p>O SMS conterá orientações necessárias para acessar e resgatar o voucher de R$ 50,00.</p></li><li><p>A Lojas Torra não se responsabiliza por problemas decorrentes de dados cadastrais incorretos ou desatualizados que impossibilitem o recebimento do SMS.</p></li></ul><p></p><p><span style=\"color: black;\"><strong>3. Utilização do voucher</strong></span></p><ul><li><p>O voucher deverá ser resgatado e utilizado em até 7 (sete) dias corridos após o recebimento do SMS.</p></li><li><p>O valor de R$50 deverá ser resgatado em um único voucher. Caso o resgate seja feito em valor inferior, a diferença está automaticamente cancelada.</p></li><li><p>Após o término do prazo de validade, o voucher perderá automaticamente sua validade, não sendo possível solicitar sua reativação ou prorrogação.</p></li><li><p>O voucher não poderá ser convertido em dinheiro, crédito ou qualquer outra forma de pagamento.</p></li></ul><p></p><p><span style=\"color: black;\"><strong>4. Condições gerais</strong></span></p><ul><li><p>A campanha é válida somente para compras realizadas até <strong>05/12/2026</strong>, respeitando os critérios de elegibilidade e as condições estabelecidas neste regulamento.</p></li><li><p>Em caso de cancelamento, devolução, arrependimento ou contestação da compra, o direito ao recebimento do voucher poderá ser cancelado.</p></li><li><p>A Lojas Torra não se responsabiliza por indisponibilidades, falhas técnicas ou restrições operacionais dos serviços oferecidos pelos parceiros participantes.</p></li><li><p>Alterações nas condições e regras de participação e utilização desta campanha serão divulgadas pelos canais oficiais da Lojas Torra.</p></li><li><p>A Lojas Torra poderá suspender ou encerrar a campanha em caso de determinação legal, regulatória ou por motivos que inviabilizem sua continuidade, respeitando os direitos dos participantes.</p></li><li><p>A participação nesta campanha implica a aceitação integral dos termos e condições descritos neste regulamento.</p></li></ul><p></p>"
+    }
+  ],
+  "seo": {
+    "title": "Vai de Torra",
+    "description": "Encontre diferentes opções de roupas. Acesse a Lojas Torra e confira!",
+    "type": "/vaidetorra",
+    "canonical": "https://www.lojastorra.com.br/vaidetorrra",
+    "noIndexing": true
+  }
+}

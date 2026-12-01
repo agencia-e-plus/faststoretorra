@@ -1,0 +1,51 @@
+{
+  "__resolveType": "site/sections/CampaignCarouselPLP.tsx",
+  "skipLazyLoadingSection": true,
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    },
+    "desktop": {
+      "marginTop": "0px",
+      "marginBottom": "0px"
+    }
+  },
+  "mode": "1920x350 | 570x650",
+  "groups": [
+    {
+      "preload": false,
+      "interval": 5,
+      "matcherConfig": {
+        "matchers": [
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa$"
+          },
+          {
+            "start": "2026-11-03T19:10:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-18T02:59:00.000Z"
+          }
+        ]
+      },
+      "label": "Faixa Casa",
+      "images": [
+        {
+          "target": false,
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/e114bf6b-ad29-4e6e-ba0f-487b2c4824ae-1920x150.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/7a39a3f3-0093-462a-993f-893017d33cb4-500x150.jpg",
+          "alt": " Panos de copas - LEVE 4 E PAGUE 3",
+          "href": "/5936?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+          "gaEvent": {
+            "promotionName": " Panos de copas - LEVE 4 E PAGUE 3_dpto-casa"
+          },
+          "matcherConfig": {
+            "matchers": []
+          }
+        }
+      ]
+    }
+  ],
+  "name": "CampaignCarouselPLP-Tripa Home"
+}

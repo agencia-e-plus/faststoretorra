@@ -133,10 +133,9 @@
               "labelChat": true
             },
             {
-              "srcIcon": "PhoneCall",
               "iconHeight": 15,
               "iconWidth": 16,
-              "text": "<p>(11) 4020-9766 - Opção 2</p><p>Seg a Sexta das 8h às 17h.</p><p>Exceto feriados.</p>",
+              "text": "<p>Seg a Sexta das 8h às 17h.</p><p>Exceto feriados.</p>",
               "emailType": "Loja Física"
             }
           ]

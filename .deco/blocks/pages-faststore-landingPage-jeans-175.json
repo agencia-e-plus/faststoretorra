@@ -31,14 +31,6 @@
       "__resolveType": "site/sections/SearchResult.tsx",
       "filterSetup": [
         {
-          "label": "Cintura",
-          "configs": [
-            {
-              "hide": true
-            }
-          ]
-        },
-        {
           "label": "Subcategoria",
           "configs": [
             {
@@ -95,6 +87,14 @@
         },
         {
           "label": "Gênero"
+        },
+        {
+          "label": "Cintura",
+          "configs": [
+            {
+              "hide": false
+            }
+          ]
         }
       ],
       "floatingControls": true,
@@ -125,7 +125,7 @@
         {
           "matcherConfig": {},
           "title": "Jeans Feminino, Masculino, Infantil e Plus Size | Lojas Torra",
-          "description": "<p><span style=\"font-size: 12pt; color: rgb(255, 255, 255);\">Encontre jeans femininos, masculinos, infantis e plus size com preço baixo na Torra. Parcelamento facilitado, frete para o Brasil e troca em 30 dias.</span></p>"
+          "description": ""
         }
       ],
       "skipLazyLoadingSection": true,

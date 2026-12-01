@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useOurStores } from '../../../hooks/useOurStores';
 import { Icon } from '../../ui/Icon';
@@ -15,7 +15,6 @@ const showResults = () => {
 
 export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurStoresProps) => {
 	const { stores: allStores, loading } = useOurStores();
-	const [storesAvailable, setStoresAvailable] = useState(allStores);
 	const [text, setText] = useState('');
 
 	const neighborhoods = useMemo(
@@ -27,28 +26,24 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 
 	const streets = useMemo(() => buildAutocompleteOptions(allStores, (store) => store.address_full), [allStores]);
 
-	useEffect(() => {
-		setStoresAvailable(allStores);
-	}, [allStores]);
+	const storesAvailable = useMemo(() => {
+		if (text.length <= 1) {
+			return allStores;
+		}
+
+		const neighborhoodMatches = filterAutocomplete(neighborhoods, text);
+		const cityMatches = filterAutocomplete(cities, text);
+		const streetMatches = filterAutocomplete(streets, text);
+
+		return filterStoresByAutocomplete(allStores, neighborhoodMatches, cityMatches, streetMatches);
+	}, [allStores, neighborhoods, cities, streets, text]);
 
 	const handleSearch = (value: string) => {
 		setText(value);
-
-		if (value.length <= 1) {
-			setStoresAvailable(allStores);
-			return;
-		}
-
-		const neighborhoodMatches = filterAutocomplete(neighborhoods, value);
-		const cityMatches = filterAutocomplete(cities, value);
-		const streetMatches = filterAutocomplete(streets, value);
-
-		setStoresAvailable(filterStoresByAutocomplete(allStores, neighborhoodMatches, cityMatches, streetMatches));
 	};
 
 	const clearSearch = () => {
 		setText('');
-		setStoresAvailable(allStores);
 	};
 
 	return (
@@ -93,7 +88,7 @@ export const OurStores = ({ sectionProps, mobile, desktop, alt, preload }: OurSt
 						</button>
 					</div>
 				</div>
-				<picture className="absolute top-0 right-0 bottom-0 left-0 z-0 block">
+				<picture className="absolute top-0 right-0 bottom-0 left-0 z-0 flex justify-center">
 					<source srcSet={mobile} media="(max-width: 767px)" width={767} />
 					<source srcSet={desktop} media="(min-width: 768px)" width={1920} />
 					<img

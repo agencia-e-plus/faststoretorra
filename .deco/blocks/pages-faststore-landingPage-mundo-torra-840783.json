@@ -24,8 +24,21 @@
       "style": "Dark",
       "links": [
         {
-          "label": "DIA DAS CRIANÇAS",
-          "href": "https://www.lojastorra.com.br/dia-das-criancas",
+          "label": "LIVE BLACK FRIDAY",
+          "href": "https://www.lojastorra.com.br/6076?sort=release_desc",
+          "gaEvent": {
+            "eventType": "click",
+            "promotionID": "diasdascriancas_mundotorra",
+            "promotionName": "diasdascriancas_mundotorra",
+            "locationID": "diasdascriancas_mundotorra",
+            "creativeName": "diasdascriancas_mundotorra",
+            "creativeSlot": "diasdascriancas_mundotorra"
+          },
+          "newTab": true
+        },
+        {
+          "label": "BLACK FRIDAY",
+          "href": "https://www.lojastorra.com.br/black-friday",
           "gaEvent": {
             "eventType": "click",
             "promotionID": "diasdascriancas_mundotorra",

@@ -94,6 +94,7 @@ const ProductAnalysis = dynamic(() => import('./sections/product-analysis').then
 const NoIndex = dynamic(() => import('./sections/no-index').then((module) => module.NoIndex));
 const Iframe = dynamic(() => import('./sections/iframe').then((module) => module.Iframe));
 const Wishlist = dynamic(() => import('./sections/wishlist').then((module) => module.Wishlist));
+const WebStorie = dynamic(() => import('./sections/web-storie').then((module) => module.WebStorie));
 
 // Exports all sections
 
@@ -156,5 +157,6 @@ export default {
 	NoIndex,
 	Iframe,
 	Wishlist,
+	WebStorie,
 	ThirdPartyScripts,
 };

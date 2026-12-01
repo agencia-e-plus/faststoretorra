@@ -28,7 +28,7 @@
       },
       "label": "/feminino",
       "title": "Roupas Femininas Black Friday",
-      "description": "<p><span style=\"font-size: 10pt; color: rgb(255, 255, 255);\">Compre roupas femininas online e aproveite a facilidade de receber seu produto em casa ou retirar em uma das lojas físicas<s>,</s> Torra. Aproveite a nossa variedade em peças!&nbsp;</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -80,7 +80,7 @@
       },
       "label": "/feminino/blusas",
       "title": "Blusas Femininas",
-      "description": "<p>Ei, que tal renovar o seu guarda-roupa com novas blusas femininas? Em nossa seleção, você encontra modelos de t-shirts, baby looks, croppeds, regatas, camisetas e outras opções super estilosas. Continue nesta página e garanta a blusinha que mais combina com o seu estilo. Aproveite e navegue por <a href=\"https://www.lojastorra.com.br/basicos-feminino\" target=\"_self\">bá</a></p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -93,7 +93,7 @@
       },
       "label": "/feminino/vestidos-e-macacoes",
       "title": "Vestidos e macacões Femininos",
-      "description": "<p>Aqui na seção de vestidos e macacões femininos da Lojas Torra, você encontra uma variedade imensa de opções. Com certeza, tem um modelo esperando por você. Escolha entre vestidos longos, vestidos meia-estação, vestidos curtos, macaquinhos femininos, macacão jeans, vestido chemise, ciganinha, floral e, claro, muitos modelos de vestido plus size.</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -106,7 +106,7 @@
       },
       "label": "/feminino/calcas",
       "title": "Calças Femininas",
-      "description": "<p>As calças femininas unem conforto com estilo e complementam o guarda-roupa de mulheres básicas e modernas. E não para por aí! Além de tudo, elas são versáteis e podem ser encontradas em diferentes modelos: boyfriend, cargo, cigarrete, flare, mom, wide leg e mais. Todos eles estão disponíveis na Lojas Torra. Confira!</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -119,7 +119,7 @@
       },
       "label": "/feminino/shorts-e-bermudas",
       "title": "Shorts e Bermudas Femininas",
-      "description": "<p>Nos dias quentes, os shorts e bermudas femininos se tornam os queridinhos de toda a mulher. Aqui, na Lojas Torra, você encontra as melhores peças para usar no dia a dia, para trabalhar e para usar em todas as ocasiões. Seja para onde for, nossas bermudas vão com você! Confira as opções de shorts feminino e combine com blusas, regatas, camisas e <a href=\"https://www.lojastorra.com.br/feminino/cardigans--sueteres?O=OrderByReleaseDateDESC\" target=\"_self\">terceiras peças</a>.</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -132,7 +132,7 @@
       },
       "label": "/feminino/saias",
       "title": "Saias Femininas",
-      "description": "<p>As <strong>saias femininas</strong> são peças atemporais que combinam com diferentes tipos de estilos. Com elas, é possível montar looks românticos, modernos, elegantes e despojados. Enfim, a peça perfeita para quem deseja mais praticidade na hora de escolher qual roupa vestir. Ainda não possui uma? Garanta a sua saia na Lojas Torra!</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -145,7 +145,7 @@
       },
       "label": "/feminino/camisas",
       "title": "Camisas Femininas",
-      "description": "<p>As camisas femininas são clássicos da moda, usadas tanto para o trabalho como peças formais quanto em ocasiões festivas que pedem uma produção mais elegante — elas estão com tudo! Aqui, temos modelos com as mais variadas estampas: brancas tradicionais, coloridas, com transparência, xadrez e muito mais. Navegue e confira!</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -275,7 +275,7 @@
       },
       "label": "/acessorios/feminino",
       "title": "Acessórios Femininos",
-      "description": "<p>Para compor até o look mais básico, os acessórios femininos da Lojas Torra são perfeitos! Aqui, você encontra as melhores pochetes, bolsas, mochilas, cachecóis, colares e mais para compor o seu visual — tudo isso pelos melhores preços possíveis, claro. Confira as nossas opções e garanta acessórios femininos modernos e estilosos!</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -305,7 +305,7 @@
       },
       "label": "/masculino",
       "title": "Roupas Masculinas: Calça, Camisetas e mais",
-      "description": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">A categoria de moda masculina da Torra apresenta uma variedade de camisetas, calças, moletons e muito mais. Encontre sua peça favorita e aproveite as condições especiais de pagamento!&nbsp;</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -329,7 +329,7 @@
         ]
       },
       "label": "/masculino/casacos-e-jaquetas",
-      "title": "Jaquetas e Casacos Masculino"
+      "title": "Jaquetas e Casacos Masculinos"
     },
     {
       "matcherConfig": {
@@ -450,7 +450,7 @@
       },
       "label": "/nike",
       "title": "Coleção Nike",
-      "description": "<p></p>\n<p>Se você está procurando o par de tênis perfeito, a Lojas Torra conta uma seleção completa de modelos femininos e masculinos Nike para você combinar com qualquer visual. Desde os modelos casuais até os esportivos, os tênis Nike são tão famosos pela alta qualidade de material e amortecimento, bem como design moderno e cheio de estilo. Confira todos os modelos!</p>\n"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -749,7 +749,7 @@
       },
       "label": "/infantil",
       "title": "Roupa infantil para meninas e meninos",
-      "description": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Compre roupa infantil para meninas e meninos na Torra. São conjuntos de moletom, calças e uma seleção de peças com os melhores preços. Acesse!&nbsp;</span></p><p></p>"
+      "description": "<p></p><p></p>"
     },
     {
       "matcherConfig": {
@@ -801,7 +801,7 @@
       },
       "label": "/infantil/bebe-menina--0---3-anos-/shorts-e-saias",
       "title": "Shorts e Saias para Bebê Menina",
-      "description": "<p><span style=\"font-size: 14px; color: rgb(76, 76, 76);\">Shorts e saias para bebê menina (0-3 anos) com muito estilo e conforto. Peças práticas e fofas para o dia a dia na Lojas Torra.</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -1620,7 +1620,7 @@
       },
       "label": "/plus-size",
       "title": "Roupa Plus Size em Promoção | Lojas Torra",
-      "description": "<p><span style=\"font-size: 11pt; color: rgb(255, 255, 255);\">Compre roupa plus size em promoção, na Torra! Encontre uma variedade de camisetas, vestidos, saias e conjuntos com preço acessível! <u>Confira </u>agora!&nbsp;&nbsp;</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -1893,7 +1893,7 @@
       },
       "label": "/havaianas",
       "title": "Coleção Havaianas",
-      "description": "<p>Sinônimo de qualidade, conforto e estilo, a Havaianas é muito mais do que uma simples marca de chinelos. É um ícone que acompanha você em todos os momentos, da praia à cidade, oferecendo sempre aquele toque especial ao seu visual. Com designs que vão do clássico ao moderno, cada par é uma celebração do jeito brasileiro de viver e se sentir bem.</p><p>Na Lojas Torra, você encontra uma seleção incrível de <a target=\"_blank\" rel=\"noopener\" href=\"https://www.lojastorra.com.br/calcados\">calçados</a> da Havaianas para toda a família: femininos, masculinos e infantis. Temos opções para garantir conforto e estilo para todos, com <strong>tamanhos que variam do 23 ao 46</strong>. Não perca essa chance, garanta o seu com as melhores condições!</p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -1932,7 +1932,7 @@
       },
       "label": "/casa",
       "title": "Cama, Mesa,  Banho e Decoração",
-      "description": "<p><span style=\"font-size: 13.3333px; color: rgb(255, 255, 255);\">Quer comprar itens de cama, mesa, banho e decoração com preço acessível e condições especiais para pagamento? A Torra é o melhor lugar. Navegue pelo nosso site e aproveite!</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -2592,7 +2592,7 @@
           }
         ]
       },
-      "description": "<p><span style=\"font-size: 14px; color: rgb(76, 76, 76);\">A lingerie é o poder secreto de toda mulher, o conjunto certo para cada ocasião é garantia de segurança e autoestima. Na Torra, você encontra lingerie e lingerie plus size para completar a sua gaveta com tudo que você precisa: sutiã básico, sutiã de renda, calcinha de algodão, calcinha modeladora, calicinha fio e de renda e mais. Confira!</span></p>"
+      "description": ""
     },
     {
       "label": "/moda-intima/feminino/meias",
@@ -2654,7 +2654,7 @@
       },
       "label": "/esporte",
       "title": " Roupas de Esporte e Fitness Feminina, Masculina e Plus Size",
-      "description": "<p><span style=\"font-size: 16px; color: rgb(255, 255, 255);\">Encontre roupas de esporte e fitness femininas, masculinas e plus size na Torra, com preço baixo, parcelamento facilitado e troca em até 30 dias.</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {
@@ -2667,7 +2667,7 @@
       },
       "label": "/calcados",
       "title": "Calçados Femininos, Masculinos e Infantis",
-      "description": "<p><span style=\"font-size: 14.6667px; color: rgb(255, 255, 255);\">Conheça os calçados femininos, masculinos&nbsp; e infantis, Torra. Aqui você encontra produtos das melhores marcas, variedade em tamanhos e preço acessível! Acesse agora!</span></p>"
+      "description": ""
     },
     {
       "matcherConfig": {

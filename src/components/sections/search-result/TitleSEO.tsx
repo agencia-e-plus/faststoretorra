@@ -51,11 +51,18 @@ export function TitleSEO({ items }: TitleSEOProps) {
 
 	const { title, description } = currentItem;
 	const sanitizedDescription = description ? sanitizeCmsRichText(description) : '';
-	const showMoreToggle = cmsRichTextPlainLength(sanitizedDescription) > 200;
+	const descriptionLength = cmsRichTextPlainLength(sanitizedDescription);
+	const hasDescription = descriptionLength > 0;
+	const showMoreToggle = descriptionLength > 200;
 
 	return (
 		<div className="container-center relative mt-[20px] mb-1 flex flex-col gap-y-2 px-4 lg:mb-10 lg:flex-row lg:gap-x-[30px] lg:px-0">
-			<h1 className="text-primary-700 text-xl font-bold uppercase lg:w-[30%] lg:shrink-0 lg:text-3xl">
+			<h1
+				className={twMerge(
+					'text-primary-700 text-xl font-bold uppercase lg:text-3xl',
+					hasDescription ? 'lg:w-[30%] lg:shrink-0' : 'lg:w-full',
+				)}
+			>
 				{title}
 			</h1>
 
@@ -76,7 +83,7 @@ export function TitleSEO({ items }: TitleSEOProps) {
 					</summary>
 				</details>
 			) : null}
-			{sanitizedDescription ? (
+			{hasDescription ? (
 				<RichText
 					className={twMerge(
 						'text-grey-700 text-justify text-xs leading-[18px] lg:text-start lg:text-sm',

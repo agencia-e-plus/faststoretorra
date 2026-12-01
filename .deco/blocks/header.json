@@ -15,6 +15,16 @@
       "items": [
         {
           "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/11/799326d0-bd7f-4a8d-aa5a-e1742a6ad5a0-faixa_mob.jpg",
+            "alt": "Presentão da Torra"
+          },
+          "link": {
+            "url": "https://l.lojastorra.com.br/promocao-natal/",
+            "openInNewTab": true
+          }
+        },
+        {
+          "image": {
             "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/016d4e4d-93e5-4658-9a51-93f4c39dc893___9aab88b8c18bce002cf701c47ff701dc.webp",
             "alt": "Cupom APP10"
           },
@@ -38,6 +48,16 @@
     },
     "desktop": {
       "items": [
+        {
+          "image": {
+            "src": "https://decoims.com/lojastorra-2/2026/11/5750b176-390e-43a4-b1df-ac927d6a473e-faixa_desk.jpg",
+            "alt": "Presentão Natal"
+          },
+          "link": {
+            "url": "https://l.lojastorra.com.br/promocao-natal/",
+            "openInNewTab": true
+          }
+        },
         {
           "image": {
             "src": "https://torrafaststore.vtexassets.com/assets/vtex.file-manager-graphql/images/da38f9d7-e542-4eb8-b7e6-003a64ea8a4a___b375620f05d9ae631e6c597ca8b76ec1.webp",
@@ -85,6 +105,16 @@
     ]
   },
   "links": [
+    {
+      "showInDesktop": false,
+      "url": "https://l.lojastorra.com.br/promocao-natal/",
+      "text": "Presentão Torra - Cadastre-se",
+      "icon": "Gift",
+      "width": 30,
+      "height": 20,
+      "highlightInMobile": true,
+      "openInNewTab": true
+    },
     {
       "showInDesktop": true,
       "url": "https://www.lojastorra.com.br/clube-torra",
@@ -154,14 +184,6 @@
           "highlightType": "regular",
           "text": "Novidades",
           "url": "/novidades"
-        },
-        "children": []
-      },
-      {
-        "label": {
-          "highlightType": "regular",
-          "text": "Black Friday 🔥",
-          "url": "/black-friday"
         },
         "children": []
       },
@@ -994,7 +1016,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/bebe-menina--0---3-anos-/personagens"
+                  "url": "/personagens?genero=menina&idade=0-a-12-meses&idade=1-a-3-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1108,7 +1130,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/personagens?sort=release%3Adesc&filter.c=421&filter.category-2=bebe-menino--0---3-anos-"
+                  "url": "/personagens?idade=0-a-12-meses&idade=1-a-3-anos&genero=menino&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
@@ -1215,7 +1237,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/meninas--4---8-anos-/personagens"
+                  "url": "/personagens?idade=4-a-8-anos&genero=menina&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
@@ -1322,7 +1344,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/meninos--4---8-anos-/personagens"
+                  "url": "/personagens?genero=menino&idade=4-a-8-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1422,7 +1444,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/juvenil-feminino--10---16-anos-/personagens"
+                  "url": "/personagens?genero=menina&idade=10-a-16-anos&facets=genero%2Cidade&sort=release_desc"
                 }
               },
               {
@@ -1508,7 +1530,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Personagens",
-                  "url": "/infantil/juvenil-masculino--10---16-anos-/personagens"
+                  "url": "/personagens?idade=10-a-16-anos&genero=menino&facets=idade%2Cgenero&sort=release_desc"
                 }
               },
               {
@@ -1957,13 +1979,6 @@
               {
                 "label": {
                   "highlightType": "regular",
-                  "text": "Chuteira",
-                  "url": "/calcados/masculino-calcados/chuteira"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
                   "text": "Botas",
                   "url": "/calcados/masculino-calcados/botas"
                 }
@@ -2019,13 +2034,6 @@
                   "highlightType": "regular",
                   "text": "Chinelos",
                   "url": "/calcados/meninos-calcados/chinelos"
-                }
-              },
-              {
-                "label": {
-                  "highlightType": "regular",
-                  "text": "Chuteira",
-                  "url": "/calcados/meninos-calcados/chuteira"
                 }
               },
               {
@@ -2944,7 +2952,7 @@
                 "label": {
                   "highlightType": "regular",
                   "text": "Calças",
-                  "url": "/esporte/esporte-masculino/calcas"
+                  "url": "/esporte/esporte-plus-masculino/calcas"
                 }
               }
             ]
