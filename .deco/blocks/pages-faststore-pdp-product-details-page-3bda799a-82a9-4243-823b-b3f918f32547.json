@@ -28,7 +28,9 @@
         "dontKnowCEP": "Não sei meu CEP"
       },
       "shippingVariant": "open",
-      "renderOnlyShipping": false
+      "renderOnlyShipping": false,
+      "showLowStockQuantity": true,
+      "lowStockThreshold": 3
     },
     {
       "sectionProps": {
