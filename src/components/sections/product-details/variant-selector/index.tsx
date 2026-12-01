@@ -10,6 +10,10 @@ import { useEffect, useRef, useState } from 'react';
 
 type VariantSelectorProps = {
 	product: Product;
+	/** When false, never shows the low-stock tip. Default true. */
+	showLowStockQuantity?: boolean;
+	/** Exclusive upper bound for the tip. Default `LOW_STOCK_THRESHOLD` (10). */
+	lowStockThreshold?: number;
 };
 
 const SizeItem = ({
@@ -42,13 +46,13 @@ const SizeItem = ({
 	);
 };
 
-export const VariantSelector = ({ product }: VariantSelectorProps) => {
+export const VariantSelector = ({ product, showLowStockQuantity = true, lowStockThreshold }: VariantSelectorProps) => {
 	const { selectedSkuId, setSelectedSkuId, availableQuantity, isSkuCheckoutAvailable } = usePDPContext();
 	const [lowStockTip, setLowStockTip] = useState<string>();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
 
 	useEffect(() => {
-		if (!selectedSkuId) {
+		if (!showLowStockQuantity || !selectedSkuId) {
 			setLowStockTip(undefined);
 			return;
 		}
@@ -58,8 +62,10 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 			return;
 		}
 
-		setLowStockTip(isLowStock(availableQuantity) ? getLowStockMessage(availableQuantity) : undefined);
-	}, [availableQuantity, selectedSkuId]);
+		setLowStockTip(
+			isLowStock(availableQuantity, lowStockThreshold) ? getLowStockMessage(availableQuantity) : undefined,
+		);
+	}, [availableQuantity, selectedSkuId, showLowStockQuantity, lowStockThreshold]);
 	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);
 

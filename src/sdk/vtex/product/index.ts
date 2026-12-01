@@ -106,8 +106,16 @@ export const getSkuCatalogQuantity = (
 	return undefined;
 };
 
-export const isLowStock = (quantity?: number): quantity is number =>
-	typeof quantity === 'number' && quantity > 0 && quantity < LOW_STOCK_THRESHOLD;
+const clampLowStockThreshold = (threshold?: number) => {
+	if (typeof threshold !== 'number' || !Number.isFinite(threshold)) {
+		return LOW_STOCK_THRESHOLD;
+	}
+
+	return Math.min(LOW_STOCK_THRESHOLD, Math.max(1, Math.floor(threshold)));
+};
+
+export const isLowStock = (quantity?: number, threshold = LOW_STOCK_THRESHOLD): quantity is number =>
+	typeof quantity === 'number' && quantity > 0 && quantity < clampLowStockThreshold(threshold);
 
 export const getLowStockMessage = (quantity: number) =>
 	quantity === 1 ? 'Última unidade disponível' : `Restam ${quantity} unidades`;
