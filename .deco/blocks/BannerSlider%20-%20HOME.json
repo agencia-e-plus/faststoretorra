@@ -175,6 +175,26 @@
     {
       "target": false,
       "gaEvent": {
+        "promotionName": "Rotativo 7 - Harry Potter a partir de R$29,99",
+        "locationID": "Top_Full_Banner"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-12-01T19:30:00.000Z",
+            "matcherType": "date",
+            "end": "2026-12-07T11:59:00.000Z"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/12/a726585c-ca43-4395-9f31-08ca3859b8b4-1920x550px-_.png",
+      "mobile": "https://decoims.com/lojastorra-2/2026/12/2d1ee4be-50ba-4fe6-b44c-088db7905937-570x650px-mobile.png",
+      "alt": "Rotativo 7 - Harry Potter a partir de R$29,99",
+      "href": "/personagens?personagem=harry-potter&facets=personagem&sort=release_desc"
+    },
+    {
+      "target": false,
+      "gaEvent": {
         "promotionName": "Sacolinha de Natal_rotativo1",
         "locationID": "Top_Full_Banner"
       },
