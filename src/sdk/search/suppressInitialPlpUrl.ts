@@ -22,8 +22,9 @@ import { hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
  *
  * O patch é cirúrgico: só descarta escritas que (a) partem de uma URL limpa, (b) trazem o
  * estado de busca do FastStore (param `facets`) e (c) não têm nenhum filtro ativo do
- * usuário (ignora category-*, fuzzy, operator). Qualquer outra escrita passa direto. Assim
- * que o usuário aplica um filtro, a URL volta a refletir o estado completo (incl. o sort).
+ * usuário (fuzzy/operator e a árvore `category-*` da própria materialização inicial).
+ * Qualquer outra escrita passa direto. Assim que o usuário aplica um filtro, a URL volta
+ * a refletir o estado completo (incl. o sort).
  */
 
 function shouldSuppress(url: string | URL | null | undefined): boolean {
@@ -37,7 +38,10 @@ function shouldSuppress(url: string | URL | null | undefined): boolean {
 		const nextSdkPage = urlPageParamToSdkPage(next.searchParams.get('page'));
 		if (nextSdkPage > 0) return false;
 		const { selectedFacets } = parseSearchState(next);
-		return !hasActivePlpFilters(selectedFacets);
+		// Sem contexto de página aqui: trata `category-*` da escrita inicial como base da
+		// rota (não como filtro do usuário), para não materializar a URL ao entrar na PLP.
+		const categoryAsPageFacets = selectedFacets.filter((facet) => facet.key.startsWith('category-'));
+		return !hasActivePlpFilters(selectedFacets, categoryAsPageFacets);
 	} catch {
 		return false;
 	}

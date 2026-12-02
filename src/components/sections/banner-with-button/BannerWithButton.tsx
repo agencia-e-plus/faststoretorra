@@ -3,6 +3,7 @@ import { twMerge } from 'tailwind-merge';
 
 import { useDevice } from '../../../hooks/useDevice';
 import { useMatching } from '../../../hooks/useMatching';
+import { usePlpQueryHasFilter } from '../../../hooks/usePlpQueryHasFilter';
 import { type Matchable } from '../../../sdk/matcher';
 import { Icon } from '../../ui/Icon';
 import { Section, type SectionProps } from '../../ui/Section';
@@ -37,9 +38,10 @@ export const BannerWithButton = ({ sectionProps, groups = [], interval }: Banner
 	const reactId = useId().replace(/:/g, '');
 	const rootId = `torra-banner-with-button-${reactId}`;
 	const { isMobile } = useDevice();
+	const hasPlpFilter = usePlpQueryHasFilter();
 	const [group] = useMatching(groups);
 
-	if (!group || !group.banners?.length) return null;
+	if (hasPlpFilter || !group || !group.banners?.length) return null;
 
 	const { title, banners } = group;
 	const overflow = isMobile ? banners.length > 2 : banners.length > 4;
