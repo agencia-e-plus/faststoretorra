@@ -10302,6 +10302,10 @@
       max-width: 100%;
     }
 
+    .lg\:max-w-none {
+      max-width: none;
+    }
+
     .lg\:min-w-0 {
       min-width: calc(var(--spacing) * 0);
     }

@@ -307,7 +307,7 @@ export const ProductDetailsInfo = ({
 			<div id="sizebay-container"></div>
 
 			{/* Add to Cart */}
-			{!isUnavailable && <PDPAddToCartButton className={isV2 ? 'rounded-full' : undefined} />}
+			{!isUnavailable && <PDPAddToCartButton className={isV2 ? 'rounded-full lg:max-w-none' : undefined} />}
 
 			{/* OutOfStock */}
 			{isUnavailable && (

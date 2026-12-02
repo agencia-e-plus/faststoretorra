@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { getProductProperties, type Product } from '../../../../sdk/vtex/product';
 import { RichText } from '../../../ui/RichText';
@@ -41,10 +41,37 @@ const TabIcon = ({ id, size = 18 }: { id: TabId; size?: number }) => {
 	);
 };
 
+/** Texto recolhido com degradê e "Ver mais" / "Ver menos". */
+const Expandable = ({ children }: { children: ReactNode }) => {
+	const [isExpanded, setIsExpanded] = useState(false);
+
+	return (
+		<>
+			<div
+				data-expanded={isExpanded ? '' : undefined}
+				className="relative max-h-36 overflow-hidden data-expanded:max-h-fit"
+			>
+				{children}
+				{!isExpanded && (
+					<div className="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-linear-to-t from-white to-transparent" />
+				)}
+			</div>
+			<button
+				type="button"
+				aria-expanded={isExpanded}
+				onClick={() => setIsExpanded(!isExpanded)}
+				className="text-primary-700 mt-3 inline-flex items-center gap-2 text-sm font-semibold"
+			>
+				<span className="underline">{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
+				<Icon id={isExpanded ? 'DescChevronUp' : 'DescChevronDown'} width={13} height={7} />
+			</button>
+		</>
+	);
+};
+
 /** Abas Descrição / Dimensão / Tudo sobre a Peça da PDP Versão 2. */
 export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 	const [active, setActive] = useState<TabId>('description');
-	const [isExpanded, setIsExpanded] = useState(false);
 	const [openItem, setOpenItem] = useState<TabId | null>('description');
 	const properties = product.additionalProperty ?? [];
 	const dimensions = properties.filter(({ name }) => DIMENSION_RE.test(name ?? ''));
@@ -61,29 +88,12 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 	const renderPanel = (id: TabId) => {
 		if (id === 'description')
 			return (
-				<>
-					<div
-						data-expanded={isExpanded ? '' : undefined}
-						className="relative max-h-36 overflow-hidden data-expanded:max-h-fit"
-					>
-						<RichText
-							content={product.description}
-							className="prose font-tt-norms text-neutral-1 text-sm leading-snug [&_p:empty]:h-[1lh]"
-						/>
-						{!isExpanded && (
-							<div className="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-linear-to-t from-white to-transparent" />
-						)}
-					</div>
-					<button
-						type="button"
-						aria-expanded={isExpanded}
-						onClick={() => setIsExpanded(!isExpanded)}
-						className="text-primary-700 mt-3 inline-flex items-center gap-2 text-sm font-semibold"
-					>
-						<span className="underline">{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
-						<Icon id={isExpanded ? 'DescChevronUp' : 'DescChevronDown'} width={13} height={7} />
-					</button>
-				</>
+				<Expandable>
+					<RichText
+						content={product.description}
+						className="prose font-tt-norms text-neutral-1 text-sm leading-snug [&_p:empty]:h-[1lh]"
+					/>
+				</Expandable>
 			);
 
 		if (id === 'dimension')
@@ -108,15 +118,17 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 
 		if (aiDescription)
 			return (
-				<div className="text-neutral-1 flex flex-col gap-3 text-sm leading-snug">
-					{aiDescription
-						.split(/\n\s*\n/)
-						.map((paragraph) => paragraph.trim())
-						.filter(Boolean)
-						.map((paragraph, index) => (
-							<p key={index}>{paragraph}</p>
-						))}
-				</div>
+				<Expandable>
+					<div className="text-neutral-1 flex flex-col gap-3 text-sm leading-snug">
+						{aiDescription
+							.split(/\n\s*\n/)
+							.map((paragraph) => paragraph.trim())
+							.filter(Boolean)
+							.map((paragraph, index) => (
+								<p key={index}>{paragraph}</p>
+							))}
+					</div>
+				</Expandable>
 			);
 
 		return about ? (
