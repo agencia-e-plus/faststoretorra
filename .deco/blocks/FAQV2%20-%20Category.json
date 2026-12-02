@@ -1064,8 +1064,7 @@
       ],
       "description": "",
       "title": "FAQ –  Jeans | Lojas Torra"
-    },
-    {}
+    }
   ],
   "__resolveType": "site/sections/FAQV2.tsx",
   "name": "FAQV2 - Category",

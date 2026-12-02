@@ -3,14 +3,40 @@ import { describe, expect, test } from 'bun:test';
 import { hasActivePlpFilters } from './hasActivePlpFilters';
 
 describe('hasActivePlpFilters', () => {
-	test('categoria, fuzzy e operator não são filtro', () => {
+	test('fuzzy e operator não são filtro', () => {
 		expect(
 			hasActivePlpFilters([
-				{ key: 'category-1', value: 'feminino' },
 				{ key: 'fuzzy', value: '0' },
 				{ key: 'operator', value: 'and' },
 			]),
 		).toBe(false);
+	});
+
+	test('categoria da rota não é filtro; subcategoria aplicada depois é', () => {
+		const pageFacets = [{ key: 'category-1', value: 'feminino' }];
+
+		expect(hasActivePlpFilters([{ key: 'category-1', value: 'feminino' }], pageFacets)).toBe(false);
+		expect(
+			hasActivePlpFilters(
+				[
+					{ key: 'category-1', value: 'feminino' },
+					{ key: 'category-2', value: 'blusas' },
+				],
+				pageFacets,
+			),
+		).toBe(true);
+	});
+
+	test('categoria escolhida fora da base da página (ex. cluster /novidades) é filtro', () => {
+		expect(
+			hasActivePlpFilters(
+				[
+					{ key: 'productClusterIds', value: '4868' },
+					{ key: 'category-1', value: 'jeans' },
+				],
+				[{ key: 'productClusterIds', value: '4868' }],
+			),
+		).toBe(true);
 	});
 
 	test('marca da rota não é filtro; outra marca é', () => {

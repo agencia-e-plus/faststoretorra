@@ -53,7 +53,7 @@
         ]
       },
       "label": "/feminino/casacos-e-jaquetas",
-      "title": "Jaquetas e Casacos Femininos em Oferta | Lojas Torra",
+      "title": "Casacos e Jaquetas Femininas",
       "description": ""
     },
     {
@@ -329,7 +329,7 @@
         ]
       },
       "label": "/masculino/casacos-e-jaquetas",
-      "title": "Jaquetas e Casacos Masculinos em Oferta | Lojas Torra"
+      "title": "Jaquetas e Casacos Masculinos"
     },
     {
       "matcherConfig": {
@@ -341,7 +341,7 @@
         ]
       },
       "label": "/masculino/sueteres-e-tricos",
-      "title": "Suéter e Tricô Masculino em Oferta | Lojas Torra"
+      "title": "Suéteres e Tricôs Masculinos"
     },
     {
       "matcherConfig": {
@@ -683,7 +683,7 @@
         ]
       },
       "label": "/plus-size/masculino-plus-size/casacos-e-jaquetas",
-      "title": "Casacos e Jaquetas Masculinas Plus Size",
+      "title": "Casacos e Jaquetas Masculinas Plus Size na Torra",
       "description": "<p></p><p></p>"
     },
     {
@@ -982,7 +982,7 @@
         ]
       },
       "label": "/infantil/bebe-menino--0---3-anos-/conjuntos",
-      "title": "Calças Macias e Estilosas para Bebê Menino",
+      "title": "Conjuntos para Bebê Menino",
       "description": ""
     },
     {
@@ -1047,7 +1047,7 @@
         ]
       },
       "label": "/calcados/bebes-calcados",
-      "title": "Calçados para Bebê: Primeiros Passos",
+      "title": "Calçados para Bebê: Tênis, Botas e Sandálias Confortáveis",
       "description": ""
     },
     {
@@ -1229,7 +1229,7 @@
         ]
       },
       "label": "/infantil/meninos--4---8-anos-",
-      "title": "Roupas para Meninos de 4 a 8 Anos",
+      "title": "Roupas Infantis Meninos 4 a 8 anos | Lojas Torra",
       "description": ""
     },
     {
@@ -1619,7 +1619,7 @@
         ]
       },
       "label": "/plus-size",
-      "title": "Roupa Plus Size em Promoção | Lojas Torra",
+      "title": "Roupa Plus Size em Promoção",
       "description": ""
     },
     {
@@ -1840,7 +1840,7 @@
         ]
       },
       "label": "/plus-size/masculino-plus-size",
-      "title": "Roupas Plus Size Masculinas",
+      "title": "Roupas Plus Size Masculinas | Lojas Torra",
       "description": ""
     },
     {
@@ -1931,7 +1931,7 @@
         ]
       },
       "label": "/casa",
-      "title": "Cama, Mesa,  Banho e Decoração",
+      "title": "Cama, Mesa, Banho e Decoração",
       "description": ""
     },
     {
@@ -2490,7 +2490,7 @@
         ]
       },
       "label": "/moda-intima/infantil-menina-moda-intima/pijamas-e-camisolas",
-      "title": "Pijamas e Camisolas Infantis Menina",
+      "title": "Pijamas e camisolas infantis confortáveis e estilosos | Lojas Torra",
       "description": ""
     },
     {
@@ -2529,7 +2529,7 @@
         ]
       },
       "label": "/moda-intima/infantil-menino-moda-intima/pijamas",
-      "title": "Moda Praia Juvenil Masculino -  10 a 16 anos",
+      "title": "Pijamas Infantis para Meninos: Conforto e Estilo | Lojas Torra",
       "description": ""
     },
     {
@@ -2949,7 +2949,7 @@
     },
     {
       "label": "/calcados/meninos-calcados/botas",
-      "title": "Botas Infantis para Meninos Confortáveis",
+      "title": "Botas Infantis para Meninos | Lojas Torra",
       "matcherConfig": {
         "matchers": [
           {
