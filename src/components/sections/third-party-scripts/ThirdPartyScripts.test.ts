@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { GTM_IDLE_TIMEOUT_MS, gtmDelayedLoaderScript } from './ThirdPartyScripts';
+import { CONSENT_DEFAULTS, GTM_IDLE_TIMEOUT_MS, gtmDelayedLoaderScript } from './ThirdPartyScripts';
 
 type Listener = () => void;
 
@@ -41,9 +41,25 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading', search = '') 
 describe('gtmDelayedLoaderScript', () => {
 	test('queues dataLayer on parse and requests nothing before load', () => {
 		const { w, injected, idleTimeouts } = runLoader();
-		expect(w.dataLayer).toEqual([expect.objectContaining({ event: 'gtm.js' })]);
+		expect(w.dataLayer).toHaveLength(2);
+		expect((w.dataLayer as unknown[])[1]).toMatchObject({ event: 'gtm.js' });
 		expect(injected).toEqual([]);
 		expect(idleTimeouts()).toEqual([]);
+	});
+
+	test('declares Consent Mode v2 defaults (incl. ad_user_data) before gtm.js, on every path', () => {
+		for (const search of ['', '?gclid=abc']) {
+			const { w } = runLoader('loading', search);
+			const [consent, gtmStart] = w.dataLayer as unknown[];
+			expect(Array.from(consent as ArrayLike<unknown>)).toEqual(['consent', 'default', CONSENT_DEFAULTS]);
+			expect(CONSENT_DEFAULTS).toEqual({
+				ad_storage: 'granted',
+				ad_user_data: 'granted',
+				ad_personalization: 'granted',
+				analytics_storage: 'granted',
+			});
+			expect(gtmStart).toMatchObject({ event: 'gtm.js' });
+		}
 	});
 
 	test('loads gtm.js after load + idle (max 1 s) even without any interaction', () => {
