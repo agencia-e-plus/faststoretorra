@@ -57,14 +57,17 @@ export const GalleryZoomModalV2 = ({ product, index, onClose }: GalleryZoomModal
 
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') onClose();
-			if (event.key === 'ArrowLeft') goTo(current - 1);
-			if (event.key === 'ArrowRight') goTo(current + 1);
+			if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+				// Fase de captura: outros scripts da página engolem as setas antes de chegarem à janela.
+				event.stopPropagation();
+				goTo(event.key === 'ArrowLeft' ? current - 1 : current + 1);
+			}
 		};
-		window.addEventListener('keydown', onKeyDown);
+		window.addEventListener('keydown', onKeyDown, true);
 
 		return () => {
 			document.documentElement.style.overflow = overflow;
-			window.removeEventListener('keydown', onKeyDown);
+			window.removeEventListener('keydown', onKeyDown, true);
 		};
 	}, [open, current, onClose]);
 
