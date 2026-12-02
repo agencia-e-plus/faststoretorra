@@ -84,6 +84,26 @@ export interface Props {
 	 * @default false
 	 */
 	renderOnlyShipping?: boolean;
+	/**
+	 * @title Versão do layout
+	 * @description v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)
+	 * @default v1
+	 */
+	layoutVersion?: 'v1' | 'v2';
+	/**
+	 * @title Exibir quantidade de estoque baixo
+	 * @description Mostra o aviso "Restam X unidades" / "Última unidade disponível" no seletor de tamanho.
+	 * @default true
+	 */
+	showLowStockQuantity?: boolean;
+	/**
+	 * @title Exibir estoque abaixo de
+	 * @description Limite (exclusive) para o aviso. Ex.: 10 = 1 a 9 peças; 2 = só 1 peça. Máximo 10 (limite da consulta de estoque).
+	 * @minimum 1
+	 * @maximum 10
+	 * @default 10
+	 */
+	lowStockThreshold?: number;
 }
 
 // FastStore component types describe their internal runtime contract and may

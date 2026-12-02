@@ -1,3 +1,4 @@
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import { dimensionPresets, type BannerSliderDimensionMode } from './banner-slider-dimension-presets';
 import type { BannerSliderSlide } from './banner-slider.types';
 
@@ -21,8 +22,26 @@ export function resolveSlides(
 
 	return banners.map((banner, idx) => {
 		const isFirst = idx === 0;
+		const desktopLayout = {
+			width: preset.desktop.width,
+			height: preset.desktop.height,
+		};
+		const mobileLayout = {
+			width: preset.mobile.width,
+			height: preset.mobile.height,
+		};
 		return {
 			...banner,
+			desktop:
+				optimizeDecoimsUrl(banner.desktop, {
+					...desktopLayout,
+					quality: 'original',
+				}) ?? banner.desktop,
+			mobile:
+				optimizeDecoimsUrl(banner.mobile, {
+					...mobileLayout,
+					quality: 'original',
+				}) ?? banner.mobile,
 			fetchPriority: isFirst ? (preload ? 'high' : 'auto') : 'low',
 			// Só o slider marcado como `preload` (o herói) carrega eager. Sem o `preload &&`, o
 			// primeiro slide de QUALQUER slider da página disputa banda com a imagem do LCP —
@@ -31,8 +50,8 @@ export function resolveSlides(
 			loading: isFirst && preload ? 'eager' : 'lazy',
 			deferSrc: !isFirst,
 			layout: {
-				desktop: { width: preset.desktop.width, height: preset.desktop.height },
-				mobile: { width: preset.mobile.width, height: preset.mobile.height },
+				desktop: desktopLayout,
+				mobile: mobileLayout,
 			},
 		};
 	});

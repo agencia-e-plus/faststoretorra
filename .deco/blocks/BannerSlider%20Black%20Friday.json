@@ -1,0 +1,134 @@
+{
+  "skipLazyLoadingSection": false,
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "15px",
+      "marginBottom": "15px"
+    },
+    "desktop": {
+      "marginTop": "15px",
+      "marginBottom": "15px"
+    }
+  },
+  "mode": "1920x350 | 570x650",
+  "banners": [
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "Calçados 2ª peça com 50% off_home-middle"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-16T11:59:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-23T11:59:00.000Z"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/black-friday$"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/outlet$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/696c2638-8551-4210-89fa-8e80b94dc326-1920x350px-full_middle.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
+            "href": "/6050?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+            "alt": "Calçados 2ª peça com 50% off"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "gaEvent": {
+              "promotionName": "Calçados 2ª peça com 50% off_home-middle"
+            },
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-26T16:29:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-30T11:59:00.000Z"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/black-friday$"
+                },
+                {
+                  "matcherType": "url",
+                  "urlRegex": "/outlet$"
+                }
+              ]
+            },
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/b0fe862a-0094-46aa-b9b6-90c43b87fe04-8bc1821c-05cf-46d3-9d0f-d5ba22e299f3-1920x350px-full_middle.png",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/a65b3510-1263-4352-a5b7-a16104d174b8-fd46241a-4c2f-4377-896a-5dc2d1e88a65-570x650px-mobile-destaques-black.png",
+            "href": "/6076?sort=release_desc",
+            "alt": "Destaques Live Black Friday"
+          },
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
+          }
+        }
+      ]
+    },
+    {
+      "target": false,
+      "gaEvent": {
+        "promotionName": "Calçados 2ª peça com 50% off_home-middle"
+      },
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-26T16:43:00.000Z",
+            "matcherType": "date",
+            "end": "2026-11-30T11:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/black-friday$"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/outlet$"
+          }
+        ]
+      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/11b0b061-cbc6-4d1f-9696-c163c2573333-1920x350px-full_middle-1.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/d263093d-776b-473c-9906-6abe132ea219-570x650px-mobile.jpg",
+      "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
+      "alt": "Outlet 70 + 20 +30"
+    }
+  ],
+  "interval": 0,
+  "infinite": false,
+  "preload": false,
+  "__resolveType": "site/sections/BannerSlider.tsx",
+  "name": "BannerSlider Black Friday"
+}

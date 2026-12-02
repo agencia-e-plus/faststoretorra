@@ -8,10 +8,14 @@ import { useUI } from '../../../../hooks/useUI';
 import { SizeAlert } from './SizeAlert';
 import { useEffect, useRef, useState } from 'react';
 
-const MAX_ITEMS_QUANTITY = 8;
-
 type VariantSelectorProps = {
 	product: Product;
+	/** Versão 2 da PDP: tamanhos em círculo. */
+	rounded?: boolean;
+	/** When false, never shows the low-stock tip. Default true. */
+	showLowStockQuantity?: boolean;
+	/** Exclusive upper bound for the tip. Default `LOW_STOCK_THRESHOLD` (10). */
+	lowStockThreshold?: number;
 };
 
 const SizeItem = ({
@@ -19,7 +23,9 @@ const SizeItem = ({
 	inStock,
 	isSelected,
 	onSelect,
+	rounded,
 }: {
+	rounded?: boolean;
 	size: string;
 	inStock: boolean;
 	isSelected: boolean;
@@ -36,6 +42,11 @@ const SizeItem = ({
 						'text-neutral-3 border-neutral-3 after:bg-neutral-3 relative overflow-hidden border after:absolute after:top-0 after:right-0 after:h-px after:w-[150%] after:origin-right after:-rotate-45',
 					inStock && isSelected && 'bg-primary-700 text-white',
 					!inStock && isSelected && 'border-danger-500 border!',
+					rounded && 'h-10 min-w-10 rounded-full px-1.5',
+					rounded && inStock && isSelected && 'border-primary-700 text-primary-700 bg-white',
+					rounded &&
+						!inStock &&
+						'after:top-1/2 after:right-auto after:left-0 after:w-full after:origin-center',
 				)}
 			>
 				{size}
@@ -44,13 +55,18 @@ const SizeItem = ({
 	);
 };
 
-export const VariantSelector = ({ product }: VariantSelectorProps) => {
+export const VariantSelector = ({
+	product,
+	rounded,
+	showLowStockQuantity = true,
+	lowStockThreshold,
+}: VariantSelectorProps) => {
 	const { selectedSkuId, setSelectedSkuId, availableQuantity, isSkuCheckoutAvailable } = usePDPContext();
 	const [lowStockTip, setLowStockTip] = useState<string>();
 	const { showSizeAlert, setShowSizeAlert } = useUI();
 
 	useEffect(() => {
-		if (!selectedSkuId) {
+		if (!showLowStockQuantity || !selectedSkuId) {
 			setLowStockTip(undefined);
 			return;
 		}
@@ -60,8 +76,10 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 			return;
 		}
 
-		setLowStockTip(isLowStock(availableQuantity) ? getLowStockMessage(availableQuantity) : undefined);
-	}, [availableQuantity, selectedSkuId]);
+		setLowStockTip(
+			isLowStock(availableQuantity, lowStockThreshold) ? getLowStockMessage(availableQuantity) : undefined,
+		);
+	}, [availableQuantity, selectedSkuId, showLowStockQuantity, lowStockThreshold]);
 	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);
 
@@ -79,19 +97,14 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 		return index1 - index2;
 	});
 
-	const overflow = sortedSizes.length > MAX_ITEMS_QUANTITY;
-
 	return (
 		<div ref={skuSelectorRef} className="flex flex-col gap-2">
 			<div id="pdp-sku-selector" className="relative flex flex-col gap-y-2">
 				<div className="text-xs [&>*:empty]:h-5">Escolha seu tamanho:</div>
 
-				<div className="group flex flex-col gap-4">
+				<div className="flex flex-col gap-4">
 					<FloatingBalloon text={lowStockTip ?? ''} open={Boolean(lowStockTip)} placement="bottom" inline>
-						<ul
-							data-overflow={overflow ? '' : undefined}
-							className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden group-has-[input:checked]:h-auto data-overflow:h-9"
-						>
+						<ul className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden">
 							{sortedSizes.map(({ size, inStock, skuId }) => {
 								const isSelected = skuId === selectedSkuId;
 								const checkoutAvailable = isSkuCheckoutAvailable(skuId);
@@ -109,19 +122,12 @@ export const VariantSelector = ({ product }: VariantSelectorProps) => {
 										inStock={sizeInStock}
 										isSelected={isSelected}
 										onSelect={onSelect}
+										rounded={rounded}
 									/>
 								);
 							})}
 						</ul>
 					</FloatingBalloon>
-
-					{overflow && (
-						<label className="text-neutral-1 cursor-pointer bg-white text-sm font-extrabold whitespace-nowrap underline select-none">
-							<input type="checkbox" className="peer hidden" />
-							<span className="peer-checked:hidden">Ver (+)</span>
-							<span className="hidden peer-checked:inline">Ver (-)</span>
-						</label>
-					)}
 				</div>
 			</div>
 

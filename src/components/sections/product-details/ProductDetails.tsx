@@ -4,6 +4,7 @@ import { Breadcrumb } from '../../common/breadcrumb';
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
 import { ProductDetailsGallery } from './gallery';
+import { ProductDetailsGalleryV2 } from './v2/GalleryV2';
 import { ProductDetailsInfo } from './ProductDetailsInfo';
 import { usePDPContext } from '../../../hooks/usePDPContext';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
@@ -37,7 +38,17 @@ function useResetPdpScroll(productKey: string | undefined) {
 }
 
 export const ProductDetails = (props: ProductDetailsProps) => {
-	const { sectionProps, pdpPriceBanners, shippingTexts, shippingVariant, renderOnlyShipping } = props;
+	const {
+		sectionProps,
+		pdpPriceBanners,
+		shippingTexts,
+		shippingVariant,
+		renderOnlyShipping,
+		layoutVersion,
+		showLowStockQuantity,
+		lowStockThreshold,
+	} = props;
+	const isV2 = layoutVersion === 'v2';
 	const { product, isLoading } = usePDPContext();
 	const breadcrumbList = useBreadcrumb();
 	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
@@ -59,20 +70,41 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 								<Breadcrumb breadcrumbList={breadcrumbList} />
 							</div>
 
-							<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">
-								<div className="flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between desktop:sticky desktop:top-25">
-									<ProductDetailsGallery product={product} />
+							{isV2 ? (
+								<div className="mt-4 flex flex-col items-start gap-x-6 gap-y-6 lg:flex-row">
+									<div className="w-full lg:flex-1">
+										<ProductDetailsGalleryV2 product={product} />
+									</div>
+									<div className="flex w-full flex-col lg:sticky lg:top-25 lg:w-[392px] lg:shrink-0">
+										<ProductDetailsInfo
+											pdpPriceBanners={pdpPriceBanners}
+											shippingTexts={shippingTexts}
+											shippingVariant={shippingVariant}
+											renderOnlyShipping={renderOnlyShipping}
+											showLowStockQuantity={showLowStockQuantity}
+											lowStockThreshold={lowStockThreshold}
+											isV2
+										/>
+									</div>
 								</div>
+							) : (
+								<div className="flex flex-col items-start justify-between gap-x-12 gap-y-6 lg:flex-row">
+									<div className="desktop:sticky desktop:top-25 flex w-full flex-col gap-x-12 lg:w-full lg:max-w-[716px] lg:flex-row lg:justify-between">
+										<ProductDetailsGallery product={product} />
+									</div>
 
-								<div className="row-start-1 flex flex-col sm:col-span-1 sm:col-start-3">
-									<ProductDetailsInfo
-										pdpPriceBanners={pdpPriceBanners}
-										shippingTexts={shippingTexts}
-										shippingVariant={shippingVariant}
-										renderOnlyShipping={renderOnlyShipping}
-									/>
+									<div className="row-start-1 flex flex-col sm:col-span-1 sm:col-start-3">
+										<ProductDetailsInfo
+											pdpPriceBanners={pdpPriceBanners}
+											shippingTexts={shippingTexts}
+											shippingVariant={shippingVariant}
+											renderOnlyShipping={renderOnlyShipping}
+											showLowStockQuantity={showLowStockQuantity}
+											lowStockThreshold={lowStockThreshold}
+										/>
+									</div>
 								</div>
-							</div>
+							)}
 						</>
 					)}
 				</div>

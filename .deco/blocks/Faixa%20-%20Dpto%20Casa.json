@@ -23,25 +23,55 @@
             "urlRegex": "/casa$"
           },
           {
-            "start": "2026-11-03T19:10:00.000Z",
+            "start": "2026-11-30T19:25:00.000Z",
             "matcherType": "date",
-            "end": "2026-11-18T02:59:00.000Z"
+            "end": "2026-12-08T02:59:00.000Z"
           }
         ]
       },
-      "label": "Faixa Casa",
+      "label": "Dpt Casa - Natal",
       "images": [
         {
           "target": false,
-          "desktop": "https://decoims.com/lojastorra-2/2026/11/e114bf6b-ad29-4e6e-ba0f-487b2c4824ae-1920x150.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/11/7a39a3f3-0093-462a-993f-893017d33cb4-500x150.jpg",
-          "alt": " Panos de copas - LEVE 4 E PAGUE 3",
-          "href": "/5936?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/d64a586d-9349-403f-9c84-2e35f126146c-1920x350px-full_middle.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/ac48675a-2710-4b64-b0de-a4fa5d88c3d2-570x650px-mobile.jpg",
+          "alt": "Prepare sua casa para o Natal a partir de R$7,99",
+          "href": "/6067?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
           "gaEvent": {
-            "promotionName": " Panos de copas - LEVE 4 E PAGUE 3_dpto-casa"
+            "promotionName": "Prepare sua casa para o Natal a partir de R$7,99"
           }
         }
       ]
+    },
+    {
+      "preload": true,
+      "interval": 5,
+      "images": [
+        {
+          "target": false,
+          "mobile": "https://decoims.com/lojastorra-2/2026/11/2c2d809f-c898-463d-8950-38ca785f9358-570x650px-mobile.jpg",
+          "desktop": "https://decoims.com/lojastorra-2/2026/11/90c5ecfc-5ee1-473a-b1ff-03226577416a-1920x350px-full_middle.jpg",
+          "alt": "Mesa - L3 por R$19,99",
+          "href": "/5559?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release_desc&page=1",
+          "gaEvent": {
+            "promotionName": "Mesa - L3 por R$19,99"
+          }
+        }
+      ],
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-11-30T19:25:00.000Z",
+            "matcherType": "date",
+            "end": "2026-12-07T11:59:00.000Z"
+          },
+          {
+            "matcherType": "url",
+            "urlRegex": "/casa/mesa$"
+          }
+        ]
+      },
+      "label": "Pano de Copa - Leve 3"
     }
   ],
   "name": "Faixa - Dpto Casa"

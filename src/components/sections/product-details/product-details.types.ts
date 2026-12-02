@@ -14,4 +14,12 @@ export interface ProductDetailsProps {
 	shippingTexts?: ShippingTexts;
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
+	layoutVersion?: 'v1' | 'v2';
+	/** When false, hides the low-stock tip on the size selector. Default true. */
+	showLowStockQuantity?: boolean;
+	/**
+	 * Exclusive upper bound for the low-stock tip (1…LOW_STOCK_THRESHOLD).
+	 * Default matches `LOW_STOCK_THRESHOLD` (10).
+	 */
+	lowStockThreshold?: number;
 }

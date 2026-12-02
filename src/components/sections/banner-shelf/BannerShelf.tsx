@@ -4,6 +4,7 @@ import { useProducts } from '../../../hooks/useProducts';
 import { gaDataAttributes, sendAddToWishlistEvent } from '../../../sdk/analytics';
 import { useShelfItemList } from '../../../sdk/analytics/useShelfItemList';
 import { SearchProps } from '../../../sdk/vtex/search';
+import { optimizeDecoimsUrl } from '../../../utils/decoimsImage';
 import { ProductCard } from '../../common/product-card';
 import { BannerLink } from '../../ui/BannerLink';
 import { Icon } from '../../ui/Icon';
@@ -38,23 +39,27 @@ const BannerShelfImage = ({
 	gaEvent,
 }: Pick<BannerShelfProps, 'desktopSrc' | 'mobileSrc' | 'alt' | 'href' | 'gaEvent'>) => {
 	const gaAttrs = gaDataAttributes(gaEvent);
+	const desktop =
+		optimizeDecoimsUrl(desktopSrc, { ...DESKTOP_BANNER, quality: 'original' }) ?? desktopSrc;
+	const mobile =
+		optimizeDecoimsUrl(mobileSrc, { ...MOBILE_BANNER, quality: 'original' }) ?? mobileSrc;
 	const picture = (
 		<picture>
 			<source
-				srcSet={mobileSrc}
+				srcSet={mobile}
 				media="(max-width: 1023px)"
 				width={MOBILE_BANNER.width}
 				height={MOBILE_BANNER.height}
 			/>
 			<source
-				srcSet={desktopSrc}
+				srcSet={desktop}
 				media="(min-width: 1024px)"
 				width={DESKTOP_BANNER.width}
 				height={DESKTOP_BANNER.height}
 			/>
 			<img
 				className="h-auto w-full transition-all duration-[400ms] ease-in-out lg:w-[604px] lg:hover:scale-[101%]"
-				src={desktopSrc}
+				src={desktop}
 				alt={alt ?? ''}
 				width={DESKTOP_BANNER.width}
 				height={DESKTOP_BANNER.height}

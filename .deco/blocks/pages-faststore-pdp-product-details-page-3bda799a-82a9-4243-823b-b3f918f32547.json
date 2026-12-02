@@ -2,111 +2,238 @@
   "__resolveType": "website/pages/Page.tsx",
   "name": "Product Details Page ",
   "path": "/__faststore-cms/pdp/3bda799a-82a9-4243-823b-b3f918f32547",
-  "sections": [
-    {
-      "__resolveType": "header",
-      "__faststoreSkipRender": true
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
+  "sections": {
+    "__resolveType": "website/flags/multivariate.ts",
+    "variants": [
+      {
+        "rule": {
+          "__resolveType": "website/matchers/random.ts",
+          "traffic": 0.2
         },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
+        "value": [
+          {
+            "__resolveType": "header",
+            "__faststoreSkipRender": true
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "imagesOneToFour": false,
+            "imagesFiveToEightRender": false,
+            "__resolveType": "site/sections/ProductDetails.tsx",
+            "shippingTexts": {
+              "label": "Calcule o frete",
+              "placeholder": "Digite seu CEP",
+              "button": "Simular",
+              "dontKnowCEP": "Não sei meu CEP"
+            },
+            "shippingVariant": "open",
+            "renderOnlyShipping": false,
+            "showLowStockQuantity": true,
+            "lowStockThreshold": 3,
+            "layoutVersion": "v2"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "__resolveType": "site/sections/BuyTogether.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "48px",
+                "marginBottom": "0px"
+              }
+            },
+            "title": "Vistos recentemente",
+            "pages": [
+              "pdp"
+            ],
+            "order": "recent",
+            "quantity": 8,
+            "carousel": true,
+            "excludeCurrentProduct": true,
+            "fallback": {
+              "type": "similars",
+              "title": "Você também pode gostar"
+            },
+            "itemListId": "personalized_shelf_pdp",
+            "itemListName": "Vitrine Personalizada PDP",
+            "__resolveType": "site/sections/PersonalizedShelf.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "48px",
+                "marginBottom": "0px"
+              }
+            },
+            "title": "Seus favoritos",
+            "quantity": 8,
+            "carousel": true,
+            "itemListId": "wishlist_shelf_pdp",
+            "itemListName": "Vitrine de Favoritos PDP",
+            "__resolveType": "site/sections/WishListShelf.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "16px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              }
+            },
+            "__resolveType": "site/sections/KonfidencyReviews.tsx",
+            "skipLazyLoadingSection": true
+          },
+          {
+            "__resolveType": "footer",
+            "__faststoreSkipRender": true
+          }
+        ]
       },
-      "imagesOneToFour": false,
-      "imagesFiveToEightRender": false,
-      "__resolveType": "site/sections/ProductDetails.tsx",
-      "shippingTexts": {
-        "label": "Calcule o frete",
-        "placeholder": "Digite seu CEP",
-        "button": "Simular",
-        "dontKnowCEP": "Não sei meu CEP"
-      },
-      "shippingVariant": "open",
-      "renderOnlyShipping": false
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
+      {
+        "rule": {
+          "__resolveType": "website/matchers/always.ts"
         },
-        "desktop": {
-          "marginTop": "0px",
-          "marginBottom": "0px"
-        }
-      },
-      "__resolveType": "site/sections/BuyTogether.tsx"
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "48px",
-          "marginBottom": "0px"
-        }
-      },
-      "title": "Vistos recentemente",
-      "pages": [
-        "pdp"
-      ],
-      "order": "recent",
-      "quantity": 8,
-      "carousel": true,
-      "excludeCurrentProduct": true,
-      "fallback": {
-        "type": "similars",
-        "title": "Você também pode gostar"
-      },
-      "itemListId": "personalized_shelf_pdp",
-      "itemListName": "Vitrine Personalizada PDP",
-      "__resolveType": "site/sections/PersonalizedShelf.tsx"
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "48px",
-          "marginBottom": "0px"
-        }
-      },
-      "title": "Seus favoritos",
-      "quantity": 8,
-      "carousel": true,
-      "itemListId": "wishlist_shelf_pdp",
-      "itemListName": "Vitrine de Favoritos PDP",
-      "__resolveType": "site/sections/WishListShelf.tsx"
-    },
-    {
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "16px",
-          "marginBottom": "0px"
-        },
-        "desktop": {
-          "marginTop": "32px",
-          "marginBottom": "0px"
-        }
-      },
-      "__resolveType": "site/sections/KonfidencyReviews.tsx",
-      "skipLazyLoadingSection": true
-    },
-    {
-      "__resolveType": "footer",
-      "__faststoreSkipRender": true
-    }
-  ],
+        "value": [
+          {
+            "__resolveType": "header",
+            "__faststoreSkipRender": true
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "imagesOneToFour": false,
+            "imagesFiveToEightRender": false,
+            "__resolveType": "site/sections/ProductDetails.tsx",
+            "shippingTexts": {
+              "label": "Calcule o frete",
+              "placeholder": "Digite seu CEP",
+              "button": "Simular",
+              "dontKnowCEP": "Não sei meu CEP"
+            },
+            "shippingVariant": "open",
+            "renderOnlyShipping": false,
+            "showLowStockQuantity": true,
+            "lowStockThreshold": 3,
+            "layoutVersion": "v1"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "0px",
+                "marginBottom": "0px"
+              }
+            },
+            "__resolveType": "site/sections/BuyTogether.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "48px",
+                "marginBottom": "0px"
+              }
+            },
+            "title": "Vistos recentemente",
+            "pages": [
+              "pdp"
+            ],
+            "order": "recent",
+            "quantity": 8,
+            "carousel": true,
+            "excludeCurrentProduct": true,
+            "fallback": {
+              "type": "similars",
+              "title": "Você também pode gostar"
+            },
+            "itemListId": "personalized_shelf_pdp",
+            "itemListName": "Vitrine Personalizada PDP",
+            "__resolveType": "site/sections/PersonalizedShelf.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "48px",
+                "marginBottom": "0px"
+              }
+            },
+            "title": "Seus favoritos",
+            "quantity": 8,
+            "carousel": true,
+            "itemListId": "wishlist_shelf_pdp",
+            "itemListName": "Vitrine de Favoritos PDP",
+            "__resolveType": "site/sections/WishListShelf.tsx"
+          },
+          {
+            "sectionProps": {
+              "mobile": {
+                "marginTop": "16px",
+                "marginBottom": "0px"
+              },
+              "desktop": {
+                "marginTop": "32px",
+                "marginBottom": "0px"
+              }
+            },
+            "__resolveType": "site/sections/KonfidencyReviews.tsx",
+            "skipLazyLoadingSection": true
+          },
+          {
+            "__resolveType": "footer",
+            "__faststoreSkipRender": true
+          }
+        ]
+      }
+    ]
+  },
   "seo": {},
   "__settings": {
     "template": {},

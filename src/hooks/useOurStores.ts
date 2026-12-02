@@ -165,33 +165,35 @@ export const useOurStores = (): UseOurStoresResult => {
 	const requestIdRef = useRef(0);
 
 	const [fetchStores] = useLazyQuery<OurStoresQueryData, OurStoresVariables>(ourStoresQuery, {});
+	// useLazyQuery returns a new function on every render; keep it in a ref so
+	// loadStores stays stable and the effect below doesn't refetch in a loop.
+	const fetchStoresRef = useRef(fetchStores);
+	fetchStoresRef.current = fetchStores;
 
-	const loadStores = useCallback(
-		(coords?: { lat: number; lon: number }) => {
-			const requestId = ++requestIdRef.current;
-			setLoading(true);
-			setError(null);
+	const loadStores = useCallback((coords?: { lat: number; lon: number }) => {
+		const requestId = ++requestIdRef.current;
+		setLoading(true);
+		setError(null);
 
-			void fetchStores(coords ? { lat: coords.lat, lon: coords.lon } : {})
-				.then((result) => {
-					if (requestId !== requestIdRef.current) return;
+		void fetchStoresRef
+			.current(coords ? { lat: coords.lat, lon: coords.lon } : {})
+			.then((result) => {
+				if (requestId !== requestIdRef.current) return;
 
-					if (result?.ourStores) {
-						setStores(result.ourStores.map(mapGraphQLStore));
-					}
-				})
-				.catch((queryError: unknown) => {
-					if (requestId !== requestIdRef.current) return;
-					setError(queryError instanceof Error ? queryError : new Error(String(queryError)));
-				})
-				.finally(() => {
-					if (requestId === requestIdRef.current) {
-						setLoading(false);
-					}
-				});
-		},
-		[fetchStores],
-	);
+				if (result?.ourStores) {
+					setStores(result.ourStores.map(mapGraphQLStore));
+				}
+			})
+			.catch((queryError: unknown) => {
+				if (requestId !== requestIdRef.current) return;
+				setError(queryError instanceof Error ? queryError : new Error(String(queryError)));
+			})
+			.finally(() => {
+				if (requestId === requestIdRef.current) {
+					setLoading(false);
+				}
+			});
+	}, []);
 
 	useEffect(() => {
 		let cancelled = false;

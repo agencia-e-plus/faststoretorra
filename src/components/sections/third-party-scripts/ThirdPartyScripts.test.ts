@@ -1,21 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
-import { GTM_FALLBACK_AFTER_LOAD_MS, gtmDelayedLoaderScript } from './ThirdPartyScripts';
+import { GTM_IDLE_TIMEOUT_MS, gtmDelayedLoaderScript } from './ThirdPartyScripts';
 
 type Listener = () => void;
+
+const GTM_URL = 'https://www.googletagmanager.com/gtm.js?id=GTM-TEST123';
 
 /** Roda o script inline contra um window/document falsos e devolve os controles do teste. */
 function runLoader(readyState: 'loading' | 'complete' = 'loading', search = '') {
 	const listeners = new Map<string, Set<Listener>>();
-	const timers = new Map<number, { callback: Listener; ms: number }>();
+	const idle: Array<{ callback: Listener; timeout?: number }> = [];
 	const injected: string[] = [];
-	let nextTimer = 1;
-
-	const setTimer = (callback: Listener, ms = 0) => {
-		const id = nextTimer++;
-		timers.set(id, { callback, ms });
-		return id;
-	};
 
 	const w: Record<string, unknown> = {
 		location: { search },
@@ -24,7 +19,9 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading', search = '') 
 			listeners.get(event)!.add(listener);
 		},
 		removeEventListener: (event: string, listener: Listener) => listeners.get(event)?.delete(listener),
-		requestIdleCallback: (callback: Listener) => setTimer(callback),
+		requestIdleCallback: (callback: Listener, options?: { timeout?: number }) => {
+			idle.push({ callback, timeout: options?.timeout });
+		},
 	};
 	const d = {
 		readyState,
@@ -33,75 +30,62 @@ function runLoader(readyState: 'loading' | 'complete' = 'loading', search = '') 
 	};
 
 	// eslint-disable-next-line @typescript-eslint/no-implied-eval
-	new Function('window', 'document', 'setTimeout', 'clearTimeout', gtmDelayedLoaderScript('GTM-TEST123'))(
-		w,
-		d,
-		setTimer,
-		(id: number) => timers.delete(id),
-	);
+	new Function('window', 'document', 'setTimeout', gtmDelayedLoaderScript('GTM-TEST123'))(w, d, () => 0);
 
 	const fire = (event: string) => Array.from(listeners.get(event) ?? []).forEach((listener) => listener());
-	/** Roda só os timers com o atraso dado (ex.: o fallback de 8 s ou o idle, que é 0). */
-	const runTimers = (ms: number) => {
-		for (const [id, timer] of Array.from(timers.entries())) {
-			if (timer.ms === ms) {
-				timers.delete(id);
-				timer.callback();
-			}
-		}
-	};
+	const runIdle = () => idle.splice(0).forEach(({ callback }) => callback());
 
-	return { w, fire, runTimers, injected, timerDelays: () => Array.from(timers.values()).map((t) => t.ms) };
+	return { w, fire, runIdle, injected, idleTimeouts: () => idle.map((entry) => entry.timeout) };
 }
 
 describe('gtmDelayedLoaderScript', () => {
-	test('queues dataLayer on parse and requests nothing before an interaction or the fallback', () => {
-		const { w, injected, timerDelays } = runLoader();
+	test('queues dataLayer on parse and requests nothing before load', () => {
+		const { w, injected, idleTimeouts } = runLoader();
 		expect(w.dataLayer).toEqual([expect.objectContaining({ event: 'gtm.js' })]);
 		expect(injected).toEqual([]);
-		expect(timerDelays()).toEqual([]); // the fallback only starts at `load`
+		expect(idleTimeouts()).toEqual([]);
 	});
 
-	test('a real interaction loads gtm.js in idle and marks the interaction flag', () => {
-		const { w, fire, runTimers, injected } = runLoader();
-		fire('pointerdown');
-		expect(w.__torraInteracted).toBe(1);
-		runTimers(0);
-		expect(injected).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-TEST123']);
-	});
-
-	test('without interaction, gtm.js loads 8 s after load without marking an interaction', () => {
-		const { w, fire, runTimers, injected, timerDelays } = runLoader();
+	test('loads gtm.js after load + idle (max 1 s) even without any interaction', () => {
+		const { w, fire, runIdle, injected, idleTimeouts } = runLoader();
 		fire('load');
-		expect(timerDelays()).toEqual([GTM_FALLBACK_AFTER_LOAD_MS]);
-		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
-		runTimers(0);
-		expect(injected).toHaveLength(1);
+		expect(idleTimeouts()).toEqual([GTM_IDLE_TIMEOUT_MS]);
+		expect(GTM_IDLE_TIMEOUT_MS).toBe(1_000);
+		runIdle();
+		expect(injected).toEqual([GTM_URL]);
 		// autoplay/chat (onFirstInteraction) keep waiting for a real interaction
 		expect(w.__torraInteracted).toBeUndefined();
 	});
 
-	test('a page that is already loaded schedules the fallback immediately', () => {
-		const { timerDelays } = runLoader('complete');
-		expect(timerDelays()).toEqual([GTM_FALLBACK_AFTER_LOAD_MS]);
+	test('a page that is already loaded schedules the idle injection immediately', () => {
+		const { idleTimeouts } = runLoader('complete');
+		expect(idleTimeouts()).toEqual([GTM_IDLE_TIMEOUT_MS]);
 	});
 
-	test('interaction and fallback together inject gtm.js only once', () => {
-		const { fire, runTimers, injected } = runLoader();
-		fire('scroll');
+	test('an interaction before load marks the flag but keeps gtm.js off the critical path until load', () => {
+		const { w, fire, injected } = runLoader();
+		fire('pointerdown');
+		expect(w.__torraInteracted).toBe(1);
+		expect(injected).toEqual([]);
 		fire('load');
-		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
-		runTimers(0);
+		expect(injected).toEqual([GTM_URL]);
+	});
+
+	test('an interaction after load injects gtm.js right away, only once', () => {
+		const { w, fire, runIdle, injected } = runLoader();
+		fire('load');
+		fire('scroll');
+		expect(w.__torraInteracted).toBe(1);
+		expect(injected).toEqual([GTM_URL]);
+		runIdle();
 		fire('touchstart');
-		runTimers(0);
 		expect(injected).toHaveLength(1);
 	});
 
 	test('loads gtm.js right away when the landing URL carries campaign params', () => {
 		for (const search of ['?utm_source=meta&utm_medium=cpc', '?gclid=abc', '?q=1&fbclid=x']) {
-			const { injected, timerDelays } = runLoader('loading', search);
-			expect(injected).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-TEST123']);
-			expect(timerDelays()).toEqual([]); // no idle wait, no 8 s fallback
+			const { injected } = runLoader('loading', search);
+			expect(injected).toEqual([GTM_URL]);
 		}
 
 		const organic = runLoader('loading', '?q=camiseta');
@@ -109,13 +93,18 @@ describe('gtmDelayedLoaderScript', () => {
 	});
 
 	test('a campaign entry still marks the interaction flag only on a real interaction, and never re-injects', () => {
-		const { w, fire, runTimers, injected } = runLoader('loading', '?utm_source=google');
+		const { w, fire, runIdle, injected } = runLoader('loading', '?utm_source=google');
 		expect(w.__torraInteracted).toBeUndefined();
 		fire('pointerdown');
 		expect(w.__torraInteracted).toBe(1);
 		fire('load');
-		runTimers(GTM_FALLBACK_AFTER_LOAD_MS);
-		runTimers(0);
+		runIdle();
 		expect(injected).toHaveLength(1);
+	});
+
+	test('the inline script no longer carries the old 8 s fallback', () => {
+		const script = gtmDelayedLoaderScript('GTM-PGVW3R29');
+		expect(script).toContain(`timeout:${GTM_IDLE_TIMEOUT_MS}`);
+		expect(script).not.toContain('8000');
 	});
 });

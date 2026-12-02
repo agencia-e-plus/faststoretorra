@@ -13,81 +13,46 @@
   "mode": "1920x350 | 570x650",
   "banners": [
     {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Calçados 2ª peça com 50% off_home-middle"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-16T11:59:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-23T11:59:00.000Z"
+      "__resolveType": "website/flags/multivariate.ts",
+      "variants": [
+        {
+          "value": {
+            "target": false,
+            "desktop": "https://decoims.com/lojastorra-2/2026/11/fc3d4553-2c48-4dcd-a13e-04d9db2d3cb7-1920x350px-full_middle-1.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/11/57050f5e-ece2-4339-a118-02431333d7ba-570x650px-mobile.jpg",
+            "alt": "Middle - Black Friday - Black Friday - Outlet até 70% Off + 20% 2 pç+ 30% 3 pç",
+            "matcherConfig": {
+              "matchers": [
+                {
+                  "start": "2026-11-27T13:31:00.000Z",
+                  "matcherType": "date",
+                  "end": "2026-11-30T11:59:00.000Z"
+                }
+              ]
+            },
+            "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
           },
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/black-friday$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/outlet$"
+          "rule": {
+            "__resolveType": "website/matchers/never.ts"
           }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/696c2638-8551-4210-89fa-8e80b94dc326-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/bc818b37-9cea-4523-b45d-e7fc2fe9c0ee-570x650px-mobile.jpg",
-      "href": "/6050?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-      "alt": "Calçados 2ª peça com 50% off"
+        }
+      ]
     },
     {
       "target": false,
-      "gaEvent": {
-        "promotionName": "Black Friday - Novidades Fem e Masc com 25% off_home-middle"
-      },
+      "desktop": "https://decoims.com/lojastorra-2/2026/11/f648e85f-d086-4344-96ef-15e26501189c-1920x350px-full_middle.png",
+      "mobile": "https://decoims.com/lojastorra-2/2026/11/7555e687-de81-4568-a0bc-05d3770e7f13-570x650px-mobile.png",
+      "alt": "NATAL - Sandálias e Rasteiras a partir de R$29,99",
       "matcherConfig": {
         "matchers": [
           {
-            "start": "2026-11-23T12:07:00.000Z",
+            "start": "2026-11-30T13:10:00.000Z",
             "matcherType": "date",
-            "end": "2026-11-30T11:59:00.000Z"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/black-friday$"
-          },
-          {
-            "matcherType": "url",
-            "urlRegex": "/outlet$"
+            "end": "2026-12-07T11:59:00.000Z"
           }
         ]
       },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/e518e68a-6d03-42f8-9a1b-f76ac2b7a1da-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/20e56f8e-67db-4424-9631-e7b4328876fd-570x650px-mobile.jpg",
-      "href": "/6068?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds",
-      "alt": "Black Friday - Novidades Fem e Masc com 25% off"
-    },
-    {
-      "target": false,
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/3e33a293-928f-46aa-818b-19125827fb5b-1920x350px-full_middle.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/44601bad-e1c2-4f32-b99d-a8442dd6581c-570x650px-mobile.jpg",
-      "alt": "Middle - Black Friday - Novidades Calçados com 30% off",
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-26T12:00:00.000Z",
-            "matcherType": "date",
-            "end": "2026-11-30T12:00:00.000Z"
-          }
-        ]
-      }
+      "href": "/calcados?category-1=Calcados&fuzzy=0&operator=and&subcategorias=sandalias&subcategorias=rasteirinhas&genero=feminino&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias%2Cgenero&sort=release_desc&page=0"
     }
   ],
   "interval": 0,
