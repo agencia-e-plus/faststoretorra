@@ -2,6 +2,7 @@ import { getProductPricing, productImageAlt, type Product } from '../../../../sd
 import { ZoomableImage } from '../../../ui/ZoomableImage';
 import { createCatalogImageLoader } from '../../../../utils/catalogImage';
 import { useId } from 'react';
+import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../../ui/Icon';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
@@ -44,11 +45,16 @@ const VirtualTryOnBadge = () => {
 						<stop offset="100%" stopColor="#a01fc1" />
 					</linearGradient>
 				</defs>
-				<path d="M19 8L20.5 4.5L22 8L25.5 9.5L22 11L20.5 14.5L19 11L15.5 9.5L19 8Z" transform="translate(-4, 0)" />
+				<path
+					d="M19 8L20.5 4.5L22 8L25.5 9.5L22 11L20.5 14.5L19 11L15.5 9.5L19 8Z"
+					transform="translate(-4, 0)"
+				/>
 				<path d="M9 13L11 8L13 13L18 15L13 17L11 22L9 17L4 15L9 13Z" />
 				<path d="M5 8L6.2 5L7.4 8L10.4 9.2L7.4 10.4L6.2 13.4L5 10.4L2 9.2L5 8Z" transform="translate(4, -3)" />
 			</svg>
-			<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">Provador Virtual</span>
+			<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">
+				Provador Virtual
+			</span>
 		</button>
 	);
 };
@@ -116,7 +122,16 @@ const MobileCarouselV2 = ({ product }: { product: Product }) => {
 	);
 };
 
-/** Galeria da Versão 2: grade de 2 colunas no desktop; carrossel próprio no mobile. */
+/**
+ * Colunas (de 6) de cada foto no desktop: 2 por linha; com 5 fotos fica 2 em cima e 3 embaixo,
+ * com 6 fotos 3 em cima e 3 embaixo.
+ */
+const gridSpan = (total: number, index: number) => {
+	if (total === 6 || (total === 5 && index >= 2)) return 'col-span-2';
+	return 'col-span-3';
+};
+
+/** Galeria da Versão 2: grade no desktop (ver `gridSpan`); carrossel próprio no mobile. */
 export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
@@ -129,11 +144,14 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 		<>
 			<MobileCarouselV2 product={product} />
 
-			<ul className="hidden w-full grid-cols-2 gap-1 lg:grid">
+			<ul className="hidden w-full grid-cols-6 gap-1 lg:grid">
 				{images.map((img, index) => (
 					<li
 						key={img.url ?? index}
-						className="relative overflow-hidden rounded bg-[#f5eeee]"
+						className={twMerge(
+							'relative overflow-hidden rounded bg-[#f5eeee]',
+							gridSpan(images.length, index),
+						)}
 						style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
 					>
 						{index === 0 && tryOn && <VirtualTryOnBadge />}
@@ -141,7 +159,7 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 						<ZoomableImage
 							className="h-full w-full object-cover"
 							loader={imageLoader}
-							sizes="(max-width: 1440px) 33vw, 480px"
+							sizes={gridSpan(images.length, index) === 'col-span-2' ? '22vw' : '33vw'}
 							src={img.url}
 							alt={productImageAlt(product, index)}
 							width={WIDTH}

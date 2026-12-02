@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Breadcrumb } from '../../common/breadcrumb';
 import { Button } from '../../ui/Button';
 import { Section } from '../../ui/Section';
@@ -38,6 +38,34 @@ function useResetPdpScroll(productKey: string | undefined) {
 	}, [productKey]);
 }
 
+/** Distância do topo da coluna fixa da v2 (cabeçalho compacto + respiro). */
+const STICKY_TOP = 100;
+
+/**
+ * Coluna de informações da v2 fixa durante o scroll e parando no fim da galeria.
+ * Quando ela é mais alta que a tela, o `top` fica negativo: rola até mostrar o fim e então fixa.
+ */
+function useStickyTop(enabled: boolean) {
+	const ref = useRef<HTMLDivElement>(null);
+	const [top, setTop] = useState(STICKY_TOP);
+
+	useEffect(() => {
+		const element = ref.current;
+		if (!enabled || !element) return;
+		const update = () => setTop(Math.min(STICKY_TOP, window.innerHeight - element.offsetHeight - 16));
+		update();
+		const observer = new ResizeObserver(update);
+		observer.observe(element);
+		window.addEventListener('resize', update);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener('resize', update);
+		};
+	}, [enabled]);
+
+	return { ref, top };
+}
+
 export const ProductDetails = (props: ProductDetailsProps) => {
 	const {
 		sectionProps,
@@ -56,6 +84,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 	const breadcrumbList = useBreadcrumb();
 	const productKey = product?.isVariantOf?.productGroupID ?? product?.id;
 	useResetPdpScroll(productKey);
+	const sticky = useStickyTop(isV2 && Boolean(product));
 	// Alimenta a Vitrine Personalizada (produtos mais visitados pelo usuário).
 	useEffect(() => trackProductView(product?.isVariantOf?.productGroupID), [product?.isVariantOf?.productGroupID]);
 	// Terminou o carregamento e, mesmo assim, o produto não foi encontrado
@@ -66,7 +95,10 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 			{wasNotFound ? (
 				<NotFound />
 			) : (
-				<div data-show-skeleton={isLoading} className="container-center px-4 pb-8">
+				<div
+					data-show-skeleton={isLoading}
+					className={isV2 ? 'w-full px-4 pb-8 lg:px-14' : 'container-center px-4 pb-8'}
+				>
 					{product && (
 						<>
 							<div className="mt-2 mb-2 lg:mt-0 lg:mb-0">
@@ -74,11 +106,15 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 							</div>
 
 							{isV2 ? (
-								<div className="mt-4 flex flex-col items-start gap-x-6 gap-y-6 lg:flex-row">
-									<div className="w-full lg:flex-1">
+								<div className="mt-4 flex flex-col items-start gap-x-10 gap-y-6 lg:flex-row">
+									<div className="w-full lg:min-w-0 lg:flex-1">
 										<ProductDetailsGalleryV2 product={product} />
 									</div>
-									<div className="flex w-full flex-col lg:sticky lg:top-25 lg:w-[392px] lg:shrink-0">
+									<div
+										ref={sticky.ref}
+										style={{ top: sticky.top }}
+										className="flex w-full flex-col lg:sticky lg:w-[460px] lg:shrink-0"
+									>
 										<ProductDetailsInfo
 											pdpPriceBanners={pdpPriceBanners}
 											shippingTexts={shippingTexts}

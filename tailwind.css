@@ -1060,3 +1060,54 @@ body {
 		margin-bottom: var(--section-mb-desktop, 0px);
 	}
 }
+
+/*
+ * PDP Versão 2: o `main` da FastStore tem `overflow: hidden`, que impede o `position: sticky`
+ * da coluna de informações. `clip` recorta igual, mas não cria contêiner de rolagem.
+ */
+main:has([data-pdp-layout='v2']) {
+	overflow: clip;
+}
+
+/*
+ * Scripts de terceiros colocam `overflow: hidden` inline no `body` da PDP, o que também quebra o sticky.
+ * Como quem rola a página é o `html`, `clip` no `body` não muda a rolagem, só preserva o sticky.
+ */
+@media (min-width: 1024px) {
+	body:has([data-pdp-layout='v2']) {
+		overflow: clip !important;
+	}
+}
+
+/* PDP Versão 2: botões injetados pela Sizebay em formato pílula (o CSS deles vem de fora, por isso o !important). */
+[data-pdp-layout='v2'] #szb-container .szb-vfr-btns {
+	gap: 12px !important;
+	width: 100% !important;
+}
+
+[data-pdp-layout='v2'] #szb-container #szb-vfr-button,
+[data-pdp-layout='v2'] #szb-container #szb-measurements-button {
+	flex: 1 1 0 !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	height: 46px !important;
+	padding: 0 12px !important;
+	border: 1px solid #e3e3e3 !important;
+	border-radius: 9999px !important;
+	background: #fff !important;
+	color: #1d1d1d !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+}
+
+[data-pdp-layout='v2'] #szb-container #szb-vfr-button .div-novo {
+	left: auto !important;
+	right: 24px !important;
+	top: -10px !important;
+	width: 32px !important;
+	height: 18px !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 4px !important;
+}

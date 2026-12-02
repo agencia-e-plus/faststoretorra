@@ -12,6 +12,8 @@ import type { ShippingSla } from '@faststore/core/api';
 
 const COUNTRY = 'BRA';
 
+const roundedButton = 'h-12! max-w-[164px] shrink-0 rounded-r-full bg-[#222] text-base';
+
 export type { ShippingTexts, ShippingSimulatorProps } from './types';
 
 export const ShippingSimulator = ({
@@ -19,6 +21,7 @@ export const ShippingSimulator = ({
 	variant = 'open',
 	renderOnlyShipping,
 	showMethods = true,
+	rounded = false,
 }: ShippingSimulatorProps) => {
 	const resolvedTexts = { ...DEFAULT_SHIPPING_TEXTS, ...texts };
 	const { selectedSkuId, product } = usePDPContext();
@@ -126,6 +129,7 @@ export const ShippingSimulator = ({
 				<div
 					className={twMerge(
 						variantOpenAndClosed && 'flex w-full gap-x-2',
+						rounded && 'gap-x-0',
 						variant === 'closed' && !isFormVisible && 'hidden',
 					)}
 				>
@@ -148,6 +152,7 @@ export const ShippingSimulator = ({
 								'cep-input placeholder:text-neutral-3 h-11 w-full bg-transparent px-5 text-sm text-[#9C9C9C] outline-none',
 								'border outline-offset-2 focus-within:outline-2 focus-within:outline-[#707070]',
 								errorMessage ? 'border-red-500' : 'border-neutral-4',
+								rounded && 'h-12 rounded-l-full border-r-0 px-6',
 							)}
 							placeholder={resolvedTexts.placeholder}
 							value={postalCode}
@@ -168,6 +173,7 @@ export const ShippingSimulator = ({
 							className={twMerge(
 								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-[100px] font-bold text-white transition-colors',
 								variantOpenAndClosed && 'h-10!',
+								rounded && roundedButton,
 							)}
 						>
 							{resolvedTexts.button}
@@ -179,6 +185,7 @@ export const ShippingSimulator = ({
 							className={twMerge(
 								'cep-simular bg-neutral-1 hover:bg-neutral-0 h-10 w-full max-w-[100px] font-bold text-white transition-colors',
 								variantOpenAndClosed && 'h-10!',
+								rounded && roundedButton,
 							)}
 							onClick={handleClear}
 						>
@@ -192,7 +199,10 @@ export const ShippingSimulator = ({
 				{resolvedTexts.dontKnowCEP && (
 					<a
 						href="https://buscacepinter.correios.com.br/app/endereco/index.php"
-						className="text-neutral-1 mt-1 ml-auto flex items-center gap-x-1.5 text-xs font-bold italic underline underline-offset-4"
+						className={twMerge(
+							'text-neutral-1 mt-1 ml-auto flex items-center gap-x-1.5 text-xs font-bold italic underline underline-offset-4',
+							rounded && 'mt-2 justify-end',
+						)}
 						target="_blank"
 						rel="noreferrer"
 					>
