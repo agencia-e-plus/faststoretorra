@@ -127,11 +127,10 @@
           "marginBottom": "0px"
         }
       },
-      "mode": "1920x350 | 570x650",
+      "mode": "1920x350 | 720x750",
       "groups": [
         {
           "preload": false,
-          "interval": 5,
           "matcherConfig": {
             "matchers": []
           },
@@ -139,15 +138,16 @@
           "images": [
             {
               "target": false,
-              "desktop": "https://decoims.com/lojastorra-2/2026/11/5fd7c94a-90c6-4b8e-815b-6164f8eea67d-1920x150px-copiar.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/11/19c2d630-987b-4067-b6cb-ecb9cb7c57ac-570x250px-mob.jpg",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/afca9f48-337b-4209-b9f3-ae235c670660-5fd7c94a-90c6-4b8e-815b-6164f8eea67d-1920x150px-copiar.avif",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/493b2580-7dfc-401c-a09a-8077091bf3ce-19c2d630-987b-4067-b6cb-ecb9cb7c57ac-570x250px-mob.avif",
               "alt": "Chinelos - a partir de R$16,99",
               "href": "/calcados?category-1=calcados&fuzzy=0&operator=and&subcategorias=chinelos&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
               "gaEvent": {
                 "promotionName": "LP_Verao-Chinelos - a partir de R$16,99"
               }
             }
-          ]
+          ],
+          "interval": 0
         }
       ]
     },
