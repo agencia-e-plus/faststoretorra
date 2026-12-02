@@ -12,6 +12,7 @@ import { formatPrice } from '../../../sdk/format';
 import { PaymentMethods } from './payment-methods';
 import { Matchable } from '../../../sdk/matcher';
 import { Props as ImageProps } from '../../ui/Image';
+import type { ProductCardSeal } from '../../common/product-card/seal';
 import WishlistButton from '../../common/wishlist/WishlistButton';
 import { Similars } from './similars';
 import { OutOfStock } from './out-of-stock';
@@ -45,6 +46,33 @@ export interface ProductDetailsInfoProps {
 	/** `false` até o sorteio do teste A/B rodar no client; segura o `view_item`. */
 	layoutReady?: boolean;
 }
+
+const Seals = ({ seals, rounded = false }: { seals: ProductCardSeal[]; rounded?: boolean }) => (
+	<ul className="flex items-center gap-x-1.5">
+		{seals.map(({ label, image, bgColor, color, size }) => {
+			const s = size?.split('x');
+			return (
+				<li
+					className={twMerge(
+						'grid max-w-[200px] place-content-center px-2 text-xs leading-none font-bold',
+						rounded && 'overflow-hidden rounded-full',
+						!image && 'max-w-fit px-2.5 py-1.5',
+					)}
+					style={{
+						backgroundColor: bgColor ?? '#ffffff',
+						color: color ?? '#171843',
+						backgroundRepeat: 'no-repeat',
+						backgroundSize: '100% 100%',
+						width: image && s?.[0] && `${s[0]}px`,
+						height: image && s?.[1] && `${s[1]}px`,
+					}}
+				>
+					<span>{image ? <img src={image} alt="" /> : label}</span>
+				</li>
+			);
+		})}
+	</ul>
+);
 
 /**
  * Coluna de informações da PDP (paridade com Deco `ProductInfo.tsx`).
@@ -90,65 +118,55 @@ export const ProductDetailsInfo = ({
 
 	const isKitLook = isKitLookProduct(product);
 
-	return (
-		<div className="flex max-w-[392px] flex-col lg:w-[392px]">
-			{/* <PDPTimer /> */}
-			<div className="flex items-center">
-				{/* Seals & Name */}
-				{filteredSeals.length > 0 ? (
-					<ul className="flex items-center gap-x-1.5">
-						{filteredSeals.map(({ label, image, bgColor, color, size }) => {
-							const s = size?.split('x');
-							return (
-								<li
-									className={twMerge(
-										'grid max-w-[200px] place-content-center px-2 text-xs leading-none font-bold',
-										isV2 && 'overflow-hidden rounded-full',
-										!image && 'max-w-fit px-2.5 py-1.5',
-									)}
-									style={{
-										backgroundColor: bgColor ?? '#ffffff',
-										color: color ?? '#171843',
-										backgroundRepeat: 'no-repeat',
-										backgroundSize: '100% 100%',
-										width: image && s?.[0] && `${s[0]}px`,
-										height: image && s?.[1] && `${s[1]}px`,
-									}}
-								>
-									<span>{image ? <img src={image} alt="" /> : label}</span>
-								</li>
-							);
-						})}
-					</ul>
-				) : isV2 ? null : (
-					<h1 className="mb-1" id="product-name">
-						<span className="text-neutral-0 text-2xl font-bold">{name}</span>
-					</h1>
-				)}
+	const wishlistButton = (
+		<WishlistButton
+			productID={product.sku}
+			productGroupID={product.isVariantOf.productGroupID}
+			onProductAdded={() =>
+				sendAddToWishlistEvent({
+					product,
+					selectedSkuId: selectedSkuId ?? undefined,
+					categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
+				})
+			}
+		/>
+	);
 
-				{/* WishlistButton */}
-				<div className="ml-auto">
-					<WishlistButton
-						productID={product.sku}
-						productGroupID={product.isVariantOf.productGroupID}
-						onProductAdded={() =>
-							sendAddToWishlistEvent({
-								product,
-								selectedSkuId: selectedSkuId ?? undefined,
-								categories: getCategoriesFromBreadcrumb({ breadcrumbList, cutLastLevel: true }),
-							})
-						}
-					/>
+	return (
+		<div className={twMerge('flex max-w-[392px] flex-col lg:w-[392px]', isV2 && 'max-w-none lg:w-full')}>
+			{/* <PDPTimer /> */}
+			{isV2 ? (
+				// Selos e nome ocupam ~90% da largura, com o favorito ao lado; sem selos o nome sobe.
+				<div className="flex items-start gap-x-3">
+					<div className="flex w-[90%] flex-col gap-y-2">
+						{filteredSeals.length > 0 && <Seals seals={filteredSeals} rounded />}
+						<h1 id="product-name">
+							<span className="text-neutral-0 text-lg leading-tight font-bold">{name}</span>
+						</h1>
+					</div>
+					<div className="ml-auto shrink-0">{wishlistButton}</div>
 				</div>
-			</div>
+			) : (
+				<div className="flex items-center">
+					{/* Seals & Name */}
+					{filteredSeals.length > 0 ? (
+						<Seals seals={filteredSeals} />
+					) : (
+						<h1 className="mb-1" id="product-name">
+							<span className="text-neutral-0 text-2xl font-bold">{name}</span>
+						</h1>
+					)}
+
+					{/* WishlistButton */}
+					<div className="ml-auto">{wishlistButton}</div>
+				</div>
+			)}
 
 			{/* Code and name */}
-			<div className="mt-4 mb-3 sm:mt-0">
-				{(filteredSeals.length > 0 || isV2) && (
-					<h1 className={twMerge('mb-1', isV2 && 'mt-2')} id="product-name">
-						<span className={twMerge('text-neutral-0 text-2xl font-bold', isV2 && 'text-lg leading-tight')}>
-							{name}
-						</span>
+			<div className={twMerge('mt-4 mb-3 sm:mt-0', isV2 && 'mt-1 sm:mt-1')}>
+				{!isV2 && filteredSeals.length > 0 && (
+					<h1 className="mb-1" id="product-name">
+						<span className="text-neutral-0 text-2xl font-bold">{name}</span>
 					</h1>
 				)}
 
@@ -239,7 +257,7 @@ export const ProductDetailsInfo = ({
 			{isKitLook && <KitLook />}
 
 			{/* Other colors */}
-			{!isKitLook && <Similars product={product} />}
+			{!isKitLook && <Similars product={product} rounded={isV2} />}
 
 			{/* Sku Selector */}
 			<div className="mt-4 mb-4 sm:mb-6">
@@ -300,6 +318,7 @@ export const ProductDetailsInfo = ({
 
 			{!isUnavailable && (
 				<ShippingSimulator
+					rounded={isV2}
 					texts={shippingTexts}
 					variant={shippingVariant}
 					renderOnlyShipping={renderOnlyShipping}

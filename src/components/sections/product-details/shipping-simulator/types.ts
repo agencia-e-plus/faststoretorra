@@ -10,6 +10,8 @@ export interface ShippingSimulatorProps {
 	variant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
 	showMethods?: boolean;
+	/** Campo e botão unidos em formato pílula (PDP Versão 2). */
+	rounded?: boolean;
 }
 
 export const DEFAULT_SHIPPING_TEXTS: ShippingTexts = {

@@ -9,9 +9,11 @@ import { SliderJS } from '../../../ui/slider/SliderJS';
 
 export type SimilarsProps = {
 	product: Product;
+	/** Miniaturas com cantos arredondados (PDP Versão 2). */
+	rounded?: boolean;
 };
 
-export const Similars = ({ product }: SimilarsProps) => {
+export const Similars = ({ product, rounded = false }: SimilarsProps) => {
 	const id = useId();
 	const { products: similars, isLoading } = useCrossSellingProducts('similars', product);
 
@@ -49,7 +51,11 @@ export const Similars = ({ product }: SimilarsProps) => {
 									<Image
 										data-selected={isCurrentProduct ? '' : undefined}
 										alt={similar.isVariantOf.name}
-										className="border-primary-700 data-selected:border"
+										className={
+											rounded
+												? 'data-selected:border-primary-700 rounded-lg border border-transparent'
+												: 'border-primary-700 data-selected:border'
+										}
 										src={image.url}
 										width={58}
 										height={72}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { twMerge } from 'tailwind-merge';
-import type { Product } from '../../../../sdk/vtex/product';
+import { getProductProperties, type Product } from '../../../../sdk/vtex/product';
 import { RichText } from '../../../ui/RichText';
 import { Icon } from '../../../ui/Icon';
 
@@ -9,10 +9,10 @@ type TabId = 'description' | 'dimension' | 'about';
 const DIMENSION_RE = /dimens|altura|largura|comprimento|profundidade|peso|medida/i;
 const ABOUT_RE = /tudo sobre/i;
 
-const TabIcon = ({ id }: { id: TabId }) => {
+const TabIcon = ({ id, size = 18 }: { id: TabId; size?: number }) => {
 	const common = {
-		width: 18,
-		height: 18,
+		width: size,
+		height: size,
 		viewBox: '0 0 24 24',
 		fill: 'none',
 		stroke: 'currentColor',
@@ -22,7 +22,7 @@ const TabIcon = ({ id }: { id: TabId }) => {
 	if (id === 'description')
 		return (
 			<svg {...common}>
-				<path d="M4 6h16M4 10h16M4 14h16M4 18h10" strokeLinecap="round" />
+				<path d="M3 6h18M3 10h18M3 14h18M3 18h12" strokeLinecap="round" />
 			</svg>
 		);
 	if (id === 'dimension')
@@ -33,8 +33,10 @@ const TabIcon = ({ id }: { id: TabId }) => {
 			</svg>
 		);
 	return (
-		<svg {...common}>
-			<path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z" />
+		<svg {...common} fill="currentColor" stroke="none">
+			<path d="M10 7l1.4 4.1L15.5 12.5l-4.1 1.4L10 18l-1.4-4.1L4.5 12.5l4.1-1.4z" />
+			<path d="M17.5 2.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+			<path d="M18 15l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" />
 		</svg>
 	);
 };
@@ -46,6 +48,8 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 	const [openItem, setOpenItem] = useState<TabId | null>('description');
 	const properties = product.additionalProperty ?? [];
 	const dimensions = properties.filter(({ name }) => DIMENSION_RE.test(name ?? ''));
+	// "Tudo sobre a Peça" vem da especificação "Descrição IA" do cadastro do produto na VTEX.
+	const [aiDescription] = getProductProperties(product, { ai: 'Descrição IA' }).ai;
 	const about = properties.find(({ name }) => ABOUT_RE.test(name ?? ''))?.value;
 
 	const tabs: { id: TabId; label: string; mobileLabel: string }[] = [
@@ -60,11 +64,11 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 				<>
 					<div
 						data-expanded={isExpanded ? '' : undefined}
-						className="relative max-h-24 overflow-hidden data-expanded:max-h-fit"
+						className="relative max-h-36 overflow-hidden data-expanded:max-h-fit"
 					>
 						<RichText
 							content={product.description}
-							className="prose font-tt-norms text-neutral-1 text-xs leading-tight [&_p:empty]:h-[1lh]"
+							className="prose font-tt-norms text-neutral-1 text-sm leading-snug [&_p:empty]:h-[1lh]"
 						/>
 						{!isExpanded && (
 							<div className="pointer-events-none absolute bottom-0 left-0 h-10 w-full bg-linear-to-t from-white to-transparent" />
@@ -74,7 +78,7 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 						type="button"
 						aria-expanded={isExpanded}
 						onClick={() => setIsExpanded(!isExpanded)}
-						className="text-primary-700 mt-2 inline-flex items-center gap-1 text-xs font-semibold"
+						className="text-primary-700 mt-3 inline-flex items-center gap-2 text-sm font-semibold"
 					>
 						<span className="underline">{isExpanded ? 'Ver menos' : 'Ver mais'}</span>
 						<Icon id={isExpanded ? 'DescChevronUp' : 'DescChevronDown'} width={13} height={7} />
@@ -84,7 +88,7 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 
 		if (id === 'dimension')
 			return dimensions.length > 0 ? (
-				<ul className="text-neutral-1 flex flex-col gap-1 text-xs">
+				<ul className="text-neutral-1 flex flex-col gap-1 text-sm">
 					{dimensions.map(({ name, value }) => (
 						<li key={`${name}-${value}`}>
 							<strong>{name}:</strong> {value}
@@ -92,21 +96,41 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 					))}
 				</ul>
 			) : (
-				<p className="text-neutral-2 text-xs">Informações de dimensão indisponíveis para este produto.</p>
+				<button
+					type="button"
+					// Abre a tabela de medidas da Sizebay (botão injetado pelo script deles na PDP).
+					onClick={() => document.getElementById('szb-measurements-button')?.click()}
+					className="text-neutral-1 hover:text-primary-700 text-left text-sm underline underline-offset-2"
+				>
+					Informações de dimensão indisponíveis para esse produto, clique e veja a tabela de medidas.
+				</button>
+			);
+
+		if (aiDescription)
+			return (
+				<div className="text-neutral-1 flex flex-col gap-3 text-sm leading-snug">
+					{aiDescription
+						.split(/\n\s*\n/)
+						.map((paragraph) => paragraph.trim())
+						.filter(Boolean)
+						.map((paragraph, index) => (
+							<p key={index}>{paragraph}</p>
+						))}
+				</div>
 			);
 
 		return about ? (
-			<RichText content={about} className="prose text-neutral-1 text-xs leading-tight" />
+			<RichText content={about} className="prose text-neutral-1 text-sm leading-tight" />
 		) : (
-			<p className="text-neutral-2 text-xs">Em breve, mais informações sobre esta peça.</p>
+			<p className="text-neutral-2 text-sm">Em breve, mais informações sobre esta peça.</p>
 		);
 	};
 
 	return (
 		<>
 			{/* Desktop: abas */}
-			<div className="border-neutral-4 mt-6 hidden rounded border lg:block">
-				<div role="tablist" className="border-neutral-4 flex border-b">
+			<div className="border-neutral-4 mt-6 hidden overflow-hidden rounded-lg border lg:block">
+				<div role="tablist" className="border-neutral-4 divide-neutral-4 flex divide-x border-b">
 					{tabs.map(({ id, label }) => (
 						<button
 							key={id}
@@ -115,17 +139,17 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 							aria-selected={active === id}
 							onClick={() => setActive(id)}
 							className={twMerge(
-								'text-neutral-1 flex flex-1 items-center justify-center gap-1.5 px-2 py-2.5 text-xs whitespace-nowrap transition-colors',
-								active === id && 'text-primary-700 border-primary-700 -mb-px border-b-2 font-semibold',
+								'text-neutral-0 flex flex-1 items-center justify-center gap-2 px-3 py-3 text-sm whitespace-nowrap transition-colors',
+								active === id && 'text-primary-700 shadow-[inset_0_-2px_0_0_currentColor]',
 							)}
 						>
-							<TabIcon id={id} />
+							<TabIcon id={id} size={22} />
 							{label}
 						</button>
 					))}
 				</div>
 
-				<div role="tabpanel" className="p-3">
+				<div role="tabpanel" className="px-5 py-4">
 					{renderPanel(active)}
 				</div>
 			</div>

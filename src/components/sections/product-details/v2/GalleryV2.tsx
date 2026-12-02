@@ -2,6 +2,7 @@ import { getProductPricing, productImageAlt, type Product } from '../../../../sd
 import { ZoomableImage } from '../../../ui/ZoomableImage';
 import { createCatalogImageLoader } from '../../../../utils/catalogImage';
 import { useId } from 'react';
+import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../../ui/Icon';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
@@ -116,7 +117,16 @@ const MobileCarouselV2 = ({ product }: { product: Product }) => {
 	);
 };
 
-/** Galeria da Versão 2: grade de 2 colunas no desktop; carrossel próprio no mobile. */
+/**
+ * Colunas (de 6) de cada foto no desktop: 2 por linha; com 5 fotos fica 2 em cima e 3 embaixo,
+ * com 6 fotos 3 em cima e 3 embaixo.
+ */
+const gridSpan = (total: number, index: number) => {
+	if (total === 6 || (total === 5 && index >= 2)) return 'col-span-2';
+	return 'col-span-3';
+};
+
+/** Galeria da Versão 2: grade no desktop (ver `gridSpan`); carrossel próprio no mobile. */
 export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
@@ -129,11 +139,11 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 		<>
 			<MobileCarouselV2 product={product} />
 
-			<ul className="hidden w-full grid-cols-2 gap-1 lg:grid">
+			<ul className="hidden w-full grid-cols-6 gap-1 lg:grid">
 				{images.map((img, index) => (
 					<li
 						key={img.url ?? index}
-						className="relative overflow-hidden rounded bg-[#f5eeee]"
+						className={twMerge('relative overflow-hidden rounded bg-[#f5eeee]', gridSpan(images.length, index))}
 						style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
 					>
 						{index === 0 && tryOn && <VirtualTryOnBadge />}
@@ -141,7 +151,7 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 						<ZoomableImage
 							className="h-full w-full object-cover"
 							loader={imageLoader}
-							sizes="(max-width: 1440px) 33vw, 480px"
+							sizes={gridSpan(images.length, index) === 'col-span-2' ? '22vw' : '33vw'}
 							src={img.url}
 							alt={productImageAlt(product, index)}
 							width={WIDTH}
