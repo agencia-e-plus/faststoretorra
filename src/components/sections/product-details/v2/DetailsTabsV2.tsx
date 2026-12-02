@@ -167,7 +167,7 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 			</div>
 
 			{/* Mobile: acordeão (Figma 903-970) */}
-			<div className="border-neutral-4 mt-6 divide-neutral-4 divide-y rounded-lg border px-4 lg:hidden">
+			<div className="border-neutral-4 divide-neutral-4 mt-6 divide-y rounded-lg border px-4 lg:hidden">
 				{tabs.map(({ id, mobileLabel }) => {
 					const isOpen = openItem === id;
 					return (

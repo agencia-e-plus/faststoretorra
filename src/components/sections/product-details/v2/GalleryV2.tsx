@@ -45,11 +45,16 @@ const VirtualTryOnBadge = () => {
 						<stop offset="100%" stopColor="#a01fc1" />
 					</linearGradient>
 				</defs>
-				<path d="M19 8L20.5 4.5L22 8L25.5 9.5L22 11L20.5 14.5L19 11L15.5 9.5L19 8Z" transform="translate(-4, 0)" />
+				<path
+					d="M19 8L20.5 4.5L22 8L25.5 9.5L22 11L20.5 14.5L19 11L15.5 9.5L19 8Z"
+					transform="translate(-4, 0)"
+				/>
 				<path d="M9 13L11 8L13 13L18 15L13 17L11 22L9 17L4 15L9 13Z" />
 				<path d="M5 8L6.2 5L7.4 8L10.4 9.2L7.4 10.4L6.2 13.4L5 10.4L2 9.2L5 8Z" transform="translate(4, -3)" />
 			</svg>
-			<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">Provador Virtual</span>
+			<span className="bg-gradient-to-r from-[#ff5101] to-[#a01fc1] bg-clip-text text-transparent">
+				Provador Virtual
+			</span>
 		</button>
 	);
 };
@@ -143,7 +148,10 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 				{images.map((img, index) => (
 					<li
 						key={img.url ?? index}
-						className={twMerge('relative overflow-hidden rounded bg-[#f5eeee]', gridSpan(images.length, index))}
+						className={twMerge(
+							'relative overflow-hidden rounded bg-[#f5eeee]',
+							gridSpan(images.length, index),
+						)}
 						style={{ aspectRatio: `${WIDTH} / ${HEIGHT}` }}
 					>
 						{index === 0 && tryOn && <VirtualTryOnBadge />}
