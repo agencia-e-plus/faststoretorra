@@ -53,7 +53,7 @@
         ]
       },
       "label": "/feminino/casacos-e-jaquetas",
-      "title": "Jaquetas e Casacos Femininos em Oferta | Lojas Torra",
+      "title": "Casacos e Jaquetas Femininas",
       "description": ""
     },
     {
@@ -304,7 +304,7 @@
         ]
       },
       "label": "/masculino",
-      "title": "Roupas Masculinas: Camisetas, Calças, Bermudas e Mais | Torra",
+      "title": "Roupas Masculinas: Calça, Camisetas e mais",
       "description": ""
     },
     {
@@ -329,7 +329,7 @@
         ]
       },
       "label": "/masculino/casacos-e-jaquetas",
-      "title": "Jaquetas e Casacos Masculinos em Oferta | Lojas Torra"
+      "title": "Jaquetas e Casacos Masculinos"
     },
     {
       "matcherConfig": {
@@ -341,7 +341,7 @@
         ]
       },
       "label": "/masculino/sueteres-e-tricos",
-      "title": "Suéter e Tricô Masculino em Oferta | Lojas Torra"
+      "title": "Suéteres e Tricôs Masculinos"
     },
     {
       "matcherConfig": {
@@ -748,7 +748,7 @@
         ]
       },
       "label": "/infantil",
-      "title": "Roupa infantil: Calça, vestido e moda praia | Lojas Torra",
+      "title": "Roupa infantil para meninas e meninos",
       "description": "<p></p><p></p>"
     },
     {
@@ -761,7 +761,7 @@
         ]
       },
       "label": "/infantil/bebe-menina--0---3-anos-",
-      "title": "Roupas Confortáveis para Bebê Menina de 0 a 3 Anos",
+      "title": "Roupas para Bebê Menina 0-3 Anos",
       "description": "<p></p><p></p>"
     },
     {
@@ -774,7 +774,7 @@
         ]
       },
       "label": "/infantil/bebe-menina--0---3-anos-/moletons",
-      "title": "Moletons para Bebê Menina: Conforto e Proteção | Lojas Torra",
+      "title": "Moletons e Blusões para Bebê Menina",
       "description": "<p></p><p></p>"
     },
     {
@@ -826,7 +826,7 @@
         ]
       },
       "label": "/infantil/bebe-menina--0---3-anos-/conjuntos",
-      "title": "Conjuntos para Bebê Menina 0-3 Anos | Lojas Torra",
+      "title": "Conjuntos Bebê Menina 0-3 Anos",
       "description": ""
     },
     {
@@ -839,7 +839,7 @@
         ]
       },
       "label": "/infantil/bebe-menina--0---3-anos-/vestidos-e-macacoes",
-      "title": "Vestidos Bebê Menina de 0 a 3 anos",
+      "title": "Vestidos para Bebê Menina",
       "description": ""
     },
     {
@@ -904,7 +904,7 @@
         ]
       },
       "label": "/infantil/bebe-menino--0---3-anos-",
-      "title": "Roupas de Bebê Menino Confortáveis | Lojas Torra",
+      "title": "Roupas para Bebê Menino",
       "description": ""
     },
     {
@@ -917,7 +917,7 @@
         ]
       },
       "label": "/infantil/bebe-menino--0---3-anos-/moletons",
-      "title": "Moletom para Bebê Menino: Conforto e Proteção  | Lojas Torra",
+      "title": "Moletons para Bebê Menino de 0-3 anos",
       "description": ""
     },
     {
@@ -943,7 +943,7 @@
         ]
       },
       "label": "/infantil/bebe-menino--0---3-anos-/casacos-e-jaquetas",
-      "title": "Casacos e Jaquetas para Bebê Menino até 3 Anos | Lojas Torra",
+      "title": "Casacos e Jaquetas para Bebê Menino",
       "description": ""
     },
     {
@@ -982,7 +982,7 @@
         ]
       },
       "label": "/infantil/bebe-menino--0---3-anos-/conjuntos",
-      "title": "Conjuntos para Bebê Menino: Conforto e Praticidade | Lojas Torra",
+      "title": "Conjuntos para Bebê Menino",
       "description": ""
     },
     {
@@ -1073,7 +1073,7 @@
         ]
       },
       "label": "/infantil/meninas--4---8-anos-",
-      "title": "Roupas Infantis Meninas 4 a 8 Anos | Lojas Torra",
+      "title": "Roupas para Meninas de 4 a 8 Anos",
       "description": ""
     },
     {
@@ -1086,7 +1086,7 @@
         ]
       },
       "label": "/infantil/meninas--4---8-anos-/moletons",
-      "title": "Moletom Infantil Menina Lojas Torra: Blusões e Conjuntos",
+      "title": "Moletons Infantis para Meninas de 4 a 8 anos",
       "description": ""
     },
     {
@@ -1099,7 +1099,7 @@
         ]
       },
       "label": "/infantil/meninas--4---8-anos-/casacos-e-jaquetas",
-      "title": "Casacos e Jaquetas Infantis Meninas | Lojas Torra",
+      "title": "Casacos e Jaquetas para Meninas 4-8 Anos",
       "description": ""
     },
     {
@@ -1164,7 +1164,7 @@
         ]
       },
       "label": "/infantil/meninas--4---8-anos-/conjuntos",
-      "title": "Conjuntos Infantis Meninas na Lojas Torra",
+      "title": "Conjuntos Infantis de Verão e Inverno para Meninas",
       "description": ""
     },
     {
@@ -1177,7 +1177,7 @@
         ]
       },
       "label": "/infantil/meninas--4---8-anos-/vestidos-e-macacoes",
-      "title": "Vestidos e Macacões Infantis para Meninas: Conforto e Estilo",
+      "title": "Vestidos Infantis para Meninas",
       "description": ""
     },
     {
@@ -1242,7 +1242,7 @@
         ]
       },
       "label": "/infantil/meninos--4---8-anos-/moletons",
-      "title": "Moletons Infantis Meninos | Compre em Oferta",
+      "title": "Moletons Infantis Para Meninos",
       "description": ""
     },
     {
@@ -1307,7 +1307,7 @@
         ]
       },
       "label": "/infantil/meninos--4---8-anos-/conjuntos",
-      "title": "Conjuntos infantis para meninos 4 a 8 anos | Lojas Torra",
+      "title": "Conjuntos Infantis Meninos 4 a 8 Anos",
       "description": ""
     },
     {
@@ -1346,7 +1346,7 @@
         ]
       },
       "label": "/infantil/meninos--4---8-anos-/casacos-e-jaquetas",
-      "title": "Casacos e Jaquetas Infantis Para Meninos | Lojas Torra",
+      "title": "Casacos e Jaquetas para Meninos",
       "description": ""
     },
     {
@@ -1398,7 +1398,7 @@
         ]
       },
       "label": "/infantil/juvenil-feminino--10---16-anos-",
-      "title": "Moda Juvenil Feminina: Vestidos, Blusas e Calças em Alta | Lojas Torra",
+      "title": "Roupas Juvenis Para Meninas",
       "description": ""
     },
     {
@@ -1515,7 +1515,7 @@
         ]
       },
       "label": "/infantil/juvenil-masculino--10---16-anos-",
-      "title": "Moda Juvenil Para Menino: Atitude e Conforto | Lojas Torra ",
+      "title": "Roupas Juvenis para Meninos",
       "description": ""
     },
     {
@@ -1528,7 +1528,7 @@
         ]
       },
       "label": "/infantil/juvenil-masculino--10---16-anos-/moletons",
-      "title": "Moletom Juvenil Para Menino: Conforto e Atitude| Lojas Torra",
+      "title": "Moletons Juvenis para Menino",
       "description": ""
     },
     {
@@ -1606,7 +1606,7 @@
         ]
       },
       "label": "/infantil/juvenil-masculino--10---16-anos-/casacos-e-jaquetas",
-      "title": "Casacos e Jaquetas Juvenis: Atitude e Conforto | Lojas Torra",
+      "title": "Casacos e Jaquetas Juvenil para Meninos",
       "description": ""
     },
     {
@@ -1619,7 +1619,7 @@
         ]
       },
       "label": "/plus-size",
-      "title": "Roupas Plus Size da Moda e Confortáveis | Lojas Torra",
+      "title": "Roupa Plus Size em Promoção",
       "description": ""
     },
     {
@@ -1827,7 +1827,7 @@
         ]
       },
       "label": "/moda-intima/feminino-plus-size-moda-intima/pijamas-feminino",
-      "title": "Pijamas Femininos Plus Size | Lojas Torra",
+      "title": "Pijamas Femininos Plus Size",
       "description": ""
     },
     {
@@ -1879,7 +1879,7 @@
         ]
       },
       "label": "/moda-intima/masculino-plus-size-moda-intima/pijamas",
-      "title": "Pijamas Masculinos Plus Size Curtos e Longos | Torra",
+      "title": "Pijamas Masculinos Plus Size",
       "description": ""
     },
     {
@@ -1931,7 +1931,7 @@
         ]
       },
       "label": "/casa",
-      "title": "Produtos para Casa: Cama, Mesa, Banho, Decoração e Mais | Lojas Torra",
+      "title": "Cama, Mesa, Banho e Decoração",
       "description": ""
     },
     {
@@ -2113,7 +2113,7 @@
         ]
       },
       "label": "/casa/decoracao",
-      "title": "Decoração em Oferta: Almofadas, Mantas, Capas e Mais | Torra",
+      "title": "Itens de decoração para Casa",
       "description": ""
     },
     {
@@ -2126,7 +2126,7 @@
         ]
       },
       "label": "/casa/decoracao/mantas-para-sofas",
-      "title": "Manta para Sofá | Decoração Lojas Torra",
+      "title": "Mantas para Sofás",
       "description": ""
     },
     {
@@ -2373,7 +2373,7 @@
         ]
       },
       "label": "/casa/infantil",
-      "title": "Casa Infantil: cama, banho e decoração | Acesse Lojas Torra",
+      "title": "Cama, Mesa e Banho Infantil",
       "description": ""
     },
     {
@@ -2386,7 +2386,7 @@
         ]
       },
       "label": "/casa/infantil/cama",
-      "title": "Roupa de Cama Infantil | Lojas Torra",
+      "title": "Roupa de Cama Infantil",
       "description": ""
     },
     {
@@ -2542,7 +2542,7 @@
         ]
       },
       "label": "/moda-intima/feminino/pijamas",
-      "title": "Pijamas Femininos Confortáveis | Lojas Torra",
+      "title": "Pijamas Femininos: Conforto e Estilo",
       "description": ""
     },
     {
@@ -2640,7 +2640,7 @@
         ]
       },
       "label": "/moda-intima/masculino/pijamas",
-      "title": "Pijama Masculino Curto e Longo | Lojas Torra",
+      "title": "Pijama Masculino: Curto, Longo e Estampado",
       "description": "<p></p>\n"
     },
     {
@@ -2666,7 +2666,7 @@
         ]
       },
       "label": "/calcados",
-      "title": "Calçados Femininos, Masculinos e Infantis | Lojas Torra",
+      "title": "Calçados Femininos, Masculinos e Infantis",
       "description": ""
     },
     {
@@ -2729,7 +2729,7 @@
           }
         ]
       },
-      "title": "Sapato Mocassim Feminino da Moda | Lojas Tora"
+      "title": "Sapato Mocassim Feminino"
     },
     {
       "label": "/calcados/feminino-calcados/sapatilhas",
@@ -2789,7 +2789,7 @@
           }
         ]
       },
-      "title": "Botas Femininas com Preço Baixo | Lojas Torra"
+      "title": "Botas Femininas: Pretas, Marrons e de outras Cores"
     },
     {
       "label": "/calcados/masculino-calcados/tenis",
@@ -2864,7 +2864,7 @@
       }
     },
     {
-      "title": "Bota Masculina Casual | Lojas Torra",
+      "title": "Botas Masculinas",
       "label": "/calcados/masculino-calcados/botas",
       "matcherConfig": {
         "matchers": [
