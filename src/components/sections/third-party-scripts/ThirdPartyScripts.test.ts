@@ -15,6 +15,25 @@ describe('gtmDelayedLoaderScript', () => {
 		expect(script).not.toContain('8000');
 	});
 
+	test('declares Consent Mode v2 defaults (incl. ad_user_data) before gtm.js', () => {
+		const script = gtmDelayedLoaderScript('GTM-PGVW3R29');
+		const w = {
+			location: { search: '?gclid=abc' },
+			dataLayer: undefined as unknown[] | undefined,
+			addEventListener: () => {},
+			removeEventListener: () => {},
+		};
+		const d = { readyState: 'loading', createElement: () => ({}), head: { appendChild: () => {} } };
+		new Function('window', 'document', 'setTimeout', script)(w, d, () => {});
+		const [consent, gtmStart] = w.dataLayer as unknown[];
+		expect(Array.from(consent as ArrayLike<unknown>)).toEqual([
+			'consent',
+			'default',
+			{ ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' },
+		]);
+		expect(gtmStart).toMatchObject({ event: 'gtm.js' });
+	});
+
 	test('loads gtm.js after load even without any user interaction', () => {
 		const script = gtmDelayedLoaderScript('GTM-PGVW3R29');
 		const injected: string[] = [];
