@@ -1,11 +1,12 @@
 import { getProductPricing, productImageAlt, type Product } from '../../../../sdk/vtex/product';
 import { ZoomableImage } from '../../../ui/ZoomableImage';
 import { createCatalogImageLoader } from '../../../../utils/catalogImage';
-import { useId } from 'react';
+import { useCallback, useId, useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 import { Icon } from '../../../ui/Icon';
 import { Dot, NextButton, PrevButton, Slider, SliderItem } from '../../../ui/slider';
 import { SliderJS } from '../../../ui/slider/SliderJS';
+import { GalleryZoomModalV2 } from './GalleryZoomModalV2';
 
 const WIDTH = 480;
 const HEIGHT = 600;
@@ -60,7 +61,7 @@ const VirtualTryOnBadge = () => {
 };
 
 /** Carrossel mobile da Versão 2 (Figma 903-970): imagem inteira com cantos arredondados, setas e indicadores em traço. */
-const MobileCarouselV2 = ({ product }: { product: Product }) => {
+const MobileCarouselV2 = ({ product, onOpenZoom }: { product: Product; onOpenZoom: (index: number) => void }) => {
 	const rootId = useId();
 	const { image: images = [] } = product;
 	const { discountPercent } = getProductPricing(product);
@@ -89,6 +90,7 @@ const MobileCarouselV2 = ({ product }: { product: Product }) => {
 							height={HEIGHT}
 							priority={index === 0}
 							loading={index <= 1 ? 'eager' : 'lazy'}
+							containerAttributes={{ className: 'cursor-zoom-in', onClick: () => onOpenZoom(index) }}
 						/>
 					</SliderItem>
 				))}
@@ -137,12 +139,14 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 	const { discountPercent } = getProductPricing(product);
 
 	const tryOn = hasVirtualTryOn(product);
+	const [zoomIndex, setZoomIndex] = useState<number | null>(null);
+	const closeZoom = useCallback(() => setZoomIndex(null), []);
 
 	if (images.length === 0) return null;
 
 	return (
 		<>
-			<MobileCarouselV2 product={product} />
+			<MobileCarouselV2 product={product} onOpenZoom={setZoomIndex} />
 
 			<ul className="hidden w-full grid-cols-6 gap-1 lg:grid">
 				{images.map((img, index) => (
@@ -166,10 +170,13 @@ export const ProductDetailsGalleryV2 = ({ product }: { product: Product }) => {
 							height={HEIGHT}
 							priority={index === 0}
 							loading={index <= 1 ? 'eager' : 'lazy'}
+							containerAttributes={{ className: 'cursor-zoom-in', onClick: () => setZoomIndex(index) }}
 						/>
 					</li>
 				))}
 			</ul>
+
+			<GalleryZoomModalV2 product={product} index={zoomIndex} onClose={closeZoom} />
 		</>
 	);
 };

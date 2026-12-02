@@ -211,7 +211,7 @@ export const ProductDetailsInfo = ({
 						{/* Installments */}
 						{bestInstallment && (
 							<div className="flex items-center gap-1">
-								<Icon id="ProductCard" width={20} height={15} />
+								<Icon id="ProductCard" width={20} height={15} className="shrink-0" />
 								<div className="text-neutral-1 text-sm">
 									<p>
 										Parcele em até <strong>{bestInstallment.billingDuration}x</strong> de{' '}
@@ -264,6 +264,7 @@ export const ProductDetailsInfo = ({
 				<VariantSelector
 					product={product}
 					rounded={isV2}
+					autoSelectSingleSize={isV2}
 					showLowStockQuantity={showLowStockQuantity}
 					lowStockThreshold={lowStockThreshold}
 				/>
@@ -307,7 +308,9 @@ export const ProductDetailsInfo = ({
 			<div id="sizebay-container"></div>
 
 			{/* Add to Cart */}
-			{!isUnavailable && <PDPAddToCartButton className={isV2 ? 'rounded-full lg:max-w-none' : undefined} />}
+			{!isUnavailable && (
+				<PDPAddToCartButton className={isV2 ? 'rounded-full lg:max-w-none' : undefined} sizePopover={isV2} />
+			)}
 
 			{/* OutOfStock */}
 			{isUnavailable && (

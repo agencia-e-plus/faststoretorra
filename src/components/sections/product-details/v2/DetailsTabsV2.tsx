@@ -82,7 +82,10 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 	const tabs: { id: TabId; label: string; mobileLabel: string }[] = [
 		{ id: 'description', label: 'Descrição', mobileLabel: 'Descrição do Produto' },
 		{ id: 'dimension', label: 'Dimensão', mobileLabel: 'Dimensão do Produto' },
-		{ id: 'about', label: 'Tudo sobre a Peça', mobileLabel: 'Tudo sobre a Peça' },
+		// Sem conteúdo, a aba "Tudo sobre a Peça" não aparece.
+		...(aiDescription || about
+			? [{ id: 'about' as const, label: 'Tudo sobre a Peça', mobileLabel: 'Tudo sobre a Peça' }]
+			: []),
 	];
 
 	const renderPanel = (id: TabId) => {
@@ -131,11 +134,7 @@ export const DetailsTabsV2 = ({ product }: { product: Product }) => {
 				</Expandable>
 			);
 
-		return about ? (
-			<RichText content={about} className="prose text-neutral-1 text-sm leading-tight" />
-		) : (
-			<p className="text-neutral-2 text-sm">Em breve, mais informações sobre esta peça.</p>
-		);
+		return <RichText content={about ?? ''} className="prose text-neutral-1 text-sm leading-tight" />;
 	};
 
 	return (
