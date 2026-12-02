@@ -25,8 +25,9 @@ function routeFacetsOf(page: ReturnType<typeof usePage>): PageFacet[] {
  * para a URL como `?subcategorias=…&facets=…` via `useSearch` / `onChange`.
  *
  * A base da página não conta: facets da rota (`collection.meta`, ex. a marca
- * em `/sawary`) e os publicados pelo SearchResult (rota + CMS). `category-*`,
- * `fuzzy` e `operator` também não. Fora de uma listagem o store do SDK é
+ * em `/sawary`, ou `category-1=calcados` em `/calcados`) e os publicados pelo SearchResult
+ * (rota + CMS). `fuzzy` e `operator` também não. Já um `category-N` escolhido no
+ * filtro de uma coleção (/outlet, /novidades) conta. Fora de uma listagem o store do SDK é
  * global e pode reter facets ao ir para a home.
  */
 export function usePlpQueryHasFilter(): boolean {
