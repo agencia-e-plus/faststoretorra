@@ -7,7 +7,8 @@
     "variants": [
       {
         "rule": {
-          "__resolveType": "website/matchers/always.ts"
+          "__resolveType": "website/matchers/random.ts",
+          "traffic": 0.2
         },
         "value": [
           {
@@ -38,7 +39,7 @@
             "renderOnlyShipping": false,
             "showLowStockQuantity": true,
             "lowStockThreshold": 3,
-            "layoutVersion": "v1"
+            "layoutVersion": "v2"
           },
           {
             "sectionProps": {
@@ -120,8 +121,7 @@
       },
       {
         "rule": {
-          "__resolveType": "website/matchers/random.ts",
-          "traffic": 0.2
+          "__resolveType": "website/matchers/always.ts"
         },
         "value": [
           {
@@ -152,7 +152,7 @@
             "renderOnlyShipping": false,
             "showLowStockQuantity": true,
             "lowStockThreshold": 3,
-            "layoutVersion": "v2"
+            "layoutVersion": "v1"
           },
           {
             "sectionProps": {
