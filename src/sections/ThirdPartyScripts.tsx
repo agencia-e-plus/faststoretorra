@@ -10,7 +10,7 @@ import { ThirdPartyScripts } from '../components/sections/third-party-scripts';
 
 /**
  * @title Third Party Scripts - Lojas Torra
- * @description Reserva o dataLayer no parse e baixa o GTM só depois do load/idle, para não competir com o LCP.
+ * @description Reserva o dataLayer no parse e baixa o GTM logo após o load (sem depender de interação), para não competir com o LCP.
  */
 export interface Props {
 	/**
