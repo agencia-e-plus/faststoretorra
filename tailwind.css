@@ -1069,6 +1069,16 @@ main:has([data-pdp-layout='v2']) {
 	overflow: clip;
 }
 
+/*
+ * Scripts de terceiros colocam `overflow: hidden` inline no `body` da PDP, o que também quebra o sticky.
+ * Como quem rola a página é o `html`, `clip` no `body` não muda a rolagem, só preserva o sticky.
+ */
+@media (min-width: 1024px) {
+	body:has([data-pdp-layout='v2']) {
+		overflow: clip !important;
+	}
+}
+
 /* PDP Versão 2: botões injetados pela Sizebay em formato pílula (o CSS deles vem de fora, por isso o !important). */
 [data-pdp-layout='v2'] #szb-container .szb-vfr-btns {
 	gap: 12px !important;
