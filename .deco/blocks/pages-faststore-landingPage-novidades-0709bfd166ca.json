@@ -696,6 +696,18 @@
           },
           "title": "Alou alou masculino",
           "description": "<p>nice game gg guys</p>"
+        },
+        {
+          "label": "/novidades",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "matcherType": "url",
+                "urlRegex": "^/novidades$"
+              }
+            ]
+          },
+          "title": "Novidades em Moda Feminina, Masculina, Infantil e Decoração"
         }
       ],
       "notFoundBanners": [
