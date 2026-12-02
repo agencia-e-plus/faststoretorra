@@ -1610,105 +1610,6 @@
       font-size: .75rem;
     }
 
-    .validator:user-valid {
-      --input-color: var(--color-success);
-    }
-
-    .validator:user-valid:focus {
-      --input-color: var(--color-success);
-    }
-
-    .validator:user-valid:checked {
-      --input-color: var(--color-success);
-    }
-
-    .validator:user-valid[aria-checked="true"] {
-      --input-color: var(--color-success);
-    }
-
-    .validator:user-valid:focus-within {
-      --input-color: var(--color-success);
-    }
-
-    .validator:has(:user-valid) {
-      --input-color: var(--color-success);
-    }
-
-    .validator:has(:user-valid):focus {
-      --input-color: var(--color-success);
-    }
-
-    .validator:has(:user-valid):checked {
-      --input-color: var(--color-success);
-    }
-
-    .validator:has(:user-valid)[aria-checked="true"] {
-      --input-color: var(--color-success);
-    }
-
-    .validator:has(:user-valid):focus-within {
-      --input-color: var(--color-success);
-    }
-
-    .validator:user-invalid {
-      --input-color: var(--color-error);
-    }
-
-    .validator:user-invalid:focus {
-      --input-color: var(--color-error);
-    }
-
-    .validator:user-invalid:checked {
-      --input-color: var(--color-error);
-    }
-
-    .validator:user-invalid[aria-checked="true"] {
-      --input-color: var(--color-error);
-    }
-
-    .validator:user-invalid:focus-within {
-      --input-color: var(--color-error);
-    }
-
-    .validator:user-invalid ~ .validator-hint {
-      visibility: visible;
-      color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid) {
-      --input-color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid):focus {
-      --input-color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid):checked {
-      --input-color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid)[aria-checked="true"] {
-      --input-color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid):focus-within {
-      --input-color: var(--color-error);
-    }
-
-    .validator:has(:user-invalid) ~ .validator-hint {
-      visibility: visible;
-      color: var(--color-error);
-    }
-
-    :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))), :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))):focus, :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))):checked, :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"])))[aria-checked="true"], :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))):focus-within {
-      --input-color: var(--color-error);
-    }
-
-    :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .validator-hint {
-      visibility: visible;
-      color: var(--color-error);
-    }
-
     .list {
       flex-direction: column;
       font-size: .875rem;
@@ -3250,44 +3151,6 @@
       min-width: 0;
     }
 
-    .\!filter {
-      flex-wrap: wrap !important;
-      display: flex !important;
-    }
-
-    .\!filter input[type="radio"] {
-      width: auto !important;
-    }
-
-    .\!filter input {
-      opacity: 1 !important;
-      transition: margin .1s, opacity .3s, padding .3s, border-width .1s !important;
-      overflow: hidden !important;
-      scale: 1 !important;
-    }
-
-    .\!filter input:not(:last-child) {
-      margin-inline-end: .25rem !important;
-    }
-
-    .\!filter input.filter-reset {
-      aspect-ratio: 1 !important;
-    }
-
-    .\!filter input.filter-reset:after {
-      --tw-content: "×" !important;
-      content: var(--tw-content) !important;
-    }
-
-    .\!filter:not(:has(input:checked:not(.filter-reset))) .filter-reset, .\!filter:not(:has(input:checked:not(.filter-reset))) input[type="reset"], .\!filter:has(input:checked:not(.filter-reset)) input:not(:checked, .filter-reset, input[type="reset"]) {
-      opacity: 0 !important;
-      border-width: 0 !important;
-      width: 0 !important;
-      margin-inline: 0 !important;
-      padding-inline: 0 !important;
-      scale: 0 !important;
-    }
-
     .filter {
       flex-wrap: wrap;
       display: flex;
@@ -4198,18 +4061,6 @@
 
   .collapse:not(td, tr, colgroup) {
     visibility: revert-layer;
-  }
-
-  .validator:user-invalid ~ .validator-hint {
-    display: revert-layer;
-  }
-
-  .validator:has(:user-invalid) ~ .validator-hint {
-    display: revert-layer;
-  }
-
-  :is(.validator[aria-invalid]:not([aria-invalid="false"]), .validator:has([aria-invalid]:not([aria-invalid="false"]))) ~ .validator-hint {
-    display: revert-layer;
   }
 
   .collapse {
@@ -8765,10 +8616,6 @@
   .invert {
     --tw-invert: invert(100%);
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-
-  .\!filter {
-    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, ) !important;
   }
 
   .filter {
