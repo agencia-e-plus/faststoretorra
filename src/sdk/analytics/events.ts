@@ -125,15 +125,18 @@ export const sendViewItemEvent = ({
 	product,
 	selectedSkuId,
 	categories = [],
+	pdpLayout,
 }: {
 	product: Product;
 	selectedSkuId?: string;
 	categories?: string[];
+	/** Versão do layout da PDP (teste A/B v1 × v2). */
+	pdpLayout?: string;
 }) => {
 	const { item_list_id, item_list_name } = readListAttribution(product.isVariantOf?.productGroupID) ?? {};
 	const items = [mapProductToAnalyticsItem({ product, selectedSkuId, categories, item_list_id, item_list_name })];
 
-	sendAnalyticsEvent({ name: 'view_item', params: compact(moneyParams(items)) });
+	sendAnalyticsEvent({ name: 'view_item', params: compact({ ...moneyParams(items), pdp_layout: pdpLayout }) });
 };
 
 export const sendAddToCartEvent = ({
