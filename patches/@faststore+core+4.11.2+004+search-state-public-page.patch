@@ -1,0 +1,20 @@
+diff --git a/node_modules/@faststore/core/src/sdk/search/state.ts b/node_modules/@faststore/core/src/sdk/search/state.ts
+--- a/node_modules/@faststore/core/src/sdk/search/state.ts
++++ b/node_modules/@faststore/core/src/sdk/search/state.ts
+@@ -7,6 +7,16 @@
+ 
+   return useCallback(
+     (url: URL) => {
++      // Storefront patch: the SDK keeps `page` 0-based, but the public URL is 1-based (VTEX
++      // legacy). Without this, `?page=3` was rewritten to `?page=2` on hydration. Page 1 drops it.
++      if (url.searchParams.has('page')) {
++        const sdkPage = Number(url.searchParams.get('page'))
++        if (Number.isFinite(sdkPage) && sdkPage > 0) {
++          url.searchParams.set('page', String(sdkPage + 1))
++        } else {
++          url.searchParams.delete('page')
++        }
++      }
+       const newUrl = `${url.pathname}${url.search}`
+       // Resolve so locale/custom path is preserved (global state may have base '/s' from an earlier route)
+       const resolved = resolveLink(newUrl) ?? newUrl
