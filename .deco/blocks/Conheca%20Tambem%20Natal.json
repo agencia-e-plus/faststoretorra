@@ -27,8 +27,8 @@
         "zoom": true,
         "banners": [
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/12/4627db66-8c32-49ab-8d43-dfc8879ab7ad-esporte_web.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/12/8421efcc-48b7-44b6-ad26-da6616211c54-esporte_web.jpg",
+            "desktop": "https://decoims.com/lojastorra-2/2026/12/0fb999fd-ae31-4191-8282-44d129c714bb-esporte_web.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/12/6c81c23f-095b-474a-869c-2156276f2e1b-esporte_app.jpg",
             "alt": "Esportes Fem e Masc a partir de 19,99",
             "href": "/esporte",
             "gaEvent": {
@@ -59,8 +59,8 @@
             "title": ""
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/12/bb32cb10-399a-4103-a253-7de0495ae572-beleza_web.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/12/50e41c6e-087d-4733-9374-2e2454b2c0e3-beleza_web.jpg",
+            "desktop": "https://decoims.com/lojastorra-2/2026/12/0e66c1d6-994a-495f-92a0-770f038bf8d1-beleza_web.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/12/cb6e29ad-f1e6-4597-9244-a6e3c7f818f6-beleza_app.jpg",
             "alt": "Beleza a partir de 19,99",
             "href": "/beleza",
             "gaEvent": {
@@ -75,8 +75,8 @@
             "title": ""
           },
           {
-            "desktop": "https://decoims.com/lojastorra-2/2026/12/fae4fc08-fd50-4cc0-8ac1-b9d3f903b420-relogio_web.jpg",
-            "mobile": "https://decoims.com/lojastorra-2/2026/12/5e55ff63-6318-49f2-9f88-5f61ed39b4b1-relogio_web.jpg",
+            "desktop": "https://decoims.com/lojastorra-2/2026/12/13e77291-7471-45bf-87e8-a63ab91ed790-relogio_web.jpg",
+            "mobile": "https://decoims.com/lojastorra-2/2026/12/e770838c-06a5-4217-af65-071a504ce796-relogio_app.jpg",
             "alt": "Relógios a partir de 219,99",
             "href": "/relogios",
             "gaEvent": {
