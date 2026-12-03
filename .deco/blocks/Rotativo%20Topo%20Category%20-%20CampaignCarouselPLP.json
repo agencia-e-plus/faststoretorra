@@ -1750,23 +1750,33 @@
           "href": "/5907?PS=36&map=productClusterIds&O=OrderByReleaseDateDESC&sort=release%3Adesc&page=1"
         },
         {
-          "target": false,
-          "mobile": "https://decoims.com/lojastorra-2/2026/10/8ec9cdf3-1aa7-4877-ba08-22b6cb34ccd0-570x650px-mobile.jpg",
-          "desktop": "https://decoims.com/lojastorra-2/2026/10/5a583407-b366-4094-88c4-2ef9f3665765-1920x350px-full_middle.jpg",
-          "alt": "Mais estilo pro seu treino a partir de R$39,99",
-          "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
-          "gaEvent": {
-            "promotionName": "Mais estilo pro seu treino a partir de R$39,99_lp-esporte"
-          },
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-10-13T12:00:00.000Z",
-                "matcherType": "date",
-                "end": "2027-03-31T12:59:00.000Z"
+          "__resolveType": "website/flags/multivariate.ts",
+          "variants": [
+            {
+              "value": {
+                "target": false,
+                "mobile": "https://decoims.com/lojastorra-2/2026/10/8ec9cdf3-1aa7-4877-ba08-22b6cb34ccd0-570x650px-mobile.jpg",
+                "desktop": "https://decoims.com/lojastorra-2/2026/10/5a583407-b366-4094-88c4-2ef9f3665765-1920x350px-full_middle.jpg",
+                "alt": "Mais estilo pro seu treino a partir de R$39,99",
+                "href": "/5891?O=OrderByReleaseDateDESC&PS=36&map=productClusterIds&page=1&sort=release%3Adesc",
+                "gaEvent": {
+                  "promotionName": "Mais estilo pro seu treino a partir de R$39,99_lp-esporte"
+                },
+                "matcherConfig": {
+                  "matchers": [
+                    {
+                      "start": "2026-10-13T12:00:00.000Z",
+                      "matcherType": "date",
+                      "end": "2027-03-31T12:59:00.000Z"
+                    }
+                  ]
+                }
+              },
+              "rule": {
+                "__resolveType": "website/matchers/never.ts"
               }
-            ]
-          }
+            }
+          ]
         }
       ],
       "preload": false,
