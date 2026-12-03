@@ -15,16 +15,22 @@
     {
       "target": false,
       "gaEvent": {
-        "promotionName": "",
+        "promotionName": "Festas a partir de 29,99",
         "locationID": ""
       },
       "matcherConfig": {
-        "matchers": []
+        "matchers": [
+          {
+            "start": "2026-12-03T15:00:00.000Z",
+            "matcherType": "date",
+            "end": "2027-01-01T02:59:00.000Z"
+          }
+        ]
       },
-      "desktop": "https://decoims.com/lojastorra-2/2026/10/dfd785f9-141b-4c44-aef2-ba65905b952c-1920x550px-20.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/10/6e346015-0404-48a7-b307-fb7c716f49d7-570x650px-mob-20.jpg",
-      "alt": "Sacolinha de Natal",
-      "href": "/sacolinha-solidaria"
+      "desktop": "https://decoims.com/lojastorra-2/2026/12/2198bd1f-1ae4-4361-807b-eef2d387a7c9-1920x550px-rotativo.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/12/96efabd1-8814-49c1-8c59-64ac0bcce275-570x650px-mobile.jpg",
+      "alt": "Festas a partir de 29,99",
+      "href": "/6006?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
     }
   ],
   "infinite": true,
