@@ -218,6 +218,26 @@ describe('Deco-backed FastStore Content Platform adapter', () => {
 		expect(restored.sections.map(({ name }) => name)).not.toContain('NoIndex');
 	});
 
+	test('honors the editor seo.noIndexing toggle even when legacy __settings exist', async () => {
+		const blocks = blocksGen as Record<
+			string,
+			{ path?: string; __settings?: Record<string, unknown>; seo?: Record<string, unknown> }
+		>;
+		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');
+		expect(homeKey).toBeDefined();
+
+		const edited = structuredClone(blocks);
+		edited[homeKey!].__settings = { seo: { title: 'Legacy title' } };
+		edited[homeKey!].seo = { __resolveType: 'website/sections/Seo/SeoV2.tsx', noIndexing: true };
+		reloadDecoCmsBlocks(edited);
+		try {
+			const after = await firstEntry('home');
+			expect(after.sections.map(({ name }: { name: string }) => name)).toContain('NoIndex');
+		} finally {
+			reloadDecoCmsBlocks(blocks);
+		}
+	});
+
 	test('reflects block edits in place without reinstalling (hot reload)', async () => {
 		const blocks = blocksGen as Record<string, { path?: string; name?: string }>;
 		const homeKey = Object.keys(blocks).find((key) => key.startsWith('pages-') && blocks[key]?.path === '/');

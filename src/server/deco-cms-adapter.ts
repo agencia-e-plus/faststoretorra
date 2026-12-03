@@ -261,7 +261,14 @@ function contentTypeFor(page: PageBlock): string | null {
 }
 
 function settingsFor(block: PageBlock): Record<string, unknown> {
-	const settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	let settings = block.__settings ?? (block.seo ? { seo: block.seo } : {});
+	// The editor's "No Indexing" toggle lives on the `seo` block. Imported pages
+	// also carry a legacy `__settings` that wins above, so the toggle would be
+	// silently ignored — the editor-owned flag must take precedence.
+	if (block.__settings && typeof block.seo?.noIndexing === 'boolean') {
+		const seo = isRecord(settings.seo) ? settings.seo : {};
+		settings = { ...settings, seo: { ...seo, noIndexing: block.seo.noIndexing } };
+	}
 	// `path` is the source of truth for the route, so the SEO slug handed to
 	// FastStore (canonical, og:url, ...) must mirror it — never a `seo.slug`
 	// that drifted from the real route (e.g. a page duplicated in the CMS).
