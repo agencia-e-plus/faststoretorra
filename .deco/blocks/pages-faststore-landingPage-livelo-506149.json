@@ -13,92 +13,97 @@
       "skipLazyLoadingSection": true,
       "groups": [
         {
-          "label": "OUTUBRO",
+          "label": "DEZEMBRO",
           "images": [
             {
-              "mobile": "https://decoims.com/lojastorra-2/2026/10/94004533-bf67-47d5-9849-a7b0e31f5e47-570x650px-mobile-copiar-4.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/10/23dcee43-72ce-482e-8a19-a83e7471dd42-1920x550px-copiar-4.jpg",
-              "alt": "Especial crianças Lojas Torra | Oferta 8:1 ",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/1a54d9fd-f8c1-4b0d-a5e9-1a65604bad8c-1920x550px_01.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/889a30ce-9298-4432-ac55-7e2ea1a4c05b-570x650px-mobile-e-app_01.jpg",
+              "alt": "Clube Livelo Days",
               "gaEvent": {
-                "promotionName": "Especial crianças Lojas Torra | Oferta 8:1 "
+                "promotionName": "Clube Livelo Days"
               },
               "matcherConfig": {
                 "matchers": [
                   {
-                    "start": "2026-07-05T03:00:00.000Z",
+                    "start": "2026-12-03T14:00:00.000Z",
                     "matcherType": "date",
-                    "end": "2026-10-08T02:59:00.000Z"
+                    "end": "2026-12-04T02:59:00.000Z"
                   }
                 ]
-              }
+              },
+              "target": false
             },
             {
-              "mobile": "https://decoims.com/lojastorra-2/2026/10/986fe274-822d-4064-b114-ff136cef4d28-570x650px-mobile-copiar-6.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/10/b10d7411-0fe9-43e9-a634-8a523ebaa82b-1920x550px-copiar-2.jpg",
-              "alt": "10/10 Especial 10:1 | Oferta 10:1 em todo site",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/68b0e3ec-b5c7-457c-8902-875f4b3a70ac-1920x550px_02.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/48353186-a6ca-4af3-b42c-bc03aa16c37a-570x650px-mobile-e-app_02.jpg",
+              "alt": "10:1 Dezembro",
               "gaEvent": {
-                "promotionName": "10/10 Especial 10:1 | Oferta 10:1 em todo site"
+                "promotionName": "10:1 Dezembro"
               },
               "matcherConfig": {
                 "matchers": [
                   {
-                    "start": "2026-10-10T03:00:00.000Z",
+                    "start": "2026-12-10T03:01:00.000Z",
                     "matcherType": "date",
-                    "end": "2026-10-11T02:59:00.000Z"
+                    "end": "2026-12-11T02:59:00.000Z"
                   }
                 ]
-              }
+              },
+              "target": false
             },
             {
-              "mobile": "https://decoims.com/lojastorra-2/2026/10/3be48a2c-2d07-4a6a-8ee1-af27205f306c-570x650px-mobile-copiar-8.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/10/44963f5c-1864-422a-87e8-26264cad7e07-1920x550px-copiar-7.jpg",
-              "alt": "Clube Livelo Day | Oferta Clube 8:1 Base 6:1",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/dfae6efe-c7c3-438e-b057-357739f800e1-1920x550px_03.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/d4dabab6-b44e-4fdb-9a7f-9c1e2d56868f-570x650px-mobile-e-app_03.jpg",
+              "alt": "12/12",
               "gaEvent": {
-                "promotionName": "Clube Livelo Day | Oferta Clube 8:1 Base 6:1"
+                "promotionName": "12/12"
               },
               "matcherConfig": {
                 "matchers": [
                   {
-                    "start": "2026-10-20T03:00:00.000Z",
+                    "start": "2026-12-12T03:01:00.000Z",
                     "matcherType": "date",
-                    "end": "2026-10-22T02:59:00.000Z"
+                    "end": "2026-12-13T02:59:00.000Z"
                   }
                 ]
-              }
+              },
+              "target": false
             },
             {
-              "alt": "Festival de pontos | Oferta Clube 8:1 Base 6:1",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/7ee89428-29b4-4e96-ac70-5f03652e9d00-1920x550px_04.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/eb378ac8-943c-4f82-a93b-413895bed111-570x650px-mobile-e-app_04.jpg",
+              "alt": "Festival de Pontos",
               "gaEvent": {
-                "promotionName": "Festival de pontos | Oferta Clube 8:1 Base 6:1"
+                "promotionName": "Festival de Pontos"
               },
               "matcherConfig": {
                 "matchers": [
                   {
-                    "start": "2026-10-28T03:00:00.000Z",
+                    "start": "2026-12-21T03:01:00.000Z",
                     "matcherType": "date",
-                    "end": "2026-10-30T02:59:00.000Z"
+                    "end": "2026-12-23T02:59:00.000Z"
                   }
                 ]
               },
-              "mobile": "https://decoims.com/lojastorra-2/2026/10/e8275a95-2662-46c0-871d-aeb119d2cc24-570x650px-mobile-copiar-5.jpg",
-              "desktop": "https://decoims.com/lojastorra-2/2026/10/8712bc5a-84d9-4ecd-a07f-14f640f6e653-1920x550px-copiar-5.jpg"
+              "target": false
             },
             {
-              "desktop": "https://decoims.com/lojastorra-2/2026/10/452d4d31-31b9-4780-9713-8f70eee64907-1920x550px-copiar-6.jpg",
-              "mobile": "https://decoims.com/lojastorra-2/2026/10/0f8272c9-c70a-4b76-baaf-adbd9977d3c3-570x650px-mobile-copiar-7.jpg",
-              "alt": "Especial Torra | Oferta 6:1",
+              "desktop": "https://decoims.com/lojastorra-2/2026/12/3e873ad7-f27f-4aef-8cdd-de503d5fb166-1920x550px_05.jpg",
+              "mobile": "https://decoims.com/lojastorra-2/2026/12/8d482861-798c-48ed-a339-bd49798cd5df-570x650px-mobile-e-app_05.jpg",
+              "alt": "Exclusivo Natal",
               "gaEvent": {
-                "promotionName": "Especial Torra | Oferta 6:1"
+                "promotionName": "Exclusivo Natal"
               },
               "matcherConfig": {
                 "matchers": [
                   {
-                    "start": "2026-10-30T03:00:00.000Z",
+                    "start": "2026-12-23T03:01:00.000Z",
                     "matcherType": "date",
-                    "end": "2026-11-03T02:59:00.000Z"
+                    "end": "2026-12-26T02:59:00.000Z"
                   }
                 ]
-              }
+              },
+              "target": false
             }
           ],
           "matcherConfig": {
@@ -108,9 +113,21 @@
                 "urlRegex": "/livelo$"
               }
             ]
-          }
+          },
+          "preload": false,
+          "interval": 5
         }
-      ]
+      ],
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "desktop": {
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        }
+      }
     },
     {
       "__resolveType": "site/sections/StaticBreadcrumb.tsx",
