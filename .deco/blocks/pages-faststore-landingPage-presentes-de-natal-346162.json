@@ -282,6 +282,45 @@
       "skipLazyLoadingSection": true
     },
     {
+      "skipLazyLoadingSection": false,
+      "sectionProps": {
+        "mobile": {
+          "marginTop": "15px",
+          "marginBottom": "15px"
+        },
+        "desktop": {
+          "marginTop": "15px",
+          "marginBottom": "15px"
+        }
+      },
+      "mode": "1920x350 | 720x750",
+      "banners": [
+        {
+          "target": false,
+          "desktop": "https://decoims.com/lojastorra-2/2026/12/384a9b5c-bffc-47e1-965f-5c51875e985d-1920x150px-tripa.jpg",
+          "mobile": "https://decoims.com/lojastorra-2/2026/12/9d424063-e290-45fe-a537-eb86f6dacaa5-1920x350px-full_middle-mobile.png",
+          "alt": "Lar- Prepare sua casa para o Natal a partir de R$7,99",
+          "matcherConfig": {
+            "matchers": [
+              {
+                "start": "2026-12-03T17:00:00.000Z",
+                "matcherType": "date",
+                "end": "2027-01-01T02:59:00.000Z"
+              }
+            ]
+          },
+          "href": "https://www.lojastorra.com.br/casa",
+          "gaEvent": {
+            "promotionName": "Lar- Prepare sua casa para o Natal a partir de R$7,99"
+          }
+        }
+      ],
+      "interval": 0,
+      "infinite": false,
+      "preload": false,
+      "__resolveType": "site/sections/BannerSlider.tsx"
+    },
+    {
       "__resolveType": "Conheca Tambem Natal"
     },
     {
@@ -396,45 +435,6 @@
           "marginBottom": "0px"
         }
       }
-    },
-    {
-      "skipLazyLoadingSection": false,
-      "sectionProps": {
-        "mobile": {
-          "marginTop": "15px",
-          "marginBottom": "15px"
-        },
-        "desktop": {
-          "marginTop": "15px",
-          "marginBottom": "15px"
-        }
-      },
-      "mode": "1920x350 | 570x650",
-      "banners": [
-        {
-          "target": false,
-          "desktop": "https://decoims.com/lojastorra-2/2026/12/384a9b5c-bffc-47e1-965f-5c51875e985d-1920x150px-tripa.jpg",
-          "mobile": "https://decoims.com/lojastorra-2/2026/12/9d424063-e290-45fe-a537-eb86f6dacaa5-1920x350px-full_middle-mobile.png",
-          "alt": "Lar- Prepare sua casa para o Natal a partir de R$7,99",
-          "matcherConfig": {
-            "matchers": [
-              {
-                "start": "2026-12-03T17:00:00.000Z",
-                "matcherType": "date",
-                "end": "2027-01-01T02:59:00.000Z"
-              }
-            ]
-          },
-          "href": "https://www.lojastorra.com.br/casa",
-          "gaEvent": {
-            "promotionName": "Lar- Prepare sua casa para o Natal a partir de R$7,99"
-          }
-        }
-      ],
-      "interval": 0,
-      "infinite": false,
-      "preload": false,
-      "__resolveType": "site/sections/BannerSlider.tsx"
     },
     {
       "__resolveType": "footer",
