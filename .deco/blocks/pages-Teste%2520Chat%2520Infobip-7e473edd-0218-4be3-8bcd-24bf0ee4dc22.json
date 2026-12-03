@@ -151,7 +151,10 @@
       "__faststoreSkipRender": true
     }
   ],
-  "seo": null,
+  "seo": {
+    "__resolveType": "website/sections/Seo/SeoV2.tsx",
+    "noIndexing": true
+  },
   "__settings": {
     "seo": {
       "slug": "/institucional/fale-conosco",
