@@ -332,7 +332,7 @@
       "renderModalSimilars": true,
       "searchProps": {
         "type": "cluster",
-        "clusterId": "5436",
+        "clusterId": "4868",
         "first": 36,
         "sort": "release_desc"
       },
@@ -352,7 +352,9 @@
           "title": "Presentes de Natal",
           "description": "<p>O melhor presente de Natal está na Torra!</p><p>Este é o momento de presentear a família, amigos, as crianças e também o seu amigo secreto. Pensando nisso, a Torra oferece opções de presentes de Natal com preço baixo para você fazer a alegria de todos que ama e se importa.</p><p>A corrida do Natal começou, aproveite agora os melhores presentes.</p><p><br></p>"
         }
-      ]
+      ],
+      "skipLazyLoadingSection": true,
+      "priceFilter": "ranges"
     },
     {
       "__resolveType": "site/sections/SuggestionsPLP.tsx",
