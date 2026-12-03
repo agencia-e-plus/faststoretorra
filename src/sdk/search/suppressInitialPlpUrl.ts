@@ -29,7 +29,7 @@ export function isSeoOnlyPlpSearch(search: string): boolean {
 	const raw = search.startsWith('?') ? search.slice(1) : search;
 	if (!raw) return true;
 	const params = new URLSearchParams(raw);
-	for (const key of params.keys()) {
+	for (const key of Array.from(params.keys())) {
 		if (!SEO_QUERY_PARAMS.has(key)) return false;
 	}
 	return true;
