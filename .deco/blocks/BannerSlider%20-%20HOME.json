@@ -15,66 +15,6 @@
     {
       "target": false,
       "gaEvent": {
-        "promotionName": "Black Friday - Todo o site com mínimo de 15% até 70% OFF_rotativo1",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-27T13:30:00.000Z",
-            "end": "2026-11-30T11:59:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/8390f227-7b8a-4015-8b8b-99bbb788af5a-1920x550px-rotativo.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/6a962c38-751e-43c4-92ba-e3d7d20b4cda-570x650px-mobile.jpg",
-      "alt": "Black Friday - Todo o site com mínimo de 15% até 70% OFF",
-      "href": "/novidades"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Black Friday - Outlet até 70% Off + 20% na 2 peça_rotativo1",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-26T14:00:00.000Z",
-            "end": "2026-11-26T13:30:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/2aae90cd-9d2d-41e8-8c46-1185aadb468f-1920x550px-rotativo.jpg",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/381dc266-cf0d-4acd-ad7b-6bd43c823343-570x650px-mobile.jpg",
-      "alt": "Black Friday - Outlet até 70% Off + 20% na 2 peça + 30% na 3 peça",
-      "href": "/165?sort=release_desc&O=OrderByReleaseDateDESC&PS=36&map=productClusterIds"
-    },
-    {
-      "target": false,
-      "gaEvent": {
-        "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "matcherType": "date",
-            "start": "2026-11-30T11:59:00.000Z",
-            "end": "2026-12-01T02:59:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/d502ed8d-4b27-4807-9a32-9d04d647f91b-1920x550px-rotativo.png",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/2de27642-6713-40c4-8cb4-a02c8fe58e3a-570x650px-mobile.png",
-      "alt": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça",
-      "href": "/outlet"
-    },
-    {
-      "target": false,
-      "gaEvent": {
         "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
         "locationID": "Top_Full_Banner"
       },
