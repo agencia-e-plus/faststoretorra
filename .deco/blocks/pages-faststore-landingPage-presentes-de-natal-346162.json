@@ -318,27 +318,7 @@
             "zoom": true,
             "banners": [
               {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/114d7ca6-df9f-4011-8aea-18bab258635e-app-2-copiar.jpg",
-                "mobile": "https://decoims.com/lojastorra-2/2026/09/114d7ca6-df9f-4011-8aea-18bab258635e-app-2-copiar.jpg",
-                "alt": "Calçados a partir de R$29,99",
-                "href": "/calcados?sort=release%3Adesc&filter.category-1=calcados&filter.genero=menino&filter.genero=menina&page=1",
-                "gaEvent": {
-                  "promotionName": "Calçados a partir de R$29,99_lp-criancas"
-                },
-                "matcherConfig": {
-                  "matchers": [
-                    {
-                      "start": "2026-09-16T03:00:00.000Z",
-                      "matcherType": "date",
-                      "end": "2026-10-12T03:00:00.000Z"
-                    }
-                  ]
-                },
-                "description": "",
-                "title": ""
-              },
-              {
-                "desktop": "https://decoims.com/lojastorra-2/2026/09/3e62bbdc-c8b3-4485-97d5-93366cd3d9bd-app-1-copiar-5.jpg",
+                "desktop": "https://decoims.com/lojastorra-2/2026/12/5c49db6f-6b15-4441-b7fe-74aff8dcc2b0-esporte_web.jpg",
                 "mobile": "https://decoims.com/lojastorra-2/2026/09/1dc1dd0a-0775-4784-a8d6-a1518255fb64-app-1-copiar-5.jpg",
                 "alt": "Lar Infantil a partir de R$19,99",
                 "href": "/casa/infantil",
