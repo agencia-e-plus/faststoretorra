@@ -1,0 +1,40 @@
+{
+  "skipLazyLoadingSection": false,
+  "sectionProps": {
+    "mobile": {
+      "marginTop": "15px",
+      "marginBottom": "15px"
+    },
+    "desktop": {
+      "marginTop": "15px",
+      "marginBottom": "15px"
+    }
+  },
+  "mode": "1920x350 | 570x650",
+  "banners": [
+    {
+      "target": false,
+      "desktop": "https://decoims.com/lojastorra-2/2026/12/a5ac914f-0dae-4908-b719-7bdf1e95b774-1920x350px-full_middle.jpg",
+      "mobile": "https://decoims.com/lojastorra-2/2026/12/548994e4-75d6-4496-8991-38d4939b12ad-1920x350px-full_middle-mobile.png",
+      "alt": "Lar- Prepare sua casa para o Natal a partir de R$7,99",
+      "matcherConfig": {
+        "matchers": [
+          {
+            "start": "2026-12-03T17:00:00.000Z",
+            "matcherType": "date",
+            "end": "2027-01-01T02:59:00.000Z"
+          }
+        ]
+      },
+      "href": "/casa$",
+      "gaEvent": {
+        "promotionName": "Lar- Prepare sua casa para o Natal a partir de R$7,99"
+      }
+    }
+  ],
+  "interval": 0,
+  "infinite": false,
+  "preload": false,
+  "__resolveType": "site/sections/BannerSlider.tsx",
+  "name": "Middle Full"
+}
