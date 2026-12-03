@@ -30,7 +30,7 @@
             "desktop": "https://decoims.com/lojastorra-2/2026/12/4627db66-8c32-49ab-8d43-dfc8879ab7ad-esporte_web.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/12/8421efcc-48b7-44b6-ad26-da6616211c54-esporte_web.jpg",
             "alt": "Esportes Fem e Masc a partir de 19,99",
-            "href": "/esporte$",
+            "href": "/esporte",
             "gaEvent": {
               "promotionName": "Esportes Fem e Masc a partir de 19,99"
             },
@@ -62,7 +62,7 @@
             "desktop": "https://decoims.com/lojastorra-2/2026/12/bb32cb10-399a-4103-a253-7de0495ae572-beleza_web.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/12/50e41c6e-087d-4733-9374-2e2454b2c0e3-beleza_web.jpg",
             "alt": "Beleza a partir de 19,99",
-            "href": "/moda-intima?category-1=Moda-intima&fuzzy=0&operator=and&subcategorias=pijamas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "href": "/beleza",
             "gaEvent": {
               "promotionName": "Beleza a partir de 19,99"
             },
@@ -78,7 +78,7 @@
             "desktop": "https://decoims.com/lojastorra-2/2026/12/fae4fc08-fd50-4cc0-8ac1-b9d3f903b420-relogio_web.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/12/5e55ff63-6318-49f2-9f88-5f61ed39b4b1-relogio_web.jpg",
             "alt": "Relógios a partir de 219,99",
-            "href": "/moda-intima?category-1=Moda-intima&fuzzy=0&operator=and&subcategorias=pijamas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
+            "href": "/relogios",
             "gaEvent": {
               "promotionName": "Relógios a partir de 219,99"
             },
