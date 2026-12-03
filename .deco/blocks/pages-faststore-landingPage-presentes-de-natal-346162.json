@@ -442,7 +442,8 @@
               "size": "Médio",
               "center": true
             }
-          }
+          },
+          "name": "Presentes"
         }
       ],
       "skipLazyLoadingSection": true,
