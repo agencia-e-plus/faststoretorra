@@ -282,6 +282,9 @@
       "__resolveType": "BannerSlider - NATAL"
     },
     {
+      "__resolveType": "Conheca tambem - Dia das criancas"
+    },
+    {
       "skipLazyLoadingSection": false,
       "sectionProps": {
         "mobile": {
@@ -432,9 +435,6 @@
           "marginBottom": "0px"
         }
       }
-    },
-    {
-      "__resolveType": "Conheca tambem - Dia das criancas"
     },
     {
       "__resolveType": "footer",
