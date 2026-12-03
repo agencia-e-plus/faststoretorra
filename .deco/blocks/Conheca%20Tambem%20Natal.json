@@ -36,11 +36,7 @@
             },
             "matcherConfig": {
               "matchers": [
-                {
-                  "start": "2026-09-16T03:00:00.000Z",
-                  "matcherType": "date",
-                  "end": "2026-10-12T03:00:00.000Z"
-                }
+                ""
               ]
             },
             "description": "",
@@ -56,11 +52,7 @@
             },
             "matcherConfig": {
               "matchers": [
-                {
-                  "start": "2026-09-16T03:00:00.000Z",
-                  "matcherType": "date",
-                  "end": "2026-10-12T03:00:00.000Z"
-                }
+                ""
               ]
             },
             "description": "",
@@ -69,10 +61,10 @@
           {
             "desktop": "https://decoims.com/lojastorra-2/2026/12/bb32cb10-399a-4103-a253-7de0495ae572-beleza_web.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/12/50e41c6e-087d-4733-9374-2e2454b2c0e3-beleza_web.jpg",
-            "alt": " Pijamas a partir de R$ 29,99",
+            "alt": "Beleza a partir de 19,99",
             "href": "/moda-intima?category-1=Moda-intima&fuzzy=0&operator=and&subcategorias=pijamas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
             "gaEvent": {
-              "promotionName": " Pijamas a partir de R$ 29,99"
+              "promotionName": "Beleza a partir de 19,99"
             },
             "matcherConfig": {
               "matchers": [
@@ -89,10 +81,10 @@
           {
             "desktop": "https://decoims.com/lojastorra-2/2026/12/fae4fc08-fd50-4cc0-8ac1-b9d3f903b420-relogio_web.jpg",
             "mobile": "https://decoims.com/lojastorra-2/2026/12/5e55ff63-6318-49f2-9f88-5f61ed39b4b1-relogio_web.jpg",
-            "alt": " Pijamas a partir de R$ 29,99",
+            "alt": "Relógios a partir de 219,99",
             "href": "/moda-intima?category-1=Moda-intima&fuzzy=0&operator=and&subcategorias=pijamas&facets=category-1%2Cfuzzy%2Coperator%2Csubcategorias&sort=release_desc&page=0",
             "gaEvent": {
-              "promotionName": " Pijamas a partir de R$ 29,99"
+              "promotionName": "Relógios a partir de 219,99"
             },
             "matcherConfig": {
               "matchers": [
