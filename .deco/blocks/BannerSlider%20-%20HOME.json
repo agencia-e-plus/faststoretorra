@@ -155,26 +155,6 @@
     {
       "target": false,
       "gaEvent": {
-        "promotionName": "Cyber Monday - Outlet até 80% Off  +20% off na 2ª peça_rotativo1",
-        "locationID": "Top_Full_Banner"
-      },
-      "matcherConfig": {
-        "matchers": [
-          {
-            "start": "2026-11-30T12:15:00.000Z",
-            "matcherType": "date",
-            "end": "2026-12-07T11:59:00.000Z"
-          }
-        ]
-      },
-      "desktop": "https://decoims.com/lojastorra-2/2026/11/c47bcfce-d467-4a50-9d3a-2135ac67162b-1920x550px-_.png",
-      "mobile": "https://decoims.com/lojastorra-2/2026/11/5ff19fb9-0913-4598-87db-553bd2871352-570x650px-mobile.png",
-      "alt": "Ano Novo, Casa Nova a patir de R$7,99",
-      "href": "https://www.lojastorra.com.br/casa"
-    },
-    {
-      "target": false,
-      "gaEvent": {
         "promotionName": "Rotativo 7 - Harry Potter a partir de R$29,99",
         "locationID": "Top_Full_Banner"
       },
