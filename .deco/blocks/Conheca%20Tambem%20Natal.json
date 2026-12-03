@@ -68,11 +68,7 @@
             },
             "matcherConfig": {
               "matchers": [
-                {
-                  "start": "2026-09-16T03:00:00.000Z",
-                  "matcherType": "date",
-                  "end": "2026-10-12T03:00:00.000Z"
-                }
+                ""
               ]
             },
             "description": "",
@@ -87,13 +83,7 @@
               "promotionName": "Relógios a partir de 219,99"
             },
             "matcherConfig": {
-              "matchers": [
-                {
-                  "start": "2026-09-16T03:00:00.000Z",
-                  "matcherType": "date",
-                  "end": "2026-10-12T03:00:00.000Z"
-                }
-              ]
+              "matchers": []
             },
             "description": "",
             "title": ""
