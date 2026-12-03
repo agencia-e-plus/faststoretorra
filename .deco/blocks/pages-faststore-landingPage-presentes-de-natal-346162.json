@@ -307,13 +307,19 @@
               "target": false,
               "desktop": "https://decoims.com/lojastorra-2/2026/12/6e3d9a0c-0682-4fc3-b66c-6860d793791c-384a9b5c-bffc-47e1-965f-5c51875e985d-1920x150px-tripa.avif",
               "mobile": "https://decoims.com/lojastorra-2/2026/12/4254e91f-161e-4f35-bcc7-375204307abe-9d424063-e290-45fe-a537-eb86f6dacaa5-1920x350px-full_middle-mobile.avif",
-              "alt": "Natal",
-              "href": "/5936?sort=release_desc&PS=36&map=productClusterIds&O=OrderByReleaseDateDESC",
+              "alt": "Lar- Prepare sua casa para o Natal a partir de R$7,99",
+              "href": "/casa",
               "gaEvent": {
-                "promotionName": " Panos de copas - LEVE 4 E PAGUE 3_dpto-casa"
+                "promotionName": "Lar- Prepare sua casa para o Natal a partir de R$7,99"
               },
               "matcherConfig": {
-                "matchers": []
+                "matchers": [
+                  {
+                    "start": "2026-12-03T03:00:00.000Z",
+                    "matcherType": "date",
+                    "end": "2027-01-01T02:59:00.000Z"
+                  }
+                ]
               }
             }
           ],
