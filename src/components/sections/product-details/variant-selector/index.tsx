@@ -12,6 +12,8 @@ type VariantSelectorProps = {
 	product: Product;
 	/** Versão 2 da PDP: tamanhos em círculo. */
 	rounded?: boolean;
+	/** Versão 2 da PDP: seleciona sozinho quando o produto só tem um tamanho. */
+	autoSelectSingleSize?: boolean;
 	/** When false, never shows the low-stock tip. Default true. */
 	showLowStockQuantity?: boolean;
 	/** Exclusive upper bound for the tip. Default `LOW_STOCK_THRESHOLD` (10). */
@@ -55,15 +57,65 @@ const SizeItem = ({
 	);
 };
 
+/** Tamanhos em ordem de grade (`SIZE_ORDER`). */
+const getSortedSizes = (product: Product) =>
+	getProductSizes(product).sort((t1, t2) => {
+		const index1 = SIZE_ORDER.findIndex((size) => size === t1.size);
+		const index2 = SIZE_ORDER.findIndex((size) => size === t2.size);
+		return index1 - index2;
+	});
+
+/** Lista de tamanhos clicáveis — usada no seletor da PDP e no modal "Escolha seu tamanho" (V2). */
+export const SizeOptions = ({
+	product,
+	rounded,
+	onSelected,
+}: {
+	product: Product;
+	rounded?: boolean;
+	onSelected?: () => void;
+}) => {
+	const { selectedSkuId, setSelectedSkuId, isSkuCheckoutAvailable } = usePDPContext();
+	const { setShowSizeAlert } = useUI();
+
+	return (
+		<ul className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden">
+			{getSortedSizes(product).map(({ size, inStock, skuId }) => {
+				const isSelected = skuId === selectedSkuId;
+				const checkoutAvailable = isSkuCheckoutAvailable(skuId);
+				// Checkout wins both ways; catalog/IS only while the probe is loading.
+				const sizeInStock = checkoutAvailable ?? inStock;
+				const onSelect = () => {
+					setSelectedSkuId(skuId);
+					setShowSizeAlert(0);
+					onSelected?.();
+				};
+
+				return (
+					<SizeItem
+						key={`size-${size}`}
+						size={size}
+						inStock={sizeInStock}
+						isSelected={isSelected}
+						onSelect={onSelect}
+						rounded={rounded}
+					/>
+				);
+			})}
+		</ul>
+	);
+};
+
 export const VariantSelector = ({
 	product,
 	rounded,
+	autoSelectSingleSize,
 	showLowStockQuantity = true,
 	lowStockThreshold,
 }: VariantSelectorProps) => {
 	const { selectedSkuId, setSelectedSkuId, availableQuantity, isSkuCheckoutAvailable } = usePDPContext();
 	const [lowStockTip, setLowStockTip] = useState<string>();
-	const { showSizeAlert, setShowSizeAlert } = useUI();
+	const { showSizeAlert } = useUI();
 
 	useEffect(() => {
 		if (!showLowStockQuantity || !selectedSkuId) {
@@ -83,6 +135,14 @@ export const VariantSelector = ({
 	const skuSelectorRef = useRef<HTMLDivElement>(null);
 	const sizes = getProductSizes(product);
 
+	// Tamanho único (ex.: UN) com estoque já vem selecionado.
+	const [singleSize] = sizes.length === 1 ? sizes : [];
+	const singleSizeInStock = singleSize ? (isSkuCheckoutAvailable(singleSize.skuId) ?? singleSize.inStock) : false;
+	useEffect(() => {
+		if (!autoSelectSingleSize || !singleSize?.skuId || !singleSizeInStock || selectedSkuId) return;
+		setSelectedSkuId(singleSize.skuId);
+	}, [autoSelectSingleSize, singleSize?.skuId, singleSizeInStock, selectedSkuId, setSelectedSkuId]);
+
 	useEffect(() => {
 		if (showSizeAlert > 0) {
 			skuSelectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -91,12 +151,6 @@ export const VariantSelector = ({
 
 	if (sizes.length === 0) return null;
 
-	const sortedSizes = sizes.sort((t1, t2) => {
-		const index1 = SIZE_ORDER.findIndex((size) => size === t1.size);
-		const index2 = SIZE_ORDER.findIndex((size) => size === t2.size);
-		return index1 - index2;
-	});
-
 	return (
 		<div ref={skuSelectorRef} className="flex flex-col gap-2">
 			<div id="pdp-sku-selector" className="relative flex flex-col gap-y-2">
@@ -104,29 +158,7 @@ export const VariantSelector = ({
 
 				<div className="flex flex-col gap-4">
 					<FloatingBalloon text={lowStockTip ?? ''} open={Boolean(lowStockTip)} placement="bottom" inline>
-						<ul className="flex w-fit max-w-full flex-wrap items-center gap-3 overflow-hidden">
-							{sortedSizes.map(({ size, inStock, skuId }) => {
-								const isSelected = skuId === selectedSkuId;
-								const checkoutAvailable = isSkuCheckoutAvailable(skuId);
-								// Checkout wins both ways; catalog/IS only while the probe is loading.
-								const sizeInStock = checkoutAvailable ?? inStock;
-								const onSelect = () => {
-									setSelectedSkuId(skuId);
-									setShowSizeAlert(0);
-								};
-
-								return (
-									<SizeItem
-										key={`size-${size}`}
-										size={size}
-										inStock={sizeInStock}
-										isSelected={isSelected}
-										onSelect={onSelect}
-										rounded={rounded}
-									/>
-								);
-							})}
-						</ul>
+						<SizeOptions product={product} rounded={rounded} />
 					</FloatingBalloon>
 				</div>
 			</div>

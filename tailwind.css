@@ -1114,3 +1114,33 @@ main:has([data-pdp-layout='v2']) {
 	justify-content: center !important;
 	border-radius: 4px !important;
 }
+
+/* PDP Versão 2 no mobile: fonte menor e ícone dentro da pílula (o texto não pode empurrar o ícone para fora). */
+@media (max-width: 1023px) {
+	[data-pdp-layout='v2'] #szb-container .szb-vfr-btns {
+		gap: 8px !important;
+	}
+
+	[data-pdp-layout='v2'] #szb-container #szb-vfr-button,
+	[data-pdp-layout='v2'] #szb-container #szb-measurements-button {
+		gap: 4px !important;
+		padding: 0 8px !important;
+		font-size: 12px !important;
+		white-space: normal !important;
+		line-height: 1.15 !important;
+		text-align: left !important;
+	}
+
+	[data-pdp-layout='v2'] #szb-container #szb-vfr-button::before,
+	[data-pdp-layout='v2'] #szb-container #szb-measurements-button::before {
+		width: 24px !important;
+		height: 24px !important;
+		min-width: 24px !important;
+		min-height: 24px !important;
+		margin: 0 !important;
+	}
+
+	[data-pdp-layout='v2'] #szb-container #szb-vfr-button .div-novo {
+		right: 16px !important;
+	}
+}
