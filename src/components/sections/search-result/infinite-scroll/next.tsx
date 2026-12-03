@@ -13,10 +13,18 @@ declare global {
 	}
 }
 
+const seoPathFromAsPath = (asPath: string) => {
+	const url = new URL(asPath, 'http://localhost');
+	const sort = url.searchParams.get('sort');
+	const clean = new URL(url.pathname, 'http://localhost');
+	if (sort) clean.searchParams.set('sort', sort);
+	return `${clean.pathname}${clean.search}`;
+};
+
 export const InfiniteScrollNextButton = () => {
 	const { asPath } = useRouter();
 	const { isLoadingMore, isLoadingPrevious, loadNextProducts, hasNextPage, nextPage } = useSearchResultContext();
-	const href = getSearchPageHref(asPath, nextPage);
+	const href = getSearchPageHref(seoPathFromAsPath(asPath), nextPage);
 
 	if (!hasNextPage) return null;
 

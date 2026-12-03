@@ -434,9 +434,10 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	);
 	const minLoadedPage = loadedPageNumbers[0] ?? displayPage;
 	const maxLoadedPage = loadedPageNumbers[loadedPageNumbers.length - 1] ?? displayPage;
-	// No SSR o estado do SearchProvider ainda pode estar com itemsPerPage 0 (é ajustado num efeito).
-	// Usa o tamanho resolvido da configuração para que links de paginação e rel=prev/next saiam no HTML.
-	const pageSize = itemsPerPage > 0 ? itemsPerPage : resolvedConfig.itemsPerPage || DEFAULT_ITEMS_PER_PAGE;
+	// No SSR o SearchProvider ainda pode estar com itemsPerPage 0 (efeito só no client).
+	// NÃO usar resolvedConfig.itemsPerPage / CMS `first` (ex. 36 em Camisetas): isso gera
+	// último link ?page=36 no HTML do servidor enquanto a vitrine é 24 (#31508 / SAIO).
+	const pageSize = itemsPerPage > 0 ? itemsPerPage : DEFAULT_ITEMS_PER_PAGE;
 	const totalPages = getPlpTotalPages(displayedTotalCount, pageSize);
 	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;

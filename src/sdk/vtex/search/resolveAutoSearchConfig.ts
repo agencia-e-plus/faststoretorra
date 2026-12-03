@@ -158,8 +158,13 @@ export const resolveAutoSearchConfig = ({
 
 	const sort = (stateSort ?? cmsDefaults.sort ?? DEFAULT_PLP_SORT) as SearchState['sort'];
 
-	const resolvedItemsPerPage =
-		cmsDefaults.first ?? (hasVtexDefaults ? itemsPerPage || undefined : DEFAULT_ITEMS_PER_PAGE);
+	// PLP/coleção: pageSize da vitrine (SearchProvider / 24), nunca CMS `first` (ex. 36).
+	// `first` desalinha after/paginação SEO no HTML SSR (#31508).
+	const resolvedItemsPerPage = hasVtexDefaults
+		? itemsPerPage > 0
+			? itemsPerPage
+			: DEFAULT_ITEMS_PER_PAGE
+		: (cmsDefaults.first ?? (itemsPerPage || DEFAULT_ITEMS_PER_PAGE));
 
 	const term = stateTerm ?? cmsDefaults.term ?? vtexDefaults?.term ?? '';
 
@@ -200,10 +205,10 @@ export const getAutoSearchInitialState = (
 		selectedFacets: SearchState['selectedFacets'];
 	}> = {};
 
-	const itemsPerPage = cmsDefaults.first ?? (hasVtexDefaults ? currentItemsPerPage : DEFAULT_ITEMS_PER_PAGE);
-
-	if (itemsPerPage) {
-		next.itemsPerPage = itemsPerPage;
+	// Não aplicar CMS `first` na PLP — o gallery itemsPerPage (24) vem do SearchProvider.
+	if (!hasVtexDefaults) {
+		const itemsPerPage = cmsDefaults.first ?? currentItemsPerPage ?? DEFAULT_ITEMS_PER_PAGE;
+		if (itemsPerPage) next.itemsPerPage = itemsPerPage;
 	}
 
 	if (!hasUrlSort) {

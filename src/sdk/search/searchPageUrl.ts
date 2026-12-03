@@ -44,6 +44,12 @@ export const applySearchPageToLocation = (
 	if (!locationHref) return;
 
 	const url = new URL(locationHref);
+	// Só page/sort/q na URL de paginação — não reespalhar facets/category do SDK (#31508).
+	const sort = url.searchParams.get('sort');
+	const q = url.searchParams.get('q');
+	url.search = '';
+	if (q) url.searchParams.set('q', q);
+	if (sort) url.searchParams.set('sort', sort);
 	// Grava o índice **0-based** do SDK. Quem publica a URL (1-based VTEX) é
 	// `normalizeSdkPageParamToPublicUrl` dentro de `applySearchState`. Se converter
 	// aqui E lá, o "Ver mais" pula uma página (?page=3 com conteúdo da 2) — #31508.

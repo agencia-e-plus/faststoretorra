@@ -3,11 +3,19 @@ import { useSearchResultContext } from '../SearchResultContext';
 import { Button } from '../../../ui/Button';
 import { getSearchPageHref } from '../../../../sdk/search/searchPageUrl';
 
+const seoPathFromAsPath = (asPath: string) => {
+	const url = new URL(asPath, 'http://localhost');
+	const sort = url.searchParams.get('sort');
+	const clean = new URL(url.pathname, 'http://localhost');
+	if (sort) clean.searchParams.set('sort', sort);
+	return `${clean.pathname}${clean.search}`;
+};
+
 export const InfiniteScrollPrevButton = () => {
 	const { asPath } = useRouter();
 	const { isLoadingMore, isLoadingPrevious, loadPreviousProducts, hasPreviousPage, prevPage } =
 		useSearchResultContext();
-	const href = getSearchPageHref(asPath, prevPage);
+	const href = getSearchPageHref(seoPathFromAsPath(asPath), prevPage);
 
 	if (!hasPreviousPage) return null;
 

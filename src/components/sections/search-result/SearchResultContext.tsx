@@ -38,7 +38,8 @@ export const SearchResultProvider = ({ children, searchProps, engine }: SearchRe
 	const applySearchState = useApplySearchState();
 	const cmsDefaults = getCmsSearchOverrides(normalizeSearchProps(searchProps)) ?? {};
 	const searchParams = useSearchParamsFromPath(cmsDefaults.sort);
-	const itemsPerPage = cmsDefaults.first ?? DEFAULT_ITEMS_PER_PAGE;
+	// Vitrine SEO usa 24; CMS `first` (ex. 36) não define o pageSize da galeria (#31508).
+	const itemsPerPage = DEFAULT_ITEMS_PER_PAGE;
 
 	const hasTemplateSearchProvider = isPLP(pageContext) || isSearchPage(pageContext);
 

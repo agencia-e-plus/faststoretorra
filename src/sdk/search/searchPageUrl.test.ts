@@ -50,4 +50,17 @@ describe('applySearchPageToLocation', () => {
 		);
 		expect(applied).toEqual(['/masculino?page=2']);
 	});
+
+	test('remove facets/category ao paginar (URL SEO limpa)', () => {
+		const applied: string[] = [];
+		applySearchPageToLocation(
+			1,
+			(url) => {
+				normalizeSdkPageParamToPublicUrl(url);
+				applied.push(`${url.pathname}${url.search}`);
+			},
+			'https://loja.test/masculino/camisetas?category-1=Masculino&facets=category-1&sort=release_desc',
+		);
+		expect(applied).toEqual(['/masculino/camisetas?sort=release_desc&page=2']);
+	});
 });

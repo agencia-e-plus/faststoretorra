@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import { useMemo, type ReactElement } from 'react';
 import { NextSeo } from 'next-seo';
 import { useRouter } from 'next/router';
 import { useSearchResultContext } from './SearchResultContext';
@@ -15,8 +15,11 @@ import { useDevice } from '../../../hooks/useDevice';
 import type { FilterSetup } from './filterSetup';
 import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
 import { getAlgoliaHitInsight } from '../../../sdk/algolia';
+import { storeUrl } from '../../../../discovery.config';
 import { getPlpTotalPages } from '../../../sdk/search/plpPagination';
 import { getSearchPageHref } from '../../../sdk/search/searchPageUrl';
+
+const STORE_URL = String(storeUrl || '').replace(/\/$/, '');
 
 export interface ProductGalleryProps {
 	filterSetup?: FilterSetup[];
@@ -100,12 +103,13 @@ const PAGINATION_WINDOW = 2;
  * primeira e da última; a página 1 aponta para a URL sem `page`.
  */
 const SearchPagination = ({
-	asPath,
+	pathForSeo,
 	currentPage,
 	itemsPerPage,
 	totalCount,
 }: {
-	asPath: string;
+	/** Pathname (+ sort SEO se houver), sem facets sujos da materialização do SDK. */
+	pathForSeo: string;
 	currentPage: number;
 	itemsPerPage: number;
 	totalCount: number;
@@ -131,7 +135,7 @@ const SearchPagination = ({
 		items.push(
 			<a
 				key={`page-${index}`}
-				href={getSearchPageHref(asPath, index)}
+				href={getSearchPageHref(pathForSeo, index)}
 				aria-current={index === currentPage ? 'page' : undefined}
 				className={`${linkClass} ${index === currentPage ? currentClass : ''}`}
 			>
@@ -144,13 +148,13 @@ const SearchPagination = ({
 	return (
 		<nav aria-label="Paginação" className="flex w-full flex-wrap items-center justify-center gap-2">
 			{currentPage > 0 ? (
-				<a href={getSearchPageHref(asPath, currentPage - 1)} className={linkClass}>
+				<a href={getSearchPageHref(pathForSeo, currentPage - 1)} className={linkClass}>
 					Anterior
 				</a>
 			) : null}
 			{items}
 			{currentPage < totalPages - 1 ? (
-				<a href={getSearchPageHref(asPath, currentPage + 1)} className={linkClass}>
+				<a href={getSearchPageHref(pathForSeo, currentPage + 1)} className={linkClass}>
 					Próxima
 				</a>
 			) : null}
@@ -185,9 +189,19 @@ const ProductGalleryContent = ({
 		currentPage,
 		itemsPerPage,
 	} = useSearchResultContext();
+	// Path SEO limpo: replaceState do SDK não atualiza asPath/query; canonical e links
+	// devem seguir currentPage (estado), não router.query.page (#31508).
+	const pathForSeo = useMemo(() => {
+		const url = new URL(asPath, 'http://localhost');
+		const sort = url.searchParams.get('sort');
+		const clean = new URL(url.pathname, 'http://localhost');
+		if (sort) clean.searchParams.set('sort', sort);
+		return `${clean.pathname}${clean.search}`;
+	}, [asPath]);
+	const canonicalHref = STORE_URL ? `${STORE_URL}${getSearchPageHref(pathForSeo, currentPage)}` : undefined;
 	const paginationLinkTags = [
-		...(hasPreviousPage ? [{ rel: 'prev' as const, href: getSearchPageHref(asPath, prevPage) }] : []),
-		...(hasNextPage ? [{ rel: 'next' as const, href: getSearchPageHref(asPath, nextPage) }] : []),
+		...(hasPreviousPage ? [{ rel: 'prev' as const, href: getSearchPageHref(pathForSeo, prevPage) }] : []),
+		...(hasNextPage ? [{ rel: 'next' as const, href: getSearchPageHref(pathForSeo, nextPage) }] : []),
 	];
 	const { colsLayout, colsQuantity, setGalleryColsQuantity } = useGalleryColsLayout();
 	const { mobileColsLayout, mosaicoMobile } = useGalleryLayout();
@@ -206,7 +220,9 @@ const ProductGalleryContent = ({
 			id="search-result-products"
 			{...(algoliaInsights?.indexName ? { 'data-insights-index': algoliaInsights.indexName } : {})}
 		>
-			{paginationLinkTags.length > 0 ? <NextSeo additionalLinkTags={paginationLinkTags} /> : null}
+			{canonicalHref || paginationLinkTags.length > 0 ? (
+				<NextSeo canonical={canonicalHref} additionalLinkTags={paginationLinkTags} />
+			) : null}
 			<DesktopFacets filterSetup={filterSetup} priceFilter={priceFilter} />
 			<div className="flex min-w-0 flex-1 flex-col">
 				<div className="mb-[19px] flex flex-col items-center gap-x-8 gap-y-2 lg:flex-row">
@@ -278,7 +294,7 @@ const ProductGalleryContent = ({
 
 					{!showGridSkeleton ? (
 						<SearchPagination
-							asPath={asPath}
+							pathForSeo={pathForSeo}
 							currentPage={currentPage}
 							itemsPerPage={itemsPerPage}
 							totalCount={totalCount}

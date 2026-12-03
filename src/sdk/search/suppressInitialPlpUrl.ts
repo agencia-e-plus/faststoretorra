@@ -1,41 +1,47 @@
 import { parseSearchState } from '@faststore/sdk';
 
-import { urlPageParamToSdkPage } from './pageParam';
 import { hasActivePlpFilters } from '../../utils/hasActivePlpFilters';
 
 /**
- * Impede a "materialização" inicial do estado de busca na URL ao entrar numa PLP.
+ * Impede a "materialização" do estado de busca na URL ao entrar numa PLP (e ao
+ * paginar com `?page=`).
  *
  * Por que não um override de `src/sdk/search/state.ts`: no build do FastStore o alias
  * `src/*` resolve para o `src` do `@faststore/core` — só componentes/seções do CMS
- * (registrados via `src/customizations/src/components`) são sobrescrevíveis. Um hook
- * interno do SDK (`useApplySearchState`, usado pelo template PLP do core) NÃO é
- * sobrescrevível: o override até roda no `faststore dev`, mas em produção o bundle usa
- * a versão do core. Por isso interceptamos aqui, no nível do `history`.
+ * são sobrescrevíveis. O `useApplySearchState` do template PLP do core NÃO é
+ * sobrescrevível em produção. Por isso interceptamos no `history`.
  *
- * TIMING: o patch precisa estar instalado ANTES do primeiro write, que vem de um
- * `useEffect` de mount do `ProductListing` do core (pós-hidratação). Por isso o install é
- * chamado de `src/sdk/analytics/index.ts`, que o `_app` importa estaticamente — o grafo do
- * `_app` é avaliado ANTES da hidratação, então o guard já está ativo quando o effect roda.
- * (Instalar pelo registry de seções não bastava: na PLP em produção ele carregava tarde e
- * o primeiro write escapava — o flash de "aparece e some".)
+ * TIMING: instalado em `src/sdk/analytics/index.ts` (grafo do `_app`), antes da
+ * hidratação / primeiro `replaceState` do ProductListing.
  *
- * O patch é cirúrgico: só descarta escritas que (a) partem de uma URL limpa, (b) trazem o
- * estado de busca do FastStore (param `facets`) e (c) não têm nenhum filtro ativo do
- * usuário (ignora category-*, fuzzy, operator). Qualquer outra escrita passa direto. Assim
- * que o usuário aplica um filtro, a URL volta a refletir o estado completo (incl. o sort).
+ * Descarta escritas que:
+ * (a) partem de URL limpa **ou** só com params SEO (`page` / `sort` / `q`);
+ * (b) trazem a assinatura FastStore (`facets`);
+ * (c) não têm filtro ativo do usuário.
+ *
+ * Assim `?page=2` não vira `?category-1=…&facets=…&page=2` (#31508). Qualquer
+ * filtro real do usuário continua materializando a URL completa.
  */
 
+const SEO_QUERY_PARAMS = new Set(['page', 'sort', 'q']);
+
+export function isSeoOnlyPlpSearch(search: string): boolean {
+	const raw = search.startsWith('?') ? search.slice(1) : search;
+	if (!raw) return true;
+	const params = new URLSearchParams(raw);
+	for (const key of params.keys()) {
+		if (!SEO_QUERY_PARAMS.has(key)) return false;
+	}
+	return true;
+}
+
 function shouldSuppress(url: string | URL | null | undefined): boolean {
-	if (url == null || window.location.search !== '') return false;
+	if (url == null) return false;
+	if (!isSeoOnlyPlpSearch(window.location.search)) return false;
 	try {
 		const next = new URL(String(url), window.location.origin);
-		// `facets` é a assinatura da serialização de busca do FastStore — só mexemos nesse
-		// caso específico, nunca em outras chamadas de history.
+		// `facets` é a assinatura da serialização de busca do FastStore.
 		if (next.search === '' || !next.searchParams.has('facets')) return false;
-		// Paginação intencional (URL 1-based: page>=2, ou SDK page>0) não deve ser descartada.
-		const nextSdkPage = urlPageParamToSdkPage(next.searchParams.get('page'));
-		if (nextSdkPage > 0) return false;
 		const { selectedFacets } = parseSearchState(next);
 		return !hasActivePlpFilters(selectedFacets);
 	} catch {
@@ -50,11 +56,9 @@ export function installSuppressInitialPlpUrl(): void {
 	if (w.__plpUrlGuardInstalled) return;
 	w.__plpUrlGuardInstalled = true;
 
-	// Cobre replaceState (o que o core usa hoje) e pushState (defensivo).
 	for (const method of ['replaceState', 'pushState'] as const) {
 		const original = window.history[method].bind(window.history);
 		window.history[method] = function (data: unknown, unused: string, url?: string | URL | null) {
-			// Materialização inicial numa URL limpa e sem filtros -> mantém a URL limpa.
 			if (shouldSuppress(url)) return;
 			return original(data as never, unused, url as never);
 		};
