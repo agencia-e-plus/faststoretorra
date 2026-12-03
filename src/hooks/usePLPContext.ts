@@ -32,6 +32,7 @@ import { formatPriceFacetValue, priceFacetValuesMatch } from '../sdk/vtex/search
 import { normalizeSearchSort } from '../utils/normalizeSearchSort';
 import { useApplySearchState } from '../sdk/search/applySearchState';
 import { urlPageParamToSdkPage } from '../sdk/search/pageParam';
+import { getPlpTotalPages } from '../sdk/search/plpPagination';
 import { applySearchPageToLocation } from '../sdk/search/searchPageUrl';
 
 export type Facet = IntelligentSearch_FacetsFragment;
@@ -436,7 +437,7 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 	// No SSR o estado do SearchProvider ainda pode estar com itemsPerPage 0 (é ajustado num efeito).
 	// Usa o tamanho resolvido da configuração para que links de paginação e rel=prev/next saiam no HTML.
 	const pageSize = itemsPerPage > 0 ? itemsPerPage : resolvedConfig.itemsPerPage || DEFAULT_ITEMS_PER_PAGE;
-	const totalPages = pageSize > 0 ? Math.ceil(displayedTotalCount / pageSize) : 0;
+	const totalPages = getPlpTotalPages(displayedTotalCount, pageSize);
 	const hasPreviousPage = displayedProducts.length > 0 && minLoadedPage > 0;
 	const hasNextPage = displayedProducts.length > 0 && totalPages > 0 && maxLoadedPage < totalPages - 1;
 	const nextPage = maxLoadedPage + 1;
@@ -530,17 +531,29 @@ export const usePLPContext = (searchProps?: SearchResultSearchProps, sectionEngi
 		[setState, state, selectedFacets],
 	);
 
+	const seedServerPageIntoCache = useCallback(() => {
+		setFetchedPages((prev) => {
+			if (Object.keys(prev).length > 0) return prev;
+			if (!serverFirstPageProducts.length) return prev;
+			// Mantém a página do SSR no cache para o "Ver mais" anexar a seguinte
+			// em vez de trocar o grid e/ou repetir produto na virada (#31508).
+			return { [pageFromUrl]: serverFirstPageProducts };
+		});
+	}, [pageFromUrl, serverFirstPageProducts]);
+
 	const loadNextProducts = useCallback(() => {
 		if (isPaging || !hasNextPage) return;
+		seedServerPageIntoCache();
 		setFetchPage(nextPage);
 		applySearchPageToLocation(nextPage, applySearchState);
-	}, [applySearchState, hasNextPage, isPaging, nextPage]);
+	}, [applySearchState, hasNextPage, isPaging, nextPage, seedServerPageIntoCache]);
 
 	const loadPreviousProducts = useCallback(() => {
 		if (isPaging || !hasPreviousPage || prevPage < 0) return;
+		seedServerPageIntoCache();
 		setFetchPage(prevPage);
 		applySearchPageToLocation(prevPage, applySearchState);
-	}, [applySearchState, hasPreviousPage, isPaging, prevPage]);
+	}, [applySearchState, hasPreviousPage, isPaging, prevPage, seedServerPageIntoCache]);
 
 	const setSort = useCallback(
 		(next: SearchSort) => {

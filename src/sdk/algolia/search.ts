@@ -75,7 +75,7 @@ export const searchAlgoliaListing = async ({
 	selectedFacets,
 	sort,
 	page = 0,
-	hitsPerPage = 36,
+	hitsPerPage = 24,
 	hideUnavailable = true,
 }: {
 	term: string;

@@ -15,6 +15,7 @@ import { useDevice } from '../../../hooks/useDevice';
 import type { FilterSetup } from './filterSetup';
 import type { PriceFilterMode } from '../../../sdk/vtex/search/priceFacet';
 import { getAlgoliaHitInsight } from '../../../sdk/algolia';
+import { getPlpTotalPages } from '../../../sdk/search/plpPagination';
 import { getSearchPageHref } from '../../../sdk/search/searchPageUrl';
 
 export interface ProductGalleryProps {
@@ -109,7 +110,7 @@ const SearchPagination = ({
 	itemsPerPage: number;
 	totalCount: number;
 }) => {
-	const totalPages = itemsPerPage > 0 ? Math.ceil(totalCount / itemsPerPage) : 0;
+	const totalPages = getPlpTotalPages(totalCount, itemsPerPage);
 	if (totalPages <= 1) return null;
 
 	const linkClass = 'text-neutral-0 font-lato rounded border border-neutral-3 px-3 py-1 text-sm hover:underline';

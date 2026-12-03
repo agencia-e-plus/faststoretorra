@@ -44,10 +44,11 @@ export const applySearchPageToLocation = (
 	if (!locationHref) return;
 
 	const url = new URL(locationHref);
-	const urlPage = sdkPageToUrlPageParam(sdkPage);
-
-	if (urlPage == null) url.searchParams.delete('page');
-	else url.searchParams.set('page', urlPage);
+	// Grava o índice **0-based** do SDK. Quem publica a URL (1-based VTEX) é
+	// `normalizeSdkPageParamToPublicUrl` dentro de `applySearchState`. Se converter
+	// aqui E lá, o "Ver mais" pula uma página (?page=3 com conteúdo da 2) — #31508.
+	if (!Number.isFinite(sdkPage) || sdkPage <= 0) url.searchParams.delete('page');
+	else url.searchParams.set('page', String(sdkPage));
 
 	applySearchState(url);
 };

@@ -9,11 +9,10 @@ diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules
  
  import { gql } from '@generated'
  import type {
-@@ -32,6 +32,7 @@
+@@ -32,6 +32,6 @@
  import type { PreviewData } from 'src/server/content/types'
  import { getDynamicContent } from 'src/utils/dynamicContent'
  import { fetchServerManyProducts } from 'src/utils/fetchProductGallerySSR'
-+import { ITEMS_PER_PAGE } from 'src/constants'
  
  const LandingPage = dynamic(
    () => import('src/components/templates/LandingPage')
@@ -54,7 +53,7 @@ diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules
      }
    }
  
-@@ -216,15 +222,44 @@
+@@ -216,15 +222,56 @@
      throw errors[0]
    }
  
@@ -68,11 +67,19 @@ diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules
 +    return { notFound: true }
 +  }
 +  const pageIndex = rawPage === undefined ? 0 : Number(rawPage) - 1
++  // Storefront: vitrine Torra usa 24; ITEMS_PER_PAGE do core (12) desalinharia o after.
++  // Teto 50 = limite prático da Intelligent Search (SAIO #31508).
++  const MAX_PLP_PAGES = 50
++  const DEFAULT_PLP_ITEMS_PER_PAGE = 24
 +  const itemsPerPage =
-+    cmsPage?.settings?.productGallery?.itemsPerPage ?? ITEMS_PER_PAGE
++    cmsPage?.settings?.productGallery?.itemsPerPage ?? DEFAULT_PLP_ITEMS_PER_PAGE
++
++  if (pageIndex >= MAX_PLP_PAGES) {
++    return { notFound: true }
++  }
 +
 +  const serverManyProductsResult = await fetchServerManyProducts({
-+    itemsPerPage: cmsPage?.settings?.productGallery?.itemsPerPage,
++    itemsPerPage,
 +    sort: cmsPage?.settings?.productGallery
 +      ?.sortBySelection as SearchState['sort'],
 +    term: '',
@@ -100,8 +107,12 @@ diff --git a/node_modules/@faststore/core/src/pages/[...slug].tsx b/node_modules
 +
 +  const totalCount =
 +    serverManyProductsData?.search?.products?.pageInfo?.totalCount ?? 0
++  const lastPageIndex = Math.min(
++    Math.max(Math.ceil(totalCount / itemsPerPage) - 1, 0),
++    MAX_PLP_PAGES - 1
++  )
 +
-+  if (pageIndex > 0 && pageIndex * itemsPerPage >= totalCount) {
++  if (pageIndex > 0 && pageIndex > lastPageIndex) {
 +    return { notFound: true }
 +  }
  
@@ -167,7 +178,7 @@ diff --git a/node_modules/@faststore/core/src/components/templates/ProductListin
      const shouldUpdateDefaultSort = sort && !url.searchParams.has('sort')
      if (shouldUpdateDefaultSort) {
        url.searchParams.set('sort', sort)
-@@ -117,9 +126,15 @@
+@@ -117,9 +126,16 @@
    // all. Falls back to the visited path when the backend resolves no slug.
    const canonicalSlug = server.collection?.canonicalSlug
    const [pathname] = router.asPath.split('?')
@@ -184,4 +195,6 @@ diff --git a/node_modules/@faststore/core/src/components/templates/ProductListin
 +    : `${storeURL}${pathname}${canonicalPageQuery}`
  
    const hreflangLinks = buildHreflangLinks(otherLocales, router.locale)
-   const itemsPerPage = settings?.productGallery?.itemsPerPage ?? ITEMS_PER_PAGE
+-  const itemsPerPage = settings?.productGallery?.itemsPerPage ?? ITEMS_PER_PAGE
++  // Storefront: alinhado ao SSR (24). ITEMS_PER_PAGE do core é 12 e desalinha after/page.
++  const itemsPerPage = settings?.productGallery?.itemsPerPage ?? 24
