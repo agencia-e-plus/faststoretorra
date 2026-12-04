@@ -6,6 +6,7 @@ import { Button } from '../../../ui/Button';
 import { Icon } from '../../../ui/Icon';
 import { usePDPContext } from '../../../../hooks/usePDPContext';
 import { ShippingResults } from './ShippingResults';
+import { FreeShippingNotice } from './FreeShippingNotice';
 import { formatPostalCodeInput, getMinDeliveryPrice, validatePostalCode } from './utils';
 import { DEFAULT_SHIPPING_TEXTS, type ShippingSimulatorProps } from './types';
 import type { ShippingSla } from '@faststore/core/api';
@@ -22,6 +23,7 @@ export const ShippingSimulator = ({
 	renderOnlyShipping,
 	showMethods = true,
 	rounded = false,
+	freeShippingNotice,
 }: ShippingSimulatorProps) => {
 	const resolvedTexts = { ...DEFAULT_SHIPPING_TEXTS, ...texts };
 	const { selectedSkuId, product } = usePDPContext();
@@ -33,6 +35,7 @@ export const ShippingSimulator = ({
 	const clearSimulation = useShippingStore((state) => state.clearSimulation);
 
 	const [postalCode, setPostalCode] = useState('');
+	const [simulatedPostalCode, setSimulatedPostalCode] = useState('');
 	const [loading, setLoading] = useState(false);
 	const [errorMessage, setErrorMessage] = useState('');
 	const [open, setOpen] = useState(false);
@@ -79,6 +82,7 @@ export const ShippingSimulator = ({
 
 				const minPrice = getMinDeliveryPrice(simulationSlas);
 				setSimulation(simulationSlas, minPrice);
+				setSimulatedPostalCode(postalCode);
 				setErrorMessage('');
 			} finally {
 				setLoading(false);
@@ -209,6 +213,14 @@ export const ShippingSimulator = ({
 						{resolvedTexts.dontKnowCEP}
 					</a>
 				)}
+
+				{freeShippingNotice &&
+					hasResult &&
+					simulatedPostalCode &&
+					simulateResult &&
+					simulateResult.length > 0 && (
+						<FreeShippingNotice postalCode={simulatedPostalCode} config={freeShippingNotice} />
+					)}
 
 				{showMethods && hasResult && simulateResult && (
 					<ShippingResults slas={simulateResult} renderOnlyShipping={renderOnlyShipping} />
