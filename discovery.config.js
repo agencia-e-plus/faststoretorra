@@ -303,6 +303,10 @@ module.exports = {
 				source: '/.well-known/apple-app-site-association',
 				destination: '/apple-app-site-association.txt',
 			},
+			{
+				source: '/.well-known/security.txt',
+				destination: '/security.txt',
+			},
 		],
 	}),
 };
