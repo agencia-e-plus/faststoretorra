@@ -3,14 +3,17 @@
 
 @source './src/**/*.tsx';
 
+/* Só os componentes daisyUI usados no código. Sem `include`, palavras soltas no TSX
+   (role="alert", type="checkbox", "select", "steps"…) fazem o scanner emitir ~50 KB de CSS morto. */
 @plugin 'daisyui' {
 	themes: false;
+	include: button, dropdown, carousel, join, loading, input, tooltip, modal, drawer, skeleton, menu, radio, collapse;
 }
 
 @theme {
 	--breakpoint-desktop: 1220px;
 
-	--font-lato: 'Lato', sans-serif;
+	--font-lato: 'Lato', 'Lato Fallback', sans-serif;
 	--font-sofia: 'Sofia Pro', sans-serif;
 	--font-inter: 'Inter', sans-serif;
 
@@ -142,7 +145,7 @@
 
 :root {
 	--container-center-width: 1220px;
-	--font-family: 'Lato', sans-serif;
+	--font-family: 'Lato', 'Lato Fallback', sans-serif;
 	--default-letter-spacing: normal;
 }
 

@@ -1,21 +1,24 @@
 import { useEffect } from 'react';
 
+import { onFirstInteraction } from '../../../../sdk/idle/onFirstInteraction';
 import { initTrinioCheckout } from '../../../../sdk/trinio';
 
+/**
+ * O `startApp()` da Trinio cria o iframe do checkout (que baixa o reCAPTCHA Enterprise).
+ * Só aquece depois da 1ª interação, 1,5 s após o GTM para não empilhar no mesmo frame;
+ * o minicart também aquece ao abrir e `openTrinioCheckout` inicializa sob demanda.
+ */
 export const TrinioCheckoutProvider = () => {
-	useEffect(() => {
-		const initialize = () => {
-			void initTrinioCheckout();
-		};
-
-		if ('requestIdleCallback' in window) {
-			const id = window.requestIdleCallback(initialize, { timeout: 3_000 });
-			return () => window.cancelIdleCallback(id);
-		}
-
-		const id = globalThis.setTimeout(initialize, 1_500);
-		return () => globalThis.clearTimeout(id);
-	}, []);
+	useEffect(
+		() =>
+			onFirstInteraction(
+				() => {
+					void initTrinioCheckout();
+				},
+				{ delayMs: 1_500 },
+			),
+		[],
+	);
 
 	return null;
 };

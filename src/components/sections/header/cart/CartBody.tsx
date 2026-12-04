@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+
 import { useCart } from '../../../../hooks/useCart';
 import { useOrderFormTotalsStore } from '../../../../hooks/useOrderFormTotalsStore';
 import { useUI } from '../../../../hooks/useUI';
@@ -14,7 +16,7 @@ import { ShippingSimulationMinicart } from './ShippingSimulationMinicart';
 import { Loader } from '../../../ui/Loader';
 import { twMerge } from 'tailwind-merge';
 import { installViewCartTracking } from '../../../../sdk/analytics/viewCart';
-import { openTrinioCheckout } from '../../../../sdk/trinio';
+import { initTrinioCheckout, openTrinioCheckout } from '../../../../sdk/trinio';
 
 installViewCartTracking();
 
@@ -72,6 +74,11 @@ export const CartBody = ({
 		quantity: item.quantity,
 	}));
 	const footerHeightClass = shippingPrice != null ? 'h-[280px]' : 'h-[270px]';
+
+	/* Abrir a sacola é intenção de compra: aquece o iframe da Trinio antes do clique em "Finalizar". */
+	useEffect(() => {
+		if (cartVisible && !disableTrinioCheckout) void initTrinioCheckout();
+	}, [cartVisible, disableTrinioCheckout]);
 
 	const dismiss = () => {
 		setCartVisible(false);

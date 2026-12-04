@@ -199,7 +199,7 @@ module.exports = {
 		home: '/',
 		plp: '/infantil',
 		search: '/s?q=Pitikinho',
-		pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
+		pdp: '/conjunto-moletom-bebe-estampa-raposa-cinza-31172000332515/p',
 	},
 
 	// Lighthouse CI
@@ -207,7 +207,7 @@ module.exports = {
 		server: process.env.BASE_SITE_URL || 'http://localhost:3000',
 		pages: {
 			home: '/',
-			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-cinza-31172000332515/p',
 			collection: '/infantil',
 		},
 	},
@@ -216,7 +216,7 @@ module.exports = {
 	cypress: {
 		pages: {
 			home: '/',
-			pdp: '/conjunto-moletom-bebe-estampa-raposa-com-capuz-marinho/p',
+			pdp: '/conjunto-moletom-bebe-estampa-raposa-cinza-31172000332515/p',
 			collection: '/infantil',
 			collection_filtered: '/infantil/?category-1=infantil&brand=Pitikinho&facets=category-1%2Cbrand%27',
 			search: '/s?q=Pitikinho',
@@ -239,6 +239,9 @@ module.exports = {
 		// Enables FastStore's getRedirect() on 404s (src/redirects/index.ts matcher);
 		// without it the catch-all pages never consult our redirect table.
 		enableRedirects: true,
+		// O patch de @faststore/components aponta o `import` para o `src/` (um módulo por
+		// componente) em vez do bundle único `dist/es/index.mjs`; precisa ser transpilado.
+		transpilePackages: ['@faststore/components'],
 		noindex: false,
 		nofollow: false,
 		noRobots: false,
@@ -258,7 +261,11 @@ module.exports = {
 	// URL limpa e o core nunca vê o token inválido. 308 canoniza p/ SEO. Só cold loads / URLs
 	// externas passam por aqui; navegação client-side (Link) não dispara redirects e já é coberta
 	// pelo patch de history em `src/sdk/search/normalizeLegacySortParam.ts`.
-	redirects: async () => {
+	//
+	// Só o servidor (next.config) usa `redirects`, mas o core importa este arquivo no `_app` do
+	// cliente. No build do cliente o Next troca `typeof window` por `"object"`; o ramo vira
+	// `undefined` e o minificador descarta a função e o parser da planilha (~2 KB gzip a menos).
+	redirects: typeof window !== 'undefined' ? undefined : async () => {
 		const LEGACY_SORTS = {
 			'release:desc': 'release_desc',
 			'price:desc': 'price_desc',

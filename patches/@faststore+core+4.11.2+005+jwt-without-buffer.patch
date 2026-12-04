@@ -1,0 +1,23 @@
+diff --git a/node_modules/@faststore/core/src/utils/getCookie.ts b/node_modules/@faststore/core/src/utils/getCookie.ts
+index 4e714fc..e9e1f5c 100644
+--- a/node_modules/@faststore/core/src/utils/getCookie.ts
++++ b/node_modules/@faststore/core/src/utils/getCookie.ts
+@@ -29,7 +29,17 @@ export function parseJwt(token: string) {
+   }
+ 
+   try {
+-    return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
++    // `atob` + `TextDecoder` instead of `Buffer`: any `Buffer` reference makes webpack bundle
++    // the Node polyfill into every page that imports `getCookie` (~6 KB gzip in `_app`).
++    // JWTs use base64url, which `Buffer` accepted and `atob` does not.
++    const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
++    const binary = atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '='))
++
++    return JSON.parse(
++      new TextDecoder().decode(
++        Uint8Array.from(binary, (char) => char.charCodeAt(0))
++      )
++    )
+   } catch {
+     // Malformed structure/base64/JSON — treat the same as no token, instead
+     // of throwing and 500ing the caller's request.

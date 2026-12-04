@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { useMatching } from '../../../hooks/useMatching';
+import { onFirstInteraction } from '../../../sdk/idle/onFirstInteraction';
 import type { CodePlayerItem } from './code-player.types';
 
 /** Itens já injetados ou agendados nesta sessão de página (sobrevive a remounts do React). */
@@ -103,7 +104,7 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 	const matched = useMatching(items);
 
 	useEffect(() => {
-		const pendingTimeouts: number[] = [];
+		const pendingCancels: Array<() => void> = [];
 
 		matched.filter(isActiveSnippet).forEach((item, index) => {
 			const elementId = toElementId(item, index);
@@ -121,8 +122,8 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 						return;
 					}
 
-					const timeoutId = window.setTimeout(() => injectJs(elementId, item), delay);
-					pendingTimeouts.push(timeoutId);
+					/* Snippets com delay são terceiros (reviews, smart banner, trackers): esperam a 1ª interação. */
+					pendingCancels.push(onFirstInteraction(() => injectJs(elementId, item), { delayMs: delay }));
 				} else {
 					injectJs(elementId, item);
 				}
@@ -130,7 +131,7 @@ export const useCodePlayerInjection = (items: CodePlayerItem[] | undefined) => {
 		});
 
 		return () => {
-			pendingTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId));
+			pendingCancels.forEach((cancel) => cancel());
 		};
 	}, [matched]);
 };
