@@ -8625,6 +8625,100 @@
             "title": "Exibir apenas opções de entrega",
             "default": false
           },
+          "freeShippingNotice": {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "nullable": true,
+                "title": "Exibir aviso",
+                "default": true
+              },
+              "reached": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Primeira linha",
+                    "default": "Adicione este produto e aproveite"
+                  },
+                  "highlight": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Segunda linha (negrito)",
+                    "default": "frete grátis no seu pedido"
+                  }
+                },
+                "nullable": true,
+                "title": "Textos: cliente ganha frete grátis",
+                "description": "Quando o carrinho + este produto atingem o valor mínimo."
+              },
+              "missing": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Primeira linha",
+                    "default": "Adicione este produto e faltarão {valor}"
+                  },
+                  "highlight": {
+                    "type": "string",
+                    "nullable": true,
+                    "title": "Segunda linha (negrito)",
+                    "default": "para ganhar o seu frete grátis!"
+                  }
+                },
+                "nullable": true,
+                "title": "Textos: ainda falta valor",
+                "description": "Use {valor} para mostrar quanto falta (ex.: R$ 4,02), em destaque laranja."
+              },
+              "postalCodeRanges": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "nullable": true,
+                      "title": "Identificação",
+                      "description": "Ex.: SP"
+                    },
+                    "from": {
+                      "type": "string",
+                      "title": "CEP inicial",
+                      "description": "Ex.: 01000-000"
+                    },
+                    "to": {
+                      "type": "string",
+                      "title": "CEP final",
+                      "description": "Ex.: 19999-999"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ]
+                },
+                "nullable": true,
+                "title": "Faixas de CEP com frete grátis",
+                "description": "Vazio = regra padrão (Sul e Sudeste)."
+              },
+              "excludedCategories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "nullable": true,
+                "title": "Categorias sem frete grátis",
+                "description": "Nome do departamento/categoria (ex.: Casa). Produtos dessas categorias não exibem o aviso."
+              }
+            },
+            "nullable": true,
+            "title": "Aviso de frete grátis (somente layout v2)",
+            "description": "Box exibido acima das transportadoras após simular o CEP. O valor mínimo vem do campo \"Frete grátis\" da Configuração Global."
+          },
           "layoutVersion": {
             "type": "string",
             "enum": [

@@ -22,6 +22,7 @@ import { Description } from './description';
 import { useBreadcrumb } from '../../../hooks/useBreadcrumb';
 import { ShippingSimulator } from './shipping-simulator';
 import type { ShippingTexts } from './shipping-simulator/types';
+import type { FreeShippingNoticeConfig } from './shipping-simulator/free-shipping';
 import { KitLook, isKitLookProduct } from './kit-look';
 import { DetailsTabsV2 } from './v2/DetailsTabsV2';
 import { PaymentMethodsV2 } from './v2/PaymentMethodsV2';
@@ -37,6 +38,8 @@ export interface ProductDetailsInfoProps {
 	shippingTexts?: ShippingTexts;
 	shippingVariant?: 'open' | 'closed';
 	renderOnlyShipping?: boolean;
+	/** Aviso de frete grátis no simulador (só Versão 2). */
+	freeShippingNotice?: FreeShippingNoticeConfig;
 	/** Layout novo (Versão 2) da PDP. */
 	isV2?: boolean;
 	showLowStockQuantity?: boolean;
@@ -83,6 +86,7 @@ export const ProductDetailsInfo = ({
 	shippingTexts,
 	shippingVariant,
 	renderOnlyShipping,
+	freeShippingNotice,
 	isV2 = false,
 	showLowStockQuantity,
 	lowStockThreshold,
@@ -325,6 +329,7 @@ export const ProductDetailsInfo = ({
 					texts={shippingTexts}
 					variant={shippingVariant}
 					renderOnlyShipping={renderOnlyShipping}
+					freeShippingNotice={isV2 ? (freeShippingNotice ?? {}) : undefined}
 				/>
 			)}
 

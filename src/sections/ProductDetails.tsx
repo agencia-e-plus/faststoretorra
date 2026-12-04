@@ -85,6 +85,75 @@ export interface Props {
 	 */
 	renderOnlyShipping?: boolean;
 	/**
+	 * @title Aviso de frete grátis (somente layout v2)
+	 * @description Box exibido acima das transportadoras após simular o CEP. O valor mínimo vem do campo "Frete grátis" da Configuração Global.
+	 */
+	freeShippingNotice?: {
+		/**
+		 * @title Exibir aviso
+		 * @default true
+		 */
+		enabled?: boolean;
+		/**
+		 * @title Textos: cliente ganha frete grátis
+		 * @description Quando o carrinho + este produto atingem o valor mínimo.
+		 */
+		reached?: {
+			/**
+			 * @title Primeira linha
+			 * @default Adicione este produto e aproveite
+			 */
+			text?: string;
+			/**
+			 * @title Segunda linha (negrito)
+			 * @default frete grátis no seu pedido
+			 */
+			highlight?: string;
+		};
+		/**
+		 * @title Textos: ainda falta valor
+		 * @description Use {valor} para mostrar quanto falta (ex.: R$ 4,02), em destaque laranja.
+		 */
+		missing?: {
+			/**
+			 * @title Primeira linha
+			 * @default Adicione este produto e faltarão {valor}
+			 */
+			text?: string;
+			/**
+			 * @title Segunda linha (negrito)
+			 * @default para ganhar o seu frete grátis!
+			 */
+			highlight?: string;
+		};
+		/**
+		 * @title Faixas de CEP com frete grátis
+		 * @description Vazio = regra padrão (Sul e Sudeste).
+		 */
+		postalCodeRanges?: Array<{
+			/**
+			 * @title Identificação
+			 * @description Ex.: SP
+			 */
+			label?: string;
+			/**
+			 * @title CEP inicial
+			 * @description Ex.: 01000-000
+			 */
+			from: string;
+			/**
+			 * @title CEP final
+			 * @description Ex.: 19999-999
+			 */
+			to: string;
+		}>;
+		/**
+		 * @title Categorias sem frete grátis
+		 * @description Nome do departamento/categoria (ex.: Casa). Produtos dessas categorias não exibem o aviso.
+		 */
+		excludedCategories?: string[];
+	};
+	/**
 	 * @title Versão do layout
 	 * @description v1 = layout atual; v2 = novo layout (galeria em grade, abas de descrição)
 	 * @default v1

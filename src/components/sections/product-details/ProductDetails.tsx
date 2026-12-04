@@ -73,6 +73,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 		shippingTexts,
 		shippingVariant,
 		renderOnlyShipping,
+		freeShippingNotice,
 		layoutVersion,
 		abTestV2Traffic,
 		showLowStockQuantity,
@@ -120,6 +121,7 @@ export const ProductDetails = (props: ProductDetailsProps) => {
 											shippingTexts={shippingTexts}
 											shippingVariant={shippingVariant}
 											renderOnlyShipping={renderOnlyShipping}
+											freeShippingNotice={freeShippingNotice}
 											showLowStockQuantity={showLowStockQuantity}
 											lowStockThreshold={lowStockThreshold}
 											layoutVersion={layout.version}

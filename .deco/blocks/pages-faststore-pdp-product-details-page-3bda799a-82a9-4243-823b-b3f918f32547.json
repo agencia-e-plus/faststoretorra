@@ -29,6 +29,57 @@
       },
       "shippingVariant": "open",
       "renderOnlyShipping": false,
+      "freeShippingNotice": {
+        "enabled": true,
+        "reached": {
+          "text": "Adicione este produto e aproveite",
+          "highlight": "frete grátis no seu pedido"
+        },
+        "missing": {
+          "text": "Adicione este produto e faltarão {valor}",
+          "highlight": "para ganhar o seu frete grátis!"
+        },
+        "postalCodeRanges": [
+          {
+            "label": "SP",
+            "from": "01000-000",
+            "to": "19999-999"
+          },
+          {
+            "label": "RJ",
+            "from": "20000-000",
+            "to": "28999-999"
+          },
+          {
+            "label": "ES",
+            "from": "29000-000",
+            "to": "29999-999"
+          },
+          {
+            "label": "MG",
+            "from": "30000-000",
+            "to": "39999-999"
+          },
+          {
+            "label": "PR",
+            "from": "80000-000",
+            "to": "87999-999"
+          },
+          {
+            "label": "SC",
+            "from": "88000-000",
+            "to": "89999-999"
+          },
+          {
+            "label": "RS",
+            "from": "90000-000",
+            "to": "99999-999"
+          }
+        ],
+        "excludedCategories": [
+          "Casa"
+        ]
+      },
       "showLowStockQuantity": true,
       "lowStockThreshold": 3,
       "layoutVersion": "v1",
