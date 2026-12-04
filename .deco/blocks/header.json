@@ -190,6 +190,13 @@
       {
         "label": {
           "highlightType": "regular",
+          "text": "Natal🎄",
+          "url": "/presentes-de-natal"
+        }
+      },
+      {
+        "label": {
+          "highlightType": "regular",
           "text": "Feminino",
           "url": "/feminino"
         },
